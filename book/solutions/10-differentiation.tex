@@ -1,0 +1,142 @@
+% Solutions to the exercises of Chapter 10 (Differentiation)
+\solchapter{ch:differentiation}{Differentiation}
+
+% ---------------------------------------------------------------------
+\solution{differentiation:exr:maximal-indicator}
+In $\R$, $B(x,r)=(x-r,x+r)$ and $m(B(x,r))=2r$. Let $x\ge1$ and
+$a(r)=m([0,1]\cap(x-r,x+r))/(2r)$.
+\begin{itemize}
+  \item If $r\le x-1$, the interval misses $[0,1]$ (except perhaps the
+        point $1$) and $a(r)=0$.
+  \item If $x-1<r\le x$, then $[0,1]\cap(x-r,x+r)=(x-r,1]$ and
+        $a(r)=\frac{r-(x-1)}{2r}=\frac12-\frac{x-1}{2r}$, which increases
+        with $r$ up to $a(x)=\frac1{2x}$.
+  \item If $r>x$, then $a(r)\le\frac1{2r}<\frac1{2x}$.
+\end{itemize}
+So $Mf(x)=\frac1{2x}$ for $x\ge1$, and
+$\int Mf\ge\int_1^\infty\frac{dx}{2x}=\infty$.
+
+There is no contradiction: the maximal inequality only bounds the measure
+of $\{Mf>t\}$ by $\frac3t\int|f|$, and here, for $t\le\frac12$,
+$\{x\ge1:\frac1{2x}>t\}=[1,\frac1{2t})$ has measure
+$\frac1{2t}-1<\frac3t$. A bound of the form $m(\{g>t\})\le\frac Ct$
+allows $g$ to decay like $\frac1x$, which is not integrable. So the
+maximal inequality cannot be improved to $\int Mf\le C\int|f|$.
+
+% ---------------------------------------------------------------------
+\solution{differentiation:exr:half}
+Suppose such an $E$ exists. In $\R$ the balls are the intervals
+$(x-r,x+r)$, so $E$ has density $\frac12$ at every point. But
+$m(E\cap[0,1])=\frac12>0$, and by the Lebesgue density theorem
+(Corollary~\ref*{book-differentiation:cor:density}) almost every point of
+$E$ has density $1$; since $E$ is not null, there is at least one such
+point. This is a contradiction.
+
+% ---------------------------------------------------------------------
+\solution{differentiation:exr:lipschitz}
+\emph{Absolute continuity.} Given $\eps$, take $\delta=\eps/L$: if
+$\sum_k(y_k-x_k)<\delta$, then
+$\sum_k|F(y_k)-F(x_k)|\le L\sum_k(y_k-x_k)<\eps$.
+
+\emph{Derivative.} By Theorem~\ref*{book-differentiation:thm:ftc}, $F$ is
+differentiable almost everywhere, and at each such point
+$|F'(x)|=\lim_h\bigl|\frac{F(x+h)-F(x)}h\bigr|\le L$. The same theorem
+gives $F(b)-F(a)=\int_a^bF'$.
+
+\emph{Square root.} The function $f(t)=\frac1{2\sqrt t}$ is positive and
+continuous on $(0,1]$, and by
+Theorem~\ref*{book-riemann-lebesgue:thm:improper},
+$\int_0^xf=\lim_{a\to0}(\sqrt x-\sqrt a)=\sqrt x$. So $\sqrt x$ is the
+indefinite integral of an integrable function, hence absolutely continuous
+(Proposition~\ref*{book-differentiation:prop:ac}(iii)). It is not
+Lipschitz: $\frac{\sqrt h-\sqrt0}{h}=\frac1{\sqrt h}\to\infty$ as
+$h\to0^+$.
+
+% ---------------------------------------------------------------------
+\solution{differentiation:exr:not-bv}
+(i) $F$ is continuous on $(0,1]$, and at $0$ because
+$|x\sin\frac1x|\le x$. Let $x_k=\frac1{(k+\frac12)\pi}$ for $k\ge1$; these
+points decrease to $0$, lie in $(0,1)$, and $\sin\frac1{x_k}=(-1)^k$, so
+$F(x_k)=(-1)^kx_k$. Consecutive values have opposite signs, so
+$|F(x_k)-F(x_{k+1})|=x_k+x_{k+1}\ge x_k$. The partition
+$0<x_N<x_{N-1}<\dots<x_1<1$ gives a sum at least
+\[
+  \sum_{k=1}^{N-1}x_k=\frac1\pi\sum_{k=1}^{N-1}\frac1{k+\frac12}
+  \ge\frac1\pi\sum_{k=2}^{N}\frac1k\xrightarrow[N\to\infty]{}\infty .
+\]
+So $V_0^1(F)=\infty$.
+
+(ii) For $x>0$, $G'(x)=2x\sin\frac1{x^2}-\frac2x\cos\frac1{x^2}$, and at
+$0$, $\frac{G(h)-G(0)}h=h\sin\frac1{h^2}\to0$, so $G'(0)=0$: $G$ is
+differentiable at every point of $[0,1]$. The first term of $G'$ is
+bounded. For the second, substitute $u=\frac1{x^2}$ on $[a,1]$, a
+classical change of variable for continuous functions on a compact
+interval: $\frac2x\,dx$ becomes $-\frac{du}u$, so
+\[
+  \int_a^1\frac2x\Bigl|\cos\frac1{x^2}\Bigr|\,dx
+  =\int_1^{1/a^2}\frac{|\cos u|}u\,du .
+\]
+On $[k\pi,(k+1)\pi]$, $\int|\cos u|\,du=2$ and $\frac1u\ge\frac1{(k+1)\pi}$,
+so the right side tends to $\infty$ as $a\to0$ (harmonic series). By
+monotone convergence $\int_{(0,1]}|G'|=\infty$. If $G$ were absolutely
+continuous, or even of bounded variation, $G'$ would be integrable
+(Theorem~\ref*{book-differentiation:thm:jordan}). So $G$ is neither:
+differentiability at every point does not make the fundamental theorem
+hold.
+
+% ---------------------------------------------------------------------
+\solution{differentiation:exr:cantor-ac}
+Let $F$ be the Cantor function. $C_n$ is the union of $2^n$ disjoint
+closed intervals $[\alpha_i,\beta_i]$ of total length
+$(\frac23)^n$, and $[0,1]\setminus C_n$ is a finite union of open intervals
+removed in the construction, on each of which $F$ is constant (hence also
+on their closures, by continuity). Writing $F(1)-F(0)$ as the sum of the
+increases of $F$ over the intervals of $C_n$ and over the removed
+intervals, the latter vanish, so
+\[
+  \sum_{i=1}^{2^n}\bigl(F(\beta_i)-F(\alpha_i)\bigr)=F(1)-F(0)=1 .
+\]
+The open intervals $(\alpha_i,\beta_i)$ are disjoint, of total length
+$(\frac23)^n$, which is smaller than any given $\delta$ for $n$ large, yet
+the sum of the increases of $F$ over them is $1$. So the definition of
+absolute continuity fails for $\eps=1$.
+
+% ---------------------------------------------------------------------
+\solution{differentiation:exr:parts}
+$F$ and $G$ are continuous on $[a,b]$, hence bounded, say by $K$. For
+$x<y$,
+\begin{align*}
+  |F(y)G(y)-F(x)G(x)|&\le|F(y)|\,|G(y)-G(x)|+|G(x)|\,|F(y)-F(x)|\\
+  &\le K\bigl(|G(y)-G(x)|+|F(y)-F(x)|\bigr).
+\end{align*}
+Given $\eps$, take $\delta$ that works for $\frac\eps{2K}$ for both $F$
+and $G$; then for disjoint intervals of total length less than $\delta$
+the sum of the increases of $FG$ is less than $\eps$. So $FG$ is
+absolutely continuous.
+
+At every point where $F$ and $G$ are both differentiable, which is almost
+every point, the product rule gives $(FG)'=F'G+FG'$. The functions $F'G$
+and $FG'$ are integrable, since $|F'G|\le K|F'|$ and $|FG'|\le K|G'|$. By
+the fundamental theorem (Theorem~\ref*{book-differentiation:thm:ftc})
+applied to $FG$,
+\[
+  F(b)G(b)-F(a)G(a)=\int_a^b(FG)'=\int_a^bF'G+\int_a^bFG',
+\]
+which is the formula.
+
+% ---------------------------------------------------------------------
+\solution{differentiation:exr:distribution}
+$F$ is increasing, so by Lebesgue's theorem
+(Theorem~\ref*{book-differentiation:thm:monotone}) on each $[-n,n]$ it is
+differentiable almost everywhere, with
+$\int_{-n}^nF'\le F(n)-F(-n)\le1$. Hence $F$ is differentiable outside a
+countable union of null sets, and by monotone convergence
+$\int_\R F'=\lim_n\int_{-n}^nF'\le1$.
+
+If $\mu(A)=\int_Ap$, then for $x\in[-n,n]$,
+$F(x)=F(-n)+\mu((-n,x])=F(-n)+\int_{-n}^xp$. By the first fundamental
+theorem (Theorem~\ref*{book-differentiation:thm:ftc1}) on $[-n,n]$,
+$F'=p$ almost everywhere on $[-n,n]$, for every $n$, hence almost
+everywhere on $\R$. In that case $\int_\R F'=1$. The Cantor function
+(extended by $0$ and $1$) is the distribution function of a probability
+measure with $\int F'=0$: that measure has no density.
