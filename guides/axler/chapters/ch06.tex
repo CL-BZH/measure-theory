@@ -1,0 +1,686 @@
+% Reading guide, Axler, Chapter 6
+\chapter{Banach spaces}
+\label{ax:ch6}
+
+\section{Where it is in the book}
+
+Most of this chapter is functional analysis, which the book does not
+cover; it uses only what it needs for $L^p$ spaces.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}
+    >{\raggedright\arraybackslash}p{0.44\textwidth}
+    >{\raggedright\arraybackslash}X@{}}
+\toprule
+Axler & The book \\
+\midrule
+6A Metric spaces, completeness (6.1--6.16) &
+  used freely, not developed \\
+6B Complex-valued measurable functions and their integrals
+  (6.17--6.24) &
+  not in the book (it stays with real functions) \\
+6B--6C Vector spaces, norms, Banach spaces (6.25--6.39) &
+  Definition~\bookref{lp:def:lp},
+  Theorem~\bookref{lp:thm:riesz-fischer} \\
+6C Absolutely convergent series characterise Banach spaces (6.41) &
+  Lemma~\bookref{lp:lem:series} \\
+6C Bounded linear maps, $\mathcal B(V,W)$ (6.42--6.48) &
+  only for functionals: Theorem~\bookref{lp:thm:duality} \\
+6D Bases and Zorn's lemma, discontinuous functionals (6.53--6.62),
+  Hahn--Banach (6.63--6.73) &
+  not in the book \\
+6E Baire's theorem (6.76), open mapping, bounded inverse, closed graph,
+  uniform boundedness (6.81--6.86) &
+  not in the book \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What Axler does differently}
+
+\paragraph{Scalars.} From this chapter on Axler works over
+$\mathbb F=\R$ or $\C$, with complex measurable functions defined through
+their real and imaginary parts (6.19). The book stays real; nothing in
+its measure theory changes over $\C$.
+
+\paragraph{The series criterion.} 6.41 (a normed space is complete if and
+only if every absolutely convergent series converges) is the tool the book
+uses to prove that $L^p$ is complete
+(Lemma~\bookref{lp:lem:series}); Axler uses it the same way in
+Chapter~7.
+
+\paragraph{Choice.} Axler proves the existence of bases (6.61), hence of
+discontinuous linear functionals on every infinite-dimensional normed
+space (6.62), and the Hahn--Banach theorem (6.69), with Zorn's lemma.
+Exercise~6D.17 shows that for separable spaces Hahn--Banach needs no
+choice.
+
+\section{Points to watch}
+
+\begin{pitfall}[Conventions]
+\begin{itemize}
+  \item $\|T\|$ is defined as $\sup\{\|Tf\|:\|f\|\le1\}$ (6.43);
+        Exercise~6C.16 gives the equivalent forms.
+  \item $V'$ is the space of \emph{bounded} linear functionals (6.71),
+        always a Banach space by 6.47.
+  \item In Exercise~6D.1(c) the condition is that the closure of
+        $\varphi^{-1}(\alpha)$ is not $V$, and in Exercise~6C.14 the
+        extension is to the closure $\overline U$ (the bars are easy to
+        miss).
+  \item In a general metric space the closure of an open ball can be
+        smaller than the closed ball (Exercise~6A.6); in a normed space
+        they are equal (Exercise~6C.2).
+\end{itemize}
+\end{pitfall}
+
+\section{Exercises}
+
+\subsection*{Section 6A}
+
+\axhint{6A.1}{The five metrics of Example~6.2 are metrics.}{only the
+triangle inequality needs thought; for the supremum metric, a supremum of
+sums is at most the sum of the suprema.}
+
+\axhint{6A.2}{Finite subsets of a metric space are closed.}{the complement
+of $\{f\}$ contains the ball of radius $d(f,g)$ around each of its points
+$g$; finite unions of closed sets are closed.}
+
+\axhint{6A.3}{Closed balls are closed.}{if $d(g,f)>r$, the ball of radius
+$d(g,f)-r$ around $g$ misses $\overline B(f,r)$.}
+
+\axhint{6A.4}{Unions of open sets, and finite intersections, are
+open.}{for the intersection take the smallest of the finitely many
+radii.}
+
+\axhint{6A.5}{Intersections of closed sets, and finite unions, are
+closed.}{complements and Exercise~6A.4.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6A.6}{Closure of a ball}
+(a) Show that $\overline{B(f,r)}\subset\overline B(f,r)$. (b) Give an
+example where they differ.
+\end{axexercise}
+\solutionhead
+(a) The closed ball is closed (Exercise~6A.3) and contains the open ball,
+so it contains its closure.
+
+(b) Let $V$ have at least two points, with the metric $d(f,g)=1$ for
+$f\ne g$. Then $B(f,1)=\{f\}$, which is closed, so
+$\overline{B(f,1)}=\{f\}$, while $\overline B(f,1)=V$.
+
+\axhint{6A.7}{Limits are unique.}{$d(f,g)\le d(f,f_k)+d(f_k,g)\to0$.}
+
+\axhint{6A.8}{Prove 6.9 (descriptions of the closure).}{show that the set
+of limits of sequences in $E$ is closed and is contained in every closed
+set containing $E$; the other parts follow.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6A.9}{Open sets are $F_\sigma$}
+Show that every open subset of a metric space is a countable union of
+closed sets.
+\end{axexercise}
+\solutionhead
+Let $G$ be open. If $G=V$ there is nothing to prove. Otherwise let
+$\delta(f)=\inf\{d(f,g):g\in V\setminus G\}$; then $|\delta(f)-\delta(h)|\le
+d(f,h)$, so $\delta$ is continuous, and $F_k=\{f:\delta(f)\ge\frac1k\}$ is
+closed. Each $F_k\subset G$, since $\delta=0$ on $V\setminus G$. Conversely,
+if $f\in G$, some ball $B(f,r)$ lies in $G$, so $\delta(f)\ge r$ and $f\in
+F_k$ for $k\ge\frac1r$. So $G=\bigcup_kF_k$.
+
+\axhint{6A.10}{Is $\overline{U\cup W}=\overline U\cup\overline W$?}{yes:
+the right side is closed and contains $U\cup W$, and each of
+$\overline U$, $\overline W$ is in the left side.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6A.11}{Closure of an intersection}
+Is $\overline{U\cap W}=\overline U\cap\overline W$ in every metric space?
+\end{axexercise}
+\solutionhead
+No. In $\R$, $U=(0,1)$ and $W=(1,2)$ have $\overline{U\cap W}=
+\overline\varnothing=\varnothing$ but $\overline U\cap\overline W=\{1\}$.
+(The inclusion $\subset$ always holds.)
+
+\axhint{6A.12}{Three proofs that compositions of continuous maps are
+continuous.}{use $\eps$ and $\delta$, or sequences, or the
+identity $(S\circ T)^{-1}(G)=T^{-1}(S^{-1}(G))$ for open $G$.}
+
+\axhint{6A.13}{The unproved parts of 6.11.}{each implication follows the
+pattern of the proved ones; for ``sequences $\Rightarrow\eps$-$\delta$'',
+argue by contradiction with points at distance $\frac1k$.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6A.14}{Cauchy sequences with a convergent subsequence}
+Show that a Cauchy sequence with a convergent subsequence converges.
+\end{axexercise}
+\solutionhead
+Let $f_{k_j}\to f$ and $\eps>0$. Choose $N$ with $d(f_m,f_n)<\frac\eps2$
+for $m,n\ge N$, and $j$ with $k_j\ge N$ and $d(f_{k_j},f)<\frac\eps2$. For
+$n\ge N$, $d(f_n,f)\le d(f_n,f_{k_j})+d(f_{k_j},f)<\eps$.
+
+\axhint{6A.15}{The five spaces of Example~6.2 are complete.}{discrete:
+Cauchy sequences are eventually constant; $\R^n$ with the max metric:
+coordinatewise; $C([0,1])$: uniform limits of continuous functions are
+continuous (2.84); $\ell^1$: the coordinatewise limit $a$ satisfies
+$\sum_{k\le K}|a_k-a^{(n)}_k|\le\eps$ for all $K$ once $n$ is large.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6A.16}{The completion of a metric space}
+Let $W$ be the set of Cauchy sequences in $(U,d)$, with $(f_k)\equiv(g_k)$
+when $d(f_k,g_k)\to0$, and $V=W/\!\equiv$ with $d_V(\hat f,\hat g)=\lim_k
+d(f_k,g_k)$. Show that $\equiv$ is an equivalence relation, $d_V$ is a
+well-defined metric, $V$ is complete, and $f\mapsto(f,f,\dots)\hat{}$ is
+distance preserving.
+\end{axexercise}
+\solutionhead
+(a) Reflexivity and symmetry are clear; transitivity follows from
+$d(f_k,h_k)\le d(f_k,g_k)+d(g_k,h_k)$.
+
+(b) For Cauchy $(f_k),(g_k)$, $|d(f_k,g_k)-d(f_j,g_j)|\le d(f_k,f_j)+
+d(g_k,g_j)$, so $(d(f_k,g_k))$ is Cauchy in $\R$ and converges. Changing
+the representatives changes $d(f_k,g_k)$ by at most $d(f_k,f'_k)+
+d(g_k,g'_k)\to0$, so $d_V$ is well defined. It is symmetric, satisfies the
+triangle inequality (pass to the limit), and $d_V(\hat f,\hat g)=0$ means
+$(f_k)\equiv(g_k)$.
+
+(c) Let $x^{(n)}=\widehat{(f^{(n)}_k)_k}$ be Cauchy in $V$. For each $n$
+choose $k_n$ with $d(f^{(n)}_j,f^{(n)}_{k_n})<\frac1n$ for $j\ge k_n$, and
+let $g_n=f^{(n)}_{k_n}$ and $\hat g_n=(g_n,g_n,\dots)\hat{}$. Then
+$d_V(x^{(n)},\hat g_n)\le\frac1n$. So
+$d(g_n,g_m)=d_V(\hat g_n,\hat g_m)\le\frac1n+d_V(x^{(n)},x^{(m)})+\frac1m$:
+$(g_n)$ is Cauchy in $U$, and defines $x=\widehat{(g_n)}\in V$. Now
+$d_V(\hat g_n,x)=\lim_kd(g_n,g_k)$, which is small for large $n$, and
+$d_V(x^{(n)},x)\le\frac1n+d_V(\hat g_n,x)\to0$.
+
+(d) $d_V$ of two constant sequences is $\lim d(f,g)=d(f,g)$.
+
+(e) By (d), $U$ is identified with a subset of the complete space $V$, with
+the same distances.
+
+\subsection*{Section 6B}
+
+\axhint{6B.1}{$\frac1{a+bi}=\frac a{a^2+b^2}-\frac b{a^2+b^2}i$.}{multiply
+numerator and denominator by $a-bi$.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6B.2}{Comparing $|z|$ with its coordinates}
+Show that $\max\{|\Re z|,|\Im z|\}\le|z|\le\sqrt2\max\{|\Re z|,|\Im z|\}$.
+\end{axexercise}
+\solutionhead
+With $a=|\Re z|$, $b=|\Im z|$ and $m=\max(a,b)$: $|z|^2=a^2+b^2\ge m^2$,
+and $a^2+b^2\le2m^2$. Take square roots. (Both bounds are attained: at
+$z=1$ and at $z=1+i$.)
+
+\axhint{6B.3}{$\frac{|\Re z|+|\Im z|}{\sqrt2}\le|z|\le|\Re z|+|\Im
+z|$.}{$(a+b)^2\le2(a^2+b^2)$ since $(a-b)^2\ge0$, and $a^2+b^2\le(a+b)^2$.}
+
+\axhint{6B.4}{$|wz|=|w||z|$ and $|w+z|\le|w|+|z|$.}{$|wz|^2=wz\,\bar w\bar
+z$; $|w+z|^2=|w|^2+|z|^2+2\Re(w\bar z)\le(|w|+|z|)^2$.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6B.5}{Three definitions of complex measurability}
+Identifying $\C$ with $\R^2$, show that $f\colon X\to\C$ is measurable
+(i.e.\ $\Re f$ and $\Im f$ are) if and only if $f^{-1}(G)\in\mathcal S$
+for all open $G\subset\R^2$, if and only if $f^{-1}(B)\in\mathcal S$ for all
+$B\in\mathcal B_2$.
+\end{axexercise}
+\solutionhead
+(a)$\Rightarrow$(b): an open $G\subset\R^2$ is a countable union of open
+squares $(a_1,b_1)\times(a_2,b_2)$ (5.38), and
+$f^{-1}((a_1,b_1)\times(a_2,b_2))=(\Re f)^{-1}((a_1,b_1))\cap
+(\Im f)^{-1}((a_2,b_2))\in\mathcal S$.
+(b)$\Rightarrow$(c): the sets $B$ with $f^{-1}(B)\in\mathcal S$ form a
+$\sigma$-algebra containing the open sets, hence $\mathcal B_2$.
+(c)$\Rightarrow$(a): $(\Re f)^{-1}(B)=f^{-1}(B\times\R)$ and $B\times\R\in
+\mathcal B_2$ for Borel $B\subset\R$; similarly for $\Im f$.
+
+\axhint{6B.6}{Sums, products and quotients of complex measurable functions
+are measurable.}{write real and imaginary parts, e.g.\ $\Re(fg)=\Re f\Re
+g-\Im f\Im g$, and $\frac1g=\frac{\bar g}{|g|^2}$.}
+
+\axhint{6B.7}{Pointwise limits of complex measurable functions are
+measurable.}{real and imaginary parts converge (2.48).}
+
+\axhint{6B.8}{$\int\alpha f\,d\mu=\alpha\int f\,d\mu$ for $\alpha\in
+\C$.}{with $\alpha=a+bi$ and $f=u+iv$, $\alpha f=(au-bv)+i(av+bu)$; use
+real linearity.}
+
+\axhint{6B.9}{Intersections of subspaces are subspaces.}{check the
+conditions of 6.31.}
+
+\axhint{6B.10}{$V\times W$ is a vector space.}{each axiom holds
+componentwise.}
+
+\subsection*{Section 6C}
+
+\axhint{6C.1}{The norm is continuous.}{$|\|f\|-\|g\||\le\|f-g\|$.}
+
+\axhint{6C.2}{In a normed space $\overline{B(f,r)}=\overline B(f,r)$.}{if
+$\|g-f\|=r$, then $f+t(g-f)\in B(f,r)$ for $t<1$ and tends to $g$ as
+$t\to1$.}
+
+\axhint{6C.3}{The last two functions of Example~6.35 are not norms.}{for
+$\sum|a_k|^{1/2}$, $\|2e_1\|=\sqrt2\ne2$; for $(\sum|a_k|^{1/2})^2$,
+$\|e_1+e_2\|=4>2=\|e_1\|+\|e_2\|$.}
+
+\axhint{6C.4}{Cauchy sequences are bounded.}{$\|f_k\|\le\|f_N\|+1$ for
+$k\ge N$.}
+
+\axhint{6C.5}{$\mathbb F^n$ is complete for $\|\cdot\|_1$ and
+$\|\cdot\|_\infty$.}{coordinatewise Cauchy sequences, completeness of
+$\mathbb F$.}
+
+\axhint{6C.6}{$b(X)$ with the supremum norm is a Banach space.}{a Cauchy
+sequence converges uniformly to its pointwise limit, which is bounded.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6C.7}{$\ell^1$ with the supremum norm}
+Show that $\ell^1$ with $\|a\|_\infty=\sup_k|a_k|$ is not complete.
+\end{axexercise}
+\solutionhead
+Let $a^{(n)}=(1,\frac12,\dots,\frac1n,0,0,\dots)\in\ell^1$. For $n<m$,
+$\|a^{(n)}-a^{(m)}\|_\infty=\frac1{n+1}$, so the sequence is Cauchy. If
+$\|a^{(n)}-a\|_\infty\to0$ with $a\in\ell^1$, then each coordinate
+converges, so $a_k=\frac1k$ for all $k$; but $(\frac1k)\notin\ell^1$.
+
+\axhint{6C.8}{$\ell^1$ with $\|\cdot\|_1$ is a Banach space.}{see
+Exercise~6A.15; or 6.41: an absolutely convergent series in $\ell^1$
+converges coordinatewise, and the tail estimate gives convergence in
+norm.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6C.9}{$C([0,1])$ with the $L^1$ norm}
+Show that $C([0,1])$ with $\|f\|=\int_0^1|f|$ is not a Banach space.
+\end{axexercise}
+\solutionhead
+Let $f_n=0$ on $[0,\frac12]$, $f_n=1$ on $[\frac12+\frac1n,1]$, and linear
+in between. Then $\|f_n-f_m\|\le\frac1{\min(n,m)}$: Cauchy. Suppose
+$\|f_n-f\|\to0$ with $f$ continuous. Then $\int_0^{1/2}|f|\le\|f-f_n\|\to0$,
+so $f=0$ on $[0,\frac12]$ by continuity. For $\delta>0$ and
+$n>\frac1\delta$, $\int_{1/2+\delta}^1|f-1|\le\|f-f_n\|\to0$, so $f=1$ on
+$[\frac12+\delta,1]$ for every $\delta$, hence on $(\frac12,1]$. This
+contradicts continuity at $\frac12$.
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6C.10}{A subspace containing a ball}
+If a subspace $U$ of a normed space $V$ contains an open ball, show that
+$U=V$.
+\end{axexercise}
+\solutionhead
+Let $B(f,r)\subset U$. Then $f\in U$, so $B(0,r)=B(f,r)-f\subset U$. For
+$g\ne0$, $\frac r{2\|g\|}g\in B(0,r)\subset U$, hence $g\in U$.
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6C.11}{Normed spaces are connected}
+Show that the only subsets of a normed space that are both open and
+closed are $\varnothing$ and $V$.
+\end{axexercise}
+\solutionhead
+Let $A$ be open and closed, $f\in A$, $g\notin A$. The map
+$\gamma(t)=(1-t)f+tg$ is continuous on $[0,1]$, so $T=\gamma^{-1}(A)$ is
+open and closed in $[0,1]$, contains $0$ and not $1$. Let $s=\sup T$.
+Since $T$ is closed, $s\in T$, so $s<1$; since $T$ is open, $[s,s+\eps)
+\subset T$ for some $\eps>0$, contradicting the definition of $s$.
+
+\axhint{6C.12}{The closure of a subspace is a subspace.}{limits of sums
+and scalar multiples of convergent sequences.}
+
+\axhint{6C.13}{The completion of a normed space is a Banach
+space.}{add Cauchy sequences termwise and multiply by scalars; these
+respect $\equiv$; $\|\hat f\|=\lim\|f_k\|$ is a norm with $d_V$ as its
+metric.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6C.14}{Extending bounded maps to the closure}
+Let $U$ be a subspace of $V$, $W$ a Banach space and $S\colon U\to W$
+bounded linear. (a) There is a unique continuous $T\colon\overline U\to W$
+with $T|_U=S$; (b) $T$ is linear with $\|T\|=\|S\|$; (c) (a) can fail if
+$W$ is only normed.
+\end{axexercise}
+\solutionhead
+(a) Let $f\in\overline U$ and $f_k\in U$, $f_k\to f$. Since
+$\|Sf_k-Sf_j\|\le\|S\|\|f_k-f_j\|$, $(Sf_k)$ is Cauchy and converges in
+$W$; for another sequence $g_k\to f$, $\|Sf_k-Sg_k\|\le\|S\|\|f_k-g_k\|\to
+0$, so the limit $Tf$ does not depend on the sequence. On $U$ (constant
+sequences) $T=S$. The same estimate gives $\|Tf-Tg\|\le\|S\|\|f-g\|$, so
+$T$ is continuous. Uniqueness: two continuous maps that agree on the dense
+set $U$ agree on $\overline U$.
+
+(b) Linearity passes to limits, and $\|Tf\|=\lim\|Sf_k\|\le\|S\|\|f\|$;
+so $\|T\|\le\|S\|$, and $\|T\|\ge\|S\|$ as $T$ extends $S$.
+
+(c) Let $V=\ell^1$, $U=W$ the finitely supported sequences with the
+$\ell^1$ norm, and $S$ the identity. Then $\overline U=\ell^1$. A
+continuous extension $T$ would satisfy $Ta=\lim_nT(a_1,\dots,a_n,0,\dots)
+=\lim_n(a_1,\dots,a_n,0,\dots)$ in $W$; for $a=(2^{-k})$ this limit, taken
+in $\ell^1$, is $a\notin W$, so it does not exist in $W$.
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6C.15}{Quotient spaces}
+For a subspace $U$ of $V$ let $\|f+U\|=\inf_{g\in U}\|f+g\|$. (a) This is
+a norm on $V/U$ if and only if $U$ is closed. (b) If $V$ is Banach and $U$
+closed, $V/U$ is Banach. (c) If $U$ and $V/U$ are Banach, so is $V$.
+\end{axexercise}
+\solutionhead
+(a) $\|f+U\|$ is the distance from $f$ to $-U=U$. Homogeneity and the
+triangle inequality follow from those of $\|\cdot\|$ (take infima). The
+remaining condition is that $\|f+U\|=0$ only for $f+U=U$, i.e.\ that
+$d(f,U)=0$ implies $f\in U$. This says exactly that $U$ is closed.
+
+(b) Use 6.41. Let $\sum_k\|f_k+U\|<\infty$ and choose $g_k\in U$ with
+$\|f_k+g_k\|\le\|f_k+U\|+2^{-k}$. Then $\sum\|f_k+g_k\|<\infty$, so
+$\sum(f_k+g_k)$ converges in $V$ to some $h$, and
+$\bigl\|h+U-\sum_{k\le n}(f_k+U)\bigr\|\le\bigl\|h-\sum_{k\le n}
+(f_k+g_k)\bigr\|\to0$.
+
+(c) Let $(f_n)$ be Cauchy in $V$. Since $\|f+U\|\le\|f\|$, $(f_n+U)$ is
+Cauchy in $V/U$; let it converge to $h+U$. Choose $u_n\in U$ with
+$\|f_n-h-u_n\|\le\|f_n-h+U\|+\frac1n\to0$. Then
+$\|u_n-u_m\|\le\|f_n-f_m\|+\|f_n-h-u_n\|+\|f_m-h-u_m\|\to0$, so $u_n\to u$
+in the Banach space $U$, and $f_n=(f_n-h-u_n)+h+u_n\to h+u$.
+
+\axhint{6C.16}{Four formulas for $\|T\|$.}{scaling: $\|T(tf)\|=t\|Tf\|$.
+For (a), elements of norm $\le1$ are limits of elements of norm $<1$; for
+(d), divide by $\|f\|$.}
+
+\axhint{6C.17}{$\|S\circ T\|\le\|S\|\|T\|$.}{$\|STf\|\le\|S\|\|Tf\|\le
+\|S\|\|T\|\|f\|$.}
+
+\axhint{6C.18}{For linear $T$: bounded, continuous at one point,
+uniformly continuous, and ``$T^{-1}(B(0,r))$ open for some $r$'' are
+equivalent.}{bounded $\Rightarrow$ Lipschitz; continuity at $f$ gives
+$\delta$ with $\|Tg\|<1$ for $\|g\|<\delta$ (translate by $f$), so
+$\|T\|\le\frac1\delta$; an open $T^{-1}(B(0,r))$ contains some
+$B(0,\delta)$, so $\|T\|\le\frac r\delta$.}
+
+\subsection*{Section 6D}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6D.1}{Bounded functionals and their level sets}
+For a linear functional $\varphi$ and $\alpha\ne0$, show that $\varphi$ is
+bounded if and only if $\varphi^{-1}(\alpha)$ is closed, if and only if
+$\overline{\varphi^{-1}(\alpha)}\ne V$.
+\end{axexercise}
+\solutionhead
+Bounded $\Rightarrow$ closed: inverse image of a closed set under a
+continuous map. Closed $\Rightarrow$ not dense: $0\notin\varphi^{-1}(\alpha)$
+as $\alpha\ne0$, so the closed set $\varphi^{-1}(\alpha)$ is not $V$.
+
+Not dense $\Rightarrow$ bounded: there are $f$ and $r>0$ with
+$B(f,r)\cap\varphi^{-1}(\alpha)=\varnothing$; then $\beta=\alpha-\varphi(f)
+\ne0$. If $\varphi$ were unbounded, there would be $h$ with $\|h\|<r$ and
+$|\varphi(h)|\ge|\beta|$; with $g=\frac\beta{\varphi(h)}h$, $\|g\|\le\|h\|<r$
+and $\varphi(f+g)=\alpha$, so $f+g\in B(f,r)\cap\varphi^{-1}(\alpha)$, a
+contradiction.
+
+\axhint{6D.2}{If $\operatorname{null}\varphi\subset U$, then
+$U=\operatorname{null}\varphi$ or $U=V$.}{if $h\in U$ with $\varphi(h)\ne0$,
+every $f$ is $\bigl(f-\frac{\varphi(f)}{\varphi(h)}h\bigr)+
+\frac{\varphi(f)}{\varphi(h)}h\in U$.}
+
+\axhint{6D.3}{$\operatorname{null}\varphi\subset\operatorname{null}\psi$ if
+and only if $\psi=\alpha\varphi$.}{if $\varphi\ne0$ pick $\varphi(h)=1$;
+$f-\varphi(f)h\in\operatorname{null}\psi$ gives $\psi(f)=\psi(h)\varphi(f)$.}
+
+\axhint{6D.4}{Every linear map from $(\mathbb F^n,\|\cdot\|_\infty)$ to a
+normed space is continuous.}{$\|Tx\|=\|\sum x_kTe_k\|\le\bigl(\sum
+\|Te_k\|\bigr)\|x\|_\infty$.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6D.5}{Inverses of bijections from $\mathbb F^n$}
+If $T\colon(\mathbb F^n,\|\cdot\|_\infty)\to V$ is a linear bijection,
+show that $\inf\{\|Tx\|:\|x\|_\infty=1\}>0$ and that $T^{-1}$ is bounded.
+\end{axexercise}
+\solutionhead
+The unit sphere $S=\{x:\|x\|_\infty=1\}$ is closed and bounded in
+$\mathbb F^n$, hence compact (Bolzano--Weierstrass in each coordinate),
+and $x\mapsto\|Tx\|$ is continuous (Exercise~6D.4). So it attains its
+infimum $c$ on $S$, at some $x_0$; since $T$ is injective and $x_0\ne0$,
+$c=\|Tx_0\|>0$. By homogeneity $\|Tx\|\ge c\|x\|_\infty$ for all $x$, i.e.\
+$\|T^{-1}f\|_\infty\le\frac1c\|f\|$ for $f\in V$.
+
+\axhint{6D.6}{All norms on $\mathbb F^n$ are equivalent, and
+complete.}{the identity from $\|\cdot\|_\infty$ to any norm is bounded
+(6D.4) with bounded inverse (6D.5); completeness transfers along such a
+map.}
+
+\axhint{6D.7}{Linear maps from a finite-dimensional normed space are
+continuous.}{a basis gives a bijection $\mathbb F^n\to V$ with bounded
+inverse (6D.5); compose.}
+
+\axhint{6D.8}{Finite-dimensional normed spaces are complete.}{transfer
+the completeness of $\mathbb F^n$ (6D.6) by the same bijection.}
+
+\axhint{6D.9}{Finite-dimensional subspaces are closed.}{they are complete
+(6D.8), and complete subsets of a metric space are closed (6.16).}
+
+\axhint{6D.10}{An infinite-dimensional normed space with an explicit
+basis.}{polynomials on $[0,1]$ with the supremum norm, basis
+$1,x,x^2,\dots$.}
+
+\axhint{6D.11}{$\{k\Z:k\ge2\}$, ordered by inclusion, satisfies the
+hypothesis of Zorn's lemma.}{$k\Z\subset j\Z$ iff $j\mid k$, so an increasing
+chain has decreasing generators; a chain has a largest element, an upper
+bound. (The maximal elements are $p\Z$, $p$ prime.)}
+
+\axhint{6D.12}{Every linearly independent family extends to a
+basis.}{Zorn's lemma on the independent families containing it; a maximal
+one is a basis (6.57).}
+
+\axhint{6D.13}{A norm-preserving extension is unique if and only if the
+supremum and infimum of 6.66 agree for every $h$.}{the possible values of
+$\varphi(h)$ for a norm-preserving extension to $U+\R h$ are exactly the
+numbers between the two; when the interval is a point for every $h$, the
+extension is forced on every $U+\R h$, hence everywhere.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6D.14}{Banach limits}
+Show that there is a linear $\varphi\colon\ell^\infty\to\mathbb F$ with
+$|\varphi(a)|\le\|a\|_\infty$ and $\varphi(a)=\lim a_k$ whenever the limit
+exists.
+\end{axexercise}
+\solutionhead
+The convergent sequences form a subspace $c$ of $\ell^\infty$, and
+$\psi(a)=\lim_ka_k$ is linear on $c$ with $|\psi(a)|\le\|a\|_\infty$, so
+$\|\psi\|\le1$. By Hahn--Banach (6.69) $\psi$ extends to $\varphi\in
+(\ell^\infty)'$ with $\|\varphi\|=\|\psi\|\le1$.
+
+\axhint{6D.15}{If $0\notin B=B(g,r)$, some $\varphi\in V'$ has
+$\Re\varphi>0$ on $B$.}{$\|g\|\ge r$; take $\varphi$ with $\|\varphi\|=1$
+and $\varphi(g)=\|g\|$ (6.72); then $\Re\varphi(f)\ge\|g\|-\|f-g\|>0$ on
+$B$.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6D.16}{Duals of infinite-dimensional spaces}
+Show that the dual of an infinite-dimensional normed space is
+infinite-dimensional.
+\end{axexercise}
+\solutionhead
+Choose linearly independent $f_1,f_2,\dots$ in $V$ and let
+$U_n=\operatorname{span}(f_1,\dots,f_n)$, a closed subspace (6D.9). Since
+$f_n\notin U_{n-1}$, 6.73 (Hahn--Banach) gives $\varphi_n\in V'$ with
+$\varphi_n=0$ on $U_{n-1}$ and $\varphi_n(f_n)\ne0$; normalise to
+$\varphi_n(f_n)=1$. If $\sum_{j\le m}c_j\varphi_j=0$, apply it to
+$f_1$: only $\varphi_1(f_1)=1$ survives, so $c_1=0$; then to $f_2$,
+so $c_2=0$; and so on. So $\varphi_1,\varphi_2,\dots$ are linearly
+independent.
+
+\axhint{6D.17}{Hahn--Banach for separable spaces without choice.}{with
+$\{f_k\}$ dense, extend step by step to $U+\operatorname{span}(f_1,\dots,
+f_n)$ with the extension lemma 6.63, then to the closure, which is $V$, by
+continuity (Exercise~6C.14).}
+
+\axhint{6D.18}{If $V'$ is separable, so is $V$.}{for a dense
+$\{\varphi_k\}$ pick unit $f_k$ with $|\varphi_k(f_k)|\ge\frac12\|\varphi_k\|$;
+if the closed span $U$ of the $f_k$ were not $V$, a $\varphi$ of norm $1$
+vanishing on $U$ (6.73) and a $\varphi_k$ within $\frac14$ of it would
+give $\frac38\le|\varphi_k(f_k)|\le\frac14$.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6D.19}{The dual of $C([0,1])$ is not separable}
+Show that $C([0,1])'$, with the supremum norm on $C([0,1])$, is not
+separable.
+\end{axexercise}
+\solutionhead
+For $t\in[0,1]$ let $\delta_t(f)=f(t)$, a bounded functional of norm $1$.
+For $s\ne t$ there is a continuous $f$ with $\sup|f|=1$, $f(t)=1$,
+$f(s)=-1$, so $\|\delta_t-\delta_s\|\ge2$. The open balls of radius $1$
+around the uncountably many $\delta_t$ are disjoint, and each would have
+to contain a point of a dense set; so no countable set is dense.
+
+\axhint{6D.20}{The canonical map $V\to V''$ is an isometry.}{$|(\Phi f)
+(\varphi)|\le\|\varphi\|\|f\|$, and the $\varphi$ of 6.72 gives
+equality.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6D.21}{A space split into two dense convex halves}
+If $V$ is infinite-dimensional, find a convex $U$ with $\overline U=V$ and
+$\overline{V\setminus U}=V$, $V\setminus U$ convex.
+\end{axexercise}
+\solutionhead
+Let $\varphi$ be a discontinuous linear functional (6.62) and
+$U=\{f:\Re\varphi(f)>0\}$. Both $U$ and $V\setminus U=\{\Re\varphi\le0\}$
+are convex ($\Re\varphi$ is real-linear). Since $\varphi$ is unbounded,
+for every $r>0$ and $M>0$ there is $h$ with $\|h\|<r$ and $|\varphi(h)|>M$;
+multiplying $h$ by a scalar of modulus $1$, we may take $\varphi(h)>M$ real.
+Given $f$ and $r$, choose $M>|\varphi(f)|$: then $f+h\in B(f,r)\cap U$ and
+$f-h\in B(f,r)\setminus U$. So both sets are dense.
+
+\subsection*{Section 6E}
+
+\axhint{6E.1}{$U$ is dense iff it meets every non-empty open set.}{an open
+set missing $U$ lies in the complement of $\overline U$, and conversely.}
+
+\axhint{6E.2}{$U$ has empty interior iff $V\setminus U$ is
+dense.}{$\operatorname{int}U=V\setminus\overline{V\setminus U}$.}
+
+\axhint{6E.3}{Is $\operatorname{int}U\cup\operatorname{int}W=
+\operatorname{int}(U\cup W)$?}{no: $U=\Q$, $W=\R\setminus\Q$.}
+
+\axhint{6E.4}{Is $\operatorname{int}U\cap\operatorname{int}W=
+\operatorname{int}(U\cap W)$?}{yes: the left side is open and inside
+$U\cap W$; the right side is inside both interiors.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6E.5}{A countable complete space}
+Let $X=\{0\}\cup\{\frac1k:k\ge1\}$ with $d(x,y)=|x-y|$. (a) $X$ is
+complete. (b) Why is $X=\bigcup_{x\in X}\{x\}$ not a counterexample to
+Baire's theorem?
+\end{axexercise}
+\solutionhead
+(a) $X$ is a closed subset of $\R$ (its only limit point $0$ belongs to
+it), and closed subsets of a complete space are complete.
+
+(b) In Baire's theorem the interior is taken in $X$. Each point $\frac1k$
+is isolated in $X$: $\{\frac1k\}=X\cap B(\frac1k,r)$ for small $r$, so
+$\{\frac1k\}$ is open in $X$ and has non-empty interior. That the
+singletons have empty interior as subsets of $\R$ is irrelevant.
+
+\axhint{6E.6}{A metric space that is a countable union of closed sets with
+empty interior.}{$\Q$ with $|x-y|$: the union of its singletons.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6E.7}{$\Q$ is not a $G_\delta$}
+(a) Where is Thomae's function continuous? (b) $\Q$ is not a countable
+intersection of open sets. (c) No $f\colon\R\to\R$ is continuous exactly at
+the rationals.
+\end{axexercise}
+\solutionhead
+(a) At every irrational and at no rational. At $x=\frac mn$, $f(x)=\frac1n$
+but irrationals arbitrarily close have $f=0$. At irrational $x$ and
+$\eps>0$, only finitely many rationals in $(x-1,x+1)$ have denominator
+$\le\frac1\eps$; a neighbourhood of $x$ avoiding them has $f<\eps$.
+
+(b) Suppose $\Q=\bigcap_kG_k$ with $G_k$ open. Each $G_k\supset\Q$ is
+dense, so $\R\setminus G_k$ is closed with empty interior. Then
+\[
+  \R=\bigcup_k(\R\setminus G_k)\cup\bigcup_{q\in\Q}\{q\}
+\]
+is a countable union of closed sets with empty interior, contradicting
+Baire's theorem (6.76).
+
+(c) The set of continuity points of any $f\colon\R\to\R$ is a countable
+intersection of open sets (Exercise~2B.12), so it cannot be $\Q$ by (b).
+
+\axhint{6E.8}{A countable intersection of dense open sets in a complete
+metric space is dense.}{the nested-ball argument in the proof of 6.76,
+started inside an arbitrary ball.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6E.9}{No countable bases for Banach spaces}
+Show that no infinite-dimensional Banach space has a countable basis.
+\end{axexercise}
+\solutionhead
+Suppose $f_1,f_2,\dots$ is a basis of the Banach space $V$. Then
+$V=\bigcup_nU_n$ with $U_n=\operatorname{span}(f_1,\dots,f_n)$. Each $U_n$
+is closed (Exercise~6D.9) and, being a proper subspace, contains no open
+ball (Exercise~6C.10): it has empty interior. This contradicts Baire's
+theorem. (So no norm makes the polynomials a Banach space.)
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6E.10}{Open mapping fails for an incomplete target}
+Find a Banach space $V$, a normed space $W$, a bounded linear map $T$ of
+$V$ onto $W$, and an open $G\subset V$ with $T(G)$ not open.
+\end{axexercise}
+\solutionhead
+Let $V=\ell^1$ with $\|\cdot\|_1$, $W=\ell^1$ with $\|\cdot\|_\infty$ (not
+complete, Exercise~6C.7), and $T$ the identity, bounded since
+$\|a\|_\infty\le\|a\|_1$. Let $G$ be the open unit ball of $V$. Then
+$T(G)=\{\|a\|_1<1\}$ contains $0$ but no $\|\cdot\|_\infty$-ball around
+$0$: for $\eps>0$ and $n>\frac1\eps$, the sequence $(\eps,\dots,\eps,0,
+\dots)$ with $n$ terms has sup norm $\eps$ and $\ell^1$ norm $n\eps\ge1$.
+
+\axhint{6E.11}{The same with $V$ normed and $W$ Banach.}{$W=\ell^1$,
+and $V=\ell^1$ with the norm $\|a\|_1+|\varphi(a)|$ for a discontinuous
+linear functional $\varphi$ (6.62); the identity $V\to W$ is bounded and
+onto, and if it were open its inverse would be bounded, making $\varphi$
+bounded.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6E.12}{Bounded below}
+For bounded $T\colon V\to W$ between Banach spaces, show that $T$ is
+bounded below ($\|f\|\le c\|Tf\|$) if and only if $T$ is injective with
+closed range.
+\end{axexercise}
+\solutionhead
+If $T$ is bounded below, $Tf=0$ forces $f=0$. If $Tf_n\to g$, then
+$\|f_n-f_m\|\le c\|Tf_n-Tf_m\|$, so $(f_n)$ is Cauchy, $f_n\to f$, and
+$Tf=g$: the range is closed. Conversely, if $T$ is injective with closed
+range $R$, then $R$ is a Banach space and $T\colon V\to R$ is a bounded
+bijection; by the bounded inverse theorem (6.83) $T^{-1}$ is bounded, and
+$\|f\|=\|T^{-1}Tf\|\le\|T^{-1}\|\|Tf\|$.
+
+\axhint{6E.13}{Bounded inverse fails for an incomplete target.}{the
+identity $(\ell^1,\|\cdot\|_1)\to(\ell^1,\|\cdot\|_\infty)$ of
+Exercise~6E.10.}
+
+\axhint{6E.14}{Bounded inverse fails for an incomplete domain.}{the
+identity of Exercise~6E.11.}
+
+\axhint{6E.15}{Prove 6.84 ($V\times W$ with $\|f\|+\|g\|$ is
+Banach).}{a Cauchy sequence of pairs has Cauchy coordinates.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{6E.16}{A second complete norm forces continuity}
+If $V$ is Banach and also complete for $\|f\|_\varphi=\|f\|+|\varphi(f)|$
+($\varphi$ linear), show that $\varphi$ is continuous for $\|\cdot\|$.
+\end{axexercise}
+\solutionhead
+The identity $(V,\|\cdot\|_\varphi)\to(V,\|\cdot\|)$ is linear, bijective
+and bounded ($\|f\|\le\|f\|_\varphi$), between Banach spaces. By the
+bounded inverse theorem (6.83) its inverse is bounded: $\|f\|_\varphi\le
+C\|f\|$. Hence $|\varphi(f)|\le\|f\|_\varphi\le C\|f\|$. (Compare
+Exercise~6E.11: for discontinuous $\varphi$, $\|\cdot\|_\varphi$ is never
+complete.)
+
+\axhint{6E.17}{A pointwise limit of bounded linear maps on a Banach space is
+bounded.}{$\sup_k\|T_kf\|<\infty$ for each $f$, so uniform boundedness
+(6.86) gives $\sup_k\|T_k\|=M<\infty$ and $\|Tf\|\le M\|f\|$.}
+
+\axhint{6E.18}{A weakly bounded set is bounded.}{the functionals $\Phi f$,
+$f\in B$, on the Banach space $V'$ are pointwise bounded; uniform
+boundedness and $\|\Phi f\|=\|f\|$ (6D.20).}
+
+\axhint{6E.19}{If $\varphi\circ T\in V'$ for all $\varphi\in W'$, then $T$
+is bounded.}{closed graph: if $f_n\to f$ and $Tf_n\to g$, then
+$\varphi(g)=\lim\varphi(Tf_n)=\varphi(Tf)$ for every $\varphi\in W'$, so
+$g=Tf$ (6.72 separates points).}
