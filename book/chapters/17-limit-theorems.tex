@@ -104,10 +104,13 @@ probability; more precisely
 \end{theorem}
 
 \begin{proof}
-$\E[S_n/n]=\mu$, and since the covariances vanish,
-$\operatorname{Var}(S_n)=\sum_k\operatorname{Var}(X_k)\le nC$, so
-$\operatorname{Var}(S_n/n)\le C/n$. Chebyshev's inequality gives the
-second bound.
+$\E[S_n/n]=\mu$, so the left side of the first bound is
+$\operatorname{Var}(S_n/n)=\operatorname{Var}(S_n)/n^2$. Expanding the
+square, $\operatorname{Var}(S_n)=\sum_k\operatorname{Var}(X_k)+
+2\sum_{j<k}\operatorname{Cov}(X_j,X_k)$, and since the covariances
+vanish, $\operatorname{Var}(S_n)\le nC$, so $\operatorname{Var}(S_n/n)\le
+C/n$. Chebyshev's inequality (\cref{expectation:prop:chebyshev}) applied
+to $S_n/n$ gives the second bound.
 \end{proof}
 
 The bound shows the scale of the error: the standard deviation of the
@@ -129,13 +132,16 @@ $\frac1n\sum_{k\le n}x_k\to0$.
 
 \begin{proof}
 Let $r_k=\sum_{j>k}x_j/j$, so $r_k\to0$ and $x_k=k(r_{k-1}-r_k)$. Summing
-by parts,
+by parts, writing $\sum_{k=1}^nkr_{k-1}=\sum_{k=0}^{n-1}(k+1)r_k$,
 \[
-  \sum_{k=1}^{n}x_k=\sum_{k=1}^{n}kr_{k-1}-\sum_{k=1}^{n}kr_k
+  \sum_{k=1}^{n}x_k=\sum_{k=0}^{n-1}(k+1)r_k-\sum_{k=1}^{n}kr_k
   =\sum_{k=0}^{n-1}r_k-nr_n ,
 \]
-so $\frac1n\sum_{k\le n}x_k=\frac1n\sum_{k=0}^{n-1}r_k-r_n\to0$, since the
-averages of a sequence tending to $0$ tend to $0$.
+so $\frac1n\sum_{k\le n}x_k=\frac1n\sum_{k=0}^{n-1}r_k-r_n$. Here
+$r_n\to0$, and the averages of a sequence tending to $0$ tend to $0$:
+given $\eps>0$, take $K$ with $|r_k|<\eps$ for $k\ge K$; then for $n>K$,
+$\bigl|\frac1n\sum_{k=0}^{n-1}r_k\bigr|\le\frac1n\sum_{k<K}|r_k|+\eps$,
+which is $<2\eps$ for $n$ large.
 \end{proof}
 
 \begin{theorem}[Kolmogorov's strong law of large numbers]
@@ -147,14 +153,19 @@ $\frac{S_n}n\to\mu$ almost surely (and in $L^1$).
 \begin{proof}
 \emph{Truncation.} Let $Y_k=X_k\ind_{\{|X_k|\le k\}}$. By the layer-cake
 formula (\cref{products:thm:area}),
+and since $\Prob(|X_1|>k)\le\Prob(|X_1|>t)$ for $t\in[k-1,k]$,
 \[
   \sum_{k\ge1}\Prob(X_k\ne Y_k)=\sum_{k\ge1}\Prob(|X_1|>k)
-  \le\int_0^\infty\Prob(|X_1|>t)\,dt=\E|X_1|<\infty ,
+  \le\sum_{k\ge1}\int_{k-1}^k\Prob(|X_1|>t)\,dt=\E|X_1|<\infty ,
 \]
 so by the first Borel--Cantelli lemma, almost surely $X_k=Y_k$ for all
-large $k$, and it suffices to show $\frac1n\sum_{k\le n}Y_k\to\mu$ a.s.
-By dominated convergence, $\E Y_k=\E[X_1\ind_{\{|X_1|\le k\}}]\to\mu$, so
-also $\frac1n\sum_{k\le n}\E Y_k\to\mu$. It remains to show that
+$k\ge K(\omega)$. Then $\frac1n\sum_{k\le n}(X_k-Y_k)=\frac1n
+\sum_{k<K(\omega)}(X_k-Y_k)\to0$, and it suffices to show
+$\frac1n\sum_{k\le n}Y_k\to\mu$ a.s. Since $X_k$ has the law of $X_1$,
+$\E Y_k=\E[X_1\ind_{\{|X_1|\le k\}}]$, which tends to $\mu$ by dominated
+convergence (with bound $|X_1|$); so also $\frac1n\sum_{k\le n}\E Y_k\to
+\mu$ (averages of a convergent sequence, as in the proof of
+\cref{limit-theorems:lem:kronecker}). It remains to show that
 $\frac1n\sum_{k\le n}(Y_k-\E Y_k)\to0$ a.s.
 
 \emph{Variances.} For $m\ge1$, $\sum_{k\ge m}\frac1{k^2}\le\frac1{m^2}+
@@ -167,15 +178,24 @@ $\ge\max(|x|,1)$, this gives $x^2\sum_{k\ge m(x)}\frac1{k^2}\le
   =\E\Bigl[X_1^2\sum_{k\ge m(X_1)}\frac1{k^2}\Bigr]\le2\E|X_1|<\infty .
 \]
 
+The first inequality uses $\operatorname{Var}(Y_k)\le\E[Y_k^2]=
+\E[X_1^2\ind_{\{|X_1|\le k\}}]$; the equality is Tonelli, as $k\ge1$ and
+$k\ge|x|$ together mean $k\ge m(x)$.
+
 \emph{A martingale.} The variables $Z_k=(Y_k-\E Y_k)/k$ are independent
-and centred, so $M_n=\sum_{k\le n}Z_k$ is a martingale with
-$\E[M_n^2]=\sum_{k\le n}\operatorname{Var}(Y_k)/k^2$ bounded. By
-\cref{martingales:thm:l2} it converges almost surely, and Kronecker's lemma
-gives $\frac1n\sum_{k\le n}(Y_k-\E Y_k)\to0$ a.s.
+(functions of the independent $X_k$), bounded and centred, so
+$M_n=\sum_{k\le n}Z_k$ is a martingale (\cref{martingales:ex:examples}(a))
+with $\E[M_n^2]=\sum_{k\le n}\operatorname{Var}(Y_k)/k^2$
+(\cref{expectation:thm:independent}(i)), bounded by the variance bound. By
+\cref{martingales:thm:l2} it converges almost surely, that is,
+$\sum_kx_k/k$ converges for $x_k=Y_k-\E Y_k$; Kronecker's lemma gives
+$\frac1n\sum_{k\le n}(Y_k-\E Y_k)\to0$ a.s.
 
 \emph{$L^1$.} The family $\{S_n/n\}$ is uniformly integrable: it is
 bounded in $L^1$ by $\E|X_1|$, and for every event $A$ and $M>0$,
-$\E[|S_n/n|\ind_A]\le\frac1n\sum_{k\le n}\E[|X_k|\ind_A]\le M\Prob(A)+
+$\E[|S_n/n|\ind_A]\le\frac1n\sum_{k\le n}\E[|X_k|\ind_A]$, and splitting
+$A$ according to $|X_k|\le M$ or $|X_k|>M$,
+$\E[|X_k|\ind_A]\le M\Prob(A)+\E[|X_k|\ind_{\{|X_k|>M\}}]=M\Prob(A)+
 \E[|X_1|\ind_{\{|X_1|>M\}}]$, since the $X_k$ have the law of $X_1$; this
 is small uniformly in $n$ when $M$ is large and $\Prob(A)$ small
 (\cref{convergence:prop:ui}(i)). Vitali's theorem upgrades the a.s.\
@@ -248,9 +268,15 @@ $\E f(X_n+\sigma Z)=\int fp_{n,\sigma}\to\int fp_\sigma=\E f(X+\sigma Z)$.
 Now $f$ is uniformly continuous: given $\eps>0$, take $\delta$ with
 $|f(x)-f(y)|\le\eps$ for $|x-y|\le\delta$, and then $\sigma$ so small that
 $2\|f\|_\infty\Prob(\sigma|Z|>\delta)\le\eps$. For every random variable
-$W$ independent of $Z$, $|\E f(W+\sigma Z)-\E f(W)|\le2\eps$. Applying
-this to $W=X_n$ and $W=X$,
-$\limsup_n|\E f(X_n)-\E f(X)|\le4\eps$.
+$W$, splitting according to $\sigma|Z|\le\delta$ or $\sigma|Z|>\delta$,
+\[
+  |\E f(W+\sigma Z)-\E f(W)|\le\E|f(W+\sigma Z)-f(W)|
+  \le\eps+2\|f\|_\infty\Prob(\sigma|Z|>\delta)\le2\eps .
+\]
+Applying this to $W=X_n$ and $W=X$,
+$|\E f(X_n)-\E f(X)|\le4\eps+|\E f(X_n+\sigma Z)-\E f(X+\sigma Z)|$, and
+the last term tends to $0$; so $\limsup_n|\E f(X_n)-\E f(X)|\le4\eps$. As
+$\eps$ is arbitrary, $\E f(X_n)\to\E f(X)$.
 
 \emph{Step 2: bounded continuous $f$.} Given $\eps$, take $K$ with
 $\Prob(|X|>K)<\eps$ and a continuous $h$ with $0\le h\le1$, $h=1$ on
@@ -259,8 +285,10 @@ $\E h(X_n)\to\E h(X)\ge1-\eps$, so $\E[1-h(X_n)]\le2\eps$ for $n$ large:
 no mass escapes to infinity. By Step 1 applied to $fh$,
 $\E[(fh)(X_n)]\to\E[(fh)(X)]$, and
 $|\E f(X_n)-\E[(fh)(X_n)]|\le\|f\|_\infty\E[1-h(X_n)]\le2\eps\|f\|_\infty$,
-and similarly for $X$ with $\eps$. Hence
-$\limsup_n|\E f(X_n)-\E f(X)|\le3\eps\|f\|_\infty$.
+and similarly $|\E f(X)-\E[(fh)(X)]|\le\|f\|_\infty\E[1-h(X)]\le
+\eps\|f\|_\infty$. Hence
+$\limsup_n|\E f(X_n)-\E f(X)|\le3\eps\|f\|_\infty$, and $\eps$ is
+arbitrary.
 \end{proof}
 
 The theorem assumes that the limit $\varphi_X$ is the characteristic
@@ -286,7 +314,8 @@ For real $x$, $\bigl|e^{ix}-1-ix+\frac{x^2}2\bigr|\le
 Integrating by parts, for $n\ge0$,
 $\int_0^x(x-s)^ne^{is}\,ds=\frac{x^{n+1}}{n+1}+\frac i{n+1}\int_0^x
 (x-s)^{n+1}e^{is}\,ds$; starting from $\int_0^xe^{is}\,ds=
-\frac{e^{ix}-1}i$, this gives by induction
+\frac{e^{ix}-1}i$, this gives by induction on $n$ (the remainder for
+$n$ equals $\frac{(ix)^{n+1}}{(n+1)!}$ plus the remainder for $n+1$)
 \[
   e^{ix}=\sum_{k=0}^{n}\frac{(ix)^k}{k!}+\frac{i^{n+1}}{n!}\int_0^x
   (x-s)^ne^{is}\,ds .
@@ -312,7 +341,10 @@ for every $x\in\R$.
 \begin{proof}
 Replacing $X_k$ by $(X_k-\mu)/\sigma$, we may assume $\mu=0$ and
 $\sigma=1$. Let $\varphi$ be the characteristic function of $X_1$ and
-$T_n=S_n/\sqrt n$. By independence and \cref{expectation:prop:cf},
+$T_n=S_n/\sqrt n$. By \cref{expectation:prop:cf}(ii),
+$\varphi_{T_n}(t)=\varphi_{S_n}(t/\sqrt n)$, and by (iii), applied
+$n-1$ times (with \cref{probability-spaces:prop:grouping}), and since the
+$X_k$ have the same law, $\varphi_{S_n}=\varphi^n$; so
 $\varphi_{T_n}(t)=\varphi(t/\sqrt n)^n$.
 
 \emph{Expansion of $\varphi$.} By \cref{limit-theorems:lem:taylor} with
@@ -326,7 +358,11 @@ As $u\to0$ the integrand tends to $0$ and is dominated by $X_1^2$, so
 $\eps(u)\to0$.
 
 \emph{Products.} For complex numbers with $|a_k|,|b_k|\le1$,
-$|\prod_ka_k-\prod_kb_k|\le\sum_k|a_k-b_k|$ (change one factor at a time).
+$|\prod_{k\le n}a_k-\prod_{k\le n}b_k|\le\sum_{k\le n}|a_k-b_k|$: change
+one factor at a time,
+$\prod_ka_k-\prod_kb_k=\sum_{k\le n}a_1\cdots a_{k-1}(a_k-b_k)
+b_{k+1}\cdots b_n$, and each product of the other factors has modulus at
+most $1$.
 For fixed $t$ and $n\ge t^2/2$, $|1-\frac{t^2}{2n}|\le1$, so
 \[
   \Bigl|\varphi\Bigl(\frac t{\sqrt n}\Bigr)^n-\Bigl(1-\frac{t^2}{2n}
