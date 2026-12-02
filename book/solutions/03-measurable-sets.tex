@@ -103,8 +103,9 @@ $\cl U=[0,1]$ and $\interior U=U$, so $m(\partial U)=1-m(U)\ge\frac13$.
 
 % ---------------------------------------------------------------------
 \solution{measurable-sets:exr:steinhaus}
-\emph{(a)} Replacing $E$ by $E\cap[-n,n]$ for a suitable $n$, we may assume
-$0<m(E)<\infty$. By outer regularity there is an open $U\supset E$ with
+\emph{(a)} The sets $E\cap[-n,n]$ increase to $E$, so by continuity from
+below $m(E\cap[-n,n])>0$ for some $n$; replacing $E$ by $E\cap[-n,n]$
+(which does not enlarge $E-E$), we may assume $0<m(E)<\infty$. By outer regularity there is an open $U\supset E$ with
 $m(U)<\frac43m(E)$. By Lemma~\ref*{book-outer-measure:lem:open-dyadic},
 $U$ is the union of almost disjoint closed intervals $Q_k$ with
 $\sum_k\vol{Q_k}=m(U)$. If $m(E\cap Q_k)\le\frac34\vol{Q_k}$ for every
@@ -116,8 +117,8 @@ a contradiction. So some interval $I=Q_k$ has
 $m(E\cap I)>\frac34\vol I$.
 
 \emph{(b)} Let $E_I=E\cap I$ and let $|t|<\frac12\vol I$. Both $E_I$ and
-$E_I+t$ lie in $I\cup(I+t)$, an interval of length
-$\vol I+|t|<\frac32\vol I$. If they were disjoint, by additivity and
+$E_I+t$ lie in $I\cup(I+t)$, which, as $|t|<\vol I$, is an interval of
+length $\vol I+|t|<\frac32\vol I$. If they were disjoint, by additivity and
 translation invariance
 \[
   2m(E_I)=m(E_I)+m(E_I+t)\le m(I\cup(I+t))<\tfrac32\vol I,

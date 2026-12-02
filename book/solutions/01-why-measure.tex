@@ -50,8 +50,10 @@ Lemma~\ref*{book-why-measure:lem:refine} still $U(f,P)-L(f,P)<\eps$. By
   U(g,P)-L(g,P)<\eps+4kC\delta<2\eps,
 \]
 so $g$ is Riemann integrable. Moreover
-$\int_a^bg\le U(g,P)\le U(f,P)+2kC\delta<\int_a^bf+\eps+\eps$ and, in the
-same way, $\int_a^bg>\int_a^bf-2\eps$. As $\eps$ is arbitrary,
+$\int_a^bg\le U(g,P)\le U(f,P)+2kC\delta<\int_a^bf+\eps+\eps$, where
+$U(f,P)<L(f,P)+\eps\le\int_a^bf+\eps$; in the same way, using
+$L(g,P)\ge L(f,P)-2kC\delta$ and $L(f,P)>U(f,P)-\eps\ge\int_a^bf-\eps$,
+$\int_a^bg>\int_a^bf-2\eps$. As $\eps$ is arbitrary,
 $\int_a^bg=\int_a^bf$.
 
 % ---------------------------------------------------------------------
@@ -147,9 +149,11 @@ integrable on $[c,c']$.
         is the concatenation of a partition $P_1$ of $[a,c]$ and a
         partition $P_2$ of $[c,c']$, and $L(g,P)=L(g,P_1)+L(g,P_2)$; every
         partition can be refined to contain $c$, which only increases the
-        lower sum (Lemma~\ref*{book-why-measure:lem:refine}). Hence the lower
-        integral over $[a,c']$ is the sum of the lower integrals over
-        $[a,c]$ and $[c,c']$, and likewise for upper integrals. If $g$ is
+        lower sum (Lemma~\ref*{book-why-measure:lem:refine}). So the lower
+        integral over $[a,c']$ is the supremum of $L(g,P_1)+L(g,P_2)$ over
+        independent choices of $P_1$ and $P_2$, which is the sum of the
+        lower integrals over $[a,c]$ and $[c,c']$; likewise for upper
+        integrals. If $g$ is
         integrable on $[a,c']$ and on $[a,c]$, subtracting shows that the
         lower and upper integrals over $[c,c']$ are equal, so $g$ is
         integrable on $[c,c']$ and
