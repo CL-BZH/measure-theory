@@ -1,0 +1,372 @@
+% Reading guide, Capinski & Kopp, Chapter 8
+\chapter{Limit theorems}
+\label{ck:ch8}
+
+\section{Where it is in the book}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}
+    >{\raggedright\arraybackslash}p{0.44\textwidth}
+    >{\raggedright\arraybackslash}X@{}}
+\toprule
+Capi\'nski \& Kopp & The book \\
+\midrule
+8.1 Modes of convergence (Definition~8.1, Theorem~8.1,
+  Example~8.1) &
+  Definition~\bookref{convergence:def:modes},
+  Theorem~\bookref{convergence:thm:implications},
+  Example~\bookref{convergence:ex:bumps} \\
+8.2 Independent sequences (Definition~8.2) &
+  Definition~\bookref{probability-spaces:def:independence} \\
+8.2.1 Convergence in probability (Lemma~8.2, Theorem~8.3,
+  Proposition~8.4), Chebyshev (Theorem~8.5, Corollary~8.7) &
+  Theorem~\bookref{convergence:thm:implications},
+  Proposition~\bookref{expectation:prop:chebyshev} \\
+8.2.2 Weak laws (Theorems~8.8, 8.10, 8.12), Bernstein polynomials
+  (Theorem~8.9), Monte Carlo, $E(Y^p)=\int py^{p-1}P(Y>y)\,dy$
+  (Lemma~8.11) &
+  Theorem~\bookref{limit-theorems:thm:weak},
+  Exercise~\bookref{limit-theorems:exr:bernstein},
+  Theorem~\bookref{products:thm:area} \\
+8.2.3 Borel--Cantelli (Theorems~8.14, 8.16), a.s.\ convergent
+  subsequence (Theorem~8.15), the case $E|X_1|=\infty$
+  (Theorem~8.17) &
+  Theorem~\bookref{probability-spaces:thm:borel-cantelli},
+  Theorem~\bookref{convergence:thm:riesz},
+  Exercise~\bookref{limit-theorems:exr:converse} \\
+8.2.4 Strong laws (Theorems~8.18, 8.20, 8.21), Kolmogorov's inequality
+  (Theorem~8.19) &
+  Theorem~\bookref{limit-theorems:thm:strong},
+  Lemma~\bookref{limit-theorems:lem:kronecker},
+  Theorems~\bookref{martingales:thm:maximal}, \bookref{martingales:thm:l2} \\
+8.2.5 Weak convergence (Definition~8.4, Theorem~8.22), Skorokhod
+  (8.23), Helly (8.25), Prokhorov (8.26) &
+  Definition~\bookref{limit-theorems:def:distribution},
+  Proposition~\bookref{limit-theorems:prop:cdf},
+  Exercise~\bookref{limit-theorems:exr:modes} \\
+8.2.6 Tail bound (Lemma~8.28), L\'evy (Theorem~8.29),
+  Lindeberg--Feller (Theorem~8.30), de Moivre--Laplace
+  (Corollary~8.31) &
+  Theorems~\bookref{limit-theorems:thm:levy},
+  \bookref{limit-theorems:thm:clt},
+  Example~\bookref{limit-theorems:ex:coins} \\
+8.2.7 From binomial to Black--Scholes prices &
+  not in the book \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What Capi\'nski \& Kopp do differently}
+
+\paragraph{Weak convergence through distribution functions.}
+Definition~8.4 defines weak convergence by convergence of distribution
+functions at continuity points. The book defines convergence in
+distribution by $E f(X_n)\to E f(X)$ for bounded continuous $f$
+(Definition~\bookref{limit-theorems:def:distribution}) and proves the
+equivalence (Proposition~\bookref{limit-theorems:prop:cdf}). Capi\'nski
+\& Kopp pass between the two with the Skorokhod representation
+(Theorem~8.23), which turns weak convergence into a.s.\ convergence on
+$[0,1]$.
+
+\paragraph{L\'evy's theorem in full.} With Helly's selection theorem,
+Prokhorov's theorem and the tail bound of Lemma~8.28, Capi\'nski \& Kopp
+prove the full L\'evy continuity theorem: if $\varphi_n\to\varphi$ and
+$\varphi$ is continuous at $0$, then $\varphi$ is a characteristic
+function. The book proves the version in which the limit is assumed to be
+a characteristic function (Theorem~\bookref{limit-theorems:thm:levy}).
+
+\paragraph{Lindeberg--Feller.} The central limit theorem is proved for
+independent, not necessarily identically distributed, variables under the
+Lindeberg condition (8.4). The book proves the i.i.d.\ case
+(Theorem~\bookref{limit-theorems:thm:clt}). (Despite the name,
+Theorem~8.30 is only Lindeberg's sufficiency half; Feller's converse is
+not stated.)
+
+\paragraph{Strong laws without martingales.} Capi\'nski \& Kopp prove the
+strong law three times: with fourth moments (Theorem~8.18), with
+$\sum\operatorname{Var}(X_n)/n^2<\infty$ through Kolmogorov's inequality
+and dyadic blocks (Theorems~8.19--8.20), and for i.i.d.\ integrable
+variables by truncation (Theorem~8.21). The book proves the last one
+directly, with an $L^2$ martingale and Kronecker's lemma
+(Theorem~\bookref{limit-theorems:thm:strong}); Kolmogorov's inequality is
+the special case of Doob's maximal inequality
+(Theorem~\bookref{martingales:thm:maximal}) applied to the submartingale
+$S_k^2$.
+
+\paragraph{A weak law without a first moment.} Theorem~8.10 gives
+$\frac{S_n}n-m_n\to0$ in probability under $aP(|X_1|>a)\to0$, which can
+hold with $E|X_1|=\infty$. The book's weak law
+(Theorem~\bookref{limit-theorems:thm:weak}) is the $L^2$ one, for
+uncorrelated variables.
+
+\section{Points to watch}
+
+\begin{pitfall}[Exercise 8.7: Borel--Cantelli is not enough]
+Exercise~8.7 asks to show with the Borel--Cantelli lemmas that a symmetric
+random walk returns to $0$ infinitely often with probability $1$ in
+dimensions $1$ and $2$. The first lemma does settle $d\ge3$. But the
+second lemma needs independent events, and the events $\{S_{2n}=0\}$ are
+not independent. For $d=1$, $P(S_2=0)=\frac12$ and $P(S_4=0)=\frac38$, but
+$P(S_2=0,S_4=0)=\frac14\ne\frac3{16}$. The solution in Chapter~9 asserts
+independence. A correct argument uses the independence of the walk's
+future increments from its past (solution below).
+\end{pitfall}
+
+\begin{pitfall}[Theorem 8.32 needs a Lindeberg condition]
+Theorem~8.32 states that for a triangular array the convergence of the
+mean and variance of $\lambda_n=\sum_i\xi_n(i)$ gives a Gaussian limit.
+That is false in general: if $\xi_n(1),\dots,\xi_n(n)$ are independent
+Bernoulli with parameter $\frac1n$, then $E\lambda_n=1$ and
+$\operatorname{Var}\lambda_n=1-\frac1n\to1$, but $\lambda_n$ converges to
+a Poisson law. A Lindeberg condition for the array is needed. In the
+application it holds trivially, because
+$|\xi_n(i)-E\xi_n(i)|=\sigma\sqrt{T/n}$ is uniformly small. Also, passing
+from weak convergence of $\ln S_n(T)$ to $E g(\ln S_n(T))\to
+E g(\ln S(T))$ for bounded continuous $g$ is not covered by
+Definition~8.4. It follows from Skorokhod's theorem and dominated
+convergence, as in the proof of Theorem~8.24.
+\end{pitfall}
+
+\begin{pitfall}[Helly and Prokhorov: mass can escape at both ends]
+The limit $F$ in Helly's theorem need not satisfy $F(-\infty)=0$: for
+$F_n=\ind_{[-n,\infty)}$ the limit is $F\equiv1$. So $F$ is not in general
+$x\mapsto\mu((-\infty,x])$ for a measure $\mu$, as Theorem~8.25 says.
+Accordingly, the proof of Prokhorov's theorem must check $F(-\infty)=0$
+as well as $F(+\infty)=1$; tightness gives both, by the same argument at
+$-M$. Similarly, in the proof of Theorem~8.27 the sub-subsequential limit
+$H$ must be shown to be a probability distribution function (by tightness)
+before Theorem~8.24 can be applied to it.
+\end{pitfall}
+
+\begin{pitfall}[Hypotheses missing or too strong]
+\begin{itemize}
+  \item Theorem~8.21 assumes ``$E(X_1)=m<\infty$''; the hypothesis is
+        $E|X_1|<\infty$, and the proof uses it.
+  \item Example~8.5 applies the weak law of Theorem~8.8, which needs
+        finite variances, to $f(X_k)$ with $f$ only integrable. The
+        conclusion is right, by Theorem~8.12.
+  \item Example~8.4: Chebyshev gives
+        $P(|M_n-m(F)|\ge\eps)\le\frac{m(F)(1-m(F))}{n\eps^2}$, not
+        $\frac{m(F)}{n\eps}$.
+  \item The Taylor formula $\log(1+z)=z+\theta_1|z|^2$ with
+        $|\theta_1|\le1$, used in the proof of Theorem~8.30, holds for
+        $|z|\le\frac12$, not for all $z$. The proof is fine because
+        $\max_k|\gamma_{nk}|$ is small for large $n$ and small $\eps$.
+        The remark that $\sum_k\beta_{nk}/c_n^2$ increases in $n$ is
+        unfounded, and not needed.
+  \item Theorem~8.1 lists ``the only valid implications''. There is
+        another, partial, one: $L^p$
+        convergence implies a.e.\ convergence of a subsequence (Theorem~8.15
+        with Remark~8.2; Theorem~\bookref{convergence:thm:riesz}).
+\end{itemize}
+\end{pitfall}
+
+\begin{pitfall}[Smaller points]
+\begin{itemize}
+  \item Lemma~8.2 writes $\bigcap_{\eps>0}$, an uncountable intersection;
+        restrict to $\eps=\frac1k$ to stay inside the $\sigma$-field (as
+        the proof of Proposition~8.13(ii) does).
+  \item Lemma~8.11 does not need $Y\in L^p$: by Tonelli the identity holds
+        with both sides possibly infinite, and it is used that way in
+        Theorem~8.17. In the proof of Theorem~8.10,
+        $P(|X_1(n)|>y)\le P(|X_1|>y)$, not ``$=$''.
+  \item Proof of Theorem~8.20: $\operatorname{Var}(X_k)$ appears in
+        $\operatorname{Var}(S_{2^m})$ when $2^m\ge k$, not $2^m>k$; the
+        bound $a_k\le\frac43k^{-2}$ is unaffected. Proof of
+        Theorem~8.18: the terms $X_i^3X_j$ ($i\ne j$) are missing from the
+        expansion of $S_n^4$; they too have expectation $0$.
+  \item Proposition~8.13(iv), $P(A_n\text{ ev.})\le P(A_n\text{ i.o.})$,
+        is just $\liminf A_n\subset\limsup A_n$. The proof proves more,
+        $P(\liminf A_n)\le\liminf P(A_n)\le\limsup P(A_n)\le
+        P(\limsup A_n)$, but ends with an equality that should be
+        ``$\le$''.
+  \item Exercise~8.5: Chebyshev gives no information here (see the
+        solution), and the bound $0.29$ in Chapter~9 is wrong.
+\end{itemize}
+\end{pitfall}
+
+\section{Exercises}
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{8.1}{Four modes}
+Decide whether $f_n\to0$ in $L^p$, uniformly, pointwise, a.e.:
+(a) $f_n=\ind_{[n,n+\frac1n]}$; (b)
+$f_n=n\ind_{[0,\frac1n]}-n\ind_{[-\frac1n,0]}$.
+\end{ckexercise}
+\solutionhead
+(a) In $L^p$: yes, $\|f_n\|_p=n^{-1/p}\to0$ for every $p\ge1$. Uniformly:
+no, $\sup f_n=1$. Pointwise, hence a.e.: yes, for fixed $x$,
+$f_n(x)=0$ once $n>x$.
+
+(b) Pointwise and a.e.: yes. At $x=0$ both indicators are $1$ and
+$f_n(0)=n-n=0$; at $x\ne0$, $f_n(x)=0$ once $\frac1n<|x|$. In $L^p$
+($p\ge1$): no, $\|f_n\|_p^p=2n^{p-1}\ge2$. Uniformly: no, $\sup f_n=n$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{8.2}{Which converge in probability?}
+Which of the sequences in the proof of Theorem~8.1 (on $[0,1]$)
+converge in probability?
+\end{ckexercise}
+\solutionhead
+All three converge to $0$ in probability. For $\ind_{(0,1/n)}$ and
+$n\ind_{(0,1/n]}$, $P(|X_n|>\eps)\le\frac1n$. For the moving indicators
+$g_n$, $P(g_n>\eps)$ is the length of the $n$-th interval, which is
+$2^{-k}$ in the $k$-th sweep, and tends to $0$. (The last two show that
+convergence in probability implies neither $L^1$ convergence nor a.e.\
+convergence.)
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{8.3}{Not converging to 0 in probability}
+Find a sequence of random variables on $[0,1]$ that does not converge to
+$0$ in probability.
+\end{ckexercise}
+\solutionhead
+$X_n\equiv1$: $P(|X_n|>\frac12)=1$. (It converges to $1$.) For a sequence
+that converges in probability to nothing at all: $X_n=\ind_{[0,1/2]}$ for
+even $n$ and $\ind_{(1/2,1]}$ for odd $n$; consecutive terms satisfy
+$P(|X_{n+1}-X_n|=1)=1$, which is impossible for a sequence converging in
+probability.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{8.4}{Chebyshev for 100 coin tosses}
+Find a lower bound for the probability that the proportion of heads in
+100 tosses differs from $\frac12$ by less than $0.1$.
+\end{ckexercise}
+\solutionhead
+With $X_k\in\{0,1\}$ the indicators of heads, $E\frac{S_{100}}{100}=
+\frac12$ and $\operatorname{Var}\frac{S_{100}}{100}=\frac{1}{100}\cdot
+\frac14=\frac1{400}$. By Chebyshev,
+$P\bigl(|\frac{S_{100}}{100}-\frac12|\ge0.1\bigr)\le
+\frac{1/400}{0.01}=\frac14$, so the probability is at least $\frac34$.
+(The true value, $P(41\le S_{100}\le59)$, is about $0.94$.)
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{8.5}{Chebyshev for 1000 throws of a die}
+Find a lower bound for the probability that the average of 1000 throws of
+a die differs from $3.5$ by less than $0.01$.
+\end{ckexercise}
+\solutionhead
+One throw has variance $\frac{91}6-\frac{49}4=\frac{35}{12}\approx2.92$,
+so the average $A$ has variance $\frac{35}{12000}$. Chebyshev gives
+\[
+  P(|A-3.5|\ge0.01)\le\frac{35/12000}{10^{-4}}=\frac{175}6\approx29.2,
+\]
+which is useless: Chebyshev yields only the trivial lower bound $0$. The
+deviation $0.01$ is a fifth of the standard deviation $0.054$ of $A$, and
+the probability is in fact small: the central limit theorem gives about
+$2\Phi(0.185)-1\approx0.15$ (the exact value is $0.14$). With $0.1$ in
+place of $0.01$, Chebyshev gives $1-\frac{35/12000}{0.01}\approx0.71$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{8.6}{Upper limit of moving intervals}
+Find $\limsup A_n$ for $A_1=[0,1]$, $A_2=[0,\frac12]$,
+$A_3=[\frac12,1]$, $A_4=[0,\frac14]$, $A_5=[\frac14,\frac12]$, \dots
+\end{ckexercise}
+\solutionhead
+Every sweep of dyadic intervals of length $2^{-k}$ covers $[0,1]$, so
+each $x$ lies in some $A_m$ with $m\ge n$, for every $n$:
+$\limsup A_n=[0,1]$. (And $\liminf A_n=\varnothing$: every $x$ is missed
+by some interval of each sweep with $k\ge2$. Here $\sum P(A_n)=\infty$
+although the events are not independent.)
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{8.7}{Recurrence of random walks}
+Let $S_n$ be a symmetric random walk on $\Z^d$. Using Stirling's formula
+$n!\sim(\frac ne)^n\sqrt{2\pi n}$, show that $P(S_n=0\text{ i.o.})$ is $1$
+for $d=1,2$ and $0$ for $d\ge3$.
+\end{ckexercise}
+\solutionhead
+We take the walk whose steps $X_k$ are independent and uniform on
+$\{-1,1\}^d$, so that the coordinates are independent one-dimensional
+walks. (For $d=2$ this is the nearest-neighbour walk rotated by
+$45^\circ$: $(x,y)\mapsto(x+y,x-y)$ maps one to the other. For the
+nearest-neighbour walk in $d\ge3$ the same estimate
+$P(S_{2n}=0)\le Cn^{-d/2}$ holds, by conditioning on the number of steps
+taken in each direction; we do not give the details.)
+
+\emph{Return probabilities.} The walk can be at $0$ only at even times.
+In one dimension, by Stirling,
+\[
+  u_n=P(S_{2n}=0)=\binom{2n}n4^{-n}
+  \sim\frac{\sqrt{4\pi n}\,(2n/e)^{2n}}{2\pi n\,(n/e)^{2n}\,4^n}
+  =\frac1{\sqrt{\pi n}},
+\]
+and in $d$ dimensions $P(S_{2n}=0)=u_n^d\sim(\pi n)^{-d/2}$. So
+$\sum_nP(S_{2n}=0)$ converges for $d\ge3$ and diverges for $d=1,2$.
+
+\emph{$d\ge3$.} By the first Borel--Cantelli lemma
+(Theorem~8.14), $P(S_{2n}=0\text{ i.o.})=0$.
+
+\emph{$d=1,2$.} The events $\{S_{2n}=0\}$ are not independent (see the
+points to watch), so Theorem~8.16 does not apply. Let
+$r=P(S_n=0\text{ for some }n\ge1)$ and let $T_k$ be the time of the
+$k$-th return to $0$ ($T_k=\infty$ if there are fewer than $k$). For
+each $m$, the event $\{T_k=m\}$ is in $\sigma(X_1,\dots,X_m)$, and on it
+$T_{k+1}<\infty$ exactly when the walk $X_{m+1}+\dots+X_{m+j}$, $j\ge1$,
+returns to $0$. That event depends only on $(X_{m+1},X_{m+2},\dots)$,
+which is independent of $\sigma(X_1,\dots,X_m)$
+(Proposition~\bookref{probability-spaces:prop:grouping}) and has the same
+law as $(X_1,X_2,\dots)$, so its probability is $r$. Summing over $m$,
+\[
+  P(T_{k+1}<\infty)=\sum_mP(T_k=m)\,r=r\,P(T_k<\infty),\qquad
+  P(T_k<\infty)=r^k .
+\]
+The number of returns $N=\sum_n\ind_{\{S_{2n}=0\}}$ therefore has
+$E(N)=\sum_{k\ge1}P(N\ge k)=\sum_kr^k$, while also
+$E(N)=\sum_nP(S_{2n}=0)=\infty$. Hence $r=1$, every $T_k$ is finite
+almost surely, and $P(S_n=0\text{ i.o.})=P\bigl(\bigcap_k\{T_k<\infty\}
+\bigr)=1$. (The same identity shows $r<1$ for $d\ge3$.)
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{8.8}{1000 tosses}
+Use the central limit theorem to estimate the probability that the
+number of heads in 1000 tosses differs from 500 by less than $2\%$.
+\end{ckexercise}
+\solutionhead
+$2\%$ of $500$ is $10$. $S=S_{1000}$ has mean $500$ and standard deviation
+$\sqrt{250}\approx15.81$, so
+\[
+  P(|S-500|<10)\approx P\Bigl(|Z|<\frac{10}{15.81}\Bigr)=2\Phi(0.632)-1
+  \approx0.47 .
+\]
+Since $S$ is integer-valued, the event is $|S-500|\le9$, and the
+continuity correction ($9.5$ in place of $10$) gives $0.452$, which
+agrees with the exact binomial value $0.452$ to three places.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{8.9}{How many tosses?}
+How many tosses are needed for the proportion of heads to differ from
+$0.5$ by less than $1\%$ with probability at least $0.99$?
+\end{ckexercise}
+\solutionhead
+Reading $1\%$ as $1\%$ of $0.5$, that is $0.005$ (as Chapter~9 does): we
+need $P\bigl(|\frac{S_n}n-\frac12|<0.005\bigr)\approx
+P(|Z|<0.005\cdot2\sqrt n)\ge0.99$, that is $0.01\sqrt n\ge
+z_{0.995}=2.5758$, so $n\ge66\,349$ (Chapter~9's $66\,615$ comes from
+rounding $z$ up to $2.581$). Reading it as an absolute $0.01$:
+$0.02\sqrt n\ge2.5758$, $n\ge16\,588$. For comparison, Chebyshev would
+require $\frac1{4n\eps^2}\le0.01$, that is $n\ge10^6$ for $\eps=0.005$:
+the central limit theorem is much sharper, at the cost of being an
+approximation.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{8.10}{The drift of the binomial approximation}
+With $D_n=e^{rT/n}\frac2{1+e^{2\sigma\sqrt{T/n}}}$ and
+$U_n=D_ne^{2\sigma\sqrt{T/n}}$, show that
+$a_n=\frac n2(\ln U_n+\ln D_n)\to(r-\frac12\sigma^2)T$.
+\end{ckexercise}
+\solutionhead
+Let $s=\sigma\sqrt{T/n}$, so $ns^2=\sigma^2T$. Then
+$\frac12(\ln U_n+\ln D_n)=\ln D_n+s$ and
+\[
+  \ln(1+e^{2s})=\ln\bigl(e^s(e^{-s}+e^s)\bigr)=s+\ln2+\ln\cosh s
+  =s+\ln2+\tfrac12s^2+O(s^4),
+\]
+since $\cosh s=1+\frac12s^2+O(s^4)$ and $\ln(1+x)=x+O(x^2)$. Hence
+\[
+  a_n=n(\ln D_n+s)=n\Bigl(\frac{rT}n+\ln2-\ln(1+e^{2s})+s\Bigr)
+  =rT-\tfrac12ns^2+O(ns^4)=\bigl(r-\tfrac12\sigma^2\bigr)T+O\bigl(\tfrac1n
+  \bigr).
+\]
+(With the same notation the variance is exactly right:
+$n\operatorname{Var}(\ln\eta_n(1))=n\cdot\frac14(2s)^2=\sigma^2T$.)
