@@ -138,13 +138,22 @@ $\Prob(Y>Y')=0$. Symmetrically $\Prob(Y'>Y)=0$.
 
 \emph{Existence.} On the measurable space $(\Omega,\mathcal G)$, consider
 the restriction $\Prob|_{\mathcal G}$ of $\Prob$ and
-$\nu(G)=\E[X\ind_G]$ for $G\in\mathcal G$. By dominated convergence $\nu$
-is countably additive, so it is a signed measure, and $\nu\ll
-\Prob|_{\mathcal G}$ because $\E[X\ind_G]=0$ when $\Prob(G)=0$. By the
+$\nu(G)=\E[X\ind_G]$ for $G\in\mathcal G$. Its values are real, as
+$|\nu(G)|\le\E|X|$. If $G=\bigcup_kG_k$ disjointly, the partial sums
+$\sum_{k\le n}X\ind_{G_k}$ converge to $X\ind_G$ and are dominated by
+$|X|$, so dominated convergence gives $\nu(G)=\sum_k\nu(G_k)$: $\nu$ is a
+signed measure. It satisfies $\nu\ll\Prob|_{\mathcal G}$ because
+$\E[X\ind_G]=0$ when $\Prob(G)=0$ (\cref{integral:prop:first}(vi)). By the
 Radon--Nikodym theorem (\cref{signed-rn:cor:rn}) on $(\Omega,\mathcal G)$,
 there is a $\mathcal G$-measurable, $\Prob|_{\mathcal G}$-integrable $Y$
-with $\nu(G)=\int_GY\,d\Prob$ for $G\in\mathcal G$. This is (ii), and
-(i) holds by construction.
+with $\nu(G)=\int_GY\,d\Prob|_{\mathcal G}$ for $G\in\mathcal G$. For a
+$\mathcal G$-measurable function, the integrals with respect to
+$\Prob|_{\mathcal G}$ and $\Prob$ agree: they agree for indicators of sets
+in $\mathcal G$, hence for $\mathcal G$-measurable simple functions by
+linearity, hence for $\mathcal G$-measurable functions $\ge0$ by monotone
+convergence, and then for integrable ones by taking positive and negative
+parts. So $Y$ is $\Prob$-integrable and $\E[Y\ind_G]=\E[X\ind_G]$ for
+$G\in\mathcal G$. This is (ii), and (i) holds by construction.
 \end{proof}
 
 The subtle point is that $Y$ must be measurable for the smaller
@@ -233,9 +242,12 @@ In each case we check that the proposed right side satisfies (i) and
 linearity of $\E$.
 
 (ii) Let $Y=\E[X\mid\mathcal G]$ and $G=\{Y<0\}\in\mathcal G$. Then
-$\E[Y\ind_G]=\E[X\ind_G]\ge0$ while $Y\ind_G\le0$, so $Y\ind_G=0$ a.s.,
-that is $\Prob(Y<0)=0$. The second statement follows with (i) applied to
-$X'-X$, and the third from $-|X|\le X\le|X|$.
+$\E[-Y\ind_G]=-\E[X\ind_G]\le0$ while $-Y\ind_G\ge0$, so $-Y\ind_G=0$
+a.s.\ (\cref{integral:prop:first}(iv)); as $-Y\ind_G>0$ on $G$, this says
+$\Prob(Y<0)=\Prob(G)=0$. The second statement follows from the first
+applied to $X'-X\ge0$, with (i). The third follows from the second applied
+to $-|X|\le X\le|X|$, which gives $-\E[|X|\mid\mathcal G]\le
+\E[X\mid\mathcal G]\le\E[|X|\mid\mathcal G]$ a.s.
 
 (iii) Take $G=\Omega$ in (ii) of the definition.
 
@@ -250,7 +262,18 @@ convergence on both sides (take simple $0\le Z_n\uparrow Z$; note $Y\ge0$
 by (ii)). So $\E[ZY\ind_G]=\E[ZX\ind_G]$ for all $G\in\mathcal G$; with
 $G=\Omega$ this shows that $ZY$ is integrable when $ZX$ is, and $ZY$ is
 $\mathcal G$-measurable, so $ZY=\E[ZX\mid\mathcal G]$. For general $X$
-and $Z$, write $X=X^+-X^-$ and $Z=Z^+-Z^-$ and use linearity.
+and $Z$, write $X=X^+-X^-$ and $Z=Z^+-Z^-$. The four products
+$Z^\pm X^\pm$ are integrable, being bounded by $|ZX|$, and $X^\pm$ are
+integrable, so the case just proved gives $\E[Z^\pm X^\pm\mid\mathcal G]=
+Z^\pm\E[X^\pm\mid\mathcal G]$ for each choice of signs. By linearity (i),
+since $ZX=Z^+X^+-Z^+X^--Z^-X^++Z^-X^-$,
+\begin{align*}
+  \E[ZX\mid\mathcal G]
+  &=Z^+\E[X^+\mid\mathcal G]-Z^+\E[X^-\mid\mathcal G]
+   -Z^-\E[X^+\mid\mathcal G]+Z^-\E[X^-\mid\mathcal G]\\
+  &=(Z^+-Z^-)\bigl(\E[X^+\mid\mathcal G]-\E[X^-\mid\mathcal G]\bigr)
+  =Z\,\E[X\mid\mathcal G].
+\end{align*}
 
 (vi) Let $Y=\E[X\mid\mathcal G]$. For $H\in\mathcal H\subset\mathcal G$,
 $\E\bigl[\E[X\mid\mathcal H]\ind_H\bigr]=\E[X\ind_H]=\E[Y\ind_H]$, so
@@ -293,9 +316,11 @@ both end points. On $[a,b]$ every chord slope lies between $s(a-1,a)$ and
 $s(b,b+1)$, so $\varphi$ is Lipschitz on $[a,b]$, hence continuous. For
 each rational $q$ let $\ell_q(x)=\varphi(q)+c_q(x-q)$ be a supporting line
 (\cref{expectation:lem:support}), with $c_q\in[s(q-1,q),s(q,q+1)]$. Then
-$\ell_q\le\varphi$. Given $x$, take rationals $q\to x$; the slopes $c_q$
-stay bounded, so $\ell_q(x)=\varphi(q)+c_q(x-q)\to\varphi(x)$ by
-continuity. Hence $\sup_q\ell_q(x)=\varphi(x)$.
+$\ell_q\le\varphi$, so $\sup_q\ell_q(x)\le\varphi(x)$. Given $x$, take
+rationals $q\to x$ with $|q-x|\le1$; by monotonicity of chord slopes,
+$c_q\in[s(x-2,x-1),s(x+1,x+2)]$, so the slopes stay bounded and
+$\ell_q(x)=\varphi(q)+c_q(x-q)\to\varphi(x)$ by continuity. Hence
+$\sup_q\ell_q(x)\ge\varphi(x)$, and equality holds.
 \end{proof}
 
 \begin{theorem}[Conditional Jensen inequality]
@@ -308,13 +333,15 @@ $\|\E[X\mid\mathcal G]\|_p\le\|X\|_p$.
 
 \begin{proof}
 For each affine $\ell_n\le\varphi$ of \cref{conditional-expectation:lem:convex},
-linearity and positivity give
+$\ell_n(X)=a_nX+b_n$ is integrable, and positivity, linearity and
+$\E[b_n\mid\mathcal G]=b_n$ (rule (iv)) give
 $\E[\varphi(X)\mid\mathcal G]\ge\E[\ell_n(X)\mid\mathcal G]=
 \ell_n(\E[X\mid\mathcal G])$ outside a null set $N_n$. Outside the null
 set $\bigcup_nN_n$, take the supremum over $n$. For the second statement
 apply this to $\varphi(x)=|x|^p$ and take expectations:
 $\E\bigl[|\E[X\mid\mathcal G]|^p\bigr]\le\E\bigl[\E[|X|^p\mid\mathcal G]
-\bigr]=\E[|X|^p]$.
+\bigr]=\E[|X|^p]$, by positivity of $\E$ and rule (iii); take $p$-th
+roots.
 \end{proof}
 
 % =====================================================================
@@ -364,15 +391,21 @@ $r(x\mid y)=r(x,y)/q(y)$.
 
 \begin{proof}
 $h$ is Borel (Fubini--Tonelli: the integral of a measurable function of
-$(x,y)$ in $x$ is measurable in $y$), and $h(Y)$ is integrable by the
-computation below with $|g|$. Every $G\in\sigma(Y)$ is $\{Y\in B\}$, and
-by the transfer formula and Fubini
+$(x,y)$ in $x$ is measurable in $y$). By Tonelli,
+$\int\!\!\int|g(x)|r(x,y)\,dx\,dy=\E|g(X)|<\infty$, so
+$\int|g(x)|r(x,y)\,dx<\infty$ for almost every $y$, and on the exceptional
+null set we may set the inner integral to $0$. If $q(y)=0$, then
+$\int r(x,y)\,dx=0$, so $r(\cdot,y)=0$ a.e.\ and $\int g(x)r(x,y)\,dx=0$.
+Hence $\int g(x)r(x,y)\,dx=h(y)q(y)$ for almost every $y$, for $q(y)>0$
+by definition of $h$ and for $q(y)=0$ because both sides vanish. In
+particular $\E|h(Y)|=\int|h|q\le\int\!\!\int|g(x)|r(x,y)\,dx\,dy<\infty$.
+Every $G\in\sigma(Y)$ is $\{Y\in B\}$ for a Borel $B$, and by the transfer
+formula and Fubini
 \[
   \E[g(X)\ind_B(Y)]=\int_B\Bigl(\int g(x)r(x,y)\,dx\Bigr)dy
-  =\int_Bh(y)q(y)\,dy=\E[h(Y)\ind_B(Y)],
+  =\int_Bh(y)q(y)\,dy=\E[h(Y)\ind_B(Y)].
+\qedhere
 \]
-using that $\int g(x)r(x,y)\,dx=0$ for almost every $y$ with $q(y)=0$
-(there $r(\cdot,y)=0$ a.e.).
 \end{proof}
 
 \begin{example}[Correlated Gaussians]
