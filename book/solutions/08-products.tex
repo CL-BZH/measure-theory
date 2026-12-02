@@ -1,0 +1,174 @@
+% Solutions to the exercises of Chapter 8 (Product Measures and Fubini-Tonelli)
+\solchapter{ch:products}{Product Measures and Fubini--Tonelli}
+
+% ---------------------------------------------------------------------
+\solution{products:exr:classic}
+$f$ is continuous on $(0,1]^2$, hence Borel measurable. Fix $x\in(0,1]$.
+The function $y\mapsto f(x,y)$ is continuous on $[0,1]$ (at $y=0$ it equals
+$x^{-2}$), with antiderivative $y\mapsto\frac{y}{x^2+y^2}$; indeed
+\[
+  \frac{\partial}{\partial y}\frac{y}{x^2+y^2}
+  =\frac{(x^2+y^2)-2y^2}{(x^2+y^2)^2}=\frac{x^2-y^2}{(x^2+y^2)^2}.
+\]
+So $\int_0^1f(x,y)\,dy=\frac1{1+x^2}$, and
+\[
+  \int_0^1\Bigl(\int_0^1f(x,y)\,dy\Bigr)dx=\int_0^1\frac{dx}{1+x^2}
+  =\arctan1=\frac\pi4 .
+\]
+Since $f(y,x)=-f(x,y)$, exchanging the names of the variables gives
+$\int_0^1f(x,y)\,dx=-\frac1{1+y^2}$ and
+$\int_0^1\bigl(\int_0^1f\,dx\bigr)dy=-\frac\pi4$.
+
+If $f$ were integrable on $(0,1]^2$ (for $m^2=m\otimes m$,
+Proposition~\ref*{book-products:prop:lebesgue}), Fubini's theorem would
+make the two iterated integrals equal. They are not, so $\int|f|\,dm^2=\infty$. (Most of
+the mass of $|f|$ is near the corner $(0,0)$, where $|f|$ is of order
+$1/r^2$, which is not integrable in two dimensions.)
+
+% ---------------------------------------------------------------------
+\solution{products:exr:product-functions}
+The projections $\pi_1(x,y)=x$ and $\pi_2(x,y)=y$ are measurable for
+$\mathcal A\otimes\mathcal C$, since $\pi_1^{-1}(A)=A\times Y$ and
+$\pi_2^{-1}(C)=X\times C$ are rectangles. So $g\circ\pi_1$ and
+$h\circ\pi_2$ are measurable, and so is their product $f$. By Tonelli,
+\[
+  \int|f|\,d(\mu\otimes\nu)=\int_X|g(x)|\Bigl(\int_Y|h(y)|\,d\nu(y)\Bigr)
+  d\mu(x)=\int|g|\,d\mu\int|h|\,d\nu<\infty .
+\]
+So $f$ is integrable, and Fubini, with the same computation without
+absolute values, gives
+$\int f\,d(\mu\otimes\nu)=\int_Xg(x)\bigl(\int_Yh\,d\nu\bigr)d\mu(x)=
+\int g\,d\mu\int h\,d\nu$.
+
+% ---------------------------------------------------------------------
+\solution{products:exr:ball}
+Let $B=\{(u,z)\in\R^2\times\R:|u|^2+z^2\le1\}$, the closed unit ball,
+which is closed and hence Borel. Write $\R^3=\R^2\times\R$; by
+Proposition~\ref*{book-products:prop:lebesgue}, $m^3=m^2\otimes m$ on Borel
+sets. The horizontal section of $B$ at height $z$ is
+$B^z=\{u\in\R^2:|u|^2\le1-z^2\}$: empty for $|z|>1$, and for $|z|\le1$ the
+closed disk of radius $r=\sqrt{1-z^2}$, which is $rD$ with $D$ the closed
+unit disk. The area of $D$ is $\pi$
+(Example~\ref*{book-why-measure:ex:disk-proof}; Jordan and Lebesgue measure agree on Jordan measurable sets), so
+$m^2(B^z)=r^2\pi=\pi(1-z^2)$ by
+Exercise~\ref*{book-measurable-sets:exr:dilation} (for $r=0$ the section
+is a point, of area $0$). By (\ref*{book-products:eq:sections}),
+\[
+  m^3(B)=\int_{-1}^{1}\pi(1-z^2)\,dz=\pi\Bigl(2-\frac23\Bigr)=\frac43\pi .
+\]
+
+% ---------------------------------------------------------------------
+\solution{products:exr:layer}
+For $x$ with $f(x)<\infty$, the function $t\mapsto pt^{p-1}$ is positive
+and continuous on $(0,f(x)]$, so (as an improper integral at $0$ when
+$p<1$, Theorem~\ref*{book-riemann-lebesgue:thm:improper})
+\[
+  f(x)^p=\int_0^{f(x)}pt^{p-1}\,dt
+  =\int_0^\infty pt^{p-1}\ind_{G_f}(x,t)\,dt ,
+\]
+where $G_f=\{(x,t):0\le t<f(x)\}$ is the region of
+Theorem~\ref*{book-products:thm:area}. Where $f(x)=\infty$, both sides are
+$+\infty$. The function $(x,t)\mapsto pt^{p-1}\ind_{G_f}(x,t)$ is
+non-negative and measurable for $\mathcal A\otimes\mathcal B$ (a product
+of measurable functions; set it to $0$ at $t=0$ when $p<1$, which changes
+nothing). Integrating over $x$ and exchanging the order by Tonelli,
+\[
+  \int f^p\,d\mu=\int_0^\infty pt^{p-1}\Bigl(\int\ind_{G_f}(x,t)\,
+  d\mu(x)\Bigr)dt=\int_0^\infty pt^{p-1}\mu(\{f>t\})\,dt ,
+\]
+since the horizontal section of $G_f$ at height $t\ge0$ is $\{f>t\}$.
+
+\emph{Exponential variable.} Here $\mu=\Prob$ on the underlying
+probability space and $f=X$. With $p=1$,
+$\E[X]=\int_0^\infty e^{-t}\,dt=1$. With $p=2$,
+$\E[X^2]=\int_0^\infty2te^{-t}\,dt=2\bigl[-(t+1)e^{-t}\bigr]_0^\infty=2$,
+using $\frac{d}{dt}\bigl[-(t+1)e^{-t}\bigr]=te^{-t}$. So $X$ has mean $1$
+and variance $\E[X^2]-\E[X]^2=1$.
+
+% ---------------------------------------------------------------------
+\solution{products:exr:borel-version}
+\emph{Indicators.} If $E$ is Lebesgue measurable, by
+Theorem~\ref*{book-measurable-sets:thm:equivalent}(iv) there is a Borel
+$B\subset E$ with $E\setminus B$ null. Then $\ind_B$ is Borel and equals
+$\ind_E$ outside $E\setminus B$.
+
+\emph{Simple functions.} If $\varphi=\sum_{i=1}^{k}c_i\ind_{E_i}$, replace
+each $E_i$ by a Borel $B_i$ as above; $\psi=\sum_ic_i\ind_{B_i}$ is Borel
+and equals $\varphi$ outside the finite union of the null sets
+$E_i\setminus B_i$.
+
+\emph{Non-negative functions.} If $f\ge0$, take simple
+$0\le\varphi_n\uparrow f$
+(Theorem~\ref*{book-measurable-functions:thm:approximation}), Borel
+$\psi_n$ with $\psi_n=\varphi_n$ outside null sets $N_n$, and let
+$N=\bigcup_nN_n$, which is null. The function $g=\limsup_n\psi_n$ is
+Borel (a $\limsup$ of Borel functions), and outside $N$ it equals
+$\lim_n\varphi_n=f$.
+
+\emph{General $f$.} Apply the previous step to $f^+$ and $f^-$, giving
+Borel $g_1,g_2\ge0$ equal to $f^+$, $f^-$ outside a null set $N$. Let
+$A=\{g_1=\infty\}\cap\{g_2=\infty\}$, a Borel set disjoint from the
+complement of $N$ (since $f^+$ and $f^-$ are never both infinite), and set
+$g=g_1-g_2$ outside $A$ and $g=0$ on $A$. Then $g$ is Borel and $g=f$
+outside $N$.
+
+% ---------------------------------------------------------------------
+\solution{products:exr:convolution}
+\emph{Measurability.} The map $(x,y)\mapsto x-y$ is continuous from
+$\R^2$ to $\R$, so preimages of Borel sets under it are Borel; hence
+$(x,y)\mapsto f(x-y)$ is Borel on $\R^2$. So is $(x,y)\mapsto g(y)$, and so
+is their product $F(x,y)=f(x-y)g(y)$.
+
+\emph{Translation invariance of the integral.} For Borel $h\ge0$ and
+$y\in\R$, $\int h(x-y)\,dx=\int h(x)\,dx$. For $h=\ind_E$, the left side is
+$m(E+y)=m(E)$ (translation invariance of $m$,
+Proposition~\ref*{book-outer-measure:prop:properties}); it follows for simple
+functions by linearity and for all $h\ge0$ by monotone convergence.
+
+\emph{Integrability.} By Tonelli (on
+$\mathcal B(\R)\otimes\mathcal B(\R)=\mathcal B(\R^2)$), integrating first
+in $x$,
+\[
+  \int_{\R^2}|F|\,dm^2=\int\Bigl(\int|f(x-y)|\,dx\Bigr)|g(y)|\,dy
+  =\int|f|\int|g|<\infty .
+\]
+\emph{Convolution.} By Fubini, for almost every $x$ the section
+$y\mapsto F(x,y)$ is integrable, so $(f*g)(x)=\int F(x,y)\,dy$ is defined
+for almost every $x$, and $|(f*g)(x)|\le\int|F(x,y)|\,dy$. Integrating in
+$x$ and using Tonelli again,
+$\int|f*g|\le\int_{\R^2}|F|\,dm^2=\int|f|\int|g|$.
+
+% ---------------------------------------------------------------------
+\solution{products:exr:series}
+Let $\#$ be counting measure on $\Pow(\N)$, which is $\sigma$-finite
+($\N=\bigcup_n\{1,\dots,n\}$). Every subset of $\N\times\N$ is a countable
+union of singletons $\{(n,k)\}=\{n\}\times\{k\}$, so
+$\Pow(\N)\otimes\Pow(\N)=\Pow(\N\times\N)$, and $\#\otimes\#$ gives each
+singleton the measure $1\cdot1=1$. By countable additivity, it gives a
+finite set its number of elements and an infinite set (a countable
+disjoint union of infinitely many singletons) the measure $\infty$: it is
+counting measure on $\N\times\N$.
+
+For $x\colon\N\times\N\to[0,\infty]$, Tonelli and
+(\ref*{book-integral:eq:counting}) applied on each factor give
+\[
+  \sum_n\sum_kx_{n,k}=\int x\,d(\#\otimes\#)=\sum_k\sum_nx_{n,k}.
+\]
+For an enumeration $j\mapsto(n_j,k_j)$ of $\N\times\N$, the function $x$
+is $\sum_jx_{n_j,k_j}\ind_{\{(n_j,k_j)\}}$, so the series corollary
+(Corollary~\ref*{book-integral:cor:mct}(iii)) gives
+$\int x\,d(\#\otimes\#)=\sum_jx_{n_j,k_j}$: the sum over $\N^2$ in any
+order is the same integral.
+
+\emph{Is it circular?} Equation (\ref*{book-outer-measure:eq:tonelli-series})
+was used in Chapter~\ref*{book-ch:outer-measure} for the countable subadditivity
+of Lebesgue outer measure, and in Chapter~\ref*{book-ch:measure-spaces} for
+discrete measures. The argument above uses neither. It needs only: that
+counting measure on $\N$ is a measure (a statement about numbers of
+elements), monotone convergence and the series corollary (whose proofs use
+continuity from below, not double series), the $\pi$-$\lambda$ theorem, and
+Theorem~\ref*{book-products:thm:product}. So it is a valid, though roundabout,
+proof. The direct proof is shorter: both iterated sums equal the supremum
+of the finite sums $\sum_{n\le N,\,k\le K}x_{n,k}$, because finite sums can
+be exchanged and suprema of increasing families can be taken in either
+order.
