@@ -53,23 +53,50 @@ $\|f\|_p=\bigl(\int|f|^p\,d\mu\bigr)^{1/p}\in[0,\infty]$. The
 with $\inf\varnothing=\infty$. For $1\le p\le\infty$, $\mathcal L^p(\mu)$
 is the set of measurable $f\colon X\to\R$ with $\|f\|_p<\infty$, and
 $L^p(\mu)$ is the set of equivalence classes of $\mathcal L^p(\mu)$ for
-the relation $f\sim g$ if $f=g$ $\mu$-almost everywhere. The \emph{dual
-exponent} of $p$ is the $q\in[1,\infty]$ with $\frac1p+\frac1q=1$
+the relation $f\sim g$ if $f=g$ $\mu$-almost everywhere (an equivalence
+relation, and $\|\cdot\|_p$ is constant on its classes, by
+\cref{lp:lem:classes}). The \emph{dual exponent} of $p$ is the $q\in[1,\infty]$ with $\frac1p+\frac1q=1$
 ($q=\infty$ for $p=1$, and $q=1$ for $p=\infty$).
 \end{definition}
 
-The infimum in $\|f\|_\infty$ is attained: if $M_n\downarrow\|f\|_\infty$
-with $\mu(\{|f|>M_n\})=0$, then $\{|f|>\|f\|_\infty\}=\bigcup_n
-\{|f|>M_n\}$ is null. So $|f|\le\|f\|_\infty$ almost everywhere, and
-$\|f\|_\infty$ is the smallest such constant: the supremum of $|f|$ after
-discarding null sets. For instance $\|\ind_\Q\|_\infty=0$ on $\R$, while
-$\sup\ind_\Q=1$.
+\begin{lemma}
+\label{lp:lem:classes}
+Let $f,g$ be measurable and $1\le p\le\infty$.
+\begin{enumerate}[label=(\roman*)]
+  \item $|f|\le\|f\|_\infty$ almost everywhere, and $\|f\|_\infty$ is the
+        smallest constant with this property.
+  \item Equality almost everywhere is an equivalence relation.
+  \item If $f=g$ almost everywhere, then $\|f\|_p=\|g\|_p$; and
+        $\|f\|_p=0$ if and only if $f=0$ almost everywhere.
+\end{enumerate}
+\end{lemma}
 
-Each $\|\cdot\|_p$ is unchanged when $f$ is changed on a null set, and
-$\|f\|_p=0$ if and only if $f=0$ almost everywhere
-(\cref{integral:prop:first}(iv) applied to $|f|^p$). Hence $\|\cdot\|_p$ is
-well defined on $L^p$, and it will be a norm there
-(\cref{lp:thm:minkowski}). As is customary, we write $f\in L^p$ for a
+\begin{proof}
+(i) If $\|f\|_\infty=\infty$ there is nothing to prove. Otherwise, by
+definition of the infimum there are $M_n$ with $\mu(\{|f|>M_n\})=0$ and
+$M_n\downarrow\|f\|_\infty$ (if $M$ is admissible, so is every $M'\ge M$,
+so the $M_n$ can be taken decreasing). Then
+$\{|f|>\|f\|_\infty\}=\bigcup_n\{|f|>M_n\}$, a countable union of null
+sets, is null. If $|f|\le M$ almost everywhere, then $M$ is admissible, so
+$\|f\|_\infty\le M$.
+
+(ii) $f=f$ everywhere; the condition is symmetric; and if $f=g$ outside a
+null set $N$ and $g=h$ outside a null set $N'$, then $f=h$ outside the null
+set $N\cup N'$.
+
+(iii) For $p<\infty$, $|f|^p=|g|^p$ almost everywhere, so their integrals
+agree (\cref{integral:cor:mct}(iv)); and $\int|f|^p=0$ if and only if
+$|f|^p=0$ almost everywhere (\cref{integral:prop:first}(iv)), that is,
+$f=0$ almost everywhere. For $p=\infty$, the sets $\{|f|>M\}$ and
+$\{|g|>M\}$ differ by a subset of the null set $\{f\ne g\}$, so one is null
+exactly when the other is, and the two infima are over the same set of $M$;
+and $\|f\|_\infty=0$ means, by (i), $|f|\le0$ almost everywhere.
+\end{proof}
+
+So $\|f\|_\infty$ is the supremum of $|f|$ after discarding null sets. For
+instance $\|\ind_\Q\|_\infty=0$ on $\R$, while $\sup\ind_\Q=1$. By
+\cref{lp:lem:classes}, $\|\cdot\|_p$ is well defined on $L^p$, and it will
+be a norm there (\cref{lp:thm:minkowski}). As is customary, we write $f\in L^p$ for a
 function and mean its class, and we say ``$f=g$ in $L^p$'' for
 $f=g$ almost everywhere.
 

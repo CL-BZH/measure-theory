@@ -43,12 +43,41 @@ Let $(\Omega,\mathcal F,\Prob)$ be a probability space.
 \label{expectation:def:expectation}
 For a random variable $X\ge0$, or $X$ integrable, the \emph{expectation}
 of $X$ is $\E[X]=\int_\Omega X\,d\Prob$. We write $X\in L^p$ if
-$\E[|X|^p]<\infty$; then $\E[X^k]$ is the \emph{$k$-th moment} of $X$
-($k\le p$). For $X\in L^2$, the \emph{variance} is
-$\operatorname{Var}(X)=\E[(X-\E X)^2]=\E[X^2]-(\E X)^2$, and for
-$X,Y\in L^2$ the \emph{covariance} is
-$\operatorname{Cov}(X,Y)=\E[(X-\E X)(Y-\E Y)]$.
+$\E[|X|^p]<\infty$; then, for integers $1\le k\le p$, $\E[X^k]$ is the
+\emph{$k$-th moment} of $X$. For $X\in L^2$, the \emph{variance} is
+$\operatorname{Var}(X)=\E[(X-\E X)^2]$, and for $X,Y\in L^2$ the
+\emph{covariance} is $\operatorname{Cov}(X,Y)=\E[(X-\E X)(Y-\E Y)]$. These
+quantities are finite by \cref{expectation:lem:moments}.
 \end{definition}
+
+\begin{lemma}
+\label{expectation:lem:moments}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item If $X\in L^p$ and $1\le k\le p$, then $X^k$ is integrable.
+  \item If $X,Y\in L^2$, then $X$, $Y$, $XY$, $(X-\E X)^2$ and
+        $(X-\E X)(Y-\E Y)$ are integrable, and
+        \[
+          \operatorname{Var}(X)=\E[X^2]-(\E X)^2,\qquad
+          \operatorname{Cov}(X,Y)=\E[XY]-\E[X]\,\E[Y].
+        \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For real $x$, $|x|^k\le1+|x|^p$ (if $|x|\le1$ the left side is at most
+$1$; otherwise $|x|^k\le|x|^p$). So $\E|X^k|\le1+\E|X|^p<\infty$.
+
+(ii) By (i) with $k=1$, $X$ and $Y$ are integrable. For real $a,b$,
+$|ab|\le\frac12(a^2+b^2)$, since $(|a|-|b|)^2\ge0$; so
+$\E|XY|\le\frac12(\E X^2+\E Y^2)<\infty$. Write $c=\E X$ and $d=\E Y$. Then
+$(X-c)(Y-d)=XY-dX-cY+cd$ is a combination of integrable variables, hence
+integrable, and by linearity and $\E[1]=1$,
+\[
+  \E[(X-c)(Y-d)]=\E[XY]-d\,\E X-c\,\E Y+cd=\E[XY]-cd .
+\]
+With $Y=X$ this is the formula for the variance.
+\end{proof}
 
 Everything about integrals applies: linearity, monotonicity, monotone and
 dominated convergence, Fatou's lemma. On a probability space, $L^p\subset
@@ -360,11 +389,15 @@ $|\int f|=e^{-i\theta}\int f=\int\operatorname{Re}(e^{-i\theta}f)
 \begin{definition}[Characteristic function]
 \label{expectation:def:cf}
 The \emph{characteristic function} of a random variable $X$ is
-$\varphi_X(t)=\E[e^{itX}]=\int e^{itx}\,d\Prob_X(x)$, for $t\in\R$.
+$\varphi_X(t)=\E[e^{itX}]=\int e^{itx}\,d\Prob_X(x)$, for $t\in\R$. The
+expectation exists because the real and imaginary parts
+$\cos(tX)$ and $\sin(tX)$ are measurable and bounded by $1$; the second
+expression is the transfer formula (\cref{expectation:prop:transfer})
+applied to the bounded Borel functions $\cos(tx)$ and $\sin(tx)$.
 \end{definition}
 
-The integrand has modulus $1$, so $\varphi_X$ is always defined, and it
-depends only on the law of $X$: it is the Fourier transform of $\Prob_X$.
+So $\varphi_X$ depends only on the law of $X$: it is the Fourier transform
+of $\Prob_X$.
 
 \begin{proposition}[Properties]
 \label{expectation:prop:cf}

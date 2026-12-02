@@ -154,11 +154,27 @@ decomposition of $S_n^2$ is $S_n^2=(S_n^2-n\sigma^2)+n\sigma^2$.
 \label{martingales:def:stopping}
 A \emph{stopping time} is a random variable $\tau$ with values in
 $\{0,1,2,\dots\}\cup\{\infty\}$ such that $\{\tau\le n\}\in\mathcal F_n$
-for every $n$ (equivalently, $\{\tau=n\}\in\mathcal F_n$ for every $n$).
-The \emph{stopped process} is $X^\tau_n=X_{\tau\wedge n}$, where
-$\tau\wedge n=\min(\tau,n)$, and on $\{\tau<\infty\}$, $X_\tau$ is the
-value at time $\tau$.
+for every $n$ (equivalently, by \cref{martingales:lem:stopping},
+$\{\tau=n\}\in\mathcal F_n$ for every $n$). The \emph{stopped process} is
+$X^\tau_n=X_{\tau\wedge n}$, where $\tau\wedge n=\min(\tau,n)$, and on
+$\{\tau<\infty\}$, $X_\tau$ is the value at time $\tau$.
 \end{definition}
+
+\begin{lemma}
+\label{martingales:lem:stopping}
+For $\tau$ with values in $\{0,1,2,\dots\}\cup\{\infty\}$, $\{\tau\le
+n\}\in\mathcal F_n$ for every $n$ if and only if $\{\tau=n\}\in\mathcal F_n$
+for every $n$.
+\end{lemma}
+
+\begin{proof}
+If $\{\tau\le k\}\in\mathcal F_k$ for every $k$, then
+$\{\tau=0\}=\{\tau\le0\}$ and, for $n\ge1$,
+$\{\tau=n\}=\{\tau\le n\}\setminus\{\tau\le n-1\}$, where
+$\{\tau\le n-1\}\in\mathcal F_{n-1}\subset\mathcal F_n$. Conversely, if
+$\{\tau=k\}\in\mathcal F_k\subset\mathcal F_n$ for every $k\le n$, then
+$\{\tau\le n\}=\bigcup_{k=0}^{n}\{\tau=k\}\in\mathcal F_n$.
+\end{proof}
 
 Whether to stop at time $n$ must be decided from the information at time
 $n$, without looking into the future. The \emph{hitting time}
