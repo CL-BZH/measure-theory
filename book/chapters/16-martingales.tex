@@ -122,10 +122,14 @@ $H\cdot X$.
 \end{proposition}
 
 \begin{proof}
-$(H\cdot X)_n$ is adapted and integrable ($|H_k|\le C$). Taking out the
-known factor $H_{n+1}$,
+$(H\cdot X)_n$ is $\mathcal F_n$-measurable, as each $H_k$ ($k\le n$) is
+$\mathcal F_{k-1}$-measurable and each $X_k$ is $\mathcal F_k$-measurable,
+and integrable, as $|H_k|\le C$ gives $|(H\cdot X)_n|\le
+C\sum_{k\le n}(|X_k|+|X_{k-1}|)$. The increment $(H\cdot X)_{n+1}-
+(H\cdot X)_n=H_{n+1}(X_{n+1}-X_n)$ is integrable; taking out the known
+factor $H_{n+1}$ and using $\E[X_n\mid\mathcal F_n]=X_n$,
 $\E[(H\cdot X)_{n+1}-(H\cdot X)_n\mid\mathcal F_n]=
-H_{n+1}\bigl(\E[X_{n+1}\mid\mathcal F_n]-X_n\bigr)$, which is $0$ for a
+H_{n+1}\bigl(\E[X_{n+1}\mid\mathcal F_n]-X_n\bigr)$ a.s., which is $0$ for a
 martingale, and $\ge0$ ($\le0$) for a submartingale (supermartingale)
 when $H_{n+1}\ge0$.
 \end{proof}
@@ -138,13 +142,22 @@ submartingale if and only if $A$ is increasing.
 \end{proposition}
 
 \begin{proof}
-Necessarily $A_n-A_{n-1}=\E[X_n-X_{n-1}\mid\mathcal F_{n-1}]$, since the
-martingale part has conditional increments $0$; so define
+\emph{Uniqueness.} If $X_n=X_0+M_n+A_n$ is such a decomposition, take
+conditional expectations given $\mathcal F_{n-1}$ in
+$X_n-X_{n-1}=(M_n-M_{n-1})+(A_n-A_{n-1})$: the martingale increment has
+conditional expectation $0$, and $A_n-A_{n-1}$ is
+$\mathcal F_{n-1}$-measurable, so
+$A_n-A_{n-1}=\E[X_n-X_{n-1}\mid\mathcal F_{n-1}]$ a.s. With $A_0=0$ this
+determines $A$, and then $M=X-X_0-A$, up to null sets.
+
+\emph{Existence.} Define
 $A_n=\sum_{k\le n}\E[X_k-X_{k-1}\mid\mathcal F_{k-1}]$, which is
 predictable, and $M_n=X_n-X_0-A_n$, whose increments
 $X_n-X_{n-1}-\E[X_n-X_{n-1}\mid\mathcal F_{n-1}]$ have conditional
-expectation $0$. The increments of $A$ are $\ge0$ exactly when $X$ is a
-submartingale.
+expectation $0$; $M$ is adapted and integrable, so it is a martingale.
+Finally $A$ is increasing if and only if
+$\E[X_n-X_{n-1}\mid\mathcal F_{n-1}]=\E[X_n\mid\mathcal F_{n-1}]-X_{n-1}
+\ge0$ a.s.\ for every $n$, which is the definition of a submartingale.
 \end{proof}
 
 For the random walk of \cref{martingales:ex:examples}(a), the Doob
@@ -200,8 +213,13 @@ with $\le$.
 
 \begin{proof}
 (i) $H_k=\ind_{\{\tau\ge k\}}=1-\ind_{\{\tau\le k-1\}}$ is predictable and
-bounded, and $(H\cdot X)_n=\sum_{k\le n\wedge\tau}(X_k-X_{k-1})=
-X_{\tau\wedge n}-X_0$. Apply \cref{martingales:prop:transform}.
+bounded, as $\{\tau\le k-1\}\in\mathcal F_{k-1}$. The terms with
+$k>\tau$ vanish, so $(H\cdot X)_n=\sum_{k\le n\wedge\tau}(X_k-X_{k-1})=
+X_{\tau\wedge n}-X_0$ (telescoping). By
+\cref{martingales:prop:transform}, $H\cdot X$ is a martingale, and so is
+$X^\tau=X_0+H\cdot X$ (the constant sequence $X_0$ is a martingale, and
+sums of martingales are martingales). Martingales have constant
+expectation, so $\E[X_{\tau\wedge n}]=\E[X_0]$.
 
 (ii) If $\tau\le N$, then $X_\tau=X_{\tau\wedge N}$; use (i).
 
@@ -281,13 +299,15 @@ $\lambda>0$. Then
 \begin{proof}
 Let $A_k=\{X_0<\lambda,\dots,X_{k-1}<\lambda,X_k\ge\lambda\}\in\mathcal F_k$,
 the event that $X$ first reaches $\lambda$ at time $k$; the $A_k$, $k\le n$,
-are disjoint with union $\{X_n^*\ge\lambda\}$. Since
-$\E[X_n\mid\mathcal F_k]\ge X_k$,
+are disjoint with union $\{X_n^*\ge\lambda\}$. Since $X_k\ge\lambda$ on
+$A_k$, $\E[X_n\mid\mathcal F_k]\ge X_k$ for $k\le n$, and $A_k\in
+\mathcal F_k$,
 \[
   \lambda\Prob(A_k)\le\E[X_k\ind_{A_k}]\le\E\bigl[\E[X_n\mid\mathcal F_k]
   \ind_{A_k}\bigr]=\E[X_n\ind_{A_k}] .
 \]
-Summing over $k\le n$ gives the first inequality; the second uses
+Summing over $k\le n$ gives $\lambda\Prob(X_n^*\ge\lambda)\le
+\E[X_n\ind_{\{X_n^*\ge\lambda\}}]$, the first inequality; the second uses
 $X_n\ge0$.
 \end{proof}
 
@@ -306,11 +326,16 @@ $M$, $\E[\max_{k\le n}M_k^2]\le4\E[M_n^2]$.
 \end{theorem}
 
 \begin{proof}
-We may assume $\|X_n\|_p<\infty$; then $X_n^*\le X_0+\dots+X_n$ is in
-$L^p$ (each $X_k^p$ is integrable, since $X_k^p\le
-\E[X_n\mid\mathcal F_k]^p\le\E[X_n^p\mid\mathcal F_k]$ by conditional
-Jensen). By the layer-cake formula (\cref{products:exr:layer}),
-the maximal inequality, and Tonelli,
+We may assume $\|X_n\|_p<\infty$; then $X_n^*\le X_0+\dots+X_n$ (the
+$X_k$ are $\ge0$) is in $L^p$. Indeed each $X_k^p$ is integrable: as
+$0\le X_k\le\E[X_n\mid\mathcal F_k]$ and $x\mapsto x^p$ is increasing on
+$[0,\infty)$, $X_k^p\le\E[X_n\mid\mathcal F_k]^p\le\E[X_n^p\mid
+\mathcal F_k]$ by conditional Jensen, whose expectation is $\E[X_n^p]$.
+By the layer-cake formula (\cref{products:exr:layer}), the maximal
+inequality, and Tonelli (which gives
+$\int_0^\infty p\lambda^{p-2}\ind_{\{X_n^*\ge\lambda\}}\,d\lambda=
+\int_0^{X_n^*}p\lambda^{p-2}\,d\lambda=\frac p{p-1}(X_n^*)^{p-1}$ inside
+the expectation),
 \[
   \E[(X_n^*)^p]=\int_0^\infty p\lambda^{p-1}\Prob(X_n^*\ge\lambda)\,
   d\lambda\le\int_0^\infty p\lambda^{p-2}\E\bigl[X_n
@@ -321,8 +346,11 @@ the maximal inequality, and Tonelli,
 since the two differ for countably many $t$ at most.) By Hölder with
 exponents $p$ and $\frac p{p-1}$, the right side is at most
 $\frac p{p-1}\|X_n\|_p\,\E[(X_n^*)^p]^{(p-1)/p}$. If
-$\E[(X_n^*)^p]>0$, divide by $\E[(X_n^*)^p]^{(p-1)/p}<\infty$. For a
-martingale $M$, apply this to the submartingale $|M_n|$ with $p=2$.
+$\E[(X_n^*)^p]>0$, divide by $\E[(X_n^*)^p]^{(p-1)/p}<\infty$ to get
+$\E[(X_n^*)^p]^{1/p}\le\frac p{p-1}\|X_n\|_p$; if $\E[(X_n^*)^p]=0$ there
+is nothing to prove. For a martingale $M$, apply this to the
+non-negative submartingale $|M_n|$ (\cref{martingales:ex:examples}(e))
+with $p=2$, and note $(\max_{k\le n}|M_k|)^2=\max_{k\le n}M_k^2$.
 \end{proof}
 
 % =====================================================================
@@ -353,13 +381,17 @@ $Y_k=(X_k-a)^+$ is a non-negative submartingale
 (\cref{martingales:ex:examples}(e)), and the upcrossings of $[a,b]$ by $X$
 are the upcrossings of $[0,b-a]$ by $Y$. Let $H_k=1$ if time $k$ lies in an
 interval $(s_j,t_j]$ of an upcrossing in progress (completed or not), and
-$H_k=0$ otherwise. Whether $k$ is such a time is decided by
-$Y_0,\dots,Y_{k-1}$, so $H$ is predictable. Each completed upcrossing
-contributes $Y_{t_j}-Y_{s_j}\ge b-a$ to $(H\cdot Y)_n$, and an incomplete
+$H_k=0$ otherwise; that is, $H_k=1$ when $s_j\le k-1<t_j$ for some $j$
+(with $t_j=\infty$ if the $j$-th upcrossing is never completed). The
+times $s_j,t_j$ that are $\le k-1$ are determined by $Y_0,\dots,Y_{k-1}$,
+so $\{H_k=1\}\in\mathcal F_{k-1}$: $H$ is predictable. Each completed upcrossing
+contributes the telescoping sum $Y_{t_j}-Y_{s_j}\ge b-a$ to
+$(H\cdot Y)_n$ (as $Y_{s_j}=0$ and $Y_{t_j}\ge b-a$), and an incomplete
 last one contributes $Y_n-Y_{s_j}=Y_n\ge0$; hence
 $(H\cdot Y)_n\ge(b-a)U_n[a,b]$. On the other hand $((1-H)\cdot Y)$ is a
 submartingale by \cref{martingales:prop:transform}, with value $0$ at time
-$0$, so $\E[((1-H)\cdot Y)_n]\ge0$, and
+$0$, so $\E[((1-H)\cdot Y)_n]\ge0$. As $(H\cdot Y)_n+((1-H)\cdot Y)_n=
+Y_n-Y_0$ and $Y_0\ge0$,
 \[
   (b-a)\E[U_n]\le\E[(H\cdot Y)_n]=\E[Y_n-Y_0]-\E[((1-H)\cdot Y)_n]
   \le\E[Y_n] .
@@ -377,14 +409,20 @@ integrable random variable $X_\infty$.
 \begin{proof}
 For rationals $a<b$, $U_n[a,b]$ increases to the total number
 $U_\infty[a,b]$ of upcrossings, and by monotone convergence and the
-lemma, $(b-a)\E[U_\infty]\le\sup_n\E[(X_n-a)^+]\le\sup_n\E[X_n^+]+|a|<
-\infty$; so $U_\infty[a,b]<\infty$ almost surely. The event that $X_n$
+lemma, $(b-a)\E[U_\infty]=\lim_n(b-a)\E[U_n]\le\sup_n\E[(X_n-a)^+]\le
+\sup_n\E[X_n^+]+|a|<\infty$, using $(x-a)^+\le x^++|a|$; so
+$U_\infty[a,b]<\infty$ almost surely. The event that $X_n$
 does not converge in $[-\infty,\infty]$ is
 $\bigcup_{a<b\text{ rational}}\{\liminf X_n<a<b<\limsup X_n\}$, and each
-of these events is contained in $\{U_\infty[a,b]=\infty\}$, which is null.
+of these events is contained in $\{U_\infty[a,b]=\infty\}$, which is null:
+if $\liminf X_n<a$ and $\limsup X_n>b$, then $X_n<a$ and $X_n>b$ both
+hold for infinitely many $n$, so the greedy construction never stops and
+there are infinitely many upcrossings. A countable union of null events is
+null.
 So $X_\infty=\lim X_n$ exists in $[-\infty,\infty]$ almost surely. Since
 $\E[X_n]\ge\E[X_0]$, $\E|X_n|=2\E[X_n^+]-\E[X_n]\le2\sup_k\E[X_k^+]-
-\E[X_0]$, and by Fatou $\E|X_\infty|\le\liminf\E|X_n|<\infty$; in
+\E[X_0]$ (as $|x|=2x^+-x$), and by Fatou, since $|X_n|\to|X_\infty|$
+a.s., $\E|X_\infty|\le\liminf\E|X_n|<\infty$; in
 particular $X_\infty$ is finite almost surely.
 \end{proof}
 
@@ -394,7 +432,9 @@ A non-negative supermartingale converges almost surely.
 \end{corollary}
 
 \begin{proof}
-$-X$ is a submartingale with $(-X_n)^+=0$.
+$-X$ is a submartingale with $(-X_n)^+=0$, so
+$\sup_n\E[(-X_n)^+]=0<\infty$; by \cref{martingales:thm:convergence},
+$-X_n$, hence $X_n$, converges almost surely.
 \end{proof}
 
 \begin{figure}[ht]
@@ -447,15 +487,19 @@ where $\mathcal F_\infty=\sigma\bigl(\bigcup_n\mathcal F_n\bigr)$
 Vitali's theorem.
 
 (b)$\Rightarrow$(c). For $A\in\mathcal F_n$ and $m\ge n$,
-$\E[X_m\ind_A]=\E[X_n\ind_A]$, and $\E[X_m\ind_A]\to\E[X_\infty\ind_A]$ by
-$L^1$ convergence. So $X_n=\E[X_\infty\mid\mathcal F_n]$: take
+$\E[X_m\ind_A]=\E[\E[X_m\mid\mathcal F_n]\ind_A]=\E[X_n\ind_A]$, and
+$|\E[X_m\ind_A]-\E[X_\infty\ind_A]|\le\E|X_m-X_\infty|\to0$. So
+$\E[X_\infty\ind_A]=\E[X_n\ind_A]$, and $X_n$ is
+$\mathcal F_n$-measurable and integrable. So $X_n=\E[X_\infty\mid\mathcal F_n]$: take
 $Y=X_\infty$.
 
 (c)$\Rightarrow$(a). Let $Z=\E[Y\mid\mathcal G]$ for some
 $\sigma$-algebra $\mathcal G\subset\mathcal F$. The event
-$G=\{|Z|\ge M\}$ is in $\mathcal G$, so
-$\E[|Z|\ind_G]\le\E\bigl[\E[|Y|\mid\mathcal G]\ind_G\bigr]=\E[|Y|\ind_G]$,
-and $\Prob(G)\le\E|Z|/M\le\E|Y|/M$. Given $\eps$, the single integrable
+$G=\{|Z|\ge M\}$ is in $\mathcal G$, and $|Z|\le\E[|Y|\mid\mathcal G]$
+(\cref{conditional-expectation:thm:rules}(ii)), so
+$\E[|Z|\ind_G]\le\E\bigl[\E[|Y|\mid\mathcal G]\ind_G\bigr]=\E[|Y|\ind_G]$;
+and, by Markov's inequality and taking expectations in the same bound,
+$\Prob(G)\le\E|Z|/M\le\E|Y|/M$. Given $\eps$, the single integrable
 $Y$ has a $\delta$ with $\E[|Y|\ind_A]<\eps$ when $\Prob(A)<\delta$
 (\cref{convergence:prop:ui}); for $M>\E|Y|/\delta$ we get
 $\E[|Z|\ind_{\{|Z|\ge M\}}]<\eps$ for every $\mathcal G$. So the family of
@@ -465,9 +509,12 @@ uniformly integrable.
 \emph{Lévy.} Let $X_n=\E[Y\mid\mathcal F_n]\to X_\infty$, a.s.\ and in
 $L^1$. For $A\in\bigcup_n\mathcal F_n$, $\E[X_\infty\ind_A]=
 \lim_m\E[X_m\ind_A]=\E[Y\ind_A]$. The sets $A\in\mathcal F_\infty$ with
-$\E[X_\infty\ind_A]=\E[Y\ind_A]$ form a $\lambda$-system (by linearity
-and dominated convergence) containing the $\pi$-system
-$\bigcup_n\mathcal F_n$, hence all of $\mathcal F_\infty$. Since
+$\E[X_\infty\ind_A]=\E[Y\ind_A]$ form a $\lambda$-system: they include
+$\Omega$, proper differences by linearity, and increasing unions by
+dominated convergence (with bounds $|X_\infty|$ and $|Y|$). This
+$\lambda$-system contains $\bigcup_n\mathcal F_n$, a $\pi$-system since
+the $\mathcal F_n$ increase, hence all of $\mathcal F_\infty$ by the
+$\pi$-$\lambda$ theorem (\cref{measure-spaces:thm:pi-lambda}). Since
 $X_\infty$ is $\mathcal F_\infty$-measurable (a limit of
 $\mathcal F_\infty$-measurable variables, modified on a null set),
 $X_\infty=\E[Y\mid\mathcal F_\infty]$.
@@ -482,13 +529,22 @@ $\E[X_n^2]=\E[X_0^2]+\sum_{k=1}^{n}\E[(X_k-X_{k-1})^2]$.
 
 \begin{proof}
 For $j<k$, the increments $D_j=X_j-X_{j-1}$ and $D_k$ are orthogonal:
-$\E[D_jD_k]=\E[D_j\E[D_k\mid\mathcal F_{k-1}]]=0$ (taking out what is
-known), and similarly $X_0\perp D_k$. Expanding
-$X_n^2=(X_0+\sum_kD_k)^2$ gives the formula. So $\sum_k\E[D_k^2]<\infty$,
-and $\E[(X_m-X_n)^2]=\sum_{k=n+1}^{m}\E[D_k^2]\to0$: the sequence is
-Cauchy in $L^2$, hence converges in $L^2$ (Riesz--Fischer). It is bounded
-in $L^1$, so it converges almost surely, and the two limits agree almost
-surely (an $L^2$ limit is an a.s.\ limit along a subsequence).
+$D_jD_k$ is integrable (Hölder), $D_j$ is $\mathcal F_{k-1}$-measurable,
+and
+$\E[D_jD_k]=\E\bigl[\E[D_jD_k\mid\mathcal F_{k-1}]\bigr]=
+\E[D_j\E[D_k\mid\mathcal F_{k-1}]]=0$ (taking out what is known), and
+similarly $\E[X_0D_k]=0$. Expanding $X_n^2=(X_0+\sum_{k\le n}D_k)^2$ and
+taking expectations, the cross terms vanish, which gives the formula. So
+the partial sums of $\sum_k\E[D_k^2]$ are bounded by
+$\sup_n\E[X_n^2]$, and the series converges. For $m>n$, the same
+orthogonality gives $\E[(X_m-X_n)^2]=\E[(\sum_{k=n+1}^mD_k)^2]=
+\sum_{k=n+1}^{m}\E[D_k^2]$, which tends to $0$ as $n\to\infty$: the
+sequence is Cauchy in $L^2$, hence converges in $L^2$ (Riesz--Fischer). It
+is bounded in $L^1$, as $\E|X_n|\le(\E[X_n^2])^{1/2}$ (Hölder), so it
+converges almost surely by \cref{martingales:thm:convergence}, and the two
+limits agree almost surely: by \cref{lp:thm:riesz-fischer} a subsequence
+converges a.s.\ to the $L^2$ limit, and it also converges a.s.\ to the
+a.s.\ limit.
 \end{proof}
 
 \begin{example}[Random signs]
