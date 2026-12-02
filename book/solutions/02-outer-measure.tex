@@ -1,0 +1,170 @@
+% Solutions to the exercises of Chapter 2 (Lebesgue Outer Measure)
+\solchapter{ch:outer-measure}{Lebesgue Outer Measure}
+
+% ---------------------------------------------------------------------
+\solution{outer-measure:exr:closed-boxes}
+\emph{Closed boxes.} Let $\mout_c(E)$ be the infimum over covers by closed
+boxes. Closed boxes are boxes, so $\mout(E)\le\mout_c(E)$. Conversely, if
+$(B_k)$ is a cover of $E$ by boxes, the closures $\cl{B_k}$ are closed
+boxes with the same volumes (the closure of a product of intervals is the
+product of their closures, which have the same lengths), and they cover
+$E$; so $\mout_c(E)\le\sum_k\vol{B_k}$, and $\mout_c(E)\le\mout(E)$.
+
+\emph{Cubes.} Let $\mout_q(E)$ be the infimum over covers by cubes; again
+$\mout(E)\le\mout_q(E)$. For the converse it is enough to show that every
+box $B$ can be covered by finitely many cubes of total volume at most
+$\vol B+\eta$, for any $\eta>0$; then a cover $(B_k)$ of $E$ of cost at
+most $\mout(E)+\eps$ gives, with $\eta=\eps2^{-k}$ for $B_k$, a cover by
+countably many cubes of cost at most $\mout(E)+2\eps$.
+
+So let $B$ have sides of lengths $\ell_1,\dots,\ell_d$ and left end points
+$a_1,\dots,a_d$. Choose rational numbers $q_i\ge\ell_i$ with
+$\prod_iq_i\le\prod_i\ell_i+\eta$ (possible since the product is
+continuous in the $q_i$), and write $q_i=p_i/N$ with a common denominator
+$N$ and integers $p_i\ge0$. The closed box
+$B'=\prod_i[a_i,a_i+q_i]$ contains $B$ and is the union of the
+$p_1\cdots p_d$ closed cubes
+$\prod_i[a_i+\frac{j_i}{N},a_i+\frac{j_i+1}{N}]$, $0\le j_i<p_i$, of side
+$\frac1N$. Their total volume is $p_1\cdots p_d\,N^{-d}=\prod_iq_i\le
+\vol B+\eta$. (If some $p_i=0$, then $\vol B=0$; replace $q_i$ by a small
+positive rational, which keeps the product below $\eta$.)
+
+% ---------------------------------------------------------------------
+\solution{outer-measure:exr:dilation}
+If $B=\prod_iI_i$ is a box, then $\lambda B=\prod_i\lambda I_i$ is a box
+whose sides are $\lambda$ times longer, so
+$\vol{\lambda B}=\lambda^d\vol B$. Since $x\mapsto\lambda x$ is a bijection
+of $\R^d$, $E\subset\bigcup_kB_k$ if and only if
+$\lambda E\subset\bigcup_k\lambda B_k$. So the covers of $\lambda E$ are
+exactly the families $(\lambda B_k)$ with $(B_k)$ a cover of $E$, and their
+costs are $\lambda^d$ times the costs of the covers of $E$. Taking infima,
+$\mout(\lambda E)=\lambda^d\mout(E)$ (with $\lambda^d\cdot\infty=\infty$).
+The same argument with $x\mapsto-x$, which maps boxes to boxes of the same
+volume, gives $\mout(-E)=\mout(E)$.
+
+% ---------------------------------------------------------------------
+\solution{outer-measure:exr:interior}
+If $E$ contains a non-empty open set, it contains a point $x$ and a ball
+$\{y:|y-x|<r\}$. The closed cube $Q=\prod_i[x_i-\delta,x_i+\delta]$ with
+$\delta=r/(2\sqrt d)$ lies in $E$: its points $y$ satisfy
+$|y_i-x_i|\le\delta$ for every $i$, so $|y-x|\le\delta\sqrt d=r/2<r$.
+By monotonicity and
+Theorem~\ref*{book-outer-measure:thm:elementary},
+$\mout(E)\ge\vol Q=(2\delta)^d>0$.
+
+Hence a null set contains no non-empty open set: its interior is empty.
+The converse is false. The irrationals of $[0,1]$ have empty interior
+(every interval contains rationals), but they are not null: $[0,1]$ is the
+union of $[0,1]\setminus\Q$ and the null set $\Q\cap[0,1]$, so by
+subadditivity
+$1=\mout([0,1])\le\mout([0,1]\setminus\Q)+0$. A closed example is the fat
+Cantor set of Exercise~\ref*{book-outer-measure:exr:fat-cantor}.
+
+% ---------------------------------------------------------------------
+\solution{outer-measure:exr:graphs}
+\emph{Graph over $\R$.} The argument of
+Example~\ref*{book-outer-measure:ex:graph} works on any closed bounded
+interval $[n,n+1]$: on it $f$ is uniformly continuous, and for $\eps>0$ the
+graph of $f$ over $[n,n+1]$ is covered by boxes of total area at most
+$\eps$. So the graph over each $[n,n+1]$, $n\in\Z$, is null, and the whole
+graph, a countable union of these, is null
+(Corollary~\ref*{book-outer-measure:cor:null-union}).
+
+\emph{Lines.} A non-vertical line $\{(x,ax+b):x\in\R\}$ is the graph of
+the continuous function $x\mapsto ax+b$. A vertical line $\{c\}\times\R$
+is the countable union of the segments $\{c\}\times[n,n+1]$, boxes of
+area $0$ (Example~\ref*{book-outer-measure:ex:hyperplane}).
+
+% ---------------------------------------------------------------------
+\solution{outer-measure:exr:fat-cantor}
+\emph{(a) Lengths.} At step $k$ the $2^{k-1}$ intervals of $K_{k-1}$ each
+lose an open interval of length $4^{-k}$, so the total length removed at
+step $k$ is $2^{k-1}4^{-k}$, and after $n$ steps the total length of $K_n$
+is
+\[
+  \lambda_n=1-\sum_{k=1}^{n}2^{k-1}4^{-k}
+  =1-\frac14\sum_{k=0}^{n-1}\Bigl(\frac12\Bigr)^k
+  =1-\frac12\Bigl(1-\frac1{2^n}\Bigr)
+  =\frac12+\frac1{2^{n+1}} .
+\]
+The $2^n$ intervals of $K_n$ have equal length
+$L_n=\lambda_n/2^n=2^{-n-1}+2^{-2n-1}$ (by symmetry: each is obtained in
+the same way). Hence each interval of $K_{n-1}$ has length
+$L_{n-1}=2^{-n}+2^{-2n+1}>2^{-2n}=4^{-n}$, and the open interval of length
+$4^{-n}$ can be removed from its middle, leaving two closed intervals of
+positive length. For $n=1,2,3$: $\lambda_1=0.75$, $\lambda_2=0.625$,
+$\lambda_3=0.5625$.
+
+\emph{(b) $\mout(K)=\frac12$.} Upper bound: $K\subset K_n$, an elementary
+set, so $\mout(K)\le\mel(K_n)=\lambda_n=\frac12+2^{-n-1}$ for every $n$,
+hence $\mout(K)\le\frac12$. Lower bound: a point of $[0,1]$ not in $K$ is
+outside some $K_n$, so it lies in one of the open intervals removed at
+some step. These intervals are countably many, of total length
+$\sum_{k\ge1}2^{k-1}4^{-k}=\frac12$, and with $K$ they cover $[0,1]$. By
+subadditivity and Theorem~\ref*{book-outer-measure:thm:elementary},
+$1=\mout([0,1])\le\mout(K)+\frac12$, so $\mout(K)\ge\frac12$.
+
+\emph{(c) Closed, no interval.} $K$ is an intersection of the closed sets
+$K_n$, hence closed. If an interval $I$ lies in $K$, it lies in every
+$K_n$. Being connected, it lies in one of the finitely many disjoint closed
+intervals of $K_n$ (otherwise it would contain a point of a gap between
+two of them, which is not in $K_n$). So $\vol I\le L_n$ for every $n$, and
+$L_n\to0$ gives $\vol I=0$.
+
+So $K$ is a closed set with empty interior and positive outer measure: the
+converse of the first part of
+Exercise~\ref*{book-outer-measure:exr:interior} fails even for closed sets.
+
+% ---------------------------------------------------------------------
+\solution{outer-measure:exr:open-not-jordan}
+$U$ is the intersection of the open interval $(0,1)$ with a union of open
+intervals, hence open, and it is bounded. By subadditivity and
+Theorem~\ref*{book-outer-measure:thm:elementary},
+\[
+  \mout(U)\le\sum_{k=1}^{\infty}\vol{(r_k-4^{-k},r_k+4^{-k})}
+  =\sum_{k=1}^{\infty}2\cdot4^{-k}=2\cdot\frac{1/4}{1-1/4}=\frac23 .
+\]
+On the other hand $U\supset\Q\cap(0,1)$, which is dense in $[0,1]$, so the
+closure of $U$ is $[0,1]$, and by
+Exercise~\ref*{book-why-measure:exr:closure} (Jordan outer measure of the
+closure) $\Jout(U)=\Jout([0,1])=1$. Finally
+$\Jin(U)\le\mout(U)\le\frac23<1=\Jout(U)$
+(Corollary~\ref*{book-outer-measure:cor:jordan}), so $U$ is not Jordan
+measurable. In particular the Riemann integral cannot compute the ``length''
+of this open set, while the outer measure of an open set is always the sum
+of the volumes of its dyadic cubes
+(Lemma~\ref*{book-outer-measure:lem:open-dyadic}).
+
+% ---------------------------------------------------------------------
+\solution{outer-measure:exr:gdelta}
+If $\mout(E)=\infty$, take $G=\R^d$, which is open. Otherwise, by outer
+regularity (Proposition~\ref*{book-outer-measure:prop:outer-regular}),
+for each $n$ there is an open $U_n\supset E$ with
+$\mout(U_n)\le\mout(E)+\frac1n$. Let $G=\bigcap_nU_n$, a $G_\delta$ set
+containing $E$. By monotonicity, for every $n$,
+\[
+  \mout(E)\le\mout(G)\le\mout(U_n)\le\mout(E)+\frac1n,
+\]
+so $\mout(G)=\mout(E)$. This is used in Chapter~\ref*{book-ch:measurable-sets}:
+every set has a $G_\delta$ ``hull'' with the same outer measure.
+
+% ---------------------------------------------------------------------
+\solution{outer-measure:exr:quarter}
+\emph{$\frac14\in C$.} The sequence $a=(0,2,0,2,\dots)$ has values in
+$\{0,2\}$, and
+\[
+  \phi(a)=\sum_{k=1}^{\infty}\frac{2}{3^{2k}}
+  =2\sum_{k=1}^{\infty}\Bigl(\frac19\Bigr)^k
+  =2\cdot\frac{1/9}{1-1/9}=\frac14 .
+\]
+In the proof of Proposition~\ref*{book-outer-measure:prop:cantor} we saw
+that $\phi(a)\in C$ for every such sequence.
+
+\emph{$\frac14$ is not an end point.} The end points of the intervals of
+$C_n$ are $\sum_{k\le n}a_k3^{-k}$ and $\sum_{k\le n}a_k3^{-k}+3^{-n}$,
+which are of the form $m/3^n$ with $m$ an integer. If $\frac14=m/3^n$,
+then $3^n=4m$ would be even, which is impossible.
+
+So the Cantor set contains points other than the end points of the
+removed intervals; indeed the end points form a countable set, while $C$
+is uncountable.
