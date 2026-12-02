@@ -320,9 +320,13 @@ For $\eps>0$, $|f-g|\le|f-f_n|+|f_n-g|$ gives
 $\{|f-g|\ge2\eps\}\subset\{|f_n-f|\ge\eps\}\cup\{|f_n-g|\ge\eps\}$, so
 $\mu(\{|f-g|\ge2\eps\})\le\mu(\{|f_n-f|\ge\eps\})+\mu(\{|f_n-g|\ge\eps\})
 \to0$. So $\mu(\{|f-g|\ge2\eps\})=0$ for every $\eps$, and
-$\{f\ne g\}=\bigcup_k\{|f-g|\ge\frac1k\}$ is null. The other modes imply
-convergence in measure, except a.e.\ convergence, where the limit is
-clearly unique outside the union of two null sets.
+$\{f\ne g\}=\bigcup_k\{|f-g|\ge\frac1k\}$ is null. Uniform, almost uniform
+and $L^1$ convergence imply convergence in measure
+(\cref{convergence:thm:implications}(i)--(iii)), so the same conclusion
+holds for them. For a.e.\ convergence, let $f_n(x)\to f(x)$ for $x$ outside
+a null set $N_1$ and $f_n(x)\to g(x)$ outside a null set $N_2$; for $x$
+outside the null set $N_1\cup N_2$, the real sequence $(f_n(x))$ has the two
+limits $f(x)$ and $g(x)$, so $f(x)=g(x)$.
 \end{proof}
 
 The typewriter converges in measure and at no point. But a subsequence,
@@ -459,8 +463,10 @@ $n>N$, $\int_E|f_n|\le\int_E|f|+\int|f_n-f|\le\eps$ too.
 $f_{n_j}\to f$ a.e., and by Fatou's lemma
 $\int|f|\le\liminf_j\int|f_{n_j}|\le\sup_n\int|f_n|<\infty$, finite by
 \cref{convergence:prop:ui}(i): $f$ is integrable. Let $\eps>0$. The family
-$\{f_n\}\cup\{f\}$ is uniformly integrable (the union of two uniformly
-integrable families is), so there is $\delta$ with $\int_E|f_n|\le\eps$
+$\{f_n\}\cup\{f\}$ is uniformly integrable: $\{f\}$ is by
+\cref{convergence:prop:ui}(ii), and the supremum in the definition over the
+union of two families is the larger of the two suprema. So, by
+\cref{convergence:prop:ui}(i), there is $\delta$ with $\int_E|f_n|\le\eps$
 and $\int_E|f|\le\eps$ whenever $\mu(E)<\delta$. Let
 $A_n=\{|f_n-f|\ge\eps\}$; since $f_n\to f$ in measure, $\mu(A_n)<\delta$
 for $n$ large, and then
