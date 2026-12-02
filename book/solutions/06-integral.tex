@@ -1,0 +1,159 @@
+% Solutions to the exercises of Chapter 6 (The Lebesgue Integral)
+\solchapter{ch:integral}{The Lebesgue Integral}
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:simple}
+\emph{From the given representation.} The coefficients are non-negative,
+so by Definition~\ref*{book-integral:def:simple} and
+Lemma~\ref*{book-integral:lem:representation},
+\[
+  \int\varphi\,dm=2\,m([0,\tfrac12])+3\,m(\Q\cap[0,1])+5\,m(C)
+  =2\cdot\tfrac12+3\cdot0+5\cdot0=1 .
+\]
+\emph{Canonical form.} At a point $x$, $\varphi(x)$ is $2$ (if
+$x\le\frac12$) plus $3$ (if $x$ is rational) plus $5$ (if $x\in C$). The
+possible values and the sets where they are taken:
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+value & set & measure\\
+\midrule
+$0$ & $(\frac12,1]\setminus(\Q\cup C)$ & $\frac12$\\
+$2$ & $[0,\frac12]\setminus(\Q\cup C)$ & $\frac12$\\
+$3$ & $(\Q\cap(\frac12,1])\setminus C$, e.g.\ $0.6$ & $0$\\
+$5$ & $(\Q\cap[0,\frac12]\setminus C)\cup(C\cap(\frac12,1]\setminus\Q)$
+      & $0$\\
+$7$ & $(C\cap[0,\frac12])\setminus\Q$ & $0$\\
+$8$ & $\Q\cap C\cap(\frac12,1]$, e.g.\ $\frac23$ & $0$\\
+$10$ & $\Q\cap C\cap[0,\frac12]$, e.g.\ $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The value $5$ is reached in two different ways ($2+3$ and $5$), which is
+why the canonical form merges two sets. The first two sets have measure
+$\frac12$ because they differ from $(\frac12,1]$ and $[0,\frac12]$ by
+subsets of the null set $\Q\cup C$; the others are subsets of $\Q$ or of
+$C$. So $\int\varphi\,dm=0\cdot\frac12+2\cdot\frac12+0=1$, as before.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:markov}
+The true value is $\Prob(U\ge0.9)=m([0.9,1])=0.1$. Since
+$\{U\ge0.9\}=\{U^k\ge0.9^k\}$, Markov's inequality applied to $U^k\ge0$
+gives
+\[
+  \Prob(U\ge0.9)\le\frac{\E[U^k]}{0.9^k}=\frac{1}{(k+1)\,0.9^k}.
+\]
+For $k=1,2,4$ the bounds are
+$\frac{0.5}{0.9}\approx0.5556$, $\frac{1/3}{0.81}\approx0.4115$ and
+$\frac{0.2}{0.6561}\approx0.3048$. Higher powers help at first, because
+they weigh large values more. But $(k+1)0.9^k$ is largest when
+$\frac{1}{k+1}=-\ln0.9\approx0.1054$, that is $k\approx8.5$: for $k=8$ and
+$k=9$ the bound is $\frac{1}{9\cdot0.9^8}\approx\frac{1}{10\cdot0.9^9}
+\approx0.2581$, and for larger $k$ it grows again (to $+\infty$). The best
+of these bounds, about $0.26$, is still far from $0.1$: Markov's inequality
+uses only one number, $\E[U^k]$, about the distribution.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:decreasing}
+For each $x$, $f_n(x)=1$ only while $n\le x$, so $f_n(x)\downarrow0$; but
+$\int f_n\,dm=m([n,\infty))=\infty$ for every $n$. So
+$\lim_n\int f_n=\infty\neq0=\int\lim_nf_n$.
+
+Now let $f_n\ge0$ decrease to $f$ with $\int f_1<\infty$. Then $f_1$ is
+finite outside a null set $N$; set all functions to $0$ on $N$, which
+changes no integral. The functions $f_1-f_n\ge0$ increase to $f_1-f$, so
+by monotone convergence and linearity (all integrals are finite, since
+$0\le f_n\le f_1$),
+\[
+  \int f_1-\int f_n=\int(f_1-f_n)\longrightarrow\int(f_1-f)=\int
+  f_1-\int f,
+\]
+and subtracting the finite number $\int f_1$ gives $\int f_n\to\int f$.
+This is continuity from above for the measures of
+Corollary~\ref*{book-integral:cor:mct}(v), and like it, it needs the
+finiteness assumption.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:series}
+For $x\in(0,1]$, $\ind_{[0,1/n]}(x)=1$ exactly when $n\le\frac1x$, so
+$f(x)=\#\{n\ge1:n\le\frac1x\}=\lfloor\frac1x\rfloor<\infty$; and
+$f(0)=\infty$. By the series form of monotone convergence
+(Corollary~\ref*{book-integral:cor:mct}(iii)),
+\[
+  \int_{[0,1]}f\,dm=\sum_{n=1}^{\infty}m([0,\tfrac1n])
+  =\sum_{n=1}^{\infty}\frac1n=\infty .
+\]
+So a function can be finite at every point but one and still have an
+infinite integral; Proposition~\ref*{book-integral:prop:first}(v) only goes
+the other way. (Here $f\approx\frac1x$, whose improper integral on $(0,1]$
+diverges.)
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:fatou-sign}
+For $x>0$, $f_n(x)=0$ as soon as $\frac1n\le x$, and $f_n(0)=0$; so
+$f_n\to0$ everywhere and $\liminf_nf_n=0$, with integral $0$. But
+$\int f_n\,dm=-n\cdot\frac1n=-1$ for every $n$, so
+$\liminf_n\int f_n=-1$. Fatou's conclusion would read $0\le-1$. The
+negative functions $f_n$ carry a mass $-1$ that escapes into a spike at
+$0$; Fatou's lemma allows mass to disappear only when it is non-negative.
+(Applied to $-f_n\ge0$, Fatou correctly gives $0\le1$.)
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:dct}
+For $x\in[0,1]$ and $n\ge1$, $0\le1-\frac xn\le1$, so
+$0\le(1-\frac xn)^n\le1$, and $(1-\frac xn)^n\to e^{-x}$ (the classical
+limit $(1+\frac yn)^n\to e^y$, with $y=-x$). Lebesgue measure on $[0,1]$ is
+finite and the constant $1$ dominates, so by bounded convergence
+(Corollary~\ref*{book-integral:cor:bounded}) and
+Proposition~\ref*{book-integral:prop:riemann} for the continuous limit,
+\[
+  \int_{[0,1]}\Bigl(1-\frac xn\Bigr)^ndx\longrightarrow\int_0^1e^{-x}\,dx
+  =1-e^{-1}\approx0.6321 .
+\]
+\emph{Exact values.} An antiderivative of $(1-\frac xn)^n$ is
+$-\frac{n}{n+1}(1-\frac xn)^{n+1}$, so the integral is
+$\frac{n}{n+1}\bigl(1-(1-\frac1n)^{n+1}\bigr)$. For $n=1$:
+$\frac12(1-0)=0.5$. For $n=10$:
+$\frac{10}{11}(1-0.9^{11})=0.9091\cdot(1-0.3138)\approx0.6238$. The
+approach to $0.6321$ is slow, like $\frac1n$.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:differentiation}
+Let $f(x,t)=\cos(tx)$ on $[0,1]\times\R$. For each $t$, $f(\cdot,t)$ is
+continuous, hence integrable on $[0,1]$. The partial derivative
+$\partial_tf(x,t)=-x\sin(tx)$ exists everywhere and satisfies
+$|\partial_tf(x,t)|\le x\le1$, and the constant $1$ is integrable on
+$[0,1]$. Theorem~\ref*{book-integral:thm:differentiation} (on any open
+interval of $t$) gives $F'(t)=-\int_{[0,1]}x\sin(tx)\,dm(x)$.
+
+\emph{Check at $t=\pi$.} Integrating by parts,
+\[
+  \int_0^1x\sin(\pi x)\,dx=\Bigl[-\frac{x\cos(\pi x)}{\pi}\Bigr]_0^1
+  +\int_0^1\frac{\cos(\pi x)}{\pi}\,dx=\frac1\pi+\Bigl[\frac{\sin(\pi x)}
+  {\pi^2}\Bigr]_0^1=\frac1\pi,
+\]
+so $F'(\pi)=-\frac1\pi\approx-0.3183$. From the closed form,
+$F'(t)=\frac{t\cos t-\sin t}{t^2}$, and $F'(\pi)=\frac{\pi\cdot(-1)-0}{\pi^2}
+=-\frac1\pi$. The two agree.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:expectation}
+\emph{$\E[U^2]$.} Take $\Omega=[0,1]$ with Lebesgue measure and $U(\omega)=
+\omega$; then $\Prob_U=m$ on $[0,1]$. By
+Theorem~\ref*{book-integral:thm:pushforward} with $g(x)=x^2$, and
+Proposition~\ref*{book-integral:prop:riemann},
+\[
+  \E[U^2]=\int_\Omega U^2\,d\Prob=\int_\R x^2\,d\Prob_U(x)=\int_0^1x^2\,dx
+  =\frac13 .
+\]
+\emph{$\E[X]$.} $X=-\ln(1-U)$ is non-negative, finite except at $\omega=1$
+(a null set), and $\E[X]=\int_{[0,1)}-\ln(1-u)\,dm(u)$. The functions
+$h_n=-\ln(1-u)\,\ind_{[0,1-1/n]}(u)$ increase to $-\ln(1-u)$ on $[0,1)$.
+Each is continuous on $[0,1-\frac1n]$, where
+$\frac{d}{du}\bigl[(1-u)\ln(1-u)-(1-u)\bigr]=-\ln(1-u)$, so
+\[
+  \int h_n\,dm=\Bigl[(1-u)\ln(1-u)-(1-u)\Bigr]_0^{1-1/n}
+  =\frac1n\ln\frac1n-\frac1n+1=1-\frac{1+\ln n}{n}.
+\]
+By monotone convergence $\E[X]=\lim_n\bigl(1-\frac{1+\ln n}{n}\bigr)=1$:
+the exponential distribution with parameter $1$ has mean $1$.

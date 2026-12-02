@@ -1,21 +1,663 @@
-% Chapter 6: The Lebesgue Integral -- not written yet
+% Chapter 6: The Lebesgue Integral
 \chapter{The Lebesgue Integral}
 \label{ch:integral}
 \chaptersubtitle{From simple functions to integrable functions}
 
-\begin{chapterplan}
+\begin{chapterintro}
+With measurable sets and measurable functions in hand, the integral is
+built in three steps, each a direct translation of ``value times
+measure'': first for non-negative simple functions, then for non-negative
+measurable functions, by approximation from below, then for functions of
+both signs, by splitting into positive and negative parts. Everything takes
+place on an arbitrary measure space $(X,\mathcal A,\mu)$, so the same
+integral is a Lebesgue integral on $\R^d$, a sum for counting measure, and
+an expectation on a probability space. The chapter's main results are the
+three convergence theorems, monotone convergence, Fatou's lemma and
+dominated convergence, which give clean conditions for exchanging limits
+and integrals, and which repair the failures of the Riemann integral
+listed in \cref{ch:why-measure}.
+
+You will learn:
 \begin{itemize}
-  \item integral of simple and of non-negative measurable functions
-  \item monotone convergence theorem; Fatou's lemma
-  \item integrable functions; linearity
-  \item dominated convergence theorem; sets of measure zero
+  \item the integral of non-negative simple functions and why it does not
+        depend on how the function is written;
+  \item the integral of non-negative measurable functions, Markov's
+        inequality, and the role of null sets;
+  \item the monotone convergence theorem and its consequences (additivity,
+        series, densities);
+  \item Fatou's lemma;
+  \item integrable functions and linearity of the integral;
+  \item the dominated convergence theorem, and differentiation under the
+        integral sign;
+  \item that the Lebesgue integral agrees with the Riemann integral on
+        continuous functions, sums series for counting measure, and
+        transforms under push-forward.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:measure-spaces,ch:measurable-functions}.}
+\end{chapterintro}
+
+Throughout, $(X,\mathcal A,\mu)$ is a measure space, ``measurable'' means
+$\mathcal A$-measurable, and we use the conventions of
+\cref{measurable-functions:sec:extended}, in particular $0\cdot\infty=0$.
+
+% =====================================================================
+\section{Non-negative simple functions}
+\label{integral:sec:simple}
+% =====================================================================
+
+A non-negative simple function has a canonical form
+$\varphi=\sum_{i=1}^{k}c_i\ind_{A_i}$, with distinct values $c_i\ge0$ and
+$A_i=\{\varphi=c_i\}$ (\cref{measurable-functions:eq:canonical}). Its
+integral should be the sum of the areas ``height $c_i$ times width
+$\mu(A_i)$''. A simple function can also be written as a combination of
+indicators of overlapping sets, and the answer must not depend on how it is
+written; this comes first.
+
+\begin{lemma}[Independence of the representation]
+\label{integral:lem:representation}
+If $\varphi=\sum_{j=1}^{m}a_j\ind_{B_j}$ with $a_j\ge0$ and $B_j\in
+\mathcal A$, then $\sum_ja_j\mu(B_j)=\sum_ic_i\mu(A_i)$, where
+$\sum_ic_i\ind_{A_i}$ is the canonical form of $\varphi$.
+\end{lemma}
+
+\begin{proof}
+For $\epsilon=(\epsilon_1,\dots,\epsilon_m)\in\{0,1\}^m$ let
+$D_\epsilon=\bigcap_jB_j^{\epsilon_j}$, where $B^1=B$ and $B^0=X\setminus
+B$. These $2^m$ sets are measurable, pairwise disjoint and cover $X$, and
+on $D_\epsilon$ the function $\varphi$ takes the value
+$v_\epsilon=\sum_j\epsilon_ja_j$. Each $B_j$ is the disjoint union of the
+$D_\epsilon$ with $\epsilon_j=1$, and each $A_i$ is the disjoint union of
+the $D_\epsilon$ with $v_\epsilon=c_i$. Rearranging sums of non-negative
+terms,
+\begin{align*}
+  \sum_ja_j\mu(B_j)&=\sum_ja_j\sum_{\epsilon:\,\epsilon_j=1}
+    \mu(D_\epsilon)
+  =\sum_\epsilon\mu(D_\epsilon)\sum_j\epsilon_ja_j
+  =\sum_\epsilon v_\epsilon\,\mu(D_\epsilon)\\
+  &=\sum_ic_i\sum_{\epsilon:\,v_\epsilon=c_i}\mu(D_\epsilon)
+  =\sum_ic_i\mu(A_i). \qedhere
+\end{align*}
+\end{proof}
+
+\begin{definition}[Integral of a non-negative simple function]
+\label{integral:def:simple}
+For a simple function $\varphi=\sum_ia_i\ind_{B_i}\ge0$ (any
+representation with $a_i\ge0$),
+\[
+  \int\varphi\,d\mu=\sum_ia_i\,\mu(B_i)\in[0,+\infty].
+\]
+For $E\in\mathcal A$, $\int_E\varphi\,d\mu=\int\varphi\ind_E\,d\mu$.
+\end{definition}
+
+\begin{proposition}[Properties of the simple integral]
+\label{integral:prop:simple}
+Let $\varphi,\psi\ge0$ be simple and $a,b\ge0$.
+\begin{enumerate}[label=(\roman*)]
+  \item $\int(a\varphi+b\psi)\,d\mu=a\int\varphi\,d\mu+b\int\psi\,d\mu$.
+  \item If $\varphi\le\psi$, then $\int\varphi\,d\mu\le\int\psi\,d\mu$.
+  \item $E\mapsto\int_E\varphi\,d\mu$ is a measure on $\mathcal A$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Concatenate representations of $\varphi$ and $\psi$, multiplied by
+$a$ and $b$: this is a representation of $a\varphi+b\psi$, and
+\cref{integral:lem:representation} applies. (ii) $\psi-\varphi$ is simple
+and non-negative, and $\psi=\varphi+(\psi-\varphi)$; by (i),
+$\int\psi=\int\varphi+\int(\psi-\varphi)\ge\int\varphi$. (iii) With
+$\varphi=\sum_ic_i\ind_{A_i}$, $\int_E\varphi\,d\mu=\sum_ic_i\mu(A_i\cap
+E)$, a finite sum of measures $E\mapsto c_i\mu(A_i\cap E)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=10cm,y=5cm,
+  declare function={f(\x)=0.5+0.35*sin(360*\x)+0.1*\x;}]
+  \foreach \y in {0.25,0.5,0.75,1} \draw[black!12] (0,\y) -- (1,\y);
+  \draw[thick,bookpitfall!60,domain=0:1,samples=150] plot (\x,{f(\x)});
+  \input{figures/level-sets}
+  \draw[->] (0,0) -- (1.05,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.05);
+  \foreach \y/\l in {0.25/\frac14,0.5/\frac12,0.75/\frac34,1/1}
+    \node[left] at (0,\y) {$\l$};
+  \node[below] at (0,-0.08) {$0$};
+  \node[below] at (1,-0.08) {$1$};
+  \node[bookaccent] at (0.25,0.98) {$\frac34$ on a set of length
+    $0.2784$};
+  \node[bookdef] at (0.83,0.56) {$\frac12$: $0.2896$};
+  \node[bookexample] at (0.72,0.19) {$\frac14$: $0.3101$};
+\end{tikzpicture}
+\caption{The simple function $\varphi_2$ of the function $f$ of
+\cref{measurable-functions:fig:simple} (pale red), drawn with one colour
+per value: $0$ (grey), $\frac14$ (orange), $\frac12$ (green), $\frac34$
+(blue). The thick bars under the axis mark, in the same colours, the
+level sets $\{\varphi_2=c\}$, each a union of intervals. The integral adds
+``value times length of the level set'' (\cref{integral:ex:level-sets}).
+Lengths computed by \texttt{tools/chapter6\_figures.py}.}
+\label{integral:fig:level-sets}
+\end{figure}
+
+% =====================================================================
+\section{Non-negative measurable functions}
+\label{integral:sec:nonnegative}
+% =====================================================================
+
+\begin{definition}[Integral of a non-negative measurable function]
+\label{integral:def:nonnegative}
+For a measurable $f\colon X\to[0,+\infty]$,
+\[
+  \int f\,d\mu=\sup\Bigl\{\int\varphi\,d\mu:\ \varphi\text{ simple},\
+  0\le\varphi\le f\Bigr\}\in[0,+\infty],
+\]
+and $\int_Ef\,d\mu=\int f\ind_E\,d\mu$ for $E\in\mathcal A$. On $\R^d$
+with Lebesgue measure we also write $\int f\,dm$, $\int f(x)\,dx$, or
+$\int_a^bf$ when $E=[a,b]$ and no confusion with the Riemann integral can
+arise (\cref{integral:prop:riemann}).
+\end{definition}
+
+By \cref{integral:prop:simple}(ii), for a simple $\varphi\ge0$ the supremum
+is attained at $\varphi$ itself, so the two definitions agree. The
+definition approximates $f$ \emph{from below} only; there is no upper
+integral. This is enough because, as
+\cref{measurable-functions:thm:approximation} showed, simple functions
+approach any measurable $f\ge0$ from below.
+
+\begin{proposition}[First properties]
+\label{integral:prop:first}
+Let $f,g\colon X\to[0,\infty]$ be measurable.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Monotonicity:} if $f\le g$, then $\int f\le\int g$; if
+        $E\subset F$, then $\int_Ef\le\int_Ff$.
+  \item $\int cf=c\int f$ for $c\in[0,\infty)$.
+  \item \emph{Markov's inequality:} for $t>0$,
+        $\mu(\{f\ge t\})\le\frac1t\int f\,d\mu$.
+  \item $\int f=0$ if and only if $f=0$ almost everywhere.
+  \item If $\int f<\infty$, then $f<\infty$ almost everywhere.
+  \item If $\mu(E)=0$, then $\int_Ef=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $f\le g$, every simple $\varphi\le f$ is $\le g$. (ii) For $c>0$,
+$\varphi\mapsto c\varphi$ is a bijection between simple functions below $f$
+and below $cf$, and $\int c\varphi=c\int\varphi$; for $c=0$ both sides are
+$0$. (iii) The simple function $t\ind_{\{f\ge t\}}$ is below $f$, so
+$t\mu(\{f\ge t\})\le\int f$. (vi) A simple $\varphi\le f\ind_E$ vanishes
+outside $E$, so each of its non-zero values is taken on a subset of the null
+set $E$, and $\int\varphi=0$. (iv) If $f=0$ outside a null set $N$, then
+$f=f\ind_N$ and $\int f=0$ by (vi). Conversely, if $\int f=0$, Markov gives
+$\mu(\{f\ge\frac1n\})=0$ for all $n$, and $\{f>0\}=\bigcup_n\{f\ge\frac1n\}$
+is null. (v) $\{f=\infty\}\subset\{f\ge n\}$ has measure at most
+$\frac1n\int f$ for every $n$.
+\end{proof}
+
+% =====================================================================
+\section{The monotone convergence theorem}
+\label{integral:sec:mct}
+% =====================================================================
+
+\begin{theorem}[Monotone convergence]
+\label{integral:thm:mct}
+Let $f_1\le f_2\le\dots$ be measurable functions $X\to[0,\infty]$ and
+$f=\lim_nf_n=\sup_nf_n$. Then
+\[
+  \int f\,d\mu=\lim_{n\to\infty}\int f_n\,d\mu .
+\]
+\end{theorem}
+
+\begin{proof}
+$f$ is measurable (\cref{measurable-functions:thm:limits}). By
+monotonicity the integrals $\int f_n$ increase and are at most $\int f$, so
+$L=\lim_n\int f_n$ exists in $[0,\infty]$ and $L\le\int f$.
+
+For the converse, let $\varphi$ be simple with $0\le\varphi\le f$, and
+$t\in(0,1)$. Put $E_n=\{f_n\ge t\varphi\}$, a measurable set. The $E_n$
+increase, and their union is $X$: if $\varphi(x)=0$ then $x\in E_1$;
+otherwise $f(x)\ge\varphi(x)>t\varphi(x)$, and since $f_n(x)\uparrow
+f(x)$, eventually $f_n(x)\ge t\varphi(x)$. By monotonicity,
+\[
+  \int f_n\,d\mu\ge\int_{E_n}f_n\,d\mu\ge\int_{E_n}t\varphi\,d\mu
+  =t\int_{E_n}\varphi\,d\mu .
+\]
+By \cref{integral:prop:simple}(iii), $E\mapsto\int_E\varphi$ is a measure,
+so by continuity from below $\int_{E_n}\varphi\to\int_X\varphi$. Hence
+$L\ge t\int\varphi$. Letting $t\to1$ and taking the supremum over
+$\varphi$ gives $L\ge\int f$.
+\end{proof}
+
+\begin{intuition}
+The theorem says that the integral is continuous along increasing
+sequences, with no other hypothesis: no domination, no finiteness, no
+uniformity. The trick of the proof is the factor $t<1$: it leaves room for
+$f_n$ to catch up with $\varphi$ on a set that grows to all of $X$.
+\end{intuition}
+
+\begin{corollary}[Consequences of monotone convergence]
+\label{integral:cor:mct}
+Let $f,g,f_1,f_2,\dots\colon X\to[0,\infty]$ be measurable.
+\begin{enumerate}[label=(\roman*)]
+  \item If $\varphi_n$ are simple with $0\le\varphi_n\uparrow f$ (for
+        instance those of \cref{measurable-functions:thm:approximation}),
+        then $\int f=\lim_n\int\varphi_n$.
+  \item \emph{Additivity:} $\int(f+g)=\int f+\int g$.
+  \item \emph{Series:} $\int\sum_{n=1}^{\infty}f_n=\sum_{n=1}^{\infty}\int
+        f_n$.
+  \item If $f=g$ almost everywhere, then $\int f=\int g$.
+  \item \emph{Densities:} $\nu(E)=\int_Ef\,d\mu$ defines a measure
+        $\nu$ on $\mathcal A$, and $\nu(E)=0$ whenever $\mu(E)=0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) is monotone convergence. (ii) With simple $\varphi_n\uparrow f$ and
+$\psi_n\uparrow g$, the simple functions $\varphi_n+\psi_n$ increase to
+$f+g$, and $\int(\varphi_n+\psi_n)=\int\varphi_n+\int\psi_n$; apply (i)
+three times. (iii) By (ii) and induction, $\int\sum_{n\le N}f_n=
+\sum_{n\le N}\int f_n$; the partial sums increase to $\sum_nf_n$, so
+monotone convergence applies. (iv) Let $N$ be a null set containing
+$\{f\neq g\}$. By (ii) and \cref{integral:prop:first}(vi),
+$\int f=\int_{X\setminus N}f+\int_Nf=\int_{X\setminus N}g+0=\int g$.
+(v) $\nu(\varnothing)=0$, and if $E=\bigcup_nE_n$ disjointly, then
+$f\ind_E=\sum_nf\ind_{E_n}$, so (iii) gives countable additivity. The last
+statement is \cref{integral:prop:first}(vi).
+\end{proof}
+
+\begin{example}[The integral through level sets]
+\label{integral:ex:level-sets}
+Let $f(x)=0.5+0.35\sin(2\pi x)+0.1x$ on $[0,1]$ and $\varphi_n=\lfloor
+2^nf\rfloor/2^n$ as in \cref{measurable-functions:thm:approximation}. The
+level sets of $\varphi_2$ (\cref{integral:fig:level-sets}) have lengths,
+computed numerically to four decimals, $0.1220$, $0.3101$, $0.2896$ and
+$0.2784$ for the values $0,\frac14,\frac12,\frac34$. So
+\[
+  \int\varphi_2\,dm=0\cdot0.1220+\tfrac14\cdot0.3101+\tfrac12\cdot0.2896
+  +\tfrac34\cdot0.2784\approx0.4311 .
+\]
+The same computation gives $\int\varphi_3\approx0.4800$,
+$\int\varphi_6\approx0.5421$ and $\int\varphi_{10}\approx0.5495$. By
+monotone convergence these increase to $\int f\,dm$, which by
+\cref{integral:prop:riemann} below is the Riemann integral
+$\int_0^1f=0.5+0+0.1\cdot\frac12=0.55$. Each $\int\varphi_n$ is within
+$2^{-n}$ of the limit, since $0\le f-\varphi_n<2^{-n}$.
+\end{example}
+
+\begin{example}[Repairing the failures of \cref{ch:why-measure}]
+\label{integral:ex:repairs}
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Dirichlet's function.} $\ind_\Q$ is simple, and
+        $\int_{[0,1]}\ind_\Q\,dm=m(\Q\cap[0,1])=0$, the expected answer.
+        The functions $\ind_{\{r_1,\dots,r_k\}}$ of
+        \cref{why-measure:ex:increasing} increase to it, with integrals
+        $0$, and monotone convergence confirms $\lim_k\int=\int\lim_k$.
+  \item \emph{Singular at every rational.} For the function
+        $f=\sum_k2^{-k}g_k$ of \cref{why-measure:ex:everywhere-singular},
+        which is unbounded on every interval, (iii) gives
+        $\int_{[0,1]}f\,dm=\sum_k2^{-k}\int_{[0,1]}g_k\,dm$. On
+        $[r_k+\frac1n,1]$, $g_k$ is continuous, and
+        $g_k\ind_{[r_k+1/n,1]}\uparrow g_k$ as $n\to\infty$; by
+        \cref{integral:prop:riemann} and monotone convergence,
+        \[
+          \int_{[0,1]}g_k\,dm=\lim_n\Bigl[2\sqrt{x-r_k}\Bigr]_{r_k+1/n}^{1}
+          =2\sqrt{1-r_k}\le2 .
+        \]
+        So $\int_{[0,1]}f\,dm\le\sum_k2^{-k}\cdot2=2$, and by
+        \cref{integral:prop:first}(v) $f$ is finite almost everywhere,
+        although it is unbounded on every interval.
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Fatou's lemma}
+\label{integral:sec:fatou}
+% =====================================================================
+
+\begin{theorem}[Fatou's lemma]
+\label{integral:thm:fatou}
+For measurable $f_n\colon X\to[0,\infty]$,
+\[
+  \int\liminf_{n\to\infty}f_n\,d\mu\le\liminf_{n\to\infty}\int f_n\,d\mu .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $g_k=\inf_{n\ge k}f_n$, measurable, with $g_k\uparrow\liminf_nf_n$.
+For $n\ge k$, $g_k\le f_n$, so $\int g_k\le\inf_{n\ge k}\int f_n$. By
+monotone convergence,
+\[
+  \int\liminf_nf_n=\lim_k\int g_k\le\lim_k\inf_{n\ge k}\int f_n
+  =\liminf_n\int f_n . \qedhere
+\]
+\end{proof}
+
+\begin{example}[Fatou's inequality can be strict]
+\label{integral:ex:fatou-strict}
+For the tents $f_n$ of \cref{why-measure:ex:spike}, $f_n\to0$ pointwise
+and $\int f_n\,dm=1$ (\cref{integral:prop:riemann}), so Fatou gives
+$0\le1$: mass can disappear in the limit, but not appear. On $\R$, the
+functions $\ind_{[n,n+1]}$ do the same by escaping to infinity.
+\end{example}
+
+% =====================================================================
+\section{Integrable functions}
+\label{integral:sec:integrable}
+% =====================================================================
+
+For a measurable $f\colon X\to[-\infty,\infty]$ write $f=f^+-f^-$ with
+$f^+=\max(f,0)$ and $f^-=\max(-f,0)$, both measurable and non-negative,
+and $|f|=f^++f^-$.
+
+\begin{definition}[Integrable function, integral]
+\label{integral:def:integrable}
+A measurable $f\colon X\to[-\infty,\infty]$ is \emph{integrable} if
+$\int|f|\,d\mu<\infty$, and then its integral is
+\[
+  \int f\,d\mu=\int f^+\,d\mu-\int f^-\,d\mu\in\R .
+\]
+We write $\mathcal L^1(\mu)$ for the set of integrable functions, and
+$\int_Ef\,d\mu=\int f\ind_E\,d\mu$.
+\end{definition}
+
+The two integrals are finite since $f^\pm\le|f|$, so the difference is
+defined. An integrable function is finite almost everywhere
+(\cref{integral:prop:first}(v)); changing it on a null set changes neither
+integrability nor the integral (\cref{integral:cor:mct}(iv)), so we may and
+do assume integrable functions real-valued when adding them.
+
+\begin{theorem}[Linearity and monotonicity]
+\label{integral:thm:linearity}
+Let $f,g\in\mathcal L^1(\mu)$ be real-valued and $c\in\R$. Then $f+g$ and
+$cf$ are integrable, and
+\[
+  \int(f+g)=\int f+\int g,\qquad\int cf=c\int f .
+\]
+If $f\le g$ almost everywhere, then $\int f\le\int g$; and
+$\bigl|\int f\bigr|\le\int|f|$.
+\end{theorem}
+
+\begin{proof}
+$|f+g|\le|f|+|g|$, so $f+g$ is integrable by monotonicity and
+additivity. Let $h=f+g$. Then $h^+-h^-=f^+-f^-+g^+-g^-$, that is,
+\[
+  h^++f^-+g^-=h^-+f^++g^+,
+\]
+an identity between non-negative functions; integrating with
+\cref{integral:cor:mct}(ii) and rearranging the finite numbers gives
+$\int h=\int f+\int g$. For $c\ge0$, $(cf)^\pm=cf^\pm$; for $c<0$,
+$(cf)^+=|c|f^-$ and $(cf)^-=|c|f^+$; both cases follow from
+\cref{integral:prop:first}(ii). If $f\le g$ a.e., then $g-f\ge0$ a.e., so
+$\int g-\int f=\int(g-f)\ge0$. Finally
+$|\int f|=|\int f^+-\int f^-|\le\int f^++\int f^-=\int|f|$.
+\end{proof}
+
+\begin{pitfall}[Integrability needs measurability]
+$|f|$ can be measurable when $f$ is not
+(\cref{measurable-functions:exr:abs}), so ``$\int|f|<\infty$'' alone does
+not make $f$ integrable: measurability of $f$ is part of the definition.
+And $\int f$ is not defined when $\int f^+=\int f^-=\infty$, even though
+it might be tempting to cancel: $\frac{\sin x}{x}$ on $[0,\infty)$ is such
+a function (pitfall on conditional convergence in
+\cref{why-measure:sec:unbounded}).
+\end{pitfall}
+
+% =====================================================================
+\section{The dominated convergence theorem}
+\label{integral:sec:dct}
+% =====================================================================
+
+\begin{theorem}[Dominated convergence]
+\label{integral:thm:dct}
+Let $f_n,f$ be measurable, with $f_n\to f$ almost everywhere, and suppose
+there is an integrable $g$ with $|f_n|\le g$ almost everywhere, for every
+$n$. Then $f$ is integrable,
+\[
+  \int|f_n-f|\,d\mu\to0,\qquad\text{and}\qquad\int f_n\,d\mu\to\int
+  f\,d\mu .
+\]
+\end{theorem}
+
+\begin{proof}
+The countably many exceptional null sets (where $f_n\not\to f$, or
+$|f_n|>g$ for some $n$, or $g=\infty$) have a null union $N$; replacing
+all functions by $0$ on $N$ changes no integral
+(\cref{integral:cor:mct}(iv)), so we may assume that everything holds
+everywhere and $g$ is real-valued. Then $|f|\le g$, so $f$ is integrable.
+The functions $2g-|f_n-f|$ are non-negative (as $|f_n-f|\le2g$) and
+converge to $2g$. By Fatou's lemma and linearity,
+\[
+  \int2g\le\liminf_n\int(2g-|f_n-f|)=\int2g-\limsup_n\int|f_n-f| .
+\]
+Since $\int2g<\infty$, it can be subtracted: $\limsup_n\int|f_n-f|\le0$.
+Finally $|\int f_n-\int f|\le\int|f_n-f|\to0$.
+\end{proof}
+
+\begin{keyidea}[Three convergence theorems]
+\begin{itemize}
+  \item \emph{Monotone convergence}: increasing, non-negative; no other
+        condition; the limit integral may be $+\infty$.
+  \item \emph{Fatou}: non-negative; only an inequality, mass can be lost
+        but not created.
+  \item \emph{Dominated convergence}: any sign, pointwise a.e.; one
+        integrable function above all $|f_n|$.
+\end{itemize}
+The tents of \cref{why-measure:ex:spike} have no integrable dominating
+function (\cref{why-measure:exr:dominate}), which is why their integrals do
+not follow their limit.
+\end{keyidea}
+
+\begin{corollary}[Bounded convergence]
+\label{integral:cor:bounded}
+If $\mu(X)<\infty$, $f_n\to f$ almost everywhere and $|f_n|\le M$ for all
+$n$, then $\int f_n\to\int f$.
+\end{corollary}
+
+\begin{proof}
+The constant $M$ is integrable, with integral $M\mu(X)$.
+\end{proof}
+
+\begin{theorem}[Differentiation under the integral sign]
+\label{integral:thm:differentiation}
+Let $I\subset\R$ be an open interval and $f\colon X\times I\to\R$ with
+$f(\cdot,t)$ integrable for each $t\in I$. Suppose that $\partial_tf(x,t)$
+exists for all $x$ and $t$, and that there is an integrable $g$ with
+$|\partial_tf(x,t)|\le g(x)$ for all $x,t$. Then
+$F(t)=\int f(x,t)\,d\mu(x)$ is differentiable on $I$, and
+\[
+  F'(t)=\int\partial_tf(x,t)\,d\mu(x).
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $t\in I$ and a sequence $t_n\to t$ in $I\setminus\{t\}$. The
+difference quotients $q_n(x)=\bigl(f(x,t_n)-f(x,t)\bigr)/(t_n-t)$ are
+measurable and converge to $\partial_tf(x,t)$, which is therefore
+measurable. By the mean value theorem, $q_n(x)=\partial_tf(x,s)$ for some
+$s$ between $t$ and $t_n$, so $|q_n|\le g$. By dominated convergence and
+linearity,
+$\bigl(F(t_n)-F(t)\bigr)/(t_n-t)=\int q_n\to\int\partial_tf(\cdot,t)$.
+Since this holds for every sequence $t_n\to t$, $F$ is differentiable at
+$t$ with the stated derivative.
+\end{proof}
+
+\begin{mlthread}[Gradients of expectations, justified]
+\Cref{integral:thm:differentiation}, applied coordinate by coordinate, is
+the precise form of the exchange $\nabla_\theta\E[\ell(Z,\theta)]=
+\E[\nabla_\theta\ell(Z,\theta)]$ mentioned in \cref{ch:why-measure}: it is
+valid when the partial derivatives of the loss are bounded, uniformly in
+$\theta$ on a neighbourhood, by an integrable function of the data $Z$.
+For a loss with bounded gradients (as for many classification losses with
+bounded inputs) this is automatic.
+\end{mlthread}
+
+% =====================================================================
+\section{Three special integrals}
+\label{integral:sec:special}
+% =====================================================================
+
+\paragraph{The Riemann integral.} The new integral agrees with the old one
+wherever the old one is defined.
+
+\begin{proposition}[Riemann and Lebesgue integrals agree]
+\label{integral:prop:riemann}
+Let $f\colon[a,b]\to\R$ be Riemann integrable and Lebesgue measurable (for
+instance continuous). Then $f$ is Lebesgue integrable on $[a,b]$ and
+$\int_{[a,b]}f\,dm=\int_a^bf$.
+\end{proposition}
+
+\begin{proof}
+$f$ is bounded, say $|f|\le M$, so $\int_{[a,b]}|f|\le M(b-a)$. For a
+partition $P$ with cells $I_j=[x_{j-1},x_j)$ ($j<n$) and $I_n=[x_{n-1},
+x_n]$, the step functions $s=\sum_jm_j\ind_{I_j}$ and $S=\sum_jM_j
+\ind_{I_j}$ satisfy $s\le f\le S$ on $[a,b]$, and by linearity
+$\int s\,dm=\sum_jm_j\Delta x_j=L(f,P)$ and $\int S\,dm=U(f,P)$. By
+monotonicity, $L(f,P)\le\int_{[a,b]}f\,dm\le U(f,P)$ for every $P$, and the
+only number between all lower and all upper sums is $\int_a^bf$.
+\end{proof}
+
+\Cref{ch:riemann-lebesgue} shows that the measurability assumption is
+automatic: every Riemann integrable function is Lebesgue measurable.
+
+\paragraph{Sums.} For counting measure on $\N$, every function is
+measurable, and for $f\colon\N\to[0,\infty]$,
+\begin{equation}
+\label{integral:eq:counting}
+  \int f\,d\#=\sum_{n=1}^{\infty}f(n).
+\end{equation}
+Indeed $f\ind_{\{1,\dots,N\}}=\sum_{n\le N}f(n)\ind_{\{n\}}$ is simple with
+integral $\sum_{n\le N}f(n)$, and it increases to $f$; monotone convergence
+does the rest. A function is integrable for counting measure exactly when
+$\sum_n|f(n)|<\infty$, and then its integral is the sum of the absolutely
+convergent series. So the theory of absolutely convergent series is a
+special case of integration, and the convergence theorems become theorems
+about series (\cref{integral:exr:series}).
+
+\paragraph{Push-forward.} If $T\colon X\to Y$ is measurable, integrals
+against the image measure $T_*\mu$ of
+\cref{measurable-functions:def:distribution} are integrals against $\mu$.
+
+\begin{theorem}[Change of variables for image measures]
+\label{integral:thm:pushforward}
+Let $T\colon(X,\mathcal A)\to(Y,\mathcal C)$ be measurable and
+$g\colon Y\to[0,\infty]$ measurable. Then
+\[
+  \int_Yg\,d(T_*\mu)=\int_Xg\circ T\,d\mu .
+\]
+The same holds for $g\in\mathcal L^1(T_*\mu)$, and then $g\circ T\in
+\mathcal L^1(\mu)$.
+\end{theorem}
+
+\begin{proof}
+For $g=\ind_C$, both sides are $\mu(T^{-1}(C))$, since $\ind_C\circ
+T=\ind_{T^{-1}(C)}$. By linearity it holds for non-negative simple $g$; by
+\cref{measurable-functions:thm:approximation} and monotone convergence (on
+both sides, as $\varphi_n\circ T\uparrow g\circ T$) for non-negative
+measurable $g$; and by splitting $g=g^+-g^-$ for integrable $g$.
+\end{proof}
+
+For a random variable $X$ with law $\Prob_X$, this says
+$\int_\Omega g(X)\,d\Prob=\int_\R g\,d\Prob_X$: the expectation of
+$g(X)$ can be computed on $\R$ from the distribution alone
+(\cref{ch:expectation}).
 
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-Axler & 3A--3B \\
-Tao & \S1.3.1, \S1.3.3--1.3.4, \S1.4.4--1.4.5 \\
-Capi\'nski \& Kopp & 4.1--4.4
-\end{tabular}
+\textbf{Axler.} Section~3A defines the integral of a non-negative function
+directly as the supremum of lower Lebesgue sums over finite measurable
+partitions (Definitions~3.1--3.3), computes it for simple functions (3.7),
+and proves monotone convergence (3.11), additivity (3.16, 3.21) and the
+inequality $|\int f|\le\int|f|$ (3.23); Fatou's lemma is his
+Exercise~17 in 3A. Section~3B has the bounded convergence theorem (3.26),
+the dominated convergence theorem (3.31), and the comparison with the
+Riemann integral, including Lebesgue's criterion (3.34--3.37).
+
+\textbf{Tao.} Section~1.3 builds the integral on $\R^d$ in the same three
+steps (simple, unsigned, absolutely integrable: 1.3.1, 1.3.3, 1.3.4), with
+an upper and lower unsigned integral; Section~1.4.4 transfers it to measure
+spaces, and Section~1.4.5 proves the monotone convergence theorem, Fatou's
+lemma and the dominated convergence theorem.
+
+\textbf{Capi\'nski \& Kopp.} Chapter~4: definition of the integral via
+simple functions (4.1), the monotone convergence theorems and Fatou's
+lemma (4.2), integrable functions (4.3), and the dominated convergence
+theorem (4.4); integration with respect to probability distributions is
+in 4.7.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $\int\sum c_i\ind_{A_i}=\sum c_i\mu(A_i)$ for simple
+        $\varphi\ge0$, independently of the representation;
+        $\int f=\sup\{\int\varphi:0\le\varphi\le f\}$ for measurable
+        $f\ge0$; $\int f=\int f^+-\int f^-$ when $\int|f|<\infty$.
+  \item Null sets do not matter; Markov's inequality
+        $\mu(f\ge t)\le\frac1t\int f$; $\int f=0$ iff $f=0$ a.e.
+  \item Monotone convergence: $0\le f_n\uparrow f$ implies
+        $\int f_n\uparrow\int f$. Hence additivity, series of non-negative
+        functions, and measures with densities.
+  \item Fatou: $\int\liminf f_n\le\liminf\int f_n$ for $f_n\ge0$.
+  \item Dominated convergence: $f_n\to f$ a.e. and $|f_n|\le g\in
+        \mathcal L^1$ give $\int|f_n-f|\to0$; hence differentiation under
+        the integral sign.
+  \item The integral agrees with the Riemann integral on Riemann
+        integrable measurable functions, is a sum for counting measure,
+        and transforms by $\int g\,d(T_*\mu)=\int g\circ T\,d\mu$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[A simple function written twice]
+\label{integral:exr:simple}
+On $[0,1]$ with Lebesgue measure, let
+$\varphi=2\ind_{[0,1/2]}+3\ind_{\Q\cap[0,1]}+5\ind_C$, with $C$ the
+Cantor set. Compute $\int\varphi\,dm$ from this representation, write
+the canonical form of $\varphi$, and check the result with it.
+\end{exercise}
+
+\begin{exercise}[Markov's inequality in numbers]
+\label{integral:exr:markov}
+Let $U$ be uniform on $[0,1]$. Compare $\Prob(U\ge0.9)$ with the bound
+given by Markov's inequality applied to $U$, then to $U^2$, then to $U^4$
+(use $\int_0^1x^k\,dx=\frac1{k+1}$). What happens to the bound as the
+power grows?
+\end{exercise}
+
+\begin{exercise}[Monotone convergence needs increasing sequences]
+\label{integral:exr:decreasing}
+Let $f_n=\ind_{[n,\infty)}$ on $\R$. Show that $f_n\downarrow0$ but
+$\int f_n\,dm=\infty$ for all $n$. Show that for decreasing
+$f_n\ge0$ with $\int f_1<\infty$, $\int f_n\to\int\lim_nf_n$.
+\end{exercise}
+
+\begin{exercise}[A function that is finite a.e.\ with infinite integral]
+\label{integral:exr:series}
+Let $f=\sum_{n\ge1}\ind_{[0,1/n]}$ on $[0,1]$. Show that $f(x)<\infty$ for
+every $x\in(0,1]$, compute $f(x)$, and show that $\int_{[0,1]}f\,dm=\infty$.
+\end{exercise}
+
+\begin{exercise}[Fatou needs non-negative functions]
+\label{integral:exr:fatou-sign}
+Let $f_n=-n\ind_{(0,1/n)}$ on $[0,1]$. Compute $\liminf_nf_n$ and
+$\liminf_n\int f_n$, and show that the conclusion of Fatou's lemma fails.
+\end{exercise}
+
+\begin{exercise}[A limit by dominated convergence]
+\label{integral:exr:dct}
+Show that $\lim_{n\to\infty}\int_{[0,1]}\bigl(1-\frac xn\bigr)^n\,dm(x)
+=1-e^{-1}$. Compute the integral exactly for $n=1$ and $n=10$ and compare
+with the limit.
+\end{exercise}
+
+\begin{exercise}[Differentiating under the integral sign]
+\label{integral:exr:differentiation}
+Let $F(t)=\int_{[0,1]}\cos(tx)\,dm(x)$ for $t\in\R$. Justify
+$F'(t)=-\int_{[0,1]}x\sin(tx)\,dm(x)$, and check it at $t=\pi$ against the
+closed form $F(t)=\frac{\sin t}{t}$ ($t\neq0$).
+\end{exercise}
+
+\begin{exercise}[Expectations through the law]
+\label{integral:exr:expectation}
+Let $U$ be uniform on $[0,1]$ and $X=-\ln(1-U)$
+(\cref{measurable-functions:ex:exponential}). Compute $\E[U^2]=\int U^2\,
+d\Prob$ using \cref{integral:thm:pushforward}, and compute $\E[X]$ as
+$\int_{[0,1)}-\ln(1-u)\,du$, justifying each step.
+\end{exercise}
