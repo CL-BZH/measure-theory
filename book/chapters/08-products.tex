@@ -246,9 +246,19 @@ so the inner integral is finite for $\mu$-almost every $x$
 Tonelli to $f^+$ and $f^-$ separately: both iterated integrals are finite,
 equal to $\int f^\pm\,d(\mu\otimes\nu)$, and for almost every $x$,
 $\int_Yf_x\,d\nu=\int_Y(f^+)_x\,d\nu-\int_Y(f^-)_x\,d\nu$. The exceptional set
-$N=\{x:\int_Y|f_x|\,d\nu=\infty\}$ is measurable and null; setting the
-inner integral to $0$ on $N$ and subtracting (linearity on $X$) gives the
-first equality. The second is symmetric.
+$N=\{x:\int_Y|f_x|\,d\nu=\infty\}$ is measurable (Tonelli) and null; set
+the inner integral to $0$ on $N$. Then
+$\bigl|\int_Yf_x\,d\nu\bigr|\le\int_Y|f_x|\,d\nu$, which is integrable on
+$X$, so $x\mapsto\int_Yf_x\,d\nu$ is in $\mathcal L^1(\mu)$, and by
+linearity on $X$ (removing the null set $N$ changes no integral)
+\[
+  \int_X\Bigl(\int_Yf_x\,d\nu\Bigr)d\mu
+  =\int_X\Bigl(\int_Y(f^+)_x\,d\nu\Bigr)d\mu
+  -\int_X\Bigl(\int_Y(f^-)_x\,d\nu\Bigr)d\mu
+  =\int f^+\,d(\mu\otimes\nu)-\int f^-\,d(\mu\otimes\nu),
+\]
+which is $\int f\,d(\mu\otimes\nu)$. The second equality is the same with
+$X$ and $Y$ exchanged.
 \end{proof}
 
 \begin{keyidea}[How to use Fubini--Tonelli]
@@ -335,9 +345,16 @@ For those $x$, $N_x\subset G_x$ is null.
 \emph{General $f$.} There is a Borel function $g$ with $f=g$ outside a
 null set $N$ (\cref{products:exr:borel-version}), and $g\ge0$ if $f\ge0$
 (replace $g$ by $\max(g,0)$). For almost every $x$,
-$N_x$ is null, so $f_x=g_x$ almost everywhere on $\R^e$; $g_x$ is Borel,
-so $f_x$ is Lebesgue measurable (completeness) with the same integral.
-Apply Tonelli or Fubini to $g$.
+$N_x$ is null, so $f_x=g_x$ almost everywhere on $\R^e$; $g_x$ is Borel
+(\cref{products:lem:sections}), so $f_x$ is Lebesgue measurable
+(completeness) with $\int f_x\,dm^e=\int g_x\,dm^e$. Tonelli (if $f\ge0$)
+or Fubini (if $f$ is integrable, and then so is $g$) applied to $g$ shows
+that $x\mapsto\int g_x\,dm^e$ is Borel measurable, defined almost
+everywhere in the integrable case, with
+$\int g\,dm^{d+e}=\int(\int g_x\,dm^e)\,dx$. The function
+$x\mapsto\int f_x\,dm^e$ equals it almost everywhere, so it is Lebesgue
+measurable with the same integral, and $\int f\,dm^{d+e}=\int g\,dm^{d+e}$
+since $f=g$ almost everywhere.
 \end{proof}
 
 % =====================================================================
@@ -361,9 +378,13 @@ A point $(x,t)$ is in $G_f$ if and only if $t\ge0$ and there is a
 rational $q$ with $t<q<f(x)$, so
 $G_f=\bigcup_{q\in\Q,\,q>0}\{f>q\}\times[0,q)$, a countable union of
 measurable rectangles. The vertical section of $G_f$ at $x$ is $[0,f(x))$, of
-length $f(x)$; the horizontal section at height $t\ge0$ is $\{f>t\}$.
-Integrating the measures of the sections in both orders
-(\cref{products:thm:product}) gives the two formulas.
+length $f(x)$; the horizontal section at height $t\ge0$ is $\{f>t\}$, and
+at height $t<0$ it is empty. By \cref{products:thm:product},
+\begin{align*}
+  (\mu\otimes m)(G_f)&=\int_Xm\bigl([0,f(x))\bigr)\,d\mu(x)
+  =\int_Xf\,d\mu,\\
+  (\mu\otimes m)(G_f)&=\int_{[0,\infty)}\mu(\{f>t\})\,dt .
+\end{align*}
 \end{proof}
 
 \begin{intuition}
