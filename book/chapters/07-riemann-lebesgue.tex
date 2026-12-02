@@ -63,8 +63,11 @@ the proof of \cref{integral:prop:riemann},
 $\int s_k\,dm=L(f,P_k)$ and $\int S_k\,dm=U(f,P_k)$ (the values at
 finitely many points do not matter).
 
-Since $P_{k+1}$ refines $P_k$, an infimum over a smaller cell is larger, so
-$s_k\le s_{k+1}$, and likewise $S_k\ge S_{k+1}$. Let
+Since $P_{k+1}$ refines $P_k$, every cell of $P_{k+1}$ lies in a cell of
+$P_k$, and an infimum over a smaller set is larger; at the points of
+$P_{k+1}$, $s_{k+1}=f$, which is at least the infimum of $f$ over any cell
+of $P_k$ containing the point. So $s_k\le s_{k+1}$, and in the same way,
+with suprema, $S_k\ge S_{k+1}$. Let
 $s=\lim_ks_k$ and $S=\lim_kS_k$, Borel measurable with $s\le f\le S$ and
 $|s|,|S|\le M$. By dominated convergence,
 \[
@@ -256,7 +259,9 @@ $f\ind_{[a,c_n]}$.
 $\int_{[a,b)}f\,dm=\lim_n\int_a^{c_n}f$, and the limit does not depend on
 the sequence since $c\mapsto\int_a^cf$ is increasing.
 
-(ii) By (i) applied to $|f|$, $\int_{[a,b)}|f|\,dm=\int_a^b|f|<\infty$.
+(ii) $|f|$ is Riemann integrable on every $[a,c]$
+(\cref{why-measure:lem:abs}), so by (i) applied to $|f|$,
+$\int_{[a,b)}|f|\,dm=\int_a^b|f|<\infty$.
 Then $|f\ind_{[a,c_n]}|\le|f|$, and dominated convergence gives
 $\int_{[a,c_n]}f\,dm\to\int_{[a,b)}f\,dm$; the left side is
 $\int_a^{c_n}f\to\int_a^bf$.
@@ -305,9 +310,14 @@ $\int|f-g|\,dm<\eps$.
 \emph{Step 1: simple functions.} Write $f=f^+-f^-$. By
 \cref{measurable-functions:thm:approximation} there are simple
 $0\le\psi_n\uparrow f^+$, and $\int|f^+-\psi_n|=\int f^+-\int\psi_n\to0$
-by monotone convergence; the same for $f^-$. So there is a simple
-$\psi=\sum_{i=1}^{k}c_i\ind_{A_i}$ with $\int|f-\psi|<\eps/3$, and since
-$\psi$ is integrable we may assume $c_i\neq0$ and then $m(A_i)<\infty$.
+by monotone convergence (all integrals are at most $\int|f|<\infty$); in
+the same way there are simple $0\le\psi'_n\uparrow f^-$ with
+$\int|f^--\psi'_n|\to0$. Choose $n$ with both integrals less than
+$\eps/6$ and let $\psi=\psi_n-\psi'_n$; then
+$\int|f-\psi|\le\int|f^+-\psi_n|+\int|f^--\psi'_n|<\eps/3$. Write
+$\psi=\sum_{i=1}^{k}c_i\ind_{A_i}$ in canonical form with $c_i\neq0$.
+Since $|\psi|\le\psi_n+\psi'_n\le|f|$, $\psi$ is integrable, so
+$|c_i|m(A_i)\le\int|\psi|<\infty$ and $m(A_i)<\infty$.
 
 \emph{Step 2: indicators of sets of finite measure.} Each $A_i$ is close
 to a finite union of intervals $B_i$: $m(A_i\symdiff B_i)<\eps/(3k|c_i|)$.
@@ -316,7 +326,11 @@ This is Littlewood's first principle
 $m(V\setminus A_i)$ small, write $V$ as a countable union of almost
 disjoint closed intervals of total length $m(V)<\infty$
 (\cref{outer-measure:lem:open-dyadic}), and keep finitely many of them,
-whose union $B_i$ misses only a small part of $V$. Then
+whose union $B_i\subset V$ has $m(V\setminus B_i)$ small (the tail of a
+convergent series). Since $A_i$ and $B_i$ both lie in $V$,
+$A_i\symdiff B_i\subset(V\setminus A_i)\cup(V\setminus B_i)$, so
+$m(A_i\symdiff B_i)\le m(V\setminus A_i)+m(V\setminus B_i)$ is small too.
+Then
 $\varphi=\sum_ic_i\ind_{B_i}$ is a step function, and
 $\int|\psi-\varphi|\le\sum_i|c_i|\,m(A_i\symdiff B_i)<\eps/3$. So
 $\int|f-\varphi|<\frac23\eps$.
@@ -375,8 +389,11 @@ $h=\ind_U$ almost everywhere. We show that $h$ is discontinuous at every
 point of $K$; since $m(K)=\frac12>0$, this contradicts Lebesgue's criterion.
 Let $x\in K$ and $\delta>0$. The point $x$ lies in one of the $2^n$
 closed intervals of $K_n$, of length $L_n\to0$; for $n$ large this interval
-$J$ lies in $(x-\delta,x+\delta)$. By the symmetry of the construction,
-the $2^n$ intervals of $K_n$ contain equal parts of $K$, so
+$J$ lies in $(x-\delta,x+\delta)$. At each step the same length is
+removed from the middle of every interval, so the $2^n$ intervals of $K_n$
+have the same length and the construction inside each of them is the same
+up to translation: the sets $K\cap J'$, $J'$ an interval of $K_n$, are
+translates of one another, with equal measures adding up to $m(K)$. So
 $m(K\cap J)=2^{-n}m(K)>0$; and $J$ contains a removed open interval, so
 $m(U\cap J)>0$. Since $h=\ind_U$ a.e., $h$ takes the value $1$ at points
 of $U\cap J$ and the value $0$ at points of $K\cap J$, in every
