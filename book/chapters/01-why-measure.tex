@@ -1,0 +1,1599 @@
+% Chapter 1: Why Measure Theory?
+\chapter{Why Measure Theory?}
+\label{ch:why-measure}
+\chaptersubtitle{What the Riemann integral and Jordan measure cannot do}
+
+\begin{chapterintro}
+The integral of calculus works well for continuous functions on closed
+bounded intervals. It breaks down as soon as one takes limits, integrates
+a function with many discontinuities, or asks what the ``length'' of a set
+such as the rationals should be. This chapter recalls the Riemann integral
+in the form given by Darboux, lists what it cannot do, and shows that
+integrating functions and measuring sets are one and the same problem. It
+then follows the oldest answer to the problem of measuring sets,
+approximating them from inside and from outside by finitely many boxes,
+which gives Jordan measure, and shows exactly where that answer stops. The
+remedy, covering by \emph{countably} many boxes, starts in
+\cref{ch:outer-measure}.
+
+You will learn:
+\begin{itemize}
+  \item the lower and upper Darboux sums and integrals, and Riemann's
+        criterion for integrability;
+  \item four things the Riemann integral cannot do, each with an example;
+  \item why measuring sets and integrating functions are the same problem,
+        and why countable additivity is the property to aim for;
+  \item the elementary measure of finite unions of boxes, and the proof
+        that it is well defined;
+  \item Jordan measure, and the theorem that a non-negative bounded
+        function is Riemann integrable exactly when the region under its
+        graph is Jordan measurable;
+  \item where Jordan measure fails: the rationals in $[0,1]$.
+\end{itemize}
+\prerequisites{a first course in real analysis: suprema and infima,
+uniform continuity of a continuous function on a closed bounded interval,
+countable sets, and the density of $\Q$ and of $\R\setminus\Q$ in $\R$.}
+\end{chapterintro}
+
+% =====================================================================
+\section{The Riemann integral, in Darboux's form}
+\label{why-measure:sec:darboux}
+% =====================================================================
+
+The idea of the Riemann integral is to trap the area under a graph between
+two sums of areas of rectangles, one from below and one from above, and to
+call the function integrable when the trap can be made as tight as we like.
+We fix the vocabulary first.
+
+\begin{definition}[Partition]
+\label{why-measure:def:partition}
+Let $a<b$ be real numbers. A \emph{partition} of $[a,b]$ is a finite
+sequence $P=(x_0,x_1,\dots,x_n)$ with
+\[
+  a=x_0<x_1<\dots<x_n=b .
+\]
+The intervals $[x_{j-1},x_j]$, $j=1,\dots,n$, are the \emph{cells} of $P$,
+and $\Delta x_j=x_j-x_{j-1}$ is the length of the $j$-th cell. A partition
+$P'$ \emph{refines} $P$ if every point of $P$ is a point of $P'$.
+\end{definition}
+
+\begin{definition}[Darboux sums]
+\label{why-measure:def:darboux-sums}
+Let $f\colon[a,b]\to\R$ be bounded and let $P=(x_0,\dots,x_n)$ be a
+partition of $[a,b]$. For $j=1,\dots,n$ put
+\[
+  m_j=\inf_{[x_{j-1},x_j]}f,
+  \qquad
+  M_j=\sup_{[x_{j-1},x_j]}f .
+\]
+The \emph{lower} and \emph{upper Darboux sums} of $f$ for $P$ are
+\[
+  L(f,P)=\sum_{j=1}^{n}m_j\,\Delta x_j,
+  \qquad
+  U(f,P)=\sum_{j=1}^{n}M_j\,\Delta x_j .
+\]
+\end{definition}
+
+Since $f$ is bounded, every $m_j$ and $M_j$ is a real number, so the sums
+are real numbers.
+
+\begin{intuition}
+When $f\ge 0$, $L(f,P)$ is the total area of rectangles standing on the
+cells and staying under the graph, and $U(f,P)$ the total area of
+rectangles reaching over it (\cref{why-measure:fig:darboux}). Whatever the
+area under the graph is, it should lie between the two.
+\end{intuition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=5.6cm,y=4.2cm]
+  \begin{scope}
+    \foreach \j in {0,...,7} {
+      \pgfmathsetmacro\xl{\j/8}
+      \pgfmathsetmacro\xr{(\j+1)/8}
+      \filldraw[fill=bookaccent!25,draw=bookaccent!70]
+        (\xl,0) rectangle (\xr,{\xl*\xl});
+    }
+    \draw[->] (0,0) -- (1.08,0) node[right] {$x$};
+    \draw[->] (0,0) -- (0,1.1);
+    \draw[thick,bookpitfall,domain=0:1,samples=60] plot (\x,{\x*\x});
+    \node[below] at (0,0) {$0$};
+    \node[below] at (1,0) {$1$};
+    \node[left] at (0,1) {$1$};
+    \node at (0.5,0.85) {$L(f,P_8)=0.2734$};
+  \end{scope}
+  \begin{scope}[xshift=7cm]
+    \foreach \j in {0,...,7} {
+      \pgfmathsetmacro\xl{\j/8}
+      \pgfmathsetmacro\xr{(\j+1)/8}
+      \filldraw[fill=bookexample!25,draw=bookexample!80]
+        (\xl,0) rectangle (\xr,{\xr*\xr});
+    }
+    \draw[->] (0,0) -- (1.08,0) node[right] {$x$};
+    \draw[->] (0,0) -- (0,1.1);
+    \draw[thick,bookpitfall,domain=0:1,samples=60] plot (\x,{\x*\x});
+    \node[below] at (0,0) {$0$};
+    \node[below] at (1,0) {$1$};
+    \node[left] at (0,1) {$1$};
+    \node at (0.42,0.85) {$U(f,P_8)=0.3984$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Lower (left) and upper (right) Darboux sums of $f(x)=x^2$ (red
+curve) on $[0,1]$, for the partition $P_8$ into $8$ cells of length
+$1/8$. Each rectangle stands on a cell; its height is the infimum of $f$ on
+the cell (left) or its supremum (right). The area under the curve, $1/3$,
+lies between the two sums (\cref{why-measure:ex:x2}).}
+\label{why-measure:fig:darboux}
+\end{figure}
+
+\begin{example}[Darboux sums of $x^2$]
+\label{why-measure:ex:x2}
+Let $f(x)=x^2$ on $[0,1]$ and let $P_n=(0,\tfrac1n,\tfrac2n,\dots,1)$ be the
+partition into $n$ cells of length $\Delta x_j=1/n$. Since $f$ is increasing
+on $[0,1]$, its infimum on the cell $[\frac{j-1}{n},\frac jn]$ is the value
+at the left end and its supremum the value at the right end:
+\[
+  m_j=\frac{(j-1)^2}{n^2},\qquad M_j=\frac{j^2}{n^2}.
+\]
+With $\sum_{k=1}^{N}k^2=\frac{N(N+1)(2N+1)}{6}$,
+\begin{align*}
+  L(f,P_n)&=\sum_{j=1}^{n}\frac{(j-1)^2}{n^2}\cdot\frac1n
+           =\frac{1}{n^3}\sum_{k=1}^{n-1}k^2
+           =\frac{(n-1)\,n\,(2n-1)}{6n^3},\\
+  U(f,P_n)&=\sum_{j=1}^{n}\frac{j^2}{n^2}\cdot\frac1n
+           =\frac{1}{n^3}\sum_{j=1}^{n}j^2
+           =\frac{n\,(n+1)\,(2n+1)}{6n^3}.
+\end{align*}
+For $n=8$:
+\[
+  L(f,P_8)=\frac{7\cdot 8\cdot 15}{6\cdot 512}=\frac{840}{3072}=0.2734375,
+  \qquad
+  U(f,P_8)=\frac{8\cdot 9\cdot 17}{6\cdot 512}=\frac{1224}{3072}
+  =0.3984375 .
+\]
+The gap is
+\[
+  U(f,P_n)-L(f,P_n)=\frac{1}{n^3}\sum_{j=1}^{n}\bigl(j^2-(j-1)^2\bigr)
+  =\frac{1}{n^3}\cdot n^2=\frac1n,
+\]
+the sum telescoping to $n^2-0^2$; for $n=8$ it is
+$0.3984375-0.2734375=0.125=1/8$.
+\end{example}
+
+Adding points to a partition can only tighten the trap.
+
+\begin{lemma}[Refining a partition]
+\label{why-measure:lem:refine}
+Let $f\colon[a,b]\to\R$ be bounded, and let $P'$ be a partition that
+refines $P$. Then
+\[
+  L(f,P)\le L(f,P')\le U(f,P')\le U(f,P).
+\]
+\end{lemma}
+
+\begin{proof}
+The middle inequality holds because $m_j\le M_j$ on every cell. For the
+outer ones, $P'$ is obtained from $P$ by adding finitely many points one at
+a time, so it is enough to treat the case where $P'$ has exactly one more
+point $y$ than $P=(x_0,\dots,x_n)$, say $x_{k-1}<y<x_k$. Only the $k$-th
+cell changes: it is split into $[x_{k-1},y]$ and $[y,x_k]$. Let
+\[
+  m'=\inf_{[x_{k-1},y]}f,\qquad m''=\inf_{[y,x_k]}f .
+\]
+An infimum over a subset is at least the infimum over the whole set, so
+$m'\ge m_k$ and $m''\ge m_k$. Hence the contribution of the $k$-th cell to
+the lower sum changes from $m_k\,\Delta x_k$ to
+\[
+  m'(y-x_{k-1})+m''(x_k-y)\;\ge\;m_k(y-x_{k-1})+m_k(x_k-y)=m_k\,\Delta x_k,
+\]
+and all other terms are unchanged; so $L(f,P)\le L(f,P')$. In the same way
+the two suprema on the halves are at most $M_k$, so $U(f,P')\le U(f,P)$.
+\end{proof}
+
+\begin{lemma}[Lower sums never exceed upper sums]
+\label{why-measure:lem:lower-upper}
+Let $f\colon[a,b]\to\R$ be bounded. For any two partitions $P$ and $Q$ of
+$[a,b]$, $L(f,P)\le U(f,Q)$.
+\end{lemma}
+
+\begin{proof}
+Let $P\cup Q$ be the partition whose points are those of $P$ together with
+those of $Q$, in increasing order. It refines both $P$ and $Q$, so by
+\cref{why-measure:lem:refine}
+\[
+  L(f,P)\le L(f,P\cup Q)\le U(f,P\cup Q)\le U(f,Q). \qedhere
+\]
+\end{proof}
+
+By \cref{why-measure:lem:lower-upper}, the set of all lower sums of $f$ is
+bounded above (by any upper sum), and the set of all upper sums is bounded
+below (by any lower sum). Both sets are non-empty, so the following supremum
+and infimum are real numbers.
+
+\begin{definition}[Darboux integrals, Riemann integral]
+\label{why-measure:def:riemann}
+Let $f\colon[a,b]\to\R$ be bounded. The \emph{lower} and \emph{upper
+Darboux integrals} of $f$ are
+\[
+  \lowint_a^b f=\sup_P L(f,P),
+  \qquad
+  \upint_a^b f=\inf_P U(f,P),
+\]
+the supremum and infimum being over all partitions $P$ of $[a,b]$. The
+function $f$ is \emph{Riemann integrable} if $\lowint_a^b f=\upint_a^b f$;
+the common value is its \emph{Riemann integral}, written
+$\int_a^b f$ or $\int_a^b f(x)\,dx$.
+\end{definition}
+
+\begin{proposition}
+\label{why-measure:prop:lower-le-upper}
+For every bounded $f\colon[a,b]\to\R$,
+$\lowint_a^b f\le\upint_a^b f$.
+\end{proposition}
+
+\begin{proof}
+Fix a partition $Q$. By \cref{why-measure:lem:lower-upper}, $U(f,Q)$ is an
+upper bound of all lower sums, hence $\lowint_a^b f\le U(f,Q)$. So
+$\lowint_a^b f$ is a lower bound of all upper sums, hence
+$\lowint_a^b f\le\upint_a^b f$.
+\end{proof}
+
+\begin{intuition}
+The lower integral is the best estimate from below that rectangles under
+the graph can give, the upper integral the best estimate from above. A
+function is Riemann integrable when the two meet, and then there is only
+one sensible value for the area.
+\end{intuition}
+
+\begin{remark}
+Riemann's own definition uses \emph{Riemann sums}
+$\sum_j f(x_j^*)\,\Delta x_j$, with a point $x_j^*$ chosen in each cell,
+and asks that they converge as the longest cell shrinks to $0$. It defines
+the same integrable functions and the same integral as
+\cref{why-measure:def:riemann}; this is proved in Tao's book
+(Exercise~1.1.22). We use Darboux's form, as Axler and Capi\'nski \& Kopp
+do, because it needs no choice of points.
+\end{remark}
+
+In practice one does not compute a supremum over all partitions: it is
+enough to find one partition with a small gap.
+
+\begin{proposition}[Riemann's criterion]
+\label{why-measure:prop:criterion}
+A bounded function $f\colon[a,b]\to\R$ is Riemann integrable if and only if
+for every $\eps>0$ there is a partition $P$ of $[a,b]$ with
+$U(f,P)-L(f,P)<\eps$.
+\end{proposition}
+
+\begin{proof}
+($\Rightarrow$) Let $I=\int_a^b f$ and $\eps>0$. Since $I$ is the supremum
+of the lower sums, there is a partition $P_1$ with $L(f,P_1)>I-\eps/2$;
+since $I$ is also the infimum of the upper sums, there is a partition $P_2$
+with $U(f,P_2)<I+\eps/2$. The partition $P=P_1\cup P_2$ refines both, so by
+\cref{why-measure:lem:refine}
+\[
+  U(f,P)-L(f,P)\le U(f,P_2)-L(f,P_1)<(I+\eps/2)-(I-\eps/2)=\eps .
+\]
+($\Leftarrow$) For every partition $P$,
+$L(f,P)\le\lowint_a^b f\le\upint_a^b f\le U(f,P)$ by definition of the
+supremum and infimum and by \cref{why-measure:prop:lower-le-upper}. Hence
+$0\le\upint_a^b f-\lowint_a^b f\le U(f,P)-L(f,P)$. If the right-hand side
+can be made smaller than any $\eps>0$, the difference of the two integrals
+is $0$.
+\end{proof}
+
+\begin{example}[The integral of $x^2$]
+\label{why-measure:ex:x2-integral}
+In \cref{why-measure:ex:x2}, $U(f,P_n)-L(f,P_n)=1/n$, which is smaller than
+any $\eps>0$ for $n$ large, so $f(x)=x^2$ is Riemann integrable on $[0,1]$
+by \cref{why-measure:prop:criterion}. Its integral lies between
+$L(f,P_n)=\frac{(n-1)(2n-1)}{6n^2}$ and $U(f,P_n)=\frac{(n+1)(2n+1)}{6n^2}$
+for every $n$, and both bounds tend to $\frac{2}{6}=\frac13$. Hence
+$\int_0^1x^2\,dx=\frac13$. For $n=8$ the bounds are
+$0.2734\le\frac13\le0.3984$.
+\end{example}
+
+\begin{theorem}[Continuous functions are Riemann integrable]
+\label{why-measure:thm:continuous}
+Every continuous function $f\colon[a,b]\to\R$ is Riemann integrable.
+\end{theorem}
+
+\begin{proof}
+A continuous function on a closed bounded interval is bounded and
+uniformly continuous (standard results of real analysis). Let $\eps>0$. By
+uniform continuity there is $\delta>0$ such that
+\[
+  |f(s)-f(t)|<\frac{\eps}{2(b-a)}\quad\text{whenever }s,t\in[a,b],\
+  |s-t|<\delta .
+\]
+Choose a partition $P$ whose cells all have length less than $\delta$, for
+instance $n$ equal cells with $(b-a)/n<\delta$. Any two points $s,t$ of the
+same cell satisfy $|s-t|<\delta$, so $f(s)-f(t)<\eps/(2(b-a))$; taking the
+supremum over $s$ and the infimum over $t$ gives
+$M_j-m_j\le\eps/(2(b-a))$ for every $j$. Therefore
+\[
+  U(f,P)-L(f,P)=\sum_{j=1}^{n}(M_j-m_j)\,\Delta x_j
+  \le\frac{\eps}{2(b-a)}\sum_{j=1}^{n}\Delta x_j=\frac{\eps}{2}<\eps,
+\]
+and \cref{why-measure:prop:criterion} applies.
+\end{proof}
+
+The Riemann integral also commutes with limits, provided the convergence is
+uniform.
+
+\begin{proposition}[Uniform limits]
+\label{why-measure:prop:uniform}
+Let $f_1,f_2,\dots$ be Riemann integrable on $[a,b]$ and suppose that
+$f_k\to f$ uniformly on $[a,b]$. Then $f$ is Riemann integrable and
+$\int_a^b f_k\to\int_a^b f$.
+\end{proposition}
+
+\begin{proof}
+Let $\eta_k=\sup_{[a,b]}|f-f_k|$, so $\eta_k\to0$. For $k$ with
+$\eta_k\le1$ we have $|f|\le|f_k|+1$, so $f$ is bounded. On every cell of
+any partition $P$,
+\[
+  \sup f\le\sup f_k+\eta_k,\qquad \inf f\ge\inf f_k-\eta_k,
+\]
+because $f_k-\eta_k\le f\le f_k+\eta_k$ everywhere. Multiplying by the
+lengths of the cells and adding,
+\begin{equation}
+\label{why-measure:eq:uniform}
+  U(f,P)\le U(f_k,P)+\eta_k(b-a),\qquad
+  L(f,P)\ge L(f_k,P)-\eta_k(b-a).
+\end{equation}
+\emph{Integrability.} Let $\eps>0$. Choose $k$ with
+$2\eta_k(b-a)<\eps/2$, then (by \cref{why-measure:prop:criterion} applied
+to $f_k$) a partition $P$ with $U(f_k,P)-L(f_k,P)<\eps/2$. Subtracting the
+two inequalities of \eqref{why-measure:eq:uniform},
+\[
+  U(f,P)-L(f,P)\le U(f_k,P)-L(f_k,P)+2\eta_k(b-a)<\eps .
+\]
+\emph{Limit of the integrals.} For every $k$ and every partition $P$,
+\eqref{why-measure:eq:uniform} gives $\int_a^b f\le U(f,P)\le
+U(f_k,P)+\eta_k(b-a)$; taking the infimum over $P$,
+$\int_a^b f\le\int_a^b f_k+\eta_k(b-a)$. The lower sums give
+$\int_a^b f\ge\int_a^b f_k-\eta_k(b-a)$ in the same way. Hence
+$\bigl|\int_a^b f-\int_a^b f_k\bigr|\le\eta_k(b-a)\to0$.
+\end{proof}
+
+Uniform convergence is a strong requirement: most limits that occur in
+analysis and in probability are only pointwise, or ``almost everywhere''.
+The next section shows what goes wrong without it.
+
+% =====================================================================
+\section{What the Riemann integral cannot do}
+\label{why-measure:sec:failures}
+% =====================================================================
+
+\subsection{Functions with too many discontinuities}
+
+\begin{example}[Dirichlet's function]
+\label{why-measure:ex:dirichlet}
+Let $\ind_{\Q}\colon[0,1]\to\R$ be the indicator function of the rationals:
+$\ind_{\Q}(x)=1$ if $x$ is rational and $0$ otherwise. Every cell
+$[x_{j-1},x_j]$ of a partition has positive length, so it contains a
+rational number and an irrational number (both $\Q$ and $\R\setminus\Q$
+are dense in $\R$). Hence $m_j=0$ and $M_j=1$ for every cell, and for
+every partition $P$
+\[
+  L(\ind_{\Q},P)=\sum_j0\cdot\Delta x_j=0,
+  \qquad
+  U(\ind_{\Q},P)=\sum_j1\cdot\Delta x_j=1 .
+\]
+So $\lowint_0^1\ind_{\Q}=0\neq1=\upint_0^1\ind_{\Q}$, and $\ind_{\Q}$ is
+not Riemann integrable.
+\end{example}
+
+\begin{intuition}
+The rationals form a countable set: they can be listed as
+$r_1,r_2,\dots$, while $[0,1]$ cannot be listed at all. In any reasonable
+sense $\Q$ is a ``small'' part of $[0,1]$, and the integral of $\ind_{\Q}$
+should be $0$. The Riemann integral cannot see this. It only looks at
+intervals, and every interval of positive length meets both the rationals
+and the irrationals.
+\end{intuition}
+
+\subsection{Unbounded functions and unbounded intervals}
+
+Darboux sums are defined only for bounded functions on bounded intervals.
+
+\begin{example}[An unbounded function]
+\label{why-measure:ex:sqrt}
+Let $f(x)=1/\sqrt x$ for $0<x\le1$ and $f(0)=0$. For any partition of
+$[0,1]$, $f$ is unbounded on the first cell $[0,x_1]$, so
+$M_1=+\infty$ and no upper sum is a real number. Yet the area under the
+graph is finite in any reasonable sense: for $0<a<1$, $f$ is continuous on
+$[a,1]$ and, by the fundamental theorem of calculus,
+\[
+  \int_a^1\frac{dx}{\sqrt x}=\Bigl[2\sqrt x\Bigr]_a^1=2-2\sqrt a
+  \;\xrightarrow[a\to0]{}\;2 .
+\]
+Calculus defines the \emph{improper integral} $\int_0^1 f$ as this limit.
+Unbounded intervals are handled the same way, for instance
+$\int_1^{\infty}x^{-2}\,dx=\lim_{b\to\infty}\bigl[-x^{-1}\bigr]_1^b
+=\lim_{b\to\infty}(1-1/b)=1$.
+\end{example}
+
+The improper integral is a patch: it needs to know where the singularities
+are, and it fails when they are everywhere.
+
+\begin{example}[Singular at every rational]
+\label{why-measure:ex:everywhere-singular}
+List the rationals of $[0,1)$ as $r_1,r_2,\dots$. For each $k$ let
+$g_k(x)=(x-r_k)^{-1/2}$ for $x>r_k$ and $g_k(x)=0$ for $x\le r_k$, and put
+\[
+  f(x)=\sum_{k=1}^{\infty}2^{-k}g_k(x)\in[0,+\infty],\qquad x\in[0,1].
+\]
+Each $g_k$ has improper integral
+$\int_{r_k}^1(x-r_k)^{-1/2}dx=2\sqrt{1-r_k}\le2$, so one expects
+$\int_0^1f\le\sum_k2^{-k}\cdot2=2$. But $f$ is unbounded on every interval
+$(c,d)\subset[0,1]$ with $c<d$: such an interval contains some $r_k$, and
+for $x\in(r_k,d)$, $f(x)\ge2^{-k}(x-r_k)^{-1/2}$, which tends to $+\infty$
+as $x$ decreases to $r_k$. So $f$ has no Riemann integral on any interval of
+positive length, proper or improper. The Lebesgue integral gives
+$\int_0^1f=\sum_k2^{-k}\,2\sqrt{1-r_k}\le2$, as expected
+(\cref{ch:integral}).
+\end{example}
+
+\subsection{Limits}
+
+A theory of integration is used mostly through limits: series of
+functions, approximations, differentiation under the integral sign. Two
+kinds of failure must be told apart.
+
+\begin{example}[An increasing limit that is not integrable]
+\label{why-measure:ex:increasing}
+List the rationals of $[0,1]$ as $r_1,r_2,\dots$ and let
+$f_k=\ind_{\{r_1,\dots,r_k\}}$, the function equal to $1$ at
+$r_1,\dots,r_k$ and $0$ elsewhere.
+\begin{itemize}
+  \item \emph{Each $f_k$ is integrable, with integral $0$.} Every cell of
+        a partition contains points outside the finite set
+        $\{r_1,\dots,r_k\}$, so $m_j=0$ and $L(f_k,P)=0$ for every $P$.
+        For the partition $P_n$ into $n$ equal cells, a point $r_i$ lies in
+        at most two cells, so at most $2k$ cells have $M_j=1$ and the
+        others have $M_j=0$; hence $U(f_k,P_n)\le 2k\cdot\frac1n$. As
+        $n\to\infty$, \cref{why-measure:prop:criterion} shows that $f_k$
+        is integrable, and $0=L(f_k,P_n)\le\int_0^1f_k\le\frac{2k}{n}$ gives
+        $\int_0^1f_k=0$.
+  \item \emph{The sequence increases to $\ind_{\Q}$.} We have
+        $0\le f_1\le f_2\le\dots\le1$. If $x$ is irrational, $f_k(x)=0$
+        for all $k$. If $x$ is rational, $x=r_i$ for some $i$, and
+        $f_k(x)=1$ for all $k\ge i$. So $f_k(x)\to\ind_{\Q}(x)$ for every
+        $x$.
+\end{itemize}
+The limit is Dirichlet's function, which is not Riemann integrable
+(\cref{why-measure:ex:dirichlet}).
+\end{example}
+
+\begin{example}[Mass escaping into a spike]
+\label{why-measure:ex:spike}
+For $n\ge1$ let $f_n\colon[0,1]\to\R$ be the ``tent'' with base $[0,1/n]$
+and height $2n$ (\cref{why-measure:fig:spike}):
+\[
+  f_n(x)=
+  \begin{cases}
+    4n^2x & 0\le x\le\frac{1}{2n},\\[2pt]
+    4n-4n^2x & \frac{1}{2n}\le x\le\frac1n,\\[2pt]
+    0 & \frac1n\le x\le1 .
+  \end{cases}
+\]
+Each $f_n$ is continuous, and its integral is the area of a triangle of
+base $\frac1n$ and height $2n$: $\int_0^1f_n=\frac12\cdot\frac1n\cdot2n=1$.
+But $f_n(x)\to0$ for every $x$: $f_n(0)=0$, and for $x>0$, $f_n(x)=0$ as
+soon as $\frac1n\le x$. So
+\[
+  \lim_{n\to\infty}\int_0^1f_n=1\neq0=\int_0^1\lim_{n\to\infty}f_n .
+\]
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=10cm,y=0.42cm]
+  \draw[->] (0,0) -- (1.06,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,9) node[above] {$f_n(x)$};
+  \foreach \t in {2,4,8} \draw (0,\t) -- (-0.01,\t) node[left] {$\t$};
+  \node[below] at (0,0) {$0$};
+  \foreach \x/\l in {1/1,0.5/\frac12,0.25/\frac14}
+    \draw (\x,0) -- (\x,-0.15) node[below] {$\l$};
+  \draw[thick,bookaccent] (0,0) -- (0.5,2) -- (1,0);
+  \draw[thick,bookexample] (0,0) -- (0.25,4) -- (0.5,0);
+  \draw[thick,bookpitfall] (0,0) -- (0.125,8) -- (0.25,0);
+  \node[bookaccent,above right] at (0.5,2) {$f_1$};
+  \node[bookexample,above right] at (0.25,4) {$f_2$};
+  \node[bookpitfall,right] at (0.13,8) {$f_4$};
+\end{tikzpicture}
+\caption{The tents $f_1,f_2,f_4$ of \cref{why-measure:ex:spike}: $f_n$ has
+base $[0,1/n]$ and height $2n$, so its area is always $1$. At each fixed
+$x>0$ the tents eventually pass to the left of $x$, and $f_n(x)=0$ from then
+on: the limit is $0$, while the area stays $1$.}
+\label{why-measure:fig:spike}
+\end{figure}
+
+\begin{pitfall}[Two different failures]
+The two examples fail for different reasons. In
+\cref{why-measure:ex:increasing} the integrals behave as they should (they
+are all $0$, the expected answer) but the limit function falls outside the
+theory. That is a defect of the Riemann integral: a good theory should
+contain the limit of an increasing, bounded sequence of integrable
+functions. In \cref{why-measure:ex:spike} the limit $0$ is integrable and
+the integrals still do not converge to its integral. That is not a defect:
+the Lebesgue integral gives exactly the same numbers. It shows that
+pointwise convergence alone never allows one to exchange limit and
+integral; an extra hypothesis is needed. Uniform convergence
+(\cref{why-measure:prop:uniform}) is one, but it is too strong for most
+uses. The Lebesgue theory replaces it by two much weaker ones: monotone
+convergence and domination by an integrable function
+(\cref{ch:integral}). In \cref{why-measure:ex:spike} there is no such
+dominating function (\cref{why-measure:exr:dominate}).
+\end{pitfall}
+
+\begin{mlthread}[Gradients of expectations]
+Training a model often requires the gradient of an expected loss,
+$\nabla_\theta\,\E[\ell(X,\theta)]$, and the usual estimator computes
+$\E[\nabla_\theta\ell(X,\theta)]$ instead, by averaging gradients over a
+mini-batch. Exchanging the gradient and the expectation is an exchange of a
+limit (of difference quotients) and an integral. It is justified by the
+dominated convergence theorem of \cref{ch:integral} when the difference
+quotients are dominated by an integrable function, and it can fail, as in
+\cref{why-measure:ex:spike}, when they are not.
+\end{mlthread}
+
+\subsection{Completeness}
+
+The distance $d_1(f,g)=\int_0^1|f-g|$ between continuous functions on
+$[0,1]$ is the one that matters for integration: two functions are close
+when the area between their graphs is small. With this distance, the space
+$C([0,1])$ of continuous functions has a hole, in the same way as $\Q$ has
+holes for the usual distance.
+
+\begin{example}[A Cauchy sequence without a continuous limit]
+\label{why-measure:ex:incomplete}
+For $n\ge2$ let $g_n\in C([0,1])$ be $0$ on $[0,\frac12]$, $1$ on
+$[\frac12+\frac1n,1]$, and linear in between
+(\cref{why-measure:fig:ramps}).
+\begin{itemize}
+  \item \emph{The sequence is Cauchy for $d_1$.} Let $m>n\ge2$. Both
+        functions vanish on $[0,\frac12]$ and both equal $1$ on
+        $[\frac12+\frac1n,1]$ (because $\frac12+\frac1m<\frac12+\frac1n$).
+        In between, both take values in $[0,1]$, so $|g_m-g_n|\le1$ there.
+        Hence $d_1(g_m,g_n)\le1\cdot\frac1n$, which is small when $n$ is
+        large.
+  \item \emph{There is no continuous limit.} Suppose $h\in C([0,1])$ and
+        $d_1(g_n,h)\to0$. On $[0,\frac12]$, $g_n=0$, so
+        $\int_0^{1/2}|h|\le d_1(g_n,h)$ for every $n$, hence
+        $\int_0^{1/2}|h|=0$. A continuous function $|h|\ge0$ with integral
+        $0$ on an interval vanishes there (if $|h(x_0)|=c>0$, then
+        $|h|>c/2$ on an interval of positive length $\ell$ around $x_0$,
+        and the integral would be at least $c\ell/2>0$). So $h=0$ on
+        $[0,\frac12]$. Likewise, for any $\delta>0$ and every
+        $n\ge1/\delta$, $g_n=1$ on $[\frac12+\delta,1]$, so
+        $\int_{1/2+\delta}^1|h-1|\le d_1(g_n,h)\to0$, and $h=1$ on
+        $[\frac12+\delta,1]$. As $\delta$ is arbitrary, $h=1$ on
+        $(\frac12,1]$. Then $h(\frac12)=0$ while $h(x)=1$ for every
+        $x>\frac12$, so $h$ is not continuous at $\frac12$: a
+        contradiction.
+\end{itemize}
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=9cm,y=2.6cm]
+  \draw[->] (0,0) -- (1.06,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.3);
+  \node[below] at (0,0) {$0$};
+  \draw (0.5,0) -- (0.5,-0.04) node[below] {$\frac12$};
+  \draw (1,0) -- (1,-0.04) node[below] {$1$};
+  \draw (0,1) -- (-0.01,1) node[left] {$1$};
+  \draw[thick,bookaccent] (0,0) -- (0.5,0) -- (1,1);
+  \draw[thick,bookexample] (0.5,0) -- (0.75,1) -- (1,1);
+  \draw[thick,bookpitfall] (0.5,0) -- (0.625,1) -- (0.75,1);
+  \draw[very thick,black!60,dashed] (0.5,1.12) -- (1,1.12);
+  \draw[very thick,black!60,dashed] (0,0.03) -- (0.5,0.03);
+  \node[bookaccent,right] at (0.86,0.6) {$g_2$};
+  \node[bookexample,left] at (0.7,0.75) {$g_4$};
+  \node[bookpitfall,left] at (0.6,0.6) {$g_8$};
+  \node[black!70,above] at (0.75,1.12) {limit $\ind_{(1/2,1]}$};
+\end{tikzpicture}
+\caption{The continuous ramps $g_2,g_4,g_8$ of
+\cref{why-measure:ex:incomplete}: $g_n$ rises linearly from $0$ at
+$\frac12$ to $1$ at $\frac12+\frac1n$. As $n$ grows, the area between two
+ramps tends to $0$, but the ramps approach the step function
+$\ind_{(1/2,1]}$ (dashed), which is not continuous.}
+\label{why-measure:fig:ramps}
+\end{figure}
+
+\begin{remark}
+\label{why-measure:rem:riemann-incomplete}
+The ramps approach $\ind_{(1/2,1]}$, which is Riemann integrable. So in
+this example the hole disappears if we enlarge $C([0,1])$ to all Riemann
+integrable functions. This is not true in general: there are Cauchy
+sequences of step functions (for $d_1$) whose natural limit is the
+indicator function of an open set whose complement is a ``fat'' Cantor set
+of positive length, and no Riemann integrable function is their limit. We
+prove this in \cref{ch:riemann-lebesgue}. The space $L^1$ of Lebesgue
+integrable functions has no holes: it is complete (\cref{ch:lp}).
+\end{remark}
+
+\begin{keyidea}[Four failures]
+The Riemann integral
+\begin{enumerate}[label=(\arabic*)]
+  \item sees only intervals, so it cannot integrate $\ind_{\Q}$;
+  \item needs bounded functions on bounded intervals;
+  \item is not closed under increasing limits of bounded functions;
+  \item gives a space of integrable functions with holes.
+\end{enumerate}
+The Lebesgue integral repairs all four: (1) and (3) in
+\cref{ch:integral,ch:riemann-lebesgue}, (2) in \cref{ch:integral}, (4) in
+\cref{ch:lp}.
+\end{keyidea}
+
+% =====================================================================
+\section{Integrating functions and measuring sets}
+\label{why-measure:sec:measuring}
+% =====================================================================
+
+For $f\colon[a,b]\to[0,\infty)$, the integral is meant to be the area of the
+region under the graph,
+\[
+  \Omega_f=\bigl\{(x,t)\in\R^2:\ a\le x\le b,\ 0\le t\le f(x)\bigr\}.
+\]
+In particular, for a set $E\subset[a,b]$ the region under the graph of
+$\ind_E$ is $E\times[0,1]$ together with the segment $[a,b]\times\{0\}$, so
+the integral of $\ind_E$ should be the length of $E$. The question ``what
+is $\int_0^1\ind_{\Q}$?'' is the question ``what is the length of
+$\Q\cap[0,1]$?''. A theory of integration contains a theory of length (of
+area, of volume), and conversely, as the following picture suggests, a
+theory of length gives a theory of integration.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=6cm,y=3.6cm,
+  declare function={f(\x)=0.55+0.35*sin(3*180*\x);}]
+  \begin{scope}
+    \foreach \j in {0,...,9} {
+      \pgfmathsetmacro\xl{\j/10}
+      \pgfmathsetmacro\xm{(\j+0.5)/10}
+      \filldraw[fill=bookaccent!20,draw=bookaccent!60]
+        (\xl,0) rectangle ({\xl+0.1},{f(\xm)});
+    }
+    \draw[thick,bookpitfall,domain=0:1,samples=100] plot (\x,{f(\x)});
+    \draw[->] (0,0) -- (1.07,0) node[right] {$x$};
+    \draw[->] (0,0) -- (0,1.05);
+    \node[below,align=center] at (0.5,-0.08)
+      {Riemann: cut the \emph{domain}};
+  \end{scope}
+  \begin{scope}[xshift=7.2cm]
+    \fill[bookexample!25] (0,0.70) rectangle (1,0.78);
+    \draw[bookexample,dashed] (0,0.70) -- (1,0.70)
+      node[right] {$t$};
+    \draw[bookexample,dashed] (0,0.78) -- (1,0.78)
+      node[right] {$t+h$};
+    \draw[thick,bookpitfall,domain=0:1,samples=100] plot (\x,{f(\x)});
+    \draw[->] (0,0) -- (1.07,0) node[right] {$x$};
+    \draw[->] (0,0) -- (0,1.05);
+    \draw[line width=3pt,bookexample] (0.0470,0) -- (0.2863,0);
+    \draw[line width=3pt,bookexample] (0.7137,0) -- (0.9530,0);
+    \draw[bookexample!70,dotted] (0.0470,0) -- (0.0470,0.70);
+    \draw[bookexample!70,dotted] (0.2863,0) -- (0.2863,0.70);
+    \draw[bookexample!70,dotted] (0.7137,0) -- (0.7137,0.70);
+    \draw[bookexample!70,dotted] (0.9530,0) -- (0.9530,0.70);
+    \node[below,align=center] at (0.5,-0.08)
+      {Lebesgue: cut the \emph{range}; measure $\{f>t\}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Two ways to compute the area under the graph of
+$f(x)=0.55+0.35\sin(3\pi x)$ (red). Left: cut the $x$-axis into intervals
+and add up rectangles, as in the Riemann integral. Right: cut the $t$-axis
+into thin bands $[t,t+h]$. The part of the area in a band is about $h$
+times the length of the set $\{x: f(x)>t\}$, drawn thick on the $x$-axis
+(here $t=0.70$ and the set is $(0.047,0.286)\cup(0.714,0.953)$). The
+second way needs the length of sets $\{f>t\}$, which for a general $f$ can
+be far from a finite union of intervals.}
+\label{why-measure:fig:slicing}
+\end{figure}
+
+\begin{intuition}[Lebesgue's idea]
+Riemann groups the points $x$ by where they are; Lebesgue groups them by
+the value $f(x)$. Adding up ``value $\times$ length of the set where $f$
+takes about that value'' only needs one thing: to know the length of sets
+such as $\{x: f(x)>t\}$. For a continuous $f$ these are finite or
+countable unions of intervals; for the limits of
+\cref{why-measure:sec:failures} they can be as complicated as $\Q$. So the
+first task is to measure sets, and the integral follows (\cref{ch:integral}).
+\end{intuition}
+
+\paragraph{The problem of measure.} We would like a function $m$ that
+assigns to every subset $E$ of $\R^d$ a ``volume'' $m(E)\in[0,+\infty]$,
+with three properties:
+\begin{enumerate}[label=(M\arabic*)]
+  \item \label{why-measure:M1} \emph{normalisation:} the volume of a box
+        $[a_1,b_1]\times\dots\times[a_d,b_d]$ is
+        $(b_1-a_1)\cdots(b_d-a_d)$;
+  \item \label{why-measure:M2} \emph{countable additivity:} if
+        $E_1,E_2,\dots$ are pairwise disjoint, then
+        $m\bigl(\bigcup_kE_k\bigr)=\sum_km(E_k)$;
+  \item \label{why-measure:M3} \emph{translation invariance:}
+        $m(E+x)=m(E)$ for every $x\in\R^d$, where
+        $E+x=\{y+x:y\in E\}$.
+\end{enumerate}
+No such function exists, already for $d=1$: Vitali's construction of a
+non-measurable set (\cref{ch:measurable-sets}) shows that
+\ref{why-measure:M1}--\ref{why-measure:M3} contradict each other when $m$
+must be defined on \emph{all} subsets. The way out is to define $m$ only on
+a class of ``measurable'' sets, as large as possible, and to keep the three
+properties there. There are two classical answers. \emph{Jordan measure}
+(\cref{why-measure:sec:jordan}) keeps finite additivity on a small class;
+\emph{Lebesgue measure} (\cref{ch:outer-measure,ch:measurable-sets}) keeps
+countable additivity on a very large class.
+
+\paragraph{Why countable additivity.} Finite additivity,
+$m(E\cup F)=m(E)+m(F)$ for disjoint $E,F$, is the minimum one expects from a
+notion of volume. Countable additivity asks more, and the reason is limits.
+Here is the probabilistic version of the argument, which is how Capi\'nski
+\& Kopp introduce the subject. ``Choose a number $X$ uniformly at random in
+$[0,1]$'' should mean that the probability that $X$ falls in an interval
+$I\subset[0,1]$ is its length: $\Prob(X\in I)=b-a$ for $I$ with end points
+$a\le b$. Then every single point has probability $0$, since
+$\{x\}\subset[x,x+\eps]$ gives $\Prob(X=x)\le\eps$ for every $\eps>0$.
+Finite additivity gives probability $0$ to every finite set, but it says
+nothing about $\Q\cap[0,1]$. Countable additivity settles it: listing the
+rationals as $r_1,r_2,\dots$,
+\[
+  \Prob(X\in\Q)=\sum_{k=1}^{\infty}\Prob(X=r_k)=\sum_{k=1}^{\infty}0=0 .
+\]
+A number chosen at random is irrational with probability one, which is the
+answer that \cref{why-measure:ex:dirichlet} was asking for.
+
+% =====================================================================
+\section{Elementary sets and their measure}
+\label{why-measure:sec:elementary}
+% =====================================================================
+
+We now follow the oldest strategy for measuring a set: approximate it by
+sets whose volume is obvious, namely finite unions of boxes. This section
+treats the boxes and their finite unions; \cref{why-measure:sec:jordan}
+does the approximation.
+
+An \emph{interval} is a subset of $\R$ of one of the forms
+$[a,b]$, $[a,b)$, $(a,b]$, $(a,b)$ with $a\le b$ real; degenerate intervals
+are allowed, so $[a,a]=\{a\}$ and $(a,a)=[a,a)=(a,a]=\varnothing$ are
+intervals. A non-empty box $I_1\times\dots\times I_d$ determines its factors
+$I_k$ (they are its projections onto the axes), and an empty box has at
+least one empty factor, of length $0$. So the volume in the following
+definition depends only on the box, not on how it is written.
+
+\begin{definition}[Intervals, boxes, elementary sets]
+\label{why-measure:def:box}
+The \emph{length} of an interval $I$ with end points $a\le b$ is
+$\vol I=b-a$. A \emph{box} in $\R^d$ is a product
+$B=I_1\times\dots\times I_d$ of $d$ intervals; its \emph{volume} is
+$\vol B=\vol{I_1}\cdots\vol{I_d}$. An \emph{elementary set} is a union of
+finitely many boxes. We write $\Elem(\R^d)$ for the collection of
+elementary subsets of $\R^d$.
+\end{definition}
+
+\begin{lemma}[Boolean closure]
+\label{why-measure:lem:boolean}
+If $E,F\in\Elem(\R^d)$ and $x\in\R^d$, then $E\cup F$, $E\cap F$,
+$E\setminus F$, $E\symdiff F$ and $E+x$ are elementary.
+\end{lemma}
+
+\begin{proof}
+\emph{Union:} the union of two finite families of boxes is a finite family.
+\emph{Intersection:} the intersection of two intervals is an interval
+(possibly empty), so the intersection of two boxes is a box:
+\[
+  (I_1\times\dots\times I_d)\cap(J_1\times\dots\times J_d)
+  =(I_1\cap J_1)\times\dots\times(I_d\cap J_d).
+\]
+If $E=\bigcup_iB_i$ and $F=\bigcup_jC_j$, then
+$E\cap F=\bigcup_{i,j}(B_i\cap C_j)$ is a finite union of boxes.
+\emph{Difference:} first let $B=I_1\times\dots\times I_d$ and
+$C=J_1\times\dots\times J_d$ be boxes. A point $y\in B$ is outside $C$
+exactly when some coordinate $y_k$ is outside $J_k$; sorting the points of
+$B\setminus C$ by the first such $k$ gives
+\[
+  B\setminus C=\bigcup_{k=1}^{d}
+  (I_1\cap J_1)\times\dots\times(I_{k-1}\cap J_{k-1})
+  \times(I_k\setminus J_k)\times I_{k+1}\times\dots\times I_d .
+\]
+The difference $I_k\setminus J_k$ of two intervals is a union of at most
+two intervals, so $B\setminus C$ is elementary. In general,
+\[
+  E\setminus F=\bigcup_i\Bigl(B_i\setminus\bigcup_jC_j\Bigr)
+  =\bigcup_i\bigcap_j(B_i\setminus C_j),
+\]
+a finite union of finite intersections of elementary sets, hence elementary
+by the two previous cases. \emph{Symmetric difference:}
+$E\symdiff F=(E\setminus F)\cup(F\setminus E)$. \emph{Translation:} the
+translate of a box by $x$ is a box, with the same volume.
+\end{proof}
+
+The volume of an elementary set should be the sum of the volumes of its
+boxes, but the boxes may overlap, and a set can be cut into boxes in many
+ways. The next two lemmas deal with both problems by cutting everything
+along a common grid (\cref{why-measure:fig:grid}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \begin{scope}
+    \fill[bookaccent!20] (0,0) rectangle (3,2);
+    \fill[bookexample!25] (2,1) rectangle (5,3);
+    \fill[bookaccent!35!bookexample!40] (2,1) rectangle (3,2);
+    \draw[thick,bookaccent] (0,0) rectangle (3,2);
+    \draw[thick,bookexample] (2,1) rectangle (5,3);
+    \node at (0.9,0.6) {$B_1$};
+    \node at (4.1,2.4) {$B_2$};
+    \node[below] at (2.5,-0.3) {$E=B_1\cup B_2$ (overlapping)};
+  \end{scope}
+  \begin{scope}[xshift=7.5cm]
+    \foreach \x/\y/\w/\h in {0/0/2/1, 2/0/1/1, 0/1/2/1, 2/1/1/1,
+                              3/1/2/1, 2/2/1/1, 3/2/2/1}
+      \filldraw[fill=bookdef!15,draw=bookdef]
+        (\x,\y) rectangle ++(\w,\h);
+    \foreach \x in {0,2,3,5}
+      \draw[black!40,dashed] (\x,-0.2) -- (\x,3.2);
+    \foreach \y in {0,1,2,3}
+      \draw[black!40,dashed] (-0.2,\y) -- (5.2,\y);
+    \node[below] at (2.5,-0.3) {the same set cut along the grid};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: an elementary set in $\R^2$ given as the union of two
+overlapping rectangles $B_1=[0,3]\times[0,2]$ and $B_2=[2,5]\times[1,3]$.
+Right: the grid made of all end points of the sides ($x\in\{0,2,3,5\}$,
+$y\in\{0,1,2,3\}$, dashed) cuts the set into seven cells that do not
+overlap, and each of $B_1$, $B_2$ is a union of cells. In the proof of
+\cref{why-measure:lem:grid} the cells are made exactly disjoint by keeping
+the grid lines as separate, degenerate cells.}
+\label{why-measure:fig:grid}
+\end{figure}
+
+\begin{lemma}[A common grid]
+\label{why-measure:lem:grid}
+Let $B_1,\dots,B_k$ be boxes in $\R^d$. There is a finite family
+$\mathcal C$ of non-empty, pairwise disjoint boxes (the \emph{cells}) such
+that each $B_i$ is the union of the cells it contains, and such that for
+each box $B_i$ and each cell $C$, either $C\subset B_i$ or
+$C\cap B_i=\varnothing$. Moreover, for every $i$,
+\begin{equation}
+\label{why-measure:eq:grid-volume}
+  \vol{B_i}=\sum_{C\in\mathcal C,\ C\subset B_i}\vol C .
+\end{equation}
+In particular, every elementary set is a finite union of pairwise disjoint
+boxes.
+\end{lemma}
+
+\begin{proof}
+\emph{Dimension one.} Let $c_1<c_2<\dots<c_p$ be the end points of the
+intervals $B_1,\dots,B_k$ (each counted once). Take as cells the $p$
+singletons $\{c_q\}$ and the $p-1$ open intervals $(c_q,c_{q+1})$. They are
+non-empty and pairwise disjoint. A non-empty interval $B_i$ has end points
+$c_s\le c_t$, and it is the union of the open cells between $c_s$ and
+$c_t$, of the singletons $\{c_q\}$ with $s<q<t$, and of those of
+$\{c_s\},\{c_t\}$ that it contains; for example
+$[c_s,c_t)=\{c_s\}\cup(c_s,c_{s+1})\cup\{c_{s+1}\}\cup\dots
+\cup(c_{t-1},c_t)$. Every other cell is disjoint from $B_i$. An empty $B_i$
+is the empty union of cells. The lengths of the open cells inside $B_i$ add
+up to $(c_{s+1}-c_s)+\dots+(c_t-c_{t-1})=c_t-c_s=\vol{B_i}$, and the
+singletons have length $0$; this is \eqref{why-measure:eq:grid-volume}.
+
+\emph{Dimension $d$.} Write $B_i=I_{i,1}\times\dots\times I_{i,d}$. For each
+coordinate $r=1,\dots,d$, apply the one-dimensional case to the intervals
+$I_{1,r},\dots,I_{k,r}$, which gives a family $\mathcal C_r$ of
+one-dimensional cells. Take as $\mathcal C$ all products
+$C=C_1\times\dots\times C_d$ with $C_r\in\mathcal C_r$. These boxes are
+non-empty, and two different products differ in some coordinate, where
+their factors are disjoint, so they are disjoint. For each $r$, $I_{i,r}$
+is the union of the cells of $\mathcal C_r$ it contains, so, expanding the
+product,
+\[
+  B_i=\prod_{r=1}^{d}\ \bigcup_{C_r\subset I_{i,r}}C_r
+  =\bigcup_{C_1\subset I_{i,1},\dots,C_d\subset I_{i,d}}
+   C_1\times\dots\times C_d ,
+\]
+and a product cell $C$ either has all its factors inside the factors of
+$B_i$ (then $C\subset B_i$) or has a factor disjoint from the corresponding
+factor of $B_i$ (then $C\cap B_i=\varnothing$). Finally, by the
+one-dimensional case and the distributivity of products over sums,
+\[
+  \vol{B_i}=\prod_{r=1}^{d}\vol{I_{i,r}}
+  =\prod_{r=1}^{d}\ \sum_{C_r\subset I_{i,r}}\vol{C_r}
+  =\sum_{C_1\subset I_{i,1},\dots,C_d\subset I_{i,d}}
+    \vol{C_1}\cdots\vol{C_d}
+  =\sum_{C\subset B_i}\vol C .
+\]
+For the last sentence: if $E=B_1\cup\dots\cup B_k$, then $E$ is the union of
+the cells contained in some $B_i$, and these are pairwise disjoint.
+\end{proof}
+
+\begin{lemma}[The total volume does not depend on the decomposition]
+\label{why-measure:lem:well-defined}
+Let $E\in\Elem(\R^d)$, and suppose that $E=B_1\cup\dots\cup B_k$ and
+$E=B'_1\cup\dots\cup B'_l$, where the $B_i$ are pairwise disjoint boxes and
+the $B'_j$ are pairwise disjoint boxes. Then
+$\sum_{i=1}^{k}\vol{B_i}=\sum_{j=1}^{l}\vol{B'_j}$.
+\end{lemma}
+
+\begin{proof}
+Apply \cref{why-measure:lem:grid} to the $k+l$ boxes
+$B_1,\dots,B_k,B'_1,\dots,B'_l$ together, and let $\mathcal C_E$ be the set
+of cells contained in $E$. A cell $C\in\mathcal C_E$ is non-empty and lies
+in $E$, so it meets some $B_i$; by \cref{why-measure:lem:grid} it is then
+contained in that $B_i$, and in no other $B_{i'}$, because the $B_i$ are
+disjoint. Conversely each $B_i$ is the union of the cells it contains, and
+these are in $\mathcal C_E$. So every cell of $\mathcal C_E$ is counted
+exactly once in the following double sum, and by
+\eqref{why-measure:eq:grid-volume}
+\[
+  \sum_{i=1}^{k}\vol{B_i}
+  =\sum_{i=1}^{k}\ \sum_{C\subset B_i}\vol C
+  =\sum_{C\in\mathcal C_E}\vol C .
+\]
+The same argument with the $B'_j$ gives
+$\sum_j\vol{B'_j}=\sum_{C\in\mathcal C_E}\vol C$.
+\end{proof}
+
+By \cref{why-measure:lem:grid}, every elementary set can be written as a
+finite union of pairwise disjoint boxes, and by
+\cref{why-measure:lem:well-defined} the sum of their volumes does not depend
+on the choice. This makes the following definition legitimate.
+
+\begin{definition}[Elementary measure]
+\label{why-measure:def:elementary-measure}
+The \emph{elementary measure} of $E\in\Elem(\R^d)$ is
+\[
+  \mel(E)=\sum_{i=1}^{k}\vol{B_i},
+\]
+where $E=B_1\cup\dots\cup B_k$ is any decomposition of $E$ into pairwise
+disjoint boxes.
+\end{definition}
+
+For example, $\mel\bigl((1,2)\cup[3,6]\bigr)=(2-1)+(6-3)=4$, and in
+\cref{why-measure:fig:grid}, $\mel(B_1\cup B_2)=6+6-1=11$: the seven cells
+have areas $2,1,2,1,2,1,2$.
+
+\begin{proposition}[Properties of elementary measure]
+\label{why-measure:prop:elementary}
+Let $E,F,E_1,\dots,E_k\in\Elem(\R^d)$.
+\begin{enumerate}[label=(\roman*)]
+  \item $\mel(E)\ge0$, $\mel(\varnothing)=0$, and $\mel(B)=\vol B$ for every
+        box $B$.
+  \item \emph{Finite additivity:} if $E_1,\dots,E_k$ are pairwise disjoint,
+        $\mel(E_1\cup\dots\cup E_k)=\mel(E_1)+\dots+\mel(E_k)$.
+  \item \emph{Monotonicity:} if $E\subset F$ then $\mel(E)\le\mel(F)$, and
+        $\mel(F\setminus E)=\mel(F)-\mel(E)$.
+  \item \emph{Finite subadditivity:}
+        $\mel(E_1\cup\dots\cup E_k)\le\mel(E_1)+\dots+\mel(E_k)$.
+  \item \emph{Translation invariance:} $\mel(E+x)=\mel(E)$ for every
+        $x\in\R^d$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Volumes are non-negative; $\varnothing$ is the empty union; a box is a
+decomposition of itself into one box. (ii) For $k=2$, put together a
+disjoint decomposition of $E_1$ and one of $E_2$: since $E_1\cap
+E_2=\varnothing$, the result is a disjoint decomposition of $E_1\cup E_2$,
+and the sums of volumes add. The general case follows by induction on $k$.
+(iii) $F$ is the disjoint union of $E$ and $F\setminus E$, which is
+elementary by \cref{why-measure:lem:boolean}; by (ii),
+$\mel(F)=\mel(E)+\mel(F\setminus E)\ge\mel(E)$. (iv) For $k=2$,
+$E_1\cup E_2$ is the disjoint union of $E_1$ and $E_2\setminus E_1$, so by
+(ii) and (iii) $\mel(E_1\cup E_2)=\mel(E_1)+\mel(E_2\setminus E_1)\le
+\mel(E_1)+\mel(E_2)$; induction gives the general case. (v) Translating a
+disjoint decomposition of $E$ gives one of $E+x$, with the same volumes.
+\end{proof}
+
+\begin{intuition}
+Elementary measure is the volume of school geometry, made precise for
+finite unions of boxes: cut the set into non-overlapping boxes and add up
+their volumes. The only real work was to check that the answer does not
+depend on the cutting, and the common grid does that. Up to a constant,
+finite additivity and translation invariance already force this definition
+(\cref{why-measure:exr:uniqueness}).
+\end{intuition}
+
+% =====================================================================
+\section{Jordan measure}
+\label{why-measure:sec:jordan}
+% =====================================================================
+
+A disk is not an elementary set, but it can be squeezed between elementary
+sets, as Archimedes squeezed the circle between polygons: an elementary set
+inside it gives a lower bound for its area, an elementary set containing it
+an upper bound (\cref{why-measure:fig:disk}). If the bounds can be made to
+meet, the set has an area.
+
+Let $E\subset\R^d$ be bounded. The empty set is an elementary subset of
+$E$, and $E$ is contained in some box, which is an elementary set; so the
+supremum and the infimum below are taken over non-empty sets of numbers.
+
+\begin{definition}[Jordan inner and outer measure]
+\label{why-measure:def:jordan-inner-outer}
+Let $E\subset\R^d$ be bounded. Its \emph{Jordan inner measure} and
+\emph{Jordan outer measure} are
+\[
+  \Jin(E)=\sup\{\mel(A):A\in\Elem(\R^d),\ A\subset E\},
+  \qquad
+  \Jout(E)=\inf\{\mel(B):B\in\Elem(\R^d),\ B\supset E\}.
+\]
+\end{definition}
+
+\begin{lemma}
+\label{why-measure:lem:inner-le-outer}
+For every bounded $E\subset\R^d$, $0\le\Jin(E)\le\Jout(E)<\infty$.
+\end{lemma}
+
+\begin{proof}
+If $A\subset E\subset B$ with $A,B$ elementary, then $A\subset B$ and
+$\mel(A)\le\mel(B)$ by \cref{why-measure:prop:elementary}(iii). Taking the
+supremum over $A$ gives $\Jin(E)\le\mel(B)$, and then the infimum over $B$
+gives $\Jin(E)\le\Jout(E)$. The outer measure is at most the volume of a box
+containing $E$, so it is finite, and $\Jin(E)\ge\mel(\varnothing)=0$.
+\end{proof}
+
+\begin{definition}[Jordan measure]
+\label{why-measure:def:jordan}
+A bounded set $E\subset\R^d$ is \emph{Jordan measurable} if
+$\Jin(E)=\Jout(E)$, and then its \emph{Jordan measure} is the common value
+$\Jm(E)=\Jin(E)=\Jout(E)$. Unbounded sets are not called Jordan
+measurable.
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.0,
+  innercell/.style={fill=bookaccent!55},
+  outercell/.style={fill=bookexample!30}]
+  \begin{scope}
+    \input{figures/disk-grid-4}
+    \draw[black!30,step=0.25] (-1,-1) grid (1,1);
+    \draw[thick,bookpitfall] (0,0) circle (1);
+    \node[below] at (0,-1.1) {side $\frac14$: $2.000\le\pi\le3.750$};
+  \end{scope}
+  \begin{scope}[xshift=2.7cm]
+    \input{figures/disk-grid-8}
+    \draw[black!30,step=0.125] (-1,-1) grid (1,1);
+    \draw[thick,bookpitfall] (0,0) circle (1);
+    \node[below] at (0,-1.1) {side $\frac18$: $2.5625\le\pi\le3.500$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The closed unit disk (red circle) squeezed between elementary
+sets made of grid squares. Dark squares lie inside the disk; their union
+$A$ is an elementary subset of the disk. Dark and light squares together
+are the squares that meet the disk; their union $B$ contains the disk.
+Left, squares of side $\frac14$: $\mel(A)=32\cdot\frac1{16}=2$ and
+$\mel(B)=60\cdot\frac1{16}=3.75$. Right, side $\frac18$:
+$\mel(A)=164\cdot\frac1{64}=2.5625$ and $\mel(B)=224\cdot\frac1{64}=3.5$.
+The area $\pi$ lies in between (\cref{why-measure:ex:disk}).}
+\label{why-measure:fig:disk}
+\end{figure}
+
+\begin{example}[The disk, numerically]
+\label{why-measure:ex:disk}
+Let $D=\{(x,y):x^2+y^2\le1\}$. Cut $[-1,1]^2$ into closed squares of side
+$1/n$; let $A_n$ be the union of the squares contained in $D$ and $B_n$ the
+union of the squares that meet $D$. Then $A_n\subset D\subset B_n$, and
+since the squares overlap only along their sides (sets of volume $0$),
+$\mel(A_n)$ and $\mel(B_n)$ are the numbers of squares times $1/n^2$.
+Counting them (with the script \texttt{tools/disk\_grid.py} of the
+repository) gives:
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & squares in $D$ & squares meeting $D$ & $\mel(A_n)$ & $\mel(B_n)$ &
+gap\\
+\midrule
+$4$ & $32$ & $60$ & $2.0000$ & $3.7500$ & $1.7500$\\
+$8$ & $164$ & $224$ & $2.5625$ & $3.5000$ & $0.9375$\\
+$16$ & $732$ & $856$ & $2.8594$ & $3.3438$ & $0.4844$\\
+$32$ & $3080$ & $3332$ & $3.0078$ & $3.2539$ & $0.2461$\\
+$64$ & $12596$ & $13104$ & $3.0752$ & $3.1992$ & $0.1240$\\
+\bottomrule
+\end{tabular}
+\end{center}
+So $3.0752\le\Jin(D)\le\Jout(D)\le3.1992$. The gap is roughly halved each
+time $n$ doubles: it is made of the squares that meet the boundary circle,
+about $8n$ of them, of area $1/n^2$ each. This strongly suggests that $D$ is
+Jordan measurable with $\Jm(D)=\pi$; \cref{why-measure:ex:disk-proof}
+proves it.
+\end{example}
+
+\begin{proposition}[Squeezing between elementary sets]
+\label{why-measure:prop:squeeze}
+A bounded set $E\subset\R^d$ is Jordan measurable if and only if for every
+$\eps>0$ there are elementary sets $A\subset E\subset B$ with
+$\mel(B\setminus A)\le\eps$.
+\end{proposition}
+
+\begin{proof}
+($\Rightarrow$) Let $\eps>0$. By definition of the supremum and the
+infimum there are elementary sets $A\subset E$ and $B\supset E$ with
+$\mel(A)>\Jm(E)-\eps/2$ and $\mel(B)<\Jm(E)+\eps/2$. Since $A\subset B$,
+\cref{why-measure:prop:elementary}(iii) gives
+$\mel(B\setminus A)=\mel(B)-\mel(A)<\eps$.
+($\Leftarrow$) If $A\subset E\subset B$ are elementary, then
+$\mel(A)\le\Jin(E)\le\Jout(E)\le\mel(B)$, so
+$0\le\Jout(E)-\Jin(E)\le\mel(B)-\mel(A)=\mel(B\setminus A)$. If this can be
+made at most $\eps$ for every $\eps>0$, then $\Jin(E)=\Jout(E)$.
+\end{proof}
+
+\begin{corollary}
+\label{why-measure:cor:elementary-jordan}
+Every elementary set $E$ is Jordan measurable, and $\Jm(E)=\mel(E)$.
+\end{corollary}
+
+\begin{proof}
+Take $A=B=E$ in \cref{why-measure:prop:squeeze}: then
+$\mel(B\setminus A)=0$. And $\mel(E)\le\Jin(E)\le\Jout(E)\le\mel(E)$.
+\end{proof}
+
+\begin{proposition}[Properties of Jordan measure]
+\label{why-measure:prop:jordan}
+Let $E,F\subset\R^d$ be Jordan measurable.
+\begin{enumerate}[label=(\roman*)]
+  \item $E\cup F$, $E\cap F$ and $E\setminus F$ are Jordan measurable.
+  \item \emph{Finite additivity:} if $E\cap F=\varnothing$, then
+        $\Jm(E\cup F)=\Jm(E)+\Jm(F)$.
+  \item \emph{Monotonicity:} if $E\subset F$, then $\Jm(E)\le\Jm(F)$.
+  \item \emph{Subadditivity:} $\Jm(E\cup F)\le\Jm(E)+\Jm(F)$.
+  \item \emph{Translation invariance:} $E+x$ is Jordan measurable and
+        $\Jm(E+x)=\Jm(E)$ for every $x\in\R^d$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\eps>0$, and by \cref{why-measure:prop:squeeze} choose elementary sets
+$A\subset E\subset B$ and $A'\subset F\subset B'$ with
+$\mel(B\setminus A)\le\eps/2$ and $\mel(B'\setminus A')\le\eps/2$.
+
+(i) In each of the three cases we exhibit elementary sets (by
+\cref{why-measure:lem:boolean}) squeezing the new set, whose difference is
+contained in $(B\setminus A)\cup(B'\setminus A')$; by monotonicity and
+subadditivity of $\mel$ that difference then has elementary measure at most
+$\eps$, and \cref{why-measure:prop:squeeze} applies.
+\begin{itemize}
+  \item $A\cup A'\subset E\cup F\subset B\cup B'$, and a point of
+        $B\cup B'$ outside $A\cup A'$ is in $B\setminus A$ or in
+        $B'\setminus A'$.
+  \item $A\cap A'\subset E\cap F\subset B\cap B'$, and a point of
+        $B\cap B'$ outside $A\cap A'$ is outside $A$ (so in
+        $B\setminus A$) or outside $A'$ (so in $B'\setminus A'$).
+  \item $A\setminus B'\subset E\setminus F\subset B\setminus A'$. A point
+        $y$ of $B\setminus A'$ that is not in $A\setminus B'$ is either
+        outside $A$, so $y\in B\setminus A$, or in $B'$, so
+        $y\in B'\setminus A'$ since $y\notin A'$.
+\end{itemize}
+(ii) If $A_0\subset E$ and $A_0'\subset F$ are elementary, they are
+disjoint, so $\mel(A_0)+\mel(A_0')=\mel(A_0\cup A_0')\le\Jin(E\cup F)$;
+taking suprema, $\Jm(E)+\Jm(F)\le\Jm(E\cup F)$. If $B_0\supset E$ and
+$B_0'\supset F$ are elementary, then
+$\Jm(E\cup F)\le\mel(B_0\cup B_0')\le\mel(B_0)+\mel(B_0')$; taking infima,
+$\Jm(E\cup F)\le\Jm(E)+\Jm(F)$.
+(iii) Every elementary subset of $E$ is an elementary subset of $F$, so
+$\Jm(E)=\Jin(E)\le\Jin(F)=\Jm(F)$.
+(iv) As in the second half of (ii), without using disjointness.
+(v) $A+x\subset E+x\subset B+x$, and $(B+x)\setminus(A+x)=(B\setminus
+A)+x$ has the same elementary measure as $B\setminus A$; this proves
+measurability, and the same translation of inner and outer approximations
+shows $\Jin(E+x)=\Jin(E)$.
+\end{proof}
+
+Now the set that started it all.
+
+\begin{example}[$\Q\cap{[0,1]}$ is not Jordan measurable]
+\label{why-measure:ex:rationals-jordan}
+Let $E=\Q\cap[0,1]$.
+\begin{itemize}
+  \item \emph{$\Jin(E)=0$.} Let $A\subset E$ be elementary, a finite
+        union of intervals. Each of these intervals lies in $\Q$; an
+        interval $[a,b]$ with $a<b$ contains irrational numbers, so each of
+        them has length $0$. By subadditivity, $\mel(A)=0$.
+  \item \emph{$\Jout(E)=1$.} Let $B\supset E$ be elementary, and write it
+        as a union of pairwise disjoint intervals $I_1,\dots,I_k$
+        (\cref{why-measure:lem:grid}), with end points $a_i\le b_i$. The
+        set $\cl B=[a_1,b_1]\cup\dots\cup[a_k,b_k]$ is closed and contains
+        $E$, hence contains the closure of $E$, which is $[0,1]$ because
+        $\Q$ is dense. By monotonicity and subadditivity of $\mel$,
+        \[
+          1=\mel([0,1])\le\mel(\cl B)\le\sum_{i=1}^{k}(b_i-a_i)
+          =\sum_{i=1}^{k}\vol{I_i}=\mel(B).
+        \]
+        So $\Jout(E)\ge1$, and $B=[0,1]$ shows $\Jout(E)=1$.
+\end{itemize}
+Hence $\Jin(E)=0<1=\Jout(E)$.
+\end{example}
+
+\begin{proposition}[Where Jordan measure stops]
+\label{why-measure:prop:jordan-stops}
+List $\Q\cap[0,1]$ as $r_1,r_2,\dots$.
+\begin{enumerate}[label=(\roman*)]
+  \item Each singleton $\{r_k\}$ is Jordan measurable with
+        $\Jm(\{r_k\})=0$, but their union $\Q\cap[0,1]$ is not Jordan
+        measurable: Jordan measurable sets are not closed under countable
+        unions.
+  \item Let $\mu$ be any countably additive function, defined on a
+        collection of subsets of $\R$ that contains the singletons and
+        $\Q\cap[0,1]$, with $\mu(\{x\})=0$ for every $x$. Then
+        $\mu(\Q\cap[0,1])=0$, whereas $\Jout(\Q\cap[0,1])=1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $\{r_k\}=[r_k,r_k]$ is a box of length $0$, hence Jordan measurable
+with measure $0$ by \cref{why-measure:cor:elementary-jordan}; the union is
+\cref{why-measure:ex:rationals-jordan}. (ii) The singletons are pairwise
+disjoint, so
+$\mu(\Q\cap[0,1])=\sum_k\mu(\{r_k\})=0$.
+\end{proof}
+
+\begin{keyidea}[Finite covers overestimate]
+A finite union of intervals that covers a dense subset of $[0,1]$ must
+cover all of $[0,1]$ except finitely many points, so finite covers cannot
+see that $\Q\cap[0,1]$ is small. Countable covers can: cover $r_k$ by an
+interval of length $\eps/2^k$; the total length is at most
+$\sum_k\eps/2^k=\eps$, for any $\eps>0$. Replacing finite covers by
+countable ones in the definition of $\Jout$ gives Lebesgue outer measure,
+the subject of \cref{ch:outer-measure}.
+\end{keyidea}
+
+% =====================================================================
+\section{Jordan measure and the Riemann integral}
+\label{why-measure:sec:jordan-riemann}
+% =====================================================================
+
+We can now make precise the claim that integrating and measuring are the
+same problem: for non-negative bounded functions, the Riemann integral is
+the Jordan measure of the region under the graph.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=9cm,y=4.2cm,
+  declare function={f(\x)=0.6+0.3*sin(360*\x);}]
+  % B_P: rectangles of height M_j
+  \foreach \j/\M in {0/0.8598,1/0.9,2/0.8598,3/0.6,4/0.3402,5/0.6}
+    \filldraw[fill=bookexample!25,draw=bookexample!80]
+      ({\j/6},0) rectangle ({(\j+1)/6},\M);
+  % A_P: rectangles of height m_j
+  \foreach \j/\m in {0/0.6,1/0.8598,2/0.6,3/0.3402,4/0.3,5/0.3402}
+    \filldraw[fill=bookaccent!45,draw=bookaccent]
+      ({\j/6},0) rectangle ({(\j+1)/6},\m);
+  \draw[thick,bookpitfall,domain=0:1,samples=120] plot (\x,{f(\x)});
+  \draw[->] (0,0) -- (1.06,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.05) node[above] {$t$};
+  \foreach \j in {0,...,6} \draw ({\j/6},0) -- ({\j/6},-0.03);
+  \node[below] at (0,-0.03) {$x_0=a$};
+  \node[below] at (1,-0.03) {$x_6=b$};
+  \node[bookpitfall] at (0.33,0.98) {graph of $f$};
+\end{tikzpicture}
+\caption{The two elementary sets of the proof of
+\cref{why-measure:thm:jordan-riemann}, for $f(x)=0.6+0.3\sin(2\pi x)$ on
+$[0,1]$ (red curve) and the partition into $6$ equal cells. The dark
+rectangles, of heights $m_j=\inf f$ on each cell, form $A_P\subset\Omega_f$,
+with $\mel(A_P)=L(f,P)$. Dark and light together, of heights $M_j=\sup f$,
+form $B_P\supset\Omega_f$, with $\mel(B_P)\le U(f,P)$. The region
+$\Omega_f$ under the curve is squeezed between them.}
+\label{why-measure:fig:region}
+\end{figure}
+
+\begin{theorem}[Riemann integral $=$ Jordan measure of the region under the
+graph]
+\label{why-measure:thm:jordan-riemann}
+Let $f\colon[a,b]\to[0,\infty)$ be bounded, and let
+\[
+  \Omega_f=\{(x,t)\in\R^2:\ a\le x\le b,\ 0\le t\le f(x)\}.
+\]
+Then $f$ is Riemann integrable if and only if $\Omega_f$ is Jordan
+measurable, and in that case $\int_a^bf=\Jm(\Omega_f)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Darboux sums squeeze the inner and outer measures.} Let
+$P=(x_0,\dots,x_n)$ be a partition, with $m_j$, $M_j$ as in
+\cref{why-measure:def:darboux-sums}. Let $A_P$ be the union of the boxes
+\[
+  [x_{j-1},x_j)\times[0,m_j]\quad(j<n),
+  \qquad
+  [x_{n-1},x_n]\times[0,m_n],
+\]
+which are pairwise disjoint since their first factors are. If $(x,t)$ is in
+the $j$-th box, then $t\le m_j\le f(x)$; so $A_P\subset\Omega_f$, and
+\[
+  L(f,P)=\sum_{j=1}^{n}m_j\,\Delta x_j=\mel(A_P)\le\Jin(\Omega_f).
+\]
+Let $B_P$ be the union of the boxes $[x_{j-1},x_j]\times[0,M_j]$. A point
+$(x,t)\in\Omega_f$ has $x$ in some cell $[x_{j-1},x_j]$ and
+$t\le f(x)\le M_j$; so $\Omega_f\subset B_P$, and by subadditivity
+\[
+  \Jout(\Omega_f)\le\mel(B_P)\le\sum_{j=1}^{n}M_j\,\Delta x_j=U(f,P).
+\]
+Taking the supremum over $P$ in the first inequality and the infimum in the
+second,
+\begin{equation}
+\label{why-measure:eq:squeeze}
+  \lowint_a^bf\le\Jin(\Omega_f)\le\Jout(\Omega_f)\le\upint_a^bf .
+\end{equation}
+
+\emph{Step 2: integrable $\Rightarrow$ measurable.} If $f$ is Riemann
+integrable, the two ends of \eqref{why-measure:eq:squeeze} are equal to
+$\int_a^bf$, hence so are the two middle terms: $\Omega_f$ is Jordan
+measurable and $\Jm(\Omega_f)=\int_a^bf$.
+
+\emph{Step 3: measurable $\Rightarrow$ integrable.} Suppose $\Omega_f$ is
+Jordan measurable, let $0\le f\le K$ on $[a,b]$, and let $\eps>0$. By
+\cref{why-measure:prop:squeeze} there are elementary sets
+$A\subset\Omega_f\subset B$ with $\mel(B\setminus A)\le\eps$. Write $A$
+and $B$ as finite unions of boxes, and let $P=(x_0,\dots,x_n)$ be the
+partition of $[a,b]$ whose points are $a$, $b$, and the end points of the
+first factors of these boxes that lie in $(a,b)$.
+
+Fix $j$ and consider the open strip $S_j=(x_{j-1},x_j)\times\R$. No first
+factor $I$ of a box of $A$ or $B$ has an end point strictly between
+$x_{j-1}$ and $x_j$, so $I$ either contains $(x_{j-1},x_j)$ or is disjoint
+from it. Consequently the vertical section $\{t:(x,t)\in A\}$ is the same
+set $A^{(j)}$ for all $x\in(x_{j-1},x_j)$, namely the union of the second
+factors of the boxes of $A$ whose first factor contains $(x_{j-1},x_j)$;
+likewise for $B$, with a section $B^{(j)}$. These sections are elementary
+subsets of $\R$, and $A^{(j)}\subset B^{(j)}$ since $A\subset B$.
+\begin{itemize}
+  \item For $x\in(x_{j-1},x_j)$, $A\subset\Omega_f$ gives
+        $A^{(j)}\subset[0,f(x)]$, so $\mel(A^{(j)})\le f(x)$. Hence
+        $\mel(A^{(j)})\le m_j^\circ$, where
+        $m_j^\circ=\inf_{(x_{j-1},x_j)}f$.
+  \item For $x\in(x_{j-1},x_j)$, $\Omega_f\subset B$ gives
+        $[0,f(x)]\subset B^{(j)}$, so $f(x)\le\mel(B^{(j)})$. Hence
+        $M_j^\circ\le\mel(B^{(j)})$, where
+        $M_j^\circ=\sup_{(x_{j-1},x_j)}f$.
+\end{itemize}
+The set $(B\setminus A)\cap S_j$ is $(x_{j-1},x_j)\times(B^{(j)}\setminus
+A^{(j)})$. If $G\subset\R$ is elementary, written as a disjoint union of
+intervals $K_l$, then $I\times G$ is the disjoint union of the boxes
+$I\times K_l$, so $\mel(I\times G)=\vol I\,\mel(G)$. The sets
+$(B\setminus A)\cap S_j$, $j=1,\dots,n$, are disjoint elementary subsets of
+$B\setminus A$, so by additivity and monotonicity
+\[
+  \sum_{j=1}^{n}\Delta x_j\,\bigl(\mel(B^{(j)})-\mel(A^{(j)})\bigr)
+  =\sum_{j=1}^{n}\mel\bigl((B\setminus A)\cap S_j\bigr)
+  \le\mel(B\setminus A)\le\eps .
+\]
+With the two bullet points,
+\begin{equation}
+\label{why-measure:eq:open-cells}
+  \sum_{j=1}^{n}\Delta x_j\,(M_j^\circ-m_j^\circ)\le\eps .
+\end{equation}
+This is almost Riemann's criterion, except that the infima and suprema are
+over open cells. To pass to closed cells, choose $\delta>0$ smaller than
+half of every $\Delta x_j$ and refine $P$ into $P_\delta$ by adding the
+points $x_{j-1}+\delta$ and $x_j-\delta$ for every $j$. The cells of
+$P_\delta$ are of two kinds:
+\begin{itemize}
+  \item the $n$ cells $[x_{j-1}+\delta,x_j-\delta]$, which lie inside the
+        open cells $(x_{j-1},x_j)$, so that on them
+        $\sup f-\inf f\le M_j^\circ-m_j^\circ$;
+  \item $2n$ cells of length $\delta$, on which $\sup f-\inf f\le K$.
+\end{itemize}
+Therefore, by \eqref{why-measure:eq:open-cells},
+\[
+  U(f,P_\delta)-L(f,P_\delta)
+  \le\sum_{j=1}^{n}(\Delta x_j-2\delta)(M_j^\circ-m_j^\circ)+2n\delta K
+  \le\eps+2n\delta K .
+\]
+Taking $\delta\le\eps/(2nK+1)$ makes the right-hand side less than $2\eps$.
+As $\eps$ is arbitrary, $f$ is Riemann integrable by
+\cref{why-measure:prop:criterion}, and then Step~2 gives
+$\Jm(\Omega_f)=\int_a^bf$.
+\end{proof}
+
+\begin{intuition}
+Lower Darboux sums are elementary measures of staircases inside the region
+under the graph, and upper sums bound the elementary measures of staircases
+containing it (\cref{why-measure:fig:region}). So the Riemann integral is
+Jordan measure in disguise, and each failure of
+\cref{why-measure:sec:failures} is a failure of Jordan measure. For
+instance, the region under the graph of Dirichlet's function is not Jordan
+measurable, for the same reason as $\Q\cap[0,1]$.
+\end{intuition}
+
+\begin{example}[The disk, exactly]
+\label{why-measure:ex:disk-proof}
+Let $D$ be the closed unit disk and $f(x)=\sqrt{1-x^2}$ on $[-1,1]$. The
+upper half $D^+=\{(x,t)\in D: t\ge0\}$ is $\Omega_f$, and $f$ is
+continuous, so by \cref{why-measure:thm:continuous} and
+\cref{why-measure:thm:jordan-riemann} $D^+$ is Jordan measurable with
+\[
+  \Jm(D^+)=\int_{-1}^{1}\sqrt{1-x^2}\,dx
+  =\Bigl[\tfrac12\bigl(x\sqrt{1-x^2}+\arcsin x\bigr)\Bigr]_{-1}^{1}
+  =\tfrac12\bigl(\tfrac\pi2-(-\tfrac\pi2)\bigr)=\tfrac\pi2 .
+\]
+The reflection $(x,t)\mapsto(x,-t)$ maps boxes to boxes of the same volume,
+so it preserves elementary measure, Jordan measurability and Jordan
+measure; it maps $D^+$ onto the lower half $D^-$, so $\Jm(D^-)=\pi/2$. The
+two halves meet in the segment $S=[-1,1]\times\{0\}$, a box of area $0$.
+By \cref{why-measure:prop:jordan}, $D=D^+\cup(D^-\setminus S)$ is Jordan
+measurable, and since $D^-$ is the disjoint union of $S$ and $D^-\setminus
+S$,
+\[
+  \Jm(D)=\Jm(D^+)+\Jm(D^-\setminus S)=\Jm(D^+)+\Jm(D^-)-\Jm(S)
+  =\tfrac\pi2+\tfrac\pi2-0=\pi,
+\]
+which agrees with the bounds $3.0752\le\Jm(D)\le3.1992$ of
+\cref{why-measure:ex:disk}.
+\end{example}
+
+% =====================================================================
+\section{The plan}
+\label{why-measure:sec:plan}
+% =====================================================================
+
+Jordan measure measures a set by finitely many boxes, from inside and from
+outside. It extends elementary measure, it is finitely additive and
+translation invariant, and it is exactly what the Riemann integral needs.
+Its weakness is the one shown by $\Q\cap[0,1]$: finite covers cannot be
+economical for sets that are spread out, so Jordan measure cannot be
+countably additive, and its measurable sets are not closed under countable
+unions. The next chapters build a measure without this weakness.
+\begin{itemize}
+  \item \Cref{ch:outer-measure} replaces finite covers by countable ones:
+        the \emph{Lebesgue outer measure} $\mout(E)$ is the infimum of
+        $\sum_k\vol{B_k}$ over all countable covers of $E$ by boxes. It is
+        defined for every set, and $\mout(\Q\cap[0,1])=0$.
+  \item \Cref{ch:measurable-sets} finds the sets on which $\mout$ is
+        countably additive, the \emph{Lebesgue measurable sets}; they
+        include all Jordan measurable sets, all open and closed sets, and
+        are closed under countable unions, intersections and complements.
+  \item \Cref{ch:measure-spaces,ch:measurable-functions} make the
+        construction abstract, so that it applies to probability, and
+        introduce the functions that can be integrated.
+  \item \Cref{ch:integral} defines the Lebesgue integral and proves the
+        convergence theorems that repair the failures of
+        \cref{why-measure:sec:failures}.
+\end{itemize}
+
+\begin{sources}
+\textbf{Axler.} Section~1A covers \cref{why-measure:sec:darboux} with the
+same (Darboux) definitions; his Result~1.11 is
+\cref{why-measure:thm:continuous}. Section~1B is
+\cref{why-measure:sec:failures}: Example~1.14 is Dirichlet's function,
+Examples~1.15--1.16 the unbounded functions, Example~1.17 the increasing
+limit. His Result~1.18, a bounded convergence theorem for Riemann
+integrals, is stated without proof. Axler has no Jordan measure; he goes
+straight to outer measure in Section~2A.
+
+\textbf{Tao.} Section~1.1 is
+\cref{why-measure:sec:elementary,why-measure:sec:jordan,%
+why-measure:sec:jordan-riemann}, in $\R^d$ throughout. Our
+\cref{why-measure:lem:grid,why-measure:lem:well-defined} are his
+Lemma~1.1.2, proved by the route of his Exercise~1.1.2 (Tao's own proof
+counts lattice points). \Cref{why-measure:prop:squeeze} is his
+Exercise~1.1.5, \cref{why-measure:prop:jordan} his Exercise~1.1.6,
+\cref{why-measure:ex:rationals-jordan} the one-dimensional case of
+Exercise~1.1.18(4), and \cref{why-measure:thm:jordan-riemann} his
+Exercise~1.1.25. He defines the Riemann integral with tagged partitions
+(Definition~1.1.5) and relates it to Darboux sums in Exercise~1.1.22. The
+opening of Section~1.2 (Exercises~1.2.1--1.2.2 and Example~1.2.1) is
+\cref{why-measure:prop:jordan-stops} and the key idea that follows it.
+
+\textbf{Capi\'nski \& Kopp.} Section~1.2 covers
+\cref{why-measure:sec:darboux,why-measure:sec:failures} with upper and
+lower sums; Section~1.3, choosing a number at random, is the
+probabilistic argument of \cref{why-measure:sec:measuring}. Section~1.1
+reviews set theory and the topology of $\R$, which this book assumes. The
+reading guide to Capi\'nski \& Kopp, Chapter~1, compares the two texts in
+detail.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A bounded $f$ is Riemann integrable when its lower and upper
+        Darboux integrals agree; by Riemann's criterion it suffices to find,
+        for each $\eps$, one partition with $U-L<\eps$. Continuous
+        functions are integrable, and uniform limits commute with the
+        integral.
+  \item The Riemann integral cannot integrate $\ind_{\Q}$, needs bounded
+        functions on bounded intervals, is not closed under increasing
+        limits, and its space of integrable functions has holes for the
+        distance $\int|f-g|$.
+  \item Integrating and measuring sets are the same problem. A measure on
+        all subsets of $\R^d$ with the volume of boxes, countable
+        additivity and translation invariance does not exist, so a class
+        of measurable sets must be chosen. Countable additivity is what
+        makes limits work, and what gives $\Q$ probability $0$.
+  \item Elementary measure, the volume of finite unions of boxes, is well
+        defined (common grid), finitely additive and translation
+        invariant.
+  \item Jordan measure squeezes a bounded set between elementary sets. A
+        bounded $f\ge0$ is Riemann integrable if and only if the region
+        under its graph is Jordan measurable, and the integral is its
+        Jordan measure.
+  \item $\Q\cap[0,1]$ is a countable union of Jordan null sets with
+        $\Jin=0$ and $\Jout=1$: finite covers overestimate, and countable
+        covers are needed.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Monotone functions]
+\label{why-measure:exr:monotone}
+Let $f\colon[a,b]\to\R$ be increasing. Show that $f$ is Riemann
+integrable.
+\hint{for the partition into $n$ equal cells, compute $U-L$; the sum
+telescopes.}
+\end{exercise}
+
+\begin{exercise}[Changing finitely many values]
+\label{why-measure:exr:finitely-many}
+Let $f\colon[a,b]\to\R$ be Riemann integrable and let $g\colon[a,b]\to\R$
+be equal to $f$ except at finitely many points. Show that $g$ is Riemann
+integrable and $\int_a^bg=\int_a^bf$.
+\end{exercise}
+
+\begin{exercise}[Thomae's function]
+\label{why-measure:exr:thomae}
+Define $f\colon[0,1]\to\R$ by $f(x)=1/q$ if $x=p/q$ with $p\ge0$, $q\ge1$
+integers without common factor (so $f(0)=1$), and $f(x)=0$ if $x$ is
+irrational. Show that $f$ is discontinuous at every rational point of
+$[0,1]$ and continuous at every irrational point, and that it is Riemann
+integrable with $\int_0^1f=0$.
+\hint{for $\eps>0$, only finitely many $x$ have $f(x)\ge\eps$.}
+\end{exercise}
+
+\begin{exercise}[No dominating function for the tents]
+\label{why-measure:exr:dominate}
+Let $f_n$ be the tents of \cref{why-measure:ex:spike} and
+$F(x)=\sup_nf_n(x)$. Show that $F(x)\ge\frac{1}{4x}$ for
+$0<x\le\frac12$. Deduce that if $g\colon(0,1]\to\R$ is Riemann integrable on
+every $[a,1]$ with $0<a<1$ and $g\ge f_n$ for every $n$, then
+$\int_a^1g\to+\infty$ as $a\to0$.
+\end{exercise}
+
+\begin{exercise}[Jordan null sets]
+\label{why-measure:exr:null}
+Call a bounded set $E\subset\R$ \emph{Jordan null} if $\Jout(E)=0$. Show
+that $E$ is Jordan null if and only if for every $\eps>0$ it can be covered
+by finitely many intervals of total length less than $\eps$. Show that a
+Jordan null set is Jordan measurable, and that every subset of a Jordan
+null set is Jordan null.
+\end{exercise}
+
+\begin{exercise}[Outer measure of the closure]
+\label{why-measure:exr:closure}
+Let $E\subset\R$ be bounded and let $\cl E$ be its closure. Show that
+$\Jout(\cl E)=\Jout(E)$. Deduce again that $\Jout(\Q\cap[0,1])=1$.
+\end{exercise}
+
+\begin{exercise}[The irrationals]
+\label{why-measure:exr:irrationals}
+Compute $\Jin$ and $\Jout$ of $[0,1]\setminus\Q$. Is it Jordan
+measurable?
+\end{exercise}
+
+\begin{exercise}[Elementary measure is determined by its properties]
+\label{why-measure:exr:uniqueness}
+Let $\mu\colon\Elem(\R)\to[0,\infty)$ be finitely additive and translation
+invariant, with $\mu([0,1))=1$. Show that $\mu=\mel$.
+\hint{compute $\mu([0,1/n))$, then $\mu$ of intervals with rational
+length, then of points; squeeze the other intervals.}
+\end{exercise}
+
+\begin{exercise}[Numbers without the digit $7$]
+\label{why-measure:exr:digits}
+Let $E$ be the set of $x\in[0,1)$ whose decimal expansion
+$x=0.d_1d_2d_3\dots$ (the one that does not end with infinitely many $9$s)
+has no digit equal to $7$. Show that for every $n$, $E$ is contained in a
+union of $9^n$ intervals of length $10^{-n}$, and deduce that $E$ is Jordan
+null. Show that $E$ is uncountable. What does this say about a number
+chosen uniformly at random in $[0,1)$?
+\end{exercise}
+
+\begin{exercise}[Indicator functions]
+\label{why-measure:exr:indicator}
+Let $E\subset[a,b]$. Show that $L(\ind_E,P)\le\Jin(E)$ and
+$U(\ind_E,P)\ge\Jout(E)$ for every partition $P$ of $[a,b]$. Deduce that if
+$\ind_E$ is Riemann integrable, then $E$ is Jordan measurable and
+$\Jm(E)=\int_a^b\ind_E$.
+\end{exercise}

@@ -1,0 +1,274 @@
+% Solutions to the exercises of Chapter 1 (Why Measure Theory?)
+\solchapter{ch:why-measure}{Why Measure Theory?}
+
+Results quoted as ``Lemma~1.4'', ``Proposition~1.9'', and so on are those
+of Chapter~1 of the book.
+
+% ---------------------------------------------------------------------
+\solution{why-measure:exr:monotone}
+\emph{Idea.} For an increasing function the infimum and supremum on a cell
+are the values at its end points, so $U-L$ telescopes.
+
+Let $P_n$ be the partition of $[a,b]$ into $n$ cells of length $(b-a)/n$,
+with points $x_j=a+j(b-a)/n$. Since $f$ is increasing, on
+$[x_{j-1},x_j]$ we have $f(x_{j-1})\le f(x)\le f(x_j)$, so
+$m_j=f(x_{j-1})$ and $M_j=f(x_j)$ (both are attained). In particular $f$ is
+bounded, by $f(a)$ and $f(b)$. Then
+\[
+  U(f,P_n)-L(f,P_n)
+  =\sum_{j=1}^{n}\bigl(f(x_j)-f(x_{j-1})\bigr)\frac{b-a}{n}
+  =\frac{b-a}{n}\bigl(f(b)-f(a)\bigr),
+\]
+because the sum telescopes. The right-hand side tends to $0$ as
+$n\to\infty$, so $f$ is Riemann integrable by Riemann's criterion
+(Proposition~\ref*{book-why-measure:prop:criterion}).
+
+% ---------------------------------------------------------------------
+\solution{why-measure:exr:finitely-many}
+\emph{Idea.} Changing $f$ at $k$ points only changes the Darboux sums on
+the cells that contain these points; if the cells are short, the change is
+small.
+
+Let $D=\{y_1,\dots,y_k\}$ be the points where $g\neq f$ and let
+$C=\max_i|g(y_i)-f(y_i)|$. Then $g$ is bounded, and $|g-f|\le C$ everywhere
+with $g=f$ outside $D$. Let $P$ be a partition all of whose cells have
+length at most $\delta$. A point $y_i$ lies in at most two cells, so at most
+$2k$ cells meet $D$. On a cell that does not meet $D$, $g=f$, so the
+infima and suprema of $f$ and $g$ are equal. On a cell that meets $D$,
+$f-C\le g\le f+C$, so $\sup g\le\sup f+C$ and $\inf g\ge\inf f-C$. Adding
+over the cells,
+\begin{equation}
+\label{sol:why-measure:finite}
+  U(g,P)\le U(f,P)+2kC\delta,\qquad L(g,P)\ge L(f,P)-2kC\delta .
+\end{equation}
+Let $\eps>0$. By Riemann's criterion there is a partition $Q$ with
+$U(f,Q)-L(f,Q)<\eps$; adding points to $Q$ we get a partition $P$ with
+cells of length at most $\delta=\eps/(4kC+1)$, and by
+Lemma~\ref*{book-why-measure:lem:refine} still $U(f,P)-L(f,P)<\eps$. By
+\eqref{sol:why-measure:finite},
+\[
+  U(g,P)-L(g,P)<\eps+4kC\delta<2\eps,
+\]
+so $g$ is Riemann integrable. Moreover
+$\int_a^bg\le U(g,P)\le U(f,P)+2kC\delta<\int_a^bf+\eps+\eps$ and, in the
+same way, $\int_a^bg>\int_a^bf-2\eps$. As $\eps$ is arbitrary,
+$\int_a^bg=\int_a^bf$.
+
+% ---------------------------------------------------------------------
+\solution{why-measure:exr:thomae}
+\emph{Idea.} For each $\eps>0$ the set $S_\eps=\{x\in[0,1]:f(x)\ge\eps\}$
+is finite: $f(x)\ge\eps$ forces $x=p/q$ with $q\le1/\eps$, and for each
+such $q$ there are at most $q+1$ fractions $p/q$ in $[0,1]$. Away from a
+finite set, $f$ is small.
+
+\emph{Discontinuity at rationals.} Let $x_0=p/q\in[0,1]$. Then
+$f(x_0)=1/q>0$, but every interval around $x_0$ contains irrational points
+of $[0,1]$, where $f=0$. So there are points $x$ arbitrarily close to $x_0$
+with $|f(x)-f(x_0)|=1/q$, and $f$ is not continuous at $x_0$.
+
+\emph{Continuity at irrationals.} Let $x_0\in[0,1]$ be irrational, so
+$f(x_0)=0$, and let $\eps>0$. The set $S_\eps$ is finite and does not
+contain $x_0$, so $\delta=\min_{s\in S_\eps}|s-x_0|>0$ (take $\delta=1$ if
+$S_\eps$ is empty). For $|x-x_0|<\delta$, $x\notin S_\eps$, so
+$0\le f(x)<\eps$, that is $|f(x)-f(x_0)|<\eps$.
+
+\emph{Integrability.} Every cell of positive length contains irrational
+points, so $m_j=0$ and $L(f,P)=0$ for every partition $P$. Let $\eps>0$,
+let $N$ be the number of points of $S_\eps$, and let $P_n$ be the partition
+into $n$ equal cells. At most $2N$ cells meet $S_\eps$; on them $M_j\le1$.
+On the other cells $f<\eps$, so $M_j\le\eps$. Hence
+\[
+  U(f,P_n)\le2N\cdot\frac1n\cdot1+\eps\sum_j\Delta x_j
+  =\frac{2N}{n}+\eps .
+\]
+For $n>2N/\eps$, $U(f,P_n)-L(f,P_n)<2\eps$. So $f$ is integrable, and
+$0=L(f,P_n)\le\int_0^1f\le U(f,P_n)<2\eps$ for every $\eps>0$ gives
+$\int_0^1f=0$.
+
+\emph{Remark.} Thomae's function is discontinuous on a dense set and still
+Riemann integrable. The obstruction to Riemann integrability is not the
+number of discontinuities but their ``size'': Lebesgue's criterion
+(Chapter~\ref*{book-ch:riemann-lebesgue}) says that a bounded function is
+Riemann integrable exactly when its set of discontinuities has Lebesgue
+measure $0$. Here it is $\Q\cap[0,1]$, which has measure $0$; for
+Dirichlet's function it is all of $[0,1]$.
+
+% ---------------------------------------------------------------------
+\solution{why-measure:exr:dominate}
+\emph{Idea.} The peak of $f_n$ is at $x=\frac1{2n}$ with height
+$2n=\frac1x$; so the tents, together, reach up to about $1/x$, whose
+integral near $0$ diverges.
+
+\emph{The lower bound.} Let $0<x\le\frac12$ and let $n$ be the integer part
+of $\frac1{2x}$, so $n\ge1$ and $n\le\frac1{2x}<n+1$. The first inequality
+says $x\le\frac1{2n}$, so $x$ is on the rising side of the $n$-th tent and
+$f_n(x)=4n^2x$. The second says $x>\frac{1}{2(n+1)}$. Hence
+\[
+  F(x)\ge f_n(x)=4n^2x>\frac{4n^2}{2(n+1)}=\frac{2n^2}{n+1}\ge n,
+\]
+where the last step is $2n^2\ge n^2+n$, true for $n\ge1$. On the other
+hand $\frac1{4x}<\frac{2(n+1)}{4}=\frac{n+1}{2}\le n$. So
+$F(x)>\frac1{4x}$.
+
+\emph{No dominating function.} Let $g$ be as in the statement and
+$0<a<\frac12$. Then $g\ge f_n\ge0$ on $(0,1]$ for all $n$, so $g\ge F$, and
+by the lower bound $g(x)\ge h(x)=\frac{1}{4x}$ on $[a,\frac12]$. The
+integral is monotone: if $g\ge h$ on a cell, then $\inf g\ge\inf h$
+there, so $L(g,P)\ge L(h,P)$ for every partition, and taking suprema
+$\int g\ge\int h$ when both are integrable. Since $h$ is continuous on
+$[a,\frac12]$ and $g\ge0$ on $[\frac12,1]$,
+\[
+  \int_a^1g\ \ge\ \int_a^{1/2}\frac{dx}{4x}
+  =\frac14\Bigl[\ln x\Bigr]_a^{1/2}=\frac14\ln\frac{1}{2a}
+  \;\xrightarrow[a\to0]{}\;+\infty .
+\]
+So no function that dominates all the tents has a finite (improper)
+integral. This is why the dominated convergence theorem
+(Chapter~\ref*{book-ch:integral}) does not apply to the tents.
+
+% ---------------------------------------------------------------------
+\solution{why-measure:exr:null}
+($\Rightarrow$) If $\Jout(E)=0$ and $\eps>0$, there is an elementary
+$B\supset E$ with $\mel(B)<\eps$. By
+Lemma~\ref*{book-why-measure:lem:grid}, $B$ is a union of pairwise disjoint
+intervals $I_1,\dots,I_k$, and $\sum_i\vol{I_i}=\mel(B)<\eps$. These
+intervals cover $E$.
+
+($\Leftarrow$) If $E\subset I_1\cup\dots\cup I_k$ with
+$\sum_i\vol{I_i}<\eps$, then $B=I_1\cup\dots\cup I_k$ is elementary and,
+by subadditivity, $\Jout(E)\le\mel(B)\le\sum_i\vol{I_i}<\eps$. As $\eps$
+is arbitrary, $\Jout(E)=0$.
+
+A Jordan null set is Jordan measurable, because
+$0\le\Jin(E)\le\Jout(E)=0$ (Lemma~\ref*{book-why-measure:lem:inner-le-outer}).
+If $F\subset E$ and $E$ is Jordan null, then $F$ is bounded and every cover
+of $E$ is a cover of $F$; by the first part $F$ is Jordan null.
+
+% ---------------------------------------------------------------------
+\solution{why-measure:exr:closure}
+\emph{$\Jout(E)\le\Jout(\cl E)$.} Every elementary set containing
+$\cl E$ contains $E$, so the infimum defining $\Jout(E)$ is over a larger
+family.
+
+\emph{$\Jout(\cl E)\le\Jout(E)$.} Let $B\supset E$ be elementary. By
+Lemma~\ref*{book-why-measure:lem:grid} write $B$ as a union of pairwise
+disjoint non-empty intervals $I_1,\dots,I_k$, with end points $a_i\le b_i$.
+The set $\cl B=[a_1,b_1]\cup\dots\cup[a_k,b_k]$ is closed, elementary, and
+contains $E$, hence contains $\cl E$. So
+\[
+  \Jout(\cl E)\le\mel(\cl B)\le\sum_{i=1}^{k}(b_i-a_i)
+  =\sum_{i=1}^{k}\vol{I_i}=\mel(B).
+\]
+Taking the infimum over $B$ gives $\Jout(\cl E)\le\Jout(E)$.
+
+\emph{Application.} The closure of $\Q\cap[0,1]$ is $[0,1]$, which is
+elementary, so $\Jout(\Q\cap[0,1])=\Jout([0,1])=\mel([0,1])=1$
+(Corollary~\ref*{book-why-measure:cor:elementary-jordan}).
+
+% ---------------------------------------------------------------------
+\solution{why-measure:exr:irrationals}
+Let $E=[0,1]\setminus\Q$.
+
+\emph{$\Jin(E)=0$.} An elementary $A\subset E$ is a finite union of
+intervals contained in the irrationals. An interval with distinct end
+points contains a rational number, so each of these intervals is a single
+point or empty, of length $0$; by subadditivity $\mel(A)=0$.
+
+\emph{$\Jout(E)=1$.} The irrationals are dense, so $\cl E=[0,1]$, and
+Exercise~\ref*{book-why-measure:exr:closure} gives
+$\Jout(E)=\Jout([0,1])=1$.
+
+So $\Jin(E)=0<1=\Jout(E)$ and $E$ is not Jordan measurable. Note that $E$
+and $\Q\cap[0,1]$ are disjoint with union $[0,1]$: Jordan measure cannot
+split the unit interval into its rational and irrational parts, while
+Lebesgue measure will give them measures $0$ and $1$.
+
+% ---------------------------------------------------------------------
+\solution{why-measure:exr:uniqueness}
+\emph{Idea.} Finite additivity and translation invariance fix $\mu$ on
+intervals of rational length; monotonicity squeezes the rest.
+
+\emph{Step 0: $\mu$ is monotone.} If $E\subset F$ are elementary, then
+$F\setminus E$ is elementary (Lemma~\ref*{book-why-measure:lem:boolean})
+and $\mu(F)=\mu(E)+\mu(F\setminus E)\ge\mu(E)$.
+
+\emph{Step 1: rational lengths.} For $n\ge1$, $[0,1)$ is the disjoint union
+of the $n$ translates $[\frac{i}{n},\frac{i+1}{n})=[0,\frac1n)+\frac in$,
+$i=0,\dots,n-1$. By additivity and invariance,
+$1=n\,\mu([0,\frac1n))$, so $\mu([0,\frac1n))=\frac1n$. Likewise
+$[0,\frac pn)$ is the disjoint union of $p$ translates of $[0,\frac1n)$,
+so $\mu([0,\frac pn))=\frac pn$. By invariance,
+$\mu([c,c+r))=r$ for every $c\in\R$ and every rational $r\ge0$.
+
+\emph{Step 2: points and the type of interval.} For every $n$,
+$\{0\}\subset[0,\frac1n)$, so $\mu(\{0\})\le\frac1n$; hence
+$\mu(\{0\})=0$, and $\mu(\{x\})=0$ for every $x$ by invariance. Adding or
+removing an end point therefore does not change $\mu$ of an interval (by
+additivity), and $\mu(\varnothing)=0$.
+
+\emph{Step 3: real lengths.} Let $a<b$ and choose rationals $r<b-a<s$,
+with $r\ge0$. Then $[a,a+r)\subset[a,b)\subset[a,a+s)$, so by Step~0 and
+Step~1, $r\le\mu([a,b))\le s$. Letting $r$ and $s$ tend to $b-a$ gives
+$\mu([a,b))=b-a$, and by Step~2 the same holds for $[a,b]$, $(a,b]$ and
+$(a,b)$. So $\mu(I)=\vol I$ for every interval.
+
+\emph{Step 4: elementary sets.} Write $E$ as a disjoint union of intervals
+$I_1,\dots,I_k$. Then $\mu(E)=\sum_i\mu(I_i)=\sum_i\vol{I_i}=\mel(E)$.
+
+% ---------------------------------------------------------------------
+\solution{why-measure:exr:digits}
+\emph{The covers.} Fix $n$. If $x=0.d_1d_2\dots\in E$, its first $n$
+digits are in $\{0,\dots,9\}\setminus\{7\}$ and
+\[
+  x\in\Bigl[\,0.d_1\dots d_n,\ 0.d_1\dots d_n+10^{-n}\Bigr),
+\]
+an interval of length $10^{-n}$. There are $9^n$ possible blocks
+$d_1\dots d_n$, so $E$ is covered by $9^n$ intervals of total length
+$9^n\cdot10^{-n}=0.9^n$. Since $0.9^n\to0$, for every $\eps>0$ some $n$
+gives a cover of total length less than $\eps$, and $E$ is Jordan null
+(Exercise~\ref*{book-why-measure:exr:null}). For example, $n=22$ already
+gives total length $0.9^{22}\approx0.098<0.1$.
+
+\emph{Uncountability.} To every sequence $(b_n)_{n\ge1}$ of $0$s and $1$s
+associate $x=\sum_nb_n10^{-n}=0.b_1b_2\dots$. This expansion has no $9$, so
+it is the expansion used in the definition of $E$, and it has no $7$, so
+$x\in E$. Two different sequences give two different expansions, hence two
+different numbers (an expansion not ending in $9$s is unique). The set of
+$0$--$1$ sequences is uncountable (Cantor's diagonal argument), so $E$ is
+uncountable.
+
+\emph{Interpretation.} A Jordan null set has probability $0$ for a number
+$X$ chosen uniformly in $[0,1)$, by the same squeeze as for intervals:
+$\Prob(X\in E)\le0.9^n$ for every $n$. So a random number contains the digit
+$7$ (and indeed every digit) with probability one. Like the Cantor set
+(Chapter~\ref*{book-ch:outer-measure}), $E$ shows that a set can be
+uncountable and still negligible.
+
+% ---------------------------------------------------------------------
+\solution{why-measure:exr:indicator}
+Let $P=(x_0,\dots,x_n)$. For the indicator function, $m_j\in\{0,1\}$ and
+$m_j=1$ exactly when the cell $[x_{j-1},x_j]$ is contained in $E$;
+$M_j\in\{0,1\}$ and $M_j=1$ exactly when the cell meets $E$.
+
+\emph{Lower sums.} Let $A$ be the union of the cells contained in $E$. It
+is an elementary subset of $E$. The closed cells overlap only at their end
+points; replacing each cell $[x_{j-1},x_j]$ in $A$ by $[x_{j-1},x_j)$, and
+keeping the last one closed if it is in $A$, writes $A$ minus finitely many
+points as a disjoint union, so (points having measure $0$)
+\[
+  \mel(A)=\sum_{j:\,m_j=1}\Delta x_j=\sum_{j=1}^{n}m_j\,\Delta x_j=L(\ind_E,P).
+\]
+Hence $L(\ind_E,P)\le\Jin(E)$.
+
+\emph{Upper sums.} Let $B$ be the union of the cells that meet $E$. Every
+point of $E$ lies in some cell, which then meets $E$, so $E\subset B$. By
+subadditivity,
+\[
+  \Jout(E)\le\mel(B)\le\sum_{j:\,M_j=1}\Delta x_j=U(\ind_E,P).
+\]
+\emph{Conclusion.} Taking the supremum and infimum over $P$,
+$\lowint_a^b\ind_E\le\Jin(E)\le\Jout(E)\le\upint_a^b\ind_E$. If $\ind_E$ is
+Riemann integrable, the two ends are equal to $\int_a^b\ind_E$, so $E$ is
+Jordan measurable with $\Jm(E)=\int_a^b\ind_E$. (The converse is also true;
+it can be proved like Step~3 of
+Theorem~\ref*{book-why-measure:thm:jordan-riemann}.)

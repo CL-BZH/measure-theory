@@ -1,0 +1,27 @@
+% =====================================================================
+%  Measure Theory -- main file
+%  Build:  latexmk -pdf main.tex      (or: make)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\input{../tex/packages}
+\input{../tex/style}
+
+% Build only some chapters:  make chapter CH=chapters/01-why-measure
+\InputIfFileExists{includeonly.tex}{}{}
+
+\title{\Huge\bfseries Measure Theory\\[0.4em]
+  \Large Measure, Integration and Probability\\[0.3em]
+  \large a companion to Axler, Tao, and Capi\'nski \& Kopp}
+\author{Christophe Louargant}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+\input{frontmatter/preface}
+\tableofcontents
+
+\mainmatter
+\input{chapters}
+
+\end{document}

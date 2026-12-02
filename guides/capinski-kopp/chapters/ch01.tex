@@ -1,0 +1,124 @@
+% Reading guide, Capinski & Kopp, Chapter 1
+\chapter{Motivation and Preliminaries}
+\label{ck:ch1}
+
+\section{Where it is in the book}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}
+    >{\raggedright\arraybackslash}p{0.44\textwidth}
+    >{\raggedright\arraybackslash}X@{}}
+\toprule
+Capi\'nski \& Kopp & The book \\
+\midrule
+1.1.1 Sets and functions & assumed (prerequisites of
+  \bookch{ch:why-measure}) \\
+1.1.2 Countable and uncountable sets & assumed; used in
+  Example~\bookref{why-measure:ex:increasing} and
+  Proposition~\bookref{why-measure:prop:jordan-stops} \\
+1.1.3 Topological properties of $\R$ & assumed; open sets and $G_\delta$
+  sets return in \bookch{ch:measurable-sets} \\
+1.2 The Riemann integral: definition, Riemann's criterion (Thm~1.1),
+  Example~1.1, the fundamental theorem of calculus (Thm~1.2) &
+  Section~\bookref{why-measure:sec:darboux}: Definitions
+  \bookref{why-measure:def:darboux-sums}--\bookref{why-measure:def:riemann},
+  Proposition~\bookref{why-measure:prop:criterion},
+  Example~\bookref{why-measure:ex:x2-integral} \\
+1.2 Scope and limitations &
+  Section~\bookref{why-measure:sec:failures} \\
+1.3 Choosing numbers at random &
+  Section~\bookref{why-measure:sec:measuring}, ``Why countable
+  additivity'' \\
+\bottomrule
+\end{tabularx}
+\end{center}
+The book's Sections \bookref{why-measure:sec:elementary}--%
+\bookref{why-measure:sec:jordan-riemann} (elementary measure, Jordan
+measure, and the Riemann integral as the Jordan measure of the region under
+a graph) have no counterpart in Capi\'nski \& Kopp, which go directly from
+the Riemann integral to null sets and outer measure.
+
+\section{What Capi\'nski \& Kopp do differently}
+
+\paragraph{Fewer proofs in the review.} Capi\'nski \& Kopp recall the
+Riemann integral without proofs: Riemann's criterion (their Theorem~1.1),
+the integrability of monotone and of continuous functions, and the
+fundamental theorem of calculus are quoted from an analysis text. The book
+proves the first three (Proposition~\bookref{why-measure:prop:criterion},
+Exercise~\bookref{why-measure:exr:monotone},
+Theorem~\bookref{why-measure:thm:continuous}) because the arguments, in
+particular the refinement of partitions, are used again later.
+
+\paragraph{The worked example.} Their Example~1.1 computes
+$\int_0^1\sqrt x\,dx=\frac23$ with the partitions
+$P_n=\{(i/n)^2:0\le i\le n\}$, whose cells are not of equal length: they
+are chosen so that $\sqrt x$ is easy to evaluate at the points of the
+partition. The upper and lower sums are
+$U(P_n,f)=\frac1{n^3}\sum_{i=1}^{n}(2i^2-i)$ and
+$L(P_n,f)=\frac1{n^3}\sum_{i=1}^{n}(2i^2-3i+1)$, with difference
+$\frac1{n^3}\sum_{i=1}^{n}(2i-1)=\frac1n$. With
+$\sum_{i=1}^{n}i^2=\frac{n(n+1)(2n+1)}6$ and $\sum_{i=1}^{n}i=\frac{n(n+1)}2$,
+\[
+  U(P_n,f)=\frac{1}{n^3}\Bigl(\frac{n(n+1)(2n+1)}{3}-\frac{n(n+1)}{2}\Bigr)
+  =\frac{(n+1)(4n-1)}{6n^2}\;\longrightarrow\;\frac46=\frac23 ;
+\]
+for $n=8$, $U=\frac{9\cdot31}{384}=0.7266$ and $L=U-\frac18=0.6016$. The
+book does the same computation for $x^2$ with equal cells
+(Example~\bookref{why-measure:ex:x2}).
+
+\paragraph{How the failures are grouped.} Capi\'nski \& Kopp list three
+limitations: \emph{scope} (unbounded functions and intervals),
+\emph{dependence on intervals} ($\ind_\Q$), and \emph{lack of
+completeness}, under which they put both the increasing sequence
+$\ind_{\{q_1,\dots,q_n\}}\uparrow\ind_\Q$ and the tents. The book separates
+\emph{limits} from \emph{completeness}, and stresses (in the pitfall box
+after Example~\bookref{why-measure:ex:spike}) that the two limit examples
+fail for different reasons: the tents are not a defect of the Riemann
+integral, since the Lebesgue integral gives the same numbers. The
+completeness example, the ramps $g_n$, is the same in both texts; the book
+proves that no continuous function is their $d_1$-limit
+(Example~\bookref{why-measure:ex:incomplete}), where Capi\'nski \& Kopp
+argue from the pointwise limit.
+
+\paragraph{Open sets.} Capi\'nski \& Kopp \emph{define} an open subset of
+$\R$ as a union of open intervals (their Definition~1.1) and state without
+proof that a countable union of pairwise disjoint open intervals always
+suffices. Both facts are standard and are used in their Chapter~2 to show
+that open sets are measurable.
+
+\paragraph{Probability.} Their Section~1.3 is the probabilistic motivation
+for countable additivity, which the book reproduces at the end of
+Section~\bookref{why-measure:sec:measuring}.
+
+\section{Points to watch}
+
+\begin{pitfall}[The fundamental theorem of calculus needs $F$ continuous
+on {$[a,b]$}]
+Their Theorem~1.2 assumes that $f$ is continuous on $[a,b]$ and that
+$F'=f$ on $(a,b)$, and concludes $F(b)-F(a)=\int_a^bf$. As stated this is
+false: on $[0,1]$ take $f=0$ and $F=\ind_{\{1\}}$, so $F'=0=f$ on $(0,1)$
+but $F(1)-F(0)=1\neq0$. The theorem needs $F$ to be continuous on the
+closed interval $[a,b]$ (for instance, differentiable on $[a,b]$ with
+one-sided derivatives at the end points). The displayed formula for the
+primitive, $F(x)=\int_{-a}^{x}f(x)\,dx$, should read $\int_a^xf(t)\,dt$.
+\end{pitfall}
+
+\begin{pitfall}[Which function is ``Dirichlet's'']
+Capi\'nski \& Kopp call ``Dirichlet's function'' the function equal to
+$1/n$ at $x=m/n$ and $0$ at irrationals; the book calls it
+\emph{Thomae's function} (Exercise~\bookref{why-measure:exr:thomae}) and
+reserves the name Dirichlet's function for $\ind_\Q$, as Axler does. Their
+definition also needs the fraction $m/n$ to be in lowest terms: otherwise
+$\frac12=\frac24$ would be given two values. The claim that it is
+continuous exactly at the irrationals is proved in the book's solution to
+Exercise~\bookref{why-measure:exr:thomae}, together with its integral
+$\int_0^1f=0$, without using Lebesgue's criterion.
+\end{pitfall}
+
+\section{Exercises}
+
+Chapter~1 of Capi\'nski \& Kopp has no numbered exercises. The exercises of
+\bookch{ch:why-measure} of the book cover the same material:
+Exercises~\bookref{why-measure:exr:monotone}--%
+\bookref{why-measure:exr:dominate} for the Riemann integral and its limits,
+the others for Jordan measure.

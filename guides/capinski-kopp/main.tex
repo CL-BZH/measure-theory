@@ -1,0 +1,77 @@
+% =====================================================================
+%  Reading guide to Capinski & Kopp, Measure, Integral and Probability
+%  Chapter and section numbers of the book "Measure Theory" are read from
+%  ../../book/main.aux: build the book first.
+%  Build:  make      (or: latexmk -pdf main.tex)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage{xr-hyper}
+\input{../../tex/packages}
+\input{../../tex/style}
+\externaldocument[book-]{../../book/main}
+
+% A reference to the book "Measure Theory": \bookref{label} prints the
+% number of the chapter, section or result; \bookch{label} prints
+% "Chapter n".
+\newcommand{\bookref}[1]{\ref*{book-#1}}
+\newcommand{\bookch}[1]{Chapter~\ref*{book-#1}}
+
+% An exercise of Capinski & Kopp, restated in our words:
+%   \begin{ckexercise}{2.1}{Equivalent definitions of null sets} ...
+\newtcolorbox{ckexercise}[2]{bookbox=bookdef,
+  title={Exercise #1\ifstrempty{#2}{}{\ (#2)}}}
+\newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
+
+% Theorems proved in the guide (numbered within the guide's chapter)
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+\title{\Huge\bfseries Reading Guide\\[0.4em]
+  \Large Capi\'nski \& Kopp,
+  \emph{Measure, Integral and Probability}\\[0.3em]
+  \large second edition, Springer, 2004\\[1.2em]
+  \normalsize a companion to the book \emph{Measure Theory}}
+\author{Christophe Louargant}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{How to use this guide}
+\addcontentsline{toc}{chapter}{How to use this guide}
+
+This guide follows Capi\'nski \& Kopp chapter by chapter. It does not
+explain the theory again: that is the job of the book \emph{Measure
+Theory}, referred to below as \emph{the book}. For each chapter of
+Capi\'nski \& Kopp it has four parts.
+\begin{itemize}
+  \item \textbf{Where it is in the book}: a table matching each section to
+        the chapters and results of the book, so that one can switch from
+        one text to the other.
+  \item \textbf{What Capi\'nski \& Kopp do differently}: a different
+        definition, proof strategy, notation or order of results. This is
+        what is worth knowing when one reads a second account of the same
+        material.
+  \item \textbf{Points to watch}: misprints, statements that need an
+        extra hypothesis, and arguments that are only sketched.
+  \item \textbf{Exercises}: complete solutions to the exercises of the
+        chapter. Each exercise is restated in our own words and referred to
+        by its number in Capi\'nski \& Kopp; the solutions use the
+        numbering of results of Capi\'nski \& Kopp unless they say ``the
+        book''.
+\end{itemize}
+Capi\'nski \& Kopp give brief solutions to their exercises in their
+Chapter~9; the solutions here are complete, and sometimes take a different
+route.
+
+\paragraph{Terminology.} Capi\'nski \& Kopp write \emph{$\sigma$-field}
+where the book writes \emph{$\sigma$-algebra}, and $A\subset B$ for
+inclusion that need not be strict, as the book does.
+
+\tableofcontents
+
+\mainmatter
+\include{chapters/ch01}
+\include{chapters/ch02}
+
+\end{document}
