@@ -416,6 +416,76 @@ the gap $h((1-h)^2+4)$, $h=2/n$, tends to $0$.}
 \label{why-measure:fig:jump}
 \end{figure}
 
+What made \cref{why-measure:ex:jump} work is that the trouble was confined
+to cells of small total length, on which a \emph{bounded} function cannot
+contribute much to $U-L$. This works for any finite number of
+discontinuities, whatever their kind.
+
+\begin{theorem}[Finitely many discontinuities]
+\label{why-measure:thm:finitely-many}
+Let $f\colon[a,b]\to\R$ be bounded and continuous at every point of $[a,b]$
+except at finitely many points $c_1<\dots<c_k$. Then $f$ is Riemann
+integrable.
+\end{theorem}
+
+\begin{proof}
+If $k=0$ this is \cref{why-measure:thm:continuous}. Let $|f|\le B$, with
+$B>0$, and $\eps>0$. Choose $r>0$ so small that
+\[
+  4kBr<\frac\eps2
+\]
+and that the intervals $J_i=[c_i-r,c_i+r]\cap[a,b]$, $i=1,\dots,k$, are
+disjoint and do not cover $[a,b]$ (it suffices that $2r$ is less than $b-a$
+and than every $c_{i+1}-c_i$). Removing
+the interiors of the $J_i$ from $[a,b]$ leaves finitely many closed
+intervals $K_1,\dots,K_p$ (at most $k+1$; drop those reduced to a point).
+No $c_i$ lies in any $K_l$, so $f$ is continuous on each $K_l$, and by
+\cref{why-measure:thm:continuous} and \cref{why-measure:prop:criterion}
+there is a partition $Q_l$ of $K_l$ whose upper and lower sums for the
+restriction of $f$ differ by less than $\eps/(2p)$.
+
+Let $P$ be the partition of $[a,b]$ made of the points of all the $Q_l$ and
+the end points of all the $J_i$. Its cells are the cells of the $Q_l$ and
+the intervals $J_i$. The cells of $Q_l$ contribute to $U(f,P)-L(f,P)$
+exactly as in $U(f|_{K_l},Q_l)-L(f|_{K_l},Q_l)$, less than $\eps/(2p)$ for
+each $l$. On $J_i$, $M-m\le2B$, and $J_i$ has length at most $2r$, so the
+$J_i$ contribute at most $k\cdot2B\cdot2r<\eps/2$. Hence
+$U(f,P)-L(f,P)<\eps$, and \cref{why-measure:prop:criterion} applies.
+\end{proof}
+
+Boundedness cannot be dropped: an unbounded function has no Darboux sums
+at all (\cref{why-measure:sec:unbounded}). The kind of discontinuity does
+not matter. For instance $f(x)=\sin\frac1x$ for $0<x\le1$, $f(0)=0$, is
+bounded and continuous except at $0$, where it has no one-sided limit, and
+it is Riemann integrable. For discontinuities of the first kind, where both
+one-sided limits exist, boundedness is automatic:
+
+\begin{corollary}[Piecewise continuous functions]
+\label{why-measure:cor:piecewise}
+Let $f\colon[a,b]\to\R$ be continuous except at finitely many points
+$c_1<\dots<c_k$, at each of which the one-sided limits $f(c_i^-)$ and
+$f(c_i^+)$ exist and are finite (only one of them at $a$ or $b$). Then $f$
+is Riemann integrable.
+\end{corollary}
+
+\begin{proof}
+Let $c_0=a$ and $c_{k+1}=b$ (if they are not already among the $c_i$). On
+each $[c_{i-1},c_i]$, the function equal to $f$ on $(c_{i-1},c_i)$, to
+$f(c_{i-1}^+)$ at $c_{i-1}$ and to $f(c_i^-)$ at $c_i$ is continuous on a
+closed bounded interval, hence bounded. So $f$ is bounded on each open
+interval $(c_{i-1},c_i)$, and it takes finitely many other values, at the
+$c_i$. Hence $f$ is bounded, and \cref{why-measure:thm:finitely-many}
+applies.
+\end{proof}
+
+The function of \cref{why-measure:ex:jump} is of this kind, so it was
+integrable before we computed anything; the example shows how the sums
+converge. Finitely many is not the end of the story either: in
+\cref{ch:riemann-lebesgue} we shall see that a bounded function is Riemann
+integrable exactly when its set of discontinuities is ``negligible'', which
+allows infinitely many discontinuities
+(\cref{riemann-lebesgue:thm:criterion}).
+
 The Riemann integral also commutes with limits, provided the convergence is
 uniform.
 
@@ -526,10 +596,15 @@ If $f\colon[a,b]\to\R$ is Riemann integrable, so is $|f|$.
 \end{lemma}
 
 \begin{proof}
-For $s,t$ in a cell of a partition $P$,
-$|f(s)|-|f(t)|\le|f(s)-f(t)|\le M_j-m_j$; taking the supremum over $s$ and
-the infimum over $t$, the oscillation of $|f|$ on the cell is at most
-$M_j-m_j$. Hence $U(|f|,P)-L(|f|,P)\le U(f,P)-L(f,P)$, and Riemann's
+Let $P$ be a partition, $[x_{j-1},x_j]$ one of its cells, and $M_j'$,
+$m_j'$ the supremum and infimum of $|f|$ on it. For $s,t$ in the cell,
+$m_j\le f(s),f(t)\le M_j$, so
+$|f(s)|-|f(t)|\le|f(s)-f(t)|\le M_j-m_j$. Fix $t$: then
+$|f(s)|\le|f(t)|+(M_j-m_j)$ for every $s$ in the cell, so
+$M_j'\le|f(t)|+(M_j-m_j)$. This holds for every $t$ in the cell, so
+$M_j'-(M_j-m_j)$ is a lower bound of $|f|$ there, and
+$M_j'-(M_j-m_j)\le m_j'$. Thus $M_j'-m_j'\le M_j-m_j$ on every cell.
+Hence $U(|f|,P)-L(|f|,P)\le U(f,P)-L(f,P)$, and Riemann's
 criterion (\cref{why-measure:prop:criterion}) applies to $|f|$ because it
 applies to $f$.
 \end{proof}
@@ -1682,7 +1757,8 @@ detail.
   \item A bounded $f$ is Riemann integrable when its lower and upper
         Darboux integrals agree; by Riemann's criterion it suffices to find,
         for each $\eps$, one partition with $U-L<\eps$. Continuous
-        functions are integrable, and uniform limits commute with the
+        functions are integrable, and so are bounded functions with
+        finitely many discontinuities; uniform limits commute with the
         integral.
   \item The Riemann integral cannot integrate $\ind_{\Q}$, needs bounded
         functions on bounded intervals (other cases are improper integrals,
