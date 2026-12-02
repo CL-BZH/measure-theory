@@ -99,9 +99,14 @@ countable set $S$, then $\E[g(X)]=\sum_{s\in S}g(s)\Prob(X=s)$.
 
 \begin{proof}
 The first statements are \cref{integral:thm:pushforward} with $T=X$. With
-a density, apply \cref{signed-rn:prop:chain}. In the discrete case
-$\Prob_X=\sum_{s\in S}\Prob(X=s)\delta_s$, and integrals against a point
-mass $\delta_s$ evaluate at $s$.
+a density, \cref{signed-rn:prop:chain} (with $\mu=m$ and $h=p$) gives
+$\int g\,d\Prob_X=\int gp\,dm$. In the discrete case $\Prob(X\notin S)=0$,
+and $\Omega$ is, up to this null set, the countable disjoint union of the
+events $\{X=s\}$, $s\in S$, on each of which $g(X)=g(s)$. For $g\ge0$,
+monotone convergence (\cref{integral:cor:mct}) gives
+$\E[g(X)]=\sum_{s\in S}\E[g(X)\ind_{\{X=s\}}]=\sum_{s\in S}g(s)
+\Prob(X=s)$; for integrable $g(X)$, apply this to $g^+$ and $g^-$ and
+subtract.
 \end{proof}
 
 So expectations depend only on the law: two random variables with the same
@@ -142,8 +147,9 @@ $\Prob(|X-\E X|\ge t)\le\operatorname{Var}(X)/t^2$.
 \end{proposition}
 
 \begin{proof}
-The first is \cref{integral:prop:first}(iii). Apply it to $(X-\E X)^2$
-and $t^2$ for the second.
+The first is \cref{integral:prop:first}(iii) applied to $|X|$. For the
+second, $\{|X-\E X|\ge t\}=\{(X-\E X)^2\ge t^2\}$; apply the first to
+$(X-\E X)^2$ and $t^2$, and use $\E[(X-\E X)^2]=\operatorname{Var}(X)$.
 \end{proof}
 
 A function $\varphi\colon I\to\R$ on an interval is \emph{convex} if
@@ -154,17 +160,33 @@ for $x,y\in I$ and $\lambda\in[0,1]$: the graph lies below its chords.
 \label{expectation:lem:support}
 Let $\varphi$ be convex on an open interval $I$ and $x_0\in I$. There is
 $c\in\R$ with $\varphi(x)\ge\varphi(x_0)+c(x-x_0)$ for all $x\in I$.
+Moreover $\varphi$ is continuous on $I$.
 \end{lemma}
 
 \begin{proof}
 For $x<y$ in $I$ let $s(x,y)=\frac{\varphi(y)-\varphi(x)}{y-x}$, the slope
-of the chord. For $x<y<z$, writing $y$ as a convex combination of $x$ and
-$z$ in the definition of convexity gives $s(x,y)\le s(x,z)\le s(y,z)$:
-slopes of chords increase as either end point moves right. Hence
-$s(x,x_0)\le s(x_0,y)$ whenever $x<x_0<y$, and
-$c=\sup_{x<x_0}s(x,x_0)$ is finite with $s(x,x_0)\le c\le s(x_0,y)$. These
-two inequalities say $\varphi(x)\ge\varphi(x_0)+c(x-x_0)$ for $x<x_0$ and
-for $y>x_0$ respectively.
+of the chord. Let $x<y<z$ in $I$, and write $y=\lambda x+(1-\lambda)z$
+with $\lambda=\frac{z-y}{z-x}\in(0,1)$, so that $1-\lambda=
+\frac{y-x}{z-x}$. Convexity gives $\varphi(y)\le\lambda\varphi(x)+
+(1-\lambda)\varphi(z)$, which can be rearranged in two ways:
+$\varphi(y)-\varphi(x)\le(1-\lambda)(\varphi(z)-\varphi(x))$, that is
+$s(x,y)\le s(x,z)$, and $\varphi(z)-\varphi(y)\ge\lambda(\varphi(z)-
+\varphi(x))$, that is $s(x,z)\le s(y,z)$. So
+$s(x,y)\le s(x,z)\le s(y,z)$: slopes of chords increase as either end
+point moves right. Hence $s(x,x_0)\le s(x,y)\le s(x_0,y)$ whenever
+$x<x_0<y$. The set of $x<x_0$ in $I$ is not empty ($I$ is open), so
+$c=\sup_{x<x_0}s(x,x_0)$ is finite, bounded by any $s(x_0,y)$, and
+$s(x,x_0)\le c\le s(x_0,y)$. Multiplying the first inequality by
+$x_0-x>0$ gives $\varphi(x_0)-\varphi(x)\le c(x_0-x)$, that is
+$\varphi(x)\ge\varphi(x_0)+c(x-x_0)$ for $x<x_0$; multiplying the second
+by $y-x_0>0$ gives $\varphi(y)\ge\varphi(x_0)+c(y-x_0)$ for $y>x_0$.
+
+For continuity, let $[a,b]\subset I$ and choose $a'<a$ and $b'>b$ in $I$.
+For $a\le x<y\le b$, the monotonicity of slopes gives
+$s(a',a)\le s(a',y)\le s(x,y)\le s(x,b')\le s(b,b')$, so
+$|\varphi(y)-\varphi(x)|\le L|y-x|$ with
+$L=\max(|s(a',a)|,|s(b,b')|)$: $\varphi$ is Lipschitz on $[a,b]$, hence
+continuous on $I$.
 \end{proof}
 
 \begin{theorem}[Jensen's inequality]
@@ -178,9 +200,12 @@ $\E[\varphi(X)]$ is defined in $(-\infty,\infty]$, and
 \end{theorem}
 
 \begin{proof}
-If $I=(a,b)$ with $a$ finite, then $X>a$ a.s., so $\E[X]\ge a$, with
-equality only if $X=a$ a.s., which is excluded; likewise at $b$. So
-$x_0=\E[X]\in I$. With $c$ from \cref{expectation:lem:support},
+If $I=(a,b)$ with $a$ finite, then $X-a>0$ a.s., so $\E[X]-a=\E[X-a]
+\ge0$, and $\E[X-a]=0$ would force $X-a=0$ a.s.\
+(\cref{integral:prop:first}(iv)), which is excluded; so $\E[X]>a$.
+Likewise $\E[X]<b$ if $b$ is finite. So $x_0=\E[X]\in I$. As $\varphi$ is
+continuous (\cref{expectation:lem:support}), $\varphi(X)$, defined
+outside the null set $\{X\notin I\}$, is a random variable. With $c$ from \cref{expectation:lem:support},
 $\varphi(X)\ge\varphi(x_0)+c(X-x_0)$, an integrable lower bound; so
 $\varphi(X)^-$ is integrable, $\E[\varphi(X)]$ is defined, and taking
 expectations gives $\E[\varphi(X)]\ge\varphi(x_0)+c\cdot0$.
@@ -243,15 +268,26 @@ onto an open interval $J$, with $g'\ne0$. Then $Y=g(X)$ has the density
 \end{theorem}
 
 \begin{proof}
-Suppose $g'>0$ (otherwise replace $g(x)$ by $-g(x)$ and $Y$ by $-Y$,
-whose density is $q(-y)$). Then $h=g^{-1}\colon J\to I$ is continuously
-differentiable with $h'=1/g'\circ h>0$. For Borel $B\subset\R$,
+Suppose first $g'>0$. Then $h=g^{-1}\colon J\to I$ is continuously
+differentiable with $h'=1/g'\circ h>0$. For Borel $B\subset\R$, the set
+$h(B\cap J)=g^{-1}(B\cap J)$ is Borel ($g$ is continuous), and, as
+$X\in I$ a.s.,
 \[
   \Prob(Y\in B)=\Prob(X\in h(B\cap J))=\int_I\ind_{h(B\cap J)}(u)p(u)\,du
   =\int_J\ind_{B}(s)\,p(h(s))\,h'(s)\,ds
 \]
 by \cref{expectation:lem:substitution}, since
-$\ind_{h(B\cap J)}(h(s))=\ind_B(s)$ for $s\in J$.
+$\ind_{h(B\cap J)}(h(s))=\ind_B(s)$ for $s\in J$ ($h$ is injective).
+
+If $g'<0$, then $\tilde g=-g$ is a bijection of $I$ onto $-J$ with
+$\tilde g'>0$, so $\tilde Y=-Y$ has density $\tilde q(y)=
+p(\tilde g^{-1}(y))(\tilde g^{-1})'(y)$ on $-J$. A variable $W$ with
+density $q_W$ has $\Prob(-W\in B)=\int\ind_{-B}q_W\,dm=
+\int\ind_B(y)q_W(-y)\,dy$ (invariance of $m$ under $x\mapsto-x$), so
+$Y=-\tilde Y$ has density $\tilde q(-y)$, for $y\in J$. Since
+$g^{-1}(y)=\tilde g^{-1}(-y)$, we have $(g^{-1})'(y)=
+-(\tilde g^{-1})'(-y)$, and $\tilde q(-y)=p(g^{-1}(y))\,
+|(g^{-1})'(y)|$.
 \end{proof}
 
 \begin{example}[Log-normal and exponential]
@@ -415,8 +451,11 @@ of $\Prob_X$.
 \end{proposition}
 
 \begin{proof}
-(i) The first three are immediate. For uniform continuity,
-$|\varphi_X(t+h)-\varphi_X(t)|\le\E\bigl[|e^{ihX}-1|\bigr]$, which does not
+(i) $\varphi_X(0)=\E[1]=1$; $|\varphi_X(t)|\le\E|e^{itX}|=1$; and
+$e^{-itX}=\overline{e^{itX}}$, so $\varphi_X(-t)=\E[\cos(tX)]-
+i\E[\sin(tX)]=\overline{\varphi_X(t)}$. For uniform continuity,
+$|\varphi_X(t+h)-\varphi_X(t)|=\bigl|\E[e^{itX}(e^{ihX}-1)]\bigr|\le
+\E\bigl[|e^{ihX}-1|\bigr]$, which does not
 depend on $t$ and tends to $0$ as $h\to0$ by dominated convergence (the
 integrand is at most $2$ and tends to $0$ pointwise).
 
@@ -428,10 +467,12 @@ imaginary parts gives $\E[e^{itX}e^{itY}]=\E[e^{itX}]\E[e^{itY}]$.
 
 (iv) By induction on $j$. If $\varphi^{(j-1)}(t)=\E[(iX)^{j-1}e^{itX}]$,
 the derivative in $t$ of the integrand is $(iX)^je^{itX}$, of modulus
-$|X|^j$, which is integrable for $j\le k$ (moments of lower order exist).
-Differentiation under the integral (\cref{integral:thm:differentiation},
-applied to real and imaginary parts) gives the formula for $j$;
-continuity follows from dominated convergence.
+$|X|^j$ for every $t$, which is integrable for $j\le k$ (moments of lower
+order exist, \cref{expectation:lem:moments}(i)). Differentiation under
+the integral (\cref{integral:thm:differentiation}, applied to real and
+imaginary parts) gives the formula for $j$. Continuity of
+$t\mapsto\E[(iX)^ke^{itX}]$ follows from dominated convergence: the
+integrand is continuous in $t$ and bounded by $|X|^k$.
 \end{proof}
 
 \begin{example}[Some characteristic functions]
@@ -463,7 +504,11 @@ $[-R,R]$ with $z\gamma(z)\,dz=-d\gamma(z)$,
   =\bigl[-\sin(tz)\gamma(z)\bigr]_{-R}^{R}
   +t\int_{-R}^{R}\cos(tz)\gamma(z)\,dz ,
 \]
-and letting $R\to\infty$ (dominated convergence) gives
+(the derivative of $-\sin(tz)\gamma(z)$ is $-t\cos(tz)\gamma(z)
++z\sin(tz)\gamma(z)$, as $\gamma'(z)=-z\gamma(z)$). Let $R\to\infty$: the
+boundary term is bounded by $2\gamma(R)\to0$, and the two integrals
+converge to the integrals over $\R$ by dominated convergence (the
+integrands are bounded by $|z|\gamma(z)$ and $\gamma(z)$). This gives
 $\varphi'(t)=-t\varphi(t)$. So $\frac{d}{dt}\bigl(e^{t^2/2}\varphi(t)\bigr)
 =0$, and $e^{t^2/2}\varphi(t)=\varphi(0)=1$. The second statement follows
 from \cref{expectation:prop:cf}(ii) with $X=\mu+\sigma Z$.
