@@ -98,12 +98,35 @@ with ``too many'' meaning ``a set of positive measure''.
 Let $f\colon[a,b]\to\R$ be bounded. For $x\in[a,b]$ and $\delta>0$ let
 $\omega_f(x,\delta)=\sup f-\inf f$ over $(x-\delta,x+\delta)\cap[a,b]$. The
 \emph{oscillation} of $f$ at $x$ is
-$\omega_f(x)=\lim_{\delta\to0}\omega_f(x,\delta)$.
+$\omega_f(x)=\lim_{\delta\to0}\omega_f(x,\delta)$, which exists by
+\cref{riemann-lebesgue:lem:oscillation}.
 \end{definition}
 
-The limit exists because $\omega_f(x,\delta)$ decreases as $\delta$
-decreases and is non-negative. Directly from the definition of continuity,
-$f$ is continuous at $x$ if and only if $\omega_f(x)=0$.
+\begin{lemma}
+\label{riemann-lebesgue:lem:oscillation}
+Let $f\colon[a,b]\to\R$ be bounded and $x\in[a,b]$. The limit
+$\omega_f(x)=\lim_{\delta\to0}\omega_f(x,\delta)$ exists, and $f$ is
+continuous at $x$ if and only if $\omega_f(x)=0$.
+\end{lemma}
+
+\begin{proof}
+Write $I_\delta=(x-\delta,x+\delta)\cap[a,b]$; it contains $x$, so
+$\omega_f(x,\delta)\ge0$, and it is finite since $f$ is bounded. If
+$0<\delta'<\delta$, then $I_{\delta'}\subset I_\delta$, so the supremum of
+$f$ over $I_{\delta'}$ is at most that over $I_\delta$ and the infimum at
+least, and $\omega_f(x,\delta')\le\omega_f(x,\delta)$. A function of
+$\delta$ that decreases as $\delta$ decreases and is bounded below by $0$
+has a limit as $\delta\to0$, its infimum over $\delta>0$.
+
+If $f$ is continuous at $x$ and $\eps>0$, there is $\delta$ with
+$|f(y)-f(x)|<\eps/2$ for $y\in I_\delta$; then
+$f(x)-\frac\eps2\le\inf_{I_\delta}f\le\sup_{I_\delta}f\le f(x)+\frac\eps2$,
+so $\omega_f(x)\le\omega_f(x,\delta)\le\eps$. As $\eps$ is arbitrary,
+$\omega_f(x)=0$. Conversely, if $\omega_f(x)=0$ and $\eps>0$, there is
+$\delta$ with $\omega_f(x,\delta)<\eps$, and for $y\in I_\delta$,
+$|f(y)-f(x)|\le\sup_{I_\delta}f-\inf_{I_\delta}f<\eps$: $f$ is continuous
+at $x$.
+\end{proof}
 
 \begin{lemma}
 \label{riemann-lebesgue:lem:closed}

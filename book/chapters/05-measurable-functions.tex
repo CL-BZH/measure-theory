@@ -363,9 +363,21 @@ is a measurable function $X\colon\Omega\to\R$. The $\sigma$-algebra
 \emph{generated} by $X$ is $\sigma(X)=\{X^{-1}(B):B\in\mathcal B(\R)\}$.
 \end{definition}
 
-The collection $\sigma(X)$ is a $\sigma$-algebra (preimages commute with
-complements and countable unions) contained in $\mathcal F$: it is the
-information revealed by observing $X$. For example, if $\Omega$ is the set
+\begin{lemma}
+\label{measurable-functions:lem:generated-rv}
+If $X\colon\Omega\to\R$ is a random variable, $\sigma(X)$ is a
+$\sigma$-algebra on $\Omega$ contained in $\mathcal F$.
+\end{lemma}
+
+\begin{proof}
+$\varnothing=X^{-1}(\varnothing)$; $\Omega\setminus X^{-1}(B)=
+X^{-1}(\R\setminus B)$; and $\bigcup_nX^{-1}(B_n)=X^{-1}(\bigcup_nB_n)$,
+with $\R\setminus B$ and $\bigcup_nB_n$ Borel when $B$ and the $B_n$ are.
+Each $X^{-1}(B)$ is in $\mathcal F$ because $X$ is measurable.
+\end{proof}
+
+The $\sigma$-algebra $\sigma(X)$ is the information revealed by observing
+$X$. For example, if $\Omega$ is the set
 of outcomes of a die and $X(\omega)=1$ for odd and $0$ for even faces, then
 $\sigma(X)$ is the $\sigma$-algebra $\{\varnothing,\text{odd},\text{even},
 \Omega\}$ of \cref{measure-spaces:ex:sigma}.

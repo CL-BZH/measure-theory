@@ -82,7 +82,8 @@ terms,
 \begin{definition}[Integral of a non-negative simple function]
 \label{integral:def:simple}
 For a simple function $\varphi=\sum_ia_i\ind_{B_i}\ge0$ (any
-representation with $a_i\ge0$),
+representation with $a_i\ge0$; the value below does not depend on it, by
+\cref{integral:lem:representation}),
 \[
   \int\varphi\,d\mu=\sum_ia_i\,\mu(B_i)\in[0,+\infty].
 \]
@@ -346,19 +347,30 @@ For a measurable $f\colon X\to[-\infty,\infty]$ write $f=f^+-f^-$ with
 $f^+=\max(f,0)$ and $f^-=\max(-f,0)$, both measurable and non-negative,
 and $|f|=f^++f^-$.
 
+\begin{lemma}
+\label{integral:lem:parts}
+If $f\colon X\to[-\infty,\infty]$ is measurable and $\int|f|\,d\mu<\infty$,
+then $\int f^+\,d\mu$ and $\int f^-\,d\mu$ are finite.
+\end{lemma}
+
+\begin{proof}
+$0\le f^\pm\le|f|$, so $\int f^\pm\le\int|f|<\infty$ by monotonicity
+(\cref{integral:prop:first}(i)).
+\end{proof}
+
 \begin{definition}[Integrable function, integral]
 \label{integral:def:integrable}
 A measurable $f\colon X\to[-\infty,\infty]$ is \emph{integrable} if
 $\int|f|\,d\mu<\infty$, and then its integral is
 \[
-  \int f\,d\mu=\int f^+\,d\mu-\int f^-\,d\mu\in\R .
+  \int f\,d\mu=\int f^+\,d\mu-\int f^-\,d\mu\in\R ,
 \]
-We write $\mathcal L^1(\mu)$ for the set of integrable functions, and
+a difference of two finite numbers by \cref{integral:lem:parts}. We write
+$\mathcal L^1(\mu)$ for the set of integrable functions, and
 $\int_Ef\,d\mu=\int f\ind_E\,d\mu$.
 \end{definition}
 
-The two integrals are finite since $f^\pm\le|f|$, so the difference is
-defined. An integrable function is finite almost everywhere
+An integrable function is finite almost everywhere
 (\cref{integral:prop:first}(v)); changing it on a null set changes neither
 integrability nor the integral (\cref{integral:cor:mct}(iv)), so we may and
 do assume integrable functions real-valued when adding them.
