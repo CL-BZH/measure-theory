@@ -1,0 +1,91 @@
+% Solutions to the exercises of Chapter 12 (L^p Spaces)
+\solchapter{ch:lp}{\texorpdfstring{$L^p$}{Lp} Spaces}
+
+% ---------------------------------------------------------------------
+\solution{lp:exr:powers}
+We use Example~\ref*{book-lp:ex:powers}: on $(0,1]$, $x^{-a}\in L^r$ iff
+$ar<1$; on $[1,\infty)$, $x^{-b}\in L^r$ iff $br>1$ (for $r<\infty$).
+
+\emph{In $L^p$, not in $L^q$.} If $q<\infty$, let $f=x^{-1/q}$ on $(0,1]$
+and $0$ elsewhere. Then $\frac pq<1$, so $f\in L^p$, but
+$\frac qq=1$, so $f\notin L^q$. If $q=\infty$, take
+$f=x^{-1/(2p)}\ind_{(0,1]}$, which is in $L^p$ ($\frac p{2p}<1$). For
+$M\ge1$, $f>M$ on $(0,M^{-2p})$, a set of positive measure, so
+$\|f\|_\infty\ge M$ for every $M$: $f\notin L^\infty$.
+
+\emph{In $L^q$, not in $L^p$.} Let $g=x^{-1/p}$ on $[1,\infty)$ and $0$
+elsewhere. Then $g\le1$, so $g\in L^\infty$; if $q<\infty$,
+$\frac qp>1$ gives $g\in L^q$. But $\frac pp=1$, so $g\notin L^p$.
+
+% ---------------------------------------------------------------------
+\solution{lp:exr:inclusions}
+(i) If $q=\infty$: $\int|f|^p\le\|f\|_\infty^p\mu(X)$, so
+$\|f\|_p\le\mu(X)^{1/p}\|f\|_\infty$. If $q<\infty$, apply Hölder to
+$|f|^p\cdot1$ with the exponents $\frac qp$ and its dual
+$\frac q{q-p}$:
+\[
+  \int|f|^p\le\Bigl(\int|f|^q\Bigr)^{p/q}\mu(X)^{1-p/q}.
+\]
+Taking $p$-th roots, $\|f\|_p\le\|f\|_q\,\mu(X)^{1/p-1/q}$.
+
+(ii) Both sides are homogeneous, so we may assume $\|x\|_p=1$. Then
+$|x_n|\le1$ for every $n$, so $|x_n|^q\le|x_n|^p$ and
+$\sum_n|x_n|^q\le\sum_n|x_n|^p=1$: $\|x\|_q\le1$. For $q=\infty$,
+$\sup_n|x_n|\le1$ directly. On $\N$ the inclusions go the other way than
+on finite measure spaces: only decay matters, and smaller $p$ requires
+faster decay.
+
+% ---------------------------------------------------------------------
+\solution{lp:exr:limit}
+If $\mu(X)=0$ all norms are $0$. Otherwise, by (i) of the previous
+exercise, $\|f\|_p\le\mu(X)^{1/p}\|f\|_\infty$, and
+$\mu(X)^{1/p}\to1$, so $\limsup_p\|f\|_p\le\|f\|_\infty$. For
+$0\le M<\|f\|_\infty$, the set $A=\{|f|>M\}$ has $\mu(A)>0$, and
+$\|f\|_p\ge\bigl(\int_A|f|^p\bigr)^{1/p}\ge M\mu(A)^{1/p}\to M$. So
+$\liminf_p\|f\|_p\ge M$ for every $M<\|f\|_\infty$, and the limit is
+$\|f\|_\infty$.
+
+% ---------------------------------------------------------------------
+\solution{lp:exr:interpolation}
+The exponents $P=\frac p{\theta r}$ and $Q=\frac q{(1-\theta)r}$ satisfy
+$\frac1P+\frac1Q=r\bigl(\frac\theta p+\frac{1-\theta}q\bigr)=1$, so both
+are in $(1,\infty)$ and are dual. By Hölder,
+\[
+  \int|f|^r=\int|f|^{\theta r}|f|^{(1-\theta)r}
+  \le\Bigl(\int|f|^p\Bigr)^{\theta r/p}\Bigl(\int|f|^q\Bigr)^{(1-\theta)r/q}
+  =\|f\|_p^{\theta r}\|f\|_q^{(1-\theta)r}.
+\]
+Taking $r$-th roots gives the inequality. If $f\in L^p\cap L^q$, the
+right side is finite, so $f\in L^r$.
+
+% ---------------------------------------------------------------------
+\solution{lp:exr:infinity}
+Suppose $c=\|\ind_{[0,\infty)}-g\|_\infty<\frac12$ for a continuous $g$.
+Then $|1-g|\le c$ almost everywhere on $(0,\infty)$, so $g\ge1-c$ on a
+dense subset of $(0,\infty)$ (the complement of a null set is dense), and
+by continuity $g(0)\ge1-c$. Likewise $|g|\le c$ almost everywhere on
+$(-\infty,0)$, so $g(0)\le c$. Hence $1-c\le c$, that is $c\ge\frac12$, a
+contradiction. So the ball of radius $\frac12$ around $\ind_{[0,\infty)}$
+in $L^\infty$ contains no continuous function. (The constant $\frac12$
+gives exactly $\frac12$, so the bound is sharp.)
+
+% ---------------------------------------------------------------------
+\solution{lp:exr:regression}
+Let $V=\{a+bX:a,b\in\R\}$. By the converse part of the proof of
+Theorem~\ref*{book-lp:thm:projection} (which does not use closedness), if
+$w\in V$ satisfies $Y-w\perp V$, then $w$ is the unique closest point of
+$V$ to $Y$. The condition $Y-a-bX\perp V$ means orthogonality to $1$ and
+to $X$:
+\[
+  \E[Y-a-bX]=0,\qquad \E[(Y-a-bX)X]=0 .
+\]
+The first gives $a=\E Y-b\E X$. Substituting in the second,
+\[
+  \E[XY]-(\E Y-b\E X)\E X-b\E[X^2]
+  =\operatorname{Cov}(X,Y)-b\operatorname{Var}(X)=0,
+\]
+so $b=\operatorname{Cov}(X,Y)/\operatorname{Var}(X)$, which is defined
+since $\operatorname{Var}(X)>0$. These $a,b$ solve the normal equations,
+so $a+bX$ minimizes $\E[(Y-a-bX)^2]$. The coefficients are unique: if
+$a+bX=a'+b'X$ a.s.\ with $b\neq b'$, then $X$ would be a.s.\ constant,
+contradicting $\operatorname{Var}(X)>0$.
