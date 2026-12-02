@@ -170,16 +170,33 @@ $g\colon\R^d\to\R$ with bounded support and $\int|f-g|\,dm<\eps$.
 \end{lemma}
 
 \begin{proof}
-The proof of \cref{riemann-lebesgue:thm:density} works in $\R^d$ with
-boxes in place of intervals: Steps 1 and 2 reduce to the indicator of a
-bounded box $B=\prod_{i=1}^{d}[\alpha_i,\beta_i]$ (by
-\cref{measurable-sets:exr:littlewood}). For the box, let
+We follow the proof of \cref{riemann-lebesgue:thm:density}, with boxes in
+place of intervals.
+
+\emph{Simple functions.} Step~1 of that proof, which does not use the
+dimension, gives a simple $\psi=\sum_{i=1}^{k}c_i\ind_{A_i}$ with $c_i\ne0$,
+$m(A_i)<\infty$ and $\int|f-\psi|<\eps/3$.
+
+\emph{Elementary sets.} By \cref{measurable-sets:exr:littlewood} there are
+elementary sets $A'_i$ with $m(A_i\symdiff A'_i)<\eps/(3k|c_i|)$. By
+\cref{why-measure:lem:grid} each $A'_i$ is a finite disjoint union of
+bounded boxes, so $\varphi=\sum_ic_i\ind_{A'_i}$ is a finite linear
+combination of indicators of bounded boxes, and
+$\int|\psi-\varphi|\le\sum_i|c_i|m(A_i\symdiff A'_i)<\eps/3$.
+
+\emph{Boxes.} It remains to approximate the indicator of one bounded box
+$B$ within any $\eta>0$; doing this for each box in $\varphi$ with
+$\eta$ small enough gives $g$ with $\int|\varphi-g|<\eps/3$, and then
+$\int|f-g|<\eps$. A box differs from the closed box
+$\bar B=\prod_{i=1}^{d}[\alpha_i,\beta_i]$ with the same end points by a
+subset of its boundary, which is null, so we may take $B=\bar B$. Let
 $g_\delta(x)=\prod_ig_{\delta,i}(x_i)$, where $g_{\delta,i}$ is the
 trapezoid of \cref{riemann-lebesgue:thm:density} for $[\alpha_i,\beta_i]$.
-Then $0\le g_\delta\le1$, $g_\delta=\ind_B$ outside the box
-$\prod_i[\alpha_i-\delta,\beta_i+\delta]\setminus B$, and
+It is continuous, $0\le g_\delta\le1$, $g_\delta=1$ on $B$ and
+$g_\delta=0$ outside $B_\delta=\prod_i[\alpha_i-\delta,\beta_i+\delta]$.
+So $|\ind_B-g_\delta|\le\ind_{B_\delta\setminus B}$, and
 $\int|\ind_B-g_\delta|\le\prod_i(\beta_i-\alpha_i+2\delta)-
-\prod_i(\beta_i-\alpha_i)\to0$ as $\delta\to0$.
+\prod_i(\beta_i-\alpha_i)$, which tends to $0$ as $\delta\to0$.
 \end{proof}
 
 \begin{theorem}[Lebesgue differentiation theorem]
@@ -466,11 +483,22 @@ differentiable almost everywhere, with integrable derivative.
 \end{theorem}
 
 \begin{proof}
-A difference of increasing functions has variation at most the sum of
-their variations. Conversely, let $V(x)=V_a^x(F)$. Adding a point to a
-partition does not decrease the sum (triangle inequality), so for
-$x<y$, $V(y)\ge V(x)+|F(y)-F(x)|$: a partition of $[a,x]$ followed by the
-point $y$ is a partition of $[a,y]$. Hence $V$ and $V-F$ are increasing
+If $F=G-H$ with $G,H$ increasing, then for every partition
+$a=x_0<\dots<x_n=b$,
+\begin{align*}
+  \sum_k|F(x_k)-F(x_{k-1})|
+  &\le\sum_k\bigl(G(x_k)-G(x_{k-1})\bigr)
+  +\sum_k\bigl(H(x_k)-H(x_{k-1})\bigr)\\
+  &=G(b)-G(a)+H(b)-H(a),
+\end{align*}
+so $V_a^b(F)<\infty$. Conversely, let $F\in BV([a,b])$ and $V(x)=V_a^x(F)$
+for $x\in(a,b]$, $V(a)=0$. Adding a point to a partition does not decrease
+the sum (triangle inequality), so $V(x)\le V_a^b(F)<\infty$: a partition of
+$[a,x]$ followed by the point $b$ is a partition of $[a,b]$. In the same
+way, for $x<y$, a partition of $[a,x]$ followed by the point $y$ is a
+partition of $[a,y]$, whose sum exceeds that of the first by
+$|F(y)-F(x)|$; taking the supremum over partitions of $[a,x]$,
+$V(y)\ge V(x)+|F(y)-F(x)|$. Hence $V$ and $V-F$ are increasing
 ($V(y)-V(x)\ge F(y)-F(x)$), and $F=V-(V-F)$. The last statement follows
 from \cref{differentiation:thm:monotone}.
 \end{proof}
@@ -541,7 +569,9 @@ By the lemma, choose disjoint intervals $[x_k,x_k+h_k]$, $k\le N$, ordered
 from left to right, with $\mout(E\setminus\bigcup_k[x_k,x_k+h_k])<\delta$.
 Their complement in $[a,c]$ consists of $N+1$ intervals
 $[a,x_1]$, $[x_1+h_1,x_2]$, \dots, $[x_N+h_N,c]$, of total length
-$(c-a)-\sum_kh_k<\delta$. Hence, writing $F(c)-F(a)$ as the sum of the
+$(c-a)-\sum_kh_k=m\bigl((a,c)\setminus\bigcup_k[x_k,x_k+h_k]\bigr)$. Since
+$(a,c)\setminus E$ is null, this equals
+$m\bigl(E\setminus\bigcup_k[x_k,x_k+h_k]\bigr)<\delta$. Hence, writing $F(c)-F(a)$ as the sum of the
 increases of $F$ over all these intervals,
 \[
   |F(c)-F(a)|\le\sum_{\text{gaps}}|\Delta F|+\sum_{k=1}^{N}
@@ -564,8 +594,11 @@ In (c), $f=F'$ almost everywhere.
 \end{theorem}
 
 \begin{proof}
-(b)$\Rightarrow$(c) is clear. (c)$\Rightarrow$(a) is
-\cref{differentiation:prop:ac}(i),(iii), and $f=F'$ a.e.\ is
+(b)$\Rightarrow$(c): take $f=F'$. (c)$\Rightarrow$(a): $x\mapsto
+\int_a^xf$ is absolutely continuous by \cref{differentiation:prop:ac}(iii),
+and adding the constant $F(a)$ keeps it so
+(\cref{differentiation:prop:ac}(i), a constant being absolutely
+continuous). That $f=F'$ almost everywhere is
 \cref{differentiation:thm:ftc1}.
 
 (a)$\Rightarrow$(b). By \cref{differentiation:prop:ac}(ii) and the Jordan
