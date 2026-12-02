@@ -1,0 +1,413 @@
+% Reading guide, Axler, Chapter 3
+\chapter{Integration}
+\label{ax:ch3}
+
+\section{Where it is in the book}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}
+    >{\raggedright\arraybackslash}p{0.44\textwidth}
+    >{\raggedright\arraybackslash}X@{}}
+\toprule
+Axler & The book \\
+\midrule
+3A Lower Lebesgue sums and the integral of a non-negative function
+  (3.1--3.10) &
+  Definitions~\bookref{integral:def:simple},
+  \bookref{integral:def:nonnegative} \\
+3A Monotone convergence (3.11), additivity (3.13--3.16) &
+  Theorem~\bookref{integral:thm:mct},
+  Corollary~\bookref{integral:cor:mct},
+  Theorem~\bookref{integral:thm:linearity} \\
+3A Integral of a real-valued function (3.17--3.25) &
+  Definition~\bookref{integral:def:integrable} \\
+3B Bounded convergence (3.26), small sets (3.28--3.29), dominated
+  convergence (3.31) &
+  Corollary~\bookref{integral:cor:bounded},
+  Theorem~\bookref{integral:thm:dct},
+  Proposition~\bookref{convergence:prop:ui} \\
+3B Riemann integrable $\iff$ continuous almost everywhere (3.34) &
+  Theorems~\bookref{riemann-lebesgue:thm:criterion},
+  \bookref{riemann-lebesgue:thm:agree} \\
+3B $\mathcal L^1(\mu)$, approximation by simple, step and continuous
+  functions (3.40--3.48) &
+  Definition~\bookref{lp:def:lp},
+  Theorem~\bookref{riemann-lebesgue:thm:density},
+  Lemma~\bookref{differentiation:lem:dense} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What Axler does differently}
+
+\paragraph{Lower Lebesgue sums.} Axler defines $\int f\,d\mu$ for
+measurable $f\ge0$ as the supremum of the \emph{lower Lebesgue sums}
+$\mathcal L(f,P)=\sum_j\mu(A_j)\inf_{A_j}f$ over all finite measurable
+partitions $P$ of $X$ (3.2--3.3). This mirrors the lower Riemann sums of
+Chapter~1, with arbitrary measurable sets in place of intervals. The book
+takes the supremum of $\int\varphi$ over simple $0\le\varphi\le f$
+(Definition~\bookref{integral:def:nonnegative}); Axler shows the two agree
+(3.9--3.10). Exercise~3B.4 explains why there is no ``upper Lebesgue
+integral'' to go with it.
+
+\paragraph{Monotone convergence first, additivity second.} Axler proves
+the monotone convergence theorem (3.11) before he knows that the integral
+is additive, and then derives additivity from it (3.16). Fatou's lemma is
+Exercise~3A.17. The dominated convergence theorem (3.31) is proved without
+Fatou, from the bounded convergence theorem (3.26, itself proved with
+Egorov's theorem) and the facts that integrable functions are small on
+small sets (3.28) and live mostly on a set of finite measure (3.29). The
+book proves Fatou's lemma and deduces dominated convergence from it.
+
+\paragraph{Integrals that are defined but infinite.} For real-valued
+$f$, Axler defines $\int f\,d\mu=\int f^+\,d\mu-\int f^-\,d\mu$ whenever
+at least one of the two is finite (3.18), so ``$\int f\,d\mu$ is defined''
+does not mean that $f$ is integrable. Several exercises (3A.15, 3A.20,
+3B.6, 3B.7, 3B.14) play on the difference.
+
+\paragraph{Riemann integration revisited.} Lebesgue's criterion (3.34)
+is proved here, with the upper and lower envelopes $f^U$, $f^L$ of $f$
+(3.35--3.38). The book proves it with the oscillation function
+(Theorem~\bookref{riemann-lebesgue:thm:criterion}).
+
+\section{Points to watch}
+
+\begin{pitfall}[Conventions in the definitions]
+\begin{itemize}
+  \item In a lower Lebesgue sum, $0\cdot\infty=0$: a set of measure $0$
+        contributes nothing even if $f$ is unbounded on it, and a set of
+        infinite measure on which $\inf f=0$ contributes nothing.
+  \item An $\mathcal S$-partition is a \emph{finite} list of disjoint
+        measurable sets covering $X$.
+  \item In 3.40, $\mathcal L^1(\mu)$ is a space of functions and $\|\cdot
+        \|_1$ is only a seminorm on it ($\|f\|_1=0$ for $f=0$ a.e.). The
+        quotient by a.e.\ equality, $L^1(\mu)$, comes in Section~7B.
+  \item Exercise~3A.4 refers to the lower Riemann integral of
+        Section~1A; ``the previous exercise'' is Exercise~3A.3.
+\end{itemize}
+\end{pitfall}
+
+\section{Exercises}
+
+\subsection*{Section 3A}
+
+\axhint{3A.1}{If $\int f\,d\mu<\infty$ ($f\ge0$) and $\mu(E)=\infty$, then
+$\inf_Ef=0$.}{if $\inf_Ef=c>0$, the partition $\{E,X\setminus E\}$ gives a
+lower sum $\ge c\mu(E)=\infty$.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{3A.2}{Integrating against a Dirac measure}
+For $c\in X$ let $\delta_c(E)=1$ if $c\in E$, $0$ otherwise. Show that
+$\int f\,d\delta_c=f(c)$ for measurable $f\ge0$, even if $\{c\}\notin
+\mathcal S$.
+\end{axexercise}
+\solutionhead
+Let $P=\{A_1,\dots,A_m\}$ be a partition, with $c\in A_j$. All other
+terms of $\mathcal L(f,P)$ are $0\cdot\inf f=0$, so $\mathcal L(f,P)=
+\inf_{A_j}f\le f(c)$. Hence $\int f\,d\delta_c\le f(c)$. Conversely, let
+$t<f(c)$. The set $A=f^{-1}((t,\infty])$ is measurable and contains $c$,
+and $\inf_Af\ge t$; the partition $\{A,X\setminus A\}$ gives
+$\mathcal L(f,P)=\inf_Af\ge t$. So $\int f\,d\delta_c\ge t$ for every
+$t<f(c)$. (Only sets of the form $f^{-1}(B)$ were used, which is why
+$\{c\}$ need not be measurable.)
+
+\axhint{3A.3}{$\int f\,d\mu>0$ if and only if $\mu(\{f>0\})>0$.}{if
+$\mu(\{f>0\})=0$, a cell $A_j$ with $\inf_{A_j}f>0$ lies in $\{f>0\}$ and
+is null, so every lower sum is $0$. If it is positive, some
+$\{f>\frac1n\}$ has positive measure (they increase to $\{f>0\}$).}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{3A.4}{Positive function, zero lower Riemann integral}
+Find a Borel measurable $f\colon[0,1]\to(0,\infty)$ whose lower Riemann
+integral is $0$.
+\end{axexercise}
+\solutionhead
+Let $f(x)=1$ for irrational $x$ and $f(\frac pq)=\frac1q$ for rationals in
+lowest terms. It differs from the constant $1$ on a countable set, so it is
+Borel measurable, and $f>0$. Every non-trivial interval contains rationals
+with arbitrarily large denominators, so $\inf f=0$ on every subinterval and
+every lower Riemann sum is $0$. Yet $\int f\,d\lambda=\int1\,d\lambda=1$
+(the two functions agree almost everywhere).
+
+\axhint{3A.5}{Integration against counting measure is
+summation.}{this is the case $w\equiv1$ of Exercise~3A.7.}
+
+\axhint{3A.6}{Refining a partition increases the lower Lebesgue
+sum.}{each cell $A$ of $P$ is the disjoint union of the cells of $P'$ inside
+it, and $\inf_A f$ is at most the infimum over each piece.}
+
+\axhint{3A.7}{For $\mu(E)=\sum_{x\in E}w(x)$ on all subsets,
+$\int f\,d\mu=\sum_xw(x)f(x)$.}{for a cell $A$,
+$\mu(A)\inf_Af\le\sum_{x\in A}w(x)f(x)$, so lower sums are at most the
+sum; for a finite $F\subset X$ the partition into the singletons of $F$ and
+$X\setminus F$ gives $\sum_{x\in F}w(x)f(x)$.}
+
+\axhint{3A.8}{Simple $f_k\ge0$ on $\R$ with $f_k\to0$ pointwise and
+$\int f_k\,d\lambda\to1$.}{$f_k=\frac1k\chi_{[0,k]}$.}
+
+\axhint{3A.9}{$\nu(A)=\int\chi_Af\,d\mu$ is a measure.}{for disjoint
+$A_k$, $\chi_{\bigcup A_k}f=\sum_k\chi_{A_k}f$; use Exercise~3A.10.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{3A.10}{Integrating series term by term}
+For measurable $f_k\ge0$, show that $\int\sum_kf_k\,d\mu=\sum_k\int
+f_k\,d\mu$.
+\end{axexercise}
+\solutionhead
+The partial sums $g_n=\sum_{k\le n}f_k$ are measurable, non-negative and
+increase to $f=\sum_kf_k$. By additivity (3.16), $\int g_n=\sum_{k\le
+n}\int f_k$, and by monotone convergence (3.11), $\int g_n\to\int f$.
+
+\axhint{3A.11}{If $\sum_k\int|f_k|\,d\mu<\infty$, then $f_k\to0$ almost
+everywhere.}{by Exercise~3A.10, $g=\sum|f_k|$ is integrable, so finite off
+a null set; there the series converges and its terms tend to $0$.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{3A.12}{Infinite integral over every interval}
+Find a Borel measurable $f\colon\R\to(0,\infty)$ with $\int_If\,d\lambda=
+\infty$ for every non-empty open interval $I$.
+\end{axexercise}
+\solutionhead
+Let $r_1,r_2,\dots$ list the rationals, $h(y)=\frac1{|y|}$ for $0<|y|\le1$
+and $h(y)=0$ otherwise, and $g=\sum_k2^{-k}h(\cdot-r_k)$, a Borel
+function with values in $[0,\infty]$. Let $E_k=\{x:|x-r_k|<k^22^{-k}\}$.
+Since $\sum_k\lambda(E_k)<\infty$, almost every $x$ lies in only finitely
+many $E_k$ (Borel--Cantelli, or Exercise~3A.11 applied to $\chi_{E_k}$);
+for such $x\notin\Q$, all but finitely many terms are $\le\frac1{k^2}$ and
+the finitely many others are finite, so $g(x)<\infty$. Put $f=g+1$ where
+$g<\infty$ and $f=1$ elsewhere: $f$ is Borel and takes values in
+$(0,\infty)$.
+
+If $I$ is a non-empty open interval, it contains some $r_k$ and some
+$(r_k-\delta,r_k+\delta)$ with $\delta\le1$. Since $f\ge2^{-k}h(\cdot-r_k)$
+almost everywhere,
+\[
+  \int_If\,d\lambda\ge2^{-k}\int_{-\delta}^{\delta}\frac{dy}{|y|}=\infty .
+\]
+
+\axhint{3A.13}{Monotone convergence fails without
+non-negativity.}{$f_k=-\chi_{[k,\infty)}$ increases to $0$ but
+$\int f_k\,d\lambda=-\infty$.}
+
+\axhint{3A.14}{Monotone convergence fails for decreasing
+sequences.}{$f_k=\chi_{[k,\infty)}$ decreases to $0$ but has integral
+$\infty$ (Exercise~\bookref{integral:exr:decreasing} of the book).}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{3A.15}{Translations and dilations}
+Let $f$ be Borel with $\int f\,d\lambda$ defined. Show that
+$\int f(x-t)\,d\lambda(x)=\int f\,d\lambda$ and, for $t\ne0$,
+$\int f(tx)\,d\lambda(x)=\frac1{|t|}\int f\,d\lambda$.
+\end{axexercise}
+\solutionhead
+Both $x\mapsto f(x-t)$ and $x\mapsto f(tx)$ are compositions of $f$ with
+continuous maps, hence Borel. For a Borel set $A$,
+$\chi_A(x-t)=\chi_{t+A}(x)$ and $\chi_A(tx)=\chi_{t^{-1}A}(x)$, with
+$\lambda(t+A)=\lambda(A)$ and $\lambda(t^{-1}A)=|t|^{-1}\lambda(A)$
+(2.7, Exercise~2A.2). By linearity the two identities hold for simple
+Borel functions $\ge0$. For Borel $f\ge0$, take simple $\varphi_k\uparrow f$
+(2.89); then $\varphi_k(\cdot-t)\uparrow f(\cdot-t)$ and
+$\varphi_k(t\,\cdot)\uparrow f(t\,\cdot)$, and monotone convergence gives
+the identities for $f$. In general apply this to $f^+$ and $f^-$, noting
+that $(f(\cdot-t))^\pm=f^\pm(\cdot-t)$, so one of the two integrals is
+finite on the left exactly when it is on the right.
+
+\axhint{3A.16}{If $\mathcal S\subset\mathcal T$ and $\mu_2$ extends $\mu_1$,
+then $\int f\,d\mu_1=\int f\,d\mu_2$ for $\mathcal S$-measurable $f\ge0$.}{take
+$\mathcal S$-simple $\varphi_k\uparrow f$ (2.89); their integrals agree, and
+monotone convergence applies on both sides.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{3A.17}{Fatou's lemma}
+For measurable $f_k\ge0$ and $f=\liminf f_k$: (a) $f$ is measurable;
+(b) $\int f\,d\mu\le\liminf\int f_k\,d\mu$; (c) the inequality can be
+strict with $\mu(X)<\infty$ and the $f_k$ uniformly bounded.
+\end{axexercise}
+\solutionhead
+(a) $g_k=\inf_{j\ge k}f_j$ is measurable (2.53) and $f=\lim_kg_k=
+\sup_kg_k$ is measurable (2.53 again).
+
+(b) The $g_k\ge0$ increase to $f$, so $\int g_k\to\int f$ by monotone
+convergence. For $j\ge k$, $g_k\le f_j$, so $\int g_k\le\inf_{j\ge k}\int
+f_j$. Letting $k\to\infty$ gives $\int f\le\liminf_k\int f_k$.
+
+(c) On $[0,1]$ with Lebesgue measure let $f_k=\chi_{[0,1/2]}$ for even $k$
+and $\chi_{(1/2,1]}$ for odd $k$. Then $\liminf f_k=0$, while $\int
+f_k=\frac12$ for all $k$: $0<\frac12$.
+
+\axhint{3A.18}{A convergent series $\sum x_k$ whose integral against
+counting measure is not defined.}{$x_k=\frac{(-1)^k}k$: $\int x^+=\int
+x^-=\infty$.}
+
+\axhint{3A.19}{$\mu(X)\inf_Xf\le\int f\,d\mu\le\mu(X)\sup_Xf$.}{the lower
+bound is the trivial partition; the upper bound is monotonicity (3.8)
+applied to $f\le(\sup f)\chi_X$.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{3A.20}{Monotone sequences with an integrable first term}
+If $(f_k)$ is monotone, $f=\lim f_k$, and $\int|f_1|\,d\mu<\infty$, show
+that $\int f_k\,d\mu\to\int f\,d\mu$.
+\end{axexercise}
+\solutionhead
+Let the sequence be increasing (for a decreasing one apply the result to
+$-f_k$). Since $f_1$ is integrable it is finite off a null set $N$; on
+$N$ change all functions to $0$, which changes no integral. Now
+$h_k=f_k-f_1\ge0$ increases to $f-f_1$, so $\int h_k\to\int(f-f_1)$ by
+monotone convergence. Moreover $f_k=h_k+f_1$ with $h_k\ge0$ and $f_1$
+integrable, so $\int f_k=\int h_k+\int f_1$: when $\int h_k<\infty$ this is
+additivity (3.21), and when $\int h_k=\infty$ both sides are $\infty$
+($f_k^-\le f_1^-$ is integrable and $f_k^+\ge h_k-f_1^-$). The same holds
+for $f$ and $f-f_1$. Hence $\int f_k=\int h_k+\int f_1\to\int(f-f_1)+
+\int f_1=\int f$. (Exercise~3A.14 shows that some integrability is needed
+for decreasing sequences.)
+
+\axhint{3A.21}{Explain Lebesgue's ``heaps of coins''.}{3.15 groups a simple
+function by its values: $\int\sum_jc_j\chi_{A_j}=\sum_jc_j\mu(A_j)$ adds,
+for each value $c_j$, the value times the size of the set where it is
+taken; the range is partitioned, not the domain.}
+
+\subsection*{Section 3B}
+
+\axhint{3B.1}{$f_k\to0$ pointwise on $\Z^+$ with $\int f_k=1$ for counting
+measure.}{$f_k=\chi_{\{k\}}$.}
+
+\axhint{3B.2}{Continuous $f_k\colon\R\to[0,1]$, $f_k\to0$ pointwise, $\int
+f_k\,d\lambda\to\infty$.}{$f_k$ equal to $1$ on $[k+1,k+k^2-1]$, $0$
+outside $[k,k+k^2]$, linear in between.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{3B.3}{Indefinite integrals are uniformly continuous}
+For $f\in\mathcal L^1(\R)$ let $g(x)=\int_{(-\infty,x)}f\,d\lambda$. Show
+that $g$ is uniformly continuous.
+\end{axexercise}
+\solutionhead
+For $x<y$, $|g(y)-g(x)|=\bigl|\int_{[x,y)}f\,d\lambda\bigr|\le
+\int_{[x,y)}|f|\,d\lambda$. By 3.28, given $\eps>0$ there is $\delta>0$
+with $\int_E|f|\,d\lambda<\eps$ whenever $\lambda(E)<\delta$. So
+$|g(y)-g(x)|<\eps$ whenever $|y-x|<\delta$.
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{3B.4}{Upper Lebesgue sums}
+(a) If $\mu(X)<\infty$ and $f\ge0$ is bounded and measurable, then $\int
+f\,d\mu=\inf_P\sum_j\mu(A_j)\sup_{A_j}f$. (b) This can fail for unbounded
+integrable $f$; (c) and when $\mu(X)=\infty$.
+\end{axexercise}
+\solutionhead
+Write $\mathcal U(f,P)=\sum_j\mu(A_j)\sup_{A_j}f$.
+
+(a) $f\le\sum_j(\sup_{A_j}f)\chi_{A_j}$, so $\int f\le\mathcal U(f,P)$ for
+every $P$. Let $\eps>0$ and $f\le M$. The level sets
+$A_j=f^{-1}([j\eps,(j+1)\eps))$, $0\le j\le M/\eps$, form a partition $P$
+with $\sup_{A_j}f-\inf_{A_j}f\le\eps$, so
+$\mathcal U(f,P)\le\mathcal L(f,P)+\eps\mu(X)\le\int f+\eps\mu(X)$. Hence
+the infimum is $\int f$.
+
+(b) On $(0,1]$ with $\lambda$, let $f(x)=x^{-1/2}$, with $\int f=2$. Let
+$P$ be a partition, and $s$ the largest $\sup_{A_j}f$ over cells of
+positive measure. If $s<\infty$, the null cells would contain
+$\{f>s\}=(0,s^{-2})$, which has positive measure. So some cell of positive
+measure has $\sup f=\infty$, and $\mathcal U(f,P)=\infty$ for every $P$.
+
+(c) On $\R$ with $\lambda$, let $f(x)=e^{-|x|}$, with $\int f=2$. In any
+finite partition of $\R$ some cell has infinite measure, and $\sup f>0$ on
+it since $f>0$ everywhere; so $\mathcal U(f,P)=\infty$.
+
+\axhint{3B.5}{$\int_{[-k,k]}f\,d\lambda\to\int f\,d\lambda$ for
+$f\in\mathcal L^1(\R)$.}{dominated convergence with $|f|$.}
+
+\axhint{3B.6}{A continuous $f$ on $[0,\infty)$ with $\lim_t\int_{[0,t]}f$
+existing but $\int_{[0,\infty)}f$ undefined.}{$f(x)=\frac{\sin x}x$,
+$f(0)=1$; see Exercise~3B.14(c).}
+
+\axhint{3B.7}{The same on $(0,1)$ with $\int_{(1/n,1)}f$.}{$f(x)=\frac1x\sin
+\frac1x$; the substitution $u=\frac1x$ turns it into Exercise~3B.6.}
+
+\axhint{3B.8}{Verify 3.38: $f^U\ne f^L$ exactly at the discontinuities of
+$f$.}{$f^U(x)-f^L(x)$ is the oscillation of $f$ at $x$, and $f$ is
+continuous at $x$ if and only if the oscillation is $0$.}
+
+\axhint{3B.9}{Verify Example~3.41.}{disjointness gives
+$|\sum a_k\chi_{E_k}|=\sum|a_k|\chi_{E_k}$; measurability by
+Exercise~2B.13.}
+
+\axhint{3B.10}{If $\mu(X)<\infty$, $0<p<r$ and $\int f^r<\infty$, then
+$\int f^p<\infty$; not without $\mu(X)<\infty$.}{$f^p\le1+f^r$. For (b),
+$f(x)=\frac1x$ on $[1,\infty)$, $p=1$, $r=2$.}
+
+\axhint{3B.11}{$\{f\ne0\}$ is a countable union of sets of finite measure
+for $f\in\mathcal L^1(\mu)$.}{$\{|f|>\frac1n\}$ has measure at most
+$n\|f\|_1$.}
+
+\axhint{3B.12}{$\int_0^1\frac{(1-x)^k\cos(k/x)}{\sqrt x}\,dx\to0$.}{the
+integrand tends to $0$ on $(0,1]$ and is dominated by $x^{-1/2}$.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{3B.13}{Integrals to zero, suprema infinite}
+Find Borel $f_k\ge0$ on $[0,1]$ with $\int_0^1f_k\to0$ and
+$\sup_{k\ge m}f_k(x)=\infty$ for every $m$ and every $x$.
+\end{axexercise}
+\solutionhead
+List the closed dyadic intervals level by level: for $n=1,2,\dots$, the
+$2^n$ intervals $[j2^{-n},(j+1)2^{-n}]$, $0\le j<2^n$. Let $f_k=n\chi_I$ if
+the $k$-th interval $I$ in the list has level $n$. Then $\int f_k=n2^{-n}
+\to0$. Every $x\in[0,1]$ lies in an interval of each level, and the levels
+of $f_k$, $k\ge m$, include all large $n$; so $\sup_{k\ge m}f_k(x)\ge n$
+for all large $n$.
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{3B.14}{Three improper integrals}
+(a) $\int_{[0,1]}x^{-1/2}\,d\lambda=2$; (b) $\int_\R\frac{d\lambda}{1+x^2}
+=\pi$; (c) $\int_{(0,\infty)}\frac{\sin x}x\,d\lambda$ is not defined, but
+$\lim_{t\to\infty}\int_{(0,t)}\frac{\sin x}x\,d\lambda$ exists.
+\end{axexercise}
+\solutionhead
+(a) On $[\frac1n,1]$ the function is continuous, so its Lebesgue integral
+is the Riemann integral $2-\frac2{\sqrt n}$ (3.34). The functions
+$x^{-1/2}\chi_{[1/n,1]}$ increase to $x^{-1/2}$ almost everywhere, so
+monotone convergence gives $2$.
+
+(b) Likewise $\int_{[-n,n]}\frac{dx}{1+x^2}=2\arctan n\to\pi$.
+
+(c) On $J_k=[k\pi,(k+1)\pi]$, $\frac{|\sin x|}x\ge\frac{|\sin x|}
+{(k+1)\pi}$, so $\int_{J_k}\frac{|\sin x|}x\ge\frac2{(k+1)\pi}$. The
+function is positive on $J_k$ for even $k$ and negative for odd $k$, so
+$\int f^+\ge\sum_{k\text{ even}}\frac2{(k+1)\pi}=\infty$ and likewise
+$\int f^-=\infty$: the integral is not defined. But
+$a_k=\int_{J_k}\frac{|\sin x|}x$ decreases (substitute $x\mapsto x+\pi$;
+$\frac1x$ decreases) and tends to $0$, so $\int_{(0,n\pi)}f=\sum_{k<n}
+(-1)^ka_k$ converges by the alternating series test; and for $n\pi\le
+t<(n+1)\pi$ the remainder $\int_{(n\pi,t)}f$ is at most $a_n\to0$. So the
+limit exists.
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{3B.15}{Indicators of open sets}
+Is $\chi_G$ Riemann integrable on $[0,1]$ for every open $G\subset(0,1)$?
+\end{axexercise}
+\solutionhead
+No. Let $q_1,q_2,\dots$ list the rationals of $(0,1)$ and
+$G=\bigcup_k(q_k-4^{-k},q_k+4^{-k})\cap(0,1)$, an open dense subset of
+$(0,1)$ with $\lambda(G)\le\sum_k2\cdot4^{-k}=\frac23$. Since $G$ is dense
+and open, $\chi_G$ is discontinuous exactly at the points of
+$[0,1]\setminus G$: each of them is a limit of points of $G$. That set has
+measure at least $\frac13$, so $\chi_G$ is not Riemann integrable (3.34).
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{3B.16}{Continuity of translation and dilation in
+$\mathcal L^1$}
+For $f\in\mathcal L^1(\R)$ show that $\|f-f(\cdot-t)\|_1\to0$ as $t\to0$
+and $\|f-f(t\,\cdot)\|_1\to0$ as $t\to1$.
+\end{axexercise}
+\solutionhead
+Let $\eps>0$ and, by 3.48, $g$ continuous with $g=0$ outside $[-M,M]$ and
+$\|f-g\|_1<\eps$. By Exercise~3A.15, $\|f(\cdot-t)-g(\cdot-t)\|_1=
+\|f-g\|_1$ and $\|f(t\,\cdot)-g(t\,\cdot)\|_1=\frac1{|t|}\|f-g\|_1$. So
+\[
+  \|f-f(\cdot-t)\|_1\le2\eps+\|g-g(\cdot-t)\|_1,\qquad
+  \|f-f(t\,\cdot)\|_1\le\eps\bigl(1+\tfrac1t\bigr)+\|g-g(t\,\cdot)\|_1 .
+\]
+$g$ is uniformly continuous. For $|t|\le1$, $g-g(\cdot-t)$ vanishes off
+$[-M-1,M+1]$ and is uniformly small, so its norm is at most
+$(2M+2)\sup|g-g(\cdot-t)|\to0$. For $\frac12\le t\le2$, $g-g(t\,\cdot)$
+vanishes off $[-2M,2M]$ and, for $|x|\le2M$, $|tx-x|\le2M|t-1|$, so
+$\sup|g-g(t\,\cdot)|\to0$ as $t\to1$ and the norm tends to $0$. Hence both
+limits are at most a constant times $\eps$, for every $\eps$.
