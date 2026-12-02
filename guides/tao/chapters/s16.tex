@@ -1,0 +1,767 @@
+% Reading guide, Tao, Section 1.6
+\chapter{Differentiation theorems}
+\label{tao:1.6}
+
+\section{Where it is in the book}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}
+    >{\raggedright\arraybackslash}p{0.44\textwidth}
+    >{\raggedright\arraybackslash}X@{}}
+\toprule
+Tao & The book \\
+\midrule
+Rolle, mean value theorem, the two fundamental theorems for continuous
+  functions (Theorems~1.6.2--1.6.9, Corollary~1.6.10) &
+  assumed (undergraduate calculus) \\
+1.6.1 Lebesgue differentiation in one dimension (Theorems~1.6.11,
+  1.6.12) &
+  Theorem~\bookref{differentiation:thm:ftc1} \\
+Translation is continuous in $L^1$, convolution, Steinhaus
+  (Proposition~1.6.13, Exercises~1.6.7, 1.6.8) &
+  Exercises~\bookref{products:exr:convolution},
+  \bookref{measurable-sets:exr:steinhaus} \\
+One-sided maximal inequality, rising sun lemma (Lemmas~1.6.16,
+  1.6.17) &
+  not in the book; compare
+  Theorem~\bookref{differentiation:thm:maximal} \\
+1.6.2 Lebesgue differentiation in $\R^d$, the maximal inequality, a
+  covering lemma (Theorems~1.6.19, 1.6.20, Lemma~1.6.22) &
+  Theorems~\bookref{differentiation:thm:ldt},
+  \bookref{differentiation:thm:maximal},
+  Lemma~\bookref{differentiation:lem:vitali-finite} \\
+Points of density (Exercise~1.6.24) &
+  Corollary~\bookref{differentiation:cor:density} \\
+1.6.3 Monotone functions are differentiable almost everywhere
+  (Theorem~1.6.25, Lemmas~1.6.26--1.6.28) &
+  Theorem~\bookref{differentiation:thm:monotone},
+  Lemma~\bookref{differentiation:lem:vitali} \\
+Jump functions, continuous plus jump decomposition
+  (Definition~1.6.30, Lemma~1.6.31) &
+  not in the book \\
+Bounded variation (Definition~1.6.33, Proposition~1.6.34,
+  Corollary~1.6.35) &
+  Definition~\bookref{differentiation:def:bv},
+  Theorem~\bookref{differentiation:thm:jordan} \\
+1.6.4 $\int F'\le F(b)-F(a)$ for monotone $F$ (Proposition~1.6.37), the
+  Cantor function (Exercise~1.6.48) &
+  Theorem~\bookref{differentiation:thm:monotone},
+  Example~\bookref{differentiation:ex:cantor} \\
+Absolute continuity and the second fundamental theorem
+  (Definition~1.6.39, Theorem~1.6.40, Proposition~1.6.41) &
+  Definition~\bookref{differentiation:def:ac},
+  Proposition~\bookref{differentiation:prop:ac},
+  Theorem~\bookref{differentiation:thm:ftc} \\
+Lipschitz functions, integration by parts (Exercises~1.6.42, 1.6.45,
+  1.6.46) &
+  Exercises~\bookref{differentiation:exr:lipschitz},
+  \bookref{differentiation:exr:parts} \\
+An everywhere differentiable function with non-integrable derivative
+  (Exercise~1.6.53) &
+  Exercise~\bookref{differentiation:exr:not-bv} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What Tao does differently}
+
+\paragraph{The density argument.} Tao makes one pattern explicit and uses
+it again and again: prove the convergence statement for a dense class of
+nice functions, prove a maximal inequality controlling the worst
+fluctuation by the size of the function, and combine the two
+(Exercise~1.6.17 is the model). The book does the same proofs but does not
+isolate the pattern.
+
+\paragraph{The rising sun lemma in one dimension.} In dimension one Tao
+proves a \emph{one-sided} maximal inequality with constant $1$
+(Lemma~1.6.16) from Riesz's rising sun lemma, and uses the same lemma again
+for monotone functions (Lemma~1.6.26). The book uses covering lemmas
+throughout: the Vitali-type lemma for balls in $\R^d$ (constant $3^d$), and
+the Vitali covering lemma for intervals in the proof that monotone
+functions are differentiable.
+
+\paragraph{Monotone functions by decomposition.} Tao first treats
+continuous monotone functions (rising sun), then splits a bounded monotone
+function into a continuous part and a jump function (Lemma~1.6.31), and
+handles jump functions by a density argument. The book's proof via Vitali
+covers does not need continuity, and has no jump functions.
+
+\paragraph{Total variation on $\R$.} Tao's $\|F\|_{TV(\R)}$ is a variation
+over the whole line, and ``bounded variation'' means bounded variation on
+$\R$; the book works on $[a,b]$ with $V_a^b(F)$. Tao's absolute continuity
+on $\R$ is also a global, uniform condition.
+
+\paragraph{Gauges.} Tao proves the fundamental theorem for absolutely
+continuous functions with Cousin's theorem (tagged partitions finer than a
+gauge, Exercise~1.6.23), proves a second version for everywhere
+differentiable functions with integrable derivative (Proposition~1.6.41),
+and ends with the Henstock--Kurzweil integral, which integrates every
+derivative (Exercise~1.6.54). The book's route to the fundamental theorem
+goes through ``$F'=0$ almost everywhere and $F$ absolutely continuous
+imply $F$ constant'' (Lemma~\bookref{differentiation:lem:zero}).
+
+\section{Points to watch}
+
+\begin{pitfall}[Exercise~1.6.28(ii) is false as stated]
+For the Weierstrass function $F(x)=\sum_{n\ge1}4^{-n}\sin(8^n\pi x)$, the
+terms of index $\ge n$ vanish at every point $j8^{-n}$. For $n=1$ this
+gives $F(\frac j8)=0$ for all $j$, so the claimed lower bound
+$|F(\frac{j+1}{8^n})-F(\frac j{8^n})|\ge c4^{-n}$ fails. Numerically, the
+minimum over $j$ of $4^n|F(\frac{j+1}{8^n})-F(\frac j{8^n})|$ is about
+$0.30$, $0.088$, $0.0064$, $0.0011$ for $n=2,3,4,5$. What is true, and
+enough for (iii), is that on \emph{one of the two halves} of each interval
+$[\frac j{8^n},\frac{j+1}{8^n}]$ the increment is at least $0.9\cdot4^{-n}$;
+see the solution below.
+\end{pitfall}
+
+\begin{pitfall}[Misprints]
+\begin{itemize}
+  \item In the list of Dini derivatives, the fourth one, $\liminf_{h\to0^-}$,
+        is the lower \emph{left} derivative $D_-F$.
+  \item In Definition~1.6.33 and (1.30) the sum should run over consecutive
+        pairs, $\sum_{i=0}^{n-1}|F(x_{i+1})-F(x_i)|$.
+  \item In Exercise~1.6.20 the integral on the right is over $\R^d$; in
+        Exercise~1.6.39, $F(x)=\int_{[-\infty,x]}f(y)\,dy$; in
+        Exercise~1.6.48(v), $\int_{[0,1]}F'=0\ne1$; in Exercise~1.6.32,
+        $|\cdot|$ is Lebesgue measure.
+  \item In Exercise~1.6.9 the bullet is the second half of~(i).
+  \item Exercise~1.6.13 is false as stated: for $f=\ind_{[0,1]}$ and
+        $\lambda=2$ the set in Lemma~1.6.16 is empty, while the right side
+        is $\frac12$. The hint below gives the correct equality.
+\end{itemize}
+\end{pitfall}
+
+\begin{pitfall}[Straddling difference quotients]
+If $F'(x)$ exists and $u_n\le x\le v_n$ with $u_n<v_n$ and $v_n-u_n\to0$,
+then $\frac{F(v_n)-F(u_n)}{v_n-u_n}\to F'(x)$, since it is a convex
+combination of the quotients over $[u_n,x]$ and $[x,v_n]$. This is how one
+proves non-differentiability of the Weierstrass and Cantor functions: find
+straddling intervals with unbounded slopes. Quotients over intervals near
+$x$ that do \emph{not} contain $x$ need not converge to $F'(x)$, but they
+are still $O(1)$ when measured against the distance to~$x$; the solution of
+1.6.28 uses that.
+\end{pitfall}
+
+\section{Exercises}
+
+\taohint{1.6.1}{$F'$ is measurable; an almost everywhere differentiable
+$F$ need not be continuous.}{extend $F$ by $F(b)$ to the right; then
+$F'=\lim_nn(F(x+\frac1n)-F(x))$, a pointwise (or almost everywhere) limit
+of measurable functions. In the almost everywhere case, $F$ is continuous
+at every point of differentiability, hence continuous almost everywhere,
+hence measurable (it is then the almost everywhere limit of the step
+functions $F(2^{-k}\lfloor2^kx\rfloor)$). Example: $\ind_{[0,1/2]}$ on
+$[0,1]$.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.6.2}{Differentiable but not $C^1$}
+Give a function that is everywhere differentiable on an interval but not
+continuously differentiable.
+\end{taoexercise}
+\solutionhead
+On $[-1,1]$ let $F(x)=x^2\sin\frac1x$ for $x\ne0$ and $F(0)=0$. At $0$,
+$|F(x)/x|\le|x|\to0$, so $F'(0)=0$. For $x\ne0$, $F'(x)=2x\sin\frac1x-
+\cos\frac1x$. Along $x_k=\frac1{2k\pi}\to0$ we get $F'(x_k)=-1$, so $F'$
+is not continuous at~$0$.
+
+\taohint{1.6.3}{Rolle fails for continuous, almost everywhere
+differentiable functions.}{$f(x)=|x|$ on $[-1,1]$: $f(-1)=f(1)$, but
+$f'=\pm1$ wherever it exists. (The Cantor function minus $x$ is a less
+trivial example.)}
+
+\taohint{1.6.4}{Antiderivatives are unique up to constants.}{apply the
+mean value theorem to $F-G$ on $[a,x]$.}
+
+\taohint{1.6.5}{The indefinite integral is continuous.}{$|F(y)-F(x)|\le
+\int_{[x,y]}|f|$, which tends to $0$ as $y\to x$ by dominated
+convergence.}
+
+\taohint{1.6.6}{Theorem~1.6.12 implies Theorem~1.6.11.}{for $h>0$,
+$\frac{F(x+h)-F(x)}h=\frac1h\int_{[x,x+h]}f$ and $\frac{F(x)-F(x-h)}h=
+\frac1h\int_{[x-h,x]}f$; at a point where both limits in 1.6.12 hold, both
+one-sided derivatives are $f(x)$.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.6.7}{Convolution is smoothing}
+If $f\in L^1(\R^d)$ and $g$ is measurable and essentially bounded, show
+that $f*g(x)=\int f(y)g(x-y)\,dy$ is defined for every $x$, and that $f*g$
+is bounded and continuous.
+\end{taoexercise}
+\solutionhead
+Let $|g|\le M$ outside a null set $N$. For fixed $x$, $y\mapsto g(x-y)$ is
+measurable, and $|g(x-y)|\le M$ except for $y$ in the null set $x-N$. So
+$|f(y)g(x-y)|\le M|f(y)|$ for almost every $y$: the integrand is absolutely
+integrable and $|f*g(x)|\le M\|f\|_{L^1}$. The change of variables
+$y\mapsto x-y$ (reflection and translation preserve Lebesgue measure)
+gives $f*g(x)=\int f(x-z)g(z)\,dz$. Hence
+\[
+  |f*g(x+h)-f*g(x)|
+  \le\int|f(x+h-z)-f(x-z)|\,|g(z)|\,dz
+  \le M\int|f(w+h)-f(w)|\,dw ,
+\]
+which tends to $0$ as $h\to0$, uniformly in $x$, by
+Proposition~1.6.13.
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.6.8}{Steinhaus}
+If $E\subset\R^d$ is measurable with $m(E)>0$, show that $E-E$ contains a
+neighbourhood of~$0$.
+\end{taoexercise}
+\solutionhead
+Some $E\cap B(0,R)$ has positive measure, and replacing $E$ by it only
+shrinks $E-E$; so assume $0<m(E)<\infty$. Let $h=\ind_E*\ind_{-E}$:
+\[
+  h(x)=\int\ind_E(y)\ind_{-E}(x-y)\,dy=\int\ind_E(y)\ind_E(y-x)\,dy
+  =m\bigl(E\cap(E+x)\bigr).
+\]
+By Exercise~1.6.7, $h$ is continuous, and $h(0)=m(E)>0$. So $h>0$ on a
+neighbourhood $U$ of~$0$. For $x\in U$ there is $y\in E$ with $y-x\in E$,
+and then $x=y-(y-x)\in E-E$.
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.6.9}{Measurable homomorphisms}
+Let $f\colon\R^d\to\C$ be additive. (i) If $f$ is measurable, show that
+$f$ is continuous, and that $f(x)=x_1z_1+\dots+x_dz_d$ for some
+$z_i\in\C$. (ii) Using a basis of $\R$ over $\Q$, show that there are
+additive $f$ not of this form.
+\end{taoexercise}
+\solutionhead
+Additivity gives $f(0)=0$, $f(-x)=-f(x)$, and $f(qx)=qf(x)$ for rational
+$q$.
+
+(i) Let $\eps>0$ and $D$ the open disc of radius $\eps/2$ about $0$.
+Countably many discs $z_k+D$ ($z_k\in\Q+i\Q$) cover $\C$, so the sets
+$f^{-1}(z_k+D)$ cover $\R^d$ and one of them, $E$, has positive measure.
+For $x,y\in E$, $f(x-y)=f(x)-f(y)$ has modulus $<\eps$. By Steinhaus,
+$E-E\supset B(0,\delta)$ for some $\delta>0$, so $|f(h)|<\eps$ for
+$|h|<\delta$, and then $|f(x+h)-f(x)|=|f(h)|<\eps$ for all $x$: $f$ is
+continuous. With $z_i=f(e_i)$, $f(x)=\sum_ix_iz_i$ for rational $x$ by
+$\Q$-linearity, and for all $x$ by continuity. Conversely such $f$ are
+continuous, hence measurable, homomorphisms.
+
+(ii) Take $d=1$ (for $\R^d$, compose with the first coordinate). By Zorn's
+lemma $\R$ has a basis $B$ over $\Q$ containing $1$; it is infinite, since
+$\R$ is uncountable. Define $f$ $\Q$-linearly by $f(1)=1$ and $f(b)=0$ for
+$b\in B\setminus\{1\}$. It is additive. If $f(x)=xz$, then $z=f(1)=1$, but
+$f(b)=0\ne b$ for $b\in B\setminus\{1\}$. By (i) this $f$ is not
+measurable, so some $f^{-1}(U)$, $U$ open, is a non-measurable set.
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.6.10}{Open subsets of $\R$}
+Show that every open $U\subset\R$ is a union of at most countably many
+disjoint non-empty open intervals with endpoints outside~$U$.
+\end{taoexercise}
+\solutionhead
+For $x\in U$ let $I_x$ be the union of all open intervals $J$ with $x\in
+J\subset U$. A union of intervals with a common point is an interval, so
+$I_x$ is an open interval in $U$, the largest one containing $x$. Its
+endpoints (possibly infinite) are not in $U$: if $\beta=\sup I_x$ were in
+$U$, then $(\beta-r,\beta+r)\subset U$ for some $r>0$, and $I_x\cup
+(\beta-r,\beta+r)$ would be a larger open interval in $U$ containing $x$.
+If $I_x\cap I_y\ne\varnothing$, then $I_x\cup I_y$ is an open interval in
+$U$ containing $x$ and $y$, so $I_y\subset I_x$ and $I_x\subset I_y$ by
+maximality. Thus the distinct $I_x$ are disjoint; each contains a rational,
+different ones different rationals, so there are at most countably many.
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.6.11}{The two-sided maximal inequality}
+For $f\in L^1(\R)$ and $\lambda>0$, show that
+\[
+  m\Bigl(\Bigl\{x:\sup_{I\ni x}\frac1{|I|}\int_I|f|\ge\lambda\Bigr\}\Bigr)
+  \le\frac2\lambda\int_\R|f| ,
+\]
+the supremum being over intervals $I$ of positive length containing $x$.
+\end{taoexercise}
+\solutionhead
+An interval $I\ni x$ has the form $[x-s,x+t]$ up to endpoints, with
+$s,t\ge0$ and $s+t>0$. If $\int_I|f|\ge\lambda(s+t)$, then
+$\int_{[x,x+t]}|f|\ge\lambda t$ with $t>0$, or $\int_{[x-s,x]}|f|\ge
+\lambda s$ with $s>0$; otherwise the two pieces would add up to less than
+$\lambda(s+t)$ (a piece of length $0$ has integral $0$). So the set is
+contained in $A_+\cup A_-$, where
+\[
+  A_+=\Bigl\{x:\sup_{h>0}\frac1h\int_{[x,x+h]}|f|\ge\lambda\Bigr\},\qquad
+  A_-=\Bigl\{x:\sup_{h>0}\frac1h\int_{[x-h,x]}|f|\ge\lambda\Bigr\}.
+\]
+By Lemma~1.6.16, $m(A_+)\le\frac1\lambda\|f\|_{L^1}$, and the same for
+$A_-$, applying the lemma to $x\mapsto f(-x)$. Subadditivity (of outer
+measure, if one does not want to check measurability) gives the claim.
+
+\taohint{1.6.12}{The rising sun inequality $\lambda m(\{f^*>\lambda\})\le
+\int_{\{f^*>\lambda\}}f$.}{as in the proof of Lemma~1.6.16, apply the rising
+sun lemma to $F(x)=\int_{[a,x]}f-\lambda(x-a)$ on $[a,b]$: the set of
+$x\in(a,b)$ with an average of $f$ over some $[x,x+h]\subset[a,b]$ larger
+than $\lambda$ is exactly the union of the intervals $I_n$, and
+$\int_{I_n}f\ge\lambda|I_n|$ for each~$n$. Sum over $n$ and let $a\to-\infty$,
+$b\to+\infty$ (dominated convergence; if $\lambda\le0$ and the measure
+becomes infinite there is nothing to prove). Lemma~1.6.16 is the case of
+$|f|$, with $\lambda$ lowered slightly.}
+
+\taohint{1.6.13}{``Equality in Lemma~1.6.16''.}{as stated this is false
+(see Points to watch). What is true is equality in the rising sun
+inequality for $|f|$ and $\lambda>0$:
+$\lambda m(\{|f|^*>\lambda\})=\int_{\{|f|^*>\lambda\}}|f|$. For $f$ with
+compact support, take $a$ far to the left and $b$ far to the right of the
+support; then no interval $I_n$ starts at $a$, so $F(a_n)=F(b_n)$ and
+$\int_{I_n}|f|=\lambda|I_n|$ exactly. For general $f$, apply this to
+$f\ind_{[-k,k]}$ and let $k\to\infty$ by monotone convergence.}
+
+\taohint{1.6.14}{Local integrability.}{(i) finitely many of the
+neighbourhoods cover the compact ball $\overline{B(0,r)}$; conversely each
+$x$ lies in some $B(0,r)$. (ii) Apply Theorem~1.6.19 to
+$f\ind_{B(0,R)}$, $R=1,2,\dots$; for $x\in B(0,R-1)$ and $r<1$ the
+averages over $B(x,r)$ do not see the truncation.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.6.15}{Averages over shrinking comparable sets}
+Let $E_h\subset B(0,h)$ be measurable with $m(E_h)\ge c\,m(B(0,h))$, $c>0$.
+If $f$ is locally integrable and $x$ is a Lebesgue point of $f$, show that
+$\frac1{m(E_h)}\int_{x+E_h}f\to f(x)$ as $h\to0$. Deduce Theorem~1.6.12
+from Theorem~1.6.19.
+\end{taoexercise}
+\solutionhead
+Since $x+E_h\subset B(x,h)$,
+\begin{align*}
+  \Bigl|\frac1{m(E_h)}\int_{x+E_h}f(y)\,dy-f(x)\Bigr|
+  &\le\frac1{m(E_h)}\int_{x+E_h}|f(y)-f(x)|\,dy\\
+  &\le\frac1c\cdot\frac1{m(B(x,h))}\int_{B(x,h)}|f(y)-f(x)|\,dy,
+\end{align*}
+which tends to $0$ at a Lebesgue point. In dimension $1$, take
+$E_h=(0,h)$ and $E_h=(-h,0)$, with $c=\frac12$; since almost every point is
+a Lebesgue point by Theorem~1.6.19, (1.20) and (1.21) hold almost
+everywhere.
+
+\taohint{1.6.16}{Theorem~1.6.19 for continuous $f$.}{the average of
+$|f(y)-f(x)|$ over $B(x,r)$ is at most $\sup_{B(x,r)}|f-f(x)|\to0$.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.6.17}{The density argument}
+Show that the maximal inequality (Theorem~1.6.20) implies the Lebesgue
+differentiation theorem (Theorem~1.6.19).
+\end{taoexercise}
+\solutionhead
+For $f\in L^1(\R^d)$ let
+\[
+  \Lambda f(x)=\limsup_{r\to0}\frac1{m(B(x,r))}\int_{B(x,r)}
+  |f(y)-f(x)|\,dy,\qquad
+  Mf(x)=\sup_{r>0}\frac1{m(B(x,r))}\int_{B(x,r)}|f| .
+\]
+We must show $\Lambda f=0$ almost everywhere. If $g$ is continuous with
+compact support, $\Lambda g=0$ everywhere (Exercise~1.6.16). From
+$|f(y)-f(x)|\le|g(y)-g(x)|+|(f-g)(y)|+|(f-g)(x)|$ we get
+\[
+  \Lambda f(x)\le\Lambda g(x)+M(f-g)(x)+|f(x)-g(x)|
+  =M(f-g)(x)+|f(x)-g(x)| .
+\]
+Let $\eps,\lambda>0$ and choose such a $g$ with $\|f-g\|_{L^1}\le\eps$
+(Theorem~1.3.20). Then $\{\Lambda f>2\lambda\}\subset\{M(f-g)\ge\lambda\}
+\cup\{|f-g|\ge\lambda\}$, and by the maximal inequality and Markov's
+inequality
+\[
+  m^*(\{\Lambda f>2\lambda\})\le\frac{C_d\eps}\lambda+\frac\eps\lambda .
+\]
+Letting $\eps\to0$, $\{\Lambda f>2\lambda\}$ is null for every $\lambda>0$,
+and so is $\{\Lambda f>0\}=\bigcup_k\{\Lambda f>\frac2k\}$. The second
+claim of Theorem~1.6.19 follows from $|\frac1{m(B)}\int_Bf-f(x)|\le
+\frac1{m(B)}\int_B|f-f(x)|$.
+
+\taohint{1.6.18}{The covering algorithm without redefining
+variables.}{define recursively the set $S_t$ of indices selected after $t$
+steps: $S_{t+1}=S_t\cup\{i_{t+1}\}$, where $i_{t+1}$ is an index of a
+largest ball disjoint from all balls of $S_t$, if there is one, and
+$S_{t+1}=S_t$ otherwise; the process is constant after $n$ steps, and
+$S_n$ is the subcollection.}
+
+\taohint{1.6.19}{The constant $2^d$ in the maximal inequality.}{let
+$K\subset\{Mf>\lambda\}$ be compact. Each $y\in K$ is the centre of a ball
+$B(y,r_y)$ on which the average of $|f|$ exceeds $\lambda$; finitely many
+of the small balls $B(y,\eps r_y)$ cover $K$. Run the selection of
+Lemma~1.6.22 on the big balls $B_i=B(y_i,r_i)$: each $B_i$ meets a selected
+$B_j$ with $r_j\ge r_i$, so $|y_i-y_j|<2r_j$ and $B(y_i,\eps r_i)\subset
+(2+\eps)B_j$. Hence $m(K)\le(2+\eps)^d\sum_jm(B_j)\le
+\frac{(2+\eps)^d}\lambda\int|f|$; let $\eps\to0$ and use inner
+regularity.}
+
+\taohint{1.6.20}{The dyadic maximal inequality, with constant $1$.}{the set
+is the union of the dyadic cubes $Q$ with $\frac1{|Q|}\int_Q|f|\ge\lambda$;
+the maximal ones exist (large cubes have small averages) and are disjoint
+by nesting, so its measure is $\sum_Q|Q|\le\frac1\lambda\sum_Q\int_Q|f|\le
+\frac1\lambda\int_{\R^d}|f|$.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.6.21}{Besicovitch in one dimension}
+From finitely many open intervals $I_1,\dots,I_n$ extract a subfamily with
+the same union such that each point lies in at most two of its intervals.
+\end{taoexercise}
+\solutionhead
+As long as some interval of the family is contained in the union of the
+others, remove it; the union does not change, and after finitely many
+removals no interval is contained in the union of the remaining ones.
+Suppose a point $x$ still lies in three of them. Among these three, let
+$I=(a,b)$ have the smallest left endpoint and $K=(c,d)$ the largest right
+endpoint. If $I=K$, the other two are contained in $I$, which is
+impossible. Otherwise the third interval $J$ has its endpoints in $[a,d]$,
+and $I\cup K=(a,d)$ because $I$ and $K$ both contain $x$; so
+$J\subset I\cup K$, again impossible.
+
+\taohint{1.6.22}{The maximal inequality for a measure $\mu$ on
+$\R$.}{as for Lebesgue measure, using a compact $K$ inside the level set
+(inner regularity), finitely many open intervals with large
+$\mu$-averages covering $K$, and Besicovitch (1.6.21) to keep a
+subfamily of overlap at most two: $\mu(K)\le\sum\mu(I_j)\le
+\frac1\lambda\sum\int_{I_j}|f|\,d\mu\le\frac2\lambda\int|f|\,d\mu$. The
+Vitali lemma would need $\mu(3I)\le C\mu(I)$, a doubling property that
+general $\mu$ lacks.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.6.23}{Cousin's theorem}
+For every $\delta\colon[a,b]\to(0,+\infty)$, show that there is a partition
+$a=t_0<\dots<t_k=b$ with tags $t_j^*\in[t_{j-1},t_j]$ and
+$t_j-t_{j-1}\le\delta(t_j^*)$.
+\end{taoexercise}
+\solutionhead
+Call such a tagged partition $\delta$-fine, and let $S$ be the set of
+$x\in(a,b]$ such that $[a,x]$ has a $\delta$-fine tagged partition. $S$
+contains every $x\in(a,\min(b,a+\delta(a))]$ (one interval, tag $a$). Let
+$s=\sup S$. There is $x\in S$ with $s-\delta(s)<x\le s$; a $\delta$-fine
+partition of $[a,x]$, followed (if $x<s$) by $[x,s]$ with tag $s$, shows
+$s\in S$. If $s<b$, adding $[s,\min(b,s+\delta(s))]$ with tag $s$ gives a
+point of $S$ beyond $s$. Hence $s=b\in S$. (Tao's hint gives another
+proof: cover $[a,b]$ by the intervals $(t-\delta(t)/2,t+\delta(t)/2)$, take a
+finite subcover and thin it with~1.6.21.)
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.6.24}{Points of density}
+For measurable $E\subset\R^d$, show that almost every point of $E$ is a
+point of density of $E$, and almost every point of $\R^d\setminus E$ is
+not.
+\end{taoexercise}
+\solutionhead
+$\ind_E$ is locally integrable, so by Theorem~1.6.19 and Exercise~1.6.14
+almost every $x$ is a Lebesgue point of $\ind_E$. If $x\in E$ is one, the
+average of $|\ind_E-1|=\ind_{\R^d\setminus E}$ over $B(x,r)$ tends to $0$,
+that is $m(E\cap B(x,r))/m(B(x,r))\to1$. If $x\notin E$ is one, the average
+of $\ind_E$ tends to $0$, so $x$ is not a point of density.
+
+\taohint{1.6.25}{A cube where $E$ has density close to $1$; Steinhaus
+again.}{(i) at a point of density, apply 1.6.15 with $E_h$ the cube of
+side $h/\sqrt d$ centred at $0$. (ii) for bounded $E$, choose an open
+$U\supset E$ with $m(U)<(1+\eps)m(E)$; $U$ is an almost disjoint union of
+cubes $Q_k$, and $m(E\cap Q_k)>(1-\eps)m(Q_k)$ for some $k$, otherwise
+$m(E)\le(1-\eps)m(U)$. (iii) if $m(E\cap Q)>\frac34m(Q)$ for a cube $Q$, then
+$A=E\cap Q$ and $A+x$ lie in $Q\cup(Q+x)$, of measure
+$m(Q)+m((Q+x)\setminus Q)$, so $m(A\cap(A+x))>\frac12m(Q)-
+m((Q+x)\setminus Q)>0$ for $|x|$ small; a point $y\in A\cap(A+x)$ gives
+$x=y-(y-x)\in E-E$.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.6.26}{Sets of intermediate density everywhere}
+(i) Give a compact $K\subset\R$ with $m(K)>0$ and $m(K\cap I)<|I|$ for
+every interval $I$ of positive length. (ii) Give a measurable
+$E\subset\R$ with $0<m(E\cap I)<|I|$ for every interval $I$ of positive
+length.
+\end{taoexercise}
+\solutionhead
+(i) Enumerate $\Q\cap[0,1]$ as $q_1,q_2,\dots$ and let
+$U=\bigcup_n(q_n-2^{-n-2},q_n+2^{-n-2})$, an open set with $m(U)\le\frac12$
+that contains every rational of $[0,1]$. Then $K=[0,1]\setminus U$ is
+compact with $m(K)\ge\frac12$. If $I\subset[0,1]$ has positive length, it
+contains some $q_n$, hence a subinterval of positive length inside $U$, so
+$m(K\cap I)<|I|$; if $I\not\subset[0,1]$, then already $m(I\cap[0,1])<|I|$.
+In particular $K$ contains no interval, and each component of $(0,1)
+\setminus K=(0,1)\cap U$ has length at most $m(U)\le\frac12$.
+
+(ii) For an open interval $J=(\alpha,\beta)$, let $K_J=
+(\alpha+(\beta-\alpha)K)\cap J$: a measurable subset of $J$ with positive
+measure, containing no interval, such that $J\setminus K_J$ is open and its
+components have length at most $\frac12|J|$. Let $\mathcal J_0$ be the
+intervals $(n,n+1)$, $n\in\Z$, and let $\mathcal J_{k+1}$ be the family of
+the components of $J\setminus K_J$, $J\in\mathcal J_k$. By induction, the
+intervals of $\mathcal J_k$ are disjoint, have length at most $2^{-k}$,
+and their union $U_k$ is dense in $\R$ (each $J\setminus K_J$ is dense in
+$J$, as $K_J$ contains no interval). Each $K_J$ with $J\in\mathcal J_k$ is
+disjoint from $U_{k+1}$, hence from all the sets $K_{J'}$ of later
+generations. Let
+\[
+  E=\bigcup_{k\text{ even}}\ \bigcup_{J\in\mathcal J_k}K_J .
+\]
+Given an interval $I$ of positive length, choose $k$ even with
+$2^{-k}<|I|/3$, and a point of $U_k$ in the middle third of $I$; the
+interval $J\in\mathcal J_k$ containing it lies in $I$, and so does every
+$J'\in\mathcal J_{k+1}$ inside~$J$. Then $K_J\subset E\cap I$ and
+$K_{J'}\subset I\setminus E$, both of positive measure.
+
+\taohint{1.6.27}{Approximations to the identity.}{(i) both are radial,
+decreasing in $|x|$, and have total mass $1$ (for the Poisson kernel this
+fixes $c_d$). (ii) compare $P$ with the ``wedding cakes''
+$\sum_n\ind_{2^{n-1}<|x|\le2^n}\tilde P(2^n)\le P\le\sum_n
+\ind_{2^{n-1}<|x|\le2^n}\tilde P(2^{n-1})$, whose integrals are comparable
+to $\sum_n2^{dn}\tilde P(2^n)$. (iii) by (ii), $P_t$ is at most a sum of
+multiples of $\frac1{|B(0,2^nt)|}\ind_{B(0,2^nt)}$ with summable
+coefficients. (iv) since $\int P_t=1$, $f*P_t(x)-f(x)=\int(f(x-y)-f(x))
+P_t(y)\,dy$. Over $|y|<\eta$, apply (iii) to $(f-f(x))\ind_{B(x,\eta)}$: the
+bound is a supremum of averages over balls of radius $<\eta$, small at a
+Lebesgue point. Over $|y|\ge\eta$, $P_t(y)\le t^{-d}\tilde P(\eta/t)$, and
+$r^d\tilde P(r)\to0$ as $r\to\infty$ by monotonicity and integrability.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.6.28}{The Weierstrass function}
+Let $F(x)=\sum_{n\ge1}4^{-n}\sin(8^n\pi x)$. (i) Show that $F$ is bounded
+and continuous. (ii) Show that in each interval
+$[\frac j{8^n},\frac{j+1}{8^n}]$, $n\ge1$, one of the two halves has
+endpoints $u<v$ with $|F(v)-F(u)|\ge0.9\cdot4^{-n}$ (corrected statement,
+see Points to watch). (iii) Show that $F$ is nowhere differentiable.
+\end{taoexercise}
+\solutionhead
+(i) The series converges uniformly (its terms are at most $4^{-n}$), so $F$
+is continuous and $|F|\le\frac13$.
+
+(ii) Let $t=\frac{j+1/2}{8^n}$ and $h=\frac1{2\cdot8^n}$, so the two halves
+are $[t-h,t]$ and $[t,t+h]$. Split $F=G+4^{-n}\sin(8^n\pi\,\cdot)+H$,
+with $G$ the terms of index $m<n$ and $H$ those of index $m>n$.
+\begin{itemize}
+  \item At $t\pm h$ and at $t$, $8^m\pi x$ is a multiple of $\pi$ for
+        $m>n$ (as $8^{m-n}(j+\frac12)$ is an integer), so $H=0$ there.
+  \item The $n$-th term is $0$ at $t\pm h$ and $\pm4^{-n}$ at $t$.
+  \item $|G''|\le\sum_{m<n}4^{-m}(8^m\pi)^2<\pi^2\frac{16^n}{15}$, so the
+        second difference of $G$ is at most $h^2\sup|G''|<
+        \frac{\pi^2}{60}4^{-n}$.
+\end{itemize}
+Hence $|F(t+h)-2F(t)+F(t-h)|\ge(2-\frac{\pi^2}{60})4^{-n}>1.8\cdot4^{-n}$,
+and one of $|F(t+h)-F(t)|$, $|F(t)-F(t-h)|$ is at least $0.9\cdot4^{-n}$.
+
+(iii) Suppose $F'(x)=L$ exists, and write $F(y)-F(x)=L(y-x)+\rho(y)
+|y-x|$ with $\rho(y)\to0$ as $y\to x$. For each $n$ let
+$[\frac j{8^n},\frac{j+1}{8^n}]$ contain $x$ and take $u_n<v_n$ from (ii);
+then $|u_n-x|,|v_n-x|\le8^{-n}$, so
+\[
+  0.9\cdot2^n8^{-n}=0.9\cdot4^{-n}\le|F(v_n)-F(u_n)|
+  \le\bigl(|L|+|\rho(u_n)|+|\rho(v_n)|\bigr)8^{-n},
+\]
+which fails for large $n$. Differentiating term by term is not a proof:
+a series of smooth functions can converge to a smooth function while the
+series of derivatives diverges, for instance $\sum_{n\ge1}(g_n-g_{n+1})$
+with $g_n(x)=\frac1n\sin(n^2x)$, whose sum is $\sin x$ but whose derived
+series has partial sums $\cos x-(N+1)\cos((N+1)^2x)$.
+
+\taohint{1.6.29}{Monotone functions are measurable.}{each $\{F>\lambda\}$
+is an interval.}
+
+\taohint{1.6.30}{The Dini derivatives of a monotone function are
+measurable.}{for non-decreasing $F$ and $h\in[\frac1{k+1},\frac1k]$,
+$F(x+\frac1{k+1})\le F(x+h)\le F(x+\frac1k)$; so the $\limsup$ over $h\to0^+$
+can be computed along countably many $h$ up to factors $\frac{k+1}k\to1$,
+and each quotient is measurable.}
+
+\taohint{1.6.31}{Lemma~1.6.26 without continuity.}{for $\lambda'<\lambda$
+each $x$ with $D^+F(x)\ge\lambda$ has arbitrarily short intervals
+$[x,x+h]$ with $F(x+h)-F(x)>\lambda'h$; cover a compact subset of the set
+by finitely many such intervals, select by Vitali (constant $3$) or
+Besicovitch (constant $2$), and add up the increments of $F$ over the
+selected disjoint (or doubly overlapping) intervals.}
+
+\taohint{1.6.32}{$m(\{\sup_{r}\frac1{2r}\mu([x-r,x+r])\ge\lambda\})\le
+\frac C\lambda\mu(\R)$.}{the proof of Theorem~1.6.20 with $\mu$ in place of
+$|f|\,dm$: finitely many intervals with $\mu(I)\ge\lambda|I|$, a disjoint
+Vitali subfamily, $C=3$.}
+
+\taohint{1.6.33}{The continuous-plus-jump decomposition is unique.}{a
+jump function tends to $0$ at $-\infty$, and its jump at $x$ (and the value
+there) is determined by the coefficients at $x$. If $F_c+F_{pp}=G_c+G_{pp}$,
+the two jump parts have the same jumps, so their difference is a
+continuous jump-type series whose increments over intervals vanish; it is
+constant, and the constant is its limit $0$ at $-\infty$.}
+
+\taohint{1.6.34}{Unbounded monotone functions.}{allow $\sum_nc_nJ_n$
+with $\sum_{x_n\in[-R,R]}c_n<\infty$ for every $R$, normalised at $0$
+(for instance with basic jumps $J_n-J_n(0)$); the proof of Lemma~1.6.31
+applies on each $[-R,R]$.}
+
+\taohint{1.6.35}{$\|F\|_{TV([a,b])}=|F(b)-F(a)|$ for monotone $F$.}{for
+monotone $F$ the sum over a partition telescopes. On $\R$ the variation is
+$\sup F-\inf F$.}
+
+\taohint{1.6.36}{Triangle inequality and homogeneity of $\|\cdot\|_{TV}$;
+zero variation.}{termwise on each partition sum; $\|F\|_{TV}=0$ forces
+$F(x)=F(y)$ for all $x<y$.}
+
+\taohint{1.6.37}{Additivity of variation over adjacent intervals.}{adding
+the point $b$ to a partition of $[a,c]$ does not decrease the sum, and a
+partition of $[a,c]$ containing $b$ splits into partitions of $[a,b]$ and
+$[b,c]$.}
+
+\taohint{1.6.38}{Bounded variation implies bounded, with limits at $\pm
+\infty$; a counterexample.}{$|F(x)-F(0)|\le\|F\|_{TV}$; and the positive and
+negative variations (1.6.40) are bounded monotone. For (ii), $x\sin\frac1x$
+on $(0,\frac1\pi]$, extended by $0$ elsewhere: the points
+$\frac1{(k+1/2)\pi}$ give a sum $\ge\sum_k\frac2{(k+1/2)\pi}=\infty$.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.6.39}{The variation of an indefinite integral}
+For $f\in L^1(\R)$ real and $F(x)=\int_{[-\infty,x]}f(y)\,dy$, show that
+$\|F\|_{TV(\R)}=\|f\|_{L^1}$.
+\end{taoexercise}
+\solutionhead
+For $x_0<\dots<x_n$,
+$\sum_i|F(x_{i+1})-F(x_i)|=\sum_i|\int_{[x_i,x_{i+1}]}f|\le\int|f|$, so
+$\|F\|_{TV}\le\|f\|_{L^1}$. This upper bound, applied to $f-g$, shows that
+$\|F-G\|_{TV}\le\|f-g\|_{L^1}$ when $G$ is the indefinite integral of $g$.
+
+For the lower bound let $\eps>0$ and choose a step function
+$g=\sum_kc_k\ind_{[\alpha_k,\beta_k)}$ with
+$\alpha_1<\beta_1\le\alpha_2<\beta_2\le\dots$ and $\|f-g\|_{L^1}\le\eps$
+(Theorem~1.3.20(ii)). The points $\alpha_1,\beta_1,\alpha_2,\dots$ form a
+partition, and keeping only the terms over the $[\alpha_k,\beta_k]$,
+\[
+  \|G\|_{TV}\ge\sum_k|G(\beta_k)-G(\alpha_k)|=\sum_k|c_k|(\beta_k-\alpha_k)
+  =\|g\|_{L^1} .
+\]
+By the triangle inequality for the variation (1.6.36),
+$\|F\|_{TV}\ge\|G\|_{TV}-\|F-G\|_{TV}\ge\|g\|_{L^1}-\eps\ge\|f\|_{L^1}-2\eps$.
+
+\taohint{1.6.40}{$F=F(-\infty)+F^+-F^-$, and the variation is
+$F^++F^-$.}{for a partition ending at $x$, the positive and negative
+increments differ by $F(x)-F(x_0)$; follow Tao's hint, taking a common
+refinement of almost optimal partitions for $F^+$ and $F^-$, and let
+$x_0\to-\infty$.}
+
+\taohint{1.6.41}{Locally BV functions are differentiable almost
+everywhere.}{on $[a,b]$ replace $F$ by the function equal to $F$ on
+$[a,b]$ and constant outside; it has bounded variation on $\R$, and
+Corollary~1.6.35 applies.}
+
+\taohint{1.6.42}{Lipschitz functions are locally BV and $|F'|\le
+C$.}{$\|F\|_{TV([a,b])}\le C(b-a)$, and the difference quotients are bounded
+by~$C$. Exercise~\bookref{differentiation:exr:lipschitz} of the book.}
+
+\taohint{1.6.43}{Convex functions.}{slopes of chords increase: for
+$x<y<z$, $\frac{f(y)-f(x)}{y-x}\le\frac{f(z)-f(x)}{z-x}\le\frac{f(z)-f(y)}
+{z-y}$. Hence the one-sided derivatives exist everywhere, $D^-f\le D^+f$,
+both are non-decreasing, and $f$ is locally Lipschitz, hence continuous.
+$D^+f$ is monotone, so it has at most countably many discontinuities, and
+$D^-f=D^+f$ wherever $D^+f$ is continuous; there $f'=D^+f$.}
+
+\taohint{1.6.44}{A BV function has an absolutely integrable
+derivative.}{$F=F(-\infty)+F^+-F^-$ with $F^\pm$ bounded monotone, and
+Proposition~1.6.37 applied to $F^\pm$ on $[-R,R]$, $R\to\infty$, bounds
+$\int|F'|$ by $\|F\|_{TV}$.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.6.45}{The fundamental theorem for Lipschitz
+functions}
+If $F\colon[a,b]\to\R$ is Lipschitz, show that $\int_{[a,b]}F'=F(b)-F(a)$.
+\end{taoexercise}
+\solutionhead
+Extend $F$ by $F(a)$ on $(-\infty,a)$ and by $F(b)$ on $(b,\infty)$; it is
+still Lipschitz, with constant $L$, hence differentiable almost
+everywhere (1.6.42). The quotients $g_n(x)=n(F(x+\frac1n)-F(x))$ converge
+to $F'$ almost everywhere and satisfy $|g_n|\le L$, so by dominated
+convergence on $[a,b]$, $\int_{[a,b]}g_n\to\int_{[a,b]}F'$. By translation
+invariance,
+\[
+  \int_{[a,b]}g_n=n\int_{[a+\frac1n,b+\frac1n]}F-n\int_{[a,b]}F
+  =n\int_{[b,b+\frac1n]}F-n\int_{[a,a+\frac1n]}F\to F(b)-F(a)
+\]
+by continuity of $F$.
+
+\taohint{1.6.46}{Integration by parts for Lipschitz $F,G$.}{$FG$ is
+Lipschitz ($|FG(x)-FG(y)|\le(\sup|F|\,L_G+\sup|G|\,L_F)|x-y|$), and
+$(FG)'=F'G+FG'$ almost everywhere; apply 1.6.45 to $FG$.}
+
+\taohint{1.6.47}{The derivative of a jump function vanishes almost
+everywhere.}{for a finite sum of basic jumps, $F'=0$ off finitely many
+points. For $F=\sum_nc_nJ_n$, let $F_N$ be the partial sums: $F-F_N$ is
+monotone with total increase $\sum_{n>N}c_n$, so by Proposition~1.6.37
+$\int|(F-F_N)'|\le\sum_{n>N}c_n\to0$, while $F_N'=0$ almost everywhere.}
+
+\taohint{1.6.48}{The Cantor function.}{(iii) $F_{n+1}-F_n$ is $\frac12$
+of a rescaled copy of $F_n-F_{n-1}$ on the outer thirds and $0$ in the
+middle, so $\|F_{n+1}-F_n\|_\infty=2^{-n}\|F_1-F_0\|_\infty=\frac162^{-n}$.
+(vi) both sides satisfy the same self-similarity. (vii) by (vi), $F$ maps
+the endpoints of $I$ to points $2^{-n}$ apart. (viii) if $x\in C$, it lies
+in an interval $I_n$ of the $n$-th cover, and the straddling quotient over
+$I_n$ is $(\frac32)^n\to\infty$ (Points to watch). The book's
+Proposition~\bookref{measurable-sets:prop:cantor-function} and
+Example~\bookref{differentiation:ex:cantor}.}
+
+\taohint{1.6.49}{Basic properties of absolute continuity.}{(i) take a
+single interval. (ii) with $\delta$ for $\eps=1$, split $[a,b]$ into
+$\lceil(b-a)/\delta\rceil$ pieces, each of variation at most $1$. (iii)
+$\delta=\eps/C$. (iv) $\sqrt x$ is the integral of the integrable
+$\frac1{2\sqrt x}$ (use (vi)), and its slope at $0$ is infinite. (v) the
+$2^n$ intervals of the $n$-th cover have total length $(\frac23)^n$ and
+increments summing to $1$. (vi) $\sum|F(b_j)-F(a_j)|\le\int_{\bigcup(a_j,
+b_j)}|f|$, small for small total length (1.5.13); then Theorem~1.6.11.
+(vii) on $[a,b]$ AC functions are bounded and
+$|FG(t)-FG(s)|\le\|F\|_\infty|G(t)-G(s)|+\|G\|_\infty|F(t)-F(s)|$. On $\R$
+products fail: $x$ is absolutely continuous on $\R$ but $x^2$ is not even
+uniformly continuous.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.6.50}{Absolutely continuous functions preserve null
+sets}
+(i) If $F\colon\R\to\R$ is absolutely continuous and $E$ is null, show that
+$F(E)$ is null. (ii) Show that the Cantor function does not have this
+property.
+\end{taoexercise}
+\solutionhead
+(i) Let $\eps>0$ and $\delta$ as in the definition. Choose an open
+$U\supset E$ with $m(U)<\delta$, and write $U=\bigcup_k(a_k,b_k)$, a
+disjoint union (Exercise~1.6.10). $F$ is continuous (1.6.49(i)), so
+$F((a_k,b_k))$ is an interval, of length $\omega_k=\sup\{|F(t)-F(s)|:
+a_k<s<t<b_k\}$. For any $K$ and any $a_k<s_k<t_k<b_k$, the intervals
+$(s_k,t_k)$, $k\le K$, are disjoint of total length $<\delta$, so
+$\sum_{k\le K}|F(t_k)-F(s_k)|\le\eps$. Taking suprema over the $s_k,t_k$
+and then $K\to\infty$, $\sum_k\omega_k\le\eps$. Since $F(E)\subset
+\bigcup_kF((a_k,b_k))$, $m^*(F(E))\le\eps$.
+
+(ii) The Cantor function $F$ is continuous and non-decreasing with
+$F(0)=0$, $F(1)=1$, so $F([0,1])=[0,1]$. It is constant on each of the
+countably many open intervals of $[0,1]\setminus C$, so
+$F([0,1]\setminus C)$ is countable. Hence $F(C)$ contains $[0,1]$ minus a
+countable set: $m(F(C))=1$, while $m(C)=0$.
+
+\taohint{1.6.51}{Absolutely continuous on $[a,b]$ means an indefinite
+integral plus a constant.}{one direction is 1.6.49(vi), the other
+Theorem~1.6.40 applied on $[a,x]$ with $f=F'$ (integrable by 1.6.44).
+Theorem~\bookref{differentiation:thm:ftc} of the book.}
+
+\taohint{1.6.52}{Weak and strong derivatives agree.}{$F\varphi$ is
+absolutely continuous (1.6.49(vii)), with $(F\varphi)'=F'\varphi+F\varphi'$
+almost everywhere; apply Theorem~1.6.40 to it, and use
+$F\varphi(a)=F\varphi(b)=0$.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.6.53}{An everywhere differentiable function with
+non-integrable derivative}
+Let $F(x)=x^2\sin(x^{-3})$ for $x\ne0$ and $F(0)=0$, on $[-1,1]$. Show that
+$F$ is differentiable everywhere, but $F'$ is not absolutely integrable.
+\end{taoexercise}
+\solutionhead
+At $0$, $|F(x)/x|\le|x|\to0$, so $F'(0)=0$. For $x\ne0$,
+\[
+  F'(x)=2x\sin(x^{-3})-3x^{-2}\cos(x^{-3}) .
+\]
+The first term is bounded by $2$. For the second, substitute $u=x^{-3}$,
+so $dx=-\frac13u^{-4/3}\,du$:
+\[
+  \int_{(0,1]}3x^{-2}|\cos(x^{-3})|\,dx=\int_1^\infty u^{-2/3}|\cos u|\,du
+  \ge\sum_{k\ge1}\bigl((k+1)\pi\bigr)^{-2/3}\cdot2=+\infty,
+\]
+since $\int|\cos u|\,du=2$ over each $[k\pi,(k+1)\pi]$. As
+$|F'|\ge3x^{-2}|\cos(x^{-3})|-2$, $\int_{[-1,1]}|F'|=+\infty$.
+
+\taohint{1.6.54}{The Henstock--Kurzweil integral.}{(i) given two values
+$L,L'$ and gauges $\delta,\delta'$, Cousin's theorem gives a tagged
+partition fine for $\min(\delta,\delta')$, whose Riemann sum is within
+$\eps$ of both. (ii) a constant gauge $\delta$ smaller than the Riemann
+mesh. (iii) as in Proposition~1.6.41: at Lebesgue points $x$ choose
+$\delta(x)$ so that averages of $|f-f(x)|$ over intervals near $x$ are
+small, and on the null set $E$ of other points use open sets $U_m\supset
+E$ of tiny measure and absolute continuity of $\int|f|$. (iv) for an
+everywhere differentiable $F$, choose $\delta(x)$ with
+$|F(y)-F(x)-F'(x)(y-x)|\le\eps|y-x|$ for $|y-x|\le\delta(x)$; then each
+term of the Riemann sum is within $\eps(t_j-t_{j-1})$ of
+$F(t_j)-F(t_{j-1})$, which telescopes. (v) (iv) with uniqueness (i)
+contains 1.6.4 ($F'=G'$ gives $F(b)-F(a)=G(b)-G(a)$ on every
+$[a,x]$), and with (iii) it contains Proposition~1.6.41.}
