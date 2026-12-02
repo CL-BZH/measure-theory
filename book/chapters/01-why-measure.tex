@@ -1451,11 +1451,21 @@ $\Jm(E\cup F)\le\mel(B_0\cup B_0')\le\mel(B_0)+\mel(B_0')$; taking infima,
 $\Jm(E\cup F)\le\Jm(E)+\Jm(F)$.
 (iii) Every elementary subset of $E$ is an elementary subset of $F$, so
 $\Jm(E)=\Jin(E)\le\Jin(F)=\Jm(F)$.
-(iv) As in the second half of (ii), without using disjointness.
-(v) $A+x\subset E+x\subset B+x$, and $(B+x)\setminus(A+x)=(B\setminus
-A)+x$ has the same elementary measure as $B\setminus A$; this proves
-measurability, and the same translation of inner and outer approximations
-shows $\Jin(E+x)=\Jin(E)$.
+(iv) This is the second half of (ii), which did not use disjointness: if
+$B_0\supset E$ and $B_0'\supset F$ are elementary, then $B_0\cup
+B_0'\supset E\cup F$ is elementary, so
+$\Jm(E\cup F)=\Jout(E\cup F)\le\mel(B_0\cup B_0')\le\mel(B_0)+\mel(B_0')$
+by subadditivity of $\mel$; taking the infimum over $B_0$, then over
+$B_0'$, gives $\Jm(E\cup F)\le\Jm(E)+\Jm(F)$.
+(v) $A+x\subset E+x\subset B+x$, these sets are elementary by
+\cref{why-measure:lem:boolean}, and $(B+x)\setminus(A+x)=(B\setminus A)+x$
+has the same elementary measure as $B\setminus A$, at most $\eps/2$; so
+$E+x$ is Jordan measurable by \cref{why-measure:prop:squeeze}. For the
+value: if $A_0\subset E$ is elementary, then $A_0+x\subset E+x$ is
+elementary with $\mel(A_0+x)=\mel(A_0)$, so $\mel(A_0)\le\Jin(E+x)$ and,
+taking the supremum, $\Jin(E)\le\Jin(E+x)$. Applying this to $E+x$ and
+$-x$ gives the reverse inequality. Hence
+$\Jm(E+x)=\Jin(E+x)=\Jin(E)=\Jm(E)$.
 \end{proof}
 
 Now the set that started it all.
