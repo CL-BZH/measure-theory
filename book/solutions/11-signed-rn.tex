@@ -1,0 +1,103 @@
+% Solutions to the exercises of Chapter 11 (Signed Measures and Radon-Nikodym)
+\solchapter{ch:signed-rn}{Signed Measures and the Radon--Nikodym Theorem}
+
+% ---------------------------------------------------------------------
+\solution{signed-rn:exr:sup}
+Let $(P,N)$ be the Hahn decomposition used to define $\nu^\pm$. For
+measurable $B\subset A$,
+\[
+  \nu(B)=\nu^+(B)-\nu^-(B)\le\nu^+(B)\le\nu^+(A),
+\]
+and $B=A\cap P$ gives $\nu(B)=\nu^+(A)$; so the supremum is attained and
+equals $\nu^+(A)$. Likewise $\nu(B)\ge-\nu^-(B)\ge-\nu^-(A)$, with equality
+for $B=A\cap N$. The right sides of both formulas involve only $\nu$, not
+$P$, so $\nu^\pm$ are the same for every Hahn decomposition.
+
+% ---------------------------------------------------------------------
+\solution{signed-rn:exr:hahn-unique}
+The set $E=P\setminus P'$ lies in $P\cap N'$. Every measurable $C\subset
+E$ has $\nu(C)\ge0$ (as $C\subset P$) and $\nu(C)\le0$ (as $C\subset N'$),
+so $\nu(C)=0$. Hence $\nu^+(E)=\nu(E\cap P)=0$ and
+$\nu^-(E)=-\nu(E\cap N)=-\nu(\varnothing)=0$, so $|\nu|(E)=0$. The same
+argument with the roles exchanged gives $|\nu|(P'\setminus P)=0$, and
+$|\nu|(P\symdiff P')=0$.
+
+% ---------------------------------------------------------------------
+\solution{signed-rn:exr:eps-delta}
+($\Leftarrow$) If $\mu(A)=0$, then $\mu(A)<\delta$ for every $\delta$,
+so $\nu(A)<\eps$ for every $\eps$, and $\nu(A)=0$.
+
+($\Rightarrow$) Suppose the condition fails: there are $\eps>0$ and sets
+$A_n$ with $\mu(A_n)<2^{-n}$ and $\nu(A_n)\ge\eps$. Let
+$E_k=\bigcup_{n\ge k}A_n$ and $A=\bigcap_kE_k$, the set of points in
+infinitely many $A_n$. Then $\mu(A)\le\mu(E_k)\le2^{1-k}$ for every $k$,
+so $\mu(A)=0$ (this is the Borel--Cantelli lemma). On the other hand
+$\nu(E_k)\ge\nu(A_k)\ge\eps$, and the $E_k$ decrease to $A$; since $\nu$
+is finite, continuity from above gives $\nu(A)\ge\eps$. This contradicts
+$\nu\ll\mu$.
+
+\emph{Counterexample.} $\nu=hm$ with $h(x)=\frac1x$ on $(0,1]$ satisfies
+$\nu\ll m$, but $\nu((0,\delta))=\int_0^\delta\frac{dx}x=\infty$ for
+every $\delta>0$, while $m((0,\delta))=\delta$. Finiteness of $\nu$ was
+used in the continuity from above.
+
+% ---------------------------------------------------------------------
+\solution{signed-rn:exr:chain}
+Let $a=\frac{d\lambda}{d\nu}$ and $b=\frac{d\nu}{d\mu}$, given by
+Corollary~\ref*{book-signed-rn:cor:rn}(ii). For every $A$,
+Proposition~\ref*{book-signed-rn:prop:chain} applied to $\nu=b\mu$ and
+$g=\ind_Aa\ge0$ gives
+\[
+  \lambda(A)=\int_Aa\,d\nu=\int\ind_Aab\,d\mu=\int_Aab\,d\mu .
+\]
+So $\lambda=(ab)\mu$, and by uniqueness of densities
+(Example~\ref*{book-signed-rn:ex:unique}), $\frac{d\lambda}{d\mu}=ab$
+$\mu$-almost everywhere.
+
+If also $\mu\ll\nu$, apply this with $\lambda=\mu$:
+$1=\frac{d\mu}{d\mu}=\frac{d\mu}{d\nu}\frac{d\nu}{d\mu}$ $\mu$-almost
+everywhere. Since $\mu$ and $\nu$ have the same null sets, this holds
+$\nu$-almost everywhere too, so $\frac{d\nu}{d\mu}>0$ and
+$\frac{d\mu}{d\nu}=\bigl(\frac{d\nu}{d\mu}\bigr)^{-1}$ $\nu$-almost
+everywhere.
+
+% ---------------------------------------------------------------------
+\solution{signed-rn:exr:three-parts}
+(i) Let $D_n=\{x:\mu(\{x\})>\frac1n\}$. If $D_n$ contained $n$ points,
+their singletons would be disjoint with total measure greater than $1$.
+So $D_n$ has fewer than $n$ points, and $D=\bigcup_nD_n$ is countable.
+
+(ii) Let $\mu_d(A)=\mu(A\cap D)=\sum_{x\in A\cap D}\mu(\{x\})$ and
+$\mu_c(A)=\mu(A\setminus D)$. Both are finite measures, $\mu=\mu_d+\mu_c$,
+$\mu_d$ is carried by $D$, and $\mu_c$ has no atoms: $\mu_c(\{x\})=0$ for
+$x\in D$ by construction, and $\mu_c(\{x\})\le\mu(\{x\})=0$ for
+$x\notin D$. By the Lebesgue decomposition
+(Theorem~\ref*{book-signed-rn:thm:lebesgue}) with respect to $m$, which
+is $\sigma$-finite, $\mu_c=hm+\lambda$ with $\lambda\perp m$. Let
+$\mu_{ac}=hm\ll m$ and $\mu_{sc}=\lambda$. Since
+$\lambda(\{x\})\le\mu_c(\{x\})=0$, $\mu_{sc}$ has no atoms.
+
+For example, a mixture of a point mass, a normal distribution and the
+Cantor distribution has all three parts.
+
+% ---------------------------------------------------------------------
+\solution{signed-rn:exr:kl}
+\emph{$L>0$ $P$-a.e.} $P(\{L=0\})=\int_{\{L=0\}}L\,dQ=0$.
+
+\emph{The inequality.} For $t>0$, $\log t\le t-1$ (the concave function
+$\log$ lies below its tangent at $1$). With $t=\frac1L$, on $\{L>0\}$,
+\[
+  \log\frac1L\le\frac1L-1 .
+\]
+By Proposition~\ref*{book-signed-rn:prop:chain} with $g=\frac1L
+\ind_{\{L>0\}}\ge0$,
+$\int\frac1L\ind_{\{L>0\}}\,dP=\int\ind_{\{L>0\}}\,dQ=Q(\{L>0\})\le1$.
+So the positive part of $\log\frac1L$ is $P$-integrable, the integral
+$\int\log\frac1L\,dP$ is defined in $[-\infty,\infty)$, and
+\[
+  \int\log\frac1L\,dP\le\int\Bigl(\frac1L-1\Bigr)dP=Q(\{L>0\})-1\le0 .
+\]
+Hence $\mathrm{KL}(P\Vert Q)=\int\log L\,dP=-\int\log\frac1L\,dP\ge0$.
+If $P=Q$, then $L=1$ $Q$-a.e.\ and $\mathrm{KL}(P\Vert P)=0$.
+(Conversely, equality forces $\log\frac1L=\frac1L-1$ $P$-a.e., that is
+$L=1$ $P$-a.e., and $Q(\{L>0\})=1$; one can deduce $P=Q$.)
