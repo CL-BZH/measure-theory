@@ -1,0 +1,359 @@
+% Reading guide, Tao, Section 1.5
+\chapter{Modes of convergence}
+\label{tao:1.5}
+
+\section{Where it is in the book}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}
+    >{\raggedright\arraybackslash}p{0.44\textwidth}
+    >{\raggedright\arraybackslash}X@{}}
+\toprule
+Tao & The book \\
+\midrule
+The seven modes, $L^\infty$ (Remarks~1.5.1, 1.5.6) &
+  Definitions~\bookref{convergence:def:modes}, \bookref{lp:def:lp} \\
+Easy implications (Exercise~1.5.2), Egorov (Theorem~1.5.9),
+  Exercise~1.5.4 &
+  Theorems~\bookref{convergence:thm:implications},
+  \bookref{measurable-functions:thm:egorov} \\
+The four examples (Examples~1.5.2--1.5.5) &
+  Example~\bookref{convergence:ex:bumps},
+  Table~\bookref{convergence:tab:bumps},
+  Proposition~\bookref{convergence:prop:table} \\
+1.5.1 Uniqueness (Proposition~1.5.7) &
+  Proposition~\bookref{convergence:prop:unique} \\
+1.5.4 Fast convergence, subsequences (Exercises~1.5.5--1.5.8,
+  Corollary~1.5.10) &
+  Theorem~\bookref{convergence:thm:riesz},
+  Exercises~\bookref{convergence:exr:fast},
+  \bookref{convergence:exr:subsequence} \\
+1.5.5 Domination (Exercise~1.5.9) &
+  Theorem~\bookref{integral:thm:dct},
+  Exercise~\bookref{convergence:exr:dct-measure} \\
+Uniform integrability (Definition~1.5.11, Exercises~1.5.10--1.5.14) &
+  Definition~\bookref{convergence:def:ui},
+  Proposition~\bookref{convergence:prop:ui},
+  Exercise~\bookref{convergence:exr:ui-not-dominated} \\
+Convergence in measure plus uniform integrability
+  (Theorem~1.5.13) &
+  Theorem~\bookref{convergence:thm:vitali} \\
+Monotone convergence and the defect in Fatou (Exercises~1.5.16,
+  1.5.17) &
+  Theorem~\bookref{integral:thm:mct},
+  Proposition~\bookref{convergence:prop:scheffe} \\
+Convergence in distribution (Exercise~1.5.19) &
+  Definition~\bookref{limit-theorems:def:distribution},
+  Proposition~\bookref{limit-theorems:prop:cdf},
+  Exercise~\bookref{limit-theorems:exr:modes} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What Tao does differently}
+
+\paragraph{Seven modes, analysed through step functions.} Tao counts
+seven modes: pointwise, uniform, almost everywhere, in $L^\infty$, almost
+uniform, in $L^1$, and in measure. The book keeps five (it drops pointwise
+everywhere and $L^\infty$, which it treats in \bookch{ch:lp}). Tao's key
+device is the step function $A_n\ind_{E_n}$ (Exercise~1.5.3): every mode
+is read off from three numbers, the height $A_n$, the width $\mu(E_n)$ and
+the tail support $\bigcup_{n\ge N}E_n$. The book's
+Table~\bookref{convergence:tab:bumps} records the same information for the
+four examples.
+
+\paragraph{Uniform integrability on any measure space.} Tao's
+Definition~1.5.11 has three conditions: a uniform $L^1$ bound, no escape to
+vertical infinity, and no escape to width infinity, which says that
+$\sup_n\int_{|f_n|\le\delta}|f_n|\to0$ as $\delta\to0$. It makes sense on
+any measure space, and Theorem~1.5.13 (convergence in measure plus uniform
+integrability gives $L^1$ convergence) needs no finiteness of $\mu$. The
+book defines uniform integrability on finite measure spaces only, where the
+first and third conditions follow from the second (Exercise~1.5.11), and
+its Vitali theorem assumes $\mu(X)<\infty$.
+
+\paragraph{Convergence in distribution.} Tao defines it through
+distribution functions, at continuity points of the limit; the book
+through bounded continuous test functions
+(Definition~\bookref{limit-theorems:def:distribution}), and proves the
+equivalence in Proposition~\bookref{limit-theorems:prop:cdf} and the
+exercise after it.
+
+\section{Points to watch}
+
+\begin{pitfall}[Conventions and misprints]
+\begin{itemize}
+  \item Convergence in measure uses $\{|f_n-f|\ge\eps\}$; with $>\eps$ one
+        gets the same notion.
+  \item In Exercise~1.5.3(vii), ``converges in $L^1$ norm'' means ``to
+        zero''.
+  \item In Exercise~1.5.19(i), the list should read ``almost uniformly,
+        pointwise, pointwise almost everywhere''.
+  \item The step functions of Exercise~1.5.3 are assumed to have either
+        $A_n\to0$ or $A_n\ge c>0$; each statement ``$A_n\to0$, or~\dots''
+        is meant within that dichotomy.
+\end{itemize}
+\end{pitfall}
+
+\begin{pitfall}[Uniform integrability does not stop horizontal escape]
+On an infinite measure space, uniform integrability rules out escape to
+vertical and to width infinity, but not escape to horizontal infinity:
+$\ind_{[n,n+1]}$ is uniformly integrable (Exercise~1.5.15). This is why
+Theorem~1.5.13 assumes convergence in measure, which that sequence does
+not have, and why there is no dominated convergence theorem with uniform
+integrability and almost everywhere convergence alone, unless
+$\mu(X)<\infty$.
+\end{pitfall}
+
+\section{Exercises}
+
+\taohint{1.5.1}{Linearity of the modes, and the squeeze test.}{each mode
+is defined through $|f_n-f|$ alone. For sums use $|(f_n+g_n)-(f+g)|\le
+|f_n-f|+|g_n-g|$, with $\{|h+k|\ge\eps\}\subset\{|h|\ge\frac\eps2\}\cup
+\{|k|\ge\frac\eps2\}$ in measure, and the union of two exceptional sets of
+measure $\frac\eps2$ for almost uniform convergence.}
+
+\taohint{1.5.2}{The easy implications.}{(ii) for each $k$ there is $N_k$
+with $|f_n-f|\le\frac1k$ outside a null set $Z_{n,k}$ for all $n\ge N_k$;
+take $E=\bigcup_{n,k}Z_{n,k}$. (iv) if $f_n\to f$ uniformly off $E_k$,
+$\mu(E_k)\le\frac1k$, then $f_n\to f$ off the null set $\bigcap_kE_k$.
+(vi) Markov's inequality. (vii) off $E$, $|f_n-f|<\eps$ for $n$ large, so
+$\mu(\{|f_n-f|\ge\eps\})\le\mu(E)$.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.5.3}{Step functions}
+Let $f_n=A_n\ind_{E_n}$ with $A_n>0$ and $\mu(E_n)>0$, where either
+$A_n\to0$ or $A_n\ge c>0$ for all $n$, and let $E^*_N=\bigcup_{n\ge
+N}E_n$. Show that $f_n\to0$: (i) uniformly, (ii) in $L^\infty$, if and only
+if $A_n\to0$; (iii) almost uniformly if and only if $A_n\to0$ or
+$\mu(E^*_N)\to0$; (iv) pointwise if and only if $A_n\to0$ or
+$\bigcap_NE^*_N=\varnothing$; (v) almost everywhere if and only if
+$A_n\to0$ or $\bigcap_NE^*_N$ is null; (vi) in measure if and only if
+$A_n\to0$ or $\mu(E_n)\to0$; (vii) in $L^1$ if and only if
+$A_n\mu(E_n)\to0$.
+\end{taoexercise}
+\solutionhead
+If $A_n\to0$, then $\sup|f_n|=A_n\to0$ and $f_n\to0$ uniformly, hence in
+all the modes (i)--(vi). So in (iii)--(vi) we may assume $A_n\ge c$.
+
+(i), (ii) $\sup_X|f_n|=A_n$ since $E_n\ne\varnothing$, and the essential
+supremum is also $A_n$ since $\mu(E_n)>0$.
+
+(iii) Let $A_n\ge c$. If $\mu(E^*_N)\to0$, then $f_n=0$ off $E^*_N$ for
+all $n\ge N$, so $f_n\to0$ uniformly off a set of arbitrarily small
+measure. Conversely, if $f_n\to0$ uniformly off $E$, then $|f_n|<c$ off
+$E$ for $n\ge N$, that is $E_n\subset E$ for $n\ge N$, so $E^*_N\subset E$.
+Hence $\mu(E^*_N)\le\mu(E)$ can be made as small as we like, and since the
+$E^*_N$ decrease, $\mu(E^*_N)\to0$.
+
+(iv), (v) Let $A_n\ge c$. Then $f_n(x)\to0$ if and only if $x$ lies in
+only finitely many $E_n$, that is $x\notin\bigcap_NE^*_N$.
+
+(vi) Let $A_n\ge c$. For $0<\eps\le c$, $\{|f_n|\ge\eps\}=E_n$; so
+convergence in measure means $\mu(E_n)\to0$.
+
+(vii) $\int|f_n|\,d\mu=A_n\mu(E_n)$.
+
+\taohint{1.5.4}{On a finite measure space, $L^\infty$ convergence implies
+$L^1$ convergence.}{$\|f_n-f\|_{L^1}\le\mu(X)\|f_n-f\|_{L^\infty}$.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.5.5}{Fast $L^1$ convergence}
+If $\sum_n\|f_n-f\|_{L^1}<\infty$, show that $f_n\to f$ (i) almost
+everywhere and (ii) almost uniformly.
+\end{taoexercise}
+\solutionhead
+Let $a_n=\|f_n-f\|_{L^1}$, so $\sum_na_n<\infty$.
+
+(i) By Tonelli for series (Corollary~1.4.45),
+$\int\sum_n|f_n-f|\,d\mu=\sum_na_n<\infty$, so $\sum_n|f_n(x)-f(x)|<\infty$
+for almost every $x$, and then $f_n(x)\to f(x)$.
+
+(ii) Let $\eps>0$. For each $m\ge1$ choose $N_m$ with $\sum_{n\ge N_m}a_n
+\le\eps2^{-m}/m$, and let $E_m=\{x:|f_n(x)-f(x)|>\frac1m\text{ for some }
+n\ge N_m\}$. By Markov's inequality,
+\[
+  \mu(E_m)\le\sum_{n\ge N_m}\mu\bigl(\{|f_n-f|>\tfrac1m\}\bigr)
+  \le m\sum_{n\ge N_m}a_n\le\eps2^{-m} .
+\]
+So $E=\bigcup_mE_m$ has $\mu(E)\le\eps$, and off $E$ we have
+$|f_n-f|\le\frac1m$ for all $n\ge N_m$, for every $m$: uniform convergence.
+
+\taohint{1.5.6}{Convergence in measure gives an almost uniformly
+convergent subsequence.}{choose $n_1<n_2<\dots$ with
+$\mu(\{|f_{n_j}-f|>\frac1j\})\le2^{-j}$; off $\bigcup_{j\ge k}$ of these
+sets, of measure at most $2^{1-k}$, $|f_{n_j}-f|\le\frac1j$ for all $j\ge
+k$. This is Theorem~\bookref{convergence:thm:riesz} of the book.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.5.7}{A diagonal sequence}
+Let $f_n\to f$ almost everywhere, and for each $n$ let $f_{n,m}\to f_n$
+almost everywhere as $m\to\infty$. (i) If $\mu(X)<\infty$, show that there
+are $m_1,m_2,\dots$ with $f_{n,m_n}\to f$ almost everywhere. (ii) Show the
+same if $X$ is $\sigma$-finite.
+\end{taoexercise}
+\solutionhead
+We prove (ii), which contains (i) (take $X_k=X$). Let $X_1\subset X_2
+\subset\dots$ have finite measure and union $X$. For fixed $n$, on the
+finite measure space $X_n$ almost everywhere convergence implies
+convergence in measure (Egorov, then Exercise~1.5.2(vii)). So there is
+$m_n$ with
+\[
+  \mu(B_n)\le2^{-n},\qquad
+  B_n=\{x\in X_n:|f_{n,m_n}(x)-f_n(x)|>\tfrac1n\} .
+\]
+By Borel--Cantelli, almost every $x$ lies in only finitely many $B_n$.
+Such an $x$ is in $X_n$ for all large $n$, since the $X_n$ increase, so
+$|f_{n,m_n}(x)-f_n(x)|\le\frac1n$ for all large $n$. If moreover
+$f_n(x)\to f(x)$, which holds almost everywhere, then
+$f_{n,m_n}(x)\to f(x)$.
+
+In Tao's counterexample on $\N^{\N}$ with counting measure, the sequence
+$a=(m_n)_n$ satisfies $f_{n,m_n}(a)=1$ for every $n$, and the point $a$
+has measure~$1$: no choice of the $m_n$ works.
+
+\taohint{1.5.8}{Convergence in measure means: every subsequence has an
+almost uniformly convergent subsequence.}{one direction is 1.5.6. For the
+other, if $\mu(\{|f_{n_j}-f|\ge\eps\})\ge\delta$ along a subsequence, no
+further subsequence converges in measure, hence none converges almost
+uniformly (1.5.2(vii)). This is
+Exercise~\bookref{convergence:exr:subsequence} of the book.}
+
+\taohint{1.5.9}{For dominated sequences, $L^1$ convergence and convergence
+in measure are equivalent.}{if $\|f_{n_j}-f\|_{L^1}\ge\eta$ along a
+subsequence, take a further subsequence converging almost everywhere
+(1.5.6); its limit $f$ is dominated by the same $g$, and dominated
+convergence gives a contradiction. This is
+Exercise~\bookref{convergence:exr:dct-measure} of the book.}
+
+\taohint{1.5.10}{One integrable function, and dominated sequences, are
+uniformly integrable; uniformly integrable but not dominated.}{(i)
+$|f|\ind_{\{|f|\ge M\}}$ and $|f|\ind_{\{|f|\le\delta\}}$ tend to $0$ almost
+everywhere and are dominated by $|f|$. (ii) $\int_{|f_n|\ge M}|f_n|\le
+\int_{g\ge M}g$ and $|f_n|\ind_{\{|f_n|\le\delta\}}\le\min(g,\delta)$.
+(iii) on $[0,1]$, $f_n=\frac{2^n}n\ind_{(2^{-n},2^{1-n}]}$: the supports are
+disjoint, so a dominating $g$ would have $\int g\ge\sum_n\frac1n=\infty$
+(Exercise~\bookref{convergence:exr:ui-not-dominated} of the book).}
+
+\taohint{1.5.11}{On a finite measure space only the vertical condition
+matters.}{$\int|f_n|\le M\mu(X)+\int_{|f_n|\ge M}|f_n|$ and
+$\int_{|f_n|\le\delta}|f_n|\le\delta\mu(X)$.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.5.12}{A uniform $L^p$ bound gives uniform
+integrability}
+Let $\mu(X)<\infty$, $1<p<\infty$, and $\sup_n\int|f_n|^p\,d\mu=C<\infty$.
+Show that $(f_n)$ is uniformly integrable.
+\end{taoexercise}
+\solutionhead
+Since $|f_n|\le1+|f_n|^p$, $\int|f_n|\le\mu(X)+C$: the $L^1$ norms are
+bounded. On $\{|f_n|\ge M\}$ we have $|f_n|\le|f_n|^p/M^{p-1}$, so
+\[
+  \sup_n\int_{\{|f_n|\ge M\}}|f_n|\,d\mu\le\frac{C}{M^{p-1}}\to0 .
+\]
+Finally $\int_{\{|f_n|\le\delta\}}|f_n|\le\delta\mu(X)\to0$ as $\delta\to0$.
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.5.13}{Uniform absolute continuity}
+If $(f_n)$ is uniformly integrable, show that for every $\eps>0$ there is
+$\delta>0$ with $\int_E|f_n|\le\eps$ for all $n$ and all $E$ with
+$\mu(E)\le\delta$.
+\end{taoexercise}
+\solutionhead
+Choose $M$ with $\sup_n\int_{\{|f_n|\ge M\}}|f_n|\le\eps/2$ and let
+$\delta=\eps/(2M)$. If $\mu(E)\le\delta$, then
+\[
+  \int_E|f_n|\le\int_{\{|f_n|\ge M\}}|f_n|+\int_{E\cap\{|f_n|<M\}}|f_n|
+  \le\frac\eps2+M\mu(E)\le\eps .
+\]
+Only the condition on vertical escape was used.
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.5.14}{A partial converse}
+On a probability space, let $\sup_n\|f_n\|_{L^1}=A<\infty$, and suppose
+that the conclusion of Exercise~1.5.13 holds. Show that $(f_n)$ is
+uniformly integrable.
+\end{taoexercise}
+\solutionhead
+The $L^1$ bound is assumed. Given $\eps>0$, take $\delta$ from the
+hypothesis. By Markov's inequality, $\mu(\{|f_n|\ge M\})\le A/M\le\delta$
+for all $n$ once $M\ge A/\delta$, and then $\int_{\{|f_n|\ge M\}}|f_n|\le
+\eps$ for all $n$. Finally $\int_{\{|f_n|\le\delta'\}}|f_n|\le\delta'
+\mu(X)=\delta'$. (On an infinite measure space this last step fails, and
+so does the claim: think of $\frac1n\ind_{[0,n]}$.)
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.5.15}{Uniformly integrable, convergent almost
+everywhere, but not in measure}
+Give a uniformly integrable sequence converging to $0$ almost everywhere
+but not almost uniformly, in measure, or in $L^1$.
+\end{taoexercise}
+\solutionhead
+On $\R$, $f_n=\ind_{[n,n+1]}$. It is uniformly integrable: $\int|f_n|=1$;
+$\{|f_n|\ge M\}=\varnothing$ for $M>1$; and $\int_{\{|f_n|\le\delta\}}|f_n|
+=0$ for $\delta<1$. It converges to $0$ everywhere. But
+$m(\{|f_n|\ge\frac12\})=1$ and $\int|f_n|=1$ for all $n$, so it does not
+converge in measure or in $L^1$, and not almost uniformly either
+(almost uniform convergence implies convergence in measure).
+
+\taohint{1.5.16}{Monotone convergence as $L^1$ convergence.}{with
+$f=\sup_nf_n$, $\int f=\sup_n\int f_n<\infty$ by Theorem~1.4.43, so $f$ is
+finite almost everywhere and $\int|f-f_n|=\int f-\int f_n\to0$, a
+difference of finite numbers.}
+
+\taohint{1.5.17}{With bounded mass, $L^1$ convergence is equivalent to
+convergence of the integrals.}{Fatou makes $f$ integrable. Then use
+Exercise~1.4.47, or directly $\int|f-f_n|=\int f_n-\int
+f+2\int(f-\min(f,f_n))$, where the last term tends to $0$ by dominated
+convergence. This is Scheff\'e's lemma,
+Proposition~\bookref{convergence:prop:scheffe} of the book.}
+
+\taohint{1.5.18}{For dominated sequences, almost everywhere and almost
+uniform convergence agree.}{let $|f_n|,|f|\le g$ almost everywhere. For
+each $k$ the set $A_k=\{g\ge\frac1k\}$ has finite measure (Markov); Egorov
+on $A_k$ gives $B_k\subset A_k$ with $\mu(B_k)\le\eps2^{-k}$ off which
+$f_n\to f$ uniformly on $A_k$. Off $\bigcup_kB_k$ and a null set,
+$|f_n-f|\le\frac2k$ outside $A_k$, so $\sup|f_n-f|\le\frac2k$ for $n$
+large.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.5.19}{Convergence in distribution}
+On a probability space, $f_n\to f$ in distribution if
+$F_n(\lambda)=\mu(\{f_n\le\lambda\})$ tends to
+$F(\lambda)=\mu(\{f\le\lambda\})$ at every $\lambda$ where $F$ is
+continuous. (i) Show that each of the seven modes implies convergence in
+distribution. (ii) Give a sequence converging in distribution but in none
+of the seven modes. (iii) Show that convergence in distribution is not
+additive. (iv) Show that a sequence can converge in distribution to two
+limits that differ almost everywhere.
+\end{taoexercise}
+\solutionhead
+(i) On a probability space each mode implies convergence in measure:
+uniform $\Rightarrow L^\infty\Rightarrow$ almost uniform, pointwise
+$\Rightarrow$ almost everywhere $\Rightarrow$ almost uniform (Egorov),
+almost uniform $\Rightarrow$ in measure, and $L^1\Rightarrow$ in measure
+(Exercise~1.5.2). So let $f_n\to f$ in measure, $\lambda$ a continuity point
+of $F$, and $\eps>0$. If $f_n\le\lambda$ and $f>\lambda+\eps$, then
+$|f_n-f|>\eps$; if $f\le\lambda-\eps$ and $f_n>\lambda$, then
+$|f_n-f|>\eps$. Hence, with $p_n=\mu(\{|f_n-f|\ge\eps\})\to0$,
+\[
+  F(\lambda-\eps)-p_n\le F_n(\lambda)\le F(\lambda+\eps)+p_n .
+\]
+So $F(\lambda-\eps)\le\liminf_nF_n(\lambda)\le\limsup_nF_n(\lambda)\le
+F(\lambda+\eps)$, and letting $\eps\to0$ gives $F_n(\lambda)\to F(\lambda)$
+by continuity of $F$ at~$\lambda$.
+
+For (ii)--(iv) take $[0,1]$ with Lebesgue measure, $u=\ind_{[0,1/2]}$ and
+$v=\ind_{(1/2,1]}$. Both have the distribution function $F=0$ on
+$(-\infty,0)$, $\frac12$ on $[0,1)$, $1$ on $[1,\infty)$.
+
+(ii) $f_n=v$ for all $n$ converges in distribution to $f=u$, but
+$|f_n-f|=1$ everywhere, so in none of the seven modes.
+
+(iii) $f_n=u\to u$ and $g_n=v\to u$ in distribution, but $f_n+g_n=1$,
+whose distribution function equals $1$ at $\lambda=\frac32$, while
+$u+u=2\ind_{[0,1/2]}$ has distribution function $\frac12$ there, a point
+of continuity.
+
+(iv) The constant sequence $f_n=u$ converges in distribution to $u$ and to
+$v$, and $u\ne v$ everywhere.
