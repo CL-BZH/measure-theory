@@ -1,21 +1,508 @@
-% Chapter 15: Conditional Expectation -- not written yet
+% Chapter 15: Conditional Expectation
 \chapter{Conditional Expectation}
 \label{ch:conditional-expectation}
 \chaptersubtitle{Best predictions given partial information}
 
-\begin{chapterplan}
+\begin{chapterintro}
+If we know which event of a partition occurred, the natural prediction of
+a random variable $X$ is its average over that event. Conditional
+expectation generalizes this to any $\sigma$-algebra $\mathcal G$ of
+``information'': $\E[X\mid\mathcal G]$ is a random variable that uses only
+the information in $\mathcal G$ and has the same averages as $X$ over every
+event of $\mathcal G$. For partitions it is the elementary formula. In
+general it is a theorem that it exists, and we give the two classical
+proofs: as an orthogonal projection in $L^2$, which shows that it is the
+best prediction in mean square, and as a Radon--Nikodym derivative, which
+works for every integrable $X$. The rules for computing with it (the tower
+rule, taking out what is known, independence, Jensen's inequality) are
+what make it usable, and conditioning on a random variable $Y$ gives a
+function of $Y$, computable from a joint density. Conditional expectation
+is the basic object of the martingales of \cref{ch:martingales}.
+
+You will learn:
 \begin{itemize}
-  \item conditioning on an event and on a partition
-  \item conditional expectation as an orthogonal projection in $L^2$
-  \item conditional expectation via the Radon--Nikodym theorem
-  \item properties: tower rule, taking out what is known, Jensen
+  \item conditioning on an event and on a partition;
+  \item the definition of $\E[X\mid\mathcal G]$, its existence and
+        uniqueness, as a projection and as a density;
+  \item the rules: linearity, positivity, tower, taking out what is known,
+        independence, monotone convergence, Jensen;
+  \item $\E[X\mid Y]=h(Y)$, conditional densities, and the Gaussian
+        example.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:signed-rn} (Radon--Nikodym), \cref{ch:lp}
+(orthogonal projection), \cref{ch:probability-spaces,ch:expectation}.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Conditioning on a partition}
+\label{conditional-expectation:sec:partition}
+% =====================================================================
+
+Let $(\Omega,\mathcal F,\Prob)$ be a probability space and $X$ an integrable
+random variable. For an event $A$ with $\Prob(A)>0$, the \emph{conditional
+probability} of $B$ given $A$ is $\Prob(B\mid A)=\Prob(B\cap A)/\Prob(A)$,
+and the \emph{conditional expectation} of $X$ given $A$ is
+\[
+  \E[X\mid A]=\frac{\E[X\ind_A]}{\Prob(A)},
+\]
+the average of $X$ over $A$: the expectation of $X$ under the probability
+$\Prob(\cdot\mid A)$.
+
+Now let $A_1,A_2,\ldots$ be a finite or countable partition of $\Omega$
+into events of positive probability, and $\mathcal G$ the $\sigma$-algebra
+it generates: the unions of some of the $A_i$. If we learn which $A_i$
+occurred, our prediction of $X$ is
+\begin{equation}
+\label{conditional-expectation:eq:partition}
+  \E[X\mid\mathcal G]=\sum_i\E[X\mid A_i]\,\ind_{A_i},
+\end{equation}
+the random variable equal to the average of $X$ over $A_i$ on $A_i$. It
+has two properties that characterize it: it is $\mathcal G$-measurable
+(constant on each $A_i$), and for every $G\in\mathcal G$,
+\[
+  \E\bigl[\E[X\mid\mathcal G]\,\ind_G\bigr]=\E[X\ind_G],
+\]
+because for $G=A_i$ both sides are $\E[X\ind_{A_i}]$, and a general $G$ is
+a disjoint union of $A_i$'s (dominated convergence for the infinite
+sum). Conversely, a $\mathcal G$-measurable $Y$ is constant on each $A_i$,
+equal to $c_i$ say, and $\E[Y\ind_{A_i}]=\E[X\ind_{A_i}]$ forces
+$c_i=\E[X\mid A_i]$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=7cm,y=3.2cm]
+  \draw[->] (-0.02,0) -- (1.06,0) node[right] {$\omega$};
+  \draw[->] (0,-0.03) -- (0,1.08);
+  \draw[thick,black!70,domain=0:1,samples=60] plot (\x,{\x*\x});
+  \node[black!70,left] at (0.93,0.93) {$X(\omega)=\omega^2$};
+  % coarse partition: halves
+  \draw[bookpitfall,very thick] (0,0.0833) -- (0.5,0.0833);
+  \draw[bookpitfall,very thick] (0.5,0.5833) -- (1,0.5833);
+  % fine partition: quarters
+  \draw[bookaccent,very thick,dashed] (0,0.0208) -- (0.25,0.0208);
+  \draw[bookaccent,very thick,dashed] (0.25,0.1458) -- (0.5,0.1458);
+  \draw[bookaccent,very thick,dashed] (0.5,0.3958) -- (0.75,0.3958);
+  \draw[bookaccent,very thick,dashed] (0.75,0.7708) -- (1,0.7708);
+  \foreach \x in {0.25,0.5,0.75,1} {
+    \draw (\x,0.015) -- (\x,-0.015) node[below,font=\scriptsize] {$\x$};
+  }
+  \draw (0.012,1) -- (-0.012,1) node[left,font=\scriptsize] {$1$};
+  \node[bookpitfall,font=\small,right] at (1.01,0.5833)
+    {$\E[X\mid\mathcal G_1]$};
+  \node[bookaccent,font=\small,right] at (1.01,0.7708)
+    {$\E[X\mid\mathcal G_2]$};
+\end{tikzpicture}
+\caption{On $\Omega=[0,1)$ with Lebesgue measure, $X(\omega)=\omega^2$.
+$\mathcal G_2$ is generated by the four quarters, $\mathcal G_1$ by the two
+halves. $\E[X\mid\mathcal G_2]$ (dashed blue) is the average of $X$ on each
+quarter: $\frac1{48},\frac7{48},\frac{19}{48},\frac{37}{48}$.
+$\E[X\mid\mathcal G_1]$ (red) is the average on each half: $\frac1{12}$ and
+$\frac7{12}$, which is also the average of $\E[X\mid\mathcal G_2]$ on each
+half: this is the tower rule.}
+\label{conditional-expectation:fig:partition}
+\end{figure}
+
+% =====================================================================
+\section{Definition and existence}
+\label{conditional-expectation:sec:definition}
+% =====================================================================
+
+For a general sub-$\sigma$-algebra $\mathcal G\subset\mathcal F$ there may
+be no partition (think of $\mathcal G=\sigma(Y)$ for a continuous $Y$,
+where every event $\{Y=y\}$ has probability $0$), but the two properties
+still make sense.
+
+\begin{definition}[Conditional expectation]
+\label{conditional-expectation:def:ce}
+Let $X$ be integrable and $\mathcal G\subset\mathcal F$ a
+$\sigma$-algebra. A \emph{conditional expectation} of $X$ given
+$\mathcal G$ is a random variable $Y$ such that
+\begin{enumerate}[label=(\roman*)]
+  \item $Y$ is $\mathcal G$-measurable and integrable, and
+  \item $\E[Y\ind_G]=\E[X\ind_G]$ for every $G\in\mathcal G$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Existence and uniqueness]
+\label{conditional-expectation:thm:existence}
+A conditional expectation of an integrable $X$ given $\mathcal G$ exists,
+and two of them are equal almost surely. We write $\E[X\mid\mathcal G]$
+for any of them.
+\end{theorem}
+
+\begin{proof}
+\emph{Uniqueness.} If $Y,Y'$ both satisfy (i) and (ii), the event
+$G=\{Y>Y'\}$ is in $\mathcal G$, and $\E[(Y-Y')\ind_G]=\E[X\ind_G]-
+\E[X\ind_G]=0$ with $(Y-Y')\ind_G\ge0$, so $(Y-Y')\ind_G=0$ a.s., that is
+$\Prob(Y>Y')=0$. Symmetrically $\Prob(Y'>Y)=0$.
+
+\emph{Existence.} On the measurable space $(\Omega,\mathcal G)$, consider
+the restriction $\Prob|_{\mathcal G}$ of $\Prob$ and
+$\nu(G)=\E[X\ind_G]$ for $G\in\mathcal G$. By dominated convergence $\nu$
+is countably additive, so it is a signed measure, and $\nu\ll
+\Prob|_{\mathcal G}$ because $\E[X\ind_G]=0$ when $\Prob(G)=0$. By the
+Radon--Nikodym theorem (\cref{signed-rn:cor:rn}) on $(\Omega,\mathcal G)$,
+there is a $\mathcal G$-measurable, $\Prob|_{\mathcal G}$-integrable $Y$
+with $\nu(G)=\int_GY\,d\Prob$ for $G\in\mathcal G$. This is (ii), and
+(i) holds by construction.
+\end{proof}
+
+The subtle point is that $Y$ must be measurable for the smaller
+$\sigma$-algebra $\mathcal G$: $X$ itself satisfies (ii) but usually not
+(i). The Radon--Nikodym theorem is applied on $\mathcal G$, not on
+$\mathcal F$, and that is what produces a $\mathcal G$-measurable density.
+
+For square-integrable $X$ there is a second, geometric construction. Let
+$L^2(\mathcal G)$ be the set of elements of $L^2=L^2(\Omega,\mathcal F,
+\Prob)$ that have a $\mathcal G$-measurable representative. It is a
+subspace, complete by the Riesz--Fischer theorem applied to
+$(\Omega,\mathcal G,\Prob|_{\mathcal G})$, hence closed in $L^2$.
+
+\begin{theorem}[Conditional expectation as a projection]
+\label{conditional-expectation:thm:projection}
+For $X\in L^2$, $\E[X\mid\mathcal G]$ is the orthogonal projection of $X$
+onto $L^2(\mathcal G)$. In particular it is the best prediction of $X$ in
+mean square among $\mathcal G$-measurable random variables:
+\[
+  \E\bigl[(X-\E[X\mid\mathcal G])^2\bigr]\le\E[(X-Z)^2]
+  \qquad\text{for every }\mathcal G\text{-measurable }Z\in L^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $Y=PX$ be the projection (\cref{lp:thm:projection}). It is
+$\mathcal G$-measurable (choose that representative) and in $L^2\subset
+L^1$. For $G\in\mathcal G$, $\ind_G\in L^2(\mathcal G)$, and $X-Y\perp
+L^2(\mathcal G)$ gives $\E[(X-Y)\ind_G]=0$: this is (ii). So $Y$ is a
+conditional expectation. The inequality is the minimizing property of the
+projection.
+\end{proof}
+
+\begin{intuition}
+Two views of the same object. As a projection: $\E[X\mid\mathcal G]$ is
+the point of the subspace of ``$\mathcal G$-observable'' variables closest
+to $X$, and the error $X-\E[X\mid\mathcal G]$ is orthogonal to everything
+observable; this is \cref{lp:ex:constants} with the constants replaced by
+all $\mathcal G$-measurable variables. As a density: it is the derivative,
+on $\mathcal G$, of the signed measure $G\mapsto\E[X\ind_G]$ with respect
+to $\Prob$, the ``average of $X$ per unit of probability'' on the events
+we can observe. The partition formula
+\eqref{conditional-expectation:eq:partition} is the special case where
+the observable events are the unions of the $A_i$.
+\end{intuition}
+
+% =====================================================================
+\section{Properties}
+\label{conditional-expectation:sec:properties}
+% =====================================================================
+
+All identities between conditional expectations hold almost surely.
+
+\begin{theorem}[Rules for conditional expectation]
+\label{conditional-expectation:thm:rules}
+Let $X,X'$ be integrable, $a,b\in\R$, and $\mathcal H\subset\mathcal G$
+sub-$\sigma$-algebras of $\mathcal F$.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Linearity:} $\E[aX+bX'\mid\mathcal G]=a\E[X\mid\mathcal G]
+        +b\E[X'\mid\mathcal G]$.
+  \item \emph{Positivity:} if $X\ge0$, then $\E[X\mid\mathcal G]\ge0$;
+        hence $X\le X'$ implies $\E[X\mid\mathcal G]\le
+        \E[X'\mid\mathcal G]$, and
+        $|\E[X\mid\mathcal G]|\le\E[|X|\mid\mathcal G]$.
+  \item \emph{Expectation:} $\E\bigl[\E[X\mid\mathcal G]\bigr]=\E[X]$.
+  \item \emph{Known variables:} if $X$ is $\mathcal G$-measurable,
+        $\E[X\mid\mathcal G]=X$.
+  \item \emph{Taking out what is known:} if $Z$ is $\mathcal G$-measurable
+        and $ZX$ is integrable, then $\E[ZX\mid\mathcal G]=
+        Z\,\E[X\mid\mathcal G]$.
+  \item \emph{Tower rule:} $\E\bigl[\E[X\mid\mathcal G]\bigm|\mathcal H
+        \bigr]=\E[X\mid\mathcal H]=\E\bigl[\E[X\mid\mathcal H]\bigm|
+        \mathcal G\bigr]$.
+  \item \emph{Independence:} if $\sigma(X)$ and $\mathcal G$ are
+        independent, $\E[X\mid\mathcal G]=\E[X]$.
+  \item \emph{Monotone convergence:} if $0\le X_n\uparrow X$ with $X$
+        integrable, then $\E[X_n\mid\mathcal G]\uparrow\E[X\mid\mathcal G]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In each case we check that the proposed right side satisfies (i) and
+(ii) of the definition, and conclude by uniqueness.
+
+(i) The right side is $\mathcal G$-measurable, and (ii) follows by
+linearity of $\E$.
+
+(ii) Let $Y=\E[X\mid\mathcal G]$ and $G=\{Y<0\}\in\mathcal G$. Then
+$\E[Y\ind_G]=\E[X\ind_G]\ge0$ while $Y\ind_G\le0$, so $Y\ind_G=0$ a.s.,
+that is $\Prob(Y<0)=0$. The second statement follows with (i) applied to
+$X'-X$, and the third from $-|X|\le X\le|X|$.
+
+(iii) Take $G=\Omega$ in (ii) of the definition.
+
+(iv) $X$ itself satisfies (i) and (ii).
+
+(v) Let $Y=\E[X\mid\mathcal G]$. First let $X\ge0$ and $Z\ge0$. For
+$Z=\ind_A$ with $A\in\mathcal G$ and $G\in\mathcal G$,
+$\E[\ind_AY\ind_G]=\E[Y\ind_{A\cap G}]=\E[X\ind_{A\cap G}]=
+\E[\ind_AX\ind_G]$. By linearity this holds for simple
+$\mathcal G$-measurable $Z\ge0$, and for general $Z\ge0$ by monotone
+convergence on both sides (take simple $0\le Z_n\uparrow Z$; note $Y\ge0$
+by (ii)). So $\E[ZY\ind_G]=\E[ZX\ind_G]$ for all $G\in\mathcal G$; with
+$G=\Omega$ this shows that $ZY$ is integrable when $ZX$ is, and $ZY$ is
+$\mathcal G$-measurable, so $ZY=\E[ZX\mid\mathcal G]$. For general $X$
+and $Z$, write $X=X^+-X^-$ and $Z=Z^+-Z^-$ and use linearity.
+
+(vi) Let $Y=\E[X\mid\mathcal G]$. For $H\in\mathcal H\subset\mathcal G$,
+$\E\bigl[\E[X\mid\mathcal H]\ind_H\bigr]=\E[X\ind_H]=\E[Y\ind_H]$, so
+$\E[X\mid\mathcal H]$ is a conditional expectation of $Y$ given
+$\mathcal H$. The second equality is (iv), since $\E[X\mid\mathcal H]$ is
+$\mathcal H$-, hence $\mathcal G$-measurable.
+
+(vii) The constant $\E[X]$ is $\mathcal G$-measurable, and for
+$G\in\mathcal G$, $X$ and $\ind_G$ are independent, so
+$\E[X\ind_G]=\E[X]\Prob(G)=\E\bigl[\E[X]\ind_G\bigr]$
+(\cref{expectation:thm:independent}).
+
+(viii) By (ii) the $Y_n=\E[X_n\mid\mathcal G]$ increase a.s.; let
+$Y=\limsup_nY_n$, which is $\mathcal G$-measurable and equals
+$\lim_nY_n$ a.s. For $G\in\mathcal G$, monotone convergence twice gives
+$\E[Y\ind_G]=\lim_n\E[Y_n\ind_G]=\lim_n\E[X_n\ind_G]=\E[X\ind_G]$, and
+$Y$ is integrable by $G=\Omega$. So $Y=\E[X\mid\mathcal G]$.
+\end{proof}
+
+\begin{keyidea}[Reading the rules]
+The tower rule says that the coarser prediction does not gain from first
+making the finer one: you can only lose information
+(\cref{conditional-expectation:fig:partition}). Taking out what is known
+says that, given $\mathcal G$, a $\mathcal G$-measurable factor behaves
+like a constant. Independence says that information unrelated to $X$
+does not change its prediction. With these three rules most conditional
+expectations are computed without any integral.
+\end{keyidea}
+
+\begin{lemma}[Convex functions]
+\label{conditional-expectation:lem:convex}
+A convex $\varphi\colon\R\to\R$ is continuous, and there are countably
+many affine functions $\ell_n(x)=a_nx+b_n$ with
+$\varphi=\sup_n\ell_n$.
+\end{lemma}
+
+\begin{proof}
+By the proof of \cref{expectation:lem:support}, chord slopes increase in
+both end points. On $[a,b]$ every chord slope lies between $s(a-1,a)$ and
+$s(b,b+1)$, so $\varphi$ is Lipschitz on $[a,b]$, hence continuous. For
+each rational $q$ let $\ell_q(x)=\varphi(q)+c_q(x-q)$ be a supporting line
+(\cref{expectation:lem:support}), with $c_q\in[s(q-1,q),s(q,q+1)]$. Then
+$\ell_q\le\varphi$. Given $x$, take rationals $q\to x$; the slopes $c_q$
+stay bounded, so $\ell_q(x)=\varphi(q)+c_q(x-q)\to\varphi(x)$ by
+continuity. Hence $\sup_q\ell_q(x)=\varphi(x)$.
+\end{proof}
+
+\begin{theorem}[Conditional Jensen inequality]
+\label{conditional-expectation:thm:jensen}
+Let $\varphi\colon\R\to\R$ be convex, and $X$ and $\varphi(X)$ integrable.
+Then $\varphi\bigl(\E[X\mid\mathcal G]\bigr)\le\E[\varphi(X)\mid\mathcal G]$
+almost surely. In particular, for $p\ge1$ and $X\in L^p$,
+$\|\E[X\mid\mathcal G]\|_p\le\|X\|_p$.
+\end{theorem}
+
+\begin{proof}
+For each affine $\ell_n\le\varphi$ of \cref{conditional-expectation:lem:convex},
+linearity and positivity give
+$\E[\varphi(X)\mid\mathcal G]\ge\E[\ell_n(X)\mid\mathcal G]=
+\ell_n(\E[X\mid\mathcal G])$ outside a null set $N_n$. Outside the null
+set $\bigcup_nN_n$, take the supremum over $n$. For the second statement
+apply this to $\varphi(x)=|x|^p$ and take expectations:
+$\E\bigl[|\E[X\mid\mathcal G]|^p\bigr]\le\E\bigl[\E[|X|^p\mid\mathcal G]
+\bigr]=\E[|X|^p]$.
+\end{proof}
+
+% =====================================================================
+\section{Conditioning on a random variable}
+\label{conditional-expectation:sec:variable}
+% =====================================================================
+
+For random variables $X,Y$ with $X$ integrable, we write
+$\E[X\mid Y]=\E[X\mid\sigma(Y)]$, and $\Prob(A\mid\mathcal G)=
+\E[\ind_A\mid\mathcal G]$ for an event $A$. The next lemma says that
+$\E[X\mid Y]$ is a function of $Y$.
+
+\begin{lemma}[Doob--Dynkin]
+\label{conditional-expectation:lem:doob-dynkin}
+Let $Y$ be a random variable (or random vector in $\R^n$) and $Z$ a
+$\sigma(Y)$-measurable real random variable. There is a Borel $h$ with
+$Z=h(Y)$.
+\end{lemma}
+
+\begin{proof}
+If $Z=\ind_A$ with $A\in\sigma(Y)$, then $A=\{Y\in B\}$ for a Borel $B$,
+and $h=\ind_B$ works. By linearity the lemma holds for simple $Z$. In
+general take simple $\sigma(Y)$-measurable $Z_n\to Z$ pointwise
+(\cref{measurable-functions:thm:approximation}, applied to $Z^\pm$), with
+$Z_n=h_n(Y)$. Let $h=\limsup_nh_n$ where this is finite, and $h=0$
+elsewhere; $h$ is Borel. At $y=Y(\omega)$, $h_n(y)=Z_n(\omega)\to
+Z(\omega)$, so $h(Y(\omega))=Z(\omega)$.
+\end{proof}
+
+So $\E[X\mid Y]=h(Y)$ for a Borel $h$, unique $\Prob_Y$-almost
+everywhere, and one writes $\E[X\mid Y=y]=h(y)$. This is meaningful even
+when $\Prob(Y=y)=0$ for every $y$, as a function defined up to a
+$\Prob_Y$-null set.
+
+\begin{proposition}[Conditional densities]
+\label{conditional-expectation:prop:density}
+Let $(X,Y)$ have a joint density $r$, let $q(y)=\int r(x,y)\,dx$ be the
+density of $Y$, and let $g$ be Borel with $g(X)$ integrable. Then
+$\E[g(X)\mid Y]=h(Y)$, where
+\[
+  h(y)=\frac{\int g(x)r(x,y)\,dx}{q(y)}\quad\text{if }q(y)>0,
+  \qquad h(y)=0\text{ otherwise}.
+\]
+That is, given $Y=y$, $X$ has the \emph{conditional density}
+$r(x\mid y)=r(x,y)/q(y)$.
+\end{proposition}
+
+\begin{proof}
+$h$ is Borel (Fubini--Tonelli: the integral of a measurable function of
+$(x,y)$ in $x$ is measurable in $y$), and $h(Y)$ is integrable by the
+computation below with $|g|$. Every $G\in\sigma(Y)$ is $\{Y\in B\}$, and
+by the transfer formula and Fubini
+\[
+  \E[g(X)\ind_B(Y)]=\int_B\Bigl(\int g(x)r(x,y)\,dx\Bigr)dy
+  =\int_Bh(y)q(y)\,dy=\E[h(Y)\ind_B(Y)],
+\]
+using that $\int g(x)r(x,y)\,dx=0$ for almost every $y$ with $q(y)=0$
+(there $r(\cdot,y)=0$ a.e.).
+\end{proof}
+
+\begin{example}[Correlated Gaussians]
+\label{conditional-expectation:ex:gaussian}
+Let $Y,W$ be independent standard normal, $\rho\in[-1,1]$, and
+$X=\rho Y+\sqrt{1-\rho^2}\,W$. Then $X$ is standard normal
+(\cref{expectation:ex:normal-sum}), $\operatorname{Cov}(X,Y)=\rho$, and
+without any integral,
+\[
+  \E[X\mid Y]=\rho Y+\sqrt{1-\rho^2}\,\E[W\mid Y]=\rho Y+\sqrt{1-\rho^2}
+  \,\E[W]=\rho Y,
+\]
+by linearity, (iv) and (vii). The best prediction of $X$ from $Y$ is
+linear here, with slope the correlation; this is special to the Gaussian
+case. The prediction error $X-\rho Y=\sqrt{1-\rho^2}\,W$ is independent of
+$Y$, with variance $1-\rho^2$ (\cref{conditional-expectation:exr:gaussian}).
+\end{example}
+
+\begin{pitfall}[Conditioning on a null event]
+Since $\E[X\mid Y]$ is only defined up to null sets, $\E[X\mid Y=y]$ for
+a single $y$ is not well defined without further structure, such as the
+continuous conditional density above. Different ways of approaching a
+null event can give different answers (the Borel--Kolmogorov paradox):
+conditioning a uniform point on the sphere to lie on a great circle gives
+a uniform distribution on it or not, depending on which family of
+$\sigma$-algebras the great circle is seen as an event of.
+\end{pitfall}
+
+\begin{mlthread}[Regression functions and Rao--Blackwell]
+With squared loss, the best possible predictor of a target $Y$ from
+features $X$ is the \emph{regression function} $\E[Y\mid X]=h(X)$
+(\cref{conditional-expectation:thm:projection} with the roles of the
+letters exchanged), and any learned model is an approximation of $h$; the
+irreducible error is $\E[(Y-h(X))^2]$. In Bayesian inference, the
+posterior mean $\E[\theta\mid\text{data}]$ is the estimator of $\theta$
+with the smallest mean squared error, averaged over the prior. The
+\emph{Rao--Blackwell} principle: replacing an estimator $T$ by
+$\E[T\mid S]$ for a statistic $S$ keeps its mean and does not increase
+its variance
+(\cref{conditional-expectation:exr:variance}); \emph{Rao--Blackwellized}
+Monte Carlo and gradient estimators integrate out part of the randomness
+analytically for exactly this reason.
+\end{mlthread}
 
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-Axler & 12 (conditional probability only) \\
-Tao & not covered \\
-Capi\'nski \& Kopp & 5.4.3, 6.5.3, 7.4.1
-\end{tabular}
+\textbf{Axler.} Chapter~12 treats conditional probability given an event
+and Bayes' theorem (12.23--12.25); conditional expectation given a
+$\sigma$-algebra is not treated.
+
+\textbf{Tao.} Not covered.
+
+\textbf{Capi\'nski \& Kopp.} Conditional expectation appears three times:
+Section~5.4.3 constructs it first for $L^2$ variables by orthogonal
+projection (Definition~5.10); Section~6.5.3 treats conditional densities;
+Section~7.4.1 constructs it in $L^1$ with the Radon--Nikodym theorem and
+proves the rules (Proposition~7.28: expectation, known variables,
+independence, linearity; Theorem~7.29: positivity, monotone convergence,
+taking out what is known, the tower rule, and the conditional Jensen
+inequality).
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item On a partition, $\E[X\mid\mathcal G]$ is the average of $X$ on
+        each cell.
+  \item In general: the a.s.\ unique $\mathcal G$-measurable integrable
+        $Y$ with $\E[Y\ind_G]=\E[X\ind_G]$ for $G\in\mathcal G$; it exists
+        by Radon--Nikodym on $\mathcal G$.
+  \item For $X\in L^2$ it is the orthogonal projection onto
+        $L^2(\mathcal G)$, the best $\mathcal G$-measurable prediction in
+        mean square.
+  \item Rules: linearity, positivity, $\E\E[X\mid\mathcal G]=\E X$,
+        known variables, taking out what is known, tower, independence,
+        monotone convergence, conditional Jensen, and
+        $\|\E[X\mid\mathcal G]\|_p\le\|X\|_p$.
+  \item $\E[X\mid Y]=h(Y)$ (Doob--Dynkin); with a joint density,
+        $h(y)=\int g(x)r(x,y)\,dx/q(y)$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Total variance and Rao--Blackwell]
+\label{conditional-expectation:exr:variance}
+Let $X\in L^2$ and $\operatorname{Var}(X\mid\mathcal G)=
+\E[(X-\E[X\mid\mathcal G])^2\mid\mathcal G]$. Show that
+$\operatorname{Var}(X)=\E[\operatorname{Var}(X\mid\mathcal G)]+
+\operatorname{Var}(\E[X\mid\mathcal G])$. Deduce that
+$\operatorname{Var}(\E[X\mid\mathcal G])\le\operatorname{Var}(X)$.
+\end{exercise}
+
+\begin{exercise}[Bayes' formula]
+\label{conditional-expectation:exr:bayes}
+Let $A_1,\dots,A_n$ partition $\Omega$ into events of positive
+probability, and $B$ an event with $\Prob(B)>0$. Show that
+$\Prob(A_j\mid B)=\Prob(B\mid A_j)\Prob(A_j)/\sum_i\Prob(B\mid A_i)
+\Prob(A_i)$. A test for a condition with prevalence $1\%$ is positive with
+probability $0.95$ for those who have it and $0.05$ for those who do not.
+Compute the probability of having the condition given a positive test.
+\end{exercise}
+
+\begin{exercise}[Symmetry]
+\label{conditional-expectation:exr:symmetry}
+Let $X_1,\dots,X_n$ be integrable, independent and identically
+distributed, and $S=X_1+\dots+X_n$. Show that $\E[X_1\mid S]=S/n$.
+\hint{show that $\E[X_i\ind_{\{S\in B\}}]$ does not depend on $i$.}
+\end{exercise}
+
+\begin{exercise}[Dyadic averages]
+\label{conditional-expectation:exr:dyadic}
+On $[0,1)$ with Lebesgue measure, let $\mathcal G_n$ be generated by the
+intervals $[j2^{-n},(j+1)2^{-n})$, and let $f$ be integrable. Write
+$\E[f\mid\mathcal G_n]$ explicitly, and show that
+$\E[f\mid\mathcal G_n]\to f$ almost everywhere, using the Lebesgue
+differentiation theorem.
+\end{exercise}
+
+\begin{exercise}[Gaussian conditional variance]
+\label{conditional-expectation:exr:gaussian}
+In \cref{conditional-expectation:ex:gaussian}, show that
+$\operatorname{Cov}(X,Y)=\rho$ and $\E[X^2\mid Y]=\rho^2Y^2+1-\rho^2$, so
+that $\operatorname{Var}(X\mid\sigma(Y))=1-\rho^2$ does not depend on
+$Y$.
+\end{exercise}
+
+\begin{exercise}[Conditioning on one event]
+\label{conditional-expectation:exr:one-event}
+Let $A$ be an event with $0<\Prob(A)<1$ and $\mathcal G=\{\varnothing,A,
+A^c,\Omega\}$. Write $\E[X\mid\mathcal G]$, and check the tower rule
+$\E\bigl[\E[X\mid\mathcal G]\bigr]=\E[X]$ directly; this is the law of
+total expectation $\E X=\E[X\mid A]\Prob(A)+\E[X\mid A^c]\Prob(A^c)$.
+\end{exercise}
