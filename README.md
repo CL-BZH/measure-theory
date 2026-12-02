@@ -27,7 +27,8 @@ The repository holds two kinds of documents.
 
 **Status: first draft of the book complete.** All 17 chapters of the book
 and their solutions are drafted and await review. The guide to Capiński &
-Kopp covers Chapters 1–2; the guides to Axler and Tao are not started.
+Kopp covers all eight chapters; the guides to Axler and Tao are in
+progress.
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
