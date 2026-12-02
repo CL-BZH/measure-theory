@@ -753,7 +753,10 @@ $[0,\frac13]$, and then it is the image under $x\mapsto x/3$ of an interval
 $I$ removed at step $k$; or in $[\frac23,1]$, the image of such an $I$
 under $x\mapsto(x+2)/3$. In the first case
 $F_{n+1}(x)=\frac12F_n(3x)$ with $3x\in I$, constant for $n\ge k$ by the
-induction hypothesis; the second case is the same. Passing to the limit,
+induction hypothesis. In the second case
+$F_{n+1}(x)=\frac12+\frac12F_n(3x-2)$ with $3x-2\in I$, constant for
+$n\ge k$ for the same reason. So $F_m$ is constant on the interval for
+every $m\ge k+1$. Passing to the limit,
 $F$ is constant on every removed interval.
 \end{proof}
 
