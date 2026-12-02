@@ -1,20 +1,605 @@
-% Chapter 16: Martingales -- not written yet
+% Chapter 16: Martingales
 \chapter{Martingales}
 \label{ch:martingales}
 \chaptersubtitle{Fair games in discrete time}
 
-\begin{chapterplan}
+\begin{chapterintro}
+A martingale is the fortune of a player in a fair game: whatever has
+happened so far, the expected fortune after the next round equals the
+present fortune. Formally it is a sequence of random variables whose
+conditional expectation, given the past, is the present value. The
+definition looks modest, but it carries three strong theorems. You cannot
+beat a fair game by choosing your stakes or when to stop, as long as your
+resources are limited (optional stopping). The maximum of a martingale is
+controlled by its final value (Doob's inequalities). And a martingale that
+does not grow without bound converges almost surely (the martingale
+convergence theorem). With these we compute ruin probabilities, prove that
+a random series with independent signs converges, give new proofs of
+results of earlier chapters, and see the anytime-valid tests used in
+online experimentation.
+
+You will learn:
 \begin{itemize}
-  \item filtrations, adapted processes, martingales
-  \item stopping times; optional stopping
-  \item Doob's inequalities; martingale convergence
+  \item filtrations, adapted processes, martingales, sub- and
+        supermartingales, with the main examples;
+  \item martingale transforms, the Doob decomposition and stopping
+        times;
+  \item the optional stopping theorem and the gambler's ruin;
+  \item Doob's maximal and $L^p$ inequalities;
+  \item the upcrossing inequality and the martingale convergence theorems
+        (almost sure, $L^2$, uniformly integrable).
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:conditional-expectation} (conditional expectation
+and its rules) and uniform integrability (\cref{ch:convergence}).}
+\end{chapterintro}
+
+% =====================================================================
+\section{Filtrations and martingales}
+\label{martingales:sec:definitions}
+% =====================================================================
+
+Let $(\Omega,\mathcal F,\Prob)$ be a probability space.
+
+\begin{definition}[Filtration, martingale]
+\label{martingales:def:martingale}
+A \emph{filtration} is an increasing sequence of $\sigma$-algebras
+$\mathcal F_0\subset\mathcal F_1\subset\dots\subset\mathcal F$; $\mathcal F_n$
+is the information available at time $n$. A sequence of random variables
+$(X_n)_{n\ge0}$ is \emph{adapted} if each $X_n$ is $\mathcal F_n$-measurable.
+An adapted sequence of integrable random variables is a
+\begin{itemize}
+  \item \emph{martingale} if $\E[X_{n+1}\mid\mathcal F_n]=X_n$ for all $n$;
+  \item \emph{submartingale} if $\E[X_{n+1}\mid\mathcal F_n]\ge X_n$ for all
+        $n$;
+  \item \emph{supermartingale} if $\E[X_{n+1}\mid\mathcal F_n]\le X_n$ for
+        all $n$.
+\end{itemize}
+\end{definition}
+
+A submartingale tends to go up and a supermartingale to go down (a
+supermartingale is the fortune in a game unfavourable to the player);
+$X$ is a submartingale if and only if $-X$ is a supermartingale, and a
+martingale is both. Without mention of a filtration, one uses the
+\emph{natural filtration} $\mathcal F_n=\sigma(X_0,\dots,X_n)$. By the
+tower rule, $\E[X_m\mid\mathcal F_n]=X_n$ for all $m\ge n$ for a
+martingale (by induction on $m$), and taking expectations,
+$\E[X_n]=\E[X_0]$ for all $n$; for a submartingale $\E[X_m\mid\mathcal F_n]
+\ge X_n$ and $\E[X_n]$ increases.
+
+\begin{example}[Main examples]
+\label{martingales:ex:examples}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Sums.} Let $\xi_1,\xi_2,\ldots$ be independent and integrable
+        with $\E\xi_k=0$, $S_0=0$, $S_n=\xi_1+\dots+\xi_n$, and
+        $\mathcal F_n=\sigma(\xi_1,\dots,\xi_n)$. Then
+        $\E[S_{n+1}\mid\mathcal F_n]=S_n+\E[\xi_{n+1}\mid\mathcal F_n]=
+        S_n+\E[\xi_{n+1}]=S_n$ (known variables, independence): $S$ is a
+        martingale. With fair $\pm1$ steps it is the \emph{simple random
+        walk}.
+  \item \emph{Squares.} If moreover $\E\xi_k^2=\sigma^2<\infty$, then
+        $S_n^2-n\sigma^2$ is a martingale: $\E[S_{n+1}^2\mid\mathcal F_n]=
+        S_n^2+2S_n\E[\xi_{n+1}]+\E[\xi_{n+1}^2]=S_n^2+\sigma^2$.
+  \item \emph{Products.} If $\eta_k\ge0$ are independent with
+        $\E\eta_k=1$, then $M_n=\eta_1\cdots\eta_n$ is a martingale:
+        $\E[M_{n+1}\mid\mathcal F_n]=M_n\E[\eta_{n+1}]=M_n$ (taking out what
+        is known). Likelihood ratios are of this form
+        (\cref{martingales:exr:ville}).
+  \item \emph{Information about a fixed variable.} For integrable $X$ and
+        any filtration, $X_n=\E[X\mid\mathcal F_n]$ is a martingale, by the
+        tower rule: the successive best predictions of $X$ as information
+        accumulates (\emph{Doob's martingale}).
+  \item \emph{Convex functions.} If $X$ is a martingale and $\varphi$ is
+        convex with $\varphi(X_n)$ integrable, then $\varphi(X_n)$ is a
+        submartingale, by the conditional Jensen inequality:
+        $\E[\varphi(X_{n+1})\mid\mathcal F_n]\ge\varphi(\E[X_{n+1}\mid
+        \mathcal F_n])=\varphi(X_n)$. For instance $|X_n|$, $X_n^2$ and
+        $(X_n-a)^+$. If $X$ is only a submartingale, the same holds for
+        $\varphi$ convex and increasing.
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Strategies and stopping times}
+\label{martingales:sec:stopping}
+% =====================================================================
+
+A sequence $(H_n)_{n\ge1}$ is \emph{predictable} if each $H_n$ is
+$\mathcal F_{n-1}$-measurable: it is a stake decided before round $n$ is
+played. If $X_n-X_{n-1}$ is the gain per unit stake in round $n$, a player
+using the stakes $H$ has the fortune
+\[
+  (H\cdot X)_n=\sum_{k=1}^{n}H_k(X_k-X_{k-1}),\qquad(H\cdot X)_0=0,
+\]
+the \emph{martingale transform} of $X$ by $H$, a discrete stochastic
+integral.
+
+\begin{proposition}[You cannot beat a fair game]
+\label{martingales:prop:transform}
+Let $H$ be predictable and bounded. If $X$ is a martingale, so is
+$H\cdot X$. If $X$ is a submartingale (supermartingale) and $H\ge0$, so is
+$H\cdot X$.
+\end{proposition}
+
+\begin{proof}
+$(H\cdot X)_n$ is adapted and integrable ($|H_k|\le C$). Taking out the
+known factor $H_{n+1}$,
+$\E[(H\cdot X)_{n+1}-(H\cdot X)_n\mid\mathcal F_n]=
+H_{n+1}\bigl(\E[X_{n+1}\mid\mathcal F_n]-X_n\bigr)$, which is $0$ for a
+martingale, and $\ge0$ ($\le0$) for a submartingale (supermartingale)
+when $H_{n+1}\ge0$.
+\end{proof}
+
+\begin{proposition}[Doob decomposition]
+\label{martingales:prop:doob-decomposition}
+Every adapted integrable $X$ can be written uniquely as $X_n=X_0+M_n+A_n$
+with $M$ a martingale, $A$ predictable and $M_0=A_0=0$. $X$ is a
+submartingale if and only if $A$ is increasing.
+\end{proposition}
+
+\begin{proof}
+Necessarily $A_n-A_{n-1}=\E[X_n-X_{n-1}\mid\mathcal F_{n-1}]$, since the
+martingale part has conditional increments $0$; so define
+$A_n=\sum_{k\le n}\E[X_k-X_{k-1}\mid\mathcal F_{k-1}]$, which is
+predictable, and $M_n=X_n-X_0-A_n$, whose increments
+$X_n-X_{n-1}-\E[X_n-X_{n-1}\mid\mathcal F_{n-1}]$ have conditional
+expectation $0$. The increments of $A$ are $\ge0$ exactly when $X$ is a
+submartingale.
+\end{proof}
+
+For the random walk of \cref{martingales:ex:examples}(a), the Doob
+decomposition of $S_n^2$ is $S_n^2=(S_n^2-n\sigma^2)+n\sigma^2$.
+
+\begin{definition}[Stopping time]
+\label{martingales:def:stopping}
+A \emph{stopping time} is a random variable $\tau$ with values in
+$\{0,1,2,\dots\}\cup\{\infty\}$ such that $\{\tau\le n\}\in\mathcal F_n$
+for every $n$ (equivalently, $\{\tau=n\}\in\mathcal F_n$ for every $n$).
+The \emph{stopped process} is $X^\tau_n=X_{\tau\wedge n}$, where
+$\tau\wedge n=\min(\tau,n)$, and on $\{\tau<\infty\}$, $X_\tau$ is the
+value at time $\tau$.
+\end{definition}
+
+Whether to stop at time $n$ must be decided from the information at time
+$n$, without looking into the future. The \emph{hitting time}
+$\tau=\inf\{n:X_n\in B\}$ of a Borel set $B$ (with $\inf\varnothing=
+\infty$) is a stopping time, since $\{\tau\le n\}=\bigcup_{k\le n}
+\{X_k\in B\}$. The last time $X$ is in $B$ is usually not.
+
+\begin{theorem}[Optional stopping]
+\label{martingales:thm:optional}
+Let $X$ be a martingale and $\tau$ a stopping time.
+\begin{enumerate}[label=(\roman*)]
+  \item The stopped process $X^\tau$ is a martingale; in particular
+        $\E[X_{\tau\wedge n}]=\E[X_0]$ for every $n$.
+  \item If $\tau$ is bounded, $\E[X_\tau]=\E[X_0]$.
+  \item If $\tau<\infty$ almost surely and the family
+        $(X_{\tau\wedge n})_n$ is uniformly integrable (for instance, if
+        $|X_{\tau\wedge n}|\le C$ for all $n$), then $X_\tau$ is integrable
+        and $\E[X_\tau]=\E[X_0]$.
+\end{enumerate}
+For submartingales the same holds with $\ge$, and for supermartingales
+with $\le$.
+\end{theorem}
+
+\begin{proof}
+(i) $H_k=\ind_{\{\tau\ge k\}}=1-\ind_{\{\tau\le k-1\}}$ is predictable and
+bounded, and $(H\cdot X)_n=\sum_{k\le n\wedge\tau}(X_k-X_{k-1})=
+X_{\tau\wedge n}-X_0$. Apply \cref{martingales:prop:transform}.
+
+(ii) If $\tau\le N$, then $X_\tau=X_{\tau\wedge N}$; use (i).
+
+(iii) On $\{\tau<\infty\}$, $X_{\tau\wedge n}\to X_\tau$ (the sequence is
+eventually constant), so $X_{\tau\wedge n}\to X_\tau$ almost surely. By
+Vitali's theorem (\cref{convergence:thm:vitali}), uniform integrability
+gives $X_\tau\in L^1$ and $\E[X_{\tau\wedge n}]\to\E[X_\tau]$; the left
+side is $\E[X_0]$ by (i). The sub- and supermartingale versions follow in
+the same way from \cref{martingales:prop:transform} with $H\ge0$.
+\end{proof}
+
+\begin{example}[Gambler's ruin]
+\label{martingales:ex:ruin}
+Let $S$ be the simple random walk and, for integers $a,b>0$, let $\tau$ be
+the first time $S$ hits $-a$ or $b$ (\cref{martingales:fig:ruin}).
+\emph{$\tau$ is finite almost surely}: in each block of $a+b$ consecutive
+steps, all steps are $+1$ with probability $2^{-(a+b)}$, and then the walk
+exits $(-a,b)$ if it had not already; the blocks are independent, so
+$\Prob(\tau>k(a+b))\le(1-2^{-(a+b)})^k\to0$. The stopped walk is bounded
+by $\max(a,b)$, so by optional stopping $\E[S_\tau]=0$:
+\[
+  b\,\Prob(S_\tau=b)-a\,\bigl(1-\Prob(S_\tau=b)\bigr)=0,\qquad
+  \Prob(S_\tau=b)=\frac a{a+b} .
+\]
+For $a=4$, $b=6$ this is $0.4$. Applied to the martingale $S_n^2-n$, the
+same reasoning gives $\E[\tau]=ab=24$
+(\cref{martingales:exr:ruin-time}). A simulation of $100\,000$ walks
+(\texttt{tools/chapter16\_figures.py}) gives $0.403$ and $24.0$.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \draw[->] (0,0) -- (8.0,0) node[right] {$n$};
+  \draw[->] (0,-1.6) -- (0,2.3) node[above] {$S_n$};
+  \draw[dashed,black!70] (0,1.92) -- (7.8,1.92) node[right] {$b=6$};
+  \draw[dashed,black!70] (0,-1.28) -- (7.8,-1.28) node[right] {$-a=-4$};
+  \foreach \x in {10,20,30} {
+    \draw (0.24*\x,0.05) -- (0.24*\x,-0.05);
+    \node[below right,font=\scriptsize] at (0.24*\x,-0.02) {$\x$};
+  }
+  \input{figures/gamblers-ruin}
+\end{tikzpicture}
+\caption{Six paths of the simple random walk, each stopped (dot) at the
+first time $\tau$ it hits $-4$ or $6$ (seed $7$,
+\texttt{tools/chapter16\_figures.py}). By optional stopping, a path ends
+at $6$ with probability $\frac4{10}$, and $\E[\tau]=24$.}
+\label{martingales:fig:ruin}
+\end{figure}
+
+\begin{pitfall}[Unbounded strategies]
+Letting $a\to\infty$ in the gambler's ruin, the walk reaches $b=1$ with
+probability $\lim_a\frac a{a+1}=1$: the stopping time
+$\sigma=\inf\{n:S_n=1\}$ is finite almost surely and $S_\sigma=1$, so
+$\E[S_\sigma]=1\ne0=\E[S_0]$. Optional stopping fails because
+$(S_{\sigma\wedge n})$ is not uniformly integrable: before reaching $1$,
+the walk can go arbitrarily far down. ``Wait until you are ahead'' wins
+only with unlimited credit and unlimited time, and the doubling strategy
+of \cref{martingales:exr:doubling} has the same flaw.
+\end{pitfall}
+
+% =====================================================================
+\section{Doob's inequalities}
+\label{martingales:sec:doob}
+% =====================================================================
+
+\begin{theorem}[Doob's maximal inequality]
+\label{martingales:thm:maximal}
+Let $X$ be a non-negative submartingale, $X_n^*=\max_{k\le n}X_k$ and
+$\lambda>0$. Then
+\[
+  \lambda\,\Prob(X_n^*\ge\lambda)\le\E\bigl[X_n\ind_{\{X_n^*\ge\lambda\}}
+  \bigr]\le\E[X_n].
+\]
+\end{theorem}
+
+\begin{proof}
+Let $A_k=\{X_0<\lambda,\dots,X_{k-1}<\lambda,X_k\ge\lambda\}\in\mathcal F_k$,
+the event that $X$ first reaches $\lambda$ at time $k$; the $A_k$, $k\le n$,
+are disjoint with union $\{X_n^*\ge\lambda\}$. Since
+$\E[X_n\mid\mathcal F_k]\ge X_k$,
+\[
+  \lambda\Prob(A_k)\le\E[X_k\ind_{A_k}]\le\E\bigl[\E[X_n\mid\mathcal F_k]
+  \ind_{A_k}\bigr]=\E[X_n\ind_{A_k}] .
+\]
+Summing over $k\le n$ gives the first inequality; the second uses
+$X_n\ge0$.
+\end{proof}
+
+Compared with Markov's inequality for the single variable $X_n$, the
+maximal inequality controls all of $X_0,\dots,X_n$ at the price of
+nothing. Applied to the submartingale $S_n^2$ for sums of independent
+centred square-integrable variables it gives \emph{Kolmogorov's
+inequality} $\Prob(\max_{k\le n}|S_k|\ge\lambda)\le\operatorname{Var}
+(S_n)/\lambda^2$.
+
+\begin{theorem}[Doob's $L^p$ inequality]
+\label{martingales:thm:lp}
+Let $X$ be a non-negative submartingale and $1<p<\infty$. Then
+$\|X_n^*\|_p\le\frac p{p-1}\|X_n\|_p$. In particular, for a martingale
+$M$, $\E[\max_{k\le n}M_k^2]\le4\E[M_n^2]$.
+\end{theorem}
+
+\begin{proof}
+We may assume $\|X_n\|_p<\infty$; then $X_n^*\le X_0+\dots+X_n$ is in
+$L^p$ (each $X_k^p$ is integrable, since $X_k^p\le
+\E[X_n\mid\mathcal F_k]^p\le\E[X_n^p\mid\mathcal F_k]$ by conditional
+Jensen). By the layer-cake formula (\cref{products:exr:layer}),
+the maximal inequality, and Tonelli,
+\[
+  \E[(X_n^*)^p]=\int_0^\infty p\lambda^{p-1}\Prob(X_n^*\ge\lambda)\,
+  d\lambda\le\int_0^\infty p\lambda^{p-2}\E\bigl[X_n
+  \ind_{\{X_n^*\ge\lambda\}}\bigr]d\lambda
+  =\frac p{p-1}\E\bigl[X_n(X_n^*)^{p-1}\bigr].
+\]
+(The layer cake with $\{f>t\}$ or $\{f\ge t\}$ gives the same integral,
+since the two differ for countably many $t$ at most.) By Hölder with
+exponents $p$ and $\frac p{p-1}$, the right side is at most
+$\frac p{p-1}\|X_n\|_p\,\E[(X_n^*)^p]^{(p-1)/p}$. If
+$\E[(X_n^*)^p]>0$, divide by $\E[(X_n^*)^p]^{(p-1)/p}<\infty$. For a
+martingale $M$, apply this to the submartingale $|M_n|$ with $p=2$.
+\end{proof}
+
+% =====================================================================
+\section{Convergence}
+\label{martingales:sec:convergence}
+% =====================================================================
+
+The idea of the convergence theorem: if a sequence of numbers does not
+converge, there are rationals $a<b$ such that it goes from below $a$ to
+above $b$ infinitely often. For a submartingale, the expected number of
+such crossings is controlled.
+
+For $a<b$ and a sequence $x_0,x_1,\dots$, the number $U_n[a,b]$ of
+\emph{upcrossings} of $[a,b]$ by time $n$ is the number of disjoint
+intervals of time $[s,t]\subset[0,n]$ with $x_s\le a$ and $x_t\ge b$, counted
+greedily: $s_1$ is the first time with $x\le a$, $t_1$ the first time
+after it with $x\ge b$, $s_2$ the first time after $t_1$ with $x\le a$,
+and so on.
+
+\begin{lemma}[Upcrossing inequality]
+\label{martingales:lem:upcrossing}
+If $X$ is a submartingale, $(b-a)\E\bigl[U_n[a,b]\bigr]\le
+\E[(X_n-a)^+]$.
+\end{lemma}
+
+\begin{proof}
+$Y_k=(X_k-a)^+$ is a non-negative submartingale
+(\cref{martingales:ex:examples}(e)), and the upcrossings of $[a,b]$ by $X$
+are the upcrossings of $[0,b-a]$ by $Y$. Let $H_k=1$ if time $k$ lies in an
+interval $(s_j,t_j]$ of an upcrossing in progress (completed or not), and
+$H_k=0$ otherwise. Whether $k$ is such a time is decided by
+$Y_0,\dots,Y_{k-1}$, so $H$ is predictable. Each completed upcrossing
+contributes $Y_{t_j}-Y_{s_j}\ge b-a$ to $(H\cdot Y)_n$, and an incomplete
+last one contributes $Y_n-Y_{s_j}=Y_n\ge0$; hence
+$(H\cdot Y)_n\ge(b-a)U_n[a,b]$. On the other hand $((1-H)\cdot Y)$ is a
+submartingale by \cref{martingales:prop:transform}, with value $0$ at time
+$0$, so $\E[((1-H)\cdot Y)_n]\ge0$, and
+\[
+  (b-a)\E[U_n]\le\E[(H\cdot Y)_n]=\E[Y_n-Y_0]-\E[((1-H)\cdot Y)_n]
+  \le\E[Y_n] .
+\qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Martingale convergence theorem]
+\label{martingales:thm:convergence}
+Let $X$ be a submartingale with $\sup_n\E[X_n^+]<\infty$ (for instance, a
+martingale bounded in $L^1$). Then $X_n$ converges almost surely to an
+integrable random variable $X_\infty$.
+\end{theorem}
+
+\begin{proof}
+For rationals $a<b$, $U_n[a,b]$ increases to the total number
+$U_\infty[a,b]$ of upcrossings, and by monotone convergence and the
+lemma, $(b-a)\E[U_\infty]\le\sup_n\E[(X_n-a)^+]\le\sup_n\E[X_n^+]+|a|<
+\infty$; so $U_\infty[a,b]<\infty$ almost surely. The event that $X_n$
+does not converge in $[-\infty,\infty]$ is
+$\bigcup_{a<b\text{ rational}}\{\liminf X_n<a<b<\limsup X_n\}$, and each
+of these events is contained in $\{U_\infty[a,b]=\infty\}$, which is null.
+So $X_\infty=\lim X_n$ exists in $[-\infty,\infty]$ almost surely. Since
+$\E[X_n]\ge\E[X_0]$, $\E|X_n|=2\E[X_n^+]-\E[X_n]\le2\sup_k\E[X_k^+]-
+\E[X_0]$, and by Fatou $\E|X_\infty|\le\liminf\E|X_n|<\infty$; in
+particular $X_\infty$ is finite almost surely.
+\end{proof}
+
+\begin{corollary}[Non-negative supermartingales]
+\label{martingales:cor:nonnegative}
+A non-negative supermartingale converges almost surely.
+\end{corollary}
+
+\begin{proof}
+$-X$ is a submartingale with $(-X_n)^+=0$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \draw[->] (0,0) -- (8.3,0) node[right] {$n$};
+  \draw[->] (0,0) -- (0,3.3) node[above] {$M_n$};
+  \foreach \e/\l in {0/1,1/10,2/100,3/1000} {
+    \draw (2.6*\e,0.05) -- (2.6*\e,-0.05) node[below,font=\scriptsize]
+      {$\l$};
+  }
+  \foreach \y/\l in {1.5/{0.5},3/{1}} {
+    \draw (0.05,\y) -- (-0.05,\y) node[left,font=\scriptsize] {$\l$};
+  }
+  \input{figures/polya}
+\end{tikzpicture}
+\caption{Eight runs of P\'olya's urn (\cref{martingales:exr:polya}) over
+$1000$ draws, on a logarithmic time axis
+(\texttt{tools/chapter16\_figures.py}). The proportion $M_n$ of red balls
+is a martingale with values in $[0,1]$; each run converges, but to its own
+random limit (here between $0.11$ and $0.97$). The limit is uniform on
+$[0,1]$.}
+\label{martingales:fig:polya}
+\end{figure}
+
+Convergence almost surely does not imply convergence of expectations:
+the product martingale $M_n=\prod_{k\le n}\eta_k$ with $\eta_k\in\{0,2\}$
+equally likely has $\E[M_n]=1$, but $M_n=0$ eventually, almost surely.
+The next theorem identifies the martingales for which no mass is lost.
+
+\begin{theorem}[Uniformly integrable martingales]
+\label{martingales:thm:ui}
+For a martingale $X$ the following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $X$ is uniformly integrable;
+  \item $X_n$ converges almost surely and in $L^1$ to some $X_\infty$;
+  \item there is an integrable $Y$ with $X_n=\E[Y\mid\mathcal F_n]$ for
+        all $n$.
+\end{enumerate}
+In that case $X_n=\E[X_\infty\mid\mathcal F_n]$, and if
+$X_n=\E[Y\mid\mathcal F_n]$, then $X_\infty=\E[Y\mid\mathcal F_\infty]$,
+where $\mathcal F_\infty=\sigma\bigl(\bigcup_n\mathcal F_n\bigr)$
+(\emph{Lévy's upward theorem}).
+\end{theorem}
+
+\begin{proof}
+(a)$\Rightarrow$(b). Uniform integrability implies boundedness in $L^1$
+(\cref{convergence:prop:ui}), so $X_n\to X_\infty$ a.s.\ by
+\cref{martingales:thm:convergence}, hence in measure, and in $L^1$ by
+Vitali's theorem.
+
+(b)$\Rightarrow$(c). For $A\in\mathcal F_n$ and $m\ge n$,
+$\E[X_m\ind_A]=\E[X_n\ind_A]$, and $\E[X_m\ind_A]\to\E[X_\infty\ind_A]$ by
+$L^1$ convergence. So $X_n=\E[X_\infty\mid\mathcal F_n]$: take
+$Y=X_\infty$.
+
+(c)$\Rightarrow$(a). Let $Z=\E[Y\mid\mathcal G]$ for some
+$\sigma$-algebra $\mathcal G\subset\mathcal F$. The event
+$G=\{|Z|\ge M\}$ is in $\mathcal G$, so
+$\E[|Z|\ind_G]\le\E\bigl[\E[|Y|\mid\mathcal G]\ind_G\bigr]=\E[|Y|\ind_G]$,
+and $\Prob(G)\le\E|Z|/M\le\E|Y|/M$. Given $\eps$, the single integrable
+$Y$ has a $\delta$ with $\E[|Y|\ind_A]<\eps$ when $\Prob(A)<\delta$
+(\cref{convergence:prop:ui}); for $M>\E|Y|/\delta$ we get
+$\E[|Z|\ind_{\{|Z|\ge M\}}]<\eps$ for every $\mathcal G$. So the family of
+all conditional expectations of $Y$, and in particular $(X_n)$, is
+uniformly integrable.
+
+\emph{Lévy.} Let $X_n=\E[Y\mid\mathcal F_n]\to X_\infty$, a.s.\ and in
+$L^1$. For $A\in\bigcup_n\mathcal F_n$, $\E[X_\infty\ind_A]=
+\lim_m\E[X_m\ind_A]=\E[Y\ind_A]$. The sets $A\in\mathcal F_\infty$ with
+$\E[X_\infty\ind_A]=\E[Y\ind_A]$ form a $\lambda$-system (by linearity
+and dominated convergence) containing the $\pi$-system
+$\bigcup_n\mathcal F_n$, hence all of $\mathcal F_\infty$. Since
+$X_\infty$ is $\mathcal F_\infty$-measurable (a limit of
+$\mathcal F_\infty$-measurable variables, modified on a null set),
+$X_\infty=\E[Y\mid\mathcal F_\infty]$.
+\end{proof}
+
+\begin{theorem}[Martingales bounded in $L^2$]
+\label{martingales:thm:l2}
+Let $X$ be a martingale with $\sup_n\E[X_n^2]<\infty$. Then $X_n$
+converges almost surely and in $L^2$. Moreover
+$\E[X_n^2]=\E[X_0^2]+\sum_{k=1}^{n}\E[(X_k-X_{k-1})^2]$.
+\end{theorem}
+
+\begin{proof}
+For $j<k$, the increments $D_j=X_j-X_{j-1}$ and $D_k$ are orthogonal:
+$\E[D_jD_k]=\E[D_j\E[D_k\mid\mathcal F_{k-1}]]=0$ (taking out what is
+known), and similarly $X_0\perp D_k$. Expanding
+$X_n^2=(X_0+\sum_kD_k)^2$ gives the formula. So $\sum_k\E[D_k^2]<\infty$,
+and $\E[(X_m-X_n)^2]=\sum_{k=n+1}^{m}\E[D_k^2]\to0$: the sequence is
+Cauchy in $L^2$, hence converges in $L^2$ (Riesz--Fischer). It is bounded
+in $L^1$, so it converges almost surely, and the two limits agree almost
+surely (an $L^2$ limit is an a.s.\ limit along a subsequence).
+\end{proof}
+
+\begin{example}[Random signs]
+\label{martingales:ex:signs}
+Let $\eps_1,\eps_2,\ldots$ be independent fair signs $\pm1$ and
+$(a_k)$ real with $\sum_ka_k^2<\infty$. Then $X_n=\sum_{k\le n}\eps_ka_k$ is
+a martingale with $\E[X_n^2]=\sum_{k\le n}a_k^2$ bounded, so the random
+series $\sum_k\eps_ka_k$ converges almost surely. With $a_k=\frac1k$ this
+proves the claim of \cref{ch:probability-spaces} that $\sum_k\pm\frac1k$
+converges almost surely, although $\sum_k\frac1k$ diverges.
+\end{example}
+
+\begin{keyidea}[Three convergence theorems]
+\begin{itemize}
+  \item Bounded in $L^1$ (or non-negative supermartingale): convergence
+        almost surely, but expectations may be lost in the limit.
+  \item Uniformly integrable: convergence a.s.\ and in $L^1$, and the
+        martingale is the sequence of predictions $\E[X_\infty\mid
+        \mathcal F_n]$ of its limit.
+  \item Bounded in $L^2$: convergence a.s.\ and in $L^2$, with the
+        variance of the limit the sum of the variances of the increments.
+\end{itemize}
+\end{keyidea}
+
+\begin{mlthread}[Anytime-valid tests and stochastic approximation]
+Under a null hypothesis $Q$, the likelihood ratio $L_n=\prod_{k\le n}
+\frac{p(x_k)}{q(x_k)}$ of independent observations against an alternative
+$p$ is a non-negative martingale with mean $1$. Doob's maximal inequality
+gives \emph{Ville's inequality} $Q(\sup_nL_n\ge\frac1\alpha)\le\alpha$
+(\cref{martingales:exr:ville}): rejecting the null hypothesis as soon as
+$L_n\ge\frac1\alpha$ keeps the error probability at most $\alpha$ however
+long one keeps watching. This is the basis of the ``anytime-valid''
+sequential tests used in online A/B testing, where peeking at a classical
+$p$-value repeatedly would inflate errors. In stochastic gradient
+methods, the gradient noise forms a sequence of martingale differences,
+and almost sure convergence proofs (Robbins--Siegmund) rest on the
+convergence of non-negative supermartingales.
+\end{mlthread}
 
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-Axler & not covered \\
-Tao & not covered \\
-Capi\'nski \& Kopp & 7.4.2--7.4.3
-\end{tabular}
+\textbf{Axler.} Not covered.
+
+\textbf{Tao.} Not covered.
+
+\textbf{Capi\'nski \& Kopp.} Section~7.4.2 defines filtrations and
+martingales (Definitions~7.11--7.12), the Doob decomposition, martingale
+transforms as discrete stochastic integrals (Theorem~7.30), stopping times
+and stopped martingales (Definition~7.13, Theorem~7.31); Section~7.4.3
+applies them to option pricing. Doob's inequalities and the convergence
+theorems are not covered; a classic reference for them, in the same
+spirit as this chapter, is D.~Williams, \emph{Probability with
+Martingales}.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item Martingale: adapted, integrable, $\E[X_{n+1}\mid\mathcal F_n]=X_n$.
+        Examples: centred sums, products of mean-one factors,
+        $\E[X\mid\mathcal F_n]$; convex functions give submartingales.
+  \item Bounded predictable stakes preserve martingales; Doob
+        decomposition $X=X_0+M+A$.
+  \item Optional stopping: $\E[X_\tau]=\E[X_0]$ for bounded $\tau$, or
+        for a.s.\ finite $\tau$ with $(X_{\tau\wedge n})$ uniformly
+        integrable; gambler's ruin $\Prob(S_\tau=b)=a/(a+b)$.
+  \item Doob: $\lambda\Prob(\max_{k\le n}X_k\ge\lambda)\le\E[X_n]$ and
+        $\|\max_{k\le n}X_k\|_p\le\frac p{p-1}\|X_n\|_p$ for non-negative
+        submartingales.
+  \item Upcrossings $\Rightarrow$ submartingales bounded in $L^1$ converge
+        a.s.; uniformly integrable martingales converge in $L^1$ and are
+        closed by their limit (Lévy); $L^2$-bounded martingales converge
+        in $L^2$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Duration of the game]
+\label{martingales:exr:ruin-time}
+In \cref{martingales:ex:ruin}, apply optional stopping to the martingale
+$S_n^2-n$ at the bounded times $\tau\wedge n$, and let $n\to\infty$ to show
+that $\E[\tau]=ab$.
+\end{exercise}
+
+\begin{exercise}[The doubling strategy]
+\label{martingales:exr:doubling}
+Let $S$ be the simple random walk, $\tau$ the first time with
+$S_\tau-S_{\tau-1}=+1$ (the first win), and $H_k=2^{k-1}\ind_{\{\tau\ge
+k\}}$ (double the stake after each loss). Show that $(H\cdot S)_\tau=1$
+and $\tau<\infty$ almost surely, but $\E[(H\cdot S)_{\tau\wedge n}]=0$ for
+every $n$. Compute the loss $(H\cdot S)_n$ on $\{\tau>n\}$ and explain
+which hypothesis of optional stopping fails.
+\end{exercise}
+
+\begin{exercise}[P\'olya's urn]
+\label{martingales:exr:polya}
+An urn contains one red and one blue ball. At each step a ball is drawn
+uniformly at random and returned together with a new ball of the same
+colour. Let $R_n$ be the number of red balls after $n$ steps and
+$M_n=R_n/(n+2)$. Show that $M$ is a martingale and converges almost
+surely. Show by induction that $R_n$ is uniform on $\{1,\dots,n+1\}$, and
+deduce that the limit is uniform on $[0,1]$.
+\end{exercise}
+
+\begin{exercise}[Ville's inequality]
+\label{martingales:exr:ville}
+Let $X$ be a non-negative supermartingale with $X_0=1$. Show that
+$\Prob(\sup_nX_n\ge c)\le\frac1c$ for $c>0$. Let $x_1,x_2,\ldots$ be
+independent with density $q$ under $Q$, and $p$ another density with
+$p=0$ where $q=0$; show that $L_n=\prod_{k\le n}p(x_k)/q(x_k)$ is a
+non-negative martingale with mean $1$ under $Q$.
+\hint{let $\tau$ be the first time with $X_n\ge c$, and apply optional
+stopping to the supermartingale $X$ at the bounded times $\tau\wedge n$.}
+\end{exercise}
+
+\begin{exercise}[Kolmogorov's zero--one law again]
+\label{martingales:exr:zero-one}
+Let $X_1,X_2,\ldots$ be independent, $\mathcal F_n=\sigma(X_1,\dots,X_n)$,
+and $A$ a tail event. Show that $\Prob(A\mid\mathcal F_n)=\Prob(A)$ for
+every $n$, and use Lévy's upward theorem to deduce that
+$\Prob(A)\in\{0,1\}$.
+\end{exercise}
+
+\begin{exercise}[Dyadic martingale]
+\label{martingales:exr:dyadic}
+In \cref{conditional-expectation:exr:dyadic}, show that
+$\E[f\mid\mathcal G_n]$ is a martingale, and deduce from Lévy's upward
+theorem, without the Lebesgue differentiation theorem, that
+$\E[f\mid\mathcal G_n]\to f$ almost everywhere and in $L^1$.
+\end{exercise}
