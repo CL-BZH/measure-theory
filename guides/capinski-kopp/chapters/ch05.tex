@@ -1,0 +1,299 @@
+% Reading guide, Capinski & Kopp, Chapter 5
+\chapter{Spaces of integrable functions}
+\label{ck:ch5}
+
+\section{Where it is in the book}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}
+    >{\raggedright\arraybackslash}p{0.44\textwidth}
+    >{\raggedright\arraybackslash}X@{}}
+\toprule
+Capi\'nski \& Kopp & The book \\
+\midrule
+5.1 $L^1$: metrics and norms (Definitions~5.1--5.2), equivalence
+  classes, completeness (Theorem~5.1) &
+  Definition~\bookref{lp:def:lp},
+  Theorem~\bookref{lp:thm:riesz-fischer} \\
+5.2 $L^2$: Schwarz (Theorem~5.2), inner products, parallelogram law
+  (Proposition~5.5), orthogonal projection (Theorem~5.6) &
+  Section~\bookref{lp:sec:hilbert},
+  Theorem~\bookref{lp:thm:projection} \\
+5.3 $L^p$, $L^\infty$: Hölder (Theorem~5.8), Minkowski (5.10),
+  completeness (5.11), inclusions (5.12) &
+  Theorems~\bookref{lp:thm:holder}, \bookref{lp:thm:minkowski},
+  \bookref{lp:thm:riesz-fischer};
+  Exercise~\bookref{lp:exr:inclusions} \\
+5.4.1 Moments, variance, normal moments (Theorems~5.16--5.17) &
+  Definition~\bookref{expectation:def:expectation},
+  Example~\bookref{expectation:ex:normal} \\
+5.4.2 Independence: $E(f(X)g(Y))=E(f(X))E(g(Y))$ (Theorem~5.18),
+  covariance, Propositions~5.20--5.21 &
+  Theorem~\bookref{expectation:thm:independent},
+  Proposition~\bookref{expectation:prop:cf} \\
+5.4.3 Conditional expectation, first construction (Definition~5.10) &
+  Theorems~\bookref{conditional-expectation:thm:existence},
+  \bookref{conditional-expectation:thm:projection} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What Capi\'nski \& Kopp do differently}
+
+\paragraph{One space at a time.} Capi\'nski \& Kopp treat $L^1$, then $L^2$
+(with the Hilbert space structure), then $L^p$, and prove completeness
+three times (Theorem~5.1, an argument for $L^2$, Theorem~5.11), each time
+by extracting a fast Cauchy subsequence. The book does all $p$ at once with
+the series criterion (Lemma~\bookref{lp:lem:series}), the same idea in a
+form that is proved once. Capi\'nski \& Kopp work on subsets of $\R$ with
+Lebesgue measure; the book on any measure space.
+
+\paragraph{Complex $L^2$.} $L^2$ is introduced over $\C$, with the
+Hermitian product $\int f\bar g\,dm$ and the polarization identity. The
+book stays real throughout.
+
+\paragraph{Projection onto a complete subspace.} Theorem~5.6 projects onto
+a \emph{complete} subspace $K$ of an inner product space; the book projects
+onto a \emph{closed} subspace of a Hilbert space
+(Theorem~\bookref{lp:thm:projection}). In a Hilbert space these are the
+same thing.
+
+\paragraph{Conditional expectation by truncation.} Section~5.4.3 builds
+$E(X\mid\mathcal G)$ first for $X\in L^2$ by projection, then for bounded
+$X\ge0$, then for integrable $X\ge0$ as the increasing limit of
+$E(\min(X,n)\mid\mathcal G)$, and finally for $X=X^+-X^-$. The book gives
+two independent constructions: by the Radon--Nikodym theorem for $X\in
+L^1$ (Theorem~\bookref{conditional-expectation:thm:existence}) and by
+projection for $X\in L^2$
+(Theorem~\bookref{conditional-expectation:thm:projection}). Capi\'nski \&
+Kopp's route avoids the Radon--Nikodym theorem (which they prove only in
+Chapter~7) at the price of the truncation argument; both are worth knowing.
+
+\paragraph{No duality.} The dual of $L^p$ is not treated
+(\bookch{ch:lp}, Theorem~\bookref{lp:thm:duality} in the book).
+
+\section{Points to watch}
+
+\begin{pitfall}[Remark 5.4 is false for odd orders]
+Remark~5.4 states, without proof, that if $\varphi_X$ is $k$ times
+continuously differentiable then $E|X|^k<\infty$ and
+$E(X^k)=i^{-k}\varphi_X^{(k)}(0)$. This holds for even $k$, but not for odd
+$k$: there are random variables with $E|X|=\infty$ whose characteristic
+function is continuously differentiable (a classical example has
+$P(|X|=n)$ proportional to $\frac1{n^2\log n}$ for $n\ge2$, with random
+sign). The direction that always holds is the converse: a finite $k$-th
+moment gives $k$ continuous derivatives
+(Proposition~\bookref{expectation:prop:cf}(iv) of the book).
+\end{pitfall}
+
+\begin{pitfall}[Functions that are not in the space]
+Several exercises ask whether a sequence is Cauchy in a space that does
+not contain its terms:
+\begin{itemize}
+  \item Exercise~5.2(b),(c): $\frac1x\ind_{(0,n)}$ and
+        $\frac1{x^2}\ind_{(0,n)}$ are not in $L^1(0,\infty)$, since
+        $\int_0^1\frac{dx}x=\int_0^1\frac{dx}{x^2}=\infty$.
+  \item Exercise~5.4(b),(c): $\frac1x\ind_{(0,n)}$ and
+        $\frac1{x^2}\ind_{(0,n)}$ are not in $L^2(0,\infty)$.
+  \item Exercise~5.8: $\ind_{(0,1/n]}\frac1{\sqrt x}$ is not in $L^4$, since
+        $|g_n|^4=x^{-2}$ near $0$.
+\end{itemize}
+The solutions in Chapter~9 compute integrals over $(n,m)$ only, which
+amounts to replacing $(0,n)$ by $(1,n)$ (and, in Exercise~5.8, to ignoring
+the singularity). Below we point this out and solve the intended version.
+\end{pitfall}
+
+\begin{pitfall}[Wrong numbers in the solutions of Chapter 9]
+\begin{itemize}
+  \item Exercise~5.2(a): $\|\ind_{[n,n+1]}-\ind_{[m,m+1]}\|_1=2$ for
+        $n\ne m$ (the intervals overlap in at most one point), not $m-n$;
+        the conclusion (not Cauchy) is right.
+  \item Exercise~5.6: with the hint's functions $f=\frac12-x$ and
+        $g=x-\frac12=-f$, the parallelogram law \emph{holds}
+        ($\|f+g\|_1^2+\|f-g\|_1^2=0+\frac14=2(\frac1{16}+\frac1{16})$), as
+        it does for any two collinear vectors; the solution's values
+        $\|f-g\|_1^2=\frac12$, $\|f\|_1^2=\frac14$ are the norms, not
+        their squares. Other functions are needed (below).
+  \item Exercise~5.12(c): the variance of the distance to the nearest edge
+        of the square is $\frac1{72}$, not $\frac1{48}$; the solution uses
+        the wrong density $4x$ of Exercise~4.17(c) and then also
+        miscomputes.
+\end{itemize}
+\end{pitfall}
+
+\begin{pitfall}[Smaller points]
+\begin{itemize}
+  \item Definition~5.6 writes $\|f\|_\infty=\operatorname{ess\,sup}f$; it
+        must be $\operatorname{ess\,sup}|f|$.
+  \item Proposition~5.13 should be stated with absolute moments
+        $E|X|^n$: $E(X^n)$ may be undefined for odd $n$ (e.g.\ for the
+        Cauchy law, Example~5.6).
+  \item Section~5.4.3 applies Theorem~5.11, stated for subsets of $\R$
+        with Lebesgue measure, to $L^2(\Omega,\mathcal F,P)$; the proof is
+        the same on any measure space.
+\end{itemize}
+\end{pitfall}
+
+\section{Exercises}
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{5.1}{Equality almost everywhere}
+Show that ``$f=g$ almost everywhere'' is an equivalence relation on
+$\mathcal L^1(E)$.
+\end{ckexercise}
+\solutionhead
+Reflexive: $\{f\ne f\}=\varnothing$. Symmetric: $\{f\ne g\}=\{g\ne f\}$.
+Transitive: $\{f\ne h\}\subset\{f\ne g\}\cup\{g\ne h\}$, a union of two null
+sets, hence null.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{5.2}{Cauchy sequences in $L^1(0,\infty)$}
+Decide whether these are Cauchy in $L^1(0,\infty)$: (a)
+$\ind_{[n,n+1]}$; (b) $\frac1x\ind_{(0,n)}$; (c)
+$\frac1{x^2}\ind_{(0,n)}$.
+\end{ckexercise}
+\solutionhead
+(a) For $n\ne m$, $\|f_n-f_m\|_1=2$: not Cauchy.
+
+(b), (c) As stated, the functions are not integrable (see the points to
+watch). With $(1,n)$ in place of $(0,n)$: in (b), for $n<m$,
+$\|f_n-f_m\|_1=\int_n^m\frac{dx}x=\log\frac mn$, which does not tend to $0$
+($m=2n$ gives $\log2$): not Cauchy. In (c),
+$\|f_n-f_m\|_1=\int_n^m\frac{dx}{x^2}=\frac1n-\frac1m<\frac1n$: Cauchy, and
+$f_n\to\frac1{x^2}\ind_{(1,\infty)}$ in $L^1$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{5.3}{A Cauchy sequence in $L^2(\R)$}
+Is $g_n=\frac1{x^2}\ind_{(n,\infty)}$ ($n\ge1$) Cauchy in $L^2(\R)$?
+\end{ckexercise}
+\solutionhead
+For $n<m$, $\|g_n-g_m\|_2^2=\int_n^m x^{-4}\,dx=\frac13(n^{-3}-m^{-3})
+<\frac1{3n^3}$: yes. In fact $\|g_n\|_2^2=\frac1{3n^3}\to0$, so $g_n\to0$ in
+$L^2$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{5.4}{Cauchy sequences in $L^2(0,\infty)$}
+Decide whether these are Cauchy in $L^2(0,\infty)$: (a) $\ind_{(0,n)}$; (b)
+$\frac1x\ind_{(0,n)}$; (c) $\frac1{x^2}\ind_{(0,n)}$.
+\end{ckexercise}
+\solutionhead
+(a) $\|f_n-f_m\|_2^2=|m-n|\ge1$ for $n\ne m$: not Cauchy.
+
+(b), (c) Not in $L^2$ as stated. With $(1,n)$: in (b),
+$\|f_n-f_m\|_2^2=\int_n^m\frac{dx}{x^2}=\frac1n-\frac1m$: Cauchy; in (c),
+$\int_n^m\frac{dx}{x^4}=\frac13(n^{-3}-m^{-3})$: Cauchy. Note the contrast
+with Exercise~5.2(b): $\frac1x$ is square-integrable at infinity but not
+integrable there.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{5.5}{The sup norm has no inner product}
+Show that no inner product on $C[0,1]$ induces the norm
+$\|f\|_\infty=\sup|f|$.
+\end{ckexercise}
+\solutionhead
+A norm induced by an inner product satisfies the parallelogram law
+(Proposition~5.5). For $f=1$ and $g(x)=x$: $\|f+g\|_\infty=2$,
+$\|f-g\|_\infty=\sup(1-x)=1$, $\|f\|_\infty=\|g\|_\infty=1$, and
+$2^2+1^2=5\ne4=2(1+1)$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{5.6}{The $L^1$ norm has no inner product}
+Show that no inner product on $L^1([0,1])$ induces $\|\cdot\|_1$.
+\end{ckexercise}
+\solutionhead
+Take $f=\ind_{[0,1/2]}$ and $g=\ind_{(1/2,1]}$ (not collinear). Then
+$\|f+g\|_1=\|f-g\|_1=1$ and $\|f\|_1=\|g\|_1=\frac12$, so
+$\|f+g\|_1^2+\|f-g\|_1^2=2\ne1=2(\|f\|_1^2+\|g\|_1^2)$: the parallelogram
+law fails. (The hint's $f=\frac12-x$, $g=x-\frac12$ does not work, since
+$g=-f$.)
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{5.7}{Trigonometric orthogonality}
+For positive integers $n,m$, show that $\sin nx$ and $\cos mx$ are
+orthogonal in $L^2[-\pi,\pi]$, and so are $\sin nx$ and $\sin mx$ for
+$n\ne m$.
+\end{ckexercise}
+\solutionhead
+$\sin nx\cos mx$ is odd, so its integral over $[-\pi,\pi]$ is $0$. For
+$n\ne m$, $\sin nx\sin mx=\frac12(\cos(n-m)x-\cos(n+m)x)$, and
+$\int_{-\pi}^{\pi}\cos kx\,dx=\bigl[\frac{\sin kx}k\bigr]_{-\pi}^{\pi}=0$
+for every integer $k\ne0$; here $k=n-m$ and $k=n+m$ are non-zero.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{5.8}{A sequence in $L^4$}
+Is $g_n=\ind_{(0,1/n]}\frac1{\sqrt x}$ Cauchy in $L^4$?
+\end{ckexercise}
+\solutionhead
+The question does not make sense as stated: $\int_0^{1/n}|g_n|^4=
+\int_0^{1/n}x^{-2}\,dx=\infty$, so $g_n\notin L^4$. What is true: $g_n\in
+L^p$ exactly for $p<2$, with $\|g_n\|_p^p=\int_0^{1/n}x^{-p/2}\,dx=
+\frac{n^{p/2-1}}{1-p/2}\to0$, so $g_n\to0$ in $L^p$ for every $p<2$ (and is
+Cauchy there).
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{5.9}{Finite mean, infinite variance}
+Find $X$ with $E(X)<\infty$ and $E(X^2)=\infty$. Can it have $E(X)=0$?
+\end{ckexercise}
+\solutionhead
+On $([0,1],\mathcal B,m)$ let $X(\omega)=\omega^{-1/2}$ ($X(0)=0$). Then
+$E(X)=\int_0^1x^{-1/2}\,dx=2$ and $E(X^2)=\int_0^1\frac{dx}x=\infty$.
+$Y=X-2$ has $E(Y)=0$ and $E(Y^2)=\infty$ (since $X^2\le2Y^2+8$).
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{5.10}{Scaling the variance}
+Find $\operatorname{Var}(aX)$.
+\end{ckexercise}
+\solutionhead
+$\operatorname{Var}(aX)=E(aX-aE X)^2=a^2E(X-EX)^2=a^2\operatorname{Var}(X)$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{5.11}{Uniform variance}
+Show that the uniform law on $[a,b]$ has variance $\frac{(b-a)^2}{12}$.
+\end{ckexercise}
+\solutionhead
+$E(X)=\frac{a+b}2$ and $E(X^2)=\frac1{b-a}\int_a^bx^2\,dx=
+\frac{a^2+ab+b^2}3$, so
+$\operatorname{Var}(X)=\frac{a^2+ab+b^2}3-\frac{(a+b)^2}4=
+\frac{a^2-2ab+b^2}{12}$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{5.12}{Three variances}
+Find the variance of the three variables of Exercise~4.15.
+\end{ckexercise}
+\solutionhead
+(a) $0$, since $X=a$ is constant.
+
+(b) $X$ is uniform on $[0,\frac12]$, so by Exercise~5.11 its variance is
+$\frac{(1/2)^2}{12}=\frac1{48}$.
+
+(c) $P(X>y)=(1-2y)^2$ on $[0,\frac12]$ and $E(X)=\frac16$
+(Exercise~4.17). By the layer-cake formula
+(Exercise~\bookref{products:exr:layer} of the book),
+$E(X^2)=\int_0^{1/2}2y(1-2y)^2\,dy=\bigl[y^2-\frac83y^3+2y^4\bigr]_0^{1/2}
+=\frac14-\frac13+\frac18=\frac1{24}$, so
+$\operatorname{Var}(X)=\frac1{24}-\frac1{36}=\frac1{72}$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{5.13}{Correlation of an affine function}
+Find $\rho_{X,Y}$ when $X=2Y+1$.
+\end{ckexercise}
+\solutionhead
+Assume $0<\operatorname{Var}(Y)<\infty$. Then
+$\operatorname{Cov}(X,Y)=\operatorname{Cov}(2Y+1,Y)=2\operatorname{Var}(Y)$
+and $\operatorname{Var}(X)=4\operatorname{Var}(Y)$, so
+$\rho=\frac{2\operatorname{Var}Y}{\sqrt{4\operatorname{Var}Y\cdot
+\operatorname{Var}Y}}=1$. In general $\rho=\operatorname{sign}(a)$ for
+$X=aY+b$, $a\ne0$: correlation $\pm1$ means an exact affine relation.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{5.14}{Uncorrelated but dependent}
+On $[0,1]$ with Lebesgue measure, show that $X=\sin2\pi\omega$ and
+$Y=\cos2\pi\omega$ are uncorrelated but not independent.
+\end{ckexercise}
+\solutionhead
+$E(X)=E(Y)=0$ (integrals over a full period) and
+$E(XY)=\int_0^1\frac12\sin4\pi\omega\,d\omega=0$, so
+$\operatorname{Cov}(X,Y)=0$. But $X^2+Y^2=1$, so $X>0.9$ and $Y>0.9$
+cannot both hold ($0.81+0.81>1$): $P(X>0.9,Y>0.9)=0$, while
+$P(X>0.9)$ and $P(Y>0.9)$ are positive (they contain intervals of
+$\omega$). So $P(X>0.9,Y>0.9)\ne P(X>0.9)P(Y>0.9)$.
