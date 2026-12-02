@@ -94,10 +94,13 @@ A\rvert$ for outer measure). The guides point out such differences.
   proof or computation is written out, including the ones a specialist
   would skip; a reader should never have to guess a detail. When a short,
   elegant argument and a longer, explicit one are both available, use the
-  explicit one (the short one may follow, as a remark).
-- A definition only defines. When a definition relies on a fact (a
-  quantity does not depend on a choice, a supremum is finite), the fact is
-  stated and proved first, separately.
+  explicit one (the short one may follow, as a remark). Rigour is never
+  traded for brevity or for readability: the explicit argument is a
+  complete proof.
+- A definition only defines. When a definition relies on a fact (the
+  defined object is a measure, a quantity does not depend on a choice, a
+  supremum is finite), the fact gets its own statement and proof, before
+  the definition or right after it, and the definition refers to it.
 - Every result that is stated is proved; a result that is only quoted is
   attributed.
 - After a definition or a proof, say in words what it means.
@@ -107,6 +110,7 @@ A\rvert$ for outer measure). The guides point out such differences.
   and the caption says which earlier figure or example it relates to.
 - Data of figures that are read quantitatively are computed by a script in
   `tools/`, not sketched by hand.
+- Prose over bullet lists; lists only for genuinely parallel items.
 - In a titled list, the first item starts on the line after the title.
 - Nothing is copied from the textbooks: statements, proofs and exercises
   are written in our own words, exercises are referred to by number, and a
