@@ -205,9 +205,15 @@ Let $(X,\mathcal A,\mu)$ be a measure space and $E,F,E_1,E_2,\dots\in
 $\mu(F)=\mu(E)+\mu(F\setminus E)$. (ii) The sets
 $D_n=E_n\setminus(E_1\cup\dots\cup E_{n-1})$ are in $\mathcal A$, pairwise
 disjoint, $D_n\subset E_n$, and $\bigcup_nD_n=\bigcup_nE_n$; so
-$\mu(\bigcup_nE_n)=\sum_n\mu(D_n)\le\sum_n\mu(E_n)$. (iii) and (iv) are
-proved exactly as in \cref{measurable-sets:cor:rules}, with $\mu$ in place
-of $m$.
+$\mu(\bigcup_nE_n)=\sum_n\mu(D_n)\le\sum_n\mu(E_n)$, the inequality by
+(i). (iii) Put $D_1=E_1$ and $D_n=E_n\setminus E_{n-1}$ for $n\ge2$. They
+are in $\mathcal A$, pairwise disjoint, $E_N=D_1\cup\dots\cup D_N$ and
+$E=\bigcup_nD_n$, so by countable additivity
+$\mu(E)=\sum_n\mu(D_n)=\lim_N\sum_{n\le N}\mu(D_n)=\lim_N\mu(E_N)$.
+(iv) The sets $E_1\setminus E_n$ increase to $E_1\setminus E$. By (iii)
+and (i), all the measures involved being at most $\mu(E_1)<\infty$,
+$\mu(E_1)-\mu(E)=\mu(E_1\setminus E)=\lim_n\mu(E_1\setminus E_n)
+=\mu(E_1)-\lim_n\mu(E_n)$, and $\mu(E_1)$ can be subtracted.
 \end{proof}
 
 % =====================================================================
@@ -258,9 +264,12 @@ where the first set is in $\mathcal A$ and the second is a subset of $N$.
 $Z'\subset N'$, then $E\subset E'\cup N'$, so
 $\mu(E)\le\mu(E')+\mu(N')=\mu(E')$; by symmetry $\mu(E)=\mu(E')$.
 
-\emph{Measure.} If the sets $E_n\cup Z_n$ are pairwise disjoint, so are
-the $E_n$, and $\bar\mu(\bigcup_n(E_n\cup Z_n))=\mu(\bigcup_nE_n)
-=\sum_n\mu(E_n)$.
+\emph{Measure.} $\bar\mu(\varnothing)=\mu(\varnothing)=0$. If the sets
+$E_n\cup Z_n$ are pairwise disjoint, so are the $E_n$. Their union is
+$(\bigcup_nE_n)\cup(\bigcup_nZ_n)$, with $\bigcup_nE_n\in\mathcal A$ and
+$\bigcup_nZ_n$ inside the null set $\bigcup_nN_n$, so
+$\bar\mu(\bigcup_n(E_n\cup Z_n))=\mu(\bigcup_nE_n)=\sum_n\mu(E_n)
+=\sum_n\bar\mu(E_n\cup Z_n)$.
 
 \emph{Complete.} If $\bar\mu(E\cup Z)=0$ with $Z\subset N$, then
 $\mu(E)=0$, so $E\cup N$ is a $\mu$-null set containing $E\cup Z$. A
@@ -433,9 +442,15 @@ $\mu_0$.
 \end{theorem}
 
 \begin{proof}
-\emph{Outer measure.} The proof of \cref{outer-measure:prop:properties}
-(i)--(iii) applies word for word, with sets of $\mathcal A_0$ in place of
-boxes and $\mu_0$ in place of volume.
+\emph{Outer measure.} This is the proof of
+\cref{outer-measure:prop:properties}(i)--(iii), with sets of
+$\mathcal A_0$ in place of boxes and $\mu_0$ in place of volume:
+$\mu^*(\varnothing)=0$, using the cover $\varnothing,\varnothing,\dots$;
+if $E\subset F$, every cover of $F$ covers $E$, so $\mu^*(E)\le\mu^*(F)$;
+and if $E=\bigcup_nE_n$ with $\sum_n\mu^*(E_n)<\infty$ and $\eps>0$, covers
+$(A_{n,k})_k$ of the $E_n$ with $\sum_k\mu_0(A_{n,k})\le\mu^*(E_n)+
+\eps2^{-n}$ together form a countable cover of $E$ of cost at most
+$\sum_n\mu^*(E_n)+\eps$.
 
 \emph{$\mu^*=\mu_0$ on $\mathcal A_0$.} For $A\in\mathcal A_0$, the cover
 $A,\varnothing,\varnothing,\dots$ gives $\mu^*(A)\le\mu_0(A)$. Conversely
@@ -580,9 +595,15 @@ $\mathcal A_0$ of finite $\mu_0$-measure.
 \end{corollary}
 
 \begin{proof}
-The intervals $(a,b]$ with $\varnothing$ form a $\pi$-system generating
-$\mathcal B(\R)$ (\cref{measure-spaces:prop:borel-generators}), and
-$X_n=(-n,n]$ has finite measure. An algebra is a $\pi$-system.
+The intervals $(a,b]$ together with $\varnothing$ form a $\pi$-system,
+since the intersection of two such intervals is such an interval or empty;
+it generates $\mathcal B(\R)$ (\cref{measure-spaces:prop:borel-generators}).
+Two measures with $\mu((a,b])=b-a$ agree on it, and $X_n=(-n,n]$ increases
+to $\R$ with finite measure, so they are equal by
+\cref{measure-spaces:thm:uniqueness}. For the second statement, an algebra
+is a $\pi$-system, and two measures on $\sigma(\mathcal A_0)$ extending
+$\mu_0$ agree on it; \cref{measure-spaces:thm:uniqueness} applies with the
+given increasing sets of finite measure.
 \end{proof}
 
 % =====================================================================
@@ -639,14 +660,23 @@ Define $\mu_0((a,b])=F(b)-F(a)\in[0,+\infty]$ for
 $-\infty\le a\le b\le+\infty$, and extend $\mu_0$ to $\mathcal A_0$ by
 adding over disjoint intervals. The value does not depend on how a set is
 written as a disjoint union, by the common-grid argument of
-\cref{why-measure:lem:well-defined}: in dimension one, cutting $(a,b]$ at
-intermediate points $a<c_1<\dots<c_k<b$ changes $F(b)-F(a)$ into a
-telescoping sum with the same value.
+\cref{why-measure:lem:well-defined}. Cutting $(a,b]$ at intermediate points
+$a<c_1<\dots<c_k<b$ replaces $F(b)-F(a)$ by the telescoping sum
+$(F(c_1)-F(a))+\dots+(F(b)-F(c_k))$, which has the same value. Two
+decompositions of a set into disjoint intervals $(a,b]$ have a common
+refinement, obtained by cutting at all the end points of both, and each of
+the two sums equals the sum over this refinement.
 
 \emph{Countable additivity on an interval.} Let $(a,b]$ be the disjoint
-union of intervals $(a_k,b_k]$, $k\ge1$. For every $N$, the intervals
-$(a_k,b_k]$, $k\le N$, are disjoint subintervals of $(a,b]$; sorted in
-increasing order, they leave gaps, and telescoping gives
+union of intervals $(a_k,b_k]$, $k\ge1$. For every $N$, the non-empty
+intervals among $(a_k,b_k]$, $k\le N$, are disjoint subintervals of
+$(a,b]$. Relabel them in increasing order as $(s_1,t_1],\dots,(s_p,t_p]$,
+so that $a\le s_1<t_1\le s_2<t_2\le\dots\le s_p<t_p\le b$. Then
+\[
+  F(b)-F(a)=\bigl(F(s_1)-F(a)\bigr)+\sum_{i=1}^{p}\bigl(F(t_i)-F(s_i)\bigr)
+  +\sum_{i=1}^{p-1}\bigl(F(s_{i+1})-F(t_i)\bigr)+\bigl(F(b)-F(t_p)\bigr),
+\]
+and the terms for the gaps are $\ge0$ since $F$ is increasing; so
 $\sum_{k\le N}(F(b_k)-F(a_k))\le F(b)-F(a)$. Hence
 $\sum_k\mu_0((a_k,b_k])\le\mu_0((a,b])$.
 
@@ -696,7 +726,17 @@ exactly when $F$ jumps there.
 \begin{proof}
 $(x-\frac1n,x]\downarrow\{x\}$ and $\mu_F((x-1,x])<\infty$, so by
 continuity from above $\mu_F(\{x\})=\lim_n(F(x)-F(x-\frac1n))=F(x)-F(x^-)$.
-The other formulas follow by adding or removing end points.
+Adding or removing an end point,
+\[
+  \mu_F([a,b])=\mu_F(\{a\})+\mu_F((a,b])=F(a)-F(a^-)+F(b)-F(a)
+  =F(b)-F(a^-),
+\]
+\[
+  \mu_F((a,b))=\mu_F((a,b])-\mu_F(\{b\})=F(b)-F(a)-\bigl(F(b)-F(b^-)\bigr)
+  =F(b^-)-F(a).
+\]
+Finally $F$ is right-continuous, so it is continuous at $x$ exactly when
+$F(x^-)=F(x)$, that is, when $\mu_F(\{x\})=0$.
 \end{proof}
 
 \begin{definition}[Distribution function]
