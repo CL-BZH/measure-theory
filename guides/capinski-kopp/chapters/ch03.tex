@@ -1,0 +1,302 @@
+% Reading guide, Capinski & Kopp, Chapter 3
+\chapter{Measurable functions}
+\label{ck:ch3}
+
+\section{Where it is in the book}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}
+    >{\raggedright\arraybackslash}p{0.44\textwidth}
+    >{\raggedright\arraybackslash}X@{}}
+\toprule
+Capi\'nski \& Kopp & The book \\
+\midrule
+3.1 The extended real line &
+  \bookch{ch:measurable-functions}
+  (Exercise~\bookref{measurable-functions:exr:extended}) \\
+3.2 Definition~3.1, Theorem~3.1 (equivalent conditions) &
+  Definition~\bookref{measurable-functions:def:map},
+  Lemma~\bookref{measurable-functions:lem:generators},
+  Proposition~\bookref{measurable-functions:prop:criterion} \\
+3.3 Examples (constants, continuous functions, indicators) &
+  Example~\bookref{measurable-functions:ex:examples} \\
+3.4 Theorem~3.2, Lemma~3.3 (algebra, continuous functions of $(f,g)$) &
+  Proposition~\bookref{measurable-functions:prop:composition},
+  Theorem~\bookref{measurable-functions:thm:algebra} \\
+3.4 Theorem~3.5, Corollary~3.6 (limits) &
+  Theorem~\bookref{measurable-functions:thm:limits} \\
+3.4 Theorem~3.7, Corollary~3.8 (null sets, a.e.\ limits) &
+  \bookch{ch:measurable-functions},
+  Section~\bookref{measurable-functions:sec:operations};
+  Exercise~\bookref{measurable-functions:exr:ae-limit} \\
+3.4 Definition~3.2 (essential supremum), Proposition~3.9 &
+  Definition~\bookref{lp:def:lp} \\
+3.5.1--3.5.3 Random variables, $\mathcal F_X$, distributions &
+  Definitions~\bookref{measurable-functions:def:random-variable},
+  \bookref{measurable-functions:def:distribution};
+  Definition~\bookref{probability-spaces:def:generated} \\
+3.5.4 Independence of random variables &
+  Definition~\bookref{probability-spaces:def:independence},
+  Corollary~\bookref{probability-spaces:cor:rv} \\
+3.5.5 Proposition~3.11, 3.12 ($X=f(S(N))$) &
+  Lemma~\bookref{conditional-expectation:lem:doob-dynkin}
+  (Doob--Dynkin) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What Capi\'nski \& Kopp do differently}
+
+\paragraph{Functions on subsets of $\R$.} Capi\'nski \& Kopp define
+measurability only for functions $f\colon E\to\R$ with $E\subset\R$
+Lebesgue measurable (Definition~3.1), by asking that the preimage of every
+\emph{interval} be measurable. The book defines a measurable map between
+any two measurable spaces, by preimages of all measurable sets
+(Definition~\bookref{measurable-functions:def:map}), and then shows that it
+is enough to check a generating family
+(Lemma~\bookref{measurable-functions:lem:generators}). The two agree for
+real functions because intervals generate the Borel sets; Capi\'nski \&
+Kopp's Theorem~3.1 is the case of half-lines.
+
+\paragraph{Sums by rationals, products by squares.} The proof of
+Theorem~3.2 is the one in the book
+(Theorem~\bookref{measurable-functions:thm:algebra}): $\{f+g<a\}$ is a
+countable union over rationals, and $fg=\frac14((f+g)^2-(f-g)^2)$. Lemma~3.3
+($F(f,g)$ is measurable for continuous $F$) is the two-dimensional version
+of the book's Proposition~\bookref{measurable-functions:prop:composition};
+it uses that open subsets of $\R^2$ are countable unions of rectangles,
+which the book proves for $\R^d$ in \bookch{ch:outer-measure}.
+
+\paragraph{Simple functions later.} Approximation by simple functions,
+which the book puts in \bookch{ch:measurable-functions}
+(Theorem~\bookref{measurable-functions:thm:approximation}), comes in
+Capi\'nski \& Kopp's Chapter~4 (Proposition~4.10), although its proof of
+Proposition~3.11 already uses it. Egorov's and Luzin's theorems, also in
+\bookch{ch:measurable-functions}, are not in Capi\'nski \& Kopp.
+
+\paragraph{Essential supremum here, $L^\infty$ later.} The essential
+supremum is introduced here for its own sake; the book introduces it
+together with $L^\infty$ in \bookch{ch:lp}.
+
+\paragraph{Probability alongside.} Random variables, their distributions
+and independence are introduced in the same chapter. The book introduces
+random variables and distributions with measurable functions
+(\bookch{ch:measurable-functions}) but postpones independence to
+\bookch{ch:probability-spaces}, where it can be expressed with product
+measures. Capi\'nski \& Kopp's Proposition~3.11 (a random variable
+measurable for $\sigma(S(N))$ is a function of $S(N)$) is the
+Doob--Dynkin lemma of the book
+(Lemma~\bookref{conditional-expectation:lem:doob-dynkin}).
+
+\section{Points to watch}
+
+\begin{pitfall}[Real or extended values]
+Definition~3.1 is stated for $f\colon E\to\R$ and writes
+$f^{-1}(I)=\{x\in\R:f(x)\in I\}$, which should be $\{x\in E:\dots\}$. Yet
+Section~3.1 introduces $\overline\R=[-\infty,\infty]$, the hint to
+Exercise~3.2 mentions infinite levels, and Theorem~3.5 needs extended
+values ($\sup_nf_n$ can be $+\infty$). For $f\colon E\to\overline\R$ the
+right definition is: $f^{-1}(I)\in\mathcal M$ for every interval
+$I\subset\R$ \emph{and} $f^{-1}(\{\infty\})$, $f^{-1}(\{-\infty\})\in
+\mathcal M$; equivalently, any one of the conditions of Theorem~3.1 for
+all real $a$ (the infinite levels follow, e.g.\
+$\{f=\infty\}=\bigcap_n\{f>n\}$). Theorem~3.2 is about real-valued
+functions only, since $f+g$ is undefined where $\infty-\infty$ occurs.
+\end{pitfall}
+
+\begin{pitfall}[The $\sigma$-field generated by the identity]
+Example~3.3 states that for $X(\omega)=\omega$ on $([0,1],\mathcal M,m)$,
+$\mathcal F_X=\mathcal M$. In fact $\mathcal F_X=\{X^{-1}(B):B\in\mathcal B\}$
+is the Borel $\sigma$-field of $[0,1]$, which is strictly smaller than
+$\mathcal M$ (there are Lebesgue measurable sets that are not Borel,
+Remark~3.2 and Theorem~\bookref{measurable-sets:thm:not-borel} of the
+book). The conclusion of the example (a non-trivial $\sigma$-field is not
+independent of itself) is unaffected. Also, in 3.5.2 the definition reads
+$\{S\subset\mathcal F:\dots\}$ for $\{S\in\mathcal F:\dots\}$.
+\end{pitfall}
+
+\begin{pitfall}[Discrete variables]
+Section~3.5.3 defines a discrete random variable as one taking ``finitely
+many different values, except possibly on some null set'', and then writes
+$P_X=\sum_{i=1}^{\infty}p_i\delta_{a_i}$, with the geometric and Poisson
+laws as examples. The intended definition is \emph{countably} many values.
+\end{pitfall}
+
+\begin{pitfall}[Small slips]
+\begin{itemize}
+  \item Example~3.1: the car leaves between 12 noon and 1~pm (``12 am'' is
+        midnight).
+  \item The proof of Proposition~3.11 switches from $X$ to $Y$ in step 3,
+        and $f=\limsup f_n$ must be set to $0$ where the $\limsup$ is
+        infinite (this does not happen on the range of $S(N)$).
+  \item Proposition~3.12 should say: each $X(n)$ is of the form
+        $f_n(S(0),\dots,S(n))$ with $f_n\colon\R^{n+1}\to\R$ Borel; its
+        proof writes $(S(1),\dots,S(N))$ and $B\subset\R^N$ where
+        $(S(0),\dots,S(N))$ and $B\subset\R^{N+1}$ are meant.
+\end{itemize}
+\end{pitfall}
+
+\begin{pitfall}[Two solutions in Chapter 9 need repair]
+\begin{itemize}
+  \item Exercise~3.5: the solution writes the convergence set as
+        $\{\liminf f_n-\limsup f_n=0\}$, but the difference is undefined
+        where both are $+\infty$ or both $-\infty$, and those points are
+        exactly where $f_n$ diverges to $\pm\infty$. See the solution
+        below.
+  \item Exercise~3.6: the solution argues that $f^{-1}((z,M))$ is a
+        non-empty open set, with $M=\sup f$. For a constant function
+        $f\equiv M$ this set is empty. The right set is
+        $f^{-1}((z,\infty))$. Moreover the statement needs the domain to
+        be open (or at least that non-empty relatively open subsets of the
+        domain have positive measure): on $E=[0,1]\cup\{2\}$, the
+        continuous function equal to $0$ on $[0,1]$ and $1$ at $2$ has
+        $\operatorname{ess\,sup}f=0<1=\sup f$.
+\end{itemize}
+\end{pitfall}
+
+\section{Exercises}
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{3.1}{Monotone functions}
+Show that every monotone function $f\colon\R\to\R$ is measurable.
+\end{ckexercise}
+\solutionhead
+Let $f$ be increasing and $a\in\R$. The set $S=\{x:f(x)>a\}$ is an
+\emph{up-set}: if $x\in S$ and $y\ge x$, then $f(y)\ge f(x)>a$, so $y\in S$.
+An up-set of $\R$ is $\varnothing$, $\R$, or $[b,\infty)$ or $(b,\infty)$
+with $b=\inf S$: every $y>b$ is above some element of $S$, hence in $S$, and
+no $y<b$ is in $S$. All of these are Borel sets, so by Theorem~3.1(b) $f$
+is measurable (even Borel). If $f$ is decreasing, $-f$ is increasing and
+$f=-(-f)$ is measurable by Theorem~3.2. (The solution in Chapter~9 treats
+only increasing $f$.)
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{3.2}{Level sets}
+Show that if $f$ is measurable, every level set $\{x:f(x)=a\}$ is
+measurable, for $a\in\overline\R$.
+\end{ckexercise}
+\solutionhead
+For real $a$, $\{f=a\}=\{f\ge a\}\cap\{f\le a\}$, an intersection of two
+measurable sets by Theorem~3.1. For $a=+\infty$,
+$\{f=\infty\}=\bigcap_{n\ge1}\{f>n\}$, and for $a=-\infty$,
+$\{f=-\infty\}=\bigcap_{n\ge1}\{f<-n\}$, countable intersections of
+measurable sets.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{3.3}{Truncation}
+For measurable $f$ and real $a$, show that $f^a=\min(f,a)$ ($a$ where
+$f>a$, $f$ elsewhere) is measurable.
+\end{ckexercise}
+\solutionhead
+For real $b$: if $b\ge a$, $\{f^a\le b\}=E$ (the whole domain); if $b<a$,
+$\{f^a\le b\}=\{f\le b\}$. Both are measurable, so $f^a$ is measurable by
+Theorem~3.1(e). (Alternatively, $f^a=\min(f,a)$ is the minimum of two
+measurable functions, Theorem~3.5.)
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{3.4}{A non-measurable function with measurable square}
+Find a non-measurable $f$ such that $f^2$ is measurable.
+\end{ckexercise}
+\solutionhead
+Let $A\subset\R$ be non-measurable (a Vitali set,
+Theorem~\bookref{measurable-sets:thm:vitali} of the book), and
+$f=\ind_A-\ind_{\R\setminus A}$. Then $\{f>0\}=A$ is not measurable, so $f$
+is not, while $f^2\equiv1$ is. The same $f$ shows that $|f|$ measurable
+does not imply $f$ measurable (Proposition~3.4(ii)).
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{3.5}{The convergence set}
+For measurable $f_n$, show that $\{x:f_n(x)\text{ converges}\}$ is
+measurable.
+\end{ckexercise}
+\solutionhead
+We read ``converges'' as ``has a finite limit'', and take the $f_n$
+real-valued. By the Cauchy criterion, $f_n(x)$ converges if and only if for
+every $k$ there is $N$ with $|f_m(x)-f_n(x)|<\frac1k$ for all $m,n\ge N$,
+that is,
+\[
+  \{f_n\text{ converges}\}=\bigcap_{k\ge1}\bigcup_{N\ge1}
+  \bigcap_{m,n\ge N}\Bigl\{|f_m-f_n|<\tfrac1k\Bigr\},
+\]
+a countable combination of measurable sets ($f_m-f_n$ is measurable by
+Theorem~3.2). Equivalently, with the measurable functions
+$g=\limsup_nf_n$ and $h=\liminf_nf_n$ (Theorem~3.5), the set is
+$\{h=g\}\cap\{g\in\R\}$, measurable because
+$\{h<g\}=\bigcup_{q\in\Q}(\{h<q\}\cap\{q<g\})$. If ``converges'' includes
+the limits $\pm\infty$, add $\{h=\infty\}\cup\{g=-\infty\}$, measurable by
+Exercise~3.2.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{3.6}{Essential supremum and supremum}
+Show that $\operatorname{ess\,sup}f\le\sup f$ for measurable $f$, with
+equality when $f$ is continuous (on $\R$, or on an open set).
+\end{ckexercise}
+\solutionhead
+\emph{Inequality.} If $\sup f=\infty$ there is nothing to prove. Otherwise
+$f\le\sup f$ everywhere, hence almost everywhere, so $\sup f$ is one of the
+$z$ in the definition of $\operatorname{ess\,sup}f=\inf\{z:f\le z\text{
+a.e.}\}$, which is therefore at most $\sup f$.
+
+\emph{Equality for continuous $f$ on an open set $E$.} Suppose
+$\operatorname{ess\,sup}f<\sup f$ and take a real $z$ strictly between
+them. Since $z>\operatorname{ess\,sup}f$, $f\le z$ a.e., so the set
+$\{f>z\}=f^{-1}((z,\infty))$ is null. But it is open (continuity, $E$
+open) and non-empty (since $z<\sup f$), so it contains an interval of
+positive length, a contradiction. (If $\sup f=\infty$, the same argument
+with any real $z$ shows $\operatorname{ess\,sup}f=\infty$.) See the points
+to watch for why the openness of the domain matters.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{3.7}{$\mathcal F_X$ is the smallest $\sigma$-field}
+Show that $\mathcal F_X=\{X^{-1}(B):B\in\mathcal B\}$ is the smallest
+$\sigma$-field containing all the sets $X^{-1}(B)$, $B$ Borel.
+\end{ckexercise}
+\solutionhead
+$\mathcal F_X$ is a $\sigma$-field: $X^{-1}(\R)=\Omega$, and preimages
+commute with complements and countable unions,
+$X^{-1}(\R\setminus B)=\Omega\setminus X^{-1}(B)$ and
+$X^{-1}(\bigcup_nB_n)=\bigcup_nX^{-1}(B_n)$. It contains all the sets
+$X^{-1}(B)$, by definition. And any $\sigma$-field $\mathcal G$ containing
+them contains $\mathcal F_X$, which consists of exactly these sets. So it
+is the smallest one.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{3.8}{Images}
+Is $\{X(A):A\in\mathcal F\}$ a $\sigma$-field?
+\end{ckexercise}
+\solutionhead
+Not in general. Take $\Omega=\R$, $\mathcal F=\mathcal B$ and $X(x)=x^2$.
+Every image $X(A)$ is contained in $[0,\infty)$, so the family does not
+contain $\R$ (nor the complement $(-\infty,0)$ of $X(\R)=[0,\infty)$). Even
+the sets of the family are of the wrong kind: images of Borel sets under
+continuous maps need not be Borel
+(Exercise~\bookref{measurable-functions:exr:composition} of the book gives
+a related example). Images do not commute with
+complements or intersections; preimages do, which is why measurability is
+defined with preimages.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{3.9}{A down-and-out call}
+Find the function $f$ with $X=f(S(0),\dots,S(N))$ for a European call with
+strike $K$ that is cancelled if the price falls below a barrier $L<S(0)$
+before the exercise date $N$.
+\end{ckexercise}
+\solutionhead
+The option pays $(S(N)-K)^+$ provided $S(n)\ge L$ for $n=0,\dots,N-1$,
+and nothing otherwise:
+\[
+  f(x_0,\dots,x_N)=(x_N-K)^+\,\ind_{\{\min(x_0,\dots,x_{N-1})\ge L\}} .
+\]
+$f$ is Borel: $(x_N-K)^+$ is continuous, and the set where the minimum is
+at least $L$ is closed. The solution in Chapter~9 takes the minimum over
+$x_0,\dots,x_N$, which also cancels the option if the price is below $L$
+exactly at time $N$; when $K\ge L$ (the usual case) the two definitions
+give the same payoff, since then $x_N<L$ implies $(x_N-K)^+=0$.
+
+% ---------------------------------------------------------------------
+\paragraph{The implications left to the reader in Theorem 3.1.} The proof
+shows (b)$\Rightarrow$(a). The others reduce to it by complements and
+countable unions: (c)$\Rightarrow$(b) since
+$\{f>a\}=\bigcup_n\{f\ge a+\frac1n\}$; (d)$\Leftrightarrow$(c) and
+(e)$\Leftrightarrow$(b) since $\{f<a\}$ and $\{f\le a\}$ are the
+complements in $E$ of $\{f\ge a\}$ and $\{f>a\}$.
