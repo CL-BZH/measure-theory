@@ -380,12 +380,17 @@ additivity. Let $h=f+g$. Then $h^+-h^-=f^+-f^-+g^+-g^-$, that is,
 \[
   h^++f^-+g^-=h^-+f^++g^+,
 \]
-an identity between non-negative functions; integrating with
-\cref{integral:cor:mct}(ii) and rearranging the finite numbers gives
-$\int h=\int f+\int g$. For $c\ge0$, $(cf)^\pm=cf^\pm$; for $c<0$,
-$(cf)^+=|c|f^-$ and $(cf)^-=|c|f^+$; both cases follow from
-\cref{integral:prop:first}(ii). If $f\le g$ a.e., then $g-f\ge0$ a.e., so
-$\int g-\int f=\int(g-f)\ge0$. Finally
+an identity between non-negative functions. Integrating with
+\cref{integral:cor:mct}(ii),
+$\int h^++\int f^-+\int g^-=\int h^-+\int f^++\int g^+$; all six numbers are
+finite (each function is at most $|h|$, $|f|$ or $|g|$), so we may
+rearrange: $\int h^+-\int h^-=(\int f^+-\int f^-)+(\int g^+-\int g^-)$, that
+is, $\int h=\int f+\int g$. For $c\ge0$, $(cf)^\pm=cf^\pm$, so by
+\cref{integral:prop:first}(ii) $\int cf=c\int f^+-c\int f^-=c\int f$. For
+$c<0$, $(cf)^+=|c|f^-$ and $(cf)^-=|c|f^+$, so
+$\int cf=|c|\int f^--|c|\int f^+=c\int f$. If $f\le g$ a.e., then
+$(g-f)^-=0$ a.e., so $\int(g-f)^-=0$ (\cref{integral:prop:first}(iv)) and,
+by what precedes, $\int g-\int f=\int(g-f)=\int(g-f)^+\ge0$. Finally
 $|\int f|=|\int f^+-\int f^-|\le\int f^++\int f^-=\int|f|$.
 \end{proof}
 
@@ -550,7 +555,10 @@ For $g=\ind_C$, both sides are $\mu(T^{-1}(C))$, since $\ind_C\circ
 T=\ind_{T^{-1}(C)}$. By linearity it holds for non-negative simple $g$; by
 \cref{measurable-functions:thm:approximation} and monotone convergence (on
 both sides, as $\varphi_n\circ T\uparrow g\circ T$) for non-negative
-measurable $g$; and by splitting $g=g^+-g^-$ for integrable $g$.
+measurable $g$. For $g\in\mathcal L^1(T_*\mu)$, $(g\circ T)^\pm=g^\pm\circ
+T$, and the non-negative case gives $\int_X(g\circ T)^\pm\,d\mu=
+\int_Yg^\pm\,d(T_*\mu)<\infty$; so $g\circ T\in\mathcal L^1(\mu)$, and
+subtracting the two equalities gives the formula for $g$.
 \end{proof}
 
 For a random variable $X$ with law $\Prob_X$, this says
