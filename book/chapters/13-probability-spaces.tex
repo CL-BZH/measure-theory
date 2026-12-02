@@ -169,9 +169,14 @@ It contains $\Omega$ and $\mathcal P_1$, is closed under proper
 differences (subtract the equations for $B\subset A$) and under increasing
 unions (continuity from below): it is a $\lambda$-system. By the $\pi$-$\lambda$
 theorem (\cref{measure-spaces:thm:pi-lambda}) it contains
-$\sigma(\mathcal P_1)$. So $\sigma(\mathcal P_1),\mathcal P_2,\dots,
-\mathcal P_n$ are independent $\pi$-systems containing $\Omega$. Repeat
-with the second index, and so on.
+$\sigma(\mathcal P_1)$. As $A_2,\dots,A_n$ were arbitrary,
+$\sigma(\mathcal P_1),\mathcal P_2,\dots,\mathcal P_n$ are independent
+$\pi$-systems containing $\Omega$. The same argument applied to the
+second index, with $\sigma(\mathcal P_1),\mathcal P_3,\dots,\mathcal P_n$
+in place of $\mathcal P_1,\mathcal P_3,\dots,\mathcal P_n$, shows that
+$\sigma(\mathcal P_1),\sigma(\mathcal P_2),\mathcal P_3,\dots,\mathcal P_n$
+are independent; after $n$ such steps, all the $\sigma(\mathcal P_i)$
+are.
 \end{proof}
 
 \begin{corollary}[Independence of random variables]
@@ -191,8 +196,9 @@ following are equivalent:
 (a)$\Rightarrow$(b) is the definition with $B_i=(-\infty,x_i]$.
 (b)$\Rightarrow$(a): the sets $\{X_i\le x\}$, $x\in\R$, form a
 $\pi$-system generating $\sigma(X_i)$ (the half-lines generate
-$\mathcal B(\R)$), and (b) with some $x_j\to\infty$ gives the equations
-for sub-families; apply \cref{probability-spaces:prop:pi}.
+$\mathcal B(\R)$), and letting some of the $x_j$ tend to $\infty$ in (b)
+gives the equations for sub-families (continuity from below, as
+$\{X_j\le x_j\}\uparrow\Omega$); apply \cref{probability-spaces:prop:pi}.
 (a)$\Leftrightarrow$(c): both measures in (c) give the box
 $B_1\times\dots\times B_n$ the values $\Prob(X_1\in B_1,\dots,X_n\in B_n)$
 and $\prod_i\Prob(X_i\in B_i)$ respectively, and (a) says these are equal
@@ -216,8 +222,11 @@ $g(X_{n+1},\dots,X_{n+m})$ are independent.
 \begin{proof}
 Let $\mathcal P_j$ be the set of finite intersections
 $A_1\cap\dots\cap A_r$ with $A_i\in\mathcal F_{k_i}$ for distinct
-$k_1,\dots,k_r\in K_j$. It is a $\pi$-system generating $\mathcal G_j$,
-and the $\mathcal P_j$ are independent: the probability of an
+$k_1,\dots,k_r\in K_j$. It is a $\pi$-system: in the intersection of two
+such sets, the factors coming from the same $\mathcal F_k$ can be merged
+into one, as $\mathcal F_k$ is closed under intersections. It contains
+every $\mathcal F_k$, $k\in K_j$, and is contained in $\mathcal G_j$, so
+it generates $\mathcal G_j$. The $\mathcal P_j$ are independent: the probability of an
 intersection of elements of different $\mathcal P_j$ is the product of
 the probabilities of all the $A_i$ involved, because these come from
 distinct $\mathcal F_k$, and grouping the factors by $j$ gives the
@@ -387,10 +396,15 @@ in $[-\infty,\infty]$.
 \end{corollary}
 
 \begin{proof}
-$F(y)=\Prob(Y\le y)\in\{0,1\}$ for every $y$, by the theorem. Let
-$c=\inf\{y\in\R:F(y)=1\}\in[-\infty,\infty]$ (with $\inf\varnothing=
-\infty$). Then $\Prob(Y\le c+\frac1k)=1$ and $\Prob(Y\le c-\frac1k)=0$ for
-every $k$ (when these make sense), so $\Prob(Y=c)=1$.
+For $y\in\R$, $\{Y\le y\}\in\mathcal T$, so $F(y)=\Prob(Y\le y)\in\{0,1\}$
+by the theorem. Let $c=\inf\{y\in\R:F(y)=1\}\in[-\infty,\infty]$ (with
+$\inf\varnothing=\infty$). As $F$ is increasing, $F(y)=1$ for $y>c$ and
+$F(y)=0$ for $y<c$. If $c\in\R$, continuity from above and from below
+give $\Prob(Y\le c)=\lim_k\Prob(Y\le c+\frac1k)=1$ and
+$\Prob(Y<c)=\lim_k\Prob(Y\le c-\frac1k)=0$, so $\Prob(Y=c)=1$. If
+$c=\infty$, then $\Prob(Y\le k)=0$ for every $k$, so $\Prob(Y<\infty)=0$
+and $Y=\infty$ a.s. If $c=-\infty$, then $\Prob(Y\le-k)=1$ for every $k$,
+so $\Prob(Y=-\infty)=\lim_k\Prob(Y\le-k)=1$.
 \end{proof}
 
 For instance, for independent $X_n$, $\limsup_n(X_1+\dots+X_n)/n$ is
@@ -423,9 +437,17 @@ uniform on $[0,1]$: $\Prob(V\le x)=x$ for $x\in[0,1]$.
 \begin{proof}
 For $e_1,\dots,e_n\in\{0,1\}$, the set $\{d_1=e_1,\dots,d_n=e_n\}$ is the
 dyadic interval $[j2^{-n},(j+1)2^{-n})$ with $j=\sum_ke_k2^{n-k}$, of
-measure $2^{-n}=\prod_{k\le n}m(d_k=e_k)$. For variables with finitely many
-values this factorization for all values is equivalent to independence
-(\cref{probability-spaces:exr:discrete}).
+measure $2^{-n}$. Summing over the $2^{n-1}$ choices of the other digits,
+$m(d_k=e)=2^{n-1}2^{-n}=\frac12$ for $k\le n$ and $e\in\{0,1\}$, so
+$m(d_1=e_1,\dots,d_n=e_n)=\prod_{k\le n}m(d_k=e_k)$. For Borel
+$B_1,\dots,B_n$, the event $\{d_1\in B_1,\dots,d_n\in B_n\}$ is the
+disjoint union of these events over $e_k\in B_k\cap\{0,1\}$; summing the
+factorization over these $e_k$ gives
+$m(d_1\in B_1,\dots,d_n\in B_n)=\prod_{k\le n}m(d_k\in B_k)$. Taking
+$B_k=\R$ for the indices not in a given finite set $J\subset\{1,\dots,n\}$
+gives the product formula for the sub-family $(d_k)_{k\in J}$; as $n$ is
+arbitrary, every finite sub-family of $(d_k)$ is independent, which is
+independence of the sequence.
 
 Conversely, fix $n$, and for $j<2^n$ let $E_j$ be the event that
 $\xi_1,\dots,\xi_n$ are the first $n$ binary digits of $j2^{-n}$; by
@@ -435,9 +457,11 @@ these closed intervals, so $\Prob(V=a)\le2\cdot2^{-n}$ for every $n$: $V$
 has no atoms. If the first $n$ digits are those of $i2^{-n}$ with $i\ge
 j$, then $V\ge j2^{-n}$; so $\{V<j2^{-n}\}\subset\bigcup_{i<j}E_i\subset
 \{V\le j2^{-n}\}$, and since $V$ has no atoms,
-$\Prob(V\le j2^{-n})=j2^{-n}$. Both sides of $\Prob(V\le x)=x$ are
-increasing in $x$ and agree on the dense set of dyadic rationals, and the
-left side is right-continuous, so they agree for all $x\in[0,1]$.
+$\Prob(V\le j2^{-n})=\Prob(V<j2^{-n})=\sum_{i<j}\Prob(E_i)=j2^{-n}$
+(the $E_i$ are disjoint). So $\Prob(V\le x)=x$ for every dyadic rational
+$x\in[0,1]$. For $x\in[0,1)$, take dyadic rationals $x_n\downarrow x$;
+by continuity from above, $\Prob(V\le x)=\lim_n\Prob(V\le x_n)=
+\lim_nx_n=x$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -540,14 +564,17 @@ $\nu(U\setminus F)<\eps$.
         $\bigcup_{k\le N}F_k\uparrow\bigcup_kF_k$, the closed set
         $F=\bigcup_{k\le N}F_k$ satisfies
         $\nu\bigl(\bigcup_kF_k\setminus F\bigr)<\eps$ for $N$ large. Then
-        $F\subset B\subset U$ and
+        $F\subset B\subset U$, and as $U\setminus\bigcup_kF_k\subset
+        \bigcup_k(U_k\setminus F_k)$,
         $\nu(U\setminus F)\le\sum_k\nu(U_k\setminus F_k)+\eps<2\eps$.
 \end{itemize}
 So $\mathcal G$ is a $\sigma$-algebra containing the closed sets, hence
 the open sets, hence $\mathcal G=\mathcal B(\R^n)$. Given $B$ and $\eps$,
 take closed $F\subset B$ with $\nu(B\setminus F)<\frac\eps2$; the compact
 sets $F\cap[-r,r]^n$ increase to $F$ as $r\to\infty$, so one of them,
-$K$, has $\nu(F\setminus K)<\frac\eps2$.
+$K$, has $\nu(F\setminus K)<\frac\eps2$ (continuity from below). Then
+$K\subset B$ and $\nu(B\setminus K)=\nu(B\setminus F)+\nu(F\setminus K)
+<\eps$.
 \end{proof}
 
 \begin{theorem}[Kolmogorov's extension theorem]
@@ -566,8 +593,11 @@ number of coordinates: $\pi_{[n]}^{-1}(B)=\pi_{[m]}^{-1}(B\times\R^{m-n})$
 for $m\ge n$. So two cylinders can be written with the same $m$, and the
 cylinders form an algebra $\mathcal C_0$ (complements and finite unions are
 taken inside $\R^m$). Define $\mu_0(\pi_{[n]}^{-1}(B))=\mu_n(B)$. This
-does not depend on the description, because consistency gives
-$\mu_m(B\times\R^{m-n})=\mu_n(B)$ by induction, and $\mu_0$ is finitely
+does not depend on the description: if $\pi_{[n]}^{-1}(B)=
+\pi_{[m]}^{-1}(B')$ with $m\ge n$, then $\pi_{[m]}^{-1}(B')=
+\pi_{[m]}^{-1}(B\times\R^{m-n})$, and since $\pi_{[m]}$ is onto,
+$B'=B\times\R^{m-n}$; consistency gives $\mu_m(B\times\R^{m-n})=\mu_n(B)$
+by induction on $m$. And $\mu_0$ is finitely
 additive (write the sets with the same $m$ and use additivity of
 $\mu_m$).
 
@@ -597,9 +627,12 @@ closed. So $x\in D_j\subset C_j$ for every $j$.
 
 \emph{Premeasure.} Let $C\in\mathcal C_0$ be a disjoint union of
 $C_1,C_2,\ldots\in\mathcal C_0$. The cylinders
-$C\setminus(C_1\cup\dots\cup C_k)$ decrease to $\varnothing$, so by the
-previous step their measures, $\mu_0(C)-\sum_{i\le k}\mu_0(C_i)$, tend to
-$0$: $\mu_0$ is a premeasure.
+$C\setminus(C_1\cup\dots\cup C_k)$ decrease to $\varnothing$, and by
+finite additivity their measures are $\mu_0(C)-\sum_{i\le k}\mu_0(C_i)$,
+a decreasing sequence. If it stayed $\ge\eps$ for some $\eps>0$, the
+previous step would give a point in the intersection of these cylinders,
+which is empty. So it tends to $0$: $\mu_0(C)=\sum_i\mu_0(C_i)$, and
+$\mu_0$ is a premeasure.
 
 \emph{Extension and uniqueness.} The cylinders generate $\mathcal B^\N$
 (each $\pi_i$ is measurable for $\sigma(\mathcal C_0)$, and every cylinder
