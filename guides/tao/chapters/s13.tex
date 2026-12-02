@@ -1,0 +1,494 @@
+% Reading guide, Tao, Section 1.3
+\chapter{The Lebesgue integral}
+\label{tao:1.3}
+
+\section{Where it is in the book}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}
+    >{\raggedright\arraybackslash}p{0.44\textwidth}
+    >{\raggedright\arraybackslash}X@{}}
+\toprule
+Tao & The book \\
+\midrule
+1.3.1 Simple functions and their integral (Definitions~1.3.2, 1.3.3),
+  well-definedness (Lemma~1.3.4) &
+  Definitions~\bookref{measurable-functions:def:simple},
+  \bookref{integral:def:simple},
+  Lemma~\bookref{integral:lem:representation},
+  Proposition~\bookref{integral:prop:simple} \\
+1.3.2 Measurable functions (Definitions~1.3.8, 1.3.11,
+  Lemma~1.3.9) &
+  Proposition~\bookref{measurable-functions:prop:criterion},
+  Theorems~\bookref{measurable-functions:thm:algebra},
+  \bookref{measurable-functions:thm:limits},
+  \bookref{measurable-functions:thm:approximation} \\
+Riemann integrable functions (Exercises~1.3.9, 1.3.17) &
+  Theorem~\bookref{riemann-lebesgue:thm:agree} \\
+1.3.3 Lower and upper integrals, the unsigned integral
+  (Definitions~1.3.12, 1.3.13), additivity (Corollary~1.3.14) &
+  Definition~\bookref{integral:def:nonnegative},
+  Corollary~\bookref{integral:cor:mct} \\
+Area under the graph (Exercise~1.3.13) &
+  Theorem~\bookref{products:thm:area} \\
+Markov's inequality (Lemma~1.3.15) &
+  Proposition~\bookref{integral:prop:first} \\
+1.3.4 Absolute integrability, $L^1$, triangle inequality
+  (Definition~1.3.17, Lemma~1.3.19) &
+  Definition~\bookref{integral:def:integrable},
+  Theorem~\bookref{integral:thm:linearity},
+  Definition~\bookref{lp:def:lp} \\
+1.3.5 Approximation of $L^1$ functions (Theorem~1.3.20) &
+  Proposition~\bookref{lp:prop:dense} \\
+Egorov (Theorem~1.3.26), the moving bump (Remark~1.3.27) &
+  Theorem~\bookref{measurable-functions:thm:egorov},
+  Exercise~\bookref{measurable-functions:exr:egorov} \\
+Lusin (Theorem~1.3.28) &
+  Theorem~\bookref{measurable-functions:thm:luzin} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What Tao does differently}
+
+\paragraph{Only $\R^d$, and before the abstract theory.} Tao builds the
+integral for Lebesgue measure on $\R^d$ alone; abstract measure spaces come
+in his Section~1.4. The book builds it once, on an arbitrary measure space
+(\bookch{ch:integral}), so that the probability chapters can use it
+unchanged.
+
+\paragraph{Measurable means ``limit of simple functions''.} Tao calls an
+unsigned function measurable when it is a pointwise limit of simple
+functions (Definition~1.3.8), and the level-set conditions appear as
+equivalent forms (Lemma~1.3.9). The book starts from preimages
+(Definition~\bookref{measurable-functions:def:map}) and proves the
+approximation by simple functions as
+Theorem~\bookref{measurable-functions:thm:approximation}. Tao's unsigned
+simple functions may take the value $+\infty$; the book's are real valued.
+The two lower integrals agree, since a simple $g\le f$ with $g=+\infty$ on
+$A$ is the limit of the real valued $\min(g,n)$.
+
+\paragraph{Additivity before monotone convergence.} Tao also defines the
+\emph{upper} integral (an infimum over simple $h\ge f$) and gets
+additivity of the integral by squeezing: lower and upper integrals agree
+for bounded functions with support of finite measure
+(Exercise~1.3.11), the lower integral is superadditive and the upper one
+subadditive, and truncation passes to the general case
+(Corollary~1.3.14). The book has no upper integral; additivity follows
+from the monotone convergence theorem (Corollary~\bookref{integral:cor:mct}),
+which Tao proves only in Section~1.4.
+
+\paragraph{Complex values.} Tao integrates complex functions from the
+start, and his triangle inequality (Lemma~1.3.19) has the phase rotation
+trick for them. The book stays with real and extended real functions.
+
+\paragraph{Littlewood's principles on $\R^d$.} Tao's Egorov theorem holds on
+all of $\R^d$, with \emph{locally} uniform convergence (uniform on bounded
+sets) outside a set of small measure; the book's version is on a space of
+finite measure, with uniform convergence. Tao's Lusin theorem is for
+absolutely integrable functions on $\R^d$ and gives a restriction that is
+continuous on the complement of a small set; the book's is for measurable
+functions on a set of finite measure and gives a closed set. Exercises
+1.3.23 and~1.3.24 close the gap.
+
+\section{Points to watch}
+
+\begin{pitfall}[Misprints and conventions]
+\begin{itemize}
+  \item In Exercise~1.3.21, $\lfloor x\rfloor$ is the greatest integer
+        \emph{less than or equal to}~$x$, and the claim is ``if and only
+        if the series $\sum_nc_n$ is absolutely convergent''.
+  \item Tao's region in Exercise~1.3.13 is $0\le t\le f(x)$, the book's
+        in Theorem~\bookref{products:thm:area} is $0\le t<f(x)$. They have
+        the same measure; the solution of 1.3.13 below shows it without
+        Tonelli.
+  \item Markov's inequality is stated with $\{f\ge\lambda\}$; the version
+        with $\{f>\lambda\}$ follows since it is a smaller set.
+\end{itemize}
+\end{pitfall}
+
+\begin{pitfall}[Products and the convention $0\cdot\infty=0$]
+With $0\cdot\infty=0$, multiplication on $[0,+\infty]$ is not continuous
+at $(0,+\infty)$: $\frac1n\cdot\infty=\infty$ for every $n$, but
+$0\cdot\infty=0$. So in Exercise~1.3.3(vii) one cannot just multiply two
+arbitrary sequences of simple approximations. Increasing approximations
+(Lemma~1.3.9(iv)) do work: if $0\le f_n\uparrow f$ and $0\le g_n\uparrow
+g$, then $f_ng_n\uparrow fg$ at every point.
+\end{pitfall}
+
+\begin{pitfall}[The limiting argument of Corollary~1.3.14]
+Only the inequality $\int(f+g)\le\int f+\int g$ needs truncation, since
+the other one is superadditivity of the lower integral. For it, use the
+pointwise bound $\min(f+g,n)\le\min(f,n)+\min(g,n)$, the bounded case, and
+horizontal truncation; the same with vertical truncation.
+\end{pitfall}
+
+\begin{pitfall}[Locally uniform is the most one gets]
+In Egorov's theorem on $\R^d$ the convergence outside the small set is
+only locally uniform (the moving bump $\ind_{[n,n+1]}$, Remark~1.3.27), and
+the small set cannot be taken null ($\frac1{nx}\ind_{x>0}$,
+Example~1.3.25). On a set of finite measure the convergence becomes
+uniform, as in the book.
+\end{pitfall}
+
+\section{Exercises}
+
+\taohint{1.3.1}{Properties of the simple unsigned integral, and their
+uniqueness.}{write $f$ and $g$ on a common partition into disjoint
+measurable sets $E_1,\dots,E_k$ (the Venn diagram atoms); then every
+property is checked atom by atom. For (ii), $\sum_ic_im(E_i)<\infty$ means
+that $c_i<\infty$ when $m(E_i)>0$ and $m(E_i)<\infty$ when $c_i>0$. For
+uniqueness, (i) and~(vi) alone force $I(\sum_ic_i\ind_{E_i})=\sum_i
+c_im(E_i)$, also when some $c_i=+\infty$.}
+
+\taohint{1.3.2}{Properties of the complex simple integral, and their
+uniqueness.}{follow Tao's hint: for real $f,g$ write
+$(f+g)^++f^-+g^-=(f+g)^-+f^++g^+$ and integrate with 1.3.1(i), all terms
+being finite. For $c=a+ib$ use $(a+ib)(u+iv)=(au-bv)+i(av+bu)$.
+Uniqueness: linearity and compatibility with $m$ fix the value on every
+$\sum_ic_i\ind_{E_i}$ with $m(E_i)<\infty$.}
+
+\taohint{1.3.3}{Continuous, simple, $\sup$, $\inf$, $\limsup$,
+$\liminf$, a.e.\ equal, a.e.\ limits, $\varphi\circ f$, $f+g$, $fg$ are
+measurable.}{use Lemma~1.3.9(v):
+$\{\sup_nf_n>\lambda\}=\bigcup_n\{f_n>\lambda\}$,
+$\{\inf_nf_n\ge\lambda\}=\bigcap_n\{f_n\ge\lambda\}$, and
+$\limsup_n=\inf_N\sup_{n\ge N}$. For (iv), $\{g>\lambda\}$ and
+$\{f>\lambda\}$ differ inside a null set, and subsets of null sets are
+measurable. For (v), $f=\limsup_nf_n$ almost everywhere. For (vi), use
+Lemma~1.3.9(x) on $\varphi^{-1}(U)\cap[0,+\infty)$ and treat
+$\{f=+\infty\}=\bigcap_n\{f>n\}$ apart. For (vii), take increasing simple
+approximations (see Points to watch).}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.3.4}{Bounded measurable functions}
+Show that $f\colon\R^d\to[0,+\infty]$ is bounded and measurable if and
+only if it is the uniform limit of bounded simple functions.
+\end{taoexercise}
+\solutionhead
+Suppose $0\le f\le M$ and $f$ is measurable. Put
+$\varphi_n=2^{-n}\lfloor2^nf\rfloor$, that is, $\varphi_n=k2^{-n}$ on
+\[
+  A_{n,k}=\{x:k2^{-n}\le f(x)<(k+1)2^{-n}\},\qquad
+  0\le k\le M2^n .
+\]
+The sets $A_{n,k}$ are measurable (Lemma~1.3.9(ix)), there are finitely
+many of them, so $\varphi_n$ is a bounded simple function, and
+$0\le f-\varphi_n<2^{-n}$ everywhere. Thus $\varphi_n\to f$ uniformly.
+
+Conversely, let bounded simple $f_n$ converge uniformly to $f$. Then $f$
+is a pointwise limit of simple functions, hence measurable
+(Definition~1.3.8). Choose $n$ with $|f-f_n|\le1$ everywhere (this forces
+$f$ to be finite); then $f\le f_n+1\le\sup f_n+1<\infty$.
+
+\taohint{1.3.5}{An unsigned function is simple if and only if it is
+measurable with finitely many values.}{a simple function is measurable by
+1.3.3(ii). Conversely $f=\sum_cc\,\ind_{f^{-1}(c)}$, the sum over its
+finitely many values $c$; the level sets are measurable by Lemma~1.3.9(xi)
+when $c<\infty$, and $\{f=+\infty\}=\bigcap_n\{f>n\}$.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.3.6}{The region under a graph is measurable}
+For measurable $f\colon\R^d\to[0,+\infty]$, show that
+$\{(x,t)\in\R^d\times\R:0\le t\le f(x)\}$ is a measurable subset of
+$\R^{d+1}$.
+\end{taoexercise}
+\solutionhead
+Write $R_<(f)=\{(x,t):0\le t<f(x)\}$ and $R_\le(f)=\{(x,t):0\le t\le
+f(x)\}$.
+
+\emph{Simple functions.} Let $\varphi=\sum_{i=1}^kc_i\ind_{E_i}$ with the
+$E_i$ disjoint and measurable and $c_i\in(0,+\infty]$. Then
+\[
+  R_<(\varphi)=\bigcup_{i=1}^kE_i\times[0,c_i),
+\]
+a finite disjoint union of products of measurable sets. By
+Exercise~1.2.22(ii) it is measurable, with
+\[
+  m(R_<(\varphi))=\sum_ic_im(E_i)=\operatorname{Simp}\int\varphi
+\]
+(for $c_i=+\infty$, $m(E_i\times[0,\infty))=\infty\cdot m(E_i)$, with
+$0\cdot\infty=0$).
+
+\emph{$R_<(f)$.} By Lemma~1.3.9(iv) there are simple $0\le\varphi_1\le
+\varphi_2\le\dots$ with $\sup_n\varphi_n=f$. If $t<f(x)$, then
+$t<\varphi_n(x)$ for $n$ large; and $\varphi_n\le f$. Hence
+$R_<(f)=\bigcup_nR_<(\varphi_n)$, an increasing union of measurable sets.
+
+\emph{$R_\le(f)$.} For $t\ge0$ and every $x$ (also when $f(x)=+\infty$),
+$t\le f(x)$ if and only if $t<f(x)+\frac1k$ for all $k\ge1$. Hence
+$R_\le(f)=\bigcap_kR_<(f+\frac1k)$, and $f+\frac1k$ is measurable by
+Exercise~1.3.3(vii).
+
+\taohint{1.3.7}{Five equivalent forms of measurability for complex
+functions.}{(i)$\Leftrightarrow$(ii) is the definition. (ii)$\Rightarrow$%
+(iii): if simple $f_n\to f$ a.e., then $(\operatorname{Re}f_n)^+\to
+(\operatorname{Re}f)^+$ a.e.\ by continuity; use Lemma~1.3.9(iii).
+(iii)$\Rightarrow$(iv): an open $U\subset\C$ is a countable union of open
+rectangles, and $\{\operatorname{Re}f>a\}$ is $\{(\operatorname{Re}f)^+>
+a\}$ for $a\ge0$ and the complement of $\{(\operatorname{Re}f)^-\ge-a\}$
+for $a<0$. (iv)$\Leftrightarrow$(v) by complements.
+(iv)$\Rightarrow$(ii): with half-open dyadic squares $Q$ of side $2^{-n}$
+in $\{|z|\le n\}$ and a point $z_Q\in Q$, take $f_n=\sum_Qz_Q
+\ind_{f^{-1}(Q)}$; each $Q$ is an intersection of open and closed half
+planes. Set $f=0$ where it is undefined.}
+
+\taohint{1.3.8}{Complex analogues of 1.3.3 and~1.3.5.}{use
+1.3.7(iv): preimages of open sets under continuous maps are open, and
+$(\varphi\circ f)^{-1}(U)=f^{-1}(\varphi^{-1}(U))$. For limits, pass to the
+positive and negative parts of real and imaginary parts (1.3.7(iii)) and
+use 1.3.3. For $f+g$ and $fg$, add and multiply simple approximations:
+there are no infinities in $\C$.}
+
+\taohint{1.3.9}{A Riemann integrable $f\colon[a,b]\to\R$, extended by $0$,
+is measurable.}{$f$ is bounded; take step functions $\varphi_k\le f\le
+\psi_k$ with $\int(\psi_k-\varphi_k)<\frac1k$. With
+$\varphi=\sup_k\varphi_k$ and $\psi=\inf_k\psi_k$, monotonicity gives
+$\int(\psi-\varphi)=0$, so $\psi=\varphi$ a.e.\ (1.3.18(ii)) and $f=\varphi$
+a.e. Compare Theorem~\bookref{riemann-lebesgue:thm:agree} of the book.}
+
+\taohint{1.3.10}{Properties of the lower (and upper) Lebesgue
+integral.}{(i) $f$ itself is a candidate in both definitions.
+(ii), (iv) a simple function may be changed on a null set. (iii) for
+$c>0$, $g\mapsto cg$ maps the simple functions below $f$ onto those below
+$cf$. (v)--(vi) if
+$g_1\le f$ and $g_2\le g$ are simple, then $g_1+g_2\le f+g$; the same with
+$\ge$. (vii) superadditivity, and $g=g\ind_E+g\ind_{\R^d\setminus E}$.
+(viii) for simple $g=\sum_ic_i\ind_{E_i}\le f$, $\min(g,n)\le\min(f,n)$
+and $\sum_i\min(c_i,n)m(E_i)\to\sum_ic_im(E_i)$. (ix) the same with
+$g\ind_{\{|x|\le n\}}$ and Exercise~1.2.11. (x) for simple $\varphi\le f$
+one has $g\le s-\varphi$, where $s=f+g$; for simple $h\ge g$ one has
+$s-\min(h,s)\le f$. The final question is answered in the solution of
+1.3.11: both truncations fail for the upper integral.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.3.11}{Lower and upper integrals agree}
+Let $f\colon\R^d\to[0,+\infty]$ be measurable, bounded, and zero outside a
+set of finite measure. Show that its lower and upper Lebesgue integrals
+are equal. What happens without boundedness, or without the finite
+measure support?
+\end{taoexercise}
+\solutionhead
+Let $0\le f\le M$ and $f=0$ outside $E$, with $m(E)<\infty$. Take
+$\varphi_n$ as in the solution of 1.3.4, so $\varphi_n\le f\le\varphi_n+
+2^{-n}$. Since $\varphi_n\le f$, $\varphi_n$ vanishes outside $E$, and
+$h_n=(\varphi_n+2^{-n})\ind_E$ is a simple function with $f\le h_n$. Hence
+\[
+  \operatorname{Simp}\int\varphi_n
+  \le\underline{\int}f\le\overline{\int}f
+  \le\operatorname{Simp}\int h_n
+  =\operatorname{Simp}\int\varphi_n+2^{-n}m(E).
+\]
+All terms are at most $(M+1)m(E)<\infty$, and the gap is at most
+$2^{-n}m(E)\to0$.
+
+\emph{Unbounded.} Let $I_k=[2^{-k},2^{-k+1})$ and $f=\sum_{k\ge1}k
+\ind_{I_k}$, so $f=k$ on $I_k$ and $f=0$ elsewhere. For an integer $K$,
+\[
+  \min(f,K)=\sum_{k<K}k\ind_{I_k}+K\ind_{(0,2^{-K+1})}
+\]
+is simple, with integral $\sum_{k<K}k2^{-k}+K2^{-K+1}\to2$. By horizontal
+truncation (1.3.10(viii)), $\underline\int f=2$. But a simple $h\ge f$
+takes finitely many values; if $c$ is the largest finite one, then
+$h=+\infty$ on $(0,2^{-K})$ for an integer $K>c$, so
+$\operatorname{Simp}\int h=+\infty$. Thus $\overline\int f=+\infty\ne2$.
+Since $\overline\int\min(f,K)=\underline\int\min(f,K)\to2$ by the first
+part, horizontal truncation fails for the upper integral.
+
+\emph{Support of infinite measure.} Let $f=\sum_{k\ge0}2^{-k}
+\ind_{[k,k+1)}$. By vertical truncation (1.3.10(ix)), $\underline\int f=
+\lim_n\sum_{k<n}2^{-k}=2$. A simple $h\ge f$ is positive on
+$[0,\infty)$, and it takes finitely many values, so $h\ge c$ there for some
+$c>0$; hence $\overline\int f=+\infty$. Since
+$\overline\int f\ind_{\{|x|\le n\}}\le2$, vertical truncation fails for
+the upper integral too.
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.3.12}{Upper integral and outer measure}
+Show that $\overline\int\ind_E=m^*(E)$ for every $E\subset\R^d$. Conclude
+that without measurability the upper and lower integrals need not be
+additive.
+\end{taoexercise}
+\solutionhead
+If $U\supset E$ is open, then $\ind_U$ is simple and $\ind_U\ge\ind_E$, so
+$\overline\int\ind_E\le m(U)$; by outer regularity (Lemma~1.2.12), the
+infimum over such $U$ is $m^*(E)$. Conversely, let $h\ge\ind_E$ be simple
+and $F=\{h\ge1\}$. Then $F$ is measurable, $E\subset F$ and $h\ge\ind_F$, so
+$\operatorname{Simp}\int h\ge m(F)\ge m^*(E)$.
+
+\emph{Upper integral.} By Exercise~1.2.26 there are disjoint $E,F$ with
+$m^*(E\cup F)\ne m^*(E)+m^*(F)$. Since $\ind_E+\ind_F=\ind_{E\cup F}$, the
+first part gives $\overline\int(\ind_E+\ind_F)\ne\overline\int\ind_E+
+\overline\int\ind_F$.
+
+\emph{Lower integral.} In the same way, $\underline\int\ind_E=
+\sup\{m(F):F\subset E\text{ measurable}\}$: a simple $g\le\ind_E$ satisfies
+$g\le\ind_F$ with $F=\{g>0\}\subset E$. Let $V\subset[0,1]$ be the Vitali
+set of Proposition~1.2.18, whose translates $V+q$, $q\in\Q$, are disjoint,
+and with $m^*(V)>0$. If $F\subset V$ is measurable, the sets $F+q$,
+$q\in\Q\cap[0,1]$, are disjoint and lie in $[0,2]$, so $m(F)=0$; hence
+$\underline\int\ind_V=0$. If $F\subset[0,1]\setminus V$ is measurable,
+then $V\subset[0,1]\setminus F$ and $m(F)\le1-m^*(V)$. Therefore
+\[
+  \underline\int\bigl(\ind_V+\ind_{[0,1]\setminus V}\bigr)=1
+  >0+\bigl(1-m^*(V)\bigr)\ge\underline\int\ind_V
+  +\underline\int\ind_{[0,1]\setminus V}.
+\]
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.3.13}{The integral is an area}
+For measurable $f\colon\R^d\to[0,+\infty]$, show that $\int f$ equals the
+$(d+1)$-dimensional measure of $\{(x,t):0\le t\le f(x)\}$.
+\end{taoexercise}
+\solutionhead
+We use the notation and the facts of the solution of 1.3.6.
+
+\emph{The open region.} If $g\le f$ is simple, then $R_<(g)\subset
+R_<(f)$, so $\operatorname{Simp}\int g=m(R_<(g))\le m(R_<(f))$; taking the
+supremum, $\int f\le m(R_<(f))$. Conversely, with simple $\varphi_n
+\uparrow f$, upward monotone convergence (Exercise~1.2.11(i)) gives
+\[
+  m(R_<(f))=\lim_nm(R_<(\varphi_n))
+  =\lim_n\operatorname{Simp}\int\varphi_n\le\int f .
+\]
+So $m(R_<(f))=\int f$.
+
+\emph{The closed region.} Let $\eps>0$. If $0<t\le f(x)$, then
+$t<(1+\eps)f(x)$ (also when $f(x)=+\infty$). Hence
+\[
+  R_<(f)\subset R_\le(f)\subset R_<\bigl((1+\eps)f\bigr)
+  \cup\bigl(\R^d\times\{0\}\bigr),
+\]
+and $\R^d\times\{0\}$ is null (Exercise~1.2.22(ii)). With homogeneity
+(Exercise~1.3.10(iii)), $\int f\le m(R_\le(f))\le(1+\eps)\int f$. Let
+$\eps\to0$ (if $\int f=+\infty$ there is nothing to prove).
+
+\taohint{1.3.14}{The Lebesgue integral is the only map with
+compatibility, finite additivity and the two truncation
+properties.}{additivity gives monotonicity: if $f\le g$, let $r=g-f$ where
+$f<\infty$ and $r=0$ elsewhere; then $g=f+r$ and $I(g)=I(f)+I(r)\ge I(f)$.
+For $f$ bounded and zero
+outside $E$ of finite measure, write $f=\varphi_n+r_n$ with $\varphi_n$ as
+in 1.3.4 and $0\le r_n\le2^{-n}\ind_E$; then $|I(f)-
+\operatorname{Simp}\int\varphi_n|\le2^{-n}m(E)$, so $I(f)=\int f$. Then pass
+to general $f$ with the two truncations, which both $I$ and $\int$
+satisfy.}
+
+\taohint{1.3.15}{Translation invariance.}{$\{f(\cdot+y)>\lambda\}=
+\{f>\lambda\}-y$ is measurable (Exercise~1.2.20), and $g\mapsto
+g(\cdot+y)$ is a bijection between simple functions below $f$ and below
+$f(\cdot+y)$ that preserves the simple integral.}
+
+\taohint{1.3.16}{Linear change of variables.}{$\{f\circ T^{-1}>\lambda\}=
+T(\{f>\lambda\})$ is measurable, and $\int\ind_E(T^{-1}x)\,dx=m(T(E))=
+|\det T|\,m(E)$ by Exercise~1.2.21. Extend to simple functions by
+linearity, and to $f$ through the bijection $g\mapsto g\circ T^{-1}$ of
+simple functions below $f$ onto those below $f\circ T^{-1}$.}
+
+\taohint{1.3.17}{The Lebesgue and Riemann integrals agree.}{with the step
+functions of the hint to 1.3.9, $\int\varphi_k\le\int f\le\int\psi_k$ by
+monotonicity, and the outer terms are lower and upper Riemann sums that
+both tend to $\int_a^bf$. This is Theorem~\bookref{riemann-lebesgue:thm:agree}
+of the book.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.3.18}{Consequences of Markov's inequality}
+Let $f\colon\R^d\to[0,+\infty]$ be measurable. (i) If $\int f<\infty$,
+show that $f$ is finite almost everywhere, and show that the converse
+fails. (ii) Show that $\int f=0$ if and only if $f=0$ almost everywhere.
+\end{taoexercise}
+\solutionhead
+(i) For every $\lambda>0$, $\{f=+\infty\}\subset\{f\ge\lambda\}$, so
+Markov's inequality gives $m(\{f=+\infty\})\le\frac1\lambda\int f$, which
+tends to $0$ as $\lambda\to\infty$. The constant function $1$ is finite
+everywhere, with $\int_{\R^d}1=m(\R^d)=+\infty$.
+
+(ii) If $f=0$ a.e., then $\int f=\int0=0$ by Exercise~1.3.10(iv).
+Conversely, if $\int f=0$, Markov gives $m(\{f\ge\frac1n\})\le n\int f=0$
+for every $n$, and $\{f>0\}=\bigcup_n\{f\ge\frac1n\}$ is null.
+
+\taohint{1.3.19}{The integral is $*$-linear on $L^1$.}{as in 1.3.2, with
+Corollary~1.3.14 in place of 1.3.1(i): for real $f,g$, integrate
+$(f+g)^++f^-+g^-=(f+g)^-+f^++g^+$, all terms finite; for $c<0$ the
+positive and negative parts swap.}
+
+\taohint{1.3.20}{Translation, linear change of variables and Riemann
+compatibility for absolutely integrable functions.}{split $f$ into the
+positive and negative parts of its real and imaginary parts; each operation
+commutes with this splitting, and each part is a finite unsigned integral.
+For Riemann integrable $f$, $\max(\operatorname{Re}f,0)$ and the others
+are Riemann integrable.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.3.21}{Series as integrals}
+For complex numbers $(c_n)_{n\in\Z}$, let $f=\sum_{n\in\Z}c_n
+\ind_{[n,n+1)}$, so that $f(x)=c_{\lfloor x\rfloor}$. Show that $f$ is
+absolutely integrable if and only if $\sum_n|c_n|<\infty$, and that then
+$\int_\R f=\sum_{n\in\Z}c_n$.
+\end{taoexercise}
+\solutionhead
+$f$ is measurable, as the pointwise limit of the simple functions
+$f_N=\sum_{|n|\le N}c_n\ind_{[n,n+1)}$. For an integer $N\ge1$, the
+function $|f|\ind_{\{|x|\le N\}}$ equals the simple function
+$\sum_{n=-N}^{N-1}|c_n|\ind_{[n,n+1)}$ except at the point $N$, so
+\[
+  \int|f|\ind_{\{|x|\le N\}}=\sum_{n=-N}^{N-1}|c_n| .
+\]
+By vertical truncation (1.3.10(ix)), $\int|f|=\sum_{n\in\Z}|c_n|$, which
+proves the first claim. In the same way $\int f\ind_{\{|x|\le N\}}=
+\sum_{n=-N}^{N-1}c_n$. If $\sum_n|c_n|<\infty$, then by linearity, the
+triangle inequality (Lemma~1.3.19) and Corollary~1.3.14,
+\[
+  \Bigl|\int f-\sum_{n=-N}^{N-1}c_n\Bigr|
+  =\Bigl|\int f\ind_{\{|x|>N\}}\Bigr|
+  \le\int|f|-\int|f|\ind_{\{|x|\le N\}}\to0 .
+\]
+The partial sums $\sum_{n=-N}^{N-1}c_n$ tend to $\sum_{n\in\Z}c_n$, since
+the series converges absolutely.
+
+\taohint{1.3.22}{$\int_Ef=\int_{E\cup F}f\ind_E$ and $\int_E f+\int_Ff=
+\int_{E\cup F}f$.}{both sides are integrals over $\R^d$ of extensions by
+zero; the extension of $f$ from $E\cup F$ equals the sum of the extensions
+from $E$ and from $F$, because $E$ and $F$ are disjoint. Use linearity.}
+
+\taohint{1.3.23}{Lusin for locally integrable, then for measurable a.e.\
+finite functions.}{apply Lusin to $f\ind_{B(0,n+1)}$ with $\eps2^{-n}$ and
+take the union $E$ of the exceptional sets: on $B(0,n)\setminus E$, $f$
+agrees with a function whose restriction is continuous, and continuity is
+local. For measurable $f$, $g=f/(1+|f|^2)^{1/2}$ is bounded, hence locally
+integrable, and $f=g/(1-|g|^2)^{1/2}$ where $f$ is finite.}
+
+\taohint{1.3.24}{Measurable means a.e.\ limit of continuous functions;
+Lusin from Egorov.}{if: continuous functions are measurable, and a.e.\
+limits of measurable functions are measurable (1.3.8). Only if: by
+1.3.25(ii), on $B(0,n)$ outside a set of measure $2^{-n-1}$ the function
+is bounded; approximate the bounded part in $L^1$ by a continuous $f_n$
+(Theorem~1.3.20(iii)) and use Markov. The sets $\{x\in B(0,n):|f-f_n|\ge
+\frac1n\}$ then have summable measures, so almost every $x$ lies in only
+finitely many of them. Lusin: by Egorov, $f_n\to f$ locally uniformly
+outside a set of measure~$\eps$, and a locally uniform limit of continuous
+functions is continuous.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.3.25}{Littlewood-like principles}
+(i) If $f\in L^1(\R^d)$ and $\eps>0$, show that
+$\int_{\R^d\setminus B(0,R)}|f|\le\eps$ for some $R$. (ii) If
+$f\colon\R^d\to\C$ is measurable and $\eps>0$, show that there is a
+measurable set $E$ with $m(E)\le\eps$ outside which $f$ is locally
+bounded: for every $R>0$ there is $M<\infty$ with $|f|\le M$ on
+$B(0,R)\setminus E$.
+\end{taoexercise}
+\solutionhead
+(i) By vertical truncation, $\int|f|\ind_{\{|x|\le R\}}\to\int|f|$ as
+$R\to\infty$ through the integers. By Corollary~1.3.14,
+$\int|f|\ind_{\{|x|>R\}}=\int|f|-\int|f|\ind_{\{|x|\le R\}}$, all terms
+being finite, and this tends to~$0$. The ball $B(0,R)$ and
+$\{|x|\le R\}$ differ by a null sphere.
+
+(ii) Fix an integer $R\ge1$. The sets $F_{R,M}=\{x\in B(0,R):|f(x)|>M\}$,
+$M=1,2,\dots$, are measurable, decrease in $M$, have finite measure and
+empty intersection, because $f$ takes finite values. By downward monotone
+convergence (Exercise~1.2.11(ii)) there is $M_R$ with
+$m(F_{R,M_R})\le\eps2^{-R}$. Let $E=\bigcup_{R\ge1}F_{R,M_R}$; then
+$m(E)\le\eps$. If $R>0$, choose an integer $R'\ge R$: for $x\in
+B(0,R)\setminus E$ we have $x\notin F_{R',M_{R'}}$, so $|f(x)|\le M_{R'}$.
