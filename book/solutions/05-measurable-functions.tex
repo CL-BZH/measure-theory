@@ -1,0 +1,110 @@
+% Solutions to the exercises of Chapter 5 (Measurable Functions)
+\solchapter{ch:measurable-functions}{Measurable Functions}
+
+% ---------------------------------------------------------------------
+\solution{measurable-functions:exr:monotone}
+Let $I=\{f>a\}$. If $x\in I$ and $y>x$, then $f(y)\ge f(x)>a$, so $y\in I$:
+with every point, $I$ contains everything to its right. Such a set is
+$\varnothing$, $\R$, or a half-line $(c,\infty)$ or $[c,\infty)$ with
+$c=\inf I$: indeed every $y>c$ is to the right of some point of $I$ (by
+definition of the infimum), so $(c,\infty)\subset I\subset[c,\infty)$.
+Intervals are Borel sets, so $f$ is Borel measurable by
+Proposition~\ref*{book-measurable-functions:prop:criterion}. A decreasing
+$f$ is handled by $-f$.
+
+% ---------------------------------------------------------------------
+\solution{measurable-functions:exr:extended}
+Let $\bar{\mathcal B}$ be the collection of $B\subset[-\infty,\infty]$
+with $B\cap\R\in\mathcal B(\R)$. It contains $\varnothing$; if
+$B\in\bar{\mathcal B}$, then $([-\infty,\infty]\setminus B)\cap\R
+=\R\setminus(B\cap\R)\in\mathcal B(\R)$; and
+$(\bigcup_nB_n)\cap\R=\bigcup_n(B_n\cap\R)$. So it is a $\sigma$-algebra.
+
+Let $\mathcal G=\sigma(\{(a,+\infty]:a\in\R\})$. Each $(a,+\infty]$ is in
+$\bar{\mathcal B}$, so $\mathcal G\subset\bar{\mathcal B}$. Conversely,
+$\mathcal G$ contains $\{+\infty\}=\bigcap_n(n,+\infty]$, the sets
+$(a,+\infty)=(a,+\infty]\setminus\{+\infty\}$, hence (by
+Proposition~\ref*{book-measure-spaces:prop:borel-generators}, complements
+of the half-lines $(-\infty,a]$) every Borel subset of $\R$; and
+$\{-\infty\}=[-\infty,\infty]\setminus\bigcup_n(-n,+\infty]$. A set
+$B\in\bar{\mathcal B}$ is the union of $B\cap\R$ and of at most the two
+points $\pm\infty$, hence in $\mathcal G$.
+
+% ---------------------------------------------------------------------
+\solution{measurable-functions:exr:abs}
+$|f|=1$ on $[0,1]$, a constant, hence measurable. But
+$\{f>0\}=V$, which is not Lebesgue measurable
+(Theorem~\ref*{book-measurable-sets:thm:vitali}), so $f$ is not Lebesgue
+measurable. So the converse of ``$f$ measurable $\Rightarrow$ $|f|$
+measurable'' fails; this will matter in Chapter~\ref*{book-ch:integral},
+where integrability is defined for measurable $f$ with $\int|f|<\infty$,
+and measurability of $f$ itself must be assumed.
+
+% ---------------------------------------------------------------------
+\solution{measurable-functions:exr:composition}
+$M$ is Lebesgue measurable (a subset of the null set $C$), so $\ind_M$ is
+Lebesgue measurable (Example~\ref*{book-measurable-functions:ex:examples}).
+$\psi^{-1}$ is continuous by
+Theorem~\ref*{book-measurable-sets:thm:not-borel}(i).
+For $y\in[0,2]$, $\ind_M(\psi^{-1}(y))=1$ exactly when $\psi^{-1}(y)\in M$,
+that is $y\in\psi(M)=W$. So $f\circ\psi^{-1}=\ind_W$, and $W$ is not
+Lebesgue measurable: $\{f\circ\psi^{-1}>\frac12\}=W$. A Lebesgue measurable
+function composed on the right with a continuous function need not be
+Lebesgue measurable, whereas
+Proposition~\ref*{book-measurable-functions:prop:composition} allows
+composition on the left with Borel functions.
+
+% ---------------------------------------------------------------------
+\solution{measurable-functions:exr:ae-limit}
+$f_n(x)=0=f(x)$ for $x\notin M$, so $f_n\to f$ outside $M\subset C$, and $C$
+is a Borel null set: $f_n\to f$ almost everywhere. But $\{f>\frac12\}=M$ is
+not a Borel set, so $f$ is not Borel measurable. There is no contradiction:
+the statement in Section~\ref*{book-measurable-functions:sec:operations}
+assumes a \emph{complete} measure space, and $(\R,\mathcal B,m)$ is not
+complete. In the completion $(\R,\mathcal L,m)$, $f$ is measurable.
+
+% ---------------------------------------------------------------------
+\solution{measurable-functions:exr:square}
+$Y=X^2$ takes values in $[0,1]$, so $F_Y(t)=0$ for $t<0$ and $F_Y(t)=1$ for
+$t\ge1$. For $0\le t<1$,
+\[
+  F_Y(t)=\Prob(X^2\le t)=\Prob(-\sqrt t\le X\le\sqrt t)
+  =\tfrac12\,m([-\sqrt t,\sqrt t])=\tfrac12\cdot2\sqrt t=\sqrt t .
+\]
+So $\Prob(Y\le\frac14)=\sqrt{1/4}=0.5$. Although $\frac14$ is only a quarter
+of the range $[0,1]$, half of the mass of $Y$ lies below it: squaring
+pushes the values of $X$ towards $0$.
+
+% ---------------------------------------------------------------------
+\solution{measurable-functions:exr:sampling}
+\emph{Exponential.} For $0<u<1$, $F(x)\ge u$ means $1-e^{-\lambda x}\ge u$,
+that is $x\ge-\frac1\lambda\ln(1-u)$; so
+$G(u)=-\frac1\lambda\ln(1-u)$. With $\lambda=2$:
+\[
+  G(0.5)=-\tfrac12\ln0.5=\tfrac12\ln2\approx0.3466,\qquad
+  G(0.9)=-\tfrac12\ln0.1=\tfrac12\ln10\approx1.1513 .
+\]
+\emph{Mixed distribution.} $F(x)=0$ for $x<0$, $0.3+0.5x$ on $[0,1)$, $1$
+for $x\ge1$.
+\begin{itemize}
+  \item $u=0.2$: $F(0)=0.3\ge0.2$, while $F(x)=0<0.2$ for $x<0$; so
+        $G(0.2)=0$. Every $u\in(0,0.3]$ gives $0$: the atom of mass $0.3$
+        at $0$.
+  \item $u=0.5$: on $[0,1)$, $0.3+0.5x\ge0.5$ iff $x\ge0.4$; so
+        $G(0.5)=0.4$.
+  \item $u=0.9$: $F(x)\le0.3+0.5x<0.8<0.9$ for $x<1$, and $F(1)=1\ge0.9$;
+        so $G(0.9)=1$. Every $u\in(0.8,1)$ gives $1$: the atom of mass
+        $0.2$ at $1$.
+\end{itemize}
+The flat stretches of $G$ correspond to the jumps of $F$, and the jumps of
+$G$ would correspond to flat stretches of $F$.
+
+% ---------------------------------------------------------------------
+\solution{measurable-functions:exr:egorov}
+Let $E$ be measurable with $m(\R\setminus E)<1$. For every $n$,
+$m([n,n+1])=1>m(\R\setminus E)$, so $[n,n+1]\not\subset\R\setminus E$:
+there is $x_n\in E\cap[n,n+1]$, and $f_n(x_n)=1$. Hence
+$\sup_E|f_n-0|=1$ for every $n$, and $f_n$ does not converge uniformly to
+$0$ on $E$. Egorov's theorem needs $\mu(X)<\infty$; here the ``mass'' of
+$f_n$ escapes to infinity, as in the tents of
+Example~\ref*{book-why-measure:ex:spike} it escaped into a spike.

@@ -25,7 +25,7 @@ The repository holds two kinds of documents.
   watch for in the text (misprints, missing hypotheses, sketched
   arguments), and it gives complete solutions to the textbook's exercises.
 
-**Status: work in progress.** Chapters 1–4 of the book and their solutions
+**Status: work in progress.** Chapters 1–5 of the book and their solutions
 are drafted; the other chapters are planned (each has its planned contents and
 its matching sections in the PDF). The guide to Capiński & Kopp covers
 Chapters 1–2; the guides to Axler and Tao are not started.
@@ -44,7 +44,7 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 2. Lebesgue Outer Measure *(drafted)*
 3. Lebesgue Measurable Sets *(drafted)*
 4. Abstract Measure Spaces *(drafted)*
-5. Measurable Functions
+5. Measurable Functions *(drafted)*
 
 **Part II — Integration**
 
