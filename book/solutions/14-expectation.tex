@@ -1,0 +1,120 @@
+% Solutions to the exercises of Chapter 14 (Expectation and Distributions)
+\solchapter{ch:expectation}{Expectation and Distributions}
+
+% ---------------------------------------------------------------------
+\solution{expectation:exr:normal-moments}
+All moments exist (Example~\ref*{book-expectation:ex:normal}). Integrate
+by parts on $[-R,R]$ with $z\gamma(z)\,dz=-d\gamma(z)$:
+\[
+  \int_{-R}^{R}z^{n+1}\gamma(z)\,dz=\bigl[-z^n\gamma(z)\bigr]_{-R}^{R}
+  +n\int_{-R}^{R}z^{n-1}\gamma(z)\,dz .
+\]
+The bracket tends to $0$, and dominated convergence gives
+$\E[Z^{n+1}]=n\E[Z^{n-1}]$. Starting from $\E[Z^0]=1$ and $\E[Z]=0$,
+$\E[Z^{2k}]=(2k-1)\E[Z^{2k-2}]=\dots=(2k-1)(2k-3)\cdots1$ and
+$\E[Z^{2k+1}]=0$.
+
+\emph{Check.} $e^{-t^2/2}=\sum_k\frac{(-1)^kt^{2k}}{2^kk!}$, so
+$\varphi_Z^{(2k)}(0)=(-1)^k\frac{(2k)!}{2^kk!}$. By
+Proposition~\ref*{book-expectation:prop:cf}(iv) this equals
+$i^{2k}\E[Z^{2k}]=(-1)^k\E[Z^{2k}]$, and indeed
+$\frac{(2k)!}{2^kk!}=\frac{(2k)(2k-1)\cdots1}{(2k)(2k-2)\cdots2}=
+(2k-1)(2k-3)\cdots1$.
+
+% ---------------------------------------------------------------------
+\solution{expectation:exr:jensen}
+(i) If $\E|X|^q=\infty$ there is nothing to prove. Otherwise
+$Y=|X|^p$ is integrable, since $|X|^p\le1+|X|^q$. The function
+$\varphi(y)=\max(y,0)^{q/p}$ is convex on $\R$ because $q/p\ge1$. By
+Jensen, $(\E|X|^p)^{q/p}=\varphi(\E Y)\le\E\varphi(Y)=\E|X|^q$; taking
+$q$-th roots, $\|X\|_p\le\|X\|_q$.
+
+(ii) $-\log$ is convex on $(0,\infty)$ (its second derivative is
+$1/x^2>0$, and a function with increasing derivative is convex). Jensen
+gives $-\log\E[X]\le\E[-\log X]$, with $\E[\log X]$ defined in
+$[-\infty,\infty)$.
+
+(iii) Let $X$ take the values $a_1,\dots,a_n$ with probability
+$\frac1n$ each (for repeated values, add the probabilities). By (ii),
+$\frac1n\sum_i\log a_i\le\log\bigl(\frac1n\sum_ia_i\bigr)$, and
+exponentiating, $(a_1\cdots a_n)^{1/n}\le\frac1n(a_1+\dots+a_n)$.
+
+% ---------------------------------------------------------------------
+\solution{expectation:exr:exponentials}
+\emph{Minimum.} For $t\ge0$, by independence,
+$\Prob(\min(X,Y)>t)=\Prob(X>t,Y>t)=e^{-\lambda t}e^{-\mu t}=
+e^{-(\lambda+\mu)t}$, which is the tail of the exponential law with rate
+$\lambda+\mu$; the distribution function determines the law.
+
+\emph{Which comes first.} By Proposition~\ref*{book-expectation:prop:joint}
+the pair has the joint density $\lambda e^{-\lambda x}\mu e^{-\mu y}$ on
+$(0,\infty)^2$. By Tonelli,
+\[
+  \Prob(X<Y)=\int_0^\infty\lambda e^{-\lambda x}
+  \Bigl(\int_x^\infty\mu e^{-\mu y}\,dy\Bigr)dx
+  =\int_0^\infty\lambda e^{-(\lambda+\mu)x}\,dx=\frac\lambda{\lambda+\mu}.
+\]
+
+% ---------------------------------------------------------------------
+\solution{expectation:exr:chi-square}
+For $y>0$, $F(y)=\Prob(Z^2\le y)=\Prob(-\sqrt y\le Z\le\sqrt y)=
+2\int_0^{\sqrt y}\gamma(z)\,dz$, and $F(y)=0$ for $y\le0$. Since $\gamma$
+is continuous, $F$ is continuously differentiable on $(0,\infty)$, with
+$F'(y)=2\gamma(\sqrt y)\frac1{2\sqrt y}=\frac1{\sqrt{2\pi y}}e^{-y/2}$ by
+the chain rule. For $0<\eps<y$, $F(y)-F(\eps)=\int_\eps^yF'$, and letting
+$\eps\to0$ ($F(\eps)\to0$, monotone convergence on the right),
+$F(y)=\int_0^yF'$. So $F'$ (extended by $0$) is a density of $Z^2$. This
+is the $\chi^2$ law with one degree of freedom; the monotone formula does
+not apply directly because $z\mapsto z^2$ is two-to-one, which is where
+the factor $2$ comes from.
+
+% ---------------------------------------------------------------------
+\solution{expectation:exr:poisson}
+By the transfer formula,
+$\varphi_X(t)=\sum_ke^{itk}e^{-\lambda}\frac{\lambda^k}{k!}
+=e^{-\lambda}\sum_k\frac{(\lambda e^{it})^k}{k!}=
+\exp(\lambda(e^{it}-1))$. All moments are finite
+($\sum_kk^je^{-\lambda}\lambda^k/k!<\infty$), so
+Proposition~\ref*{book-expectation:prop:cf}(iv) applies:
+$\varphi'(t)=i\lambda e^{it}\varphi(t)$ gives $i\E[X]=\varphi'(0)=i\lambda$,
+so $\E[X]=\lambda$; and
+$\varphi''(t)=\bigl(-\lambda e^{it}+(i\lambda e^{it})^2\bigr)\varphi(t)$
+gives $-\E[X^2]=\varphi''(0)=-\lambda-\lambda^2$, so
+$\operatorname{Var}(X)=\lambda+\lambda^2-\lambda^2=\lambda$.
+
+For independent Poisson $X,Y$ with parameters $\lambda,\mu$,
+$\varphi_{X+Y}(t)=\exp(\lambda(e^{it}-1))\exp(\mu(e^{it}-1))
+=\exp((\lambda+\mu)(e^{it}-1))$, the characteristic function of the
+Poisson law with parameter $\lambda+\mu$. By uniqueness
+(Theorem~\ref*{book-expectation:thm:uniqueness}), $X+Y$ has that law.
+
+% ---------------------------------------------------------------------
+\solution{expectation:exr:uncorrelated}
+$\E[X]=\frac13(-1+0+1)=0$ and $\E[XY]=\E[X^3]=0$, so
+$\operatorname{Cov}(X,Y)=\E[XY]-\E[X]\E[Y]=0$. But
+$\Prob(X=0,Y=0)=\Prob(X=0)=\frac13$, while
+$\Prob(X=0)\Prob(Y=0)=\frac13\cdot\frac13=\frac19$. So they are dependent:
+$Y$ is even a function of $X$. Covariance only detects linear dependence.
+
+% ---------------------------------------------------------------------
+\solution{expectation:exr:inversion}
+In the proof of Theorem~\ref*{book-expectation:thm:uniqueness}, $X+\sigma Z$
+has the density
+$p_\sigma(z)=\frac1{2\pi}\int e^{-itz}\varphi_X(t)e^{-\sigma^2t^2/2}\,dt$.
+The integrand is bounded by $|\varphi_X|$, integrable, so as $\sigma\to0$,
+$p_\sigma(z)\to p(z)=\frac1{2\pi}\int e^{-itz}\varphi_X(t)\,dt$ for every
+$z$, with $|p_\sigma|,|p|\le\frac1{2\pi}\int|\varphi_X|$. The function $p$
+is continuous by dominated convergence, and real, as a limit of the real
+functions $p_\sigma$.
+
+For $a<b$, $\Prob(a<X+\sigma Z\le b)=\int_a^bp_\sigma\to\int_a^bp$ by
+dominated convergence on $[a,b]$. On the other hand
+$\ind_{(a,b]}(X+\sigma Z)\to\ind_{(a,b]}(X)$ at every $\omega$ with
+$X(\omega)\notin\{a,b\}$, so if $\Prob(X=a)=\Prob(X=b)=0$, dominated
+convergence gives $\Prob(a<X+\sigma Z\le b)\to\Prob(a<X\le b)$. Hence
+$\Prob(a<X\le b)=\int_a^bp$ for all $a<b$ outside the countable set of
+atoms of $\Prob_X$; by right-continuity of both sides in $a$ and $b$, for
+all $a<b$. In particular $\int_a^bp\ge0$ for all intervals, so the
+continuous $p$ is $\ge0$. The measures $\Prob_X$ and $pm$ agree on the
+$\pi$-system of intervals $(a,b]$ and are finite, so they are equal: $p$
+is a density of $X$.

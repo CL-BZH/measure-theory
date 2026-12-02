@@ -25,7 +25,7 @@ The repository holds two kinds of documents.
   watch for in the text (misprints, missing hypotheses, sketched
   arguments), and it gives complete solutions to the textbook's exercises.
 
-**Status: work in progress.** Chapters 1–13 of the book and their solutions
+**Status: work in progress.** Chapters 1–14 of the book and their solutions
 are drafted; the other chapters are planned (each has its planned contents and
 its matching sections in the PDF). The guide to Capiński & Kopp covers
 Chapters 1–2; the guides to Axler and Tao are not started.
@@ -59,7 +59,7 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 **Part III — Probability**
 
 13. Probability Spaces and Independence *(drafted)*
-14. Expectation and Distributions
+14. Expectation and Distributions *(drafted)*
 15. Conditional Expectation
 16. Martingales
 17. Limit Theorems

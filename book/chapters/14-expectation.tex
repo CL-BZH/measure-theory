@@ -1,21 +1,602 @@
-% Chapter 14: Expectation and Distributions -- not written yet
+% Chapter 14: Expectation and Distributions
 \chapter{Expectation and Distributions}
 \label{ch:expectation}
 \chaptersubtitle{Integrals with respect to a probability measure}
 
-\begin{chapterplan}
+\begin{chapterintro}
+The expectation of a random variable is its integral against the
+probability measure. All the theorems of \cref{ch:integral} apply, and
+the change of variables for image measures turns every expectation
+$\E[g(X)]$ into an integral on $\R$ against the law of $X$, and then, when
+there is a density, into an ordinary integral. This chapter collects the
+tools that probability builds on this: moments and the inequalities of
+Markov, Chebyshev and Jensen; densities and how they transform; joint
+laws, the product rule $\E[XY]=\E[X]\E[Y]$ for independent variables, and
+the convolution formula for the law of a sum. It ends with characteristic
+functions, the Fourier transforms of laws: they turn sums of independent
+variables into products, and they determine the law, which is what the
+central limit theorem of \cref{ch:limit-theorems} will use.
+
+You will learn:
 \begin{itemize}
-  \item expectation as an integral; moments
-  \item distributions and densities; change of variables
-  \item joint distributions; independence and products
-  \item characteristic functions
+  \item expectation, the transfer formula $\E[g(X)]=\int g\,d\Prob_X$, and
+        moments;
+  \item Markov's, Chebyshev's and Jensen's inequalities;
+  \item densities and their transformation under monotone maps;
+  \item joint densities, independence, and the law of a sum
+        (convolution);
+  \item characteristic functions, the Gaussian example, and the
+        uniqueness theorem.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:integral,ch:products}, densities
+(\cref{ch:signed-rn}) and independence (\cref{ch:probability-spaces}).}
+\end{chapterintro}
+
+% =====================================================================
+\section{Expectation}
+\label{expectation:sec:expectation}
+% =====================================================================
+
+Let $(\Omega,\mathcal F,\Prob)$ be a probability space.
+
+\begin{definition}[Expectation]
+\label{expectation:def:expectation}
+For a random variable $X\ge0$, or $X$ integrable, the \emph{expectation}
+of $X$ is $\E[X]=\int_\Omega X\,d\Prob$. We write $X\in L^p$ if
+$\E[|X|^p]<\infty$; then $\E[X^k]$ is the \emph{$k$-th moment} of $X$
+($k\le p$). For $X\in L^2$, the \emph{variance} is
+$\operatorname{Var}(X)=\E[(X-\E X)^2]=\E[X^2]-(\E X)^2$, and for
+$X,Y\in L^2$ the \emph{covariance} is
+$\operatorname{Cov}(X,Y)=\E[(X-\E X)(Y-\E Y)]$.
+\end{definition}
+
+Everything about integrals applies: linearity, monotonicity, monotone and
+dominated convergence, Fatou's lemma. On a probability space, $L^p\subset
+L^q$ for $q\le p$, with $\|X\|_q\le\|X\|_p$ (\cref{lp:exr:inclusions}), so
+a variable with a finite $p$-th moment has all lower moments.
+
+\begin{proposition}[Transfer formula]
+\label{expectation:prop:transfer}
+Let $X$ be a random variable with law $\Prob_X$ and $g\colon\R\to\R$ Borel.
+Then $g(X)$ is integrable if and only if $g\in\mathcal L^1(\Prob_X)$, and
+\[
+  \E[g(X)]=\int_\R g\,d\Prob_X .
+\]
+The same holds for $g\ge0$ without integrability, and for random vectors
+$X=(X_1,\dots,X_n)$ and Borel $g\colon\R^n\to\R$. If $\Prob_X=pm$ has a
+density $p$, then $\E[g(X)]=\int g(x)p(x)\,dx$; if $X$ takes values in a
+countable set $S$, then $\E[g(X)]=\sum_{s\in S}g(s)\Prob(X=s)$.
+\end{proposition}
+
+\begin{proof}
+The first statements are \cref{integral:thm:pushforward} with $T=X$. With
+a density, apply \cref{signed-rn:prop:chain}. In the discrete case
+$\Prob_X=\sum_{s\in S}\Prob(X=s)\delta_s$, and integrals against a point
+mass $\delta_s$ evaluate at $s$.
+\end{proof}
+
+So expectations depend only on the law: two random variables with the same
+law, even on different probability spaces, have the same expectations of
+all functions. This is why the probability space is often left
+unspecified.
+
+\begin{example}[Normal moments]
+\label{expectation:ex:normal}
+Let $Z$ have the \emph{standard normal} law, with density
+$\gamma(z)=\frac1{\sqrt{2\pi}}e^{-z^2/2}$, which integrates to $1$
+(\cref{products:ex:gaussian}). Since $z^k\gamma(z)$ is integrable for
+every $k$, all moments exist; the odd ones vanish because $z^{2k+1}\gamma(z)$
+is odd. Integrating by parts on $[-R,R]$ with $u=z$ and
+$dv=z\gamma(z)\,dz=-d\gamma$,
+\[
+  \int_{-R}^{R}z^2\gamma(z)\,dz=\bigl[-z\gamma(z)\bigr]_{-R}^{R}
+  +\int_{-R}^{R}\gamma(z)\,dz\xrightarrow[R\to\infty]{}0+1 ,
+\]
+so $\E[Z^2]=1$ by dominated convergence: $\E[Z]=0$ and
+$\operatorname{Var}(Z)=1$. For $\mu\in\R$ and $\sigma>0$, the variable
+$X=\mu+\sigma Z$ has mean $\mu$, variance $\sigma^2$, and the density
+$\frac1\sigma\gamma\bigl(\frac{x-\mu}\sigma\bigr)$
+(\cref{expectation:thm:transformation}): this is the normal law
+$\mathcal N(\mu,\sigma^2)$.
+\end{example}
+
+% =====================================================================
+\section{Inequalities}
+\label{expectation:sec:inequalities}
+% =====================================================================
+
+\begin{proposition}[Markov and Chebyshev]
+\label{expectation:prop:chebyshev}
+For a random variable $X$ and $t>0$:
+$\Prob(|X|\ge t)\le\E[|X|]/t$, and, if $X\in L^2$,
+$\Prob(|X-\E X|\ge t)\le\operatorname{Var}(X)/t^2$.
+\end{proposition}
+
+\begin{proof}
+The first is \cref{integral:prop:first}(iii). Apply it to $(X-\E X)^2$
+and $t^2$ for the second.
+\end{proof}
+
+A function $\varphi\colon I\to\R$ on an interval is \emph{convex} if
+$\varphi((1-\lambda)x+\lambda y)\le(1-\lambda)\varphi(x)+\lambda\varphi(y)$
+for $x,y\in I$ and $\lambda\in[0,1]$: the graph lies below its chords.
+
+\begin{lemma}[Supporting lines]
+\label{expectation:lem:support}
+Let $\varphi$ be convex on an open interval $I$ and $x_0\in I$. There is
+$c\in\R$ with $\varphi(x)\ge\varphi(x_0)+c(x-x_0)$ for all $x\in I$.
+\end{lemma}
+
+\begin{proof}
+For $x<y$ in $I$ let $s(x,y)=\frac{\varphi(y)-\varphi(x)}{y-x}$, the slope
+of the chord. For $x<y<z$, writing $y$ as a convex combination of $x$ and
+$z$ in the definition of convexity gives $s(x,y)\le s(x,z)\le s(y,z)$:
+slopes of chords increase as either end point moves right. Hence
+$s(x,x_0)\le s(x_0,y)$ whenever $x<x_0<y$, and
+$c=\sup_{x<x_0}s(x,x_0)$ is finite with $s(x,x_0)\le c\le s(x_0,y)$. These
+two inequalities say $\varphi(x)\ge\varphi(x_0)+c(x-x_0)$ for $x<x_0$ and
+for $y>x_0$ respectively.
+\end{proof}
+
+\begin{theorem}[Jensen's inequality]
+\label{expectation:thm:jensen}
+Let $\varphi$ be convex on an open interval $I$, and $X$ an integrable
+random variable with $X\in I$ almost surely. Then $\E[X]\in I$,
+$\E[\varphi(X)]$ is defined in $(-\infty,\infty]$, and
+\[
+  \varphi(\E[X])\le\E[\varphi(X)] .
+\]
+\end{theorem}
+
+\begin{proof}
+If $I=(a,b)$ with $a$ finite, then $X>a$ a.s., so $\E[X]\ge a$, with
+equality only if $X=a$ a.s., which is excluded; likewise at $b$. So
+$x_0=\E[X]\in I$. With $c$ from \cref{expectation:lem:support},
+$\varphi(X)\ge\varphi(x_0)+c(X-x_0)$, an integrable lower bound; so
+$\varphi(X)^-$ is integrable, $\E[\varphi(X)]$ is defined, and taking
+expectations gives $\E[\varphi(X)]\ge\varphi(x_0)+c\cdot0$.
+\end{proof}
+
+\begin{intuition}
+For a convex $\varphi$, averaging and then applying $\varphi$ gives less
+than applying $\varphi$ and then averaging: the chord lies above the
+graph. With $\varphi(x)=x^2$ it is $(\E X)^2\le\E[X^2]$, that is
+$\operatorname{Var}(X)\ge0$; with $\varphi=-\log$ on $(0,\infty)$ it is
+$\E[\log X]\le\log\E[X]$, the inequality behind the evidence lower bound
+in variational inference (see the ML box below).
+\end{intuition}
+
+% =====================================================================
+\section{Densities and transformations}
+\label{expectation:sec:densities}
+% =====================================================================
+
+A random variable $X$ \emph{has a density} $p$ if $\Prob_X=pm$, that is
+$\Prob(X\in B)=\int_Bp\,dm$ for Borel $B$. By
+\cref{signed-rn:thm:stieltjes-ac}, this happens exactly when the
+distribution function $F_X$ is absolutely continuous on bounded intervals,
+and then $p=F_X'$ almost everywhere. To compute the density of $g(X)$ we
+need the change of variables formula for Lebesgue integrals in one
+dimension.
+
+\begin{lemma}[Change of variables on $\R$]
+\label{expectation:lem:substitution}
+Let $I,J$ be open intervals and $h\colon J\to I$ a bijection that is
+continuously differentiable with $h'>0$. For Borel $f\colon I\to[0,\infty]$,
+\[
+  \int_If(u)\,du=\int_Jf(h(s))\,h'(s)\,ds .
+\]
+\end{lemma}
+
+\begin{proof}
+Both sides are measures in $f=\ind_A$: $\nu_1(A)=m(A)$ and
+$\nu_2(A)=\int_J\ind_A(h(s))h'(s)\,ds$, for Borel $A\subset I$. For a
+compact interval $A=[\alpha,\beta]\subset I$, the set
+$\{s:h(s)\in A\}$ is $[h^{-1}(\alpha),h^{-1}(\beta)]$, and by the
+fundamental theorem of calculus for the continuous function $h'$,
+$\nu_2(A)=h(h^{-1}(\beta))-h(h^{-1}(\alpha))=\beta-\alpha=\nu_1(A)$.
+These intervals, with $\varnothing$, form a $\pi$-system generating the
+Borel sets of $I$, and $I$ is an increasing union of such intervals, of
+finite measure for both. By \cref{measure-spaces:thm:uniqueness},
+$\nu_1=\nu_2$. The formula then holds for simple $f$ by linearity, and
+for all $f\ge0$ by monotone convergence.
+\end{proof}
+
+\begin{theorem}[Densities under monotone maps]
+\label{expectation:thm:transformation}
+Let $X$ have density $p$, with $X\in I$ almost surely for an open interval
+$I$, and let $g\colon I\to J$ be a continuously differentiable bijection
+onto an open interval $J$, with $g'\ne0$. Then $Y=g(X)$ has the density
+\[
+  q(y)=p\bigl(g^{-1}(y)\bigr)\,\bigl|(g^{-1})'(y)\bigr|
+  \quad(y\in J),\qquad q=0\text{ outside }J .
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose $g'>0$ (otherwise replace $g(x)$ by $-g(x)$ and $Y$ by $-Y$,
+whose density is $q(-y)$). Then $h=g^{-1}\colon J\to I$ is continuously
+differentiable with $h'=1/g'\circ h>0$. For Borel $B\subset\R$,
+\[
+  \Prob(Y\in B)=\Prob(X\in h(B\cap J))=\int_I\ind_{h(B\cap J)}(u)p(u)\,du
+  =\int_J\ind_{B}(s)\,p(h(s))\,h'(s)\,ds
+\]
+by \cref{expectation:lem:substitution}, since
+$\ind_{h(B\cap J)}(h(s))=\ind_B(s)$ for $s\in J$.
+\end{proof}
+
+\begin{example}[Log-normal and exponential]
+\label{expectation:ex:lognormal}
+If $Z$ is standard normal, $Y=e^Z$ has density
+$q(y)=\gamma(\log y)\cdot\frac1y$ on $(0,\infty)$: the \emph{log-normal}
+law. If $U$ is uniform on $(0,1)$ and $\lambda>0$, the map
+$g(u)=-\frac1\lambda\log u$ is a decreasing bijection from $(0,1)$ onto
+$(0,\infty)$, with $g^{-1}(y)=e^{-\lambda y}$ and
+$|(g^{-1})'(y)|=\lambda e^{-\lambda y}$; so $Y=g(U)$ has density
+$1\cdot\lambda e^{-\lambda y}$ on $(0,\infty)$: the exponential law with
+rate $\lambda$, in agreement with \cref{measurable-functions:ex:exponential}.
+\end{example}
+
+The formula in $\R^n$ involves the Jacobian determinant,
+$q(y)=p(g^{-1}(y))\,|\det Dg^{-1}(y)|$; its proof is the general change of
+variables theorem of multivariable calculus, which we do not prove here.
+
+% =====================================================================
+\section{Joint laws, independence and sums}
+\label{expectation:sec:joint}
+% =====================================================================
+
+A random vector $(X,Y)$ has a \emph{joint density} $r\ge0$ on $\R^2$ if
+$\Prob((X,Y)\in B)=\int_Br\,dm^2$ for Borel $B\subset\R^2$. Then $X$ has
+the \emph{marginal} density $p(x)=\int r(x,y)\,dy$: by Tonelli,
+$\Prob(X\in A)=\int_{A\times\R}r=\int_A\bigl(\int r(x,y)\,dy\bigr)dx$.
+
+\begin{proposition}[Independence and densities]
+\label{expectation:prop:joint}
+Let $X,Y$ have densities $p,q$. Then $X$ and $Y$ are independent if and
+only if $(X,Y)$ has the joint density $p(x)q(y)$.
+\end{proposition}
+
+\begin{proof}
+The measure with density $p(x)q(y)$ gives the rectangle $A\times B$ the
+value $\int_Ap\int_Bq=\Prob_X(A)\Prob_Y(B)$ (Tonelli), so it is
+$\Prob_X\otimes\Prob_Y$ (uniqueness of product measures). By
+\cref{probability-spaces:cor:rv}, independence means
+$\Prob_{(X,Y)}=\Prob_X\otimes\Prob_Y$.
+\end{proof}
+
+\begin{theorem}[Products and sums of independent variables]
+\label{expectation:thm:independent}
+Let $X$ and $Y$ be independent.
+\begin{enumerate}[label=(\roman*)]
+  \item If $X,Y$ are integrable, then $XY$ is integrable and
+        $\E[XY]=\E[X]\E[Y]$. If $X,Y\in L^2$, then
+        $\operatorname{Cov}(X,Y)=0$ and $\operatorname{Var}(X+Y)=
+        \operatorname{Var}(X)+\operatorname{Var}(Y)$.
+  \item The law of $X+Y$ is the \emph{convolution}
+        $\Prob_X*\Prob_Y(B)=\int\Prob_X(B-y)\,d\Prob_Y(y)$.
+  \item If $X$ has density $p$, then $X+Y$ has the density
+        $z\mapsto\int p(z-y)\,d\Prob_Y(y)$; if $Y$ also has density $q$,
+        this is $(p*q)(z)=\int p(z-y)q(y)\,dy$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \cref{probability-spaces:cor:rv}, $\Prob_{(X,Y)}=\Prob_X\otimes\Prob_Y$.
+
+(i) By the transfer formula and Tonelli,
+$\E[|XY|]=\int\!\!\int|x||y|\,d\Prob_X\,d\Prob_Y=\E|X|\,\E|Y|<\infty$,
+and then Fubini gives $\E[XY]=\E[X]\E[Y]$ in the same way. Applied to the
+independent centred variables $X-\E X$ and $Y-\E Y$ (functions of $X$ and
+of $Y$), this gives $\operatorname{Cov}(X,Y)=0$, and expanding the square
+gives the variance of the sum.
+
+(ii) By the transfer formula and Tonelli,
+$\Prob(X+Y\in B)=\int\!\!\int\ind_B(x+y)\,d\Prob_X(x)\,d\Prob_Y(y)
+=\int\Prob_X(B-y)\,d\Prob_Y(y)$.
+
+(iii) $\Prob_X(B-y)=\int\ind_B(x+y)p(x)\,dx=\int_Bp(z-y)\,dz$ by
+translation invariance, and Tonelli exchanges $\int_B dz$ with
+$\int d\Prob_Y(y)$. With $d\Prob_Y=q\,dm$ we get $p*q$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \input{figures/irwin-hall}
+  \draw[->] (-0.2,0) -- (8.5,0) node[right] {$x$};
+  \draw[->] (0,-0.1) -- (0,3.4);
+  \foreach \x in {1,2,3,4} {
+    \draw (2*\x,0.06) -- (2*\x,-0.06) node[below,font=\scriptsize] {$\x$};
+  }
+  \foreach \y/\l in {1/{0.5},2/{1}} {
+    \draw (0.06,1.5*\y) -- (-0.06,1.5*\y) node[left,font=\scriptsize]
+      {$\l$};
+  }
+  \node[black!60,font=\small,above] at (0.8,3.0) {$n=1$};
+  \node[bookaccent,font=\small,right] at (2.15,3.05) {$n=2$};
+  \node[bookdef,font=\small,above] at (3.0,2.3) {$n=3$};
+  \node[bookpitfall,font=\small,right] at (5.3,1.75) {$n=4$};
+\end{tikzpicture}
+\caption{Densities of $S_n=U_1+\dots+U_n$ for independent uniform
+$U_i$ on $[0,1]$, computed as repeated convolutions
+(\texttt{tools/chapter14\_figures.py}): the box, then a triangle,
+then piecewise quadratic and cubic bells. Dashed: the normal density with
+the same mean $2$ and variance $\frac4{12}$ as $S_4$. Already for $n=4$
+the two differ by at most $0.024$; the central limit theorem
+(\cref{ch:limit-theorems}) explains why.}
+\label{expectation:fig:irwin-hall}
+\end{figure}
+
+\begin{example}[Sums of uniforms]
+\label{expectation:ex:uniforms}
+For independent uniform $U_1,U_2$ on $[0,1]$, the density of $U_1+U_2$ is
+$\int\ind_{[0,1]}(z-y)\ind_{[0,1]}(y)\,dy=m([z-1,z]\cap[0,1])$, which is
+$z$ on $[0,1]$ and $2-z$ on $[1,2]$: a triangle. Convolving again gives
+the densities of \cref{expectation:fig:irwin-hall}; for instance the
+density of $U_1+U_2+U_3$ at $1.5$ is $0.75$ and that of $S_4$ at $2$ is
+$\frac23\approx0.667$, against $0.691$ for the normal density with the
+same mean and variance.
+\end{example}
+
+Uncorrelated variables need not be independent
+(\cref{expectation:exr:uncorrelated}); for independence, the product rule
+must hold for all bounded functions: $X,Y$ are independent if and only if
+$\E[f(X)g(Y)]=\E[f(X)]\E[g(Y)]$ for all bounded Borel $f,g$ (take
+indicators for the converse).
+
+% =====================================================================
+\section{Characteristic functions}
+\label{expectation:sec:characteristic}
+% =====================================================================
+
+For a complex-valued $f=u+iv$ with $u,v$ integrable we set
+$\int f=\int u+i\int v$. This is linear over $\C$, the convergence
+theorems hold for real and imaginary parts, and $|\int f|\le\int|f|$:
+writing $\int f=re^{i\theta}$ with $r\ge0$,
+$|\int f|=e^{-i\theta}\int f=\int\operatorname{Re}(e^{-i\theta}f)
+\le\int|f|$.
+
+\begin{definition}[Characteristic function]
+\label{expectation:def:cf}
+The \emph{characteristic function} of a random variable $X$ is
+$\varphi_X(t)=\E[e^{itX}]=\int e^{itx}\,d\Prob_X(x)$, for $t\in\R$.
+\end{definition}
+
+The integrand has modulus $1$, so $\varphi_X$ is always defined, and it
+depends only on the law of $X$: it is the Fourier transform of $\Prob_X$.
+
+\begin{proposition}[Properties]
+\label{expectation:prop:cf}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item $\varphi_X(0)=1$, $|\varphi_X(t)|\le1$, $\varphi_X(-t)=
+        \overline{\varphi_X(t)}$, and $\varphi_X$ is uniformly continuous.
+  \item $\varphi_{aX+b}(t)=e^{itb}\varphi_X(at)$.
+  \item If $X$ and $Y$ are independent, $\varphi_{X+Y}=\varphi_X\varphi_Y$.
+  \item If $\E[|X|^k]<\infty$, then $\varphi_X$ is $k$ times
+        continuously differentiable and $\varphi_X^{(j)}(t)=
+        \E[(iX)^je^{itX}]$ for $j\le k$; in particular
+        $\varphi_X^{(j)}(0)=i^j\E[X^j]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The first three are immediate. For uniform continuity,
+$|\varphi_X(t+h)-\varphi_X(t)|\le\E\bigl[|e^{ihX}-1|\bigr]$, which does not
+depend on $t$ and tends to $0$ as $h\to0$ by dominated convergence (the
+integrand is at most $2$ and tends to $0$ pointwise).
+
+(ii) $e^{it(aX+b)}=e^{itb}e^{i(at)X}$.
+
+(iii) $e^{itX}$ and $e^{itY}$ are independent bounded complex variables;
+applying \cref{expectation:thm:independent}(i) to their real and
+imaginary parts gives $\E[e^{itX}e^{itY}]=\E[e^{itX}]\E[e^{itY}]$.
+
+(iv) By induction on $j$. If $\varphi^{(j-1)}(t)=\E[(iX)^{j-1}e^{itX}]$,
+the derivative in $t$ of the integrand is $(iX)^je^{itX}$, of modulus
+$|X|^j$, which is integrable for $j\le k$ (moments of lower order exist).
+Differentiation under the integral (\cref{integral:thm:differentiation},
+applied to real and imaginary parts) gives the formula for $j$;
+continuity follows from dominated convergence.
+\end{proof}
+
+\begin{example}[Some characteristic functions]
+\label{expectation:ex:cf}
+\begin{itemize}
+  \item A fair sign $\pm1$: $\varphi(t)=\frac12(e^{it}+e^{-it})=\cos t$.
+  \item Uniform on $[-1,1]$: $\varphi(t)=\frac12\int_{-1}^{1}\cos(tx)\,dx
+        =\frac{\sin t}t$ ($t\ne0$).
+  \item Exponential with rate $1$: $\varphi(t)=\int_0^\infty e^{(it-1)x}
+        \,dx=\frac1{1-it}$ (integrate on $[0,R]$ and let $R\to\infty$).
+\end{itemize}
+\end{example}
+
+\begin{proposition}[The Gaussian characteristic function]
+\label{expectation:prop:gaussian-cf}
+If $Z$ is standard normal, $\varphi_Z(t)=e^{-t^2/2}$. Hence
+$\mathcal N(\mu,\sigma^2)$ has characteristic function
+$e^{i\mu t-\sigma^2t^2/2}$.
+\end{proposition}
+
+\begin{proof}
+The imaginary part $\int\sin(tz)\gamma(z)\,dz$ vanishes ($\gamma$ is even),
+so $\varphi(t)=\int\cos(tz)\gamma(z)\,dz$. The $t$-derivative of the
+integrand is bounded by $|z|\gamma(z)$, integrable, so
+$\varphi'(t)=-\int z\sin(tz)\gamma(z)\,dz$. Integrating by parts on
+$[-R,R]$ with $z\gamma(z)\,dz=-d\gamma(z)$,
+\[
+  \int_{-R}^{R}z\sin(tz)\gamma(z)\,dz
+  =\bigl[-\sin(tz)\gamma(z)\bigr]_{-R}^{R}
+  +t\int_{-R}^{R}\cos(tz)\gamma(z)\,dz ,
+\]
+and letting $R\to\infty$ (dominated convergence) gives
+$\varphi'(t)=-t\varphi(t)$. So $\frac{d}{dt}\bigl(e^{t^2/2}\varphi(t)\bigr)
+=0$, and $e^{t^2/2}\varphi(t)=\varphi(0)=1$. The second statement follows
+from \cref{expectation:prop:cf}(ii) with $X=\mu+\sigma Z$.
+\end{proof}
+
+\begin{theorem}[Uniqueness]
+\label{expectation:thm:uniqueness}
+If $\varphi_X=\varphi_Y$, then $X$ and $Y$ have the same law.
+\end{theorem}
+
+\begin{proof}
+\emph{Smoothing.} Enlarging the probability space if necessary (replace
+$\Omega$ by $\Omega\times\R$ with $\Prob\otimes\mathcal N(0,1)$), let $Z$ be
+standard normal and independent of $X$. For $\sigma>0$, by
+\cref{expectation:thm:independent}(iii), $X+\sigma Z$ has the density
+$p_\sigma(z)=\E\bigl[\frac1\sigma\gamma\bigl(\frac{z-X}\sigma\bigr)\bigr]$.
+By \cref{expectation:prop:gaussian-cf}, written as an integral and
+substituting $s=\sigma t$ (dilation, as in \cref{products:ex:gaussian}),
+\[
+  \frac1\sigma\gamma\Bigl(\frac u\sigma\Bigr)
+  =\frac1{2\pi\sigma}\int e^{-isu/\sigma}e^{-s^2/2}\,ds
+  =\frac1{2\pi}\int e^{-itu}e^{-\sigma^2t^2/2}\,dt ,
+\]
+using $\gamma(v)=\frac1{\sqrt{2\pi}}\varphi_Z(v)=\frac1{2\pi}\int
+e^{-isv}e^{-s^2/2}\,ds$ (the integral is real, so the sign of the
+exponent does not matter). With $u=z-X$, the integrand is bounded by
+$e^{-\sigma^2t^2/2}$, integrable on $\Omega\times\R$, so by Fubini
+\[
+  p_\sigma(z)=\frac1{2\pi}\int e^{-itz}\,\varphi_X(t)\,
+  e^{-\sigma^2t^2/2}\,dt .
+\]
+So $\varphi_X$ determines the law of $X+\sigma Z$, for every $\sigma>0$.
+
+\emph{Letting $\sigma\to0$.} For bounded continuous $f$,
+$f(X+\sigma Z)\to f(X)$ pointwise as $\sigma\to0$, so
+$\E[f(X+\sigma Z)]\to\E[f(X)]$ by dominated convergence. So $\varphi_X$
+determines $\E[f(X)]$ for every bounded continuous $f$. For $a\in\R$, the
+continuous functions $f_k$ equal to $1$ on $(-\infty,a]$, to $0$ on
+$[a+\frac1k,\infty)$ and linear in between decrease to
+$\ind_{(-\infty,a]}$, so $\E[f_k(X)]\to\Prob(X\le a)$. Hence $\varphi_X$
+determines the distribution function of $X$, and its law
+(\cref{measure-spaces:cor:distributions}).
+\end{proof}
+
+\begin{example}[Sums of normals]
+\label{expectation:ex:normal-sum}
+If $X\sim\mathcal N(\mu_1,\sigma_1^2)$ and $Y\sim\mathcal N(\mu_2,
+\sigma_2^2)$ are independent, then $\varphi_{X+Y}(t)=e^{i(\mu_1+\mu_2)t
+-(\sigma_1^2+\sigma_2^2)t^2/2}$, so by uniqueness
+$X+Y\sim\mathcal N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$, a computation that
+would be tedious as a convolution.
+\end{example}
+
+\begin{keyidea}[Why characteristic functions]
+Convolution of laws becomes multiplication of characteristic functions,
+and moments become derivatives at $0$. For a sum
+$S_n=X_1+\dots+X_n$ of independent identically distributed variables,
+$\varphi_{S_n}=\varphi_{X_1}^n$, and a Taylor expansion of
+$\varphi_{X_1}$ near $0$ shows that $\varphi_{S_n/\sqrt n}$ approaches
+$e^{-t^2/2}$ when $\E X_1=0$, $\E X_1^2=1$. Turning that into a statement
+about laws is the central limit theorem (\cref{ch:limit-theorems}).
+\end{keyidea}
+
+\begin{mlthread}[Sampling, reparametrization and the ELBO]
+The transfer formula is why Monte Carlo works: $\E[g(X)]$ is an integral
+against $\Prob_X$, estimated by averaging $g$ over samples of $X$. Writing
+$X=\mu+\sigma Z$ with $Z$ standard normal (the \emph{reparametrization
+trick} of variational autoencoders) moves the parameters from the law to
+the integrand, $\E[g(\mu+\sigma Z)]$, so that its gradient is
+$\E[g'(\mu+\sigma Z)(1,Z)]$ by differentiation under the integral, when
+$g'$ is bounded. Jensen's inequality for the concave $\log$ gives the
+\emph{evidence lower bound}: for a latent variable model $p(x,z)$ and any
+density $q(z)$ positive where $p(x,z)$ is,
+$\log p(x)=\log\E_q\bigl[\frac{p(x,Z)}{q(Z)}\bigr]\ge
+\E_q\bigl[\log\frac{p(x,Z)}{q(Z)}\bigr]$.
+\end{mlthread}
 
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-Axler & 12 \\
-Tao & \S2.3 \\
-Capi\'nski \& Kopp & 3.5.3, 4.7, 5.4.1, 6.5.1, 6.5.4
-\end{tabular}
+\textbf{Axler.} Chapter~12: expectation (12.13), independent random
+variables and the product rule (12.14, 12.17), variance (12.18),
+Chebyshev's inequality (12.21), distributions and densities
+(12.27, 12.32--12.34). Characteristic functions are not treated; Fourier
+transforms of functions on $\R$ appear in 11B--11C (11.47).
+
+\textbf{Tao.} Section~2.3 gives the vocabulary only; this material is
+outside the scope of the book.
+
+\textbf{Capi\'nski \& Kopp.} Section~4.7: integration against laws and
+densities (Theorem~4.32), the density of $g(X)$ for increasing $g$
+(Theorem~4.34), expectation, and characteristic functions
+(Definition~4.5, Theorem~4.35). Section~5.4: moments (Definition~5.7),
+normal moments (Theorems~5.16, 5.17), the product rule and independence
+(Theorem~5.18, Propositions~5.19--5.21). Section~6.5: joint densities and
+convolutions (Theorems~6.12, 6.14, Proposition~6.16), and the inversion
+formula (Theorem~6.17, Theorem~6.19 for integrable characteristic
+functions), which gives uniqueness.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $\E[g(X)]=\int g\,d\Prob_X=\int g\,p$ with a density; expectations
+        depend only on laws.
+  \item Markov, Chebyshev; Jensen: $\varphi(\E X)\le\E\varphi(X)$ for
+        convex $\varphi$.
+  \item One-dimensional change of variables; densities of $g(X)$ for
+        monotone $C^1$ maps $g$.
+  \item Independence: joint density $p(x)q(y)$; $\E[XY]=\E X\,\E Y$;
+        variances add; the law of a sum is a convolution.
+  \item $\varphi_X(t)=\E e^{itX}$: products for independent sums,
+        moments as derivatives, $e^{-t^2/2}$ for the standard normal, and
+        $\varphi_X$ determines the law of $X$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Normal moments]
+\label{expectation:exr:normal-moments}
+Let $Z$ be standard normal. Show that $\E[Z^{n+1}]=n\E[Z^{n-1}]$ for
+$n\ge1$, and deduce that $\E[Z^{2k}]=(2k-1)(2k-3)\cdots3\cdot1$ and
+$\E[Z^{2k+1}]=0$. Check the even moments against
+$\varphi_Z^{(2k)}(0)$.
+\end{exercise}
+
+\begin{exercise}[Consequences of Jensen]
+\label{expectation:exr:jensen}
+Use Jensen's inequality to show: (i) $\|X\|_p\le\|X\|_q$ for
+$1\le p\le q<\infty$ on a probability space; (ii)
+$\E[\log X]\le\log\E[X]$ for $X>0$ integrable; (iii) the geometric mean
+of positive numbers $a_1,\dots,a_n$ is at most their arithmetic mean.
+\end{exercise}
+
+\begin{exercise}[Competing exponentials]
+\label{expectation:exr:exponentials}
+Let $X,Y$ be independent exponential with rates $\lambda,\mu$. Show that
+$\min(X,Y)$ is exponential with rate $\lambda+\mu$ and that
+$\Prob(X<Y)=\frac\lambda{\lambda+\mu}$.
+\end{exercise}
+
+\begin{exercise}[A non-monotone transformation]
+\label{expectation:exr:chi-square}
+Let $Z$ be standard normal. Show that $Z^2$ has the density
+$\frac1{\sqrt{2\pi y}}e^{-y/2}$ on $(0,\infty)$.
+\hint{compute $\Prob(Z^2\le y)$ and differentiate.}
+\end{exercise}
+
+\begin{exercise}[Poisson variables]
+\label{expectation:exr:poisson}
+$X$ is Poisson with parameter $\lambda>0$ if $\Prob(X=k)=e^{-\lambda}
+\frac{\lambda^k}{k!}$ for $k\in\N_0$. Show that
+$\varphi_X(t)=\exp(\lambda(e^{it}-1))$, compute $\E[X]$ and
+$\operatorname{Var}(X)$ from it, and show that the sum of independent
+Poisson variables with parameters $\lambda$ and $\mu$ is Poisson with
+parameter $\lambda+\mu$.
+\end{exercise}
+
+\begin{exercise}[Uncorrelated but dependent]
+\label{expectation:exr:uncorrelated}
+Let $X$ be uniform on $\{-1,0,1\}$ and $Y=X^2$. Show that
+$\operatorname{Cov}(X,Y)=0$ but $X$ and $Y$ are not independent.
+\end{exercise}
+
+\begin{exercise}[Inversion formula]
+\label{expectation:exr:inversion}
+Suppose $\int|\varphi_X(t)|\,dt<\infty$. Using the proof of
+\cref{expectation:thm:uniqueness}, show that $X$ has the bounded continuous
+density $p(z)=\frac1{2\pi}\int e^{-itz}\varphi_X(t)\,dt$.
+\end{exercise}
