@@ -87,8 +87,12 @@ restricted to the rationals.
 \end{proposition}
 
 \begin{proof}
-The first statement is \cref{measurable-functions:lem:generators} with the
-generators $(a,\infty)$. The four families determine each other:
+If $f$ is measurable, $\{f>a\}=f^{-1}((a,\infty))\in\mathcal A$, since
+$(a,\infty)$ is open. Conversely, the half-lines $(a,\infty)$ generate
+$\mathcal B(\R)$: their complements $(-\infty,a]$ do
+(\cref{measure-spaces:prop:borel-generators}), and a $\sigma$-algebra
+containing a set contains its complement. So
+\cref{measurable-functions:lem:generators} applies. The four families determine each other:
 $\{f\ge a\}=\bigcap_n\{f>a-\frac1n\}$, $\{f<a\}=X\setminus\{f\ge a\}$,
 $\{f\le a\}=X\setminus\{f>a\}$, and $\{f>a\}=\bigcup_n\{f\ge a+\frac1n\}$.
 For rationals, $\{f>a\}=\bigcup_{q\in\Q,\,q>a}\{f>q\}$.
@@ -186,10 +190,15 @@ Hence
 \]
 a countable union of measurable sets.
 
-\emph{Continuous functions of $f$.} $cf$, $|f|$, $f^2$, $f^+$, $f^-$ and
-(when $f\neq0$) $1/f$ are $h\circ f$ for a continuous $h$ on $\R$ (or on
-$\R\setminus\{0\}$, where the same argument works), hence measurable by
-\cref{measurable-functions:prop:composition}.
+\emph{Continuous functions of $f$.} $cf$, $|f|$, $f^2$, $f^+$ and $f^-$
+are $h\circ f$ for a continuous $h\colon\R\to\R$, hence measurable by
+\cref{measurable-functions:prop:composition}. When $f$ does not vanish,
+$1/f=h\circ f$ with $h(t)=1/t$, continuous on the open set
+$\R\setminus\{0\}$. For $O\subset\R$ open, $h^{-1}(O)$ is open in
+$\R\setminus\{0\}$, hence open in $\R$, and
+$(1/f)^{-1}(O)=f^{-1}(h^{-1}(O))\in\mathcal A$; by
+\cref{measurable-functions:lem:generators} (open sets generate
+$\mathcal B(\R)$), $1/f$ is measurable.
 
 \emph{Product.} $fg=\frac14\bigl((f+g)^2-(f-g)^2\bigr)$.
 
