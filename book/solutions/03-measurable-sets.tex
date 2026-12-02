@@ -1,0 +1,164 @@
+% Solutions to the exercises of Chapter 3 (Lebesgue Measurable Sets)
+\solchapter{ch:measurable-sets}{Lebesgue Measurable Sets}
+
+% ---------------------------------------------------------------------
+\solution{measurable-sets:exr:inner}
+Compact subsets of $E$ have measure at most $m(E)$, so the supremum is at
+most $m(E)$; we show it is at least $m(E)$.
+
+\emph{Case $m(E)<\infty$.} Let $\eps>0$. By
+Lemma~\ref*{book-measurable-sets:lem:inner-closed} there is a closed
+$F\subset E$ with $m(E\setminus F)\le\eps$, so
+$m(F)=m(E)-m(E\setminus F)\ge m(E)-\eps$. The compact sets
+$K_n=F\cap[-n,n]^d$ increase to $F$, so by continuity from below
+(Corollary~\ref*{book-measurable-sets:cor:rules}) $m(K_n)\to m(F)$, and
+$m(K_n)\ge m(E)-2\eps$ for $n$ large.
+
+\emph{Case $m(E)=\infty$.} The sets $E_n=E\cap[-n,n]^d$ increase to $E$, so
+$m(E_n)\to\infty$ by continuity from below, and each $E_n$ has finite
+measure. By the first case $E_n$ contains compact sets of measure at least
+$m(E_n)-1$. So $E$ contains compact sets of arbitrarily large measure.
+
+% ---------------------------------------------------------------------
+\solution{measurable-sets:exr:littlewood}
+\emph{Idea.} Approximate $E$ from outside by an open set, cut the open set
+into cubes, and keep finitely many of them.
+
+Let $\eps>0$ and choose an open $U\supset E$ with $m(U\setminus E)\le\eps$;
+then $m(U)\le m(E)+\eps<\infty$. By
+Lemma~\ref*{book-outer-measure:lem:open-dyadic}, $U=\bigcup_kQ_k$ with
+almost disjoint closed cubes and $\sum_k\vol{Q_k}=m(U)<\infty$. Choose $N$
+with $\sum_{k>N}\vol{Q_k}\le\eps$ and let $A=Q_1\cup\dots\cup Q_N$, an
+elementary set. A point of $E\setminus A$ is in $U$ but in no $Q_k$ with
+$k\le N$, so it is in $\bigcup_{k>N}Q_k$; a point of $A\setminus E$ is in
+$U\setminus E$. Hence
+\[
+  m(E\symdiff A)\le m(U\setminus E)+\sum_{k>N}\vol{Q_k}\le2\eps .
+\]
+
+% ---------------------------------------------------------------------
+\solution{measurable-sets:exr:borel-cantelli}
+A point $x$ belongs to infinitely many $E_n$ if and only if for every $N$
+there is $n\ge N$ with $x\in E_n$, that is, $x\in\bigcup_{n\ge N}E_n$ for
+every $N$. This is the identity $E^*=\bigcap_N\bigcup_{n\ge N}E_n$, which
+also shows that $E^*$ is measurable. For every $N$, by monotonicity and
+countable subadditivity,
+\[
+  m(E^*)\le m\Bigl(\bigcup_{n\ge N}E_n\Bigr)\le\sum_{n\ge N}m(E_n),
+\]
+the tail of a convergent series, which tends to $0$ as $N\to\infty$. So
+$m(E^*)=0$: almost every point lies in only finitely many $E_n$. This is
+the first Borel--Cantelli lemma; its probabilistic form is in
+Chapter~\ref*{book-ch:probability-spaces}.
+
+% ---------------------------------------------------------------------
+\solution{measurable-sets:exr:dilation}
+Let $\eps>0$ and choose an open $U\supset E$ with
+$\mout(U\setminus E)\le\eps/\lambda^d$. The map $x\mapsto\lambda x$ is a
+bijection of $\R^d$ that maps open sets to open sets, so $\lambda U$ is
+open, contains $\lambda E$, and $\lambda U\setminus\lambda E
+=\lambda(U\setminus E)$. By Exercise~\ref*{book-outer-measure:exr:dilation},
+$\mout(\lambda U\setminus\lambda E)=\lambda^d\mout(U\setminus E)\le\eps$.
+So $\lambda E$ is measurable, and $m(\lambda E)=\mout(\lambda E)=
+\lambda^dm(E)$ by the same exercise. The reflection $x\mapsto-x$ is
+treated in the same way, with factor $1$.
+
+% ---------------------------------------------------------------------
+\solution{measurable-sets:exr:boundary}
+All the sets involved are bounded, so all measures below are finite.
+
+\emph{$\Jout(E)=m(\cl E)$.} Let $B\supset E$ be elementary. Write it as a
+disjoint union of non-empty boxes; the union $\cl B$ of their closures is
+a closed elementary set containing $E$, hence containing $\cl E$, and
+$\mel(\cl B)\le\mel(B)$ by subadditivity (closures have the same
+volumes). So $m(\cl E)\le\mel(\cl B)\le\mel(B)$, and taking the infimum,
+$m(\cl E)\le\Jout(E)$. Conversely let $\eps>0$. By outer regularity and
+Lemma~\ref*{book-outer-measure:lem:open-boxes}, $\cl E$ is covered by open
+boxes $U_k$ with $\sum_k\vol{U_k}\le m(\cl E)+\eps$. Since $\cl E$ is
+compact, finitely many of them, $U_1,\dots,U_N$, cover it. Their union is
+an elementary set containing $E$, so
+$\Jout(E)\le\sum_{k\le N}\vol{U_k}\le m(\cl E)+\eps$.
+
+\emph{$\Jin(E)=m(\interior E)$.} If $A\subset E$ is elementary, its
+interior $\interior A$ is contained in $\interior E$, and $A$ differs from
+$\interior A$ by a subset of the boundaries of finitely many boxes, a null
+set; so $\mel(A)=m(\interior A)\le m(\interior E)$, and
+$\Jin(E)\le m(\interior E)$. Conversely the open set $\interior E$ is a
+countable union of almost disjoint closed dyadic cubes $Q_k$ with
+$\sum_k\vol{Q_k}=m(\interior E)$
+(Lemma~\ref*{book-outer-measure:lem:open-dyadic}). For each $N$,
+$Q_1\cup\dots\cup Q_N$ is an elementary subset of $E$ of elementary measure
+$\sum_{k\le N}\vol{Q_k}$ (Lemma~\ref*{book-outer-measure:lem:almost-disjoint}
+and Theorem~\ref*{book-outer-measure:thm:elementary}), so
+$\Jin(E)\ge\sum_{k\le N}\vol{Q_k}\to m(\interior E)$.
+
+\emph{Conclusion.} $E$ is Jordan measurable if and only if
+$m(\cl E)=m(\interior E)$, that is (as $\interior E\subset\cl E$ have finite
+measure), if and only if $m(\partial E)=m(\cl E)-m(\interior E)=0$.
+
+\emph{Examples.} $\Q\cap[0,1]$ has boundary $[0,1]$, of measure $1$: not
+Jordan measurable. The open set $U$ of
+Exercise~\ref*{book-outer-measure:exr:open-not-jordan} has
+$\cl U=[0,1]$ and $\interior U=U$, so $m(\partial U)=1-m(U)\ge\frac13$.
+
+% ---------------------------------------------------------------------
+\solution{measurable-sets:exr:steinhaus}
+\emph{(a)} Replacing $E$ by $E\cap[-n,n]$ for a suitable $n$, we may assume
+$0<m(E)<\infty$. By outer regularity there is an open $U\supset E$ with
+$m(U)<\frac43m(E)$. By Lemma~\ref*{book-outer-measure:lem:open-dyadic},
+$U$ is the union of almost disjoint closed intervals $Q_k$ with
+$\sum_k\vol{Q_k}=m(U)$. If $m(E\cap Q_k)\le\frac34\vol{Q_k}$ for every
+$k$, then, as the $Q_k$ cover $E$,
+\[
+  m(E)\le\sum_km(E\cap Q_k)\le\frac34\sum_k\vol{Q_k}=\frac34m(U)<m(E),
+\]
+a contradiction. So some interval $I=Q_k$ has
+$m(E\cap I)>\frac34\vol I$.
+
+\emph{(b)} Let $E_I=E\cap I$ and let $|t|<\frac12\vol I$. Both $E_I$ and
+$E_I+t$ lie in $I\cup(I+t)$, an interval of length
+$\vol I+|t|<\frac32\vol I$. If they were disjoint, by additivity and
+translation invariance
+\[
+  2m(E_I)=m(E_I)+m(E_I+t)\le m(I\cup(I+t))<\tfrac32\vol I,
+\]
+contradicting $m(E_I)>\frac34\vol I$. So there is $x\in E_I\cap(E_I+t)$,
+that is $x\in E$ and $x=y+t$ with $y\in E$, and $t=x-y\in E-E$. Hence
+$E-E\supset(-\frac12\vol I,\frac12\vol I)$.
+
+% ---------------------------------------------------------------------
+\solution{measurable-sets:exr:cantor-quarter}
+Since $\frac14\in[0,\frac13]$, the first relation gives
+$F(\frac14)=\frac12F(\frac34)$. Since $\frac34\in[\frac23,1]$ and
+$3\cdot\frac34-2=\frac14$, the second gives
+$F(\frac34)=\frac12+\frac12F(\frac14)$. Substituting,
+\[
+  F\bigl(\tfrac14\bigr)=\tfrac12\Bigl(\tfrac12+\tfrac12F\bigl(\tfrac14
+  \bigr)\Bigr)=\tfrac14+\tfrac14F\bigl(\tfrac14\bigr),
+  \qquad\text{so}\qquad\tfrac34F\bigl(\tfrac14\bigr)=\tfrac14,
+  \quad F\bigl(\tfrac14\bigr)=\tfrac13 .
+\]
+(In ternary $\frac14=0.0202\ldots_3$; replacing the digits $2$ by $1$ and
+reading in binary gives $0.0101\ldots_2=\frac13$, which is how the Cantor
+function acts on the Cantor set.)
+
+% ---------------------------------------------------------------------
+\solution{measurable-sets:exr:fat}
+$K$ is closed (Exercise~\ref*{book-outer-measure:exr:fat-cantor}), hence
+measurable. The open intervals removed in its construction are pairwise
+disjoint: an interval removed at step $n$ lies in $K_{n-1}$, which is
+disjoint from the intervals removed earlier, and two intervals removed at
+step $n$ lie in different intervals of $K_{n-1}$. Their union is
+$[0,1]\setminus K$ (the points $0$ and $1$ are never removed), and their
+lengths add up to
+$\sum_{n\ge1}2^{n-1}4^{-n}=\frac12$. By countable additivity
+$m([0,1]\setminus K)=\frac12$, and then
+$m(K)=m([0,1])-m([0,1]\setminus K)=\frac12$
+(Corollary~\ref*{book-measurable-sets:cor:rules}).
+
+$[0,1]\setminus K$ is a union of open intervals, hence open. It is dense in
+$[0,1]$: an open interval meeting $[0,1]$ cannot lie in $K$, which
+contains no interval of positive length, so it meets $[0,1]\setminus K$.
+An open dense subset of $[0,1]$ can thus have measure as small as
+$\frac12$, and indeed as small as we like (remove intervals of lengths
+$\eps\,4^{-n}$ instead).
