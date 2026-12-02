@@ -127,6 +127,58 @@ integral. This is why the dominated convergence theorem
 (Chapter~\ref*{book-ch:integral}) does not apply to the tents.
 
 % ---------------------------------------------------------------------
+\solution{why-measure:exr:abs-conv}
+\emph{Idea.} The partial integrals $F(c)=\int_a^cf$ move less than the
+partial integrals $G(c)=\int_a^c|f|$, which converge; so $F$ satisfies the
+Cauchy criterion.
+
+\emph{Step 1: two properties of the Riemann integral.} Let $g$ be Riemann
+integrable on $[c,c']$.
+\begin{itemize}
+  \item \emph{Monotonicity.} If $h\le g$ is also integrable, then on every
+        cell $\inf h\le\inf g$, so $L(h,P)\le L(g,P)$ for every $P$; taking
+        suprema, $\int_c^{c'}h\le\int_c^{c'}g$. Since $L(-g,P)=-U(g,P)$
+        (the infimum of $-g$ is minus the supremum of $g$), $-g$ is
+        integrable with $\int(-g)=-\int g$. Applying monotonicity to
+        $-|g|\le g\le|g|$ (with Lemma~\ref*{book-why-measure:lem:abs} for $|g|$)
+        gives $\bigl|\int_c^{c'}g\bigr|\le\int_c^{c'}|g|$.
+  \item \emph{Additivity over intervals.} Let $a<c<c'$ and let $g$ be
+        bounded on $[a,c']$. A partition $P$ of $[a,c']$ that contains $c$
+        is the concatenation of a partition $P_1$ of $[a,c]$ and a
+        partition $P_2$ of $[c,c']$, and $L(g,P)=L(g,P_1)+L(g,P_2)$; every
+        partition can be refined to contain $c$, which only increases the
+        lower sum (Lemma~\ref*{book-why-measure:lem:refine}). Hence the lower
+        integral over $[a,c']$ is the sum of the lower integrals over
+        $[a,c]$ and $[c,c']$, and likewise for upper integrals. If $g$ is
+        integrable on $[a,c']$ and on $[a,c]$, subtracting shows that the
+        lower and upper integrals over $[c,c']$ are equal, so $g$ is
+        integrable on $[c,c']$ and
+        $\int_a^{c'}g=\int_a^cg+\int_c^{c'}g$.
+\end{itemize}
+
+\emph{Step 2: the Cauchy criterion.} Put $F(c)=\int_a^cf$ and
+$G(c)=\int_a^c|f|$ for $a<c<b$. For $a<c<c'<b$, by Step~1 applied to $f$
+and to $|f|$,
+\[
+  |F(c')-F(c)|=\Bigl|\int_c^{c'}f\Bigr|\le\int_c^{c'}|f|=G(c')-G(c).
+\]
+By hypothesis $G(c)$ has a finite limit as $c\to b^-$, so it satisfies the
+Cauchy criterion: for every $\eps>0$ there is $c_0<b$ with
+$|G(c')-G(c)|<\eps$ for all $c,c'\in(c_0,b)$. By the inequality, the same
+$c_0$ works for $F$, so $F(c)$ has a finite limit as $c\to b^-$ (Cauchy
+criterion for limits of functions): the improper integral of $f$
+converges.
+
+\emph{Step 3: the bound.} For every $c$, $|F(c)|\le G(c)$ by Step~1, and
+$G$ is increasing (its increments $\int_c^{c'}|f|$ are $\ge0$), so
+$G(c)\le\int_a^b|f|$. Letting $c\to b^-$,
+$\bigl|\int_a^bf\bigr|\le\int_a^b|f|$.
+
+\emph{Remark.} The converse fails: $\frac{\sin x}{x}$ on $[0,\infty)$
+converges but not absolutely (see the pitfall on conditional convergence in
+Section~\ref*{book-why-measure:sec:unbounded} of the book).
+
+% ---------------------------------------------------------------------
 \solution{why-measure:exr:null}
 ($\Rightarrow$) If $\Jout(E)=0$ and $\eps>0$, there is an elementary
 $B\supset E$ with $\mel(B)<\eps$. By

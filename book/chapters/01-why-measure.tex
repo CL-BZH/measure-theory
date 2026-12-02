@@ -395,6 +395,7 @@ and the irrationals.
 \end{intuition}
 
 \subsection{Unbounded functions and unbounded intervals}
+\label{why-measure:sec:unbounded}
 
 Darboux sums are defined only for bounded functions on bounded intervals.
 
@@ -414,6 +415,95 @@ Unbounded intervals are handled the same way, for instance
 $\int_1^{\infty}x^{-2}\,dx=\lim_{b\to\infty}\bigl[-x^{-1}\bigr]_1^b
 =\lim_{b\to\infty}(1-1/b)=1$.
 \end{example}
+
+The Riemann integral of \cref{why-measure:def:riemann} is sometimes called
+\emph{proper}: it is defined only for a bounded function on a closed
+bounded interval. An \emph{improper} integral is a limit of proper ones.
+Absolute convergence below refers to $|f|$, so we first check that $|f|$
+is integrable wherever $f$ is.
+
+\begin{lemma}
+\label{why-measure:lem:abs}
+If $f\colon[a,b]\to\R$ is Riemann integrable, so is $|f|$.
+\end{lemma}
+
+\begin{proof}
+For $s,t$ in a cell of a partition $P$,
+$|f(s)|-|f(t)|\le|f(s)-f(t)|\le M_j-m_j$; taking the supremum over $s$ and
+the infimum over $t$, the oscillation of $|f|$ on the cell is at most
+$M_j-m_j$. Hence $U(|f|,P)-L(|f|,P)\le U(f,P)-L(f,P)$, and Riemann's
+criterion (\cref{why-measure:prop:criterion}) applies to $|f|$ because it
+applies to $f$.
+\end{proof}
+
+\begin{definition}[Improper Riemann integral]
+\label{why-measure:def:improper}
+Let $a<b\le+\infty$ and let $f\colon[a,b)\to\R$ be Riemann integrable on
+$[a,c]$ for every $c$ with $a<c<b$. If the limit
+\[
+  \int_a^bf=\lim_{c\to b^-}\int_a^cf
+\]
+exists and is a real number, the \emph{improper integral} of $f$ on
+$[a,b)$ \emph{converges}, and its value is this limit. It \emph{converges
+absolutely} if the improper integral of $|f|$ converges, and
+\emph{conditionally} if it converges but not absolutely. Improper integrals
+at the left end point, $\lim_{c\to a^+}\int_c^bf$, are defined in the same
+way; an integral that is improper at both ends, or at an interior point,
+is split into a sum of integrals each improper at one end only.
+\end{definition}
+
+\begin{intuition}[Proper, improper, and Lebesgue]
+``Improper'' is a word about the Riemann integral: since the Riemann
+integral only exists on bounded intervals and for bounded functions, an
+integral over $[1,\infty)$ or of $1/\sqrt x$ on $(0,1]$ must be
+\emph{defined} as a limit of integrals over smaller intervals. The
+Lebesgue integral (\cref{ch:integral}) needs no such limit: it is defined
+directly for unbounded functions and on unbounded sets, so
+$\int_{[1,\infty)}x^{-2}\,dx$ is a Lebesgue integral in its own right. The
+formula $\int_{[1,\infty)}f=\lim_{c\to\infty}\int_{[1,c]}f$ then becomes a
+\emph{theorem} rather than a definition, valid when $f\ge0$ or when
+$\int|f|<\infty$ (\cref{ch:riemann-lebesgue}).
+\end{intuition}
+
+\begin{pitfall}[Conditional convergence: the Lebesgue integral is not an
+extension of every improper integral]
+Let $f(x)=\frac{\sin x}{x}$ for $x>0$ and $f(0)=1$, which makes $f$
+continuous on $[0,\infty)$.
+\begin{itemize}
+  \item \emph{The improper integral converges.} On $[0,1]$, $f$ is
+        continuous. On $[1,c]$, integrating by parts with $u=1/x$ and
+        $dv=\sin x\,dx$,
+        \[
+          \int_1^c\frac{\sin x}{x}\,dx
+          =\cos1-\frac{\cos c}{c}-\int_1^c\frac{\cos x}{x^2}\,dx .
+        \]
+        As $c\to\infty$, $\frac{\cos c}{c}\to0$, and the last integral
+        converges absolutely: $\int_1^c\bigl|\frac{\cos x}{x^2}\bigr|dx
+        \le\int_1^c\frac{dx}{x^2}\le1$ (\cref{why-measure:ex:sqrt}), so
+        this integral is increasing and bounded in $c$, hence has a limit.
+        An absolutely convergent improper integral converges
+        (\cref{why-measure:exr:abs-conv}). The value of
+        $\int_0^\infty\frac{\sin x}{x}\,dx$ is $\frac\pi2$, a classical
+        computation due to Dirichlet that we do not need here.
+  \item \emph{It does not converge absolutely.} On
+        $[k\pi,(k+1)\pi]$, $x\le(k+1)\pi$ and $\int_{k\pi}^{(k+1)\pi}
+        |\sin x|\,dx=2$, so
+        \[
+          \int_0^{n\pi}\Bigl|\frac{\sin x}{x}\Bigr|dx
+          \ge\sum_{k=0}^{n-1}\frac{1}{(k+1)\pi}\cdot2
+          =\frac2\pi\Bigl(1+\frac12+\dots+\frac1n\Bigr)
+          \;\xrightarrow[n\to\infty]{}\;+\infty .
+        \]
+\end{itemize}
+The Lebesgue integral of a function of both signs is defined only when
+$\int|f|<\infty$ (\cref{ch:integral}), so $\frac{\sin x}{x}$ is \emph{not}
+Lebesgue integrable on $[0,\infty)$, although its improper Riemann
+integral exists. Lebesgue theory recovers the value $\frac\pi2$ only as
+the limit $\lim_{c\to\infty}\int_{[0,c]}f$ of Lebesgue integrals, which
+some authors call an improper Lebesgue integral. So the Lebesgue integral
+contains the absolutely convergent improper integrals
+(\cref{ch:riemann-lebesgue}), but not the conditionally convergent ones.
+\end{pitfall}
 
 The improper integral is a patch: it needs to know where the singularities
 are, and it fails when they are everywhere.
@@ -620,13 +710,17 @@ integrable functions has no holes: it is complete (\cref{ch:lp}).
 The Riemann integral
 \begin{enumerate}[label=(\arabic*)]
   \item sees only intervals, so it cannot integrate $\ind_{\Q}$;
-  \item needs bounded functions on bounded intervals;
+  \item needs bounded functions on bounded intervals, and reaches the
+        others only through improper integrals, defined as limits;
   \item is not closed under increasing limits of bounded functions;
   \item gives a space of integrable functions with holes.
 \end{enumerate}
 The Lebesgue integral repairs all four: (1) and (3) in
 \cref{ch:integral,ch:riemann-lebesgue}, (2) in \cref{ch:integral}, (4) in
-\cref{ch:lp}.
+\cref{ch:lp}. For (2) there is one caveat: a conditionally convergent
+improper integral, such as $\int_0^\infty\frac{\sin x}{x}\,dx$, is not a
+Lebesgue integral (see the pitfall on conditional convergence in
+\cref{why-measure:sec:unbounded}).
 \end{keyidea}
 
 % =====================================================================
@@ -1493,7 +1587,9 @@ detail.
         functions are integrable, and uniform limits commute with the
         integral.
   \item The Riemann integral cannot integrate $\ind_{\Q}$, needs bounded
-        functions on bounded intervals, is not closed under increasing
+        functions on bounded intervals (other cases are improper integrals,
+        defined as limits; the conditionally convergent ones are not
+        Lebesgue integrals), is not closed under increasing
         limits, and its space of integrable functions has holes for the
         distance $\int|f-g|$.
   \item Integrating and measuring sets are the same problem. A measure on
@@ -1549,6 +1645,17 @@ $F(x)=\sup_nf_n(x)$. Show that $F(x)\ge\frac{1}{4x}$ for
 $0<x\le\frac12$. Deduce that if $g\colon(0,1]\to\R$ is Riemann integrable on
 every $[a,1]$ with $0<a<1$ and $g\ge f_n$ for every $n$, then
 $\int_a^1g\to+\infty$ as $a\to0$.
+\end{exercise}
+
+\begin{exercise}[Absolute convergence implies convergence]
+\label{why-measure:exr:abs-conv}
+Let $f$ be as in \cref{why-measure:def:improper}, and suppose that the
+improper integral of $|f|$ on $[a,b)$ converges. Show that the improper
+integral of $f$ converges and that
+$\bigl|\int_a^bf\bigr|\le\int_a^b|f|$.
+\hint{prove first that $\int_a^{c'}f=\int_a^cf+\int_c^{c'}f$ and
+$\bigl|\int_c^{c'}f\bigr|\le\int_c^{c'}|f|$ for $a<c<c'<b$, then use
+the Cauchy criterion for the limit as $c\to b^-$.}
 \end{exercise}
 
 \begin{exercise}[Jordan null sets]
