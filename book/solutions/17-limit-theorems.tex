@@ -1,0 +1,102 @@
+% Solutions to the exercises of Chapter 17 (Limit Theorems)
+\solchapter{ch:limit-theorems}{Limit Theorems}
+
+% ---------------------------------------------------------------------
+\solution{limit-theorems:exr:modes}
+(i) Let $X_n\to X$ in probability and $f$ be bounded and continuous.
+Suppose $\E f(X_n)\not\to\E f(X)$: there are $\eta>0$ and a subsequence
+with $|\E f(X_{n_j})-\E f(X)|\ge\eta$. That subsequence still converges in
+probability, so a further subsequence converges almost surely
+(Theorem~\ref*{book-convergence:thm:riesz}); along it $f(X_{n_{j_i}})\to
+f(X)$ a.s., by continuity, and dominated convergence ($|f|\le\|f\|_\infty$)
+gives $\E f(X_{n_{j_i}})\to\E f(X)$, a contradiction.
+
+(ii) Let $\eps>0$ and $g(x)=\min(1,|x-c|/\eps)$, bounded and continuous,
+with $g(c)=0$ and $g=1$ outside $(c-\eps,c+\eps)$. Then
+$\Prob(|X_n-c|\ge\eps)\le\E g(X_n)\to g(c)=0$.
+
+(iii) Let $X$ take the values $\pm1$ with probability $\frac12$ and
+$X_n=-X$ for all $n$. Then $X_n$ has the law of $X$, so $X_n\Rightarrow X$
+trivially, but $|X_n-X|=2$ always. Convergence in distribution says
+nothing about the joint behaviour of $X_n$ and $X$.
+
+% ---------------------------------------------------------------------
+\solution{limit-theorems:exr:cdf-converse}
+Let $F=F_X$, $D$ its set of discontinuity points, which is countable ($F$
+increases from $0$ to $1$, so it has fewer than $k$ jumps of size
+$>\frac1k$), so $\R\setminus D$ is dense. Let $f$ be
+bounded and continuous, and $\eps>0$.
+
+Choose $a<b$ in $\R\setminus D$ with $F(a)<\eps$ and $1-F(b)<\eps$; for
+$n$ large, $F_{X_n}(a)<2\eps$ and $1-F_{X_n}(b)<2\eps$. Since $f$ is
+uniformly continuous on $[a,b]$, choose $a=c_0<c_1<\dots<c_m=b$ in
+$\R\setminus D$ with $|f(x)-f(c_j)|\le\eps$ for $x\in[c_{j-1},c_j]$, and
+let $g=\sum_jf(c_j)\ind_{(c_{j-1},c_j]}$. Then $|f-g|\le\eps$ on $(a,b]$,
+and
+\[
+  \E g(X_n)=\sum_jf(c_j)\bigl(F_{X_n}(c_j)-F_{X_n}(c_{j-1})\bigr)
+  \to\sum_jf(c_j)\bigl(F(c_j)-F(c_{j-1})\bigr)=\E g(X).
+\]
+Outside $(a,b]$, $|f-g|=|f|\le\|f\|_\infty$, so
+$|\E f(X_n)-\E g(X_n)|\le\eps+\|f\|_\infty\Prob(X_n\notin(a,b])\le
+\eps+4\eps\|f\|_\infty$ for $n$ large, and
+$|\E f(X)-\E g(X)|\le\eps+2\eps\|f\|_\infty$. Hence
+$\limsup_n|\E f(X_n)-\E f(X)|\le2\eps+6\eps\|f\|_\infty$, for every
+$\eps>0$.
+
+% ---------------------------------------------------------------------
+\solution{limit-theorems:exr:bernstein}
+$S_n$ is a sum of $n$ independent Bernoulli($p$) variables, so by the
+transfer formula $\E[f(S_n/n)]=\sum_kf(\frac kn)\Prob(S_n=k)=B_n(p)$. Let
+$M=\|f\|_\infty$ and $\eps>0$; by uniform continuity there is $\delta>0$
+with $|f(x)-f(p)|\le\eps$ for $|x-p|<\delta$. Then, by the weak law with
+$\operatorname{Var}(S_n/n)=\frac{p(1-p)}n\le\frac1{4n}$,
+\[
+  |B_n(p)-f(p)|\le\E|f(S_n/n)-f(p)|\le\eps+2M\,\Prob\Bigl(\Bigl|
+  \frac{S_n}n-p\Bigr|\ge\delta\Bigr)\le\eps+\frac{2M}{4n\delta^2},
+\]
+which is at most $2\eps$ for $n$ large, uniformly in $p\in[0,1]$. Since
+each $B_n$ is a polynomial, every continuous function on $[0,1]$ is a
+uniform limit of polynomials.
+
+% ---------------------------------------------------------------------
+\solution{limit-theorems:exr:converse}
+For $t\in[n,n+1]$, $\Prob(|X_1|>t)\le\Prob(|X_1|>n)$, so
+\[
+  \sum_{n\ge1}\Prob(|X_n|>n)=\sum_{n\ge1}\Prob(|X_1|>n)\ge
+  \int_1^\infty\Prob(|X_1|>t)\,dt\ge\E|X_1|-1=\infty
+\]
+by the layer-cake formula. The events $\{|X_n|>n\}$ are independent, so
+by the second Borel--Cantelli lemma $|X_n|>n$ infinitely often, almost
+surely. If $S_n/n$ converged to a finite limit $L$, then
+\[
+  \frac{X_n}n=\frac{S_n}n-\frac{n-1}n\cdot\frac{S_{n-1}}{n-1}\to L-L=0,
+\]
+which is impossible when $|X_n|/n>1$ infinitely often. So $S_n/n$
+converges (to a finite limit) with probability $0$.
+
+% ---------------------------------------------------------------------
+\solution{limit-theorems:exr:empirical}
+The variables $\ind_{\{X_k\le x\}}$ are i.i.d.\ Bernoulli with mean $F(x)$
+and variance $F(x)(1-F(x))$, and $F_n(x)$ is their average. The strong law
+gives $F_n(x)\to F(x)$ almost surely. If $0<F(x)<1$, the variance is
+positive and the central limit theorem gives
+$\sqrt n(F_n(x)-F(x))/\sqrt{F(x)(1-F(x))}\Rightarrow Z$. Multiplying by the
+constant $c=\sqrt{F(x)(1-F(x))}$ preserves convergence in distribution
+($x\mapsto f(cx)$ is bounded continuous when $f$ is), and $cZ\sim
+\mathcal N(0,c^2)$. (The Glivenko--Cantelli theorem upgrades the first
+statement to $\sup_x|F_n(x)-F(x)|\to0$ a.s.)
+
+% ---------------------------------------------------------------------
+\solution{limit-theorems:exr:cauchy}
+$\E|X|=\int\frac{|x|}{\pi(1+x^2)}\,dx\ge\int_1^\infty\frac{x}{\pi\cdot2x^2}
+\,dx=\infty$, since $1+x^2\le2x^2$ for $x\ge1$: there is no mean. For
+i.i.d.\ Cauchy variables, by independence and
+Proposition~\ref*{book-expectation:prop:cf}(ii),
+$\varphi_{S_n/n}(t)=\varphi(t/n)^n=e^{-n|t|/n}=e^{-|t|}$, so by uniqueness
+(Theorem~\ref*{book-expectation:thm:uniqueness}) $S_n/n$ is standard Cauchy
+for every $n$. It does not converge in probability to a constant (its law
+does not concentrate), so no law of large numbers holds. With the
+normalization of the central limit theorem,
+$\varphi_{S_n/\sqrt n}(t)=e^{-\sqrt n|t|}\to\ind_{\{0\}}(t)$, which is not a
+characteristic function: the mass escapes to infinity.
