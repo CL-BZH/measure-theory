@@ -28,7 +28,8 @@ The repository holds two kinds of documents.
 **Status: first draft of the book complete.** All 17 chapters of the book
 and their solutions are drafted and await review. The guide to Capiński &
 Kopp covers all eight chapters, the guide to Axler covers his measure
-theory chapters (1–7, 9, 12), and the guide to Tao is in progress.
+theory chapters (1–7, 9, 12), and the guide to Tao covers Sections 1.1–1.7
+and the related articles 2.2–2.4.
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
@@ -36,7 +37,7 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 - [solutions to the exercises of the book](https://github.com/CL-BZH/measure-theory/releases/download/latest/Measure_Theory_Solutions.pdf)
 - [reading guide to Capiński & Kopp](https://github.com/CL-BZH/measure-theory/releases/download/latest/Guide_Capinski_Kopp.pdf)
 - [reading guide to Axler](https://github.com/CL-BZH/measure-theory/releases/download/latest/Guide_Axler.pdf)
-- [reading guide to Tao](https://github.com/CL-BZH/measure-theory/releases/download/latest/Guide_Tao.pdf) (in progress)
+- [reading guide to Tao](https://github.com/CL-BZH/measure-theory/releases/download/latest/Guide_Tao.pdf)
 
 ## Contents of the book
 
@@ -111,7 +112,7 @@ book/
 guides/
   capinski-kopp/      reading guide to Capiński & Kopp
   axler/              reading guide to Axler
-  tao/                reading guide to Tao (in progress)
+  tao/                reading guide to Tao
 tex/                  packages and visual style shared by all documents
 tools/                scripts that compute the data of some figures
 references/           the three textbooks and other sources (no PDFs)
