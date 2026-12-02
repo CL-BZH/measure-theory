@@ -1,0 +1,112 @@
+% Solutions to the exercises of Chapter 7 (Riemann and Lebesgue)
+\solchapter{ch:riemann-lebesgue}{Riemann and Lebesgue}
+
+% ---------------------------------------------------------------------
+\solution{riemann-lebesgue:exr:sin}
+$f$ is bounded by $1$ and continuous on $(0,1]$ as a composition of
+continuous functions, so its only possible discontinuity is $0$; the set
+of discontinuities is contained in $\{0\}$, which is null. By Lebesgue's
+criterion (Theorem~\ref*{book-riemann-lebesgue:thm:criterion}), $f$ is
+Riemann integrable.
+
+\emph{Oscillation at $0$.} For every $\delta>0$, the interval
+$(0,\delta)$ contains points $x=\frac{1}{\pi/2+2k\pi}$ with $f(x)=1$ and
+points $x=\frac{1}{3\pi/2+2k\pi}$ with $f(x)=-1$ (for $k$ large). So
+$\omega_f(0,\delta)=1-(-1)=2$ for every $\delta$, and $\omega_f(0)=2$.
+
+% ---------------------------------------------------------------------
+\solution{riemann-lebesgue:exr:products}
+$f$, $g$ are bounded, so $fg$ and $h\circ f$ are bounded ($h$ is bounded
+on the closed bounded interval $[-\sup|f|,\sup|f|]$). Let $D_f$, $D_g$ be
+the sets of discontinuities of $f$ and $g$, null by Lebesgue's criterion.
+At a point where $f$ and $g$ are both continuous, $fg$ and $h\circ f$ are
+continuous. So the discontinuities of $fg$ lie in $D_f\cup D_g$, and those
+of $h\circ f$ in $D_f$, both null sets. By Lebesgue's criterion, $fg$ and
+$h\circ f$ are Riemann integrable. (Without the criterion, the product is
+already awkward to handle with Darboux sums.)
+
+% ---------------------------------------------------------------------
+\solution{riemann-lebesgue:exr:powers}
+$x^{-p}$ is continuous and positive on $(0,1]$, so by
+Theorem~\ref*{book-riemann-lebesgue:thm:improper}(i), applied at the left
+end point, $\int_{(0,1]}x^{-p}\,dm=\lim_{a\to0}\int_a^1x^{-p}\,dx$.
+
+For $p\neq1$, $\int_a^1x^{-p}\,dx=\frac{1-a^{1-p}}{1-p}$. If $p<1$,
+$a^{1-p}\to0$ and the integral is $\frac1{1-p}$ (for $p=\frac12$ this is
+$2$, as in Example~\ref*{book-why-measure:ex:sqrt}). If $p>1$, $a^{1-p}\to
+\infty$ and the integral is $+\infty$. For $p=1$,
+$\int_a^1\frac{dx}{x}=-\ln a\to\infty$. So $x^{-p}$ is integrable on
+$(0,1]$ exactly when $p<1$.
+
+On $[1,\infty)$, $\int_1^bx^{-p}\,dx=\frac{b^{1-p}-1}{1-p}$ for $p\neq1$,
+which converges to $\frac{1}{p-1}$ if $p>1$ and diverges if $p<1$; for
+$p=1$ it is $\ln b\to\infty$. So $x^{-p}$ is integrable on $[1,\infty)$
+exactly when $p>1$; no power is integrable on all of $(0,\infty)$.
+
+% ---------------------------------------------------------------------
+\solution{riemann-lebesgue:exr:staircase}
+On each $[1,c]$, $f$ is a step function with finitely many steps, hence
+Riemann integrable. For an integer $N\ge2$ and $c\in[N,N+1)$,
+\[
+  \int_1^cf=\sum_{n=1}^{N-1}\frac{(-1)^n}{n}+\frac{(-1)^N}{N}(c-N).
+\]
+The last term is at most $\frac1N$ in absolute value, and the partial sums
+of the alternating harmonic series converge to
+$\sum_{n\ge1}\frac{(-1)^n}{n}=-\ln2\approx-0.6931$. So the improper integral
+converges to $-\ln2$. But $|f|=\sum_n\frac1n\ind_{[n,n+1)}$, and by
+monotone convergence $\int_{[1,\infty)}|f|\,dm=\sum_n\frac1n=\infty$: $f$ is
+not Lebesgue integrable. This is case (iii) of
+Theorem~\ref*{book-riemann-lebesgue:thm:improper}, with a step function in
+place of $\frac{\sin x}{x}$.
+
+% ---------------------------------------------------------------------
+\solution{riemann-lebesgue:exr:riemann-lebesgue}
+Write $I_n(f)=\int f(x)\cos(nx)\,dx$, which is defined since
+$|f(x)\cos(nx)|\le|f(x)|$.
+
+\emph{Intervals.} For $f=\ind_{[\alpha,\beta]}$,
+$I_n(f)=\frac{\sin(n\beta)-\sin(n\alpha)}{n}$, so $|I_n(f)|\le\frac2n\to0$.
+The same holds for any bounded interval, since end points do not matter.
+
+\emph{Step functions.} $I_n$ is linear, so $I_n(\varphi)\to0$ for every
+step function $\varphi$.
+
+\emph{General $f$.} Let $\eps>0$ and choose a step function $\varphi$ with
+$\int|f-\varphi|<\eps$ (Theorem~\ref*{book-riemann-lebesgue:thm:density}).
+Then $|I_n(f)|\le|I_n(f-\varphi)|+|I_n(\varphi)|\le\int|f-\varphi|+
+|I_n(\varphi)|<\eps+|I_n(\varphi)|$, so $\limsup_n|I_n(f)|\le\eps$. As
+$\eps$ is arbitrary, $I_n(f)\to0$. (The same proof works with $\sin(nx)$,
+or with $e^{inx}$: Fourier coefficients of integrable functions tend to
+$0$.)
+
+% ---------------------------------------------------------------------
+\solution{riemann-lebesgue:exr:trapezoid}
+$g_\delta$ equals $\ind_I$ on $[0,1]$ and outside $(-\delta,1+\delta)$. On
+$(-\delta,0)$, $\ind_I=0$ and $g_\delta(x)=1+\frac x\delta$, rising
+linearly from $0$ to $1$; the integral of $|\ind_I-g_\delta|$ there is the
+area of a triangle of base $\delta$ and height $1$, that is
+$\frac\delta2$. The same on $(1,1+\delta)$. So
+\[
+  \int|\ind_I-g_\delta|\,dm=\frac\delta2+\frac\delta2=\delta,
+\]
+half the bound $2\delta$ used in the proof. For an error below $10^{-3}$,
+$\delta<10^{-3}$ suffices.
+
+% ---------------------------------------------------------------------
+\solution{riemann-lebesgue:exr:no-continuous}
+\emph{$\ind_{[0,1/2]}$.} Suppose $g$ is continuous and $g=\ind_{[0,1/2]}$
+a.e. Every interval $(\frac12-\delta,\frac12)$ has positive measure, so it
+contains points where $g=1$; by continuity $g(\frac12)=1$. Likewise every
+$(\frac12,\frac12+\delta)$ contains points where $g=0$, so
+$g(\frac12)=0$. Contradiction.
+
+\emph{$\ind_U$.} This is part (ii) of
+Proposition~\ref*{book-riemann-lebesgue:prop:holes}: any $h=\ind_U$ a.e. is
+discontinuous at every point of $K$, a set of measure $\frac12$, so $h$
+is not Riemann integrable.
+
+\emph{$\ind_{\Q\cap[0,1]}$.} Yes: it equals the constant $0$ almost
+everywhere, and $0$ is Riemann integrable. So ``discontinuous everywhere''
+can be an accident of the representative, while for $\ind_U$ the
+discontinuities on $K$ survive every change on a null set, because both
+$U$ and $K$ have positive measure near each point of $K$.

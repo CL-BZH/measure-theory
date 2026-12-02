@@ -1,23 +1,486 @@
-% Chapter 7: Riemann and Lebesgue -- not written yet
+% Chapter 7: Riemann and Lebesgue
 \chapter{Riemann and Lebesgue}
 \label{ch:riemann-lebesgue}
 \chaptersubtitle{What the new integral keeps and what it adds}
 
-\begin{chapterplan}
+\begin{chapterintro}
+The Lebesgue integral was built to repair the Riemann integral, not to
+replace its answers. This chapter checks that it keeps them: every Riemann
+integrable function is Lebesgue integrable with the same integral, and
+every absolutely convergent improper integral is a Lebesgue integral. On
+the way we obtain Lebesgue's characterisation of Riemann integrable
+functions: they are the bounded functions that are continuous almost
+everywhere. Conversely, integrable functions can be approximated, in the
+sense of $\int|f-g|$, by step functions and by continuous functions, so
+the old theory is dense in the new one. The chapter ends by proving the
+claim made in \cref{ch:why-measure}: the Riemann integrable functions have
+holes that only the Lebesgue integrable functions fill.
+
+You will learn:
 \begin{itemize}
-  \item Riemann integrable functions are Lebesgue integrable, with the same
-        integral
-  \item Lebesgue's criterion for Riemann integrability
-  \item improper integrals
-  \item approximation by step and continuous functions
-  \item the completion of the Riemann theory
+  \item that Riemann integrable functions are Lebesgue measurable and that
+        the two integrals agree;
+  \item Lebesgue's criterion: a bounded function is Riemann integrable if
+        and only if its discontinuities form a null set;
+  \item how improper Riemann integrals relate to Lebesgue integrals, in
+        the absolutely and conditionally convergent cases;
+  \item the approximation of integrable functions by step functions and by
+        continuous functions with compact support;
+  \item why the space of Riemann integrable functions is not complete for
+        the distance $\int|f-g|$.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:why-measure} (Riemann integral) and
+\cref{ch:integral}.}
+\end{chapterintro}
+
+Throughout, $[a,b]$ is a closed bounded interval with Lebesgue measure,
+and ``measurable'' means Lebesgue measurable.
+
+% =====================================================================
+\section{Riemann integrable functions are Lebesgue integrable}
+\label{riemann-lebesgue:sec:agree}
+% =====================================================================
+
+\Cref{integral:prop:riemann} proved that the two integrals agree for
+Riemann integrable functions that are known to be measurable. The
+measurability is in fact automatic.
+
+\begin{theorem}[Riemann integrable implies Lebesgue integrable]
+\label{riemann-lebesgue:thm:agree}
+If $f\colon[a,b]\to\R$ is Riemann integrable, then $f$ is Lebesgue
+measurable, Lebesgue integrable, and $\int_{[a,b]}f\,dm=\int_a^bf$.
+\end{theorem}
+
+\begin{proof}
+Let $|f|\le M$. By Riemann's criterion choose partitions $Q_k$ with
+$U(f,Q_k)-L(f,Q_k)<\frac1k$, and let $P_k=Q_1\cup\dots\cup Q_k$, so that
+each $P_{k+1}$ refines $P_k$ and still $U(f,P_k)-L(f,P_k)<\frac1k$
+(\cref{why-measure:lem:refine}). For each $k$ let $s_k$ and $S_k$ be the
+step functions equal, on the interior of each cell of $P_k$, to the
+infimum and the supremum of $f$ on that cell, and equal to $f$ at the
+points of $P_k$. They are Borel measurable, $s_k\le f\le S_k$, and, as in
+the proof of \cref{integral:prop:riemann},
+$\int s_k\,dm=L(f,P_k)$ and $\int S_k\,dm=U(f,P_k)$ (the values at
+finitely many points do not matter).
+
+Since $P_{k+1}$ refines $P_k$, an infimum over a smaller cell is larger, so
+$s_k\le s_{k+1}$, and likewise $S_k\ge S_{k+1}$. Let
+$s=\lim_ks_k$ and $S=\lim_kS_k$, Borel measurable with $s\le f\le S$ and
+$|s|,|S|\le M$. By dominated convergence,
+\[
+  \int(S-s)\,dm=\lim_k\int(S_k-s_k)\,dm=\lim_k\bigl(U(f,P_k)-L(f,P_k)\bigr)
+  =0 .
+\]
+As $S-s\ge0$, $S=s$ almost everywhere (\cref{integral:prop:first}(iv)), so
+$f=s$ almost everywhere. Lebesgue measure is complete, so $f$ is
+measurable (\cref{measurable-functions:sec:operations}); it is bounded on
+a set of finite measure, hence integrable, and
+$\int f\,dm=\int s\,dm=\lim_kL(f,P_k)=\int_a^bf$.
+\end{proof}
+
+% =====================================================================
+\section{Lebesgue's criterion for Riemann integrability}
+\label{riemann-lebesgue:sec:criterion}
+% =====================================================================
+
+The examples of \cref{ch:why-measure} suggest that a function fails to be
+Riemann integrable when it has ``too many'' discontinuities: Dirichlet's
+function is discontinuous everywhere, while Thomae's function, which is
+integrable, is discontinuous only on the countable set $\Q\cap[0,1]$
+(\cref{why-measure:exr:thomae}). Lebesgue's criterion makes this exact,
+with ``too many'' meaning ``a set of positive measure''.
+
+\begin{definition}[Oscillation]
+\label{riemann-lebesgue:def:oscillation}
+Let $f\colon[a,b]\to\R$ be bounded. For $x\in[a,b]$ and $\delta>0$ let
+$\omega_f(x,\delta)=\sup f-\inf f$ over $(x-\delta,x+\delta)\cap[a,b]$. The
+\emph{oscillation} of $f$ at $x$ is
+$\omega_f(x)=\lim_{\delta\to0}\omega_f(x,\delta)$.
+\end{definition}
+
+The limit exists because $\omega_f(x,\delta)$ decreases as $\delta$
+decreases and is non-negative. Directly from the definition of continuity,
+$f$ is continuous at $x$ if and only if $\omega_f(x)=0$.
+
+\begin{lemma}
+\label{riemann-lebesgue:lem:closed}
+For every $\eps>0$, the set $D_\eps=\{x\in[a,b]:\omega_f(x)\ge\eps\}$ is
+closed, and the set of discontinuities of $f$ is
+$D=\bigcup_{k\ge1}D_{1/k}$.
+\end{lemma}
+
+\begin{proof}
+If $\omega_f(x)<\eps$, there is $\delta$ with $\omega_f(x,\delta)<\eps$.
+For $y$ with $|y-x|<\delta/2$, the interval $(y-\frac\delta2,y+\frac\delta2)$
+lies in $(x-\delta,x+\delta)$, so $\omega_f(y)\le\omega_f(y,\frac\delta2)
+\le\omega_f(x,\delta)<\eps$. So the complement of $D_\eps$ in $[a,b]$ is
+open relative to $[a,b]$, and $D_\eps$ is closed. The second statement is
+$\omega_f(x)>0\iff\omega_f(x)\ge\frac1k$ for some $k$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=11cm,y=1cm]
+  \draw[thick] (0,0) -- (1,0);
+  \node[below] at (0,-0.1) {$a$};
+  \node[below] at (1,-0.1) {$b$};
+  % open intervals covering D_eps
+  \foreach \c/\w in {0.18/0.05,0.47/0.035,0.52/0.03,0.81/0.06}
+    \fill[bookpitfall!25] (\c-\w/2,-0.25) rectangle (\c+\w/2,0.25);
+  \foreach \x in {0.17,0.19,0.465,0.475,0.525,0.79,0.80,0.82,0.83}
+    \fill[bookpitfall] (\x,0) circle (0.9pt);
+  % good cells
+  \foreach \x in {0,0.08,0.155,0.205,0.29,0.38,0.4525,0.5375,0.62,0.7,
+                  0.78,0.84,0.92,1}
+    \draw (\x,-0.12) -- (\x,0.12);
+  \foreach \l/\r in {0/0.08,0.08/0.155,0.205/0.29,0.29/0.38,0.38/0.4525,
+                     0.5375/0.62,0.62/0.7,0.7/0.78,0.84/0.92,0.92/1}
+    \draw[bookaccent,line width=2.5pt] (\l+0.004,0.38) -- (\r-0.004,0.38);
+  \node[bookaccent,above] at (0.33,0.45)
+    {cells where the oscillation of $f$ is $<\eps$};
+  \node[bookpitfall,below] at (0.5,-0.4)
+    {points of $D_\eps$ (dots), covered by open intervals of total length
+     $<\eps$ (shaded)};
+\end{tikzpicture}
+\caption{The partition in the proof of Lebesgue's criterion
+(\cref{riemann-lebesgue:thm:criterion}), sufficiency. The points where the
+oscillation of $f$ is at least $\eps$ (red dots) form a compact null set,
+covered by finitely many short open intervals (shaded). Every other cell
+(blue bars) lies in a neighbourhood where $f$ oscillates by less than
+$\eps$. The cells of the first kind have small total length, those of the
+second kind have small oscillation, so $U(f,P)-L(f,P)$ is small.}
+\label{riemann-lebesgue:fig:criterion}
+\end{figure}
+
+\begin{theorem}[Lebesgue's criterion]
+\label{riemann-lebesgue:thm:criterion}
+A bounded function $f\colon[a,b]\to\R$ is Riemann integrable if and only
+if the set $D$ of its points of discontinuity is null.
+\end{theorem}
+
+\begin{proof}
+Let $|f|\le M$.
+
+\emph{Necessity.} Suppose $f$ is Riemann integrable, and fix $\eps>0$ and
+$\eta>0$. Take a partition $P$ with $U(f,P)-L(f,P)<\eps\eta$. If a point
+$x\in D_\eps$ lies in the \emph{interior} of a cell, that cell contains an
+interval around $x$, so on it $M_j-m_j\ge\omega_f(x)\ge\eps$. Call these
+cells bad. Then
+\[
+  \eps\sum_{\text{bad }j}\Delta x_j\le\sum_j(M_j-m_j)\Delta x_j
+  =U(f,P)-L(f,P)<\eps\eta,
+\]
+so the bad cells have total length less than $\eta$. As $D_\eps$ is
+contained in the union of the bad cells and the finitely many points of
+$P$, $\mout(D_\eps)<\eta$. So $D_\eps$ is null for every $\eps$, and
+$D=\bigcup_kD_{1/k}$ is null.
+
+\emph{Sufficiency.} Suppose $D$ is null and let $\eps>0$. The set
+$D_\eps\subset D$ is null and, being closed in $[a,b]$, compact. By
+\cref{outer-measure:lem:open-boxes} it is covered by countably many open
+intervals of total length less than $\eps$, hence by compactness by
+finitely many, $J_1,\dots,J_N$. Let $K=[a,b]\setminus\bigcup_iJ_i$, a
+compact set. For each $x\in K$, $\omega_f(x)<\eps$, so there is
+$\delta_x>0$ with $\omega_f(x,\delta_x)<\eps$; let
+$I_x=(x-\frac{\delta_x}2,x+\frac{\delta_x}2)$, whose closure lies in
+$(x-\delta_x,x+\delta_x)$. Finitely many $I_{x_1},\dots,I_{x_p}$ cover
+$K$. Let $P$ be the partition of $[a,b]$ by $a$, $b$ and all end points of
+the $J_i$ and $I_{x_l}$ that lie in $(a,b)$
+(\cref{riemann-lebesgue:fig:criterion}).
+
+The interior of a cell of $P$ contains no end point of these intervals, so
+for each interval it is either inside it or disjoint from it. If the
+interior of a cell meets some $J_i$, the cell lies in $\cl{J_i}$. Otherwise
+its interior lies in $K$, hence meets, and so lies in, some $I_{x_l}$; then
+the cell lies in $\cl{I_{x_l}}\subset(x_l-\delta_{x_l},x_l+\delta_{x_l})$,
+and $M_j-m_j<\eps$ there. The cells of the first kind have disjoint
+interiors and lie in the $\cl{J_i}$, so their total length is at most
+$\sum_i\vol{J_i}<\eps$; on them $M_j-m_j\le2M$. Hence
+\[
+  U(f,P)-L(f,P)\le2M\eps+\eps(b-a),
+\]
+and $f$ is Riemann integrable by Riemann's criterion.
+\end{proof}
+
+\begin{example}[Applying the criterion]
+\label{riemann-lebesgue:ex:criterion}
+\begin{enumerate}[label=(\alph*)]
+  \item Thomae's function is discontinuous exactly on $\Q\cap[0,1]$, a
+        null set: Riemann integrable.
+  \item Dirichlet's function $\ind_\Q$ is discontinuous at every point of
+        $[0,1]$: not Riemann integrable.
+  \item For a set $E\subset[a,b]$, $\ind_E$ is discontinuous exactly on the
+        boundary $\partial E$. So $\ind_E$ is Riemann integrable iff
+        $\partial E$ is null, which by \cref{measurable-sets:exr:boundary}
+        and \cref{why-measure:exr:indicator} is again Jordan
+        measurability.
+  \item The indicator of the Cantor set is Riemann integrable (its
+        boundary is $C$, null), with integral $0$; the indicator of the fat
+        Cantor set $K$ of \cref{outer-measure:exr:fat-cantor} is not
+        (its boundary is $K$, of measure $\frac12$).
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Improper integrals}
+\label{riemann-lebesgue:sec:improper}
+% =====================================================================
+
+\Cref{why-measure:def:improper} defined improper Riemann integrals as limits
+of proper ones. The Lebesgue integral needs no limit, and the two notions
+agree whenever the improper integral converges absolutely.
+
+\begin{theorem}[Improper integrals]
+\label{riemann-lebesgue:thm:improper}
+Let $a<b\le+\infty$ and let $f\colon[a,b)\to\R$ be Riemann integrable on
+every $[a,c]$, $a<c<b$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $f\ge0$, then $\int_{[a,b)}f\,dm=\lim_{c\to b^-}\int_a^cf$, in
+        $[0,\infty]$: the improper integral converges if and only if $f$
+        is Lebesgue integrable on $[a,b)$.
+  \item If the improper integral of $|f|$ converges, then $f$ is Lebesgue
+        integrable on $[a,b)$ and $\int_{[a,b)}f\,dm=\int_a^bf$.
+  \item If the improper integral of $f$ converges but that of $|f|$ does
+        not, then $f$ is not Lebesgue integrable on $[a,b)$, although
+        $\int_a^bf=\lim_{c\to b^-}\int_{[a,c]}f\,dm$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Take $c_n\uparrow b$ with $c_n>a$. On each $[a,c_n]$, $f$ is measurable and
+$\int_{[a,c_n]}f\,dm=\int_a^{c_n}f$ (\cref{riemann-lebesgue:thm:agree}); so
+$f$ is measurable on $[a,b)$, as the pointwise limit of
+$f\ind_{[a,c_n]}$.
+
+(i) $f\ind_{[a,c_n]}\uparrow f\ind_{[a,b)}$, so by monotone convergence
+$\int_{[a,b)}f\,dm=\lim_n\int_a^{c_n}f$, and the limit does not depend on
+the sequence since $c\mapsto\int_a^cf$ is increasing.
+
+(ii) By (i) applied to $|f|$, $\int_{[a,b)}|f|\,dm=\int_a^b|f|<\infty$.
+Then $|f\ind_{[a,c_n]}|\le|f|$, and dominated convergence gives
+$\int_{[a,c_n]}f\,dm\to\int_{[a,b)}f\,dm$; the left side is
+$\int_a^{c_n}f\to\int_a^bf$.
+
+(iii) By (i), $\int_{[a,b)}|f|\,dm=\infty$, so $f$ is not integrable; the
+formula is the definition of the improper integral together with
+\cref{riemann-lebesgue:thm:agree}.
+\end{proof}
+
+\begin{example}[Improper integrals as Lebesgue integrals]
+\label{riemann-lebesgue:ex:improper}
+\begin{enumerate}[label=(\alph*)]
+  \item $\int_{(0,1]}x^{-1/2}\,dm=\lim_{a\to0}(2-2\sqrt a)=2$ and
+        $\int_{[1,\infty)}x^{-2}\,dm=1$ (\cref{why-measure:ex:sqrt}): the
+        functions of \cref{why-measure:sec:failures} that the Riemann
+        integral could only reach by limits are Lebesgue integrable.
+  \item $\frac{\sin x}{x}$ on $[0,\infty)$ is case (iii): its improper
+        integral converges to $\frac\pi2$, but
+        $\int_{[0,\infty)}|\frac{\sin x}{x}|\,dm=\infty$ (pitfall in
+        \cref{why-measure:sec:unbounded}).
+  \item $e^{-x^2}$ on $[0,\infty)$ is Lebesgue integrable, since it is
+        at most $1$ on $[0,1]$ and at most $e^{-x}$ on $[1,\infty)$; its
+        integral, $\frac{\sqrt\pi}2$, is computed in \cref{ch:products}
+        with Fubini's theorem.
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Approximation by step and continuous functions}
+\label{riemann-lebesgue:sec:approximation}
+% =====================================================================
+
+A \emph{step function} on $\R$ is a finite linear combination of
+indicators of bounded intervals. We write $C_c(\R)$ for the continuous
+functions $\R\to\R$ that vanish outside a bounded interval (continuous
+functions with \emph{compact support}).
+
+\begin{theorem}[Density of step and continuous functions]
+\label{riemann-lebesgue:thm:density}
+Let $f\in\mathcal L^1(\R)$ and $\eps>0$. There is a step function $\varphi$
+with $\int|f-\varphi|\,dm<\eps$, and a function $g\in C_c(\R)$ with
+$\int|f-g|\,dm<\eps$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: simple functions.} Write $f=f^+-f^-$. By
+\cref{measurable-functions:thm:approximation} there are simple
+$0\le\psi_n\uparrow f^+$, and $\int|f^+-\psi_n|=\int f^+-\int\psi_n\to0$
+by monotone convergence; the same for $f^-$. So there is a simple
+$\psi=\sum_{i=1}^{k}c_i\ind_{A_i}$ with $\int|f-\psi|<\eps/3$, and since
+$\psi$ is integrable we may assume $c_i\neq0$ and then $m(A_i)<\infty$.
+
+\emph{Step 2: indicators of sets of finite measure.} Each $A_i$ is close
+to a finite union of intervals $B_i$: $m(A_i\symdiff B_i)<\eps/(3k|c_i|)$.
+This is Littlewood's first principle
+(\cref{measurable-sets:exr:littlewood}): take an open $V\supset A_i$ with
+$m(V\setminus A_i)$ small, write $V$ as a countable union of almost
+disjoint closed intervals of total length $m(V)<\infty$
+(\cref{outer-measure:lem:open-dyadic}), and keep finitely many of them,
+whose union $B_i$ misses only a small part of $V$. Then
+$\varphi=\sum_ic_i\ind_{B_i}$ is a step function, and
+$\int|\psi-\varphi|\le\sum_i|c_i|\,m(A_i\symdiff B_i)<\eps/3$. So
+$\int|f-\varphi|<\frac23\eps$.
+
+\emph{Step 3: continuous functions.} It is enough to approximate the
+indicator of one bounded interval $I$ with end points $\alpha<\beta$. For
+$\delta>0$ let $g_\delta$ be the continuous ``trapezoid'' equal to $1$ on
+$[\alpha,\beta]$, to $0$ outside $(\alpha-\delta,\beta+\delta)$, and linear
+in between. Then $|\ind_I-g_\delta|\le1$, and they differ only on two
+intervals of length $\delta$ (and at the end points of $I$), so
+$\int|\ind_I-g_\delta|\,dm\le2\delta$. Replacing each indicator in
+$\varphi$ by such a trapezoid with $\delta$ small gives $g\in C_c(\R)$ with
+$\int|\varphi-g|<\eps/3$, and $\int|f-g|<\eps$.
+\end{proof}
+
+\begin{intuition}
+Every integrable function, however wild (unbounded on every interval,
+discontinuous everywhere), is within any $\eps$, in the sense of the area
+between graphs, of a step function and of a continuous function. The new
+integrable functions are limits of old ones; what the Riemann theory lacks
+is the limits themselves.
+\end{intuition}
+
+% =====================================================================
+\section{The holes in the Riemann theory}
+\label{riemann-lebesgue:sec:holes}
+% =====================================================================
+
+\Cref{why-measure:rem:riemann-incomplete} claimed that the Riemann
+integrable functions are not complete for the distance
+$d_1(f,g)=\int|f-g|$. We can now prove it.
+
+\begin{proposition}[A Cauchy sequence with no Riemann integrable limit]
+\label{riemann-lebesgue:prop:holes}
+Let $K\subset[0,1]$ be the fat Cantor set of
+\cref{outer-measure:exr:fat-cantor}, $U=[0,1]\setminus K$, and $U_n$ the
+union of the open intervals removed in the first $n$ steps of its
+construction. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item the step functions $\varphi_n=\ind_{U_n}$ form a Cauchy sequence
+        for $d_1$, and $d_1(\varphi_n,\ind_U)\to0$;
+  \item no Riemann integrable function $h$ satisfies
+        $d_1(\varphi_n,h)\to0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $U_n\uparrow U$, so
+$d_1(\varphi_n,\ind_U)=m(U\setminus U_n)\to0$ by continuity from below
+(\cref{measurable-sets:exr:fat}: $m(U)=\frac12<\infty$). A sequence
+converging for $d_1$ is Cauchy, by the triangle inequality.
+
+(ii) Suppose $h$ is Riemann integrable with $d_1(\varphi_n,h)\to0$. Then
+$\int|h-\ind_U|\le d_1(h,\varphi_n)+d_1(\varphi_n,\ind_U)\to0$, so
+$h=\ind_U$ almost everywhere. We show that $h$ is discontinuous at every
+point of $K$; since $m(K)=\frac12>0$, this contradicts Lebesgue's criterion.
+Let $x\in K$ and $\delta>0$. The point $x$ lies in one of the $2^n$
+closed intervals of $K_n$, of length $L_n\to0$; for $n$ large this interval
+$J$ lies in $(x-\delta,x+\delta)$. By the symmetry of the construction,
+the $2^n$ intervals of $K_n$ contain equal parts of $K$, so
+$m(K\cap J)=2^{-n}m(K)>0$; and $J$ contains a removed open interval, so
+$m(U\cap J)>0$. Since $h=\ind_U$ a.e., $h$ takes the value $1$ at points
+of $U\cap J$ and the value $0$ at points of $K\cap J$, in every
+neighbourhood of $x$. So $\omega_h(x)\ge1$: $h$ is discontinuous at $x$.
+\end{proof}
+
+\begin{keyidea}[Completion]
+The step functions are dense in $\mathcal L^1$
+(\cref{riemann-lebesgue:thm:density}), and Cauchy sequences of step
+functions can converge to functions, like $\ind_U$, that no Riemann
+integrable function equals almost everywhere. In \cref{ch:lp} we show that
+$\mathcal L^1$ is complete (every Cauchy sequence for $d_1$ converges): the
+Lebesgue integrable functions are exactly what is needed to fill the holes,
+and nothing more.
+\end{keyidea}
 
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-Axler & 3B \\
-Tao & \S1.1.3, \S1.3.3--1.3.5 \\
-Capi\'nski \& Kopp & 4.5--4.6
-\end{tabular}
+\textbf{Axler.} Section~3B proves that Riemann integrable functions are
+Lebesgue integrable with the same integral and Lebesgue's criterion
+(3.34--3.37), and Section~3B ends with the approximation of $\mathcal
+L^1(\R)$ functions by step functions (3.47) and by continuous functions
+(3.48).
+
+\textbf{Tao.} Compatibility with the Riemann integral is his
+Exercise~1.3.17 (for unsigned functions) and Exercise~1.3.20 (absolutely
+integrable functions); absolute summability as a special case of absolute
+integrability is Exercise~1.3.21. The approximation by step and continuous
+functions is part of Littlewood's principles in Section~1.3.5. Tao does not
+state Lebesgue's criterion.
+
+\textbf{Capi\'nski \& Kopp.} Section~4.5 compares the two integrals,
+including improper integrals, and Section~4.6 approximates measurable
+functions by step and continuous functions.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item Riemann integrable functions are Lebesgue measurable and
+        integrable, with the same integral.
+  \item Lebesgue's criterion: a bounded $f$ on $[a,b]$ is Riemann
+        integrable iff it is continuous almost everywhere.
+  \item A non-negative function's improper integral is its Lebesgue
+        integral; absolutely convergent improper integrals are Lebesgue
+        integrals; conditionally convergent ones are not, but are limits
+        of Lebesgue integrals.
+  \item Step functions and continuous functions with compact support are
+        dense in $\mathcal L^1(\R)$ for $\int|f-g|$.
+  \item The Riemann integrable functions are not complete for
+        $\int|f-g|$: the indicator of the complement of a fat Cantor set is
+        a limit of step functions that no Riemann integrable function
+        reaches.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[A function with one bad point]
+\label{riemann-lebesgue:exr:sin}
+Show that $f(x)=\sin\frac1x$ for $x\in(0,1]$, $f(0)=0$, is Riemann
+integrable on $[0,1]$, and that $\omega_f(0)=2$.
+\end{exercise}
+
+\begin{exercise}[Products and compositions]
+\label{riemann-lebesgue:exr:products}
+Let $f,g$ be Riemann integrable on $[a,b]$ and $h\colon\R\to\R$
+continuous. Using Lebesgue's criterion, show that $fg$ and $h\circ f$ are
+Riemann integrable.
+\end{exercise}
+
+\begin{exercise}[Powers near $0$]
+\label{riemann-lebesgue:exr:powers}
+For $p>0$, show that $x^{-p}$ is Lebesgue integrable on $(0,1]$ if and only
+if $p<1$, and compute $\int_{(0,1]}x^{-p}\,dm$. For which $p$ is it
+integrable on $[1,\infty)$?
+\end{exercise}
+
+\begin{exercise}[An alternating staircase]
+\label{riemann-lebesgue:exr:staircase}
+Let $f=\sum_{n\ge1}\frac{(-1)^n}{n}\ind_{[n,n+1)}$ on $[1,\infty)$. Show
+that the improper Riemann integral $\int_1^\infty f$ converges and equals
+$-\ln2$, but that $f$ is not Lebesgue integrable on $[1,\infty)$.
+\end{exercise}
+
+\begin{exercise}[The Riemann--Lebesgue lemma]
+\label{riemann-lebesgue:exr:riemann-lebesgue}
+Let $f\in\mathcal L^1(\R)$. Show that $\int f(x)\cos(nx)\,dx\to0$ as
+$n\to\infty$.
+\hint{prove it for the indicator of an interval, then for step functions,
+then use \cref{riemann-lebesgue:thm:density}.}
+\end{exercise}
+
+\begin{exercise}[Approximating an indicator]
+\label{riemann-lebesgue:exr:trapezoid}
+For $I=[0,1]$ and the trapezoid $g_\delta$ of the proof of
+\cref{riemann-lebesgue:thm:density}, compute $\int|\ind_I-g_\delta|\,dm$
+exactly. How small must $\delta$ be for the error to be below $10^{-3}$?
+\end{exercise}
+
+\begin{exercise}[No continuous representative]
+\label{riemann-lebesgue:exr:no-continuous}
+Show that no continuous function on $[0,1]$ is equal almost everywhere to
+$\ind_{[0,1/2]}$, and no Riemann integrable function is equal almost
+everywhere to $\ind_U$, with $U$ as in
+\cref{riemann-lebesgue:prop:holes}. Is $\ind_{\Q\cap[0,1]}$ equal almost
+everywhere to a Riemann integrable function?
+\end{exercise}
