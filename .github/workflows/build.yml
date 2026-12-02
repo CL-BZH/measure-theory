@@ -36,12 +36,19 @@ jobs:
           root_file: main.tex
           working_directory: guides/capinski-kopp
 
+      - name: Compile the guide to Axler
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: guides/axler
+
       - name: Rename PDFs
         run: |
           mkdir -p out
           cp book/main.pdf out/Measure_Theory.pdf
           cp book/solutions.pdf out/Measure_Theory_Solutions.pdf
           cp guides/capinski-kopp/main.pdf out/Guide_Capinski_Kopp.pdf
+          cp guides/axler/main.pdf out/Guide_Axler.pdf
 
       - name: Upload PDFs as build artifact
         uses: actions/upload-artifact@v4

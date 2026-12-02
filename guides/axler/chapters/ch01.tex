@@ -1,0 +1,256 @@
+% Reading guide, Axler, Chapter 1
+\chapter{Riemann integration}
+\label{ax:ch1}
+
+\section{Where it is in the book}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}
+    >{\raggedright\arraybackslash}p{0.44\textwidth}
+    >{\raggedright\arraybackslash}X@{}}
+\toprule
+Axler & The book \\
+\midrule
+1A Partitions, lower and upper sums (1.1--1.6), lower and upper
+  integrals, Riemann integral (1.7--1.10) &
+  Section~\bookref{why-measure:sec:darboux},
+  Lemmas~\bookref{why-measure:lem:refine},
+  \bookref{why-measure:lem:lower-upper},
+  Definition~\bookref{why-measure:def:riemann} \\
+1A Continuous functions are integrable (1.11), bounds (1.13) &
+  Theorem~\bookref{why-measure:thm:continuous} \\
+1B Dirichlet's function (1.14), unbounded functions (1.15--1.16) &
+  Examples~\bookref{why-measure:ex:dirichlet},
+  \bookref{why-measure:ex:sqrt},
+  \bookref{why-measure:ex:everywhere-singular} \\
+1B Pointwise limits (1.17), interchanging limit and integral (1.18) &
+  Example~\bookref{why-measure:ex:increasing};
+  Theorem~\bookref{riemann-lebesgue:thm:agree} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What Axler does differently}
+
+\paragraph{The same definition.} Axler, like the book, defines the
+Riemann integral through Darboux's lower and upper sums, and his first
+section runs parallel to Section~\bookref{why-measure:sec:darboux}.
+Riemann's criterion (``$U-L<\eps$ for some partition''), uniform limits
+and monotone functions, which the book states in the text, are Axler's
+Exercises~1A.3, 1A.14 and~1A.13.
+
+\paragraph{No Jordan measure.} Axler goes straight from the failures of
+the Riemann integral (Section~1B) to outer measure on $\R$. The book
+inserts elementary and Jordan measure
+(Sections~\bookref{why-measure:sec:elementary}
+and~\bookref{why-measure:sec:jordan}), the measure theory that the
+Riemann integral already contains, so as to show exactly where it stops.
+
+\paragraph{Result 1.18 is stated without proof.} Axler states that if
+uniformly bounded Riemann integrable $f_k$ converge pointwise to a Riemann
+integrable $f$, then $\int f_k\to\int f$, and postpones the proof to the
+bounded convergence theorem of Chapter~3. In the book this is the
+dominated convergence theorem combined with
+Theorem~\bookref{riemann-lebesgue:thm:agree} (Riemann integrable functions
+are Lebesgue integrable, with the same integral).
+
+\section{Points to watch}
+
+\begin{pitfall}[Conventions]
+\begin{itemize}
+  \item A partition $x_0<x_1<\dots<x_n$ has \emph{strictly} increasing
+        points, so every subinterval has positive length. Several
+        exercises (1A.1, 1A.2) depend on this.
+  \item In Exercise~1A.7 the partition $P_n$ divides $[a,b]$ into $2^n$
+        equal intervals, so that $P_{n+1}$ refines $P_n$. The proof works
+        just as well for $n$ equal intervals (Exercise~1A.8 needs that
+        version): what matters is that the mesh tends to $0$.
+  \item In Example~1.16 the function $f$ takes values in $[0,\infty]$; it
+        is finite almost everywhere (in the language of Chapter~2), with
+        $\int f\le2$ once the Lebesgue integral is available.
+\end{itemize}
+\end{pitfall}
+
+\section{Exercises}
+
+\subsection*{Section 1A}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{1A.1}{Equal lower and upper sums}
+Let $f\colon[a,b]\to\R$ be bounded and $P$ a partition with
+$L(f,P,[a,b])=U(f,P,[a,b])$. Show that $f$ is constant.
+\end{axexercise}
+\solutionhead
+$U-L=\sum_j(x_j-x_{j-1})\bigl(\sup_{[x_{j-1},x_j]}f-\inf_{[x_{j-1},x_j]}f
+\bigr)$ is a sum of non-negative terms with $x_j-x_{j-1}>0$. If it is
+$0$, then $\sup f=\inf f$ on each $[x_{j-1},x_j]$: $f$ is constant, say
+$c_j$, on each closed subinterval. Consecutive subintervals share the
+point $x_j$, so $c_j=f(x_j)=c_{j+1}$, and $f$ is constant on $[a,b]$.
+
+\axhint{1A.2}{Show that the indicator of $(s,t)\subset[a,b]$ is
+Riemann integrable with integral $t-s$.}{for small $\delta>0$ use the
+partition with points $s,s+\delta,t-\delta,t$ (and $a,b$); the upper and
+lower sums differ only on $[s,s+\delta]$ and $[t-\delta,t]$, so
+$U-L\le2\delta$ and $t-s-2\delta\le L\le U\le t-s$.}
+
+\axhint{1A.3}{Show that a bounded $f$ is Riemann integrable if and only
+if for each $\eps>0$ some partition has $U-L<\eps$.}{this is Riemann's
+criterion, Proposition~\bookref{why-measure:prop:criterion} of the book.
+For ``only if'', take $P_1$ with $L(f,P_1)>\int f-\frac\eps2$, $P_2$ with
+$U(f,P_2)<\int f+\frac\eps2$, and merge them (1.5).}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{1A.4}{Additivity}
+If $f,g$ are Riemann integrable on $[a,b]$, show that $f+g$ is, with
+$\int_a^b(f+g)=\int_a^bf+\int_a^bg$.
+\end{axexercise}
+\solutionhead
+On any set $I$, $\inf_I(f+g)\ge\inf_If+\inf_Ig$ and
+$\sup_I(f+g)\le\sup_If+\sup_Ig$. Summing over the subintervals of a
+partition $P$,
+\[
+  L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P).
+\]
+Let $\eps>0$. By Exercise~1A.3 there are partitions $P_1,P_2$ with
+$U(f,P_1)-L(f,P_1)<\eps$ and $U(g,P_2)-L(g,P_2)<\eps$; their merge $P$
+satisfies both (1.5). Then $U(f+g,P)-L(f+g,P)<2\eps$, so $f+g$ is
+integrable (Exercise~1A.3). Moreover $\int(f+g)$ and $\int f+\int g$
+both lie in $[L(f,P)+L(g,P),\,U(f,P)+U(g,P)]$, an interval of length
+$<2\eps$. As $\eps$ is arbitrary, they are equal.
+
+\axhint{1A.5}{Show that $-f$ is Riemann integrable with
+$\int(-f)=-\int f$.}{$\inf_I(-f)=-\sup_If$, so
+$L(-f,P)=-U(f,P)$ and $U(-f,P)=-L(f,P)$ for every partition.}
+
+\axhint{1A.6}{Changing $f$ at finitely many points changes neither its
+integrability nor its integral.}{by Exercises~1A.4 and~1A.5 it is enough
+to show that $h$, zero except at $k$ points, has integral $0$: put the
+$k$ points in intervals of total length $\delta$ and bound
+$|L|,|U|\le\delta\max|h|$. (This is
+Exercise~\bookref{why-measure:exr:finitely-many} of the book.)}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{1A.7}{Dyadic partitions suffice}
+Let $f\colon[a,b]\to\R$ be bounded and $P_n$ the partition of $[a,b]$
+into $2^n$ equal intervals. Show that $L(f,P_n)\to L(f)$ and
+$U(f,P_n)\to U(f)$ (lower and upper integrals).
+\end{axexercise}
+\solutionhead
+Let $M=\sup|f|$ and $\eps>0$. Choose a partition $Q$ with
+$L(f,Q)>L(f)-\eps$, and let $m$ be the number of its points. Merging $Q$
+into $P_n$ adds at most $m$ points. Adding one point $y$ inside a
+subinterval $I=[x_{j-1},x_j]$ of length $h=(b-a)2^{-n}$ replaces
+$h\inf_If$ by $(y-x_{j-1})\inf_{[x_{j-1},y]}f+(x_j-y)\inf_{[y,x_j]}f$, which
+is larger by at most $2Mh$. Hence, using 1.5 for $Q\subset P_n\cup Q$,
+\[
+  L(f)\ge L(f,P_n)\ge L(f,P_n\cup Q)-2mM(b-a)2^{-n}
+  \ge L(f)-\eps-2mM(b-a)2^{-n}.
+\]
+For large $n$ the right-hand side exceeds $L(f)-2\eps$. So
+$L(f,P_n)\to L(f)$. Applying this to $-f$ ($U(f,P)=-L(-f,P)$) gives the
+statement for upper sums. Only the mesh $(b-a)2^{-n}\to0$ was used.
+
+\axhint{1A.8}{Show that $\int_a^bf=\lim_n\frac{b-a}n\sum_{j=1}^n
+f\bigl(a+\frac{j(b-a)}n\bigr)$ for Riemann integrable $f$.}{the sum lies
+between $L(f,Q_n)$ and $U(f,Q_n)$ for the partition $Q_n$ into $n$ equal
+intervals; the proof of Exercise~1A.7, which uses only that the mesh tends
+to $0$, shows both tend to $\int f$.}
+
+\axhint{1A.9}{A Riemann integrable $f$ on $[a,b]$ is Riemann integrable on
+every $[c,d]\subset[a,b]$.}{take $P$ with $U-L<\eps$ on $[a,b]$, add the
+points $c,d$, and keep only the points in $[c,d]$: the restricted sum of
+non-negative terms $(x_j-x_{j-1})(\sup-\inf)$ is still $<\eps$.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{1A.10}{Additivity over intervals}
+Let $f$ be bounded on $[a,b]$ and $a<c<b$. Show that $f$ is Riemann
+integrable on $[a,b]$ if and only if it is on $[a,c]$ and on $[c,b]$, and
+then $\int_a^bf=\int_a^cf+\int_c^bf$.
+\end{axexercise}
+\solutionhead
+For a partition $P$ of $[a,b]$ containing $c$, write $P'$, $P''$ for its
+parts in $[a,c]$ and $[c,b]$; then $L(f,P)=L(f,P')+L(f,P'')$ and the same
+for $U$. Every pair $(P',P'')$ arises this way, and adding $c$ to a
+partition of $[a,b]$ only increases $L$ and decreases $U$ (1.5). Hence
+\[
+  L(f,[a,b])=L(f,[a,c])+L(f,[c,b]),\qquad
+  U(f,[a,b])=U(f,[a,c])+U(f,[c,b]).
+\]
+Since $L\le U$ on each of $[a,c]$ and $[c,b]$ (1.8), the two left-hand
+sides are equal if and only if $L=U$ on both pieces. Then the identities
+give $\int_a^bf=\int_a^cf+\int_c^bf$.
+
+\axhint{1A.11}{The indefinite integral $F(t)=\int_a^tf$ of a Riemann
+integrable $f$ is continuous.}{with $M=\sup|f|$, Exercise~1A.10 and 1.13
+give $|F(t)-F(s)|=\bigl|\int_s^tf\bigr|\le M|t-s|$: $F$ is Lipschitz.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{1A.12}{The absolute value}
+If $f$ is Riemann integrable on $[a,b]$, show that $|f|$ is, and
+$\bigl|\int_a^bf\bigr|\le\int_a^b|f|$.
+\end{axexercise}
+\solutionhead
+On a subinterval $I$, $\sup_If-\inf_If=\sup_{x,y\in I}(f(x)-f(y))$, and
+the same holds for $|f|$. Since $\bigl||f(x)|-|f(y)|\bigr|\le|f(x)-f(y)|$,
+\[
+  \sup_I|f|-\inf_I|f|\le\sup_If-\inf_If .
+\]
+Multiplying by the lengths and summing, $U(|f|,P)-L(|f|,P)\le
+U(f,P)-L(f,P)$ for every partition $P$, so $|f|$ is integrable by
+Exercise~1A.3. Now $|f|-f\ge0$ and $|f|+f\ge0$ are integrable
+(Exercises~1A.4, 1A.5) with non-negative integrals (1.13), so
+$-\int|f|\le\int f\le\int|f|$.
+
+\axhint{1A.13}{Increasing functions on $[a,b]$ are Riemann
+integrable.}{for $n$ equal subintervals the sum $U-L$ telescopes to
+$\frac{b-a}n(f(b)-f(a))$ (Exercise~\bookref{why-measure:exr:monotone}
+of the book).}
+
+\axhint{1A.14}{A uniform limit of Riemann integrable functions is Riemann
+integrable, and the integrals converge.}{if $\sup|f_n-f|<\eps$ then
+$U(f,P)-L(f,P)\le U(f_n,P)-L(f_n,P)+2\eps(b-a)$ for every $P$; see
+Proposition~\bookref{why-measure:prop:uniform} of the book.}
+
+\subsection*{Section 1B}
+
+\axhint{1B.1}{Thomae's function ($f(m/n)=\frac1n$ in lowest terms, $0$ at
+irrationals) is Riemann integrable on $[0,1]$; find its integral.}{every
+lower sum is $0$; only finitely many points have $f\ge\eps$, so enclose
+them in intervals of total length $<\eps$ to get $U<2\eps$. The integral
+is $0$ (Exercise~\bookref{why-measure:exr:thomae} of the book).}
+
+\axhint{1B.2}{A bounded $f$ is Riemann integrable if and only if
+$L(-f)=-L(f)$.}{$L(-f,P)=-U(f,P)$ for every $P$, so $L(-f)=-U(f)$; the
+condition says $U(f)=L(f)$.}
+
+\axhint{1B.3}{$L(f)+L(g)\le L(f+g)$ and $U(f+g)\le U(f)+U(g)$ for bounded
+$f,g$.}{the first display in the solution of Exercise~1A.4, then
+supremum and infimum over partitions (merge two partitions to compare
+them).}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{1B.4}{The inequalities can be strict}
+Find bounded $f,g$ on $[0,1]$ with $L(f)+L(g)<L(f+g)$ and
+$U(f+g)<U(f)+U(g)$.
+\end{axexercise}
+\solutionhead
+Let $f=\ind_{\Q\cap[0,1]}$ and $g=1-f$. Every non-degenerate interval
+contains rationals and irrationals, so $L(f)=L(g)=0$ and $U(f)=U(g)=1$
+(Example~1.14). But $f+g=1$, so $L(f+g)=U(f+g)=1$. Hence
+$L(f)+L(g)=0<1$ and $U(f+g)=1<2$.
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{1B.5}{Pointwise limits and integrals}
+Find continuous $f_k$ on $[0,1]$ converging pointwise to a continuous $f$
+with $\int_0^1f_k\not\to\int_0^1f$.
+\end{axexercise}
+\solutionhead
+Let $f_k$ be the tent of height $k$ on $[0,\frac2k]$: $f_k(x)=k^2x$ on
+$[0,\frac1k]$, $f_k(x)=2k-k^2x$ on $[\frac1k,\frac2k]$, and $0$ on
+$[\frac2k,1]$ ($k\ge2$). Each $f_k$ is continuous with
+$\int_0^1f_k=\frac12\cdot\frac2k\cdot k=1$. For $x>0$, $f_k(x)=0$ as soon
+as $\frac2k<x$, and $f_k(0)=0$; so $f_k\to f=0$ pointwise, but
+$\int f_k=1\not\to0$. The mass concentrates in a spike
+(Example~\bookref{why-measure:ex:spike} of the book). By 1.18 (or
+dominated convergence) this cannot happen with a uniform bound
+$|f_k|\le M$.

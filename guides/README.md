@@ -15,8 +15,8 @@ does not explain the theory again (that is the job of the book in
 
 | Guide | Textbook | Status |
 | --- | --- | --- |
-| `capinski-kopp/` | Capiński & Kopp, *Measure, Integral and Probability*, 2nd ed. | Chapters 1–2 |
-| `axler/` | Axler, *Measure, Integration & Real Analysis* | not started |
+| `capinski-kopp/` | Capiński & Kopp, *Measure, Integral and Probability*, 2nd ed. | complete (Chapters 1–8) |
+| `axler/` | Axler, *Measure, Integration & Real Analysis* | in progress (Chapters 1–7, 9, 12 planned; selected exercises solved, hints for the rest) |
 | `tao/` | Tao, *An Introduction to Measure Theory* | not started |
 
 A guide reads the chapter and result numbers of the book from

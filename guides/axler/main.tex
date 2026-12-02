@@ -1,0 +1,86 @@
+% =====================================================================
+%  Reading guide to Axler, Measure, Integration & Real Analysis
+%  Chapter and section numbers of the book "Measure Theory" are read from
+%  ../../book/main.aux: build the book first.
+%  Build:  make      (or: latexmk -pdf main.tex)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage{xr-hyper}
+\input{../../tex/packages}
+\input{../../tex/style}
+\externaldocument[book-]{../../book/main}
+
+% A reference to the book "Measure Theory": \bookref{label} prints the
+% number of the chapter, section or result; \bookch{label} prints
+% "Chapter n".
+\newcommand{\bookref}[1]{\ref*{book-#1}}
+\newcommand{\bookch}[1]{Chapter~\ref*{book-#1}}
+
+% An exercise of Axler solved in full, restated in our words:
+%   \begin{axexercise}{2A.3}{Countable sets are null} ... \end{axexercise}
+%   \solutionhead ...
+\newtcolorbox{axexercise}[2]{bookbox=bookdef,
+  title={Exercise #1\ifstrempty{#2}{}{\ (#2)}}}
+\newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
+
+% An exercise of Axler with a hint only:
+%   \axhint{2A.4}{statement in our words}{hint}
+\newcommand{\axhint}[3]{\par\medskip\noindent
+  \textbf{Exercise #1.}\ #2\par\nopagebreak\smallskip
+  \noindent\hspace*{1.5em}\textit{Hint.}\ #3\par}
+
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+\title{\Huge\bfseries Reading Guide\\[0.4em]
+  \Large Axler, \emph{Measure, Integration \& Real Analysis}\\[0.3em]
+  \large Graduate Texts in Mathematics 282, Springer, 2020\\
+  (open-access version of 20 December 2022)\\[1.2em]
+  \normalsize a companion to the book \emph{Measure Theory}}
+\author{Christophe Louargant}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{How to use this guide}
+\addcontentsline{toc}{chapter}{How to use this guide}
+
+This guide follows Axler's chapters on measure and integration:
+Chapters~1--7, 9 and~12. (Chapters~8, 10 and~11, on Hilbert spaces,
+operators and Fourier analysis, are outside the scope of the book
+\emph{Measure Theory}.) It does not explain the theory again: that is the
+job of the book \emph{Measure Theory}, referred to below as \emph{the
+book}. For each chapter of Axler it has four parts.
+\begin{itemize}
+  \item \textbf{Where it is in the book}: a table matching each section to
+        the chapters and results of the book, so that one can switch from
+        one text to the other.
+  \item \textbf{What Axler does differently}: a different definition,
+        proof strategy, notation or order of results.
+  \item \textbf{Points to watch}: places where the reader should slow
+        down, conventions that differ from the book, and the occasional
+        misprint.
+  \item \textbf{Exercises}: Axler's sections have many exercises. About a
+        third of them, chosen as the most instructive, are solved in full;
+        every other exercise gets a one-line hint. Each exercise is restated
+        in our own words and referred to by its section and number in
+        Axler: Exercise~2A.3 is Exercise~3 of Section~2A. Results of Axler
+        are cited by his numbers (2.14, 3.31, \dots); results of the book by
+        ``the book''.
+\end{itemize}
+Axler gives no solutions; the hints are meant to be enough to start, and
+the full solutions to be read after an attempt.
+
+\paragraph{Terminology.} Axler writes \emph{increasing} for
+non-decreasing, $\Z^+$ for the positive integers, and, for a set $A$ of
+real numbers, $|A|$ for its outer measure. His $\mathcal L^1(\mu)$ is a
+space of functions and $L^1(\mu)$ the space of equivalence classes, as in
+the book.
+
+\tableofcontents
+
+\mainmatter
+\include{chapters/ch01}
+
+\end{document}
