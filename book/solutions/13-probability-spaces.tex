@@ -1,0 +1,100 @@
+% Solutions to the exercises of Chapter 13 (Probability Spaces and Independence)
+\solchapter{ch:probability-spaces}{Probability Spaces and Independence}
+
+% ---------------------------------------------------------------------
+\solution{probability-spaces:exr:generated}
+Let $\mathcal G=\{X^{-1}(B):B\in\mathcal B(\R^n)\}$. It is a
+$\sigma$-algebra, since preimages commute with complements and countable
+unions.
+
+($\subset$) Each $X_i=\pi_i\circ X$, where $\pi_i(x)=x_i$ is continuous,
+hence Borel. So $\{X_i\in B\}=X^{-1}(\pi_i^{-1}(B))\in\mathcal G$ for every
+Borel $B\subset\R$: every $X_i$ is $\mathcal G$-measurable, and
+$\sigma(X_1,\dots,X_n)\subset\mathcal G$ by minimality.
+
+($\supset$) The collection of $B\in\mathcal B(\R^n)$ with
+$X^{-1}(B)\in\sigma(X_1,\dots,X_n)$ is a $\sigma$-algebra, and it contains
+the boxes $B_1\times\dots\times B_n$, because
+$X^{-1}(B_1\times\dots\times B_n)=\bigcap_i\{X_i\in B_i\}$. The boxes
+generate $\mathcal B(\R^n)$, so the collection is all of
+$\mathcal B(\R^n)$, and $\mathcal G\subset\sigma(X_1,\dots,X_n)$.
+
+% ---------------------------------------------------------------------
+\solution{probability-spaces:exr:pairwise}
+Take $\Omega=\{HH,HT,TH,TT\}$ with probability $\frac14$ for each outcome,
+which is what independence of two fair coins means. Then
+$A=\{HH,HT\}$, $B=\{HH,TH\}$, $C=\{HH,TT\}$ each have probability
+$\frac12$, and each pairwise intersection is $\{HH\}$, of probability
+$\frac14=\frac12\cdot\frac12$: the events are pairwise independent. But
+$\Prob(A\cap B\cap C)=\Prob(\{HH\})=\frac14\ne\frac18=
+\Prob(A)\Prob(B)\Prob(C)$. Knowing $A$ and $B$ determines $C$.
+
+% ---------------------------------------------------------------------
+\solution{probability-spaces:exr:discrete}
+($\Rightarrow$) Take $B_i=\{s_i\}$ in the definition.
+
+($\Leftarrow$) Since $X_i\in S$ almost surely, for Borel sets
+$B_1,\dots,B_n$, countable additivity gives
+\begin{align*}
+  \Prob(X_1\in B_1,\dots,X_n\in B_n)
+  &=\sum_{s_1\in B_1\cap S}\cdots\sum_{s_n\in B_n\cap S}
+    \prod_{i=1}^{n}\Prob(X_i=s_i)\\
+  &=\prod_{i=1}^{n}\sum_{s_i\in B_i\cap S}\Prob(X_i=s_i)
+   =\prod_{i=1}^{n}\Prob(X_i\in B_i),
+\end{align*}
+where the sums of non-negative terms may be computed in any order and
+factorized (Tonelli for counting measure). Taking $B_j=\R$ for the indices
+not in a sub-family gives the equations for sub-families.
+
+% ---------------------------------------------------------------------
+\solution{probability-spaces:exr:monkey}
+Cut the sequence into disjoint blocks of length $L$, and let $A_m$ be the
+event that the $m$-th block $\xi_{(m-1)L+1}\cdots\xi_{mL}$ equals $w$. By
+independence $\Prob(A_m)=2^{-L}$, and the events $A_m$ are independent,
+since $A_m\in\sigma(\xi_{(m-1)L+1},\dots,\xi_{mL})$ and these
+$\sigma$-algebras are independent by grouping
+(Proposition~\ref*{book-probability-spaces:prop:grouping}). As
+$\sum_m2^{-L}=\infty$, the second Borel--Cantelli lemma gives
+$\Prob(A_m\text{ i.o.})=1$: almost surely $w$ appears in infinitely many
+blocks, hence infinitely often. (It also appears at positions straddling
+blocks, but we do not need these.)
+
+% ---------------------------------------------------------------------
+\solution{probability-spaces:exr:tail}
+Fix $N$; we show that both events are in
+$\mathcal T_N=\sigma(X_{N+1},X_{N+2},\dots)$.
+
+\emph{Convergence.} $\sum_nX_n$ converges if and only if
+$\sum_{n>N}X_n$ does, if and only if the Cauchy criterion holds for the
+partial sums with indices $>N$:
+\[
+  \Bigl\{\sum_nX_n\text{ converges}\Bigr\}=\bigcap_{k\ge1}\bigcup_{M>N}
+  \bigcap_{q\ge p\ge M}\Bigl\{\Bigl|\sum_{n=p}^{q}X_n\Bigr|<\tfrac1k\Bigr\},
+\]
+a countable combination of events of $\mathcal T_N$.
+
+\emph{Averages.} For $n>N$,
+$\frac{S_n}n=\frac{S_N}n+\frac{X_{N+1}+\dots+X_n}n$, and
+$\frac{S_N(\omega)}n\to0$ for each $\omega$. So
+$\limsup_n\frac{S_n}n=\limsup_n\frac{X_{N+1}+\dots+X_n}n$, a
+$\mathcal T_N$-measurable function (a $\limsup$ of
+$\mathcal T_N$-measurable functions), and
+$\{\limsup_nS_n/n\le c\}\in\mathcal T_N$.
+
+\emph{Not a tail event.} Let $X_1$ be $\pm1$ with probability $\frac12$
+each and $X_n=0$ for $n\ge2$. Then $\sigma(X_{n+1},\dots)=
+\{\varnothing,\Omega\}$ for $n\ge1$, so $\mathcal T=\{\varnothing,\Omega\}$,
+but $\{\sup_nS_n>0\}=\{X_1=1\}$ has probability $\frac12$, so it is
+neither $\varnothing$ nor $\Omega$ up to null sets.
+
+% ---------------------------------------------------------------------
+\solution{probability-spaces:exr:records}
+\emph{Infinitely many records.} The events $R_n$ are independent with
+$\sum_n\Prob(R_n)=\sum_n\frac1n=\infty$, so by the second Borel--Cantelli
+lemma, almost surely $R_n$ occurs for infinitely many $n$.
+
+\emph{Few consecutive records.} By independence,
+$\Prob(R_n\cap R_{n+1})=\frac1n\cdot\frac1{n+1}$, and
+$\sum_n\frac1{n(n+1)}=1<\infty$. By the first Borel--Cantelli lemma,
+almost surely $R_n\cap R_{n+1}$ occurs for only finitely many $n$. Records
+keep coming, but eventually never two in a row.
