@@ -1,0 +1,360 @@
+% Reading guide, Tao, Section 1.1
+\chapter{Prologue: the problem of measure}
+\label{tao:1.1}
+
+\section{Where it is in the book}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}
+    >{\raggedright\arraybackslash}p{0.44\textwidth}
+    >{\raggedright\arraybackslash}X@{}}
+\toprule
+Tao & The book \\
+\midrule
+1.1.1 Boxes, elementary sets, elementary measure (Lemma~1.1.2) &
+  Section~\bookref{why-measure:sec:elementary}:
+  Lemmas~\bookref{why-measure:lem:boolean},
+  \bookref{why-measure:lem:grid},
+  \bookref{why-measure:lem:well-defined},
+  Proposition~\bookref{why-measure:prop:elementary} \\
+1.1.2 Jordan inner and outer measure, Jordan measurability
+  (Definition~1.1.4) &
+  Section~\bookref{why-measure:sec:jordan}:
+  Definitions~\bookref{why-measure:def:jordan-inner-outer},
+  \bookref{why-measure:def:jordan},
+  Propositions~\bookref{why-measure:prop:squeeze},
+  \bookref{why-measure:prop:jordan} \\
+1.1.2 Sets that are not Jordan measurable (Exercise~1.1.18) &
+  Example~\bookref{why-measure:ex:rationals-jordan},
+  Proposition~\bookref{why-measure:prop:jordan-stops} \\
+1.1.3 Riemann and Darboux integrals, area under a graph &
+  Section~\bookref{why-measure:sec:darboux},
+  Theorem~\bookref{why-measure:thm:jordan-riemann} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What Tao does differently}
+
+\paragraph{The book follows Tao here.} The book's first chapter
+reproduces Tao's route: boxes, elementary measure, Jordan inner and outer
+measure, and the Riemann integral as Jordan measure of the region under the
+graph. Differences are of emphasis. Tao works in $\R^d$ throughout; the
+book's Chapter~\bookref{ch:why-measure} also starts with the failures of
+the Riemann integral (Section~\bookref{why-measure:sec:failures}), which
+Tao only mentions.
+
+\paragraph{Riemann versus Darboux.} Tao defines the Riemann integral by
+tagged Riemann sums and the limit as the mesh tends to $0$
+(Definition~1.1.5), and the Darboux integral with piecewise constant
+functions above and below $f$ (Definition~1.1.6); Exercise~1.1.22 says they
+agree. The book uses Darboux's lower and upper sums as its definition of
+the Riemann integral (Definition~\bookref{why-measure:def:riemann}), like
+Axler.
+
+\paragraph{Well-definedness by counting.} Tao proves that elementary
+measure does not depend on the partition into boxes by the formula
+$|B|=\lim_NN^{-d}\#(B\cap\frac1N\Z^d)$. The book uses a common grid
+(Lemma~\bookref{why-measure:lem:well-defined}), the argument of
+Exercise~1.1.2.
+
+\section{Points to watch}
+
+\begin{pitfall}[Conventions]
+\begin{itemize}
+  \item Boxes are products of intervals of any kind (open, closed,
+        half-open, possibly degenerate), and elementary sets are finite
+        unions of boxes.
+  \item Unbounded sets are not Jordan measurable, by convention; their
+        Jordan outer measure is $+\infty$.
+  \item In Exercise~1.1.7(2), the set $\{(x,t):0\le t\le f(x)\}$ is
+        meant for $f\ge0$; for general $f$ the same argument works with
+        $f^+$.
+  \item Tao's Riemann integral (tagged partitions) applies to any
+        function; ``unbounded functions cannot be Riemann integrable''
+        (after Definition~1.1.5) is part of Exercise~1.1.22.
+\end{itemize}
+\end{pitfall}
+
+\section{Exercises}
+
+\taohint{1.1.1}{Unions, intersections, differences, symmetric differences
+and translates of elementary sets are elementary.}{
+Lemma~\bookref{why-measure:lem:boolean}
+of the book; for differences, a box minus a box is a finite union of
+boxes.}
+
+\taohint{1.1.2}{Two partitions of an elementary set into boxes have a
+common refinement by products of intervals from finite families of
+disjoint intervals.}{for each coordinate, cut the line at all endpoints
+occurring in either partition (Lemmas~\bookref{why-measure:lem:grid},
+\bookref{why-measure:lem:well-defined} of the book).}
+
+\taohint{1.1.3}{A non-negative, finitely additive, translation invariant
+$m'$ on elementary sets is $c\,m$.}{$c=m'([0,1)^d)$; $[0,1)^d$ is the
+disjoint union of $n^d$ translates of $[0,\frac1n)^d$, so
+$m'([0,\frac1n)^d)=cn^{-d}$; then boxes with rational endpoints; then
+squeeze general boxes using monotonicity
+(Exercise~\bookref{why-measure:exr:uniqueness} of the book, for $d=1$).}
+
+\taohint{1.1.4}{$E_1\times E_2$ is elementary with
+$m(E_1\times E_2)=m(E_1)m(E_2)$.}{partition $E_1$, $E_2$ into disjoint
+boxes; the products of the pieces are disjoint boxes, and
+$|B\times C|=|B||C|$.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.1.5}{Characterisations of Jordan measurability}
+For bounded $E$, show that the following are equivalent: (1) $E$ is Jordan
+measurable; (2) for every $\eps>0$ there are elementary $A\subset E\subset
+B$ with $m(B\setminus A)\le\eps$; (3) for every $\eps>0$ there is an
+elementary $A$ with $m^{*,(J)}(A\triangle E)\le\eps$.
+\end{taoexercise}
+\solutionhead
+(1)$\Rightarrow$(2): by the definitions of supremum and infimum there are
+elementary $A\subset E\subset B$ with $m(A)>m(E)-\frac\eps2$ and
+$m(B)<m(E)+\frac\eps2$; then $m(B\setminus A)=m(B)-m(A)<\eps$.
+
+(2)$\Rightarrow$(3): $A\triangle E=E\setminus A\subset B\setminus A$, so
+$m^{*,(J)}(A\triangle E)\le m(B\setminus A)\le\eps$.
+
+(3)$\Rightarrow$(1): let $A$ be elementary with $m^{*,(J)}(A\triangle E)
+\le\eps$ and $C$ elementary with $A\triangle E\subset C$, $m(C)\le2\eps$.
+Then $A\setminus C\subset E\subset A\cup C$: a point of $A$ outside $C$ is
+not in $A\triangle E$, hence in $E$; a point of $E$ outside $A$ is in
+$A\triangle E\subset C$. So
+$m_{*,(J)}(E)\ge m(A)-2\eps$ and $m^{*,(J)}(E)\le m(A)+2\eps$, and the
+difference is at most $4\eps$ for every $\eps$.
+
+\taohint{1.1.6}{Jordan measurable sets are closed under Boolean operations
+and translations, and Jordan measure is non-negative, finitely additive,
+monotone, subadditive and translation invariant.}{use 1.1.5(2): if
+$A\subset E\subset B$ and $A'\subset F\subset B'$, then $A\cup A'\subset
+E\cup F\subset B\cup B'$ with $(B\cup B')\setminus(A\cup A')\subset
+(B\setminus A)\cup(B'\setminus A')$, and so on; the properties pass to the
+limit from elementary measure
+(Proposition~\bookref{why-measure:prop:jordan} of the book).}
+
+\taohint{1.1.7}{Graphs of continuous functions on closed boxes are Jordan
+null, and regions under them are Jordan measurable.}{(1) cut $B$ into small
+boxes $Q_i$ on which $f$ varies by less than $\eps$; the graph lies in
+$\bigcup_iQ_i\times[f(x_i)-\eps,f(x_i)+\eps]$, of measure $2\eps|B|$. (2)
+the boundary of the region lies in the graph, the base $B\times\{0\}$ and
+the vertical sides, all Jordan null; use Exercise~1.1.18(3)
+(Example~\bookref{outer-measure:ex:graph} of the book is the Lebesgue
+version).}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.1.8}{The area of a triangle}
+Show that a solid triangle with vertices $A,B,C$ is Jordan measurable with
+measure $\frac12|(B-A)\wedge(C-A)|$, where $|(a,b)\wedge(c,d)|=|ad-bc|$.
+\end{taoexercise}
+\solutionhead
+We use the later Exercises~1.1.11 and~1.1.25 (Tao's hint gives a more
+hands-on route, splitting the triangle by a horizontal or vertical line).
+Let $T_0=\{(u,v):u,v\ge0,\ u+v\le1\}$, the region under the graph of
+$1-u$ on $[0,1]$. By Exercise~1.1.25 it is Jordan measurable with
+$m(T_0)=\int_0^1(1-u)\,du=\frac12$. The triangle with vertices $A,B,C$ is
+the image of $T_0$ under $(u,v)\mapsto A+L(u,v)$, where $L$ is the linear
+map with columns $B-A$ and $C-A$, and $\det L=(B-A)\wedge(C-A)$. By
+Exercises~1.1.11 and~1.1.6(6) (translation), the triangle is Jordan
+measurable with measure $|\det L|\,m(T_0)=\frac12|(B-A)\wedge(C-A)|$. (If
+$\det L=0$ the triangle is a segment or a point, which is Jordan null.)
+
+\taohint{1.1.9}{Compact convex polytopes are Jordan measurable.}{the
+boundary lies in finitely many hyperplanes, and a bounded piece of a
+hyperplane is the graph of an affine function over a box (after
+relabelling coordinates), hence Jordan null; use Exercise~1.1.18(3).}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.1.10}{Balls}
+(1) Open and closed balls in $\R^d$ are Jordan measurable with measure
+$c_dr^d$. (2) $(\frac2{\sqrt d})^d\le c_d\le2^d$.
+\end{taoexercise}
+\solutionhead
+(1) The sphere $\{|y-x|=r\}$ is the union of the graphs of
+$\pm\sqrt{r^2-|y'|^2}$ over the closed ball of $\R^{d-1}$ (for $d\ge2$),
+continuous functions; covering that ball by a closed box and extending the
+functions continuously, Exercise~1.1.7(1) shows that the sphere is Jordan
+null. It is the boundary of both balls, so both are Jordan measurable with
+the same measure (Exercise~1.1.18). The dilation $y\mapsto x+ry$ maps the
+unit ball onto $B(x,r)$ and multiplies the measure of boxes, hence of
+elementary and Jordan measurable sets, by $r^d$. So $m(B(x,r))=c_dr^d$
+with $c_d=m(B(0,1))>0$.
+
+(2) If $|x_i|\le\frac1{\sqrt d}$ for all $i$, then $|x|^2\le1$; so the
+cube $[-\frac1{\sqrt d},\frac1{\sqrt d}]^d$ lies in the closed unit ball,
+which lies in $[-1,1]^d$. By monotonicity $(\frac2{\sqrt d})^d\le c_d\le
+2^d$.
+
+\taohint{1.1.11}{For linear $L$, $m(L(E))=|\det L|\,m(E)$ for Jordan
+measurable $E$.}{(1) $E\mapsto m(L(E))$ satisfies the hypotheses of
+Exercise~1.1.3 (for invertible $L$; if $L$ is singular, $L(E)$ lies in a
+hyperplane and is null). (2) squeeze $E$ between elementary sets. (3) check
+$D=|\det L|$ on elementary matrices (Gaussian elimination) and use
+$D_{L_1L_2}=D_{L_1}D_{L_2}$; or diagonal and orthogonal maps, the latter
+preserving the unit ball.}
+
+\taohint{1.1.12}{Subsets of Jordan null sets are Jordan null.}{$0\le
+m_{*,(J)}(F)\le m^{*,(J)}(F)\le m^{*,(J)}(E)=0$.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.1.13}{Measure by counting lattice points}
+Show that $m(E)=\lim_{N\to\infty}N^{-d}\#(E\cap\frac1N\Z^d)$ for every
+Jordan measurable $E\subset\R^d$.
+\end{taoexercise}
+\solutionhead
+For a box this is the formula in the proof of Lemma~1.1.2 (for an
+interval $I$ with endpoints $a<b$, $\#(I\cap\frac1N\Z)$ differs from
+$N(b-a)$ by at most $2$; take products). For an elementary set, a disjoint
+union of boxes, add. For Jordan measurable $E$ and $\eps>0$, take
+elementary $A\subset E\subset B$ with $m(B)-m(A)\le\eps$
+(Exercise~1.1.5). Then
+\[
+  N^{-d}\#(A\cap\tfrac1N\Z^d)\le N^{-d}\#(E\cap\tfrac1N\Z^d)\le N^{-d}
+  \#(B\cap\tfrac1N\Z^d),
+\]
+so the $\liminf$ is at least $m(A)\ge m(E)-\eps$ and the $\limsup$ at most
+$m(B)\le m(E)+\eps$.
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.1.14}{Dyadic metric entropy}
+Let $\mathcal E_*(E,2^{-n})$ and $\mathcal E^*(E,2^{-n})$ count the
+half-open dyadic cubes of side $2^{-n}$ contained in, respectively meeting,
+a bounded set $E$. Show that $E$ is Jordan measurable if and only if
+$2^{-dn}(\mathcal E^*-\mathcal E_*)\to0$, and then both
+$2^{-dn}\mathcal E_*$ and $2^{-dn}\mathcal E^*$ tend to $m(E)$.
+\end{taoexercise}
+\solutionhead
+Let $A_n$ ($B_n$) be the union of the dyadic cubes of side $2^{-n}$
+contained in (meeting) $E$. They are elementary, $A_n\subset E\subset B_n$,
+$m(A_n)=2^{-dn}\mathcal E_*$ and $m(B_n)=2^{-dn}\mathcal E^*$. So
+$m(A_n)\le m_{*,(J)}(E)\le m^{*,(J)}(E)\le m(B_n)$, and if
+$m(B_n)-m(A_n)\to0$, $E$ is Jordan measurable and both quantities tend to
+$m(E)$.
+
+Conversely, let $E$ be Jordan measurable, so $m^{*,(J)}(\partial E)=0$
+(Exercise~1.1.18(3)). Given $\eps>0$, cover the compact set $\partial E$
+by finitely many open boxes of total volume $<\eps$, with union $U$, and
+let $\delta>0$ be the distance from $\partial E$ to $\R^d\setminus U$. A
+cube $Q$ of $B_n\setminus A_n$ meets $E$ and $\R^d\setminus E$; the segment
+joining two such points of $Q$ meets $\partial E$, so $\overline Q$ meets
+$\partial E$. If $\sqrt d\,2^{-n}<\delta$, such a cube lies in $U$. Hence
+$m(B_n)-m(A_n)=m(B_n\setminus A_n)\le m(U)<\eps$ for large $n$.
+
+\taohint{1.1.15}{A non-negative, finitely additive, translation invariant
+$m'$ on Jordan measurable sets is $c\,m$.}{by Exercise~1.1.3,
+$m'=c\,m$ on elementary sets; monotonicity (from additivity and
+non-negativity) squeezes $m'(E)$ between $c\,m(A)$ and $c\,m(B)$.}
+
+\taohint{1.1.16}{$E_1\times E_2$ is Jordan measurable with the product
+measure.}{$A_1\times A_2\subset E_1\times E_2\subset B_1\times B_2$ and
+$m(B_1\times B_2)-m(A_1\times A_2)\le m(B_1)m(B_2\setminus A_2)+
+m(B_1\setminus A_1)m(A_2)$; use Exercise~1.1.4.}
+
+\taohint{1.1.17}{Scissors-congruent polytopes have the same Jordan
+measure.}{rigid motions preserve Jordan measure (Exercises~1.1.6(6) and
+1.1.11 with $|\det|=1$); the pieces overlap only in boundaries, which are
+Jordan null (Exercise~1.1.9).}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.1.18}{Closure, interior, boundary}
+For bounded $E$: (1) $m^{*,(J)}(\overline E)=m^{*,(J)}(E)$;
+(2) $m_{*,(J)}(E^\circ)=m_{*,(J)}(E)$; (3) $E$ is Jordan measurable iff
+$m^{*,(J)}(\partial E)=0$; (4) $[0,1]^2\setminus\Q^2$ and
+$[0,1]^2\cap\Q^2$ have Jordan inner measure $0$ and outer measure $1$.
+\end{taoexercise}
+\solutionhead
+(1) $\le$ by monotonicity. If $B\supset E$ is elementary, its closure
+$\overline B$ (a finite union of closed boxes, of the same measure)
+contains $\overline E$, so $m^{*,(J)}(\overline E)\le m(B)$.
+
+(2) $\le$ by monotonicity. If $A\subset E$ is elementary, the union $A^\circ$
+of the interiors of its boxes is elementary, of the same measure, and lies
+in $E^\circ$; so $m_{*,(J)}(E^\circ)\ge m(A)$.
+
+(3) If $E$ is Jordan measurable and $A\subset E\subset B$ are elementary,
+then $\partial E=\overline E\setminus E^\circ\subset\overline B\setminus
+A^\circ$, of measure $m(B)-m(A)$, which can be made small. Conversely,
+suppose $m^{*,(J)}(\partial E)=0$ and $\eps>0$. Cover $\partial E$ by an
+elementary set of measure $<\frac\eps2$ and enlarge its boxes to open boxes
+of total measure $<\eps$, with union $C$. The set $K=\overline E\setminus C$
+is compact and contained in $E^\circ$ (its points are in $\overline E$ but
+not in $\partial E$). Cover $K$ by finitely many open boxes contained in
+$E^\circ$, with union $A$. Then $A\subset E\subset A\cup C$, so
+$m^{*,(J)}(E)-m_{*,(J)}(E)\le m(C)<\eps$.
+
+(4) Both sets have closure $[0,1]^2$ and empty interior, so by (1) and (2)
+their outer measure is $1$ and their inner measure $0$.
+
+\taohint{1.1.19}{$m^{*,(J)}(E)=m^{*,(J)}(E\cap F)+m^{*,(J)}(E\setminus F)$
+for elementary $F$.}{$\le$: subadditivity. $\ge$: if $B\supset E$ is
+elementary, $B\cap F$ and $B\setminus F$ are elementary covers of the two
+pieces, and $m(B)=m(B\cap F)+m(B\setminus F)$.}
+
+\taohint{1.1.20}{The piecewise constant integral does not depend on the
+partition.}{compare two partitions through their common refinement.}
+
+\taohint{1.1.21}{Linearity, monotonicity and indicators for the piecewise
+constant integral.}{pass to a common refinement of the partitions of $f$ and
+$g$; for an elementary $E\subset[a,b]$, partition $[a,b]$ by the endpoints
+of its intervals.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.1.22}{Riemann equals Darboux}
+Show that a function on $[a,b]$ is Riemann integrable (limits of tagged
+sums) if and only if it is bounded and Darboux integrable, with the same
+integral.
+\end{taoexercise}
+\solutionhead
+For a partition $P$, the lower and upper sums
+$L(f,P)=\sum\delta x_i\inf_{[x_{i-1},x_i]}f$ and $U(f,P)$ are the infimum
+and supremum of the tagged sums $R(f,P)$ over the choices of tags. The lower
+Darboux integral is $\sup_PL(f,P)$ (a piecewise constant $g\le f$ with
+partition $P$ has $p.c.\int g\le L(f,P)$ up to the values at the finitely
+many partition points, which do not count; and $L(f,P)$ is itself the
+integral of such a $g$), and likewise for the upper one.
+
+\emph{Riemann $\Rightarrow$ Darboux.} If $f$ is unbounded, say on
+$[x_{i-1},x_i]$, moving that tag makes $R(f,P)$ arbitrarily large for every
+$P$, so $f$ is not Riemann integrable. Let $f$ be bounded and Riemann
+integrable with integral $I$; for $\eps>0$ choose $\delta$ such that all
+tagged sums of mesh $\le\delta$ are within $\eps$ of $I$. Taking suprema and
+infima over the tags of one such $P$, $I-\eps\le L(f,P)\le U(f,P)\le
+I+\eps$. So both Darboux integrals are within $\eps$ of $I$.
+
+\emph{Darboux $\Rightarrow$ Riemann.} Let $I$ be the Darboux integral,
+$M=\sup|f|$, $\eps>0$, and $P_0$ a partition with $U(f,P_0)-L(f,P_0)<\eps$
+and $k$ interior points. Let $P$ have mesh $\le\delta$. Adding one point to
+$P$ raises $L$ and lowers $U$ by at most $2M\delta$, so
+$U(f,P)\le U(f,P\cup P_0)+2Mk\delta\le U(f,P_0)+2Mk\delta$, and similarly
+$L(f,P)\ge L(f,P_0)-2Mk\delta$. Since $L(f,P)\le R(f,P)\le U(f,P)$ and
+$L(f,P_0)\le I\le U(f,P_0)$,
+\[
+  |R(f,P)-I|\le U(f,P_0)-L(f,P_0)+2Mk\delta<\eps+2Mk\delta,
+\]
+which is $<2\eps$ once $\delta<\eps/(2Mk+1)$.
+
+\taohint{1.1.23}{Continuous and bounded piecewise continuous functions are
+Riemann integrable.}{uniform continuity gives $U-L\le\eps(b-a)$
+(Theorem~\bookref{why-measure:thm:continuous} of the book); for piecewise
+continuous $f$, isolate the finitely many break points in short
+intervals.}
+
+\taohint{1.1.24}{Linearity, monotonicity and indicators characterise the
+Riemann integral.}{the properties follow from Darboux sums (and the
+indicator case from Exercise~\bookref{why-measure:exr:indicator} of the
+book); for uniqueness, a functional with these properties is monotone and
+equals the piecewise constant integral on step functions, so it is squeezed
+between the lower and upper sums.}
+
+\taohint{1.1.25}{$f$ is Riemann integrable iff $E_+$ and $E_-$ are Jordan
+measurable, and $\int f=m(E_+)-m(E_-)$.}{for $f\ge0$ the rectangles
+$[x_{i-1},x_i]\times[0,\inf f]$ fit inside $E_+$ and those with
+$\sup f$ cover it, so $L(f,P)\le m_{*,(J)}(E_+)\le m^{*,(J)}(E_+)\le
+U(f,P)$, and conversely an elementary set inside (around) $E_+$ gives a
+lower (upper) step function (Theorem~\bookref{why-measure:thm:jordan-riemann}
+of the book). In general $f=f^+-f^-$.}
+
+\taohint{1.1.26}{Riemann and Darboux integrals on boxes of $\R^d$.}{replace
+partitions of $[a,b]$ by grids of boxes and lengths by volumes; every
+argument above goes through.}

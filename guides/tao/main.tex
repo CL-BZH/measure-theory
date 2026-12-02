@@ -1,0 +1,90 @@
+% =====================================================================
+%  Reading guide to Tao, An Introduction to Measure Theory
+%  Chapter and section numbers of the book "Measure Theory" are read from
+%  ../../book/main.aux: build the book first.
+%  Build:  make      (or: latexmk -pdf main.tex)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage{xr-hyper}
+\input{../../tex/packages}
+\input{../../tex/style}
+\externaldocument[book-]{../../book/main}
+
+% A reference to the book "Measure Theory": \bookref{label} prints the
+% number of the chapter, section or result; \bookch{label} prints
+% "Chapter n".
+\newcommand{\bookref}[1]{\ref*{book-#1}}
+\newcommand{\bookch}[1]{Chapter~\ref*{book-#1}}
+
+% An exercise of Tao solved in full, restated in our words:
+%   \begin{taoexercise}{1.2.3}{Countable sets are null} ... \end{taoexercise}
+%   \solutionhead ...
+\newtcolorbox{taoexercise}[2]{bookbox=bookdef,
+  title={Exercise #1\ifstrempty{#2}{}{\ (#2)}}}
+\newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
+
+% An exercise of Tao with a hint only:
+%   \taohint{1.2.4}{statement in our words}{hint}
+\newcommand{\taohint}[3]{\par\medskip\noindent
+  \textbf{Exercise #1.}\ #2\par\nopagebreak\smallskip
+  \noindent\hspace*{1.5em}\textit{Hint.}\ #3\par}
+
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+% Guide chapters follow Tao's sections 1.1--1.7: number them 1.1, ...,
+% and their sections 1.1.A, 1.1.B, ... so as not to clash with Tao's
+% subsections 1.1.1, 1.1.2, ...
+\renewcommand{\thechapter}{1.\arabic{chapter}}
+\renewcommand{\thesection}{\thechapter.\Alph{section}}
+\makeatletter
+\renewcommand*{\l@section}{\@dottedtocline{1}{1.5em}{3.4em}}
+\makeatother
+
+\title{\Huge\bfseries Reading Guide\\[0.4em]
+  \Large Tao, \emph{An Introduction to Measure Theory}\\[0.3em]
+  \large Graduate Studies in Mathematics 126, AMS, 2011\\[1.2em]
+  \normalsize a companion to the book \emph{Measure Theory}}
+\author{Christophe Louargant}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{How to use this guide}
+\addcontentsline{toc}{chapter}{How to use this guide}
+
+The first chapters of the book \emph{Measure Theory} (referred to below as
+\emph{the book}) follow Tao's construction of Lebesgue measure closely, so
+this guide is often a concordance. It has one chapter for each of Tao's
+Sections~1.1--1.7, numbered like them, and a last chapter for the related
+articles 2.2--2.4 (Section~2.1, on problem-solving strategies, has no
+exercises). Each chapter has four parts.
+\begin{itemize}
+  \item \textbf{Where it is in the book}: a table matching Tao's
+        subsections to the chapters and results of the book.
+  \item \textbf{What Tao does differently}: a different definition, proof
+        strategy, notation or order of results.
+  \item \textbf{Points to watch}: places where the reader should slow
+        down, conventions that differ from the book, and misprints.
+  \item \textbf{Exercises}: Tao's exercises are woven into the text, and
+        there are many of them. About a third, chosen as the most
+        instructive, are solved in full; every other exercise gets a
+        one-line hint. Each exercise is restated in our own words and
+        referred to by Tao's number (Exercise~1.2.3). Many of them are also
+        results or exercises of the book; the hint then says where.
+\end{itemize}
+To avoid a clash with Tao's subsections (1.1.1, 1.1.2, \dots), the sections
+of this guide are lettered: 1.1.A, 1.1.B, \dots
+
+\paragraph{Notation.} Tao writes $m^*$ for Lebesgue outer measure, $m$ for
+Lebesgue measure, $\mathcal E(\R^d)$ and $\mathcal J(\R^d)$ for the
+elementary and Jordan measurable sets, $1_E$ for indicators, and
+$\mathbf R^+$, $[0,+\infty]$ for the non-negative reals and extended
+reals. The book's notation is close: $\mout$, $m$, $\ind_E$.
+
+\tableofcontents
+
+\mainmatter
+\include{chapters/s11}
+
+\end{document}

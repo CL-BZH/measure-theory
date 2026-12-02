@@ -36,6 +36,7 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 - [solutions to the exercises of the book](https://github.com/CL-BZH/measure-theory/releases/download/latest/Measure_Theory_Solutions.pdf)
 - [reading guide to Capiński & Kopp](https://github.com/CL-BZH/measure-theory/releases/download/latest/Guide_Capinski_Kopp.pdf)
 - [reading guide to Axler](https://github.com/CL-BZH/measure-theory/releases/download/latest/Guide_Axler.pdf)
+- [reading guide to Tao](https://github.com/CL-BZH/measure-theory/releases/download/latest/Guide_Tao.pdf) (in progress)
 
 ## Contents of the book
 
@@ -110,7 +111,7 @@ book/
 guides/
   capinski-kopp/      reading guide to Capiński & Kopp
   axler/              reading guide to Axler
-  tao/                reading guide to Tao, not started
+  tao/                reading guide to Tao (in progress)
 tex/                  packages and visual style shared by all documents
 tools/                scripts that compute the data of some figures
 references/           the three textbooks and other sources (no PDFs)

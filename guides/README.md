@@ -17,7 +17,7 @@ does not explain the theory again (that is the job of the book in
 | --- | --- | --- |
 | `capinski-kopp/` | Capiński & Kopp, *Measure, Integral and Probability*, 2nd ed. | complete (Chapters 1–8) |
 | `axler/` | Axler, *Measure, Integration & Real Analysis* | Chapters 1–7, 9, 12 (selected exercises solved, hints for the rest) |
-| `tao/` | Tao, *An Introduction to Measure Theory* | not started |
+| `tao/` | Tao, *An Introduction to Measure Theory* | in progress (selected exercises solved, hints for the rest) |
 
 A guide reads the chapter and result numbers of the book from
 `book/main.aux`; its Makefile builds the book first.
