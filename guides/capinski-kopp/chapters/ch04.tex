@@ -1,0 +1,461 @@
+% Reading guide, Capinski & Kopp, Chapter 4
+\chapter{Integral}
+\label{ck:ch4}
+
+\section{Where it is in the book}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}
+    >{\raggedright\arraybackslash}p{0.44\textwidth}
+    >{\raggedright\arraybackslash}X@{}}
+\toprule
+Capi\'nski \& Kopp & The book \\
+\midrule
+4.1 Simple functions (Definitions~4.1--4.2), the integral as a supremum
+  (Definition~4.3), Theorems~4.2--4.4 &
+  Definitions~\bookref{integral:def:simple},
+  \bookref{integral:def:nonnegative};
+  Propositions~\bookref{integral:prop:simple},
+  \bookref{integral:prop:first} \\
+4.2 Fatou (Theorem~4.7), monotone convergence (Theorem~4.8,
+  Corollary~4.9), simple approximation (Proposition~4.10) &
+  Theorems~\bookref{integral:thm:fatou}, \bookref{integral:thm:mct};
+  Theorem~\bookref{measurable-functions:thm:approximation} \\
+4.3 Integrable functions, linearity (Theorem~4.12), $L^1$,
+  Theorem~4.15, Proposition~4.16, $f\mapsto\int_Af$ is a measure
+  (Theorem~4.17) &
+  Definition~\bookref{integral:def:integrable},
+  Theorem~\bookref{integral:thm:linearity},
+  Corollary~\bookref{integral:cor:mct} \\
+4.4 Dominated convergence (Theorem~4.18), series (Proposition~4.20,
+  Beppo--Levi 4.21), Proposition~4.22 &
+  Theorem~\bookref{integral:thm:dct},
+  Corollary~\bookref{integral:cor:mct}(iii);
+  Theorem~\bookref{differentiation:thm:ftc1} \\
+4.5 Riemann integral: Lebesgue's criterion (Theorem~4.23), improper
+  integrals (Theorem~4.24, Remark~4.2) &
+  Theorems~\bookref{riemann-lebesgue:thm:agree},
+  \bookref{riemann-lebesgue:thm:criterion},
+  \bookref{riemann-lebesgue:thm:improper} \\
+4.6 Approximation by step and continuous functions (Theorems~4.25,
+  4.26), Riemann--Lebesgue lemma (Lemma~4.27) &
+  Theorem~\bookref{riemann-lebesgue:thm:density}; the Riemann--Lebesgue
+  lemma is not in the book (see below) \\
+4.7.1 $\int g(X)\,dP=\int g\,dP_X$ (Theorem~4.28), mixtures
+  (Theorem~4.29) &
+  Theorem~\bookref{integral:thm:pushforward},
+  Proposition~\bookref{expectation:prop:transfer} \\
+4.7.2 Densities; distribution functions (Proposition~4.30,
+  Theorem~4.31); densities of $g(X)$ (Theorem~4.34) &
+  \bookch{ch:measure-spaces} (distribution functions),
+  Proposition~\bookref{measurable-functions:prop:inverse-transform},
+  Theorem~\bookref{expectation:thm:transformation} \\
+4.7.3--4.7.4 Expectation, characteristic function (Definition~4.5,
+  Theorem~4.35) &
+  Definition~\bookref{expectation:def:expectation},
+  Section~\bookref{expectation:sec:characteristic} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What Capi\'nski \& Kopp do differently}
+
+\paragraph{Lebesgue measure on $\R$ first.} The integral is built for
+Lebesgue measure on subsets of $\R$, with a remark that nothing changes for
+an abstract measure space. The book builds it on an abstract measure space
+from the start (\bookch{ch:integral}). The construction itself is the same:
+simple functions, then the supremum over simple functions below $f$
+(Capi\'nski \& Kopp's Definition~4.3 is the book's
+Definition~\bookref{integral:def:nonnegative}), then $f^+-f^-$.
+
+\paragraph{Fatou before monotone convergence.} Capi\'nski \& Kopp prove
+Fatou's lemma first (Theorem~4.7), directly from the definition, and
+deduce monotone convergence from it (Theorem~4.8): Fatou gives
+$\int f\le\liminf\int f_n$ and monotonicity gives the reverse. The book
+proves monotone convergence first (by the ``$(1-\eps)$'' argument with the
+sets $\{f_n\ge(1-\eps)\varphi\}$) and deduces Fatou. Either order works;
+it is instructive to compare the two proofs of the basic inequality.
+
+\paragraph{Additivity late.} Because simple approximation
+(Proposition~4.10) comes after the convergence theorems, additivity of the
+integral for non-negative functions (needed in Theorem~4.12) is proved
+after Fatou and monotone convergence; in the book it is
+Corollary~\bookref{integral:cor:mct}(ii) of the book, by the same route.
+
+\paragraph{The Riemann--Lebesgue lemma.} Capi\'nski \& Kopp include
+Lemma~4.27 ($\int f(x)\sin kx\,dx\to0$ for $f\in L^1(\R)$), proved by
+approximating $f$ by step functions. It is not in the book; its proof uses
+only Theorem~\bookref{riemann-lebesgue:thm:density} of the book and an
+explicit computation for the indicator of an interval.
+
+\paragraph{Probability in the same chapter.} Densities, distribution
+functions, expectations and characteristic functions appear at the end of
+the chapter; in the book they are spread over \bookch{ch:measure-spaces}
+(distribution functions), \bookch{ch:measurable-functions} (inverse
+transform sampling), \bookch{ch:signed-rn} (densities as Radon--Nikodym
+derivatives) and \bookch{ch:expectation}.
+
+\section{Points to watch}
+
+\begin{pitfall}[Integrals of simple functions with negative values]
+Definitions~4.1--4.2 are for non-negative simple functions, but
+Exercise~4.1(c) asks for $\int_0^{2\pi}\operatorname{Int}(\sin x)\,dx$,
+where the integrand takes the value $-1$. Either read it after
+Definition~4.4 (integrable functions, $f^+-f^-$), or extend
+Definition~4.2 to simple functions of any sign by the same formula, which
+is legitimate when the sets with negative values have finite measure.
+\end{pitfall}
+
+\begin{pitfall}[Theorem 4.34 needs a strictly increasing $g$]
+``Increasing and differentiable (thus invertible)'' should be
+\emph{strictly} increasing, and the formula
+$f_{g(X)}(y)=f_X(g^{-1}(y))\frac{d}{dy}g^{-1}(y)$ needs $g^{-1}$ to be
+differentiable, which fails where $g'=0$. The book's
+Theorem~\bookref{expectation:thm:transformation} assumes $g$ continuously
+differentiable with $g'\ne0$. Exercise~4.16 ($g(x)=x^3$, $g'(0)=0$) shows
+that isolated zeros of $g'$ are harmless, since they only affect a null set
+of values $y$; the general statement is that $g^{-1}$ must be absolutely
+continuous (\bookch{ch:differentiation}).
+\end{pitfall}
+
+\begin{pitfall}[Forward references]
+Exercise~4.11 ($\int n(x)\,dx=1$) is solved in Chapter~9 with polar
+coordinates and Fubini's theorem, which come in Chapter~6. The book's
+Example~\bookref{products:ex:gaussian} avoids polar coordinates (Tonelli
+and the substitution $y=xs$). Exercise~4.19(c) (Gaussian characteristic
+function) is only answered in Chapter~9; a proof is in the book,
+Proposition~\bookref{expectation:prop:gaussian-cf}, and below.
+Exercise~4.9(b) uses $\sum_n\frac1{n^2}=\frac{\pi^2}6$ without proof.
+\end{pitfall}
+
+\begin{pitfall}[Slips in the solutions of Chapter 9]
+\begin{itemize}
+  \item Exercise~4.14: ``$P_X$ is always right-continuous'' should read
+        $F_X$.
+  \item Exercise~4.17(c): the density of the distance to the nearest edge
+        of the square is $f_X(x)=4(1-2x)$ on $[0,\frac12]$, the derivative
+        of $F_X(x)=1-(1-2x)^2$ found in Exercise~4.15(c), not $4x$. The
+        expectation $\frac16$ comes out right by coincidence
+        ($\int_0^{1/2}4x^2\,dx=\int_0^{1/2}4x(1-2x)\,dx=\frac16$), but the
+        same wrong density gives a wrong variance in Exercise~5.12(c)
+        (see the guide to Chapter~5).
+  \item Exercise~4.9(a): the series $\sum_{n\ge0}n^ax^n$ has an undefined
+        first term $0^a$ when $a<0$; start at $n=1$, as the solution does.
+  \item Exercise~4.18(b) asks for the mean of ``the triangle
+        distribution'', which is only drawn (Figure~4.5), not defined; see
+        the solution below for the symmetric and the general case.
+\end{itemize}
+\end{pitfall}
+
+\section{Exercises}
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.1}{Integrals of integer parts}
+With $\operatorname{Int}$ the integer part ($\lfloor\cdot\rfloor$), compute
+$\int_E\varphi\,dm$ for (a) $\varphi(x)=\operatorname{Int}(x)$,
+$E=[0,10]$; (b) $\varphi(x)=\operatorname{Int}(x^2)$, $E=[0,2]$; (c)
+$\varphi(x)=\operatorname{Int}(\sin x)$, $E=[0,2\pi]$.
+\end{ckexercise}
+\solutionhead
+Each $\varphi$ is simple on $E$: list the sets where it is constant.
+
+(a) $\operatorname{Int}(x)=k$ on $[k,k+1)$, $k=0,\dots,9$, and $=10$ at the
+null point $10$: $\int=\sum_{k=0}^{9}k=45$.
+
+(b) $\operatorname{Int}(x^2)=k$ on $[\sqrt k,\sqrt{k+1})$ for $k=0,1,2,3$
+(and $4$ at the point $2$):
+$\int=1(\sqrt2-1)+2(\sqrt3-\sqrt2)+3(2-\sqrt3)=5-\sqrt2-\sqrt3\approx
+1.854$.
+
+(c) $\sin x\in[0,1)$ on $[0,\pi]$ except at $\frac\pi2$, where it is $1$;
+$\sin x\in[-1,0)$ on $(\pi,2\pi)$; and $\sin(2\pi)=0$. So
+$\operatorname{Int}(\sin x)$ is $0$ on $[0,\pi]$ except a null set, and
+$-1$ on $(\pi,2\pi)$: $\int=-\pi$ (with the caveat on signs in the points
+to watch).
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.2}{A function on the gaps of the Cantor set}
+Let $f=0$ on the Cantor set and $f=k$ on each of the intervals of length
+$3^{-k}$ removed at stage $k$. Compute $\int_0^1f\,dm$.
+\end{ckexercise}
+\solutionhead
+At stage $k$, $2^{k-1}$ open intervals of length $3^{-k}$ are removed; let
+$A_k$ be their union, so $m(A_k)=2^{k-1}3^{-k}$, and $f=\sum_kk\ind_{A_k}$
+outside the null Cantor set. By monotone convergence (or the series
+version, Proposition~4.20),
+\[
+  \int_0^1f\,dm=\sum_{k\ge1}k\frac{2^{k-1}}{3^k}
+  =\frac13\sum_{k\ge1}k\Bigl(\frac23\Bigr)^{k-1}
+  =\frac13\cdot\frac1{(1-\frac23)^2}=3,
+\]
+using $\sum_{k\ge1}kx^{k-1}=(1-x)^{-2}$ for $|x|<1$ (differentiate the
+geometric series term by term, legitimate inside the radius of
+convergence). Although $f$ is unbounded and vanishes on an uncountable set,
+its integral is finite.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.3}{Mean value inequality}
+If $a\le f\le b$ on $A$, show that $a\,m(A)\le\int_Af\,dm\le b\,m(A)$.
+\end{ckexercise}
+\solutionhead
+For $f\ge0$ and $0\le a$: the simple function $a\ind_A$ is below $f\ind_A$,
+and $f\ind_A\le b\ind_A$; by monotonicity of the integral (Theorem~4.3)
+$a\,m(A)\le\int_Af\le b\,m(A)$. For signs, the same monotonicity holds for
+integrable functions (Proposition~4.11) when $m(A)<\infty$; if
+$m(A)=\infty$ the statement is read with the conventions $0\cdot\infty=0$
+and is only meaningful when $a\ge0$ or $b\le0$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.4}{Strict inequality in Fatou's lemma}
+Find $f_n\ge0$, zero outside $[0,1]$, with
+$\int\liminf f_n<\liminf\int f_n$.
+\end{ckexercise}
+\solutionhead
+$f_n=n\ind_{(0,1/n]}$. For every $x$, $f_n(x)=0$ once $n>\frac1x$ (and
+$f_n(0)=0$), so $\liminf f_n=0$, while $\int f_n=1$ for all $n$. The mass
+concentrates at $0$ and disappears in the pointwise limit (the ``vertical
+bump'' of Example~\bookref{convergence:ex:bumps} in the book).
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.5}{Powers}
+For which $\alpha$ is $x^\alpha$ in $L^1(0,1)$? In $L^1(1,\infty)$?
+\end{ckexercise}
+\solutionhead
+$x^\alpha>0$ is continuous on $(0,\infty)$, so its Lebesgue integral over an
+interval is the (possibly improper) Riemann integral (Theorem~4.24 and
+Remark~4.2). For $\alpha\ne-1$, $\int_\eps^Rx^\alpha\,dx=
+\frac{R^{\alpha+1}-\eps^{\alpha+1}}{\alpha+1}$, and for $\alpha=-1$ it is
+$\log R-\log\eps$. Letting $\eps\to0$ with $R=1$: finite if and only if
+$\alpha>-1$. Letting $R\to\infty$ with $\eps=1$: finite if and only if
+$\alpha<-1$. So $x^\alpha\in L^1(0,1)\iff\alpha>-1$ and
+$x^\alpha\in L^1(1,\infty)\iff\alpha<-1$; $x^{-1}$ is in neither, and no
+power is integrable on $(0,\infty)$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.6}{A limit by dominated convergence}
+Find $\lim_n\int_1^\infty\frac{\sqrt x}{1+nx^3}\,dx$.
+\end{ckexercise}
+\solutionhead
+For $x\ge1$ and $n\ge1$, $0\le f_n(x)=\frac{\sqrt x}{1+nx^3}\le
+\frac{\sqrt x}{x^3}=x^{-5/2}$, integrable on $[1,\infty)$ by
+Exercise~4.5, and $f_n(x)\to0$. By dominated convergence the limit is $0$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.7}{A concentrating sequence}
+Find $\lim_n\int_a^\infty\frac{n^2xe^{-n^2x^2}}{1+x^2}\,dx$ for $a>0$ and
+for $a=0$.
+\end{ckexercise}
+\solutionhead
+Substitute $u=nx$ (a dilation, which multiplies Lebesgue measure by $n$,
+Exercise~\bookref{measurable-sets:exr:dilation} of the book):
+\[
+  \int_a^\infty\frac{n^2xe^{-n^2x^2}}{1+x^2}\,dx
+  =\int_{na}^\infty\frac{ue^{-u^2}}{1+u^2/n^2}\,du
+  =\int_0^\infty g_n(u)\,du,
+  \quad g_n(u)=\frac{ue^{-u^2}\ind_{[na,\infty)}(u)}{1+u^2/n^2}.
+\]
+Always $0\le g_n(u)\le ue^{-u^2}$, integrable on $[0,\infty)$ with integral
+$\frac12$. If $a=0$, $g_n(u)\to ue^{-u^2}$ and the limit is
+$\int_0^\infty ue^{-u^2}\,du=\frac12$. If $a>0$, $g_n(u)=0$ once $na>u$, so
+$g_n\to0$ and the limit is $0$. The mass $\frac12$ concentrates at $x=0$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.8}{Another limit}
+Find $\lim_n\int_0^\infty\frac{dx}{(1+\frac xn)^nx^{1/n}}$.
+\end{ckexercise}
+\solutionhead
+For $x>0$, $(1+\frac xn)^n\to e^x$ and $x^{1/n}\to1$, so the integrand
+$f_n(x)\to e^{-x}$. Domination for $n\ge2$: on $(0,1)$,
+$x^{1/n}\ge x^{1/2}$ and $(1+\frac xn)^n\ge1$, so $f_n(x)\le x^{-1/2}$; on
+$[1,\infty)$, $x^{1/n}\ge1$ and by the binomial theorem
+$(1+\frac xn)^n\ge\binom n2\frac{x^2}{n^2}=\frac{n-1}{2n}x^2\ge\frac{x^2}4$,
+so $f_n(x)\le4x^{-2}$. The function $x^{-1/2}\ind_{(0,1)}+4x^{-2}
+\ind_{[1,\infty)}$ is integrable (Exercise~4.5), so by dominated
+convergence the limit is $\int_0^\infty e^{-x}\,dx=1$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.9}{Series of functions}
+(a) For which $a$ does $\sum_{n\ge1}n^ax^n$ define an integrable function on
+$[-1,1]$? (b) Show that $\int_0^\infty\frac x{e^x-1}\,dx=\frac{\pi^2}6$.
+\end{ckexercise}
+\solutionhead
+(a) $\int_{-1}^1|n^ax^n|\,dx=2n^a\int_0^1x^n\,dx=\frac{2n^a}{n+1}$. If
+$a<0$, $\sum_n\frac{2n^a}{n+1}\le2\sum_nn^{a-1}<\infty$, so by the
+Beppo--Levi theorem (4.21) the series converges a.e.\ and its sum is
+integrable. If $a\ge0$, the terms on $[0,1)$ are non-negative, and by
+monotone convergence $\int_0^1\sum_nn^ax^n\,dx=\sum_n\frac{n^a}{n+1}\ge
+\sum_n\frac1{n+1}=\infty$: the sum (finite on $(-1,1)$) is not
+integrable. Answer: $a<0$.
+
+(b) For $x>0$, $\frac x{e^x-1}=\frac{xe^{-x}}{1-e^{-x}}=
+\sum_{n\ge1}xe^{-nx}$ (geometric series, ratio $e^{-x}<1$). The terms are
+non-negative, so by Proposition~4.20 and an integration by parts,
+\[
+  \int_0^\infty\frac x{e^x-1}\,dx=\sum_{n\ge1}\int_0^\infty xe^{-nx}\,dx
+  =\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6 ,
+\]
+the last equality being Euler's (not proved here).
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.10}{$\frac{\sin x}x$}
+Show that $\frac{\sin x}x$ has an improper Riemann integral over $\R$ but
+is not in $L^1$.
+\end{ckexercise}
+\solutionhead
+Set $f(0)=1$; $f$ is continuous and even. Let
+$a_n=\int_{n\pi}^{(n+1)\pi}f$. On $[n\pi,(n+1)\pi]$, $\sin x$ has the sign
+$(-1)^n$ and $\int|\sin x|=2$, so $\frac2{(n+1)\pi}\le|a_n|\le\frac2{n\pi}$
+($n\ge1$), and the signs alternate. $|a_n|$ decreases to $0$ (since
+$|a_{n+1}|=\int_{n\pi}^{(n+1)\pi}\frac{|\sin x|}{x+\pi}\le|a_n|$), so
+$\sum_na_n$ converges by the alternating series test; for $R$ between
+$N\pi$ and $(N+1)\pi$, $\int_0^Rf$ differs from $\sum_{n<N}a_n$ by at most
+$|a_N|\to0$. So $\int_0^\infty f$ exists as an improper integral (its value
+is $\frac\pi2$), and so does $\int_{-\infty}^\infty f=2\int_0^\infty f$. But
+$\int_0^\infty|f|\ge\sum_{n\ge1}|a_n|\ge\sum_{n\ge1}\frac2{(n+1)\pi}=\infty$,
+so $f\notin L^1$. (This is the caveat in the key idea ``Four failures'' of
+\bookch{ch:why-measure}.)
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.11}{The normal density}
+Show that $\int_\R\frac1{\sqrt{2\pi}\sigma}e^{-(x-\mu)^2/(2\sigma^2)}\,dx=1$.
+\end{ckexercise}
+\solutionhead
+By Example~\bookref{products:ex:gaussian} of the book,
+$\int_\R e^{-x^2}\,dx=\sqrt\pi$, proved with Tonelli and no polar
+coordinates. The affine change of variable $x=\mu+\sigma\sqrt2\,u$
+(translation and dilation of Lebesgue measure) gives
+$\int_\R e^{-(x-\mu)^2/(2\sigma^2)}\,dx=\sigma\sqrt2\int_\R e^{-u^2}\,du=
+\sigma\sqrt{2\pi}$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.12}{The Cauchy density}
+Show that $\int_\R\frac1{\pi(1+x^2)}\,dx=1$.
+\end{ckexercise}
+\solutionhead
+The integrand is positive and continuous, so its Lebesgue integral is the
+improper Riemann integral (Theorem~4.24):
+$\lim_{R\to\infty}\frac1\pi[\arctan x]_{-R}^{R}=\frac1\pi(\frac\pi2+
+\frac\pi2)=1$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.13}{The exponential density}
+Find $c$ such that $f(x)=ce^{-\lambda x}$ for $x\ge0$, $f=0$ otherwise, is
+a probability density.
+\end{ckexercise}
+\solutionhead
+$\int_0^\infty e^{-\lambda x}\,dx=\lim_R\frac{1-e^{-\lambda R}}\lambda=
+\frac1\lambda$ (for $\lambda>0$), so $c=\lambda$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.14}{Continuity of distribution functions}
+Show that $F_X$ is continuous if and only if $P_X(\{y\})=0$ for all $y$.
+\end{ckexercise}
+\solutionhead
+$F_X$ is increasing and right-continuous, so it is continuous at $y$ if and
+only if $F_X(y-)=F_X(y)$. The sets $(y-\frac1n,y]$ decrease to $\{y\}$, so
+by continuity from above of the finite measure $P_X$,
+$P_X(\{y\})=\lim_n\bigl(F_X(y)-F_X(y-\tfrac1n)\bigr)=F_X(y)-F_X(y-)$. Hence
+$F_X$ is continuous at $y$ exactly when $P_X(\{y\})=0$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.15}{Some distribution functions}
+Find $F_X$ for (a) a constant $X=a$; (b) $X(\omega)=\min(\omega,1-\omega)$
+on $[0,1]$; (c) the distance from a point of $[0,1]^2$ (with Lebesgue
+measure) to the nearest edge of the square.
+\end{ckexercise}
+\solutionhead
+(a) $F_X=\ind_{[a,\infty)}$.
+
+(b) For $0\le y<\frac12$, $\{X\le y\}=[0,y]\cup[1-y,1]$, of measure $2y$. So
+$F_X(y)=0$ for $y<0$, $2y$ for $0\le y<\frac12$, $1$ for $y\ge\frac12$: $X$
+is uniform on $[0,\frac12]$.
+
+(c) For $0\le y\le\frac12$, $X>y$ means that both coordinates lie in
+$(y,1-y)$, a square of area $(1-2y)^2$ (product measure,
+\bookch{ch:products} of the book). So $F_X(y)=1-(1-2y)^2$ on
+$[0,\frac12]$, $0$ before and $1$ after.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.16}{The cube of a uniform variable}
+Find the density of $Y=X^3$ when $f_X=\ind_{[0,1]}$.
+\end{ckexercise}
+\solutionhead
+For $0\le y\le1$, $F_Y(y)=P(X\le y^{1/3})=y^{1/3}$; $F_Y=0$ before $0$ and
+$1$ after $1$. The function $q(y)=\frac13y^{-2/3}$ on $(0,1]$ is integrable,
+with $\int_0^yq=y^{1/3}$ (an improper integral, Remark~4.2), so $q$ (and $0$
+outside $(0,1]$) is a density of $Y$: the two measures agree on the
+half-lines $(-\infty,y]$. This agrees with Theorem~4.34, although
+$g(x)=x^3$ has $g'(0)=0$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.17}{Expectations}
+Find $E(X)$ for the three variables of Exercise~4.15.
+\end{ckexercise}
+\solutionhead
+(a) $E(X)=a$.
+
+(b) $X$ has density $2\ind_{[0,1/2]}$, so $E(X)=\int_0^{1/2}2x\,dx=\frac14$.
+
+(c) $X$ has density $F_X'(x)=4(1-2x)$ on $[0,\frac12]$, so
+$E(X)=\int_0^{1/2}4x(1-2x)\,dx=4\bigl(\frac18-\frac1{12}\bigr)=\frac16$.
+Alternatively, with the layer-cake formula
+(Theorem~\bookref{products:thm:area} of the book),
+$E(X)=\int_0^{1/2}P(X>y)\,dy=\int_0^{1/2}(1-2y)^2\,dy=\frac16$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.18}{Means of standard laws}
+Find the mean of (a) the uniform law on $[a,b]$, (b) a triangle law, (c)
+the exponential law with parameter $\lambda$.
+\end{ckexercise}
+\solutionhead
+(a) $\frac1{b-a}\int_a^bx\,dx=\frac{b^2-a^2}{2(b-a)}=\frac{a+b}2$.
+
+(b) The symmetric triangle law on $[a,b]$ has the density $p$ increasing
+linearly from $0$ at $a$ to $\frac2{b-a}$ at $\frac{a+b}2$ and back to $0$
+at $b$. It satisfies $p(a+b-x)=p(x)$, so $X$ and $a+b-X$ have the same law,
+and $E(X)=E(a+b-X)$ gives $E(X)=\frac{a+b}2$. For a triangle with base
+$[a,b]$ and apex at $c\in[a,b]$, the mean is $\frac{a+b+c}3$ (the centroid
+of the triangle).
+
+(c) $\int_0^\infty x\lambda e^{-\lambda x}\,dx=\bigl[-xe^{-\lambda x}
+\bigr]_0^\infty+\int_0^\infty e^{-\lambda x}\,dx=\frac1\lambda$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.19}{Characteristic functions}
+Find $\varphi_X$ for (a) the uniform law on $[a,b]$, (b) the exponential
+law with parameter $\lambda$, (c) the normal law $N(\mu,\sigma^2)$.
+\end{ckexercise}
+\solutionhead
+(a) For $t\ne0$, $\varphi(t)=\frac1{b-a}\int_a^be^{itx}\,dx=
+\frac{e^{itb}-e^{ita}}{it(b-a)}$, and $\varphi(0)=1$.
+
+(b) $\varphi(t)=\lambda\int_0^\infty e^{(it-\lambda)x}\,dx=
+\lambda\lim_R\frac{e^{(it-\lambda)R}-1}{it-\lambda}=\frac\lambda{\lambda-it}$,
+since $|e^{(it-\lambda)R}|=e^{-\lambda R}\to0$.
+
+(c) For the standard normal $Z$, $\varphi_Z(t)=e^{-t^2/2}$: differentiating
+under the integral and integrating by parts gives $\varphi'=-t\varphi$ with
+$\varphi(0)=1$ (Proposition~\bookref{expectation:prop:gaussian-cf} of the
+book). For $X=\mu+\sigma Z$, Theorem~4.35(ii) gives
+$\varphi_X(t)=e^{i\mu t}\varphi_Z(\sigma t)=e^{i\mu t-\sigma^2t^2/2}$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{4.20}{The Black--Scholes put}
+Find the formula for the price $P=e^{-rT}E(K-S(T))^+$ of a put in the
+Black--Scholes model.
+\end{ckexercise}
+\solutionhead
+\emph{Call--put parity.} $(x-K)^+-(K-x)^+=x-K$ for every $x$, so
+$C-P=e^{-rT}\bigl(E(S(T))-K\bigr)$. In the Black--Scholes model,
+\[
+  E(S(T))=S(0)e^{(r-\sigma^2/2)T}E(e^{\sigma w(T)})=S(0)e^{rT},
+\]
+since
+$E(e^{\sigma w(T)})=e^{\sigma^2T/2}$ for $w(T)\sim N(0,T)$ (complete the
+square in the Gaussian integral). Hence $P=C-S(0)+Ke^{-rT}$.
+
+\emph{Formula.} With Proposition~4.38 and $N(d)-1=-N(-d)$ (symmetry of the
+normal law),
+\[
+  P=S(0)(N(d_1)-1)-Ke^{-rT}(N(d_2)-1)=Ke^{-rT}N(-d_2)-S(0)N(-d_1).
+\]
