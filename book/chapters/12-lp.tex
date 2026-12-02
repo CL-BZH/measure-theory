@@ -223,12 +223,14 @@ vector space $L^p$.
 \end{theorem}
 
 \begin{proof}
-For $p=1$, integrate $|f+g|\le|f|+|g|$. For $p=\infty$,
-$|f+g|\le\|f\|_\infty+\|g\|_\infty$ outside the union of two null sets.
+For $p=1$, integrate $|f+g|\le|f|+|g|$. For $p=\infty$, by
+\cref{lp:lem:classes}(i), $|f+g|\le|f|+|g|\le\|f\|_\infty+\|g\|_\infty$
+outside the union of two null sets, so $\|f+g\|_\infty\le\|f\|_\infty+
+\|g\|_\infty$ by the same lemma.
 Let $1<p<\infty$. First, $|f+g|^p\le(2\max(|f|,|g|))^p\le
 2^p(|f|^p+|g|^p)$, so $f+g\in L^p$. Next,
-$|f+g|^p\le|f|\,|f+g|^{p-1}+|g|\,|f+g|^{p-1}$, and $(p-1)q=p$, so by
-Hölder
+$|f+g|^p=|f+g|\,|f+g|^{p-1}\le|f|\,|f+g|^{p-1}+|g|\,|f+g|^{p-1}$, and
+$(p-1)q=p$, so Hölder applied to each of the two products gives
 \[
   \int|f+g|^p\le(\|f\|_p+\|g\|_p)\Bigl(\int|f+g|^{(p-1)q}\Bigr)^{1/q}
   =(\|f\|_p+\|g\|_p)\Bigl(\int|f+g|^p\Bigr)^{1/q}.
@@ -259,8 +261,9 @@ $\|u_m-u_n\|<2^{-k}$ for $m,n\ge n_k$. The series
 $u_{n_1}+\sum_k(u_{n_{k+1}}-u_{n_k})$ has $\sum_k\|u_{n_{k+1}}-u_{n_k}\|<1$,
 so it converges; its partial sums are $u_{n_k}$, so a subsequence of
 $(u_n)$ converges, to $u$ say. A Cauchy sequence with a convergent
-subsequence converges: $\|u_n-u\|\le\|u_n-u_{n_k}\|+\|u_{n_k}-u\|$ is
-small when $n$ and $k$ are large.
+subsequence converges: given $\eps>0$, choose $k$ with $2^{-k}<\eps/2$
+and $\|u_{n_k}-u\|<\eps/2$; then for $n\ge n_k$,
+$\|u_n-u\|\le\|u_n-u_{n_k}\|+\|u_{n_k}-u\|<\eps$.
 \end{proof}
 
 \begin{theorem}[Riesz--Fischer]
@@ -283,14 +286,22 @@ $|f|\le G$, so $f\in L^p$, and
   \quad\text{a.e., so}\quad
   \Bigl\|f-\sum_{k\le n}f_k\Bigr\|_p\le\sum_{k>n}\|f_k\|_p\to0,
 \]
-by the same monotone convergence argument applied to the tail. So the
-series converges in $L^p$, and \cref{lp:lem:series} applies.
+where the second inequality is the argument above applied to the tail:
+for $N>n$, Minkowski gives
+$\|\sum_{n<k\le N}|f_k|\|_p\le\sum_{k>n}\|f_k\|_p$, and monotone
+convergence as $N\to\infty$ gives the same bound for
+$\|\sum_{k>n}|f_k|\|_p$. The right side tends to
+$0$, as the tail of a convergent series. So the series converges in
+$L^p$, and \cref{lp:lem:series} applies.
 
 \emph{$p=\infty$.} Outside the null set
-$N=\bigcup_k\{|f_k|>\|f_k\|_\infty\}$, $|f_k|\le\|f_k\|_\infty$, so the
-series converges uniformly on $X\setminus N$ (Weierstrass test) to some
-$f$; set $f=0$ on $N$. Then $\|f-\sum_{k\le n}f_k\|_\infty\le
-\sum_{k>n}\|f_k\|_\infty\to0$.
+$N=\bigcup_k\{|f_k|>\|f_k\|_\infty\}$ (null by \cref{lp:lem:classes}(i)),
+$|f_k|\le\|f_k\|_\infty$ for every $k$, so the series converges uniformly
+on $X\setminus N$ (Weierstrass test) to some $f$, measurable as a
+pointwise limit; set $f=0$ on $N$. Then $|f|\le S$ on $X\setminus N$, so
+$f\in L^\infty$, and on $X\setminus N$,
+$|f-\sum_{k\le n}f_k|\le\sum_{k>n}|f_k|\le\sum_{k>n}\|f_k\|_\infty$, so
+$\|f-\sum_{k\le n}f_k\|_\infty\le\sum_{k>n}\|f_k\|_\infty\to0$.
 
 \emph{Subsequence.} Convergence in $L^p$ implies convergence in measure,
 by Markov's inequality applied to $|f_n-f|^p$:
@@ -384,12 +395,17 @@ since $\frac{v_n+v_m}2\in V$. The right side tends to $0$, so $(v_n)$ is
 Cauchy; it converges in $H$ (complete) to some $Pf$, which lies in $V$
 (closed), and $\|f-Pf\|=d$.
 
-\emph{Orthogonality.} For $v\in V$ and $t\in\R$,
-$\|f-Pf-tv\|^2=d^2-2t\langle f-Pf,v\rangle+t^2\|v\|^2\ge d^2$ for all $t$,
-which forces $\langle f-Pf,v\rangle=0$. Conversely, if $w\in V$ and
-$f-w\perp V$, then for $v\in V$, $\|f-v\|^2=\|f-w\|^2+\|w-v\|^2$
-(Pythagoras, as $w-v\in V$), so $w$ minimizes the distance, uniquely.
-This also gives uniqueness of $Pf$.
+\emph{Orthogonality.} Let $u\in V$ be any point with $\|f-u\|=d$ (for
+instance $u=Pf$). For $v\in V$ and $t\in\R$, $u+tv\in V$, so
+$\|f-u-tv\|^2=d^2-2t\langle f-u,v\rangle+t^2\|v\|^2\ge d^2$, that is
+$t^2\|v\|^2\ge2t\langle f-u,v\rangle$ for all $t$. If $v\ne0$, take
+$t=\langle f-u,v\rangle/\|v\|^2$: this gives $\langle f-u,v\rangle^2\le0$,
+so $\langle f-u,v\rangle=0$; for $v=0$ this is clear. So every minimizer
+$u$ has $f-u\perp V$. Conversely, if $w\in V$ and $f-w\perp V$, then for
+$v\in V$, $\|f-v\|^2=\|f-w\|^2+\|w-v\|^2$ (Pythagoras, as $w-v\in V$),
+which is $>\|f-w\|^2$ for $v\ne w$: $w$ is the only minimizer. In
+particular there is only one $v\in V$ with $f-v\perp V$, and only one
+minimizer, which is $Pf$.
 
 \emph{Properties.} If $f-Pf\perp V$ and $g-Pg\perp V$, then
 $(af+bg)-(aPf+bPg)\perp V$, so $P(af+bg)=aPf+bPg$. Pythagoras gives
@@ -430,13 +446,18 @@ $\varphi(f)=\langle f,g\rangle$ for every $f\in H$.
 \end{theorem}
 
 \begin{proof}
-If $\varphi=0$, take $g=0$. Otherwise $V=\{\varphi=0\}$ is a closed
-subspace (as $\varphi$ is continuous) and $V\ne H$. Take $f_0\notin V$
-and $z=f_0-Pf_0\ne0$, which is orthogonal to $V$; scale it so that
-$\varphi(z)=1$. For any $f$, $f-\varphi(f)z\in V$, so
-$\langle f-\varphi(f)z,z\rangle=0$, that is
+If $\varphi=0$, take $g=0$. Otherwise $V=\{\varphi=0\}$ is a subspace
+($\varphi$ is linear), closed because $|\varphi(f)-\varphi(f')|\le
+C\|f-f'\|$ makes $\varphi$ continuous, and $V\ne H$. Take $f_0\notin V$
+and $z=f_0-Pf_0$, which is orthogonal to $V$ by
+\cref{lp:thm:projection}. As $Pf_0\in V$, $\varphi(z)=\varphi(f_0)\ne0$;
+replacing $z$ by $z/\varphi(z)$, still orthogonal to $V$, we may assume
+$\varphi(z)=1$, and then $z\ne0$. For any $f$,
+$\varphi(f-\varphi(f)z)=\varphi(f)-\varphi(f)=0$, so $f-\varphi(f)z\in V$
+and $\langle f-\varphi(f)z,z\rangle=0$, that is
 $\langle f,z\rangle=\varphi(f)\|z\|^2$. Take $g=z/\|z\|^2$. If $g'$ also
-works, $\langle f,g-g'\rangle=0$ for all $f$; take $f=g-g'$.
+works, $\langle f,g-g'\rangle=0$ for all $f$; $f=g-g'$ gives
+$\|g-g'\|^2=0$.
 \end{proof}
 
 \begin{example}[Projection onto constants]
@@ -484,54 +505,79 @@ $\|\varphi_g\|=\|g\|_q$.
 \end{theorem}
 
 \begin{proof}
-\emph{Isometry.} We have $\|\varphi_g\|\le\|g\|_q$; we test on functions
-that nearly attain it. Let $s=\operatorname{sign}(g)$, a measurable
+\emph{Isometry.} We have $\|\varphi_g\|\le\|g\|_q$ by Hölder; we test on
+functions that nearly attain it. If $\|g\|_q=0$ there is nothing to
+prove. Let $s=\operatorname{sign}(g)$, a measurable
 function with values in $\{-1,0,1\}$ and $sg=|g|$. If $1<p<\infty$ and
 $0<\|g\|_q<\infty$, take $f=s|g|^{q-1}$. Then $|f|^p=|g|^{(q-1)p}=|g|^q$,
 so $\|f\|_p=\|g\|_q^{q/p}$, and
 $\varphi_g(f)=\int|g|^q=\|g\|_q^q=\|g\|_q\|f\|_p$, since
 $q-\frac qp=1$. If $p=1$ and $0<M<\|g\|_\infty$, the set $\{|g|>M\}$ has
-positive measure, so ($\sigma$-finiteness) it contains a set $E$ with
-$0<\mu(E)<\infty$; with $f=s\ind_E$, $\|f\|_1=\mu(E)$ and
-$\varphi_g(f)=\int_E|g|\ge M\mu(E)$. So $\|\varphi_g\|\ge M$ for every
-$M<\|g\|_\infty$. In particular the map is injective: $\varphi_g=
-\varphi_{g'}$ gives $\|g-g'\|_q=0$.
+positive measure (\cref{lp:lem:classes}(i)). With $X_n\uparrow X$ and
+$\mu(X_n)<\infty$, the sets $\{|g|>M\}\cap X_n$ increase to $\{|g|>M\}$,
+so one of them, $E$ say, has $0<\mu(E)<\infty$. With $f=s\ind_E$,
+$\|f\|_1=\mu(E)$ and $\varphi_g(f)=\int_E|g|\ge M\mu(E)=M\|f\|_1$. So
+$\|\varphi_g\|\ge M$ for every $M<\|g\|_\infty$. In particular the map is
+injective: it is linear, $\varphi_g-\varphi_{g'}=\varphi_{g-g'}$, so
+$\varphi_g=\varphi_{g'}$ gives $\|g-g'\|_q=\|\varphi_{g-g'}\|=0$.
 
 \emph{Surjectivity, $\mu$ finite.} Let $\varphi\in(L^p)^*$, and
 $\nu(A)=\varphi(\ind_A)$ for $A\in\mathcal A$. If $A=\bigcup_kA_k$
 disjointly, then $\|\ind_A-\ind_{A_1\cup\dots\cup A_n}\|_p=
-\mu\bigl(\bigcup_{k>n}A_k\bigr)^{1/p}\to0$, because $p<\infty$ and $\mu$
-is finite; by continuity of $\varphi$ and linearity, $\nu(A)=\sum_k
-\nu(A_k)$. So $\nu$ is a signed measure, and $\nu\ll\mu$ because
-$\ind_A=0$ in $L^p$ when $\mu(A)=0$. By the Radon--Nikodym theorem
+\mu\bigl(\bigcup_{k>n}A_k\bigr)^{1/p}\to0$, because $p<\infty$ and
+the sets $\bigcup_{k>n}A_k$ decrease to $\varnothing$ in a finite measure
+space (continuity from above). By linearity
+$\varphi(\ind_{A_1\cup\dots\cup A_n})=\sum_{k\le n}\nu(A_k)$, and by
+continuity of $\varphi$ these partial sums tend to $\nu(A)$:
+$\nu(A)=\sum_k\nu(A_k)$. So $\nu$ is a signed measure (its values
+$\varphi(\ind_A)$ are real), and $\nu\ll\mu$ because $\ind_A=0$ in $L^p$
+when $\mu(A)=0$, so that $\nu(A)=\varphi(0)=0$. By the Radon--Nikodym theorem
 (\cref{signed-rn:cor:rn}) there is $g\in L^1$ with
 $\varphi(\ind_A)=\int_Ag\,d\mu$. By linearity,
 $\varphi(f)=\int fg\,d\mu$ for simple $f$. For bounded measurable $f$,
 take simple $f_n$ with $\|f-f_n\|_\infty\to0$
 (\cref{measurable-functions:thm:approximation}); then
-$\|f-f_n\|_p\le\mu(X)^{1/p}\|f-f_n\|_\infty\to0$ and $\int f_ng\to\int fg$
-by dominated convergence, so $\varphi(f)=\int fg$ for bounded $f$ too.
+$\|f-f_n\|_p\le\mu(X)^{1/p}\|f-f_n\|_\infty\to0$, so
+$\varphi(f_n)\to\varphi(f)$ by continuity, and
+$|\int f_ng-\int fg|\le\|f_n-f\|_\infty\|g\|_1\to0$; so $\varphi(f)=
+\int fg$ for bounded $f$ too.
 
 Next, $g\in L^q$. If $p=1$, let $A=\{|g|>\|\varphi\|\}$ and $f=s\ind_A$:
-then $\int_A|g|=\varphi(f)\le\|\varphi\|\mu(A)$, which forces
-$\mu(A)=0$, so $\|g\|_\infty\le\|\varphi\|$. If $p>1$, let
-$E_n=\{|g|\le n\}$ and $f=s|g|^{q-1}\ind_{E_n}$, a bounded function. As in
-the isometry step,
-$\int_{E_n}|g|^q=\varphi(f)\le\|\varphi\|\bigl(\int_{E_n}|g|^q\bigr)^{1/p}$,
-so $(\int_{E_n}|g|^q)^{1/q}\le\|\varphi\|$, and monotone convergence gives
-$\|g\|_q\le\|\varphi\|$. Finally $\varphi$ and $\varphi_g$ are continuous
-on $L^p$ and agree on the simple functions, which are dense
-(\cref{lp:prop:dense}); so $\varphi=\varphi_g$.
+then $\int_A|g|=\varphi(f)\le\|\varphi\|\,\|f\|_1=\|\varphi\|\mu(A)$,
+so $\int_A(|g|-\|\varphi\|)\,d\mu\le0$ with an integrand $>0$ on $A$,
+which forces $\mu(A)=0$ (\cref{integral:prop:first}(iv)); so
+$\|g\|_\infty\le\|\varphi\|$. If $p>1$, let $E_n=\{|g|\le n\}$ and
+$f=s|g|^{q-1}\ind_{E_n}$, a bounded function. As in the isometry step,
+$fg=|g|^q\ind_{E_n}$ and $|f|^p=|g|^q\ind_{E_n}$, so with
+$I_n=\int_{E_n}|g|^q\le n^q\mu(X)<\infty$,
+$I_n=\varphi(f)\le\|\varphi\|I_n^{1/p}$. If $I_n>0$, dividing by
+$I_n^{1/p}$ gives $I_n^{1/q}\le\|\varphi\|$, since $1-\frac1p=\frac1q$;
+if $I_n=0$ this is clear. As $E_n\uparrow X$ up to the null set
+$\{|g|=\infty\}$ ($g$ is integrable, \cref{integral:prop:first}(v)),
+monotone convergence gives $\|g\|_q\le\|\varphi\|$. Finally $\varphi$ and $\varphi_g$ are continuous
+on $L^p$ ($\varphi_g$ by Hölder) and agree on the simple functions,
+which are dense (\cref{lp:prop:dense}, all of them having support of
+finite measure here); so $\varphi=\varphi_g$.
 
 \emph{Surjectivity, $\mu$ $\sigma$-finite.} Let $X_n\uparrow X$ with
-$\mu(X_n)<\infty$. Applying the finite case to $\varphi$ restricted to
-functions vanishing outside $X_n$ gives $g_n$ on $X_n$ with
-$\|g_n\|_q\le\|\varphi\|$; by injectivity, $g_{n+1}=g_n$ a.e.\ on $X_n$.
-So there is a single $g$ with $g=g_n$ a.e.\ on each $X_n$; by monotone
-convergence $\|g\|_q\le\|\varphi\|$. For $f\in L^p$,
-$f\ind_{X_n}\to f$ in $L^p$ (dominated convergence), and
-$\varphi(f\ind_{X_n})=\int_{X_n}fg\to\int fg$ (dominated convergence,
-with $|fg|$ integrable by Hölder); hence $\varphi(f)=\int fg$.
+$\mu(X_n)<\infty$. On the finite measure space $X_n$ (with the
+restriction of $\mu$), $\varphi_n(f)=\varphi(\tilde f)$, where $\tilde f$
+is $f$ extended by $0$, is a bounded linear functional on $L^p(X_n)$ with
+$\|\varphi_n\|\le\|\varphi\|$, as $\|\tilde f\|_p=\|f\|_p$. The finite
+case gives $g_n\in L^q(X_n)$ with $\varphi_n=\varphi_{g_n}$ and
+$\|g_n\|_q\le\|\varphi\|$. The restriction of $g_{n+1}$ to $X_n$ also
+represents $\varphi_n$, since $\varphi_n(f)$ is $\varphi_{n+1}$ applied to
+$f$ extended by $0$ to $X_{n+1}$; by injectivity on $X_n$, $g_{n+1}=g_n$
+a.e.\ on $X_n$. Define $g=g_n$ on $X_n\setminus X_{n-1}$ (with
+$X_0=\varnothing$); by induction $g=g_n$ a.e.\ on each $X_n$. Then
+$\|g\ind_{X_n}\|_q=\|g_n\|_q\le\|\varphi\|$ for every $n$, so
+$\|g\|_q\le\|\varphi\|$: for $q<\infty$ by monotone convergence, and for
+$q=\infty$ because $|g|\le\|\varphi\|$ a.e.\ on each $X_n$, hence a.e.
+For $f\in L^p$, $f\ind_{X_n}\to f$ in $L^p$ (dominated convergence, with
+$|f-f\ind_{X_n}|^p\le|f|^p$), so $\varphi(f\ind_{X_n})\to\varphi(f)$; and
+$\varphi(f\ind_{X_n})=\varphi_n(f|_{X_n})=\int_{X_n}fg\to\int fg$
+(dominated convergence, with $|fg|$ integrable by Hölder); hence
+$\varphi(f)=\int fg$.
 \end{proof}
 
 \begin{pitfall}[The dual of $L^\infty$ is not $L^1$]
