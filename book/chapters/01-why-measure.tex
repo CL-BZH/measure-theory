@@ -334,58 +334,66 @@ Let $f\colon[0,2]\to\R$ be
 \]
 At $x=1$ it jumps: the limit from the left is $1$, from the right
 $\frac12$, and the value $f(1)=\frac14$ is below both. Let $P_n$ be the
-partition of $[0,2]$ into $n$ equal cells of length $h=2/n$, with $n\ge4$
-even, so that $1$ is a point of $P_n$ and $h\le\frac12$
-(\cref{why-measure:fig:jump}).
+partition of $[0,2]$ into $n\ge4$ equal cells of length $h=2/n\le\frac12$.
+It is not adapted to the jump: for odd $n$, the point $1$ is the midpoint
+of a cell (\cref{why-measure:fig:jump}).
 
 On each side of the jump $f$ is increasing, so on a cell not containing
 $1$ the infimum is the value at the left end and the supremum the value at
-the right end, as in \cref{why-measure:ex:x2}. The two cells that meet the
-jump contain the point $1$, so their infimum is $f(1)=\frac14$ for
-\emph{every} $n$ (note $(1-h)^2\ge\frac14$ and $\frac12>\frac14$):
-\[
-  \text{on }[1-h,1]:\ m=\tfrac14,\ M=1\ \text{(not attained)};\qquad
-  \text{on }[1,1+h]:\ m=\tfrac14,\ M=(1+h)^2-\tfrac12 .
-\]
-On the cells left of $1-h$ and right of $1+h$ the differences $M_j-m_j$
-telescope as in \cref{why-measure:ex:x2}, and
-\begin{align*}
-  U(f,P_n)-L(f,P_n)
-  &=\underbrace{h(1-h)^2}_{[0,\,1-h]}
-   +\underbrace{\tfrac34h+\bigl((1+h)^2-\tfrac34\bigr)h}_{
-     \text{the two cells at }1}
-   +\underbrace{\bigl(4-(1+h)^2\bigr)h}_{[1+h,\,2]}\\
-  &=h\bigl((1-h)^2+4\bigr)\le5h .
-\end{align*}
-The trap does not close in height at the jump, but the cells there get
-thinner, and the gap tends to $0$: $f$ is Riemann integrable by
-\cref{why-measure:prop:criterion}. Compared with the continuous functions
-$x^2$ on $[0,1]$ and $x^2-\frac12$ on $[1,2]$, the sums of $f$ differ only
-on the two cells at $1$, by at most $h$; so both sums tend to
-$\frac13+\frac{11}6=\frac{13}6\approx2.1667$, which is $\int_0^2f$:
+the right end, as in \cref{why-measure:ex:x2}, and the differences
+$M_j-m_j$ telescope. A cell containing $1$ has infimum $f(1)=\frac14$, for
+\emph{every} $n$, since the other values of $f$ near $1$ are close to $1$
+or to $\frac12$.
+\begin{itemize}
+  \item \emph{$n$ odd, $n\ge5$.} One cell, $[1-\frac h2,1+\frac h2]$, contains
+        $1$, with $m=\frac14$ and $M=1$ (not attained; on the right of $1$
+        the values stay below $(1+\frac h2)^2-\frac12\le1$). Then
+        \[
+          U(f,P_n)-L(f,P_n)
+          =\underbrace{h\bigl(1-\tfrac h2\bigr)^2}_{[0,\,1-h/2]}
+           +\underbrace{\tfrac34h}_{\text{the cell at }1}
+           +\underbrace{\bigl(4-(1+\tfrac h2)^2\bigr)h}_{[1+h/2,\,2]}
+          =h\bigl(\tfrac{19}4-2h\bigr).
+        \]
+  \item \emph{$n$ even.} The point $1$ is shared by the cells $[1-h,1]$,
+        with $m=\frac14$ and $M=1$, and $[1,1+h]$, with $m=\frac14$ and
+        $M=(1+h)^2-\frac12$. The same bookkeeping gives
+        $U(f,P_n)-L(f,P_n)=h\bigl((1-h)^2+4\bigr)$.
+\end{itemize}
+In both cases the gap is at most $5h$. The trap does not close in height
+at the jump, but the cells there get thinner, and the gap tends to $0$:
+$f$ is Riemann integrable by \cref{why-measure:prop:criterion}.
+
+Both sums tend to $\frac13+\frac{11}6=\frac{13}6\approx2.1667$, which is
+therefore $\int_0^2f$. Indeed, adding the point $1$ to $P_n$ changes each
+sum by at most $4h$ (only the cell around $1$ is split, and $0\le f\le4$).
+After that, the sums of $f$ differ from those of the continuous functions
+$x^2$ on $[0,1]$ and $x^2-\frac12$ on $[1,2]$ only on the two cells at $1$,
+by at most $h$ each, and the sums of continuous functions tend to their
+integrals as the cells shrink (proof of
+\cref{why-measure:thm:continuous}). For odd $n$:
 \begin{center}
 \begin{tabular}{@{}rcccccc@{}}
 \toprule
-$n$ & $4$ & $8$ & $16$ & $32$ & $64$ & $128$\\
+$n$ & $5$ & $9$ & $17$ & $33$ & $65$ & $129$\\
 \midrule
-$L(f,P_n)$ & $1.1250$ & $1.5469$ & $1.8262$ & $1.9880$ & $2.0752$ &
-  $2.1204$\\
-$U(f,P_n)$ & $3.2500$ & $2.6875$ & $2.4219$ & $2.2930$ & $2.2295$ &
-  $2.1980$\\
+$L(f,P_n)$ & $1.3640$ & $1.6742$ & $1.8906$ & $2.0200$ & $2.0910$ &
+  $2.1282$\\
+$U(f,P_n)$ & $2.9440$ & $2.6310$ & $2.4217$ & $2.3005$ & $2.2353$ &
+  $2.2014$\\
 \bottomrule
 \end{tabular}
 \end{center}
 The value $f(1)$ plays no role in the limit: changing it only changes the
-two cells at the jump, whose total width $2h$ tends to $0$. The price of
-the jump is speed: the gap is about $10/n$, against $1/n$ for $x^2$ on
-$[0,1]$.
+cells at the jump, whose total width tends to $0$. The price of the jump
+is speed: the gap is about $10/n$, against $1/n$ for $x^2$ on $[0,1]$.
 \end{example}
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[x=1.9cm,y=0.9cm]
-  \foreach \n/\shift/\low/\up in {4/0/1.1250/3.2500,8/5.3/1.5469/2.6875,
-      16/10.6/1.8262/2.4219} {
+  \foreach \n/\shift/\low/\up in {5/0/1.3640/2.9440,9/5.3/1.6742/2.6310,
+      17/10.6/1.8906/2.4217} {
     \begin{scope}[xshift=\shift cm]
       \input{figures/darboux-jump-\n}
       \draw[->] (0,0) -- (2.15,0) node[right] {$x$};
@@ -408,11 +416,12 @@ $[0,1]$.
   }
 \end{tikzpicture}
 \caption{Darboux sums of the function of \cref{why-measure:ex:jump} (red
-curve, with the value $f(1)=\frac14$ as a dot) for $n=4$, $8$, $16$ equal
-cells of $[0,2]$. Dark: the lower rectangles; light: what the upper
-rectangles add, so the light area is $U(f,P_n)-L(f,P_n)$. The two cells
-meeting $x=1$ always have infimum $f(1)=\frac14$, but they get thinner, and
-the gap $h((1-h)^2+4)$, $h=2/n$, tends to $0$.}
+curve, with the value $f(1)=\frac14$ as a dot) for $n=5$, $9$, $17$ equal
+cells of $[0,2]$; the jump at $x=1$ falls inside a cell, not on a
+partition point. Dark: the lower rectangles; light: what the upper
+rectangles add, so the light area is $U(f,P_n)-L(f,P_n)$. The cell
+containing $x=1$ always has infimum $f(1)=\frac14$ and supremum $1$, but it
+gets thinner, and the gap $h(\frac{19}4-2h)$, $h=2/n$, tends to $0$.}
 \label{why-measure:fig:jump}
 \end{figure}
 

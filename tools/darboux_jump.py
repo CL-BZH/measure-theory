@@ -4,7 +4,7 @@ f(x) = x^2 on [0,1), f(1) = 1/4, f(x) = x^2 - 1/2 on (1,2].
 
 Writes book/figures/darboux-jump-<n>.tex, a TikZ fragment with the upper
 rectangles (light) and the lower rectangles (dark) for the partition of
-[0,2] into n equal cells, and prints the table of lower and upper sums used
+[0,2] into n equal cells (n odd, so that 1 lies inside a cell), and prints the table of lower and upper sums used
 in Chapter 1 (Example "A jump discontinuity").
 Run from the repository root:  python3 tools/darboux_jump.py
 """
@@ -61,14 +61,18 @@ def tikz(n: int, path: Path) -> None:
 
 def main() -> None:
     out = Path("book/figures")
-    for n in (4, 8, 16):
+    for n in (5, 9, 17):
         tikz(n, out / f"darboux-jump-{n}.tex")
-    print(" n      L(f,P_n)   U(f,P_n)   gap      h((1-h)^2+4)")
-    for n in (4, 8, 16, 32, 64, 128):
+    # n even: 1 is a point of P_n, gap h((1-h)^2+4);
+    # n odd >= 5: 1 is inside a cell, gap h(19/4-2h).
+    print(" n      L(f,P_n)   U(f,P_n)   gap      formula")
+    for n in (4, 5, 8, 9, 16, 17, 32, 33, 64, 65, 128, 129):
         _, _, lower, upper = sums(n)
         h = Fraction(2, n)
+        formula = h * ((1 - h) ** 2 + 4) if n % 2 == 0 else \
+            h * (Fraction(19, 4) - 2 * h)
         print(f"{n:3d}  {float(lower):9.4f}  {float(upper):9.4f}  "
-              f"{float(upper - lower):7.4f}  {float(h * ((1 - h) ** 2 + 4)):7.4f}")
+              f"{float(upper - lower):7.4f}  {float(formula):7.4f}")
     print("integral 13/6 =", float(Fraction(13, 6)))
 
 
