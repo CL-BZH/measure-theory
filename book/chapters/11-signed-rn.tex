@@ -56,8 +56,13 @@ For $g=\ind_A$ this is the definition of $\nu$. Both sides are linear in
 $g$ with non-negative coefficients, so it holds for non-negative simple
 functions. For $g\ge0$, take simple $0\le\varphi_n\uparrow g$; then
 $\varphi_nh\uparrow gh$, and monotone convergence on both sides gives the
-equality. For $g$ of any sign, apply this to $g^+$ and $g^-$: both
-integrals are finite since $g^\pm h\le|gh|$, and subtract.
+equality. For $g$ of any sign with $gh\in\mathcal L^1(\mu)$, the
+non-negative case applied to $|g|$ gives $\int|g|\,d\nu=\int|g|h\,d\mu=
+\int|gh|\,d\mu<\infty$ (as $h\ge0$), so $g\in\mathcal L^1(\nu)$. Applied
+to $g^+$ and $g^-$, it gives $\int g^\pm\,d\nu=\int g^\pm h\,d\mu$, both
+finite since $g^\pm h\le|gh|$. As $h\ge0$, $g^+h=(gh)^+$ and
+$g^-h=(gh)^-$, so subtracting gives $\int g\,d\nu=\int(gh)^+\,d\mu-
+\int(gh)^-\,d\mu=\int gh\,d\mu$.
 \end{proof}
 
 \begin{example}[Densities are unique]
@@ -117,8 +122,11 @@ finite.
 If $E$ is unbounded, choose $B\subset E$ with $|\nu(B)|\ge|\nu(E)|+1$;
 then $|\nu(E\setminus B)|\ge|\nu(B)|-|\nu(E)|\ge1$. Since every
 $C\subset E$ has $|\nu(C)|\le|\nu(C\cap B)|+|\nu(C\setminus B)|$, at
-least one of $B$ and $E\setminus B$ is unbounded; call it $E'$ and the
-other one $C$. So an unbounded $E$ contains a disjoint unbounded $E'$ and
+least one of $B$ and $E\setminus B$ is unbounded: if $|\nu|$ were bounded
+by $s$ on subsets of $B$ and by $s'$ on subsets of $E\setminus B$, it
+would be bounded by $s+s'$ on subsets of $E$. Call the unbounded one $E'$
+and the other one $C$; both $|\nu(B)|$ and $|\nu(E\setminus B)|$ are
+$\ge1$, so $|\nu(C)|\ge1$ in either case. So an unbounded $E$ contains a disjoint unbounded $E'$ and
 $C$ with $|\nu(C)|\ge1$. If $X$ were unbounded, repeating this would give
 disjoint $C_1,C_2,\dots$ with $|\nu(C_k)|\ge1$. But
 $\sum_k\nu(C_k)=\nu\bigl(\bigcup_kC_k\bigr)$ converges, so its terms tend
@@ -142,11 +150,17 @@ $\nu(B)\ge\alpha-b$, then, as $\nu(A\cup B)\le\alpha$,
 \[
   \nu(A\cap B)=\nu(A)+\nu(B)-\nu(A\cup B)\ge\alpha-a-b .
 \]
-By induction, $\nu(A_n\cap\dots\cap A_m)\ge\alpha-\sum_{k=n}^{m}2^{-k}
-\ge\alpha-2^{1-n}$ for $m\ge n$. Letting $m\to\infty$ (decreasing sets,
+We show by induction on $m\ge n$ that $\nu(A_n\cap\dots\cap A_m)\ge
+\alpha-\sum_{k=n}^{m}2^{-k}$. For $m=n$ this is the choice of $A_n$. If
+it holds for $m$, apply the display to $A=A_n\cap\dots\cap A_m$, with
+$a=\sum_{k=n}^m2^{-k}$, and $B=A_{m+1}$, with $b=2^{-(m+1)}$: it gives
+the bound for $m+1$. Since $\sum_{k=n}^m2^{-k}<\sum_{k\ge n}2^{-k}=
+2^{1-n}$, we get $\nu(A_n\cap\dots\cap A_m)\ge\alpha-2^{1-n}$ for every
+$m\ge n$. Letting $m\to\infty$ (decreasing sets,
 \cref{signed-rn:lem:basic}(i)), $B_n=\bigcap_{k\ge n}A_k$ satisfies
 $\nu(B_n)\ge\alpha-2^{1-n}$. The sets $B_n$ increase to
-$P=\bigcup_nB_n$, so $\nu(P)=\lim_n\nu(B_n)\ge\alpha$: $\nu(P)=\alpha$.
+$P=\bigcup_nB_n$, so $\nu(P)=\lim_n\nu(B_n)\ge\alpha$; as also
+$\nu(P)\le\alpha$ by definition of $\alpha$, $\nu(P)=\alpha$.
 
 \emph{$P$ is positive.} If $C\subset P$ had $\nu(C)<0$, then
 $\nu(P\setminus C)=\alpha-\nu(C)>\alpha$, contradicting the definition of
@@ -273,9 +287,12 @@ $\lambda(B)\ge\eps\mu(B)$ for every measurable $B\subset A$.
 For each $n$, let $(P_n,N_n)$ be a Hahn decomposition for the signed
 measure $\lambda-\frac1n\mu$, and let $N=\bigcap_nN_n$. Since
 $N\subset N_n$, $\lambda(N)\le\frac1n\mu(N)$ for every $n$, so
-$\lambda(N)=0$. If $\mu(P_n)=0$ for every $n$, then
-$\mu\bigl(\bigcup_nP_n\bigr)=0$, and $X=N\cup\bigcup_nP_n$ shows that
-$\lambda\perp\mu$ (with $S=\bigcup_nP_n$), which is excluded. So
+$\lambda(N)=0$, and then $\lambda(B)=0$ for every measurable $B\subset
+N$ by monotonicity. If $\mu(P_n)=0$ for every $n$, then
+$S=\bigcup_nP_n$ has $\mu(S)\le\sum_n\mu(P_n)=0$, so $\mu$ vanishes on
+the subsets of $S$, and $X\setminus S=\bigcap_n(X\setminus P_n)=
+\bigcap_nN_n=N$, on whose subsets $\lambda$ vanishes. This says
+$\lambda\perp\mu$, which is excluded. So
 $\mu(P_n)>0$ for some $n$, and $\eps=\frac1n$, $A=P_n$ work, since $P_n$
 is positive for $\lambda-\frac1n\mu$.
 \end{proof}
@@ -304,8 +321,10 @@ $g_n\in\mathcal G$ with $\int g_n\to c$, and replace $g_n$ by
 $\max(g_1,\dots,g_n)$, which is in $\mathcal G$ and has a larger integral.
 The $g_n$ increase to some $h$; by monotone convergence
 $\int_Ah=\lim\int_Ag_n\le\nu(A)$, so $h\in\mathcal G$, and $\int h=c$.
-Hence $h$ is integrable and $\lambda(A)=\nu(A)-\int_Ah\,d\mu$ is a finite
-measure.
+Hence $h$ is integrable, and $\lambda(A)=\nu(A)-\int_Ah\,d\mu$ is a
+finite measure: it is non-negative because $h\in\mathcal G$, and countably
+additive as the difference of two countably additive functions with finite
+values (for $A\mapsto\int_Ah\,d\mu$, \cref{integral:cor:mct}(v)).
 
 Suppose $\lambda$ and $\mu$ were not mutually singular. By
 \cref{signed-rn:lem:piece} there are $\eps>0$ and $A$ with $\mu(A)>0$ and
@@ -355,16 +374,25 @@ $\frac{d\nu}{d\mu}$.
 \end{corollary}
 
 \begin{proof}
-(i) Apply the theorem to $\nu^+\ll\mu$ and $\nu^-\ll\mu$, and take
-$h=h^{(+)}-h^{(-)}$, the difference of their densities. Uniqueness: if
-$\int_Ah=\int_Ah'$ for all $A$, take $A=\{h>h'\}$ and $A=\{h<h'\}$.
+(i) The finite measures $\nu^+$ and $\nu^-$ are absolutely continuous
+with respect to $\mu$, so the theorem gives integrable $h^{(\pm)}\ge0$
+with $\nu^\pm=h^{(\pm)}\mu$. Then $h=h^{(+)}-h^{(-)}\in\mathcal L^1(\mu)$
+and $\nu(A)=\nu^+(A)-\nu^-(A)=\int_Ah\,d\mu$. Uniqueness: let
+$h,h'\in\mathcal L^1(\mu)$ with $\int_Ah\,d\mu=\int_Ah'\,d\mu$ for all
+$A$. For $A=\{h>h'\}$, $\int_A(h-h')\,d\mu=0$ with $h-h'>0$ on $A$, so
+$\mu(A)=0$ (\cref{integral:prop:first}(iv)); likewise
+$\mu(\{h<h'\})=0$, so $h=h'$ $\mu$-a.e.
 
 (ii) Let $Y_n$ be disjoint with union $X$ and $\nu(Y_n)<\infty$. The
 finite measure $\nu_n(A)=\nu(A\cap Y_n)$ satisfies $\nu_n\ll\mu$, so
-$\nu_n=h_n\mu$ with $h_n$ finite-valued; since $\nu_n(X\setminus Y_n)=0$
-we may take $h_n=0$ outside $Y_n$. Then $h=\sum_nh_n$ is finite-valued and
-$\nu=\sum_n\nu_n=h\mu$ by \cref{integral:cor:mct}(iii). Uniqueness holds
-on each $Y_n$, where the densities are integrable.
+$\nu_n=h_n\mu$ with $h_n\ge0$ integrable. An integrable function is
+finite a.e.\ (\cref{integral:prop:first}(v)), and changing $h_n$ on a
+$\mu$-null set does not change $h_n\mu$, so we may take $h_n$
+finite-valued. Replacing $h_n$ by $h_n\ind_{Y_n}$ also changes nothing:
+$\int_A h_n\ind_{Y_n}\,d\mu=\nu_n(A\cap Y_n)=\nu(A\cap Y_n)=\nu_n(A)$. Then $h=\sum_nh_n$ is finite-valued and
+$\nu=\sum_n\nu_n=h\mu$ by \cref{integral:cor:mct}(iii); $h$ is
+finite-valued because at each point at most one $h_n$ is nonzero.
+Uniqueness is \cref{signed-rn:ex:unique}, as $\mu$ is $\sigma$-finite.
 \end{proof}
 
 \begin{example}[$\sigma$-finiteness of $\mu$ is needed]
