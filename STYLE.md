@@ -2,8 +2,8 @@
 
 Conventions shared by the book, its solutions volume and the reading
 guides. All environments and macros are defined in `tex/style.tex`; the
-visual language is the one of the companion book *Advanced Calculus for
-Machine Learning*. Documents use only the environments listed here.
+visual language is the one of the companion books *Advanced Calculus for
+Machine Learning* and *Distribution Theory*. Documents use only the environments listed here.
 
 ## Structure of a chapter of the book
 
@@ -43,9 +43,13 @@ A chapter that is not written yet contains only its title, subtitle, a
 
 One chapter per chapter of the textbook, with the textbook's number, and
 four sections: *Where it is in the book* (a table), *What the author does
-differently*, *Points to watch* (`pitfall` boxes), *Exercises* (each
-restated in our own words in a `ckexercise` box, followed by a complete
-solution). References to the book use `\bookref{label}` and
+differently*, *Points to watch* (`pitfall` boxes), *Exercises*. Each
+exercise is restated in our own words. In the guide to Capiński & Kopp
+every exercise is in a `ckexercise` box followed by a complete solution; in
+the guides to Axler and Tao about a third of the exercises, the most
+instructive, are in `axexercise` or `taoexercise` boxes with a complete
+solution, and every other one gets a one-line hint (`\axhint`,
+`\taohint`). References to the book use `\bookref{label}` and
 `\bookch{label}`.
 
 ## Environments
@@ -86,6 +90,11 @@ A\rvert$ for outer measure). The guides point out such differences.
 
 - Explain before formalizing: motivation, then definition, then result
   and proof, then a worked example with numbers.
+- Clarity before elegance, in the book and its solutions: every step of a
+  proof or computation is written out, including the ones a specialist
+  would skip; a reader should never have to guess a detail. When a short,
+  elegant argument and a longer, explicit one are both available, use the
+  explicit one (the short one may follow, as a remark).
 - A definition only defines. When a definition relies on a fact (a
   quantity does not depend on a choice, a supremum is finite), the fact is
   stated and proved first, separately.
@@ -99,6 +108,7 @@ A\rvert$ for outer measure). The guides point out such differences.
 - Data of figures that are read quantitatively are computed by a script in
   `tools/`, not sketched by hand.
 - In a titled list, the first item starts on the line after the title.
-- Exercises of the textbooks are restated in our own words and referred to
-  by number; no text of the textbooks is copied.
+- Nothing is copied from the textbooks: statements, proofs and exercises
+  are written in our own words, exercises are referred to by number, and a
+  textbook is cited where it is followed.
 - LaTeX sources are wrapped at 80 columns.
