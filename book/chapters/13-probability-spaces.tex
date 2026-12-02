@@ -18,7 +18,9 @@ and Kolmogorov's zero--one law, which says that an event depending only
 on the far tail of an independent sequence has probability $0$ or $1$.
 Finally we build, on $[0,1]$ with Lebesgue measure, an infinite sequence
 of independent random variables with any prescribed laws, starting from
-the binary digits of a uniform random number.
+the binary digits of a uniform random number, and prove Kolmogorov's
+extension theorem, which builds random sequences from the laws of their
+finite stretches.
 
 You will learn:
 \begin{itemize}
@@ -28,7 +30,8 @@ You will learn:
         and the $\pi$-system criterion;
   \item the two Borel--Cantelli lemmas;
   \item Kolmogorov's zero--one law;
-  \item the construction of independent sequences with given laws.
+  \item the construction of independent sequences with given laws, and
+        Kolmogorov's extension theorem.
 \end{itemize}
 \prerequisites{\cref{ch:measure-spaces} ($\pi$-$\lambda$ theorem,
 distribution functions), \cref{ch:measurable-functions} (random variables,
@@ -483,15 +486,123 @@ where $U_i\in\{0,1\}$). By inverse transform sampling
 and the $X_i$ are independent as functions of independent variables.
 \end{proof}
 
-The law of the sequence $(X_1,X_2,\dots)$, a probability measure on the
-space $\R^\N$ of sequences, is the \emph{infinite product}
-$\bigotimes_i\mu_i$. More generally, Kolmogorov's extension theorem
-builds a probability measure on $\R^\N$ from any \emph{consistent} family
-of finite-dimensional laws, independent or not (Markov chains, Gaussian
-processes). Its proof uses the extension theorem of
-\cref{measure-spaces:thm:extension} together with the regularity of
-probability measures on $\R^n$; we do not need it here, and refer to
-Tao, Theorem~2.4.3.
+The construction gives independent sequences; it does not say how to
+build a sequence whose variables are dependent in a prescribed way, as
+for a Markov chain or a Gaussian process, where what is given is the law
+of every finite stretch $(X_1,\dots,X_n)$. Kolmogorov's extension
+theorem handles this general case. The space of all sequences is
+$\R^\N$, with the coordinate maps $\pi_i(x)=x_i$, the projections
+$\pi_{[n]}(x)=(x_1,\dots,x_n)\in\R^n$, and the $\sigma$-algebra
+$\mathcal B^\N=\sigma(\pi_i:i\ge1)$. A \emph{cylinder} is a set
+$\pi_{[n]}^{-1}(B)$ with $B\in\mathcal B(\R^n)$: a condition on finitely
+many coordinates.
+
+\begin{lemma}[Regularity of probability measures on $\R^n$]
+\label{probability-spaces:lem:regular}
+Let $\nu$ be a probability measure on $\mathcal B(\R^n)$. For every
+$B\in\mathcal B(\R^n)$ and $\eps>0$ there is a compact $K\subset B$ with
+$\nu(B\setminus K)<\eps$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal G$ be the set of Borel $B$ such that for every $\eps>0$
+there are a closed $F$ and an open $U$ with $F\subset B\subset U$ and
+$\nu(U\setminus F)<\eps$.
+\begin{itemize}
+  \item \emph{Closed sets are in $\mathcal G$.} For closed $F$, the open
+        sets $U_k=\{x:\operatorname{dist}(x,F)<\frac1k\}$ decrease to $F$,
+        so $\nu(U_k\setminus F)\to0$ (continuity from above, $\nu$ finite).
+  \item \emph{Complements.} If $F\subset B\subset U$, then
+        $U^c\subset B^c\subset F^c$, with $U^c$ closed, $F^c$ open and the
+        same difference $F^c\setminus U^c=U\setminus F$.
+  \item \emph{Countable unions.} Let $B=\bigcup_kB_k$ with $F_k\subset
+        B_k\subset U_k$ and $\nu(U_k\setminus F_k)<\eps2^{-k}$. Then
+        $U=\bigcup_kU_k$ is open, and since
+        $\bigcup_{k\le N}F_k\uparrow\bigcup_kF_k$, the closed set
+        $F=\bigcup_{k\le N}F_k$ satisfies
+        $\nu\bigl(\bigcup_kF_k\setminus F\bigr)<\eps$ for $N$ large. Then
+        $F\subset B\subset U$ and
+        $\nu(U\setminus F)\le\sum_k\nu(U_k\setminus F_k)+\eps<2\eps$.
+\end{itemize}
+So $\mathcal G$ is a $\sigma$-algebra containing the closed sets, hence
+the open sets, hence $\mathcal G=\mathcal B(\R^n)$. Given $B$ and $\eps$,
+take closed $F\subset B$ with $\nu(B\setminus F)<\frac\eps2$; the compact
+sets $F\cap[-r,r]^n$ increase to $F$ as $r\to\infty$, so one of them,
+$K$, has $\nu(F\setminus K)<\frac\eps2$.
+\end{proof}
+
+\begin{theorem}[Kolmogorov's extension theorem]
+\label{probability-spaces:thm:kolmogorov}
+For each $n\ge1$ let $\mu_n$ be a probability measure on
+$\mathcal B(\R^n)$, and suppose the family is \emph{consistent}:
+$\mu_{n+1}(B\times\R)=\mu_n(B)$ for every $n$ and
+$B\in\mathcal B(\R^n)$. There is a unique probability measure $\mu$ on
+$(\R^\N,\mathcal B^\N)$ with $\mu\bigl(\pi_{[n]}^{-1}(B)\bigr)=\mu_n(B)$
+for all $n$ and $B\in\mathcal B(\R^n)$.
+\end{theorem}
+
+\begin{proof}
+\emph{The cylinder algebra.} A cylinder can be described with any larger
+number of coordinates: $\pi_{[n]}^{-1}(B)=\pi_{[m]}^{-1}(B\times\R^{m-n})$
+for $m\ge n$. So two cylinders can be written with the same $m$, and the
+cylinders form an algebra $\mathcal C_0$ (complements and finite unions are
+taken inside $\R^m$). Define $\mu_0(\pi_{[n]}^{-1}(B))=\mu_n(B)$. This
+does not depend on the description, because consistency gives
+$\mu_m(B\times\R^{m-n})=\mu_n(B)$ by induction, and $\mu_0$ is finitely
+additive (write the sets with the same $m$ and use additivity of
+$\mu_m$).
+
+\emph{Continuity at $\varnothing$.} Let $C_1\supset C_2\supset\cdots$ be
+cylinders with $\mu_0(C_k)\ge\eps>0$ for all $k$; we show that
+$\bigcap_kC_k\ne\varnothing$. Write $C_k=\pi_{[n_k]}^{-1}(B_k)$; by
+increasing the $n_k$, we may assume $n_1<n_2<\cdots$. By
+\cref{probability-spaces:lem:regular}, choose compact $K_k\subset B_k$ with
+$\mu_{n_k}(B_k\setminus K_k)<\eps2^{-k-1}$, and let
+$D_k=\bigcap_{j\le k}\pi_{[n_j]}^{-1}(K_j)\subset C_k$. Since
+$C_k\subset C_j$ for $j\le k$,
+\[
+  \mu_0(C_k\setminus D_k)\le\sum_{j\le k}
+  \mu_0\bigl(C_j\setminus\pi_{[n_j]}^{-1}(K_j)\bigr)
+  =\sum_{j\le k}\mu_{n_j}(B_j\setminus K_j)<\frac\eps2 ,
+\]
+so $\mu_0(D_k)>\frac\eps2$ and $D_k$ is not empty. Choose
+$x^{(k)}\in D_k$. For each $j$ and every $k\ge j$, the first $n_j$
+coordinates of $x^{(k)}$ lie in the compact set $K_j$; in particular each
+coordinate sequence $(x^{(k)}_i)_k$ is bounded. By a diagonal argument
+(extract a subsequence along which the first coordinate converges, from
+it one along which the second converges, and so on, and take the
+diagonal), there is a subsequence along which $x^{(k)}_i\to x_i$ for every
+$i$. For each $j$, the points $(x^{(k)}_1,\dots,x^{(k)}_{n_j})\in K_j$
+converge to $(x_1,\dots,x_{n_j})$, which lies in $K_j$ since $K_j$ is
+closed. So $x\in D_j\subset C_j$ for every $j$.
+
+\emph{Premeasure.} Let $C\in\mathcal C_0$ be a disjoint union of
+$C_1,C_2,\ldots\in\mathcal C_0$. The cylinders
+$C\setminus(C_1\cup\dots\cup C_k)$ decrease to $\varnothing$, so by the
+previous step their measures, $\mu_0(C)-\sum_{i\le k}\mu_0(C_i)$, tend to
+$0$: $\mu_0$ is a premeasure.
+
+\emph{Extension and uniqueness.} The cylinders generate $\mathcal B^\N$
+(each $\pi_i$ is measurable for $\sigma(\mathcal C_0)$, and every cylinder
+is in $\mathcal B^\N$). By Carath\'eodory's extension theorem
+(\cref{measure-spaces:thm:extension}), $\mu_0$ extends to a measure $\mu$
+on $\mathcal B^\N$, a probability since $\mu(\R^\N)=\mu_1(\R)=1$. Two such
+measures agree on the $\pi$-system $\mathcal C_0$ and are finite, so they
+are equal (\cref{measure-spaces:thm:uniqueness}).
+\end{proof}
+
+Under $\mu$, the coordinates $X_i=\pi_i$ are random variables on
+$(\R^\N,\mathcal B^\N,\mu)$, and the law of $(X_1,\dots,X_n)$ is $\mu_n$:
+any consistent family of finite-dimensional laws is realized by a random
+sequence. With $\mu_n=\nu_1\otimes\dots\otimes\nu_n$ for given laws
+$\nu_i$, the family is consistent, and $\mu$ is the \emph{infinite product}
+$\bigotimes_i\nu_i$, under which the coordinates are independent with
+laws $\nu_i$ (\cref{probability-spaces:exr:product}). This is a second
+proof of \cref{probability-spaces:thm:construction}, and the measure $\mu$
+is also the law of the sequence built there. The compactness in the proof
+is essential: Kolmogorov's theorem holds for $\R$ (or any space whose
+probability measures are inner regular by compact sets), not for
+arbitrary measurable spaces.
 
 \begin{mlthread}[One seed, many random variables]
 A program draws ``independent'' samples from one seeded pseudo-random
@@ -517,9 +628,11 @@ and decimal digits as an i.i.d.\ family (12.36). Kolmogorov's zero--one
 law is not treated.
 
 \textbf{Tao.} Section~2.3 gives the probability vocabulary and
-Section~2.4 proves the Kolmogorov extension theorem (Theorem~2.4.3) and
-the existence of infinite products of probability measures
-(Theorem~2.4.4). Independence and the zero--one law are not treated.
+Section~2.4 proves the Kolmogorov extension theorem (Theorem~2.4.3), for
+arbitrary index sets and inner regular measures, with the same strategy
+as ours (Hahn--Kolmogorov extension plus compactness), and the existence
+of infinite products of probability measures (Theorem~2.4.4).
+Independence and the zero--one law are not treated.
 
 \textbf{Capi\'nski \& Kopp.} Section~2.6 introduces events, conditional
 probability and independence of events and $\sigma$-fields
@@ -546,6 +659,8 @@ Borel--Cantelli lemmas (Theorems~8.14 and 8.16).
         $0$ or $1$, and tail random variables are a.s.\ constant.
   \item Binary digits of a uniform variable are independent fair coins;
         splitting them gives independent sequences with any laws.
+  \item Kolmogorov: a consistent family of laws on the $\R^n$ comes from a
+        unique probability measure on $\R^\N$.
 \end{itemize}
 \end{chaptersummary}
 
@@ -588,6 +703,15 @@ $L$.}
 Let $X_1,X_2,\ldots$ be random variables and $S_n=X_1+\dots+X_n$. Show
 that $\{\sum_nX_n\text{ converges}\}$ and $\{\limsup_nS_n/n\le c\}$ are
 tail events, and that $\{\sup_nS_n>0\}$ need not be.
+\end{exercise}
+
+\begin{exercise}[Infinite products]
+\label{probability-spaces:exr:product}
+Let $\nu_1,\nu_2,\ldots$ be probability measures on $\mathcal B(\R)$ and
+$\mu_n=\nu_1\otimes\dots\otimes\nu_n$. Show that the family $(\mu_n)$ is
+consistent, and that under the measure $\mu$ of
+\cref{probability-spaces:thm:kolmogorov} the coordinates $\pi_i$ are
+independent with laws $\nu_i$.
 \end{exercise}
 
 \begin{exercise}[Records]

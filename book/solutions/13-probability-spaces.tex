@@ -88,6 +88,26 @@ but $\{\sup_nS_n>0\}=\{X_1=1\}$ has probability $\frac12$, so it is
 neither $\varnothing$ nor $\Omega$ up to null sets.
 
 % ---------------------------------------------------------------------
+\solution{probability-spaces:exr:product}
+\emph{Consistency.} The $(n+1)$-fold product is built by iteration as
+$\mu_{n+1}=\mu_n\otimes\nu_{n+1}$. So for $B\in\mathcal B(\R^n)$,
+$\mu_{n+1}(B\times\R)=\mu_n(B)\,\nu_{n+1}(\R)=\mu_n(B)$, by the value of a
+product measure on rectangles
+(Theorem~\ref*{book-products:thm:product}).
+
+\emph{Independence.} For Borel $B_1,\dots,B_n\subset\R$,
+\[
+  \mu(\pi_1\in B_1,\dots,\pi_n\in B_n)
+  =\mu_n(B_1\times\dots\times B_n)=\prod_{i=1}^{n}\nu_i(B_i).
+\]
+Taking all but one $B_j$ equal to $\R$ gives $\mu(\pi_i\in B_i)=
+\nu_i(B_i)$: $\pi_i$ has law $\nu_i$. So the displayed formula reads
+$\mu(\pi_1\in B_1,\dots,\pi_n\in B_n)=\prod_i\mu(\pi_i\in B_i)$, and a
+finite sub-family of indices is handled by choosing $n$ larger than all
+of them and $B_j=\R$ for the other indices. Hence the coordinates are
+independent.
+
+% ---------------------------------------------------------------------
 \solution{probability-spaces:exr:records}
 \emph{Infinitely many records.} The events $R_n$ are independent with
 $\sum_n\Prob(R_n)=\sum_n\frac1n=\infty$, so by the second Borel--Cantelli
