@@ -1,0 +1,367 @@
+% Reading guide, Axler, Chapter 5
+\chapter{Product measures}
+\label{ax:ch5}
+
+\section{Where it is in the book}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}
+    >{\raggedright\arraybackslash}p{0.44\textwidth}
+    >{\raggedright\arraybackslash}X@{}}
+\toprule
+Axler & The book \\
+\midrule
+5A Product $\sigma$-algebra, cross sections of sets and functions
+  (5.1--5.9) &
+  Definition~\bookref{products:def:product},
+  Lemma~\bookref{products:lem:sections} \\
+5A Algebras, monotone class theorem (5.10--5.17) &
+  Definition~\bookref{measure-spaces:def:algebra},
+  Theorem~\bookref{measure-spaces:thm:pi-lambda} (the $\pi$-$\lambda$
+  theorem replaces it) \\
+5A $\sigma$-finite measures, product measure (5.18--5.27) &
+  Theorem~\bookref{products:thm:product} \\
+5B Tonelli (5.28), the counterexample without $\sigma$-finiteness (5.30),
+  double sums (5.31), Fubini (5.32) &
+  Theorems~\bookref{products:thm:tonelli}, \bookref{products:thm:fubini},
+  Examples~\bookref{products:ex:no-integrability},
+  \bookref{products:ex:no-sigma}; Exercise~\bookref{products:exr:series} \\
+5B Area under the graph (5.34--5.35) &
+  Theorem~\bookref{products:thm:area} \\
+5C Borel sets of $\R^n$ as products (5.36--5.39), Lebesgue measure
+  $\lambda_n$ (5.40), dilations (5.41) &
+  Proposition~\bookref{products:prop:borel},
+  Proposition~\bookref{products:prop:lebesgue},
+  Corollary~\bookref{products:cor:lebesgue} \\
+5C Volume of the unit ball (5.44), mixed partial derivatives (5.48) &
+  Exercise~\bookref{products:exr:ball} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What Axler does differently}
+
+\paragraph{Monotone classes and iterated integrals.} Axler uses the
+monotone class theorem for algebras (5.17), as Capi\'nski \& Kopp do,
+where the book uses Dynkin's $\pi$-$\lambda$ theorem. He \emph{defines}
+the product measure by the iterated integral
+$(\mu\times\nu)(E)=\int_X\int_Y\chi_E\,d\nu\,d\mu$ for $\sigma$-finite
+$\mu,\nu$ (5.25), and proves that it is a measure (5.27). The book shows
+that the two iterated integrals agree and defines the product measure as
+their common value (Theorem~\bookref{products:thm:product}). Uniqueness of
+the product measure is Exercise~5A.10.
+
+\paragraph{Lebesgue measure on $\R^n$ by induction.} Axler defines
+$\lambda_n=\lambda_{n-1}\times\lambda_1$ on the Borel sets $\mathcal B_n$
+(5.40) and never completes it, so his $\lambda_n$ is defined on Borel sets
+only. Exercise~5C.6 shows that the product of the Lebesgue
+$\sigma$-algebras is not complete either. The book constructs Lebesgue
+measure on $\R^d$ directly, on the Lebesgue measurable sets, and then
+identifies it with the completed product
+(Proposition~\bookref{products:prop:lebesgue},
+Corollary~\bookref{products:cor:lebesgue}).
+
+\paragraph{Applications.} The volume of the unit ball (5.44) comes from
+the dilation formula (5.41) and Tonelli. Equality of mixed partial
+derivatives under continuity (5.48) is proved by integrating
+$D_1(D_2f)-D_2(D_1f)$ over small squares with Fubini, an elegant use of
+the theory that the book does not include.
+
+\section{Points to watch}
+
+\begin{pitfall}[Notation for cross sections]
+For $E\subset X\times Y$, Axler writes $[E]_a=\{y:(a,y)\in E\}$ (fix the
+first coordinate) and $[E]^b=\{x:(x,b)\in E\}$ (fix the second), and
+similarly $[f]_a$, $[f]^b$ for functions. Some exercises (5A.3, 5C.2) use
+both.
+\end{pitfall}
+
+\begin{pitfall}[$\sigma$-finiteness]
+The product measure is only defined for $\sigma$-finite measures, and
+Tonelli's theorem fails without that hypothesis: in Example~5.30, Lebesgue
+measure times counting measure on $[0,1]$ gives the diagonal the two
+iterated values $1$ and $0$.
+\end{pitfall}
+
+\section{Exercises}
+
+\subsection*{Section 5A}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{5A.1}{Measurable rectangles}
+If $A\ne\varnothing$, $B\ne\varnothing$ and $A\times B\in\mathcal S\otimes
+\mathcal T$, show that $A\in\mathcal S$ and $B\in\mathcal T$.
+\end{axexercise}
+\solutionhead
+Pick $b\in B$. Cross sections of measurable sets are measurable (5.6), and
+$[A\times B]^b=\{x:(x,b)\in A\times B\}=A$. So $A\in\mathcal S$; likewise
+$B=[A\times B]_a\in\mathcal T$ for any $a\in A$. (Non-emptiness matters:
+$\varnothing\times B=\varnothing$ for every $B$.)
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{5A.2}{The diagonal map}
+If $E\in\mathcal S\otimes\mathcal S$, show that $\{x:(x,x)\in E\}\in
+\mathcal S$.
+\end{axexercise}
+\solutionhead
+Let $\varphi(x)=(x,x)$. The family of $E\subset X\times X$ with
+$\varphi^{-1}(E)\in\mathcal S$ is a $\sigma$-algebra (inverse images
+commute with complements and unions), and it contains every measurable
+rectangle, since $\varphi^{-1}(A\times B)=A\cap B$. So it contains
+$\mathcal S\otimes\mathcal S$, and $\{x:(x,x)\in E\}=\varphi^{-1}(E)$.
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{5A.3}{Measurable sections do not suffice}
+Find $E\subset\R\times\R$ whose cross sections $[E]_a$ and $[E]^a$ are
+Borel for every $a$, but $E\notin\mathcal B\otimes\mathcal B$.
+\end{axexercise}
+\solutionhead
+Let $D\subset\R$ be a non-Borel set (2.67) and $E=\{(x,x):x\in D\}$. Every
+cross section is $\{a\}$ or $\varnothing$, hence Borel. If $E$ were in
+$\mathcal B\otimes\mathcal B$, Exercise~5A.2 would make
+$\{x:(x,x)\in E\}=D$ Borel.
+
+\axhint{5A.4}{$h(x,y)=f(x)g(y)$ is $\mathcal S\otimes\mathcal
+T$-measurable.}{$(x,y)\mapsto f(x)$ is measurable since $\{(x,y):f(x)\in
+B\}=f^{-1}(B)\times Y$; products of measurable functions are
+measurable.}
+
+\axhint{5A.5}{Finite unions of intervals are closed under
+complements.}{order the endpoints of the finitely many intervals; the
+complement consists of the gaps between them.}
+
+\axhint{5A.6}{Countable unions of intervals are not closed under
+complements.}{$\R\setminus C$ ($C$ the Cantor set) is a countable union of
+intervals, but $C$ is uncountable and contains no non-trivial interval, so
+it is not.}
+
+\axhint{5A.7}{A non-empty family is an algebra if and only if it is closed
+under finite intersections and complements.}{$A\cup B=X\setminus
+\bigl((X\setminus A)\cap(X\setminus B)\bigr)$, and $X=A\cup(X\setminus
+A)$.}
+
+\axhint{5A.8}{Three forms of $\sigma$-finiteness.}{from any cover by sets of
+finite measure, take finite unions (increasing) or successive differences
+(disjoint).}
+
+\axhint{5A.9}{Products of $\sigma$-finite measures are
+$\sigma$-finite.}{$X_k\times Y_k$ increase to $X\times Y$ and have measure
+$\mu(X_k)\nu(Y_k)<\infty$.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{5A.10}{Uniqueness of the product measure}
+For $\sigma$-finite $\mu,\nu$, show that a measure $\omega$ on
+$\mathcal S\otimes\mathcal T$ with $\omega(A\times B)=\mu(A)\nu(B)$ for all
+measurable rectangles is $\mu\times\nu$.
+\end{axexercise}
+\solutionhead
+First let $\mu,\nu$ be finite. By additivity $\omega$ and $\mu\times\nu$
+agree on finite disjoint unions of rectangles, which form an algebra
+(5.13) generating $\mathcal S\otimes\mathcal T$. The family $\mathcal M$
+of sets on which they agree is a monotone class: increasing unions by
+continuity from below, and decreasing intersections by continuity from
+above, which applies since both measures are finite
+($\omega(X\times Y)=\mu(X)\nu(Y)$). By the monotone class theorem (5.17),
+$\mathcal M\supset\mathcal S\otimes\mathcal T$.
+
+In general, take $X_k\uparrow X$ and $Y_k\uparrow Y$ of finite measure.
+The measures $E\mapsto\omega(E\cap(X_k\times Y_k))$ and
+$E\mapsto(\mu\times\nu)(E\cap(X_k\times Y_k))$ are finite and agree on
+rectangles, since $(A\times B)\cap(X_k\times Y_k)=(A\cap X_k)\times(B\cap
+Y_k)$. Repeating the argument above, they are equal. Letting $k\to\infty$
+(continuity from below) gives $\omega(E)=(\mu\times\nu)(E)$. (With the
+book's tools: rectangles form a $\pi$-system, and
+Theorem~\bookref{measure-spaces:thm:uniqueness} applies directly.)
+
+\subsection*{Section 5B}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{5B.1}{Two iterated integrals of one function}
+(a) Show that the two iterated integrals of $\frac{x^2-y^2}{(x^2+y^2)^2}$
+over $[0,1]^2$ are $\frac\pi4$ and $-\frac\pi4$. (b) Why does this
+contradict neither Tonelli nor Fubini?
+\end{axexercise}
+\solutionhead
+(a) Since $\frac\partial{\partial y}\frac y{x^2+y^2}=\frac{x^2-y^2}
+{(x^2+y^2)^2}$, for fixed $x>0$
+\[
+  \int_0^1\frac{x^2-y^2}{(x^2+y^2)^2}\,dy=\frac1{1+x^2},\qquad
+  \int_0^1\frac{dx}{1+x^2}=\frac\pi4 .
+\]
+The function changes sign when $x$ and $y$ are exchanged, so the other
+order gives $-\frac\pi4$.
+
+(b) Tonelli needs a non-negative function, and this one changes sign.
+Fubini needs $\int|f|\,d\lambda_2<\infty$, which fails: by Tonelli applied
+to $f^+$, which is $f$ on $\{y<x\}$,
+\[
+  \int f^+\,d\lambda_2=\int_0^1\int_0^x\frac{x^2-y^2}{(x^2+y^2)^2}\,dy\,dx
+  =\int_0^1\frac x{2x^2}\,dx=\infty .
+\]
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{5B.2}{Double series}
+(a) Find real $x_{m,n}$ with $\sum_m\sum_nx_{m,n}=0$ and
+$\sum_n\sum_mx_{m,n}=\infty$. (b) Why does this contradict neither
+Tonelli nor Fubini?
+\end{axexercise}
+\solutionhead
+(a) Let $x_{m,m}=m$, $x_{m,m+1}=-m$, and $x_{m,n}=0$ otherwise. Each row
+sums to $m-m=0$, so the first double sum is $0$. Column $1$ sums to
+$x_{1,1}=1$, and column $n\ge2$ to $x_{n,n}+x_{n-1,n}=n-(n-1)=1$, so the
+second double sum is $\sum_n1=\infty$.
+
+(b) This is Tonelli and Fubini for counting measure on $\Z^+\times\Z^+$
+(5.31). The terms are not all non-negative, and $\sum_{m,n}|x_{m,n}|=
+\infty$, so neither theorem applies.
+
+\axhint{5B.3}{$U_f\in\mathcal S\otimes\mathcal B$ if and only if $f\ge0$ is
+measurable.}{if $f$ is measurable, $U_f=\bigcup_{r\in\Q^+}\{f>r\}\times
+(0,r)$. Conversely, the cross section of $U_f$ at height $t>0$ is
+$\{f>t\}$ (5.6).}
+
+\axhint{5B.4}{The graph of a measurable $f\colon X\to\R$ is in
+$\mathcal S\otimes\mathcal B$.}{it is the zero set of $(x,y)\mapsto
+f(x)-y$, which is measurable (Exercise~5A.4's argument).}
+
+\subsection*{Section 5C}
+
+\axhint{5C.1}{Openness in $\R^n$ with Euclidean balls.}{a cube of
+half-side $r$ contains the ball of radius $r$ and lies in the ball of
+radius $r\sqrt n$.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{5C.2}{Open sections, non-Borel set}
+Find $E\subset\R^2$ whose cross sections are all open but
+$E\notin\mathcal B_2$.
+\end{axexercise}
+\solutionhead
+Let $D$ be a non-Borel subset of $\R$ and $E=\R^2\setminus\{(x,x):x\in
+D\}$. Each cross section is $\R$ or $\R$ minus one point, hence open. If
+$E$ were Borel, so would be its complement $\{(x,x):x\in D\}$; since
+$\mathcal B_2=\mathcal B\otimes\mathcal B$ (5.39), Exercise~5A.2 would
+make $D$ Borel.
+
+\axhint{5C.3}{$\mathcal S\otimes\mathcal T\otimes\mathcal U=(\mathcal
+S\otimes\mathcal T)\otimes\mathcal U=\mathcal S\otimes(\mathcal
+T\otimes\mathcal U)$.}{both sides contain the boxes $A\times B\times C$. For
+the other inclusion, for fixed $C\in\mathcal U$ the sets $D\in\mathcal
+S\otimes\mathcal T$ with $D\times C\in\mathcal S\otimes\mathcal
+T\otimes\mathcal U$ form a $\sigma$-algebra containing the rectangles.}
+
+\axhint{5C.4}{$\lambda_n$ is translation invariant.}{$a+E$ is Borel (the
+translation is a homeomorphism); then induction on $n$ with the definition
+$\lambda_n=\lambda_{n-1}\times\lambda_1$, Tonelli and
+Exercise~3A.15(a).}
+
+\axhint{5C.5}{$\int f(tx)\,d\lambda_n(x)=|t|^{-n}\int f\,d\lambda_n$.}{for
+indicators this is 5.41 (and the invariance of $\lambda_n$ under $x\mapsto
+-x$ when $t<0$); then simple functions and monotone convergence, as in
+Exercise~3A.15.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{5C.6}{The product of complete measures is not
+complete}
+With $\mathcal L$ the Lebesgue $\sigma$-algebra of $\R$, find $E\subset
+F\subset\R^2$ with $F\in\mathcal L\otimes\mathcal L$,
+$(\lambda\times\lambda)(F)=0$, and $E\notin\mathcal L\otimes\mathcal L$.
+\end{axexercise}
+\solutionhead
+Let $F=\{0\}\times\R$, a measurable rectangle of measure
+$\lambda(\{0\})\lambda(\R)=0\cdot\infty=0$. Let $D\subset\R$ be a set that
+is not Lebesgue measurable and $E=\{0\}\times D\subset F$. The cross section
+$[E]_0=D$ is not in $\mathcal L$, so $E\notin\mathcal L\otimes\mathcal L$
+by 5.6. (Lebesgue measure on $\R^2$ is the \emph{completion} of
+$\lambda\times\lambda$: Corollary~\bookref{products:cor:lebesgue} of the
+book.)
+
+\axhint{5C.7}{The family $\mathcal E_m$ in the proof of 5.41 is a monotone
+class.}{increasing unions by continuity from below; decreasing intersections
+by continuity from above, which applies because the sets involved lie in a
+bounded box and have finite measure.}
+
+\axhint{5C.8}{The open unit ball is open.}{if $|x|<1$, the ball of radius
+$1-|x|$ around $x$ is inside it (triangle inequality).}
+
+\axhint{5C.9}{$G_1\times G_2$ is open if and only if $G_1$ and $G_2$
+are.}{one direction is 5.36; for the other, $G_1$ is the inverse image of
+$G_1\times G_2$ under the continuous map $x\mapsto(x,b)$, $b\in G_2$.}
+
+\axhint{5C.10}{$F_1\times F_2$ is closed if and only if $F_1$ and $F_2$
+are.}{use sequences: a limit of $(x_k,y_k)\in F_1\times F_2$ has the limits
+of the coordinates as coordinates; for the converse fix $b\in F_2$ as in
+Exercise~5C.9.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{5C.11}{Projections}
+Let $A$ be the projection of $E\subset\R^m\times\R^n$ on $\R^m$. (a) If $E$
+is open, $A$ is open. (b) If $E$ is closed, must $A$ be closed?
+\end{axexercise}
+\solutionhead
+(a) If $x\in A$, pick $y$ with $(x,y)\in E$ and $r>0$ with the ball of
+radius $r$ around $(x,y)$ in $E$. For $|x'-x|<r$, $(x',y)$ is in that ball,
+so $x'\in A$.
+
+(b) No. $E=\{(x,y)\in\R^2:xy=1\}$ is closed (the zero set of a continuous
+function), but its projection is $\R\setminus\{0\}$. (Projections of closed
+sets are closed when the second factor is compact.)
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{5C.12}{Volumes of unit balls}
+(a) Show that $\lambda_n(B_n)\to0$. (b) Which $n$ maximises
+$\lambda_n(B_n)$?
+\end{axexercise}
+\solutionhead
+From 5.44, $\lambda_n(B_n)=\frac{\pi^k}{k!}$ for $n=2k$, and
+$\lambda_n(B_n)=\frac{2^{k+1}\pi^k}{1\cdot3\cdots(2k+1)}$ for $n=2k+1$.
+In both cases $\lambda_{n+2}(B_{n+2})=\frac{2\pi}{n+2}\lambda_n(B_n)$
+(check: $\frac{\pi^{k+1}/(k+1)!}{\pi^k/k!}=\frac\pi{k+1}=\frac{2\pi}{2k+2}$,
+and similarly for odd $n$).
+
+(a) For $n\ge7$ the ratio $\frac{2\pi}{n+2}$ is less than $\frac{2\pi}9<1$
+and tends to $0$, so $\lambda_n(B_n)\to0$.
+
+(b) The ratio $\frac{2\pi}{n+2}$ exceeds $1$ exactly when $n<2\pi-2$, that
+is $n\le4$. So along odd $n$ the volumes increase from $n=1$ to $n=5$ and
+then decrease, and along even $n$ they increase up to $n=6$ and then
+decrease:
+\[
+  \begin{array}{c|ccccccc}
+  n&1&2&3&4&5&6&7\\\hline
+  \lambda_n(B_n)&2&\pi&\frac43\pi&\frac{\pi^2}2&\frac{8\pi^2}{15}&
+  \frac{\pi^3}6&\frac{16\pi^3}{105}\\[2pt]
+  \approx&2&3.14&4.19&4.93&5.26&5.17&4.72
+  \end{array}
+\]
+Comparing the two candidates, $\frac{8\pi^2}{15}>\frac{\pi^3}6$ (that is,
+$48>15\pi$), so the maximum is at $n=5$.
+
+\axhint{5C.13}{$\lambda_n(B_n)=\frac{\pi^{n/2}}{\Gamma(\frac n2+1)}$.}{for
+even $n$, $\Gamma(\frac n2+1)=(\frac n2)!$; for odd $n=2k+1$,
+$\Gamma(k+\frac32)=\frac{1\cdot3\cdots(2k+1)}{2^{k+1}}\sqrt\pi$, using
+$\Gamma(\frac12)=\sqrt\pi$ and $\Gamma(s+1)=s\Gamma(s)$.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{5C.14}{Unequal mixed partial derivatives}
+For $f(x,y)=\frac{xy(x^2-y^2)}{x^2+y^2}$, $f(0,0)=0$: (a) $D_1(D_2f)$ and
+$D_2(D_1f)$ exist everywhere; (b) they differ at $(0,0)$; (c) why is 5.48
+not contradicted?
+\end{axexercise}
+\solutionhead
+(a) Away from the origin $f$ is a rational function with non-vanishing
+denominator, so all partial derivatives of all orders exist there. On the
+axes: $f(h,0)=f(0,h)=0$, so $D_1f(0,0)=D_2f(0,0)=0$; and for $y\ne0$,
+\[
+  D_1f(0,y)=\lim_{h\to0}\frac{f(h,y)}h=\lim_{h\to0}\frac{y(h^2-y^2)}
+  {h^2+y^2}=-y,
+\]
+so $D_1f(0,y)=-y$ for all $y$. Symmetrically, $D_2f(x,0)=x$ for all $x$.
+Hence $D_2(D_1f)(0,y)=-1$ and $D_1(D_2f)(x,0)=1$ for all $x,y$; at every
+other point both mixed partials exist because $f$ is smooth near it.
+
+(b) $D_1(D_2f)(0,0)=1\ne-1=D_2(D_1f)(0,0)$.
+
+(c) 5.48 assumes that the mixed partial derivatives are continuous on an
+open set. Here they are not continuous at the origin: a computation gives
+$D_1(D_2f)=D_2(D_1f)=\frac{x^6+9x^4y^2-9x^2y^4-y^6}{(x^2+y^2)^3}$ away from
+the origin, which is $1$ on the $x$-axis and $-1$ on the $y$-axis.
