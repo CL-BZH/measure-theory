@@ -1,0 +1,131 @@
+% Solutions to the exercises of Chapter 9 (Modes of Convergence)
+\solchapter{ch:convergence}{Modes of Convergence}
+
+% ---------------------------------------------------------------------
+\solution{convergence:exr:classify}
+\emph{(a)} $f_n=\ind_{[n,n+1/n]}$ on $\R$, with candidate limit $0$. For
+$n\ge2$ the intervals $[n,n+\frac1n]\subset[n,n+\frac12]$ are disjoint, so
+each $x$ lies in at most one of them (plus possibly $[1,2]$), and
+$f_n(x)\to0$ for every $x$. There is no uniform convergence, since
+$\sup f_n=1$. There is convergence in measure and in $L^1$:
+$m(\{f_n\ge\eps\})\le\frac1n$ and $\int f_n=\frac1n$.
+
+There is no almost uniform convergence. Suppose $m(\R\setminus E)<\eps$
+and $\sup_Ef_n\to0$. Then for $n\ge N$ we have $\sup_Ef_n<1$, so $E$ does
+not meet $[n,n+\frac1n]$, and $\R\setminus E$ contains the disjoint
+intervals $[n,n+\frac1n]$, $n\ge\max(N,2)$, of total length
+$\sum_n\frac1n=\infty$. This is a contradiction. So this sequence
+converges a.e., in measure and in $L^1$, but not almost uniformly:
+Egorov's theorem fails on a space of infinite measure.
+
+\emph{(b)} $f_n(x)=x^n$ on $[0,1]$ converges at every point to
+$h=\ind_{\{1\}}$, which is $0$ almost everywhere; the limit in every mode
+is $0$ (or $h$, the same function a.e.). There is no uniform convergence
+to $h$ (or to $0$), since $\sup_{[0,1)}x^n=1$. On $E=[0,1-\delta]$,
+$\sup_Ex^n=(1-\delta)^n\to0$, so the convergence is almost uniform, hence
+also in measure. And $\int_0^1x^n\,dx=\frac1{n+1}\to0$: $L^1$
+convergence.
+
+\emph{(c)} $f_n=\sqrt n\,\ind_{(0,1/n)}$ on $[0,1]$. For $x>0$,
+$f_n(x)=0$ once $\frac1n\le x$, and $f_n(0)=0$: convergence everywhere to
+$0$. As for the vertical bump, there is no uniform convergence
+($\sup f_n=\sqrt n$), but almost uniform convergence (on $[\delta,1]$)
+and convergence in measure ($m(\{f_n\ge\eps\})\le\frac1n$). Unlike the
+vertical bump, $\int f_n=\sqrt n\cdot\frac1n=\frac1{\sqrt n}\to0$: this
+sequence converges in all modes except uniformly. The height grows, but
+slower than the width shrinks.
+
+% ---------------------------------------------------------------------
+\solution{convergence:exr:fast}
+(i) Let $S=\sum_n\ind_{A_n}$, so that $S(x)$ is the number of $n$ with
+$x\in A_n$. By the series corollary
+(Corollary~\ref*{book-integral:cor:mct}(iii)),
+$\int S\,d\mu=\sum_n\mu(A_n)<\infty$, so $S<\infty$ almost everywhere
+(Proposition~\ref*{book-integral:prop:first}(v)): almost every $x$ lies in
+only finitely many $A_n$.
+
+(ii) Similarly, $\int\sum_n|f_n-f|\,d\mu=\sum_n\int|f_n-f|\,d\mu<\infty$,
+so $\sum_n|f_n(x)-f(x)|<\infty$ for almost every $x$. For those $x$, the
+terms of the convergent series tend to $0$: $f_n(x)\to f(x)$.
+
+(Part (ii) also follows from (i): for each $k$, the sets
+$\{|f_n-f|\ge\frac1k\}$ have measures at most $k\int|f_n-f|$, which are
+summable, so almost every $x$ has $|f_n(x)-f(x)|<\frac1k$ for $n$ large.
+In this form it is the Borel--Cantelli lemma that the key idea after
+Theorem~\ref*{book-convergence:thm:riesz} refers to.)
+
+% ---------------------------------------------------------------------
+\solution{convergence:exr:subsequence}
+($\Rightarrow$) A subsequence of a sequence converging in measure
+converges in measure, so by Riesz's theorem
+(Theorem~\ref*{book-convergence:thm:riesz}) it has a further subsequence
+converging almost uniformly.
+
+($\Leftarrow$) Suppose $f_n\not\to f$ in measure. Then there are $\eps>0$,
+$\eta>0$ and a subsequence $(f_{n_j})$ with
+$\mu(\{|f_{n_j}-f|\ge\eps\})\ge\eta$ for every $j$. No further
+subsequence of $(f_{n_j})$ converges to $f$ in measure, hence none
+converges almost uniformly
+(Theorem~\ref*{book-convergence:thm:implications}(ii)). This contradicts
+the hypothesis.
+
+% ---------------------------------------------------------------------
+\solution{convergence:exr:dct-measure}
+Suppose not. Then there are $\eta>0$ and a subsequence with
+$\int|f_{n_j}-f|\ge\eta$ for every $j$. By
+Exercise~\ref*{book-convergence:exr:subsequence}, a further subsequence
+$(f_{n_{j_i}})$ converges to $f$ almost uniformly, hence almost
+everywhere. Then $|f|\le g$ almost everywhere (a limit of functions
+bounded by $g$), so $f$ is integrable, and the dominated convergence
+theorem (Theorem~\ref*{book-integral:thm:dct}) gives
+$\int|f_{n_{j_i}}-f|\to0$, contradicting $\int|f_{n_{j_i}}-f|\ge\eta$.
+No finiteness of $\mu$ was used: Riesz's theorem and dominated convergence
+hold on every measure space.
+
+% ---------------------------------------------------------------------
+\solution{convergence:exr:ui-not-dominated}
+Let $I_n=(2^{-n},2^{1-n}]$, of length $2^{-n}$; these intervals are
+disjoint. Then $\int f_n=\frac{2^n}{n}2^{-n}=\frac1n\to0$: $f_n\to0$ in
+$L^1$. By Vitali's theorem (Theorem~\ref*{book-convergence:thm:vitali},
+(a)$\Rightarrow$(b)), the sequence is uniformly integrable. Directly:
+$\int_{\{f_n\ge M\}}f_n$ is $\frac1n$ if $\frac{2^n}{n}\ge M$ and $0$
+otherwise; since $\frac{2^n}n\ge M$ only for $n\ge N(M)$, with
+$N(M)\to\infty$ as $M\to\infty$, the supremum over $n$ is at most
+$\frac1{N(M)}\to0$.
+
+If $f_n\le g$ for all $n$, then $g\ge\sum_nf_n$, because the supports are
+disjoint, so $\int g\ge\sum_n\frac1n=\infty$: no integrable function
+dominates the sequence.
+
+% ---------------------------------------------------------------------
+\solution{convergence:exr:expectations}
+The underlying space is a probability space, so it has finite measure.
+Each $X_n$ is integrable, since $|x|\le1+x^2$. By
+Proposition~\ref*{book-convergence:prop:ui}(iv) with $p=2$, $(X_n)$ is
+uniformly integrable. Vitali's theorem ((b)$\Rightarrow$(a)) shows that
+$X$ is integrable and $\E[|X_n-X|]\to0$, hence
+$|\E[X_n]-\E[X]|\le\E[|X_n-X|]\to0$.
+
+\emph{Counterexample.} On $[0,1]$ with Lebesgue measure, let
+$X_n=n\ind_{(0,1/n)}$ (a vertical bump). Then $X_n\to0$ in probability,
+$\E[|X_n|]=1$ for every $n$, and $\E[X_n]=1\not\to0=\E[0]$. Here
+$\E[X_n^2]=n$ is unbounded.
+
+% ---------------------------------------------------------------------
+\solution{convergence:exr:scheffe}
+For every Borel set $A$,
+\[
+  |P_n(A)-P(A)|=\Bigl|\int_A(p_n-p)\Bigr|\le\int_A|p_n-p|
+  \le\int|p_n-p| .
+\]
+The right side does not depend on $A$, so it bounds the supremum. Since
+$p_n,p\ge0$ are integrable, $p_n\to p$ a.e.\ and $\int p_n=1=\int p$,
+Scheff\'e's lemma (Proposition~\ref*{book-convergence:prop:scheffe}) gives
+$\int|p_n-p|\to0$.
+
+In fact the supremum equals $\frac12\int|p_n-p|$. Since
+$\int(p_n-p)=0$, the integrals of $(p_n-p)^+$ and $(p_n-p)^-$ are equal,
+each to $\frac12\int|p_n-p|$. For every $A$,
+$-\int(p_n-p)^-\le\int_A(p_n-p)\le\int(p_n-p)^+$, so
+$|P_n(A)-P(A)|\le\frac12\int|p_n-p|$, and $A=\{p_n>p\}$ gives
+equality.
