@@ -195,8 +195,11 @@ following are equivalent:
 \begin{proof}
 (a)$\Rightarrow$(b) is the definition with $B_i=(-\infty,x_i]$.
 (b)$\Rightarrow$(a): the sets $\{X_i\le x\}$, $x\in\R$, form a
-$\pi$-system generating $\sigma(X_i)$ (the half-lines generate
-$\mathcal B(\R)$), and letting some of the $x_j$ tend to $\infty$ in (b)
+$\pi$-system generating $\sigma(X_i)$. Indeed they lie in $\sigma(X_i)$;
+conversely, the Borel sets $B$ with $\{X_i\in B\}$ in the $\sigma$-algebra
+they generate form a $\sigma$-algebra (preimages commute with complements
+and countable unions) containing the half-lines $(-\infty,x]$, hence all
+of $\mathcal B(\R)$ (\cref{measure-spaces:prop:borel-generators}). Next, letting some of the $x_j$ tend to $\infty$ in (b)
 gives the equations for sub-families (continuity from below, as
 $\{X_j\le x_j\}\uparrow\Omega$); apply \cref{probability-spaces:prop:pi}.
 (a)$\Leftrightarrow$(c): both measures in (c) give the box
@@ -367,7 +370,8 @@ A tail event is one whose occurrence is not changed by changing finitely
 many of the $X_n$. For example $\{\sum_nX_n\text{ converges}\}$ is a tail
 event, and so are $\{\lim_nX_n\text{ exists}\}$ and
 $\{\limsup_n(X_1+\dots+X_n)/n\le c\}$
-(\cref{probability-spaces:exr:tail}); the event $\{\sum_nX_n>0\}$ is not.
+(\cref{probability-spaces:exr:tail}); the event $\{\sum_nX_n>0\}$ need
+not be.
 
 \begin{theorem}[Kolmogorov's zero--one law]
 \label{probability-spaces:thm:zero-one}
@@ -435,9 +439,16 @@ uniform on $[0,1]$: $\Prob(V\le x)=x$ for $x\in[0,1]$.
 \end{lemma}
 
 \begin{proof}
-For $e_1,\dots,e_n\in\{0,1\}$, the set $\{d_1=e_1,\dots,d_n=e_n\}$ is the
-dyadic interval $[j2^{-n},(j+1)2^{-n})$ with $j=\sum_ke_k2^{n-k}$, of
-measure $2^{-n}$. Summing over the $2^{n-1}$ choices of the other digits,
+For $y\ge0$, $\lfloor2y\rfloor-2\lfloor y\rfloor\in\{0,1\}$, so it is
+the parity of $\lfloor2y\rfloor$; with $y=2^{k-1}\omega$ this gives
+$d_k(\omega)=\lfloor2^k\omega\rfloor-2\lfloor2^{k-1}\omega\rfloor$, and
+induction on $n$ gives
+$\lfloor2^n\omega\rfloor=\sum_{k\le n}d_k(\omega)2^{n-k}$, as
+$\lfloor\omega\rfloor=0$. So for $e_1,\dots,e_n\in\{0,1\}$ and
+$j=\sum_{k\le n}e_k2^{n-k}$, we have $d_k(\omega)=e_k$ for all $k\le n$ if
+and only if $\lfloor2^n\omega\rfloor=j$ (the binary expansion of the
+integer $j$ is unique), that is, if and only if
+$\omega\in[j2^{-n},(j+1)2^{-n})$, a set of measure $2^{-n}$. Summing over the $2^{n-1}$ choices of the other digits,
 $m(d_k=e)=2^{n-1}2^{-n}=\frac12$ for $k\le n$ and $e\in\{0,1\}$, so
 $m(d_1=e_1,\dots,d_n=e_n)=\prod_{k\le n}m(d_k=e_k)$. For Borel
 $B_1,\dots,B_n$, the event $\{d_1\in B_1,\dots,d_n\in B_n\}$ is the
@@ -649,9 +660,10 @@ any consistent family of finite-dimensional laws is realized by a random
 sequence. With $\mu_n=\nu_1\otimes\dots\otimes\nu_n$ for given laws
 $\nu_i$, the family is consistent, and $\mu$ is the \emph{infinite product}
 $\bigotimes_i\nu_i$, under which the coordinates are independent with
-laws $\nu_i$ (\cref{probability-spaces:exr:product}). This is a second
-proof of \cref{probability-spaces:thm:construction}, and the measure $\mu$
-is also the law of the sequence built there. The compactness in the proof
+laws $\nu_i$ (\cref{probability-spaces:exr:product}). This gives a
+second construction of an independent sequence with laws $\nu_i$, on a
+different probability space from that of
+\cref{probability-spaces:thm:construction}. The compactness in the proof
 is essential: Kolmogorov's theorem holds for $\R$ (or any space whose
 probability measures are inner regular by compact sets), not for
 arbitrary measurable spaces.
