@@ -117,9 +117,14 @@ unspecified.
 \begin{example}[Normal moments]
 \label{expectation:ex:normal}
 Let $Z$ have the \emph{standard normal} law, with density
-$\gamma(z)=\frac1{\sqrt{2\pi}}e^{-z^2/2}$, which integrates to $1$
-(\cref{products:ex:gaussian}). Since $z^k\gamma(z)$ is integrable for
-every $k$, all moments exist; the odd ones vanish because $z^{2k+1}\gamma(z)$
+$\gamma(z)=\frac1{\sqrt{2\pi}}e^{-z^2/2}$, which integrates to $1$: by
+the dilation rule of \cref{products:ex:gaussian}, applied on each
+half-line with the factor $\sqrt2$,
+$\int_\R e^{-z^2/2}\,dz=\sqrt2\int_\R e^{-x^2}\,dx=\sqrt{2\pi}$. For every
+$k$, $|z|^ke^{-z^2/2}\le C_ke^{-|z|}$ with
+$C_k=\sup_{r\ge0}r^ke^{r-r^2/2}<\infty$ (the exponent tends to $-\infty$),
+and $e^{-|z|}$ is integrable, so $z^k\gamma(z)$ is integrable: all
+moments exist; the odd ones vanish because $z^{2k+1}\gamma(z)$
 is odd. Integrating by parts on $[-R,R]$ with $u=z$ and
 $dv=z\gamma(z)\,dz=-d\gamma$,
 \[
@@ -268,8 +273,10 @@ onto an open interval $J$, with $g'\ne0$. Then $Y=g(X)$ has the density
 \end{theorem}
 
 \begin{proof}
-Suppose first $g'>0$. Then $h=g^{-1}\colon J\to I$ is continuously
-differentiable with $h'=1/g'\circ h>0$. For Borel $B\subset\R$, the set
+As $g'$ is continuous and never $0$ on the interval $I$, it has constant
+sign (intermediate value theorem). Suppose first $g'>0$. By the inverse
+function theorem of one-variable calculus, $h=g^{-1}\colon J\to I$ is
+differentiable with $h'=1/(g'\circ h)>0$, which is continuous. For Borel $B\subset\R$, the set
 $h(B\cap J)=g^{-1}(B\cap J)$ is Borel ($g$ is continuous), and, as
 $X\in I$ a.s.,
 \[
@@ -388,7 +395,8 @@ $U_i$ on $[0,1]$, computed as repeated convolutions
 (\texttt{tools/chapter14\_figures.py}): the box, then a triangle,
 then piecewise quadratic and cubic bells. Dashed: the normal density with
 the same mean $2$ and variance $\frac4{12}$ as $S_4$. Already for $n=4$
-the two differ by at most $0.024$; the central limit theorem
+the two differ by less than $0.025$ (the largest gap, $0.0243$, is
+at the centre); the central limit theorem
 (\cref{ch:limit-theorems}) explains why.}
 \label{expectation:fig:irwin-hall}
 \end{figure}
