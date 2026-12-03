@@ -174,6 +174,10 @@ Let $E,F,E_1,E_2,\dots$ be subsets of $\R^d$.
         $\mout(E\cup F)\le\mout(E)+\mout(F)$.
   \item \emph{Translation invariance:} $\mout(E+x)=\mout(E)$ for every
         $x\in\R^d$.
+  \item \emph{Dilations and reflection:} for $\lambda>0$ and
+        $\lambda E=\{\lambda x:x\in E\}$, $\mout(\lambda E)=
+        \lambda^d\mout(E)$ (with $\lambda^d\cdot\infty=\infty$); and
+        $\mout(-E)=\mout(E)$.
 \end{enumerate}
 \end{proposition}
 
@@ -203,6 +207,17 @@ For two sets take $E_1=E$, $E_2=F$ and $E_n=\varnothing$ for $n\ge3$.
 (iv) If $(B_k)$ covers $E$, then $(B_k+x)$ covers $E+x$, and translating a
 box does not change its volume; so $\mout(E+x)\le\mout(E)$. Applying this
 to $E+x$ and $-x$ gives the reverse inequality.
+
+(v) If $B=\prod_iI_i$ is a box, then $\lambda B=\prod_i\lambda I_i$ is a
+box whose sides are $\lambda$ times longer, so
+$\vol{\lambda B}=\lambda^d\vol B$. Since $x\mapsto\lambda x$ is a
+bijection of $\R^d$, $E\subset\bigcup_kB_k$ if and only if
+$\lambda E\subset\bigcup_k\lambda B_k$. So the covers of $\lambda E$ are
+exactly the families $(\lambda B_k)$ with $(B_k)$ a cover of $E$, and
+their costs are $\lambda^d$ times the costs of the covers of $E$. Taking
+infima, $\mout(\lambda E)=\lambda^d\mout(E)$. The same argument with
+$x\mapsto-x$, which maps boxes to boxes of the same volume, gives
+$\mout(-E)=\mout(E)$.
 \end{proof}
 
 \begin{corollary}
@@ -395,19 +410,29 @@ $0$.}
 
 The most important example of a null set is not countable.
 
+\begin{lemma}[Removing middle thirds]
+\label{outer-measure:lem:middle-thirds}
+If $A$ is the union of $2^n$ disjoint closed intervals of length $3^{-n}$,
+removing from each of them its open middle third leaves the union of
+$2^{n+1}$ disjoint closed intervals of length $3^{-n-1}$.
+\end{lemma}
+
+\begin{proof}
+Removing the open middle third $(c+3^{-n-1},c+2\cdot3^{-n-1})$ of
+$[c,c+3^{-n}]$ leaves $[c,c+3^{-n-1}]$ and
+$[c+2\cdot3^{-n-1},c+3^{-n}]$, of length $3^{-n-1}$ and disjoint. Two
+intervals obtained from different intervals of $A$ lie in disjoint sets.
+\end{proof}
+
 \begin{definition}[Cantor set]
 \label{outer-measure:def:cantor}
-Let $C_0=[0,1]$. If $C_n$ is a union of $2^n$ disjoint closed intervals of
-length $3^{-n}$, let $C_{n+1}$ be obtained by removing from each of them
-its open middle third. The \emph{Cantor set} is
+Let $C_0=[0,1]$, and let $C_{n+1}$ be obtained from $C_n$ by removing the
+open middle third of each of its intervals; by
+\cref{outer-measure:lem:middle-thirds} and induction, $C_n$ is the union
+of $2^n$ disjoint closed intervals of length $3^{-n}$
+(\cref{outer-measure:fig:cantor}). The \emph{Cantor set} is
 $C=\bigcap_{n=0}^{\infty}C_n$.
 \end{definition}
-
-Removing the open middle third of a closed interval of length $3^{-n}$
-leaves two disjoint closed intervals of length $3^{-n-1}$, so by induction
-each $C_n$ is indeed a union of $2^n$ disjoint closed intervals of length
-$3^{-n}$ (\cref{outer-measure:fig:cantor}), and the definition makes
-sense.
 
 \begin{figure}[ht]
 \centering
@@ -523,7 +548,7 @@ $\sum\prod_i\vol{\text{piece}_i}=\prod_i\sum\vol{\text{piece}_i}
 
 \begin{lemma}[Additivity for separated sets]
 \label{outer-measure:lem:separated}
-If $E,F\subset\R^d$ and $\operatorname{dist}(E,F)>0$, then
+If $E,F\subset\R^d$ are non-empty and $\operatorname{dist}(E,F)>0$, then
 $\mout(E\cup F)=\mout(E)+\mout(F)$.
 \end{lemma}
 
@@ -627,7 +652,7 @@ admissible dyadic cube. We show that the maximal cubes do the job.
 
 \emph{Every admissible cube is contained in a maximal one.} The dyadic
 cubes that contain a given cube $Q$ of generation $m$ have generations
-$0,1,\dots,m$, and by \cref{outer-measure:lem:nesting} there is exactly
+$0,1,\dots,m$, and by \cref{outer-measure:lem:nesting} there is at most
 one of each generation (two of the same generation containing $Q$ would
 not be almost disjoint, hence equal). So there are finitely many, and the
 largest admissible one among them is maximal.
@@ -793,13 +818,6 @@ Show that $\mout(E)$ does not change if, in
 for covers by cubes (boxes whose sides all have the same length).
 \hint{for cubes, cut each box into small boxes and then into cubes, using
 \cref{outer-measure:lem:cut}; boxes with rational side lengths are easier.}
-\end{exercise}
-
-\begin{exercise}[Dilations]
-\label{outer-measure:exr:dilation}
-For $\lambda>0$ and $E\subset\R^d$ let $\lambda E=\{\lambda x:x\in E\}$.
-Show that $\mout(\lambda E)=\lambda^d\mout(E)$. Show also that
-$\mout(-E)=\mout(E)$.
 \end{exercise}
 
 \begin{exercise}[Interior points]
