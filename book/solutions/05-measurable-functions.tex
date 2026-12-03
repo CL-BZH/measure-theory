@@ -2,35 +2,6 @@
 \solchapter{ch:measurable-functions}{Measurable Functions}
 
 % ---------------------------------------------------------------------
-\solution{measurable-functions:exr:monotone}
-Let $I=\{f>a\}$. If $x\in I$ and $y>x$, then $f(y)\ge f(x)>a$, so $y\in I$:
-with every point, $I$ contains everything to its right. Such a set is
-$\varnothing$, $\R$, or a half-line $(c,\infty)$ or $[c,\infty)$ with
-$c=\inf I$: indeed every $y>c$ is to the right of some point of $I$ (by
-definition of the infimum), so $(c,\infty)\subset I\subset[c,\infty)$.
-Intervals are Borel sets, so $f$ is Borel measurable by
-Proposition~\ref*{book-measurable-functions:prop:criterion}. A decreasing
-$f$ is handled by $-f$.
-
-% ---------------------------------------------------------------------
-\solution{measurable-functions:exr:extended}
-Let $\bar{\mathcal B}$ be the collection of $B\subset[-\infty,\infty]$
-with $B\cap\R\in\mathcal B(\R)$. It contains $\varnothing$; if
-$B\in\bar{\mathcal B}$, then $([-\infty,\infty]\setminus B)\cap\R
-=\R\setminus(B\cap\R)\in\mathcal B(\R)$; and
-$(\bigcup_nB_n)\cap\R=\bigcup_n(B_n\cap\R)$. So it is a $\sigma$-algebra.
-
-Let $\mathcal G=\sigma(\{(a,+\infty]:a\in\R\})$. Each $(a,+\infty]$ is in
-$\bar{\mathcal B}$, so $\mathcal G\subset\bar{\mathcal B}$. Conversely,
-$\mathcal G$ contains $\{+\infty\}=\bigcap_n(n,+\infty]$, the sets
-$(a,+\infty)=(a,+\infty]\setminus\{+\infty\}$, hence (by
-Proposition~\ref*{book-measure-spaces:prop:borel-generators}, complements
-of the half-lines $(-\infty,a]$) every Borel subset of $\R$; and
-$\{-\infty\}=[-\infty,\infty]\setminus\bigcup_n(-n,+\infty]$. A set
-$B\in\bar{\mathcal B}$ is the union of $B\cap\R$ and of at most the two
-points $\pm\infty$, hence in $\mathcal G$.
-
-% ---------------------------------------------------------------------
 \solution{measurable-functions:exr:abs}
 $|f|=1$ on $[0,1]$, a constant, hence measurable. But
 $\{f>0\}=V$, which is not Lebesgue measurable
