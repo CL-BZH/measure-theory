@@ -86,33 +86,6 @@ using $\frac{d}{dt}\bigl[-(t+1)e^{-t}\bigr]=te^{-t}$. So $X$ has mean $1$
 and variance $\E[X^2]-\E[X]^2=1$.
 
 % ---------------------------------------------------------------------
-\solution{products:exr:borel-version}
-\emph{Indicators.} If $E$ is Lebesgue measurable, by
-Theorem~\ref*{book-measurable-sets:thm:equivalent}(iv) there is a Borel
-$B\subset E$ with $E\setminus B$ null. Then $\ind_B$ is Borel and equals
-$\ind_E$ outside $E\setminus B$.
-
-\emph{Simple functions.} If $\varphi=\sum_{i=1}^{k}c_i\ind_{E_i}$, replace
-each $E_i$ by a Borel $B_i$ as above; $\psi=\sum_ic_i\ind_{B_i}$ is Borel
-and equals $\varphi$ outside the finite union of the null sets
-$E_i\setminus B_i$.
-
-\emph{Non-negative functions.} If $f\ge0$, take simple
-$0\le\varphi_n\uparrow f$
-(Theorem~\ref*{book-measurable-functions:thm:approximation}), Borel
-$\psi_n$ with $\psi_n=\varphi_n$ outside null sets $N_n$, and let
-$N=\bigcup_nN_n$, which is null. The function $g=\limsup_n\psi_n$ is
-Borel (a $\limsup$ of Borel functions), and outside $N$ it equals
-$\lim_n\varphi_n=f$.
-
-\emph{General $f$.} Apply the previous step to $f^+$ and $f^-$, giving
-Borel $g_1,g_2\ge0$ equal to $f^+$, $f^-$ outside a null set $N$. Let
-$A=\{g_1=\infty\}\cap\{g_2=\infty\}$, a Borel set disjoint from the
-complement of $N$ (since $f^+$ and $f^-$ are never both infinite), and set
-$g=g_1-g_2$ outside $A$ and $g=0$ on $A$. Then $g$ is Borel and $g=f$
-outside $N$.
-
-% ---------------------------------------------------------------------
 \solution{products:exr:convolution}
 \emph{Measurability.} The map $(x,y)\mapsto x-y$ is continuous from
 $\R^2$ to $\R$, so preimages of Borel sets under it are Borel; hence
@@ -162,8 +135,10 @@ order is the same integral.
 
 \emph{Is it circular?} Equation (\ref*{book-outer-measure:eq:tonelli-series})
 was used in Chapter~\ref*{book-ch:outer-measure} for the countable subadditivity
-of Lebesgue outer measure, and in Chapter~\ref*{book-ch:measure-spaces} for
-discrete measures. The argument above uses neither. It needs only: that
+of Lebesgue outer measure, in Chapter~\ref*{book-ch:measurable-sets} for the
+countable additivity of Lebesgue measure, and in
+Chapter~\ref*{book-ch:measure-spaces} for discrete measures. The argument
+above uses none of these. It needs only: that
 counting measure on $\N$ is a measure (a statement about numbers of
 elements), monotone convergence and the series corollary (whose proofs use
 continuity from below, not double series), the $\pi$-$\lambda$ theorem, and

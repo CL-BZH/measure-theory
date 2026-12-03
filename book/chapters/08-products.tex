@@ -110,10 +110,11 @@ $\mathcal B(\R^d)\otimes\mathcal B(\R^e)=\mathcal B(\R^{d+e})$.
 with rational end points (each point of an open set lies in such a box
 inside it), and an open box of $\R^{d+e}$ is the product of an open box of
 $\R^d$ and one of $\R^e$, a measurable rectangle.
-($\subset$) The projection $\pi(x,y)=x$ is continuous, so for a Borel
-$A\subset\R^d$, $A\times\R^e=\pi^{-1}(A)$ is Borel in $\R^{d+e}$ (preimages
-of Borel sets under continuous maps are Borel, as in
-\cref{measurable-sets:lem:continuous-borel}). Likewise $\R^d\times C$, and
+($\subset$) The projection $\pi(x,y)=x$ is continuous, so the sets
+$A\subset\R^d$ with $\pi^{-1}(A)$ Borel in $\R^{d+e}$ form a
+$\sigma$-algebra (preimages commute with complements and countable
+unions) containing the open sets; hence it contains every Borel $A$, and
+$A\times\R^e=\pi^{-1}(A)$ is Borel. Likewise $\R^d\times C$, and
 $A\times C$ is their intersection.
 \end{proof}
 
@@ -164,13 +165,17 @@ $\mathcal D=\mathcal A\otimes\mathcal C$.
 \emph{Step 2: $\sigma$-finite measures.} Choose $X_n\uparrow X$ and
 $Y_n\uparrow Y$ with $\mu(X_n),\nu(Y_n)<\infty$. Apply Step~1 to the finite
 measures $\mu_{X_n}$ and $\nu_{Y_n}$ (restrictions,
-\cref{measure-spaces:ex:measures}): for $E\in\mathcal A\otimes\mathcal C$,
+\cref{measure-spaces:ex:measures}), and write the integrals for the
+restricted measures as integrals over $X_n$ and $Y_n$
+(\cref{integral:lem:restriction}): for $E\in\mathcal A\otimes\mathcal C$,
 \[
   \int_{X_n}\nu(E_x\cap Y_n)\,d\mu(x)=\int_{Y_n}\mu(E^y\cap X_n)\,d\nu(y).
 \]
 As $n\to\infty$, the integrands increase to $\nu(E_x)$ and $\mu(E^y)$
 (continuity from below), which are therefore measurable, and monotone
-convergence gives \eqref{products:eq:sections}.
+convergence gives \eqref{products:eq:sections}. For a rectangle,
+$\nu((A\times C)_x)=\nu(C)\ind_A(x)$, so $(\mu\otimes\nu)(A\times C)=
+\mu(A)\nu(C)$, with $0\cdot\infty=0$.
 
 \emph{Measure.} If $E=\bigcup_kE_k$ disjointly, then
 $\nu(E_x)=\sum_k\nu((E_k)_x)$ for every $x$, and integrating the series
@@ -326,6 +331,38 @@ $\R^2$, but not in the product $\sigma$-algebra by
 \cref{products:lem:sections}). Fubini--Tonelli still holds for Lebesgue
 measurable functions, with ``every'' weakened to ``almost every'':
 
+\begin{lemma}[Borel versions]
+\label{products:lem:borel-version}
+Every Lebesgue measurable $f\colon\R^n\to[-\infty,\infty]$ equals a Borel
+measurable function outside a null set; if $f\ge0$, the Borel function
+can be taken $\ge0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Indicators.} If $E$ is Lebesgue measurable, by
+\cref{measurable-sets:thm:equivalent}(iv) there is a Borel $B\subset E$
+with $E\setminus B$ null. Then $\ind_B$ is Borel and equals $\ind_E$
+outside $E\setminus B$.
+
+\emph{Simple functions.} If $\varphi=\sum_{i=1}^{k}c_i\ind_{E_i}$, replace
+each $E_i$ by a Borel $B_i$ as above; $\psi=\sum_ic_i\ind_{B_i}$ is Borel
+and equals $\varphi$ outside the finite union of the null sets
+$E_i\setminus B_i$.
+
+\emph{Non-negative functions.} If $f\ge0$, take simple
+$0\le\varphi_n\uparrow f$ (\cref{measurable-functions:thm:approximation}),
+Borel $\psi_n$ with $\psi_n=\varphi_n$ outside null sets $N_n$, and let
+$N=\bigcup_nN_n$, which is null. The function
+$g=\max(\limsup_n\psi_n,0)$ is Borel and $\ge0$, and outside $N$ it equals
+$\lim_n\varphi_n=f$.
+
+\emph{General $f$.} Apply the previous step to $f^+$ and $f^-$, giving
+Borel $g_1,g_2\ge0$ equal to $f^+$, $f^-$ outside a null set $N$. Let
+$A=\{g_1=\infty\}\cap\{g_2=\infty\}$, a Borel set contained in $N$ (since
+$f^+$ and $f^-$ are never both infinite), and set $g=g_1-g_2$ outside $A$
+and $g=0$ on $A$. Then $g$ is Borel and $g=f$ outside $N$.
+\end{proof}
+
 \begin{corollary}[Fubini--Tonelli for Lebesgue measurable functions]
 \label{products:cor:lebesgue}
 Let $f$ be Lebesgue measurable on $\R^{d+e}$, either non-negative or
@@ -343,8 +380,8 @@ $\int m^e(G_x)\,dx=m^{d+e}(G)=0$, so $m^e(G_x)=0$ for almost every $x$.
 For those $x$, $N_x\subset G_x$ is null.
 
 \emph{General $f$.} There is a Borel function $g$ with $f=g$ outside a
-null set $N$ (\cref{products:exr:borel-version}), and $g\ge0$ if $f\ge0$
-(replace $g$ by $\max(g,0)$). For almost every $x$,
+null set $N$ (\cref{products:lem:borel-version}), with $g\ge0$ if
+$f\ge0$. For almost every $x$,
 $N_x$ is null, so $f_x=g_x$ almost everywhere on $\R^e$; $g_x$ is Borel
 (\cref{products:lem:sections}), so $f_x$ is Lebesgue measurable
 (completeness) with $\int f_x\,dm^e=\int g_x\,dm^e$. Tonelli (if $f\ge0$)
@@ -495,14 +532,6 @@ Let $f\ge0$ be measurable on a $\sigma$-finite space and $p>0$. Show that
 $\int f^p\,d\mu=\int_0^\infty pt^{p-1}\mu(\{f>t\})\,dt$. For an exponential
 random variable $X$ with $\Prob(X>t)=e^{-t}$ ($t\ge0$), compute $\E[X]$ and
 $\E[X^2]$ this way.
-\end{exercise}
-
-\begin{exercise}[Borel versions]
-\label{products:exr:borel-version}
-Show that every Lebesgue measurable $f\colon\R^n\to[-\infty,\infty]$
-equals a Borel measurable function outside a null set.
-\hint{do it for indicators with \cref{measurable-sets:thm:equivalent},
-then simple functions, then limits.}
 \end{exercise}
 
 \begin{exercise}[Convolution]
