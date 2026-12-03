@@ -750,10 +750,17 @@ $0$ as $c\to b^-$. The left end point is handled in the same way.
 
 \begin{proposition}[Absolute convergence implies convergence]
 \label{why-measure:prop:abs-conv}
-Let $f$ be as in \cref{why-measure:def:improper}. If the improper integral
-of $|f|$ on $[a,b)$ converges, then the improper integral of $f$
-converges, and $\bigl|\int_a^bf\bigr|\le\int_a^b|f|$.
+Let $a<b\le+\infty$ and let $f\colon[a,b)\to\R$ be Riemann integrable on
+$[a,c]$ for every $c$ with $a<c<b$. If the improper integral of $|f|$ on
+$[a,b)$ converges, then the improper integral of $f$ converges, and
+$\bigl|\int_a^bf\bigr|\le\int_a^b|f|$.
 \end{proposition}
+
+The hypothesis that $f$ itself is Riemann integrable on every $[a,c]$
+cannot be dropped: the function equal to $1$ on the rationals and $-1$
+on the irrationals has $|f|=1$, whose improper integral on $[0,1)$
+converges, while $f$ is Riemann integrable on no $[0,c]$, so the improper
+integral of $f$ is not even defined.
 
 \begin{proof}
 Put $F(c)=\int_a^cf$ and $G(c)=\int_a^c|f|$ for $a<c<b$. For
