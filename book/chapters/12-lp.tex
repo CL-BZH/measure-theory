@@ -68,6 +68,8 @@ Let $f,g$ be measurable and $1\le p\le\infty$.
   \item Equality almost everywhere is an equivalence relation.
   \item If $f=g$ almost everywhere, then $\|f\|_p=\|g\|_p$; and
         $\|f\|_p=0$ if and only if $f=0$ almost everywhere.
+  \item If $f=f'$ and $g=g'$ almost everywhere, and $a,b\in\R$, then
+        $af+bg=af'+bg'$ almost everywhere (where these are defined).
 \end{enumerate}
 \end{lemma}
 
@@ -91,7 +93,14 @@ $f=0$ almost everywhere. For $p=\infty$, the sets $\{|f|>M\}$ and
 $\{|g|>M\}$ differ by a subset of the null set $\{f\ne g\}$, so one is null
 exactly when the other is, and the two infima are over the same set of $M$;
 and $\|f\|_\infty=0$ means, by (i), $|f|\le0$ almost everywhere.
+
+(iv) The two functions agree outside the union of the null sets
+$\{f\ne f'\}$ and $\{g\ne g'\}$.
 \end{proof}
+
+By (iv), sums and scalar multiples of classes are well defined, so $L^p$
+is a vector space as soon as it is closed under these operations, which
+is part of \cref{lp:thm:minkowski}.
 
 So $\|f\|_\infty$ is the supremum of $|f|$ after discarding null sets. For
 instance $\|\ind_\Q\|_\infty=0$ on $\R$, while $\sup\ind_\Q=1$. By
@@ -145,8 +154,17 @@ produce sparse solutions.}
 
 \begin{example}[Powers]
 \label{lp:ex:powers}
-On $(0,1]$, $x^{-a}\in L^p$ if and only if $ap<1$; on $[1,\infty)$, if and
-only if $ap>1$ (\cref{why-measure:sec:unbounded}). So $x^{-1/2}$ is in
+Let $a>0$ and $1\le p<\infty$. On $(0,1]$, $x^{-a}\in L^p$ if and only if
+$ap<1$; on $[1,\infty)$, if and only if $ap>1$. Indeed, with $s=ap$,
+$|x^{-a}|^p=x^{-s}$, and for $0<\eps<1<R$, $\int_\eps^1x^{-s}\,dx=
+\frac{1-\eps^{1-s}}{1-s}$ and $\int_1^Rx^{-s}\,dx=\frac{R^{1-s}-1}{1-s}$
+if $s\ne1$, while both are $\ln\frac1\eps$ and $\ln R$ if $s=1$. As
+$\eps\to0$ the first tends to $\frac1{1-s}$ if $s<1$ and to $\infty$ if
+$s\ge1$; as $R\to\infty$ the second tends to $\frac1{s-1}$ if $s>1$ and
+to $\infty$ if $s\le1$. By monotone convergence (the integrands
+$x^{-s}\ind_{[\eps,1]}$ and $x^{-s}\ind_{[1,R]}$ increase) and
+\cref{integral:prop:riemann} on each $[\eps,1]$ and $[1,R]$, these
+limits are $\int_{(0,1]}x^{-s}\,dm$ and $\int_{[1,\infty)}x^{-s}\,dm$. So $x^{-1/2}$ is in
 $L^1((0,1])$ but not in $L^2((0,1])$, while $x^{-1}$ restricted to
 $[1,\infty)$ is in $L^2$ but not in $L^1$. On $\R$ there is no inclusion
 between $L^p$ and $L^q$ for $p\neq q$: local singularities favour small
@@ -329,8 +347,10 @@ Let $1\le p<\infty$.
   \item The continuous functions with bounded support are dense in
         $L^p(\R^d)$.
 \end{enumerate}
-Neither holds for $p=\infty$ in general: (ii) fails for
-$L^\infty(\R)$ (\cref{lp:exr:infinity}).
+Neither holds for $p=\infty$ in general. For (i): in $L^\infty(\R)$, a
+simple $\varphi$ with $m(\{\varphi\ne0\})<\infty$ has $|1-\varphi|=1$ on
+the set $\{\varphi=0\}$, of infinite measure, so $\|1-\varphi\|_\infty\ge1$.
+For (ii): see \cref{lp:exr:infinity}.
 \end{proposition}
 
 \begin{proof}
@@ -465,7 +485,7 @@ $\|g-g'\|^2=0$.
 On a probability space, the constants form a closed subspace $V$ of
 $L^2$ (it is one-dimensional). For $X\in L^2$, $X-c\perp V$ means
 $\E[X-c]=0$, so $PX=\E[X]$: the mean is the best constant approximation
-of $X$ in mean square, and the minimal distance is
+of $X$ in mean square, and the minimal squared distance is
 $\|X-\E X\|_2^2=\operatorname{Var}(X)$. Replacing the constants by the
 functions measurable with respect to a smaller $\sigma$-algebra gives the
 conditional expectation (\cref{ch:conditional-expectation}).
@@ -536,7 +556,8 @@ when $\mu(A)=0$, so that $\nu(A)=\varphi(0)=0$. By the Radon--Nikodym theorem
 $\varphi(\ind_A)=\int_Ag\,d\mu$. By linearity,
 $\varphi(f)=\int fg\,d\mu$ for simple $f$. For bounded measurable $f$,
 take simple $f_n$ with $\|f-f_n\|_\infty\to0$
-(\cref{measurable-functions:thm:approximation}); then
+(\cref{measurable-functions:thm:approximation}, applied to $f^+$ and
+$f^-$, which are bounded, so that the convergence is uniform); then
 $\|f-f_n\|_p\le\mu(X)^{1/p}\|f-f_n\|_\infty\to0$, so
 $\varphi(f_n)\to\varphi(f)$ by continuity, and
 $|\int f_ng-\int fg|\le\|f_n-f\|_\infty\|g\|_1\to0$; so $\varphi(f)=
