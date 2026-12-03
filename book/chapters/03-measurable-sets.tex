@@ -280,7 +280,7 @@ and everything obtained from these by further countable operations.
 \begin{corollary}
 \label{measurable-sets:cor:borel}
 Every Borel set is Lebesgue measurable: $\mathcal B(\R^d)\subset
-\mathcal L(\R^d)$. In particular boxes, elementary sets and Jordan
+\mathcal L(\R^d)$. Moreover boxes, elementary sets and Jordan
 measurable sets are measurable.
 \end{corollary}
 
@@ -346,7 +346,8 @@ compact sets, then $m(K_1\cup\dots\cup K_N)=\sum_{n\le N}m(K_n)$. Indeed,
 by induction, $K_1\cup\dots\cup K_{N-1}$ is compact and disjoint from the
 closed set $K_N$, hence at positive distance from it
 (\cref{measurable-sets:lem:compact-distance}), and additivity for separated
-sets (\cref{outer-measure:lem:separated}) applies.
+sets (\cref{outer-measure:lem:separated}) applies (if one of the two sets
+is empty, there is nothing to prove).
 
 \emph{Step 2: bounded sets.} Suppose each $E_n$ is bounded, and let
 $\eps>0$. By \cref{measurable-sets:lem:inner-closed} choose compact sets
@@ -373,14 +374,51 @@ $n$, then to the whole family $(E_n\cap A_k)_{n,k}$, and by
 \]
 \end{proof}
 
+\begin{lemma}[Translations, dilations, reflection]
+\label{measurable-sets:lem:invariance}
+Let $E\subset\R^d$ be measurable, $x\in\R^d$ and $\lambda>0$. Then $E+x$,
+$\lambda E$ and $-E$ are measurable, with $m(E+x)=m(E)$,
+$m(\lambda E)=\lambda^dm(E)$ and $m(-E)=m(E)$.
+\end{lemma}
+
+\begin{proof}
+Let $T$ be one of the maps $y\mapsto y+x$, $y\mapsto\lambda y$,
+$y\mapsto-y$, and $c$ the corresponding factor $1$, $\lambda^d$, $1$. $T$
+is a bijection of $\R^d$ mapping open sets to open sets, and
+$\mout(T(A))=c\,\mout(A)$ for every $A\subset\R^d$
+(\cref{outer-measure:prop:properties}(iv),(v)). Given $\eps>0$, choose an
+open $U\supset E$ with $\mout(U\setminus E)\le\eps/c$. Then $T(U)$ is
+open, contains $T(E)$, and $T(U)\setminus T(E)=T(U\setminus E)$ has
+outer measure $c\,\mout(U\setminus E)\le\eps$. So $T(E)$ is measurable,
+and $m(T(E))=\mout(T(E))=c\,m(E)$.
+\end{proof}
+
+\begin{lemma}[Littlewood's first principle]
+\label{measurable-sets:lem:littlewood}
+Let $E\subset\R^d$ be measurable with $m(E)<\infty$. For every $\eps>0$
+there is an elementary set $A$, a finite union of closed cubes, with
+$m(E\symdiff A)\le2\eps$.
+\end{lemma}
+
+\begin{proof}
+Choose an open $U\supset E$ with $m(U\setminus E)\le\eps$; then
+$m(U)\le m(E)+\eps<\infty$. By \cref{outer-measure:lem:open-dyadic},
+$U=\bigcup_kQ_k$ with almost disjoint closed cubes and
+$\sum_k\vol{Q_k}=m(U)<\infty$. Choose $N$ with
+$\sum_{k>N}\vol{Q_k}\le\eps$ and let $A=Q_1\cup\dots\cup Q_N$, an
+elementary set. A point of $E\setminus A$ is in $U$ but in no $Q_k$ with
+$k\le N$, so it is in $\bigcup_{k>N}Q_k$; a point of $A\setminus E$ is in
+$U\setminus E$. Hence, by subadditivity,
+$m(E\symdiff A)\le m(U\setminus E)+\sum_{k>N}\vol{Q_k}\le2\eps$.
+\end{proof}
+
 \begin{keyidea}[The problem of measure, solved on $\mathcal L$]
 On the $\sigma$-algebra $\mathcal L(\R^d)$, Lebesgue measure has the three
 properties \ref{why-measure:M1}--\ref{why-measure:M3} asked for in
 \cref{ch:why-measure}: it gives a box its volume
 (\cref{outer-measure:thm:elementary}), it is countably additive
 (\cref{measurable-sets:thm:additivity}), and it is translation invariant
-(\cref{outer-measure:prop:properties}; a translate of a measurable set is
-measurable, since translating $U\supset E$ translates $U\setminus E$). By
+(\cref{measurable-sets:lem:invariance}). By
 \cref{measurable-sets:sec:vitali}, it cannot be extended to all subsets of
 $\R^d$ with these properties.
 \end{keyidea}
@@ -468,7 +506,6 @@ If $\mout(A)=\infty$, take $G=\R^d$. Otherwise, by outer regularity, choose
 open sets $U_n\supset A$ with $\mout(U_n)\le\mout(A)+\frac1n$, and let
 $G=\bigcap_nU_n$. Then $G\supset A$ is a $G_\delta$ set, and
 $\mout(A)\le m(G)\le\mout(U_n)\le\mout(A)+\frac1n$ for every $n$.
-(This is \cref{outer-measure:exr:gdelta}.)
 \end{proof}
 
 \begin{theorem}[Characterisations of measurable sets]
@@ -572,9 +609,10 @@ sets.
 % =====================================================================
 
 The construction uses the axiom of choice, and cannot avoid it: Solovay
-showed in 1970 that without the axiom of choice it is consistent with the
-other axioms of set theory that every subset of $\R$ is Lebesgue
-measurable.
+showed in 1970 that, assuming the consistency of an inaccessible
+cardinal, it is consistent with the other axioms of set theory
+(including the axiom of dependent choice, enough for analysis) that every
+subset of $\R$ is Lebesgue measurable.
 
 Call two real numbers \emph{equivalent} if their difference is rational.
 
@@ -621,7 +659,8 @@ $V+q_k$.
   \item \emph{They lie in $[-1,2]$}, since $V\subset[0,1]$ and
         $|q_k|\le1$.
 \end{itemize}
-Suppose $V$ is measurable. Then each $V+q_k$ is measurable with
+Suppose $V$ is measurable. Then, by
+\cref{measurable-sets:lem:invariance}, each $V+q_k$ is measurable with
 $m(V+q_k)=m(V)$, and by countable additivity and monotonicity
 \[
   1=m([0,1])\le m\Bigl(\bigcup_k(V+q_k)\Bigr)=\sum_{k=1}^{\infty}m(V)
@@ -669,8 +708,10 @@ $\mout(E\cup F)<\mout(E)+\mout(F)$.
 
 \begin{proof}
 Let $V$ be a Vitali set and $G\supset V$ a $G_\delta$ set with
-$m(G)=\mout(V)$ (\cref{measurable-sets:lem:hull}); replacing $G$ by
-$G\cap[0,1]$ we may assume $G\subset[0,1]$. Let $E=V$ and $F=G\setminus V$,
+$m(G)=\mout(V)$ (\cref{measurable-sets:lem:hull}). Replacing $G$ by
+$G\cap[0,1]$, which is Borel, contains $V\subset[0,1]$ and satisfies
+$\mout(V)\le m(G\cap[0,1])\le m(G)=\mout(V)$, we may assume
+$G\subset[0,1]$. Let $E=V$ and $F=G\setminus V$,
 disjoint subsets of $[0,1]$ with $E\cup F=G$. If we had
 $\mout(G)=\mout(V)+\mout(G\setminus V)$, then, $\mout(G)=\mout(V)$ being
 finite, $G\setminus V$ would be null and $V=G\setminus(G\setminus V)$
@@ -690,9 +731,11 @@ Let $V$ be a Vitali set. Every real number is equivalent to an element of
 $V$, so $\R=\bigcup_{q\in\Q}(V+q)$, a countable union.
 
 \emph{A measurable subset of a translate of $V$ is null.} Let $W\subset V+q$
-be measurable. Then $W'=W-q\subset V$ is measurable, and its translates
+be measurable. Then $W'=W-q\subset V$ is measurable, with $m(W')=m(W)$,
+and its translates
 $W'+r$, $r\in\Q\cap[-1,1]$, are pairwise disjoint subsets of $[-1,2]$ (as
-in the proof of \cref{measurable-sets:thm:vitali}). By countable
+in the proof of \cref{measurable-sets:thm:vitali}), measurable with
+measure $m(W')$ (\cref{measurable-sets:lem:invariance}). By countable
 additivity $\sum_rm(W')\le3$, which forces $m(W)=m(W')=0$.
 
 \emph{Conclusion.} $E=\bigcup_{q\in\Q}\bigl(E\cap(V+q)\bigr)$. If every
@@ -784,9 +827,15 @@ increasing function; and $F(0)=0$, $F(1)=1$ pass to the limit.
 \emph{Constant on removed intervals.} We show by induction on $k$ that, for
 every $n\ge k$, $F_n$ is constant on each open interval removed at step $k$
 of the construction. For $k=1$ the interval is $(\frac13,\frac23)$, where
-$F_n=\frac12$ for $n\ge1$. An interval removed at step $k+1$ lies either in
-$[0,\frac13]$, and then it is the image under $x\mapsto x/3$ of an interval
-$I$ removed at step $k$; or in $[\frac23,1]$, the image of such an $I$
+$F_n=\frac12$ for $n\ge1$. The interval removed at step $k+1$ is the open
+middle third of an interval $J_{a_1\dots a_k}$ of $C_k$, in the notation
+of the proof of \cref{outer-measure:prop:cantor}. By the formula given
+there, $J_{0a_2\dots a_k}=\frac13J_{a_2\dots a_k}$ and
+$J_{2a_2\dots a_k}=\frac13(J_{a_2\dots a_k}+2)$, and an affine map sends
+the middle third of an interval to the middle third of its image. So an
+interval removed at step $k+1$ lies either in $[0,\frac13]$, and then it
+is the image under $x\mapsto x/3$ of the interval $I$ removed at step $k$
+from $J_{a_2\dots a_k}$; or in $[\frac23,1]$, the image of such an $I$
 under $x\mapsto(x+2)/3$. In the first case
 $F_{n+1}(x)=\frac12F_n(3x)$ with $3x\in I$, constant for $n\ge k$ by the
 induction hypothesis. In the second case
@@ -942,23 +991,11 @@ $m(E)=\sup\{m(K):K\subset E\text{ compact}\}$.
 $E\cap[-n,n]^d$.}
 \end{exercise}
 
-\begin{exercise}[Littlewood's first principle]
-\label{measurable-sets:exr:littlewood}
-Let $E\subset\R^d$ be measurable with $m(E)<\infty$. Show that for every
-$\eps>0$ there is an elementary set $A$ with $m(E\symdiff A)\le\eps$.
-\end{exercise}
-
 \begin{exercise}[The first Borel--Cantelli lemma]
 \label{measurable-sets:exr:borel-cantelli}
 Let $E_1,E_2,\dots$ be measurable with $\sum_nm(E_n)<\infty$, and let
 $E^*$ be the set of points that belong to infinitely many $E_n$. Show
 that $E^*=\bigcap_{N\ge1}\bigcup_{n\ge N}E_n$, and that $m(E^*)=0$.
-\end{exercise}
-
-\begin{exercise}[Dilations and reflections]
-\label{measurable-sets:exr:dilation}
-Show that if $E$ is measurable and $\lambda>0$, then $\lambda E$ and $-E$
-are measurable, with $m(\lambda E)=\lambda^dm(E)$ and $m(-E)=m(E)$.
 \end{exercise}
 
 \begin{exercise}[Jordan measurability and the boundary]

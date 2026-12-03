@@ -20,23 +20,6 @@ measure. By the first case $E_n$ contains compact sets of measure at least
 $m(E_n)-1$. So $E$ contains compact sets of arbitrarily large measure.
 
 % ---------------------------------------------------------------------
-\solution{measurable-sets:exr:littlewood}
-\emph{Idea.} Approximate $E$ from outside by an open set, cut the open set
-into cubes, and keep finitely many of them.
-
-Let $\eps>0$ and choose an open $U\supset E$ with $m(U\setminus E)\le\eps$;
-then $m(U)\le m(E)+\eps<\infty$. By
-Lemma~\ref*{book-outer-measure:lem:open-dyadic}, $U=\bigcup_kQ_k$ with
-almost disjoint closed cubes and $\sum_k\vol{Q_k}=m(U)<\infty$. Choose $N$
-with $\sum_{k>N}\vol{Q_k}\le\eps$ and let $A=Q_1\cup\dots\cup Q_N$, an
-elementary set. A point of $E\setminus A$ is in $U$ but in no $Q_k$ with
-$k\le N$, so it is in $\bigcup_{k>N}Q_k$; a point of $A\setminus E$ is in
-$U\setminus E$. Hence
-\[
-  m(E\symdiff A)\le m(U\setminus E)+\sum_{k>N}\vol{Q_k}\le2\eps .
-\]
-
-% ---------------------------------------------------------------------
 \solution{measurable-sets:exr:borel-cantelli}
 A point $x$ belongs to infinitely many $E_n$ if and only if for every $N$
 there is $n\ge N$ with $x\in E_n$, that is, $x\in\bigcup_{n\ge N}E_n$ for
@@ -50,18 +33,6 @@ the tail of a convergent series, which tends to $0$ as $N\to\infty$. So
 $m(E^*)=0$: almost every point lies in only finitely many $E_n$. This is
 the first Borel--Cantelli lemma; its probabilistic form is in
 Chapter~\ref*{book-ch:probability-spaces}.
-
-% ---------------------------------------------------------------------
-\solution{measurable-sets:exr:dilation}
-Let $\eps>0$ and choose an open $U\supset E$ with
-$\mout(U\setminus E)\le\eps/\lambda^d$. The map $x\mapsto\lambda x$ is a
-bijection of $\R^d$ that maps open sets to open sets, so $\lambda U$ is
-open, contains $\lambda E$, and $\lambda U\setminus\lambda E
-=\lambda(U\setminus E)$. By Exercise~\ref*{book-outer-measure:exr:dilation},
-$\mout(\lambda U\setminus\lambda E)=\lambda^d\mout(U\setminus E)\le\eps$.
-So $\lambda E$ is measurable, and $m(\lambda E)=\mout(\lambda E)=
-\lambda^dm(E)$ by the same exercise. The reflection $x\mapsto-x$ is
-treated in the same way, with factor $1$.
 
 % ---------------------------------------------------------------------
 \solution{measurable-sets:exr:boundary}
