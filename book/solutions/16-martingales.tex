@@ -7,14 +7,17 @@ $S_n^2-n$ is a martingale (Example~\ref*{book-martingales:ex:examples}(b)
 with $\sigma^2=1$). By optional stopping at the bounded time $\tau\wedge n$,
 $\E[S_{\tau\wedge n}^2]=\E[\tau\wedge n]$. As $n\to\infty$,
 $\tau\wedge n\uparrow\tau$, so the right side tends to $\E[\tau]$ by
-monotone convergence; on the left, $S_{\tau\wedge n}^2\to S_\tau^2$ a.s.\
-with $S_{\tau\wedge n}^2\le\max(a,b)^2$, so by dominated convergence
+monotone convergence. Since $|S_{\tau\wedge n}|\le\max(a,b)$, this gives
+$\E[\tau]\le\max(a,b)^2<\infty$, so $\tau<\infty$ almost surely. Then
+$S_{\tau\wedge n}^2\to S_\tau^2$ a.s.\ with $S_{\tau\wedge n}^2\le
+\max(a,b)^2$, so by dominated convergence
 \[
   \E[\tau]=\E[S_\tau^2]=b^2\frac a{a+b}+a^2\frac b{a+b}
   =\frac{ab(a+b)}{a+b}=ab .
 \]
-In particular $\E[\tau]<\infty$, which gives a second proof that
-$\tau<\infty$ almost surely.
+The bound $\E[\tau]\le\max(a,b)^2$, obtained on the way, gives a second
+proof that $\tau<\infty$ almost surely, independent of the one in the
+text.
 
 % ---------------------------------------------------------------------
 \solution{martingales:exr:doubling}

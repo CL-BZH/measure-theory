@@ -60,11 +60,31 @@ A submartingale tends to go up and a supermartingale to go down (a
 supermartingale is the fortune in a game unfavourable to the player);
 $X$ is a submartingale if and only if $-X$ is a supermartingale, and a
 martingale is both. Without mention of a filtration, one uses the
-\emph{natural filtration} $\mathcal F_n=\sigma(X_0,\dots,X_n)$. By the
-tower rule, $\E[X_m\mid\mathcal F_n]=X_n$ for all $m\ge n$ for a
-martingale (by induction on $m$), and taking expectations,
-$\E[X_n]=\E[X_0]$ for all $n$; for a submartingale $\E[X_m\mid\mathcal F_n]
-\ge X_n$ and $\E[X_n]$ increases.
+\emph{natural filtration} $\mathcal F_n=\sigma(X_0,\dots,X_n)$. The
+defining property, stated for one step, extends to several steps.
+
+\begin{lemma}[Several steps]
+\label{martingales:lem:steps}
+If $X$ is a submartingale, then $\E[X_m\mid\mathcal F_n]\ge X_n$ a.s.\ for
+all $m\ge n$, and $\E[X_n]$ increases with $n$. If $X$ is a martingale,
+$\E[X_m\mid\mathcal F_n]=X_n$ a.s.\ for all $m\ge n$, and
+$\E[X_n]=\E[X_0]$ for all $n$.
+\end{lemma}
+
+\begin{proof}
+By induction on $m\ge n$. For $m=n$, $\E[X_n\mid\mathcal F_n]=X_n$ as
+$X_n$ is $\mathcal F_n$-measurable
+(\cref{conditional-expectation:thm:rules}(iv)). If
+$\E[X_m\mid\mathcal F_n]\ge X_n$, then by the tower rule (vi), as
+$\mathcal F_n\subset\mathcal F_m$, and positivity (ii),
+\[
+  \E[X_{m+1}\mid\mathcal F_n]
+  =\E\bigl[\E[X_{m+1}\mid\mathcal F_m]\bigm|\mathcal F_n\bigr]
+  \ge\E[X_m\mid\mathcal F_n]\ge X_n .
+\]
+Taking expectations (rule (iii)) gives $\E[X_m]\ge\E[X_n]$. For a
+martingale, apply this to the submartingales $X$ and $-X$.
+\end{proof}
 
 \begin{example}[Main examples]
 \label{martingales:ex:examples}
@@ -72,18 +92,32 @@ $\E[X_n]=\E[X_0]$ for all $n$; for a submartingale $\E[X_m\mid\mathcal F_n]
 \begin{enumerate}[label=(\alph*)]
   \item \emph{Sums.} Let $\xi_1,\xi_2,\ldots$ be independent and integrable
         with $\E\xi_k=0$, $S_0=0$, $S_n=\xi_1+\dots+\xi_n$, and
-        $\mathcal F_n=\sigma(\xi_1,\dots,\xi_n)$. Then
+        $\mathcal F_n=\sigma(\xi_1,\dots,\xi_n)$. Then $S_n$ is
+        $\mathcal F_n$-measurable and integrable, $\sigma(\xi_{n+1})$ is
+        independent of $\mathcal F_n$ (grouping,
+        \cref{probability-spaces:prop:grouping}), and
         $\E[S_{n+1}\mid\mathcal F_n]=S_n+\E[\xi_{n+1}\mid\mathcal F_n]=
         S_n+\E[\xi_{n+1}]=S_n$ (known variables, independence): $S$ is a
         martingale. With fair $\pm1$ steps it is the \emph{simple random
         walk}.
   \item \emph{Squares.} If moreover $\E\xi_k^2=\sigma^2<\infty$, then
-        $S_n^2-n\sigma^2$ is a martingale: $\E[S_{n+1}^2\mid\mathcal F_n]=
+        $S_n^2-n\sigma^2$ is a martingale. Expand
+        $S_{n+1}^2=S_n^2+2S_n\xi_{n+1}+\xi_{n+1}^2$; all terms are
+        integrable ($S_n\xi_{n+1}$ as a product of two $L^2$ variables).
+        Taking out the known factor $S_n$ and using the independence rule
+        for $\xi_{n+1}$ and $\xi_{n+1}^2$,
+        $\E[S_{n+1}^2\mid\mathcal F_n]=
         S_n^2+2S_n\E[\xi_{n+1}]+\E[\xi_{n+1}^2]=S_n^2+\sigma^2$.
   \item \emph{Products.} If $\eta_k\ge0$ are independent with
-        $\E\eta_k=1$, then $M_n=\eta_1\cdots\eta_n$ is a martingale:
-        $\E[M_{n+1}\mid\mathcal F_n]=M_n\E[\eta_{n+1}]=M_n$ (taking out what
-        is known). Likelihood ratios are of this form
+        $\E\eta_k=1$, then $M_0=1$, $M_n=\eta_1\cdots\eta_n$ is a
+        martingale for $\mathcal F_n=\sigma(\eta_1,\dots,\eta_n)$. By
+        induction, $M_n$ is integrable with $\E[M_n]=1$, since $M_n$ and
+        $\eta_{n+1}$ are independent (grouping) and
+        $\E[M_n\eta_{n+1}]=\E[M_n]\E[\eta_{n+1}]$
+        (\cref{expectation:thm:independent}(i)). Taking out the known
+        factor $M_n$ and using the independence rule for $\eta_{n+1}$,
+        $\E[M_{n+1}\mid\mathcal F_n]=M_n\E[\eta_{n+1}\mid\mathcal F_n]=
+        M_n\E[\eta_{n+1}]=M_n$. Likelihood ratios are of this form
         (\cref{martingales:exr:ville}).
   \item \emph{Information about a fixed variable.} For integrable $X$ and
         any filtration, $X_n=\E[X\mid\mathcal F_n]$ is a martingale, by the
@@ -245,8 +279,8 @@ by $\max(a,b)$, so by optional stopping $\E[S_\tau]=0$:
   \Prob(S_\tau=b)=\frac a{a+b} .
 \]
 For $a=4$, $b=6$ this is $0.4$. Applied to the martingale $S_n^2-n$, the
-same reasoning gives $\E[\tau]=ab=24$
-(\cref{martingales:exr:ruin-time}). A simulation of $100\,000$ walks
+same reasoning gives $\E[\tau]=ab=24$ (proved in
+\cref{martingales:exr:ruin-time}; not used below). A simulation of $100\,000$ walks
 (\texttt{tools/chapter16\_figures.py}) gives $0.403$ and $24.0$.
 \end{example}
 
@@ -300,7 +334,8 @@ $\lambda>0$. Then
 Let $A_k=\{X_0<\lambda,\dots,X_{k-1}<\lambda,X_k\ge\lambda\}\in\mathcal F_k$,
 the event that $X$ first reaches $\lambda$ at time $k$; the $A_k$, $k\le n$,
 are disjoint with union $\{X_n^*\ge\lambda\}$. Since $X_k\ge\lambda$ on
-$A_k$, $\E[X_n\mid\mathcal F_k]\ge X_k$ for $k\le n$, and $A_k\in
+$A_k$, $\E[X_n\mid\mathcal F_k]\ge X_k$ for $k\le n$
+(\cref{martingales:lem:steps}), and $A_k\in
 \mathcal F_k$,
 \[
   \lambda\Prob(A_k)\le\E[X_k\ind_{A_k}]\le\E\bigl[\E[X_n\mid\mathcal F_k]
@@ -328,22 +363,26 @@ $M$, $\E[\max_{k\le n}M_k^2]\le4\E[M_n^2]$.
 \begin{proof}
 We may assume $\|X_n\|_p<\infty$; then $X_n^*\le X_0+\dots+X_n$ (the
 $X_k$ are $\ge0$) is in $L^p$. Indeed each $X_k^p$ is integrable: as
-$0\le X_k\le\E[X_n\mid\mathcal F_k]$ and $x\mapsto x^p$ is increasing on
+$0\le X_k\le\E[X_n\mid\mathcal F_k]$ (\cref{martingales:lem:steps}) and
+$x\mapsto x^p$ is increasing on
 $[0,\infty)$, $X_k^p\le\E[X_n\mid\mathcal F_k]^p\le\E[X_n^p\mid
 \mathcal F_k]$ by conditional Jensen, whose expectation is $\E[X_n^p]$.
-By the layer-cake formula (\cref{products:exr:layer}), the maximal
-inequality, and Tonelli (which gives
+Pointwise, $(X_n^*)^p=\int_0^{X_n^*}p\lambda^{p-1}\,d\lambda=
+\int_0^\infty p\lambda^{p-1}\ind_{\{X_n^*\ge\lambda\}}\,d\lambda$, and the
+set $\{(\omega,\lambda):X_n^*(\omega)\ge\lambda\ge0\}$ is measurable for
+$\mathcal F\otimes\mathcal B$, as in \cref{products:thm:area}. Taking
+expectations and exchanging the order by Tonelli gives the first equality
+below; the inequality is the maximal inequality; and the last equality is
+Tonelli again, with
 $\int_0^\infty p\lambda^{p-2}\ind_{\{X_n^*\ge\lambda\}}\,d\lambda=
-\int_0^{X_n^*}p\lambda^{p-2}\,d\lambda=\frac p{p-1}(X_n^*)^{p-1}$ inside
-the expectation),
+\int_0^{X_n^*}p\lambda^{p-2}\,d\lambda=\frac p{p-1}(X_n^*)^{p-1}$:
 \[
   \E[(X_n^*)^p]=\int_0^\infty p\lambda^{p-1}\Prob(X_n^*\ge\lambda)\,
   d\lambda\le\int_0^\infty p\lambda^{p-2}\E\bigl[X_n
   \ind_{\{X_n^*\ge\lambda\}}\bigr]d\lambda
   =\frac p{p-1}\E\bigl[X_n(X_n^*)^{p-1}\bigr].
 \]
-(The layer cake with $\{f>t\}$ or $\{f\ge t\}$ gives the same integral,
-since the two differ for countably many $t$ at most.) By Hölder with
+By Hölder with
 exponents $p$ and $\frac p{p-1}$, the right side is at most
 $\frac p{p-1}\|X_n\|_p\,\E[(X_n^*)^p]^{(p-1)/p}$. If
 $\E[(X_n^*)^p]>0$, divide by $\E[(X_n^*)^p]^{(p-1)/p}<\infty$ to get
@@ -368,7 +407,11 @@ For $a<b$ and a sequence $x_0,x_1,\dots$, the number $U_n[a,b]$ of
 intervals of time $[s,t]\subset[0,n]$ with $x_s\le a$ and $x_t\ge b$, counted
 greedily: $s_1$ is the first time with $x\le a$, $t_1$ the first time
 after it with $x\ge b$, $s_2$ the first time after $t_1$ with $x\le a$,
-and so on.
+and so on. For a process $X$, whether $s_j\le k$ or $t_j\le k$ is
+decided by $X_0,\dots,X_k$, so $\{s_j\le k\},\{t_j\le k\}\in\mathcal F_k$
+(the $s_j$, $t_j$ are stopping times), and
+$U_n[a,b]=\sum_{j\ge1}\ind_{\{t_j\le n\}}$ is an $\mathcal F_n$-measurable
+random variable.
 
 \begin{lemma}[Upcrossing inequality]
 \label{martingales:lem:upcrossing}
@@ -423,7 +466,9 @@ So $X_\infty=\lim X_n$ exists in $[-\infty,\infty]$ almost surely. Since
 $\E[X_n]\ge\E[X_0]$, $\E|X_n|=2\E[X_n^+]-\E[X_n]\le2\sup_k\E[X_k^+]-
 \E[X_0]$ (as $|x|=2x^+-x$), and by Fatou, since $|X_n|\to|X_\infty|$
 a.s., $\E|X_\infty|\le\liminf\E|X_n|<\infty$; in
-particular $X_\infty$ is finite almost surely.
+particular $X_\infty$ is finite almost surely. Setting $X_\infty=0$ on the
+null set where $X_n$ does not converge to a finite limit, $X_\infty=
+\limsup_nX_n$ outside a null set is a real-valued random variable.
 \end{proof}
 
 \begin{corollary}[Non-negative supermartingales]
@@ -487,7 +532,8 @@ where $\mathcal F_\infty=\sigma\bigl(\bigcup_n\mathcal F_n\bigr)$
 Vitali's theorem.
 
 (b)$\Rightarrow$(c). For $A\in\mathcal F_n$ and $m\ge n$,
-$\E[X_m\ind_A]=\E[\E[X_m\mid\mathcal F_n]\ind_A]=\E[X_n\ind_A]$, and
+$\E[X_m\ind_A]=\E[\E[X_m\mid\mathcal F_n]\ind_A]=\E[X_n\ind_A]$
+(\cref{martingales:lem:steps}), and
 $|\E[X_m\ind_A]-\E[X_\infty\ind_A]|\le\E|X_m-X_\infty|\to0$. So
 $\E[X_\infty\ind_A]=\E[X_n\ind_A]$, and $X_n$ is
 $\mathcal F_n$-measurable and integrable. So $X_n=\E[X_\infty\mid\mathcal F_n]$: take
@@ -565,7 +611,8 @@ converges almost surely, although $\sum_k\frac1k$ diverges.
         martingale is the sequence of predictions $\E[X_\infty\mid
         \mathcal F_n]$ of its limit.
   \item Bounded in $L^2$: convergence a.s.\ and in $L^2$, with the
-        variance of the limit the sum of the variances of the increments.
+        variance of the limit equal to $\operatorname{Var}(X_0)$ plus the
+        sum of the variances of the increments.
 \end{itemize}
 \end{keyidea}
 
