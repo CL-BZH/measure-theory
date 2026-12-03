@@ -65,17 +65,22 @@ $g^-h=(gh)^-$, so subtracting gives $\int g\,d\nu=\int(gh)^+\,d\mu-
 \int(gh)^-\,d\mu=\int gh\,d\mu$.
 \end{proof}
 
-\begin{example}[Densities are unique]
-\label{signed-rn:ex:unique}
+\begin{lemma}[Densities are unique]
+\label{signed-rn:lem:unique}
 If $\mu$ is $\sigma$-finite and $h\mu=h'\mu$, then $h=h'$ $\mu$-almost
-everywhere. Indeed, let $X_n\uparrow X$ with $\mu(X_n)<\infty$ and
+everywhere.
+\end{lemma}
+
+\begin{proof}
+Let $X_n\uparrow X$ with $\mu(X_n)<\infty$ and
 $A=\{h>h'\}\cap X_n\cap\{h'\le k\}$; then $\int_Ah'\,d\mu\le k\mu(X_n)$
 is finite and $\int_A(h-h')\,d\mu=0$ with $h-h'>0$ on $A$, so $\mu(A)=0$
 (\cref{integral:prop:first}(iv)). Letting $k,n\to\infty$, $\mu(h>h')=0$;
-symmetrically $\mu(h'>h)=0$. Without $\sigma$-finiteness this can fail:
-on a one-point space with $\mu(\{x\})=\infty$, the densities $1$ and $2$
-give the same measure.
-\end{example}
+symmetrically $\mu(h'>h)=0$.
+\end{proof}
+
+Without $\sigma$-finiteness this can fail: on a one-point space with
+$\mu(\{x\})=\infty$, the densities $1$ and $2$ give the same measure.
 
 % =====================================================================
 \section{Signed measures}
@@ -205,7 +210,7 @@ and $\nu^-=h^-m$ (red area).}
 \end{figure}
 
 A Hahn decomposition is unique up to sets on which $\nu$ vanishes
-identically (\cref{signed-rn:exr:hahn-unique}). For $\nu=hm$ as in
+identically (proved in \cref{signed-rn:exr:hahn-unique}). For $\nu=hm$ as in
 \cref{signed-rn:fig:hahn}, one is $P=\{h\ge0\}$; the points where $h=0$
 can go to either side.
 
@@ -224,26 +229,53 @@ Lebesgue measure and any measure carried by a countable set.
 
 \begin{corollary}[Jordan decomposition]
 \label{signed-rn:cor:jordan}
-Every signed measure $\nu$ is the difference $\nu=\nu^+-\nu^-$ of two
-finite measures with $\nu^+\perp\nu^-$, namely, for a Hahn decomposition
-$(P,N)$,
+Let $\nu$ be a signed measure and $(P,N)$ a Hahn decomposition for $\nu$.
+For every $A\in\mathcal A$,
 \[
-  \nu^+(A)=\nu(A\cap P),\qquad\nu^-(A)=-\nu(A\cap N).
+  \nu(A\cap P)=\sup\{\nu(B):B\subset A,\ B\in\mathcal A\},\qquad
+  -\nu(A\cap N)=-\inf\{\nu(B):B\subset A,\ B\in\mathcal A\},
 \]
-The \emph{total variation} of $\nu$ is the finite measure
-$|\nu|=\nu^++\nu^-$, and $|\nu(A)|\le|\nu|(A)$ for every $A$.
+so these two quantities do not depend on the choice of $(P,N)$. The
+functions $A\mapsto\nu(A\cap P)$ and $A\mapsto-\nu(A\cap N)$ are finite
+measures, mutually singular, whose difference is $\nu$, and
+$|\nu(A)|\le\nu(A\cap P)-\nu(A\cap N)$.
 \end{corollary}
 
 \begin{proof}
-$\nu^\pm$ are countably additive (restrictions of $\nu$ to $P$ and of
-$-\nu$ to $N$) and non-negative since $P$ is positive and $N$ negative;
-$\nu=\nu^+-\nu^-$ because $A$ is the disjoint union of $A\cap P$ and
-$A\cap N$; and $\nu^+$ vanishes on subsets of $N$, $\nu^-$ on subsets of
-$P$. Finally $|\nu(A)|=|\nu^+(A)-\nu^-(A)|\le\nu^+(A)+\nu^-(A)$.
+For measurable $B\subset A$, $B\cap P$ is a subset of the positive set
+$P$ and $B\cap N$ of the negative set $N$, and $(A\setminus B)\cap P$ is
+a subset of $P$, so
+\[
+  \nu(B)=\nu(B\cap P)+\nu(B\cap N)\le\nu(B\cap P)\le\nu(B\cap P)+
+  \nu((A\setminus B)\cap P)=\nu(A\cap P),
+\]
+and $B=A\cap P$ attains the bound: the supremum is $\nu(A\cap P)$.
+Likewise $\nu(B)\ge\nu(B\cap N)\ge\nu(A\cap N)$, with equality for
+$B=A\cap N$. The functions $\nu^P(A)=\nu(A\cap P)$ and
+$\nu_N(A)=-\nu(A\cap N)$ are countably additive (if $A=\bigcup_kA_k$
+disjointly, then $A\cap P=\bigcup_k(A_k\cap P)$ disjointly), finite, and
+non-negative since $P$ is positive and $N$ negative; $\nu=\nu^P-\nu_N$
+because $A$ is the disjoint union of $A\cap P$ and $A\cap N$; and
+$\nu^P$ vanishes on subsets of $N$, $\nu_N$ on subsets of $P$, so
+$\nu^P\perp\nu_N$. Finally $|\nu(A)|=|\nu^P(A)-\nu_N(A)|\le
+\nu^P(A)+\nu_N(A)$.
 \end{proof}
 
-The parts $\nu^\pm$ do not depend on the choice of $P$: $\nu^+(A)$ is the
-largest value of $\nu$ on subsets of $A$ (\cref{signed-rn:exr:sup}). For
+\begin{definition}[Jordan parts and total variation]
+\label{signed-rn:def:jordan}
+For a signed measure $\nu$, the \emph{positive} and \emph{negative parts}
+are
+\[
+  \nu^+(A)=\sup\{\nu(B):B\subset A,\ B\in\mathcal A\},\qquad
+  \nu^-(A)=-\inf\{\nu(B):B\subset A,\ B\in\mathcal A\},
+\]
+and the \emph{total variation} is $|\nu|=\nu^++\nu^-$.
+\end{definition}
+
+By \cref{signed-rn:cor:jordan}, for every Hahn decomposition $(P,N)$,
+$\nu^+(A)=\nu(A\cap P)$ and $\nu^-(A)=-\nu(A\cap N)$; so $\nu^+$, $\nu^-$
+and $|\nu|$ are finite measures, $\nu=\nu^+-\nu^-$ with
+$\nu^+\perp\nu^-$, and $|\nu(A)|\le|\nu|(A)$ for every $A$. For
 $\nu=hm$, $\nu^\pm=h^\pm m$ and $|\nu|=|h|m$.
 
 % =====================================================================
@@ -350,7 +382,7 @@ $h=h'w$ works.
 $\mu$-null sets carrying $\lambda,\lambda'$, and $Z=S\cup S'$. For
 $A\subset X\setminus Z$, $\lambda(A)=\lambda'(A)=0$, so $\int_Ah\,d\mu=
 \int_Ah'\,d\mu$; for $A\subset Z$ both integrals are $0$. So $h\mu=h'\mu$,
-and $h=h'$ $\mu$-a.e.\ (\cref{signed-rn:ex:unique}); then $\lambda=
+and $h=h'$ $\mu$-a.e.\ (\cref{signed-rn:lem:unique}); then $\lambda=
 \lambda'$.
 
 \emph{Absolutely continuous case.} If $\nu\ll\mu$, then
@@ -392,7 +424,7 @@ finite-valued. Replacing $h_n$ by $h_n\ind_{Y_n}$ also changes nothing:
 $\int_A h_n\ind_{Y_n}\,d\mu=\nu_n(A\cap Y_n)=\nu(A\cap Y_n)=\nu_n(A)$. Then $h=\sum_nh_n$ is finite-valued and
 $\nu=\sum_n\nu_n=h\mu$ by \cref{integral:cor:mct}(iii); $h$ is
 finite-valued because at each point at most one $h_n$ is nonzero.
-Uniqueness is \cref{signed-rn:ex:unique}, as $\mu$ is $\sigma$-finite.
+Uniqueness is \cref{signed-rn:lem:unique}, as $\mu$ is $\sigma$-finite.
 \end{proof}
 
 \begin{example}[$\sigma$-finiteness of $\mu$ is needed]
@@ -451,7 +483,9 @@ So the distribution function of a probability measure $\mu$ on $\R$ is
 absolutely continuous exactly when $\mu$ has a density, and the density
 is $F'$. The Cantor distribution (\cref{measure-spaces:ex:cantor-measure})
 has a continuous distribution function, the Cantor function, which is not
-absolutely continuous; accordingly it is singular with respect to $m$.
+absolutely continuous, so the Cantor distribution has no density; in
+fact it is singular with respect to $m$, being carried by the $m$-null
+Cantor set $C$ (\cref{measure-spaces:ex:cantor-measure}).
 Combining the Lebesgue decomposition with the atoms of $\mu$ gives the
 complete picture (\cref{signed-rn:exr:three-parts}): every probability
 measure on $\R$ is a mixture of a discrete part (atoms), an absolutely
@@ -514,14 +548,6 @@ order.
 
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
-
-\begin{exercise}[Positive and negative parts as extremes]
-\label{signed-rn:exr:sup}
-Let $\nu$ be a signed measure. Show that
-$\nu^+(A)=\sup\{\nu(B):B\subset A,\ B\in\mathcal A\}$ and
-$\nu^-(A)=-\inf\{\nu(B):B\subset A,\ B\in\mathcal A\}$. Deduce that
-$\nu^\pm$ do not depend on the Hahn decomposition used to define them.
-\end{exercise}
 
 \begin{exercise}[Uniqueness of the Hahn decomposition]
 \label{signed-rn:exr:hahn-unique}

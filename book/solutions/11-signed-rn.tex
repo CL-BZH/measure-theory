@@ -2,18 +2,6 @@
 \solchapter{ch:signed-rn}{Signed Measures and the Radon--Nikodym Theorem}
 
 % ---------------------------------------------------------------------
-\solution{signed-rn:exr:sup}
-Let $(P,N)$ be the Hahn decomposition used to define $\nu^\pm$. For
-measurable $B\subset A$,
-\[
-  \nu(B)=\nu^+(B)-\nu^-(B)\le\nu^+(B)\le\nu^+(A),
-\]
-and $B=A\cap P$ gives $\nu(B)=\nu^+(A)$; so the supremum is attained and
-equals $\nu^+(A)$. Likewise $\nu(B)\ge-\nu^-(B)\ge-\nu^-(A)$, with equality
-for $B=A\cap N$. The right sides of both formulas involve only $\nu$, not
-$P$, so $\nu^\pm$ are the same for every Hahn decomposition.
-
-% ---------------------------------------------------------------------
 \solution{signed-rn:exr:hahn-unique}
 The set $E=P\setminus P'$ lies in $P\cap N'$. Every measurable $C\subset
 E$ has $\nu(C)\ge0$ (as $C\subset P$) and $\nu(C)\le0$ (as $C\subset N'$),
@@ -51,7 +39,7 @@ $g=\ind_Aa\ge0$ gives
   \lambda(A)=\int_Aa\,d\nu=\int\ind_Aab\,d\mu=\int_Aab\,d\mu .
 \]
 So $\lambda=(ab)\mu$, and by uniqueness of densities
-(Example~\ref*{book-signed-rn:ex:unique}), $\frac{d\lambda}{d\mu}=ab$
+(Lemma~\ref*{book-signed-rn:lem:unique}), $\frac{d\lambda}{d\mu}=ab$
 $\mu$-almost everywhere.
 
 If also $\mu\ll\nu$, apply this with $\lambda=\mu$:
