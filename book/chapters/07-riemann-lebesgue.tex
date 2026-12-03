@@ -130,7 +130,7 @@ at $x$.
 
 \begin{lemma}
 \label{riemann-lebesgue:lem:closed}
-For every $\eps>0$, the set $D_\eps=\{x\in[a,b]:\omega_f(x)\ge\eps\}$ is
+Let $f\colon[a,b]\to\R$ be bounded. For every $\eps>0$, the set $D_\eps=\{x\in[a,b]:\omega_f(x)\ge\eps\}$ is
 closed, and the set of discontinuities of $f$ is
 $D=\bigcup_{k\ge1}D_{1/k}$.
 \end{lemma}
@@ -236,7 +236,7 @@ and $f$ is Riemann integrable by Riemann's criterion.
   \item Dirichlet's function $\ind_\Q$ is discontinuous at every point of
         $[0,1]$: not Riemann integrable.
   \item For a set $E\subset[a,b]$, $\ind_E$ is discontinuous exactly on the
-        boundary $\partial E$. So $\ind_E$ is Riemann integrable iff
+        boundary $\partial E$, except possibly at $a$ and $b$. So $\ind_E$ is Riemann integrable iff
         $\partial E$ is null, which by \cref{measurable-sets:exr:boundary}
         and \cref{why-measure:exr:indicator} is again Jordan
         measurability.
@@ -286,13 +286,20 @@ the sequence since $c\mapsto\int_a^cf$ is increasing.
 (\cref{why-measure:lem:abs}), so by (i) applied to $|f|$,
 $\int_{[a,b)}|f|\,dm=\int_a^b|f|<\infty$.
 Then $|f\ind_{[a,c_n]}|\le|f|$, and dominated convergence gives
-$\int_{[a,c_n]}f\,dm\to\int_{[a,b)}f\,dm$; the left side is
-$\int_a^{c_n}f\to\int_a^bf$.
+$\int_a^{c_n}f=\int_{[a,c_n]}f\,dm\to\int_{[a,b)}f\,dm$. This holds for
+every sequence $c_n\uparrow b$ with $c_n>a$, so
+$\lim_{c\to b^-}\int_a^cf$ exists and equals $\int_{[a,b)}f\,dm$: the
+improper integral of $f$ converges, and $\int_a^bf=\int_{[a,b)}f\,dm$.
 
 (iii) By (i), $\int_{[a,b)}|f|\,dm=\infty$, so $f$ is not integrable; the
 formula is the definition of the improper integral together with
 \cref{riemann-lebesgue:thm:agree}.
 \end{proof}
+
+The same statements hold, with the same proof (use $f\ind_{[c_n,b]}$ with
+$c_n\downarrow a$), for $f\colon(a,b]\to\R$, $-\infty\le a<b$, Riemann
+integrable on every $[c,b]$ with $a<c<b$: the improper integral at the
+left end point.
 
 \begin{example}[Improper integrals as Lebesgue integrals]
 \label{riemann-lebesgue:ex:improper}
@@ -344,9 +351,9 @@ $|c_i|m(A_i)\le\int|\psi|<\infty$ and $m(A_i)<\infty$.
 
 \emph{Step 2: indicators of sets of finite measure.} Each $A_i$ is close
 to a finite union of intervals $B_i$: $m(A_i\symdiff B_i)<\eps/(3k|c_i|)$.
-This is Littlewood's first principle
-(\cref{measurable-sets:exr:littlewood}): take an open $V\supset A_i$ with
-$m(V\setminus A_i)$ small, write $V$ as a countable union of almost
+This is Littlewood's first principle, which we prove here: take an open
+$V\supset A_i$ with $m(V\setminus A_i)$ small
+(\cref{measurable-sets:thm:equivalent}(i)), write $V$ as a countable union of almost
 disjoint closed intervals of total length $m(V)<\infty$
 (\cref{outer-measure:lem:open-dyadic}), and keep finitely many of them,
 whose union $B_i\subset V$ has $m(V\setminus B_i)$ small (the tail of a
@@ -403,22 +410,33 @@ construction. Then:
 \begin{proof}
 (i) $U_n\uparrow U$, so
 $d_1(\varphi_n,\ind_U)=m(U\setminus U_n)\to0$ by continuity from below
-(\cref{measurable-sets:exr:fat}: $m(U)=\frac12<\infty$). A sequence
+($m(U)\le1<\infty$). A sequence
 converging for $d_1$ is Cauchy, by the triangle inequality.
 
 (ii) Suppose $h$ is Riemann integrable with $d_1(\varphi_n,h)\to0$. Then
 $\int|h-\ind_U|\le d_1(h,\varphi_n)+d_1(\varphi_n,\ind_U)\to0$, so
 $h=\ind_U$ almost everywhere. We show that $h$ is discontinuous at every
-point of $K$; since $m(K)=\frac12>0$, this contradicts Lebesgue's criterion.
+point of $K$; since $m(K)>0$ (shown below), this contradicts Lebesgue's
+criterion. Recall that at step $k$ an open interval of length $4^{-k}$
+is removed from the middle of each of the $2^{k-1}$ intervals of
+$K_{k-1}$. By induction on $n$, the $2^n$ intervals of $K_n$ all have
+the same length $L_n$: if those of $K_{n-1}$ all have length $L_{n-1}$,
+those of $K_n$ all have length $(L_{n-1}-4^{-n})/2$; with $L_0=1$ this
+gives $L_n=2^{-n-1}+2^{-2n-1}$ (as one checks by induction), so
+$L_n\to0$.
+
 Let $x\in K$ and $\delta>0$. The point $x$ lies in one of the $2^n$
-closed intervals of $K_n$, of length $L_n\to0$; for $n$ large this interval
-$J$ lies in $(x-\delta,x+\delta)$. At each step the same length is
-removed from the middle of every interval, so the $2^n$ intervals of $K_n$
-have the same length and the construction inside each of them is the same
-up to translation: the sets $K\cap J'$, $J'$ an interval of $K_n$, are
-translates of one another, with equal measures adding up to $m(K)$. So
-$m(K\cap J)=2^{-n}m(K)>0$; and $J$ contains a removed open interval, so
-$m(U\cap J)>0$. Since $h=\ind_U$ a.e., $h$ takes the value $1$ at points
+closed intervals $J$ of $K_n$, and for $n$ large $J$ lies in
+$(x-\delta,x+\delta)$. For $k>n$, $J$ contains $2^{k-1-n}$ intervals of
+$K_{k-1}$ (each interval splits into two at each step), so the open
+intervals removed from $J$ at steps $n<k\le N$ have total length
+$\sum_{k=n+1}^N2^{k-1-n}4^{-k}$, and by continuity from above
+\[
+  m(K\cap J)=L_n-\sum_{k>n}2^{k-1-n}4^{-k}=L_n-2^{-n-1}\sum_{k>n}2^{-k}
+  =L_n-2^{-2n-1}=2^{-n-1}>0 .
+\]
+In particular $m(K)\ge m(K\cap J)>0$. And $J$ contains the open
+interval removed from it at step $n+1$, so $m(U\cap J)>0$. Since $h=\ind_U$ a.e., $h$ takes the value $1$ at points
 of $U\cap J$ and the value $0$ at points of $K\cap J$, in every
 neighbourhood of $x$. So $\omega_h(x)\ge1$: $h$ is discontinuous at $x$.
 \end{proof}
