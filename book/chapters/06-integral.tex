@@ -67,8 +67,9 @@ B$. These $2^m$ sets are measurable, pairwise disjoint and cover $X$, and
 on $D_\epsilon$ the function $\varphi$ takes the value
 $v_\epsilon=\sum_j\epsilon_ja_j$. Each $B_j$ is the disjoint union of the
 $D_\epsilon$ with $\epsilon_j=1$, and each $A_i$ is the disjoint union of
-the $D_\epsilon$ with $v_\epsilon=c_i$. Rearranging sums of non-negative
-terms,
+the $D_\epsilon$ with $v_\epsilon=c_i$; if $v_\epsilon$ is not one of
+the values $c_i$, then $D_\epsilon=\varnothing$ and the term below is
+$0$. Rearranging sums of non-negative terms,
 \begin{align*}
   \sum_ja_j\mu(B_j)&=\sum_ja_j\sum_{\epsilon:\,\epsilon_j=1}
     \mu(D_\epsilon)
@@ -156,9 +157,22 @@ $\int_a^bf$ when $E=[a,b]$ and no confusion with the Riemann integral can
 arise (\cref{integral:prop:riemann}).
 \end{definition}
 
-By \cref{integral:prop:simple}(ii), for a simple $\varphi\ge0$ the supremum
-is attained at $\varphi$ itself, so the two definitions agree. The
-definition approximates $f$ \emph{from below} only; there is no upper
+\begin{lemma}[Consistency]
+\label{integral:lem:consistent}
+For a simple $\varphi\ge0$, the integral of
+\cref{integral:def:nonnegative} equals the integral of
+\cref{integral:def:simple}.
+\end{lemma}
+
+\begin{proof}
+$\varphi$ itself is a simple function with $0\le\varphi\le\varphi$, so the
+supremum is at least $\int\varphi$ in the sense of
+\cref{integral:def:simple}; and every simple $\psi$ with
+$0\le\psi\le\varphi$ has $\int\psi\le\int\varphi$ by
+\cref{integral:prop:simple}(ii), so the supremum is at most that value.
+\end{proof}
+
+The definition approximates $f$ \emph{from below} only; there is no upper
 integral. This is enough because, as
 \cref{measurable-functions:thm:approximation} showed, simple functions
 approach any measurable $f\ge0$ from below.
@@ -263,6 +277,23 @@ $f\ind_E=\sum_nf\ind_{E_n}$, so (iii) gives countable additivity. The last
 statement is \cref{integral:prop:first}(vi).
 \end{proof}
 
+\begin{lemma}[Integrals for a restricted measure]
+\label{integral:lem:restriction}
+Let $A\in\mathcal A$ and $\mu_A(E)=\mu(E\cap A)$
+(\cref{measure-spaces:ex:measures}). For measurable $g\ge0$,
+$\int g\,d\mu_A=\int_Ag\,d\mu$.
+\end{lemma}
+
+\begin{proof}
+For $g=\ind_E$, both sides are $\mu(E\cap A)$. Both sides are linear in
+simple $g\ge0$ (\cref{integral:prop:simple}(i)), so they agree for
+simple functions. For general $g$, take simple $0\le\varphi_n\uparrow g$;
+then $0\le\varphi_n\ind_A\uparrow g\ind_A$, and
+\cref{integral:cor:mct}(i) applied for $\mu_A$ and for $\mu$ gives
+$\int g\,d\mu_A=\lim_n\int\varphi_n\,d\mu_A=\lim_n\int\varphi_n\ind_A\,d\mu
+=\int g\ind_A\,d\mu$.
+\end{proof}
+
 \begin{example}[The integral through level sets]
 \label{integral:ex:level-sets}
 Let $f(x)=0.5+0.35\sin(2\pi x)+0.1x$ on $[0,1]$ and $\varphi_n=\lfloor
@@ -292,7 +323,7 @@ $2^{-n}$ of the limit, since $0\le f-\varphi_n<2^{-n}$.
         $0$, and monotone convergence confirms $\lim_k\int=\int\lim_k$.
   \item \emph{Singular at every rational.} For the function
         $f=\sum_k2^{-k}g_k$ of \cref{why-measure:ex:everywhere-singular},
-        which is unbounded on every interval, (iii) gives
+        which is unbounded on every interval, \cref{integral:cor:mct}(iii) gives
         $\int_{[0,1]}f\,dm=\sum_k2^{-k}\int_{[0,1]}g_k\,dm$. On
         $[r_k+\frac1n,1]$, $g_k$ is continuous, and
         $g_k\ind_{[r_k+1/n,1]}\uparrow g_k$ as $n\to\infty$; by
@@ -463,8 +494,8 @@ not follow their limit.
 
 \begin{corollary}[Bounded convergence]
 \label{integral:cor:bounded}
-If $\mu(X)<\infty$, $f_n\to f$ almost everywhere and $|f_n|\le M$ for all
-$n$, then $\int f_n\to\int f$.
+If $\mu(X)<\infty$, $f_n$ and $f$ are measurable, $f_n\to f$ almost
+everywhere and $|f_n|\le M$ for all $n$, then $\int f_n\to\int f$.
 \end{corollary}
 
 \begin{proof}
@@ -539,13 +570,16 @@ measurable, and for $f\colon\N\to[0,\infty]$,
 \label{integral:eq:counting}
   \int f\,d\#=\sum_{n=1}^{\infty}f(n).
 \end{equation}
-Indeed $f\ind_{\{1,\dots,N\}}=\sum_{n\le N}f(n)\ind_{\{n\}}$ is simple with
-integral $\sum_{n\le N}f(n)$, and it increases to $f$; monotone convergence
-does the rest. A function is integrable for counting measure exactly when
+Indeed $f=\sum_nf(n)\ind_{\{n\}}$, so by the series form of monotone
+convergence (\cref{integral:cor:mct}(iii)) it suffices that
+$\int c\ind_{\{n\}}\,d\#=c$ for $c\in[0,\infty]$. For finite $c$ this is
+the integral of a simple function, $c\,\#(\{n\})=c$; for $c=\infty$, the
+simple functions $k\ind_{\{n\}}\le\infty\ind_{\{n\}}$ give
+$\int\infty\ind_{\{n\}}\,d\#\ge k$ for every $k$. A function is integrable for counting measure exactly when
 $\sum_n|f(n)|<\infty$, and then its integral is the sum of the absolutely
 convergent series. So the theory of absolutely convergent series is a
 special case of integration, and the convergence theorems become theorems
-about series (\cref{integral:exr:series}).
+about series.
 
 \paragraph{Push-forward.} If $T\colon X\to Y$ is measurable, integrals
 against the image measure $T_*\mu$ of
