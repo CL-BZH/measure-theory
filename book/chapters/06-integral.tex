@@ -294,6 +294,23 @@ $\int g\,d\mu_A=\lim_n\int\varphi_n\,d\mu_A=\lim_n\int\varphi_n\ind_A\,d\mu
 =\int g\ind_A\,d\mu$.
 \end{proof}
 
+\begin{lemma}[Translation invariance of the integral]
+\label{integral:lem:translation}
+Let $h\colon\R^d\to[0,\infty]$ be Lebesgue measurable and $y\in\R^d$.
+Then $x\mapsto h(x+y)$ is Lebesgue measurable and
+$\int h(x+y)\,dx=\int h(x)\,dx$. The same holds for integrable $h$.
+\end{lemma}
+
+\begin{proof}
+$\{x:h(x+y)>a\}=\{h>a\}-y$ is measurable by
+\cref{measurable-sets:lem:invariance}. For $h=\ind_E$, the left side is
+$m(E-y)=m(E)$ by the same lemma. Both sides are linear in simple
+$h\ge0$, so they agree for simple functions; for general $h\ge0$, take
+simple $0\le\varphi_n\uparrow h$, so that $\varphi_n(\cdot+y)\uparrow
+h(\cdot+y)$, and apply monotone convergence on both sides. For integrable
+$h$, apply this to $h^+$ and $h^-$ and subtract.
+\end{proof}
+
 \begin{example}[The integral through level sets]
 \label{integral:ex:level-sets}
 Let $f(x)=0.5+0.35\sin(2\pi x)+0.1x$ on $[0,1]$ and $\varphi_n=\lfloor
