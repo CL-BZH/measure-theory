@@ -115,13 +115,12 @@ $F(x)>\frac1{4x}$.
 \emph{No dominating function.} Let $g$ be as in the statement and
 $0<a<\frac12$. Then $g\ge f_n\ge0$ on $(0,1]$ for all $n$, so $g\ge F$, and
 by the lower bound $g(x)\ge h(x)=\frac{1}{4x}$ on $[a,\frac12]$. The
-integral is monotone: if $g\ge h$ on a cell, then $\inf g\ge\inf h$
-there, so $L(g,P)\ge L(h,P)$ for every partition, and taking suprema
-$\int g\ge\int h$ when both are integrable. Since $h$ is continuous on
+integral is monotone (Lemma~\ref*{book-why-measure:lem:properties}(i)).
+Since $h$ is continuous on
 $[a,\frac12]$ and $g\ge0$ on $[\frac12,1]$, and since $g$, integrable on
 $[a,1]$, is integrable on $[a,\frac12]$ and on $[\frac12,1]$ with
-$\int_a^1g=\int_a^{1/2}g+\int_{1/2}^1g$ (Step~1 of the solution of
-Exercise~\ref*{book-why-measure:exr:abs-conv} below),
+$\int_a^1g=\int_a^{1/2}g+\int_{1/2}^1g$
+(Lemma~\ref*{book-why-measure:lem:properties}),
 \[
   \int_a^1g\ \ge\ \int_a^{1/2}\frac{dx}{4x}
   =\frac14\Bigl[\ln x\Bigr]_a^{1/2}=\frac14\ln\frac{1}{2a}
@@ -130,60 +129,6 @@ Exercise~\ref*{book-why-measure:exr:abs-conv} below),
 So no function that dominates all the tents has a finite (improper)
 integral. This is why the dominated convergence theorem
 (Chapter~\ref*{book-ch:integral}) does not apply to the tents.
-
-% ---------------------------------------------------------------------
-\solution{why-measure:exr:abs-conv}
-\emph{Idea.} The partial integrals $F(c)=\int_a^cf$ move less than the
-partial integrals $G(c)=\int_a^c|f|$, which converge; so $F$ satisfies the
-Cauchy criterion.
-
-\emph{Step 1: two properties of the Riemann integral.} Let $g$ be Riemann
-integrable on $[c,c']$.
-\begin{itemize}
-  \item \emph{Monotonicity.} If $h\le g$ is also integrable, then on every
-        cell $\inf h\le\inf g$, so $L(h,P)\le L(g,P)$ for every $P$; taking
-        suprema, $\int_c^{c'}h\le\int_c^{c'}g$. Since $L(-g,P)=-U(g,P)$
-        (the infimum of $-g$ is minus the supremum of $g$), $-g$ is
-        integrable with $\int(-g)=-\int g$. Applying monotonicity to
-        $-|g|\le g\le|g|$ (with Lemma~\ref*{book-why-measure:lem:abs} for $|g|$)
-        gives $\bigl|\int_c^{c'}g\bigr|\le\int_c^{c'}|g|$.
-  \item \emph{Additivity over intervals.} Let $a<c<c'$ and let $g$ be
-        bounded on $[a,c']$. A partition $P$ of $[a,c']$ that contains $c$
-        is the concatenation of a partition $P_1$ of $[a,c]$ and a
-        partition $P_2$ of $[c,c']$, and $L(g,P)=L(g,P_1)+L(g,P_2)$; every
-        partition can be refined to contain $c$, which only increases the
-        lower sum (Lemma~\ref*{book-why-measure:lem:refine}). So the lower
-        integral over $[a,c']$ is the supremum of $L(g,P_1)+L(g,P_2)$ over
-        independent choices of $P_1$ and $P_2$, which is the sum of the
-        lower integrals over $[a,c]$ and $[c,c']$; likewise for upper
-        integrals. If $g$ is integrable on $[a,c']$, the difference of
-        the upper and lower integrals over $[a,c']$, which is $0$, is the
-        sum of the corresponding differences over $[a,c]$ and $[c,c']$,
-        both $\ge0$; so both vanish: $g$ is integrable on $[a,c]$ and on
-        $[c,c']$, and $\int_a^{c'}g=\int_a^cg+\int_c^{c'}g$.
-\end{itemize}
-
-\emph{Step 2: the Cauchy criterion.} Put $F(c)=\int_a^cf$ and
-$G(c)=\int_a^c|f|$ for $a<c<b$. For $a<c<c'<b$, by Step~1 applied to $f$
-and to $|f|$,
-\[
-  |F(c')-F(c)|=\Bigl|\int_c^{c'}f\Bigr|\le\int_c^{c'}|f|=G(c')-G(c).
-\]
-By hypothesis $G(c)$ has a finite limit as $c\to b^-$, so it satisfies the
-Cauchy criterion: for every $\eps>0$ there is $c_0<b$ with
-$|G(c')-G(c)|<\eps$ for all $c,c'\in(c_0,b)$. By the inequality, the same
-$c_0$ works for $F$, so $F(c)$ has a finite limit as $c\to b^-$ (Cauchy
-criterion for limits of functions): the improper integral of $f$
-converges.
-
-\emph{Step 3: the bound.} For every $c$, $|F(c)|\le G(c)$ by Step~1, and
-$G$ is increasing (its increments $\int_c^{c'}|f|$ are $\ge0$), so
-$G(c)\le\int_a^b|f|$. Letting $c\to b^-$,
-$\bigl|\int_a^bf\bigr|\le\int_a^b|f|$.
-
-\emph{Remark.} The converse fails: $\frac{\sin x}{x}$ on $[0,\infty)$
-converges but not absolutely (see the pitfall on conditional convergence in
-Section~\ref*{book-why-measure:sec:unbounded} of the book).
 
 % ---------------------------------------------------------------------
 \solution{why-measure:exr:null}

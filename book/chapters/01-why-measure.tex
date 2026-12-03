@@ -660,21 +660,129 @@ criterion (\cref{why-measure:prop:criterion}) applies to $|f|$ because it
 applies to $f$.
 \end{proof}
 
+The converse fails. On $[0,1]$ let $f(x)=1$ for rational $x$ and
+$f(x)=-1$ for irrational $x$. Then $|f|=1$ is Riemann integrable. But
+every cell of every partition contains both rational and irrational
+points, so $M_j=1$ and $m_j=-1$, $U(f,P)=1$ and $L(f,P)=-1$ for every
+$P$: $f$ is not Riemann integrable (compare
+\cref{why-measure:ex:dirichlet}).
+
+The proofs below use two elementary properties of the Riemann integral.
+
+\begin{lemma}[Monotonicity and additivity]
+\label{why-measure:lem:properties}
+Let $f,g\colon[a,b]\to\R$ be Riemann integrable.
+\begin{enumerate}[label=(\roman*)]
+  \item If $f\le g$, then $\int_a^bf\le\int_a^bg$. The function $-f$ is
+        Riemann integrable with $\int_a^b(-f)=-\int_a^bf$, and
+        $\bigl|\int_a^bf\bigr|\le\int_a^b|f|$. A constant $k$ has
+        $\int_a^bk=k(b-a)$.
+  \item For $a<c<b$, $f$ is Riemann integrable on $[a,c]$ and on $[c,b]$,
+        and $\int_a^bf=\int_a^cf+\int_c^bf$. Conversely, a bounded function
+        that is Riemann integrable on $[a,c]$ and on $[c,b]$ is Riemann
+        integrable on $[a,b]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $f\le g$, then on every cell $\inf f\le\inf g$, so
+$L(f,P)\le L(g,P)$ for every $P$; taking suprema,
+$\int_a^bf\le\int_a^bg$. On every cell the infimum of $-f$ is minus the
+supremum of $f$, so $L(-f,P)=-U(f,P)$ and $U(-f,P)=-L(f,P)$; hence the
+lower and upper integrals of $-f$ are $-\int_a^bf$. By
+\cref{why-measure:lem:abs}, $|f|$ is integrable, and monotonicity applied
+to $-|f|\le f\le|f|$ gives $-\int_a^b|f|\le\int_a^bf\le\int_a^b|f|$.
+For a constant $k$, every lower and upper sum is $k(b-a)$.
+
+(ii) Let $h\colon[a,b]\to\R$ be bounded. A partition $P$ of $[a,b]$ that
+contains $c$ is the concatenation of a partition $P_1$ of $[a,c]$ and a
+partition $P_2$ of $[c,b]$, and $L(h,P)=L(h,P_1)+L(h,P_2)$. Every
+partition can be refined to contain $c$, which only increases the lower
+sum (\cref{why-measure:lem:refine}). So the lower integral of $h$ over
+$[a,b]$ is the supremum of $L(h,P_1)+L(h,P_2)$ over independent choices of
+$P_1$ and $P_2$, which is the sum of the lower integrals over $[a,c]$ and
+$[c,b]$; likewise for upper integrals. If $h=f$ is integrable on $[a,b]$,
+the difference of its upper and lower integrals over $[a,b]$, which is
+$0$, is the sum of the corresponding differences over $[a,c]$ and
+$[c,b]$, both $\ge0$ (\cref{why-measure:lem:lower-upper}); so both vanish,
+$f$ is integrable on $[a,c]$ and on $[c,b]$, and adding the two equal
+lower and upper integrals gives $\int_a^bf=\int_a^cf+\int_c^bf$.
+Conversely, if $h$ is integrable on $[a,c]$ and on $[c,b]$, its lower and
+upper integrals over $[a,b]$ are both the sum of the two integrals, so $h$
+is integrable on $[a,b]$.
+\end{proof}
+
 \begin{definition}[Improper Riemann integral]
 \label{why-measure:def:improper}
 Let $a<b\le+\infty$ and let $f\colon[a,b)\to\R$ be Riemann integrable on
 $[a,c]$ for every $c$ with $a<c<b$. If the limit
+$\lim_{c\to b^-}\int_a^cf$ exists and is a real number, the
+\emph{improper integral} of $f$ on $[a,b)$ \emph{converges}, and we write
 \[
   \int_a^bf=\lim_{c\to b^-}\int_a^cf
 \]
-exists and is a real number, the \emph{improper integral} of $f$ on
-$[a,b)$ \emph{converges}, and its value is this limit. It \emph{converges
-absolutely} if the improper integral of $|f|$ converges, and
+for its value. It \emph{converges absolutely} if the improper integral of $|f|$ converges, and
 \emph{conditionally} if it converges but not absolutely. Improper integrals
 at the left end point, $\lim_{c\to a^+}\int_c^bf$, are defined in the same
 way; an integral that is improper at both ends, or at an interior point,
 is split into a sum of integrals each improper at one end only.
 \end{definition}
+
+By \cref{why-measure:lem:abs}, $|f|$ is Riemann integrable on every
+$[a,c]$, so the improper integral of $|f|$ makes sense. The symbol
+$\int_a^bf$ now has two meanings when $b$ is finite and $f$ is Riemann
+integrable on all of $[a,b]$; they agree.
+
+\begin{lemma}[Proper integrals are improper integrals]
+\label{why-measure:lem:consistent}
+Let $a<b$ be real and $f\colon[a,b]\to\R$ Riemann integrable. Then
+$\lim_{c\to b^-}\int_a^cf=\int_a^bf$, and likewise
+$\lim_{c\to a^+}\int_c^bf=\int_a^bf$.
+\end{lemma}
+
+\begin{proof}
+Let $|f|\le M$. For $a<c<b$, by \cref{why-measure:lem:properties}(ii),
+$f$ is integrable on $[a,c]$ and on $[c,b]$, with
+$\int_a^bf-\int_a^cf=\int_c^bf$, and by (i) and \cref{why-measure:lem:abs},
+$\bigl|\int_c^bf\bigr|\le\int_c^b|f|\le\int_c^bM=M(b-c)$, which tends to
+$0$ as $c\to b^-$. The left end point is handled in the same way.
+\end{proof}
+
+\begin{proposition}[Absolute convergence implies convergence]
+\label{why-measure:prop:abs-conv}
+Let $f$ be as in \cref{why-measure:def:improper}. If the improper integral
+of $|f|$ on $[a,b)$ converges, then the improper integral of $f$
+converges, and $\bigl|\int_a^bf\bigr|\le\int_a^b|f|$.
+\end{proposition}
+
+\begin{proof}
+Put $F(c)=\int_a^cf$ and $G(c)=\int_a^c|f|$ for $a<c<b$. For
+$a<c<c'<b$, by \cref{why-measure:lem:properties} applied on $[a,c']$ to
+$f$ and to $|f|$,
+\[
+  |F(c')-F(c)|=\Bigl|\int_c^{c'}f\Bigr|\le\int_c^{c'}|f|=G(c')-G(c).
+\]
+By hypothesis $G(c)$ has a finite limit as $c\to b^-$, so it satisfies the
+Cauchy criterion: for every $\eps>0$ there is $c_0<b$ with
+$|G(c')-G(c)|<\eps$ for all $c,c'\in(c_0,b)$. By the inequality, the same
+$c_0$ works for $F$, so $F(c)$ has a finite limit as $c\to b^-$ (Cauchy
+criterion for limits of functions): the improper integral of $f$
+converges. For the bound, $|F(c)|\le G(c)$ by
+\cref{why-measure:lem:properties}(i), and $G$ is increasing (its
+increments $\int_c^{c'}|f|$ are $\ge0$), so $G(c)\le\int_a^b|f|$. Letting
+$c\to b^-$ gives $\bigl|\int_a^bf\bigr|\le\int_a^b|f|$.
+\end{proof}
+
+The converse fails: the pitfall below gives an improper integral that
+converges but not absolutely. So, for $f$ Riemann integrable on every
+$[a,c]$,
+\[
+  \text{proper: } f\text{ integrable}\Rightarrow|f|\text{ integrable};
+  \qquad
+  \text{improper: }\int_a^b|f|\text{ converges}\Rightarrow\int_a^bf
+  \text{ converges},
+\]
+and neither implication can be reversed.
 
 \begin{intuition}[Proper, improper, and Lebesgue]
 ``Improper'' is a word about the Riemann integral: since the Riemann
@@ -1882,17 +1990,6 @@ $F(x)=\sup_nf_n(x)$. Show that $F(x)\ge\frac{1}{4x}$ for
 $0<x\le\frac12$. Deduce that if $g\colon(0,1]\to\R$ is Riemann integrable on
 every $[a,1]$ with $0<a<1$ and $g\ge f_n$ for every $n$, then
 $\int_a^1g\to+\infty$ as $a\to0$.
-\end{exercise}
-
-\begin{exercise}[Absolute convergence implies convergence]
-\label{why-measure:exr:abs-conv}
-Let $f$ be as in \cref{why-measure:def:improper}, and suppose that the
-improper integral of $|f|$ on $[a,b)$ converges. Show that the improper
-integral of $f$ converges and that
-$\bigl|\int_a^bf\bigr|\le\int_a^b|f|$.
-\hint{prove first that $\int_a^{c'}f=\int_a^cf+\int_c^{c'}f$ and
-$\bigl|\int_c^{c'}f\bigr|\le\int_c^{c'}|f|$ for $a<c<c'<b$, then use
-the Cauchy criterion for the limit as $c\to b^-$.}
 \end{exercise}
 
 \begin{exercise}[Jordan null sets]
