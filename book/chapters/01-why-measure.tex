@@ -701,12 +701,13 @@ continuous on $[0,\infty)$.
           \int_1^c\frac{\sin x}{x}\,dx
           =\cos1-\frac{\cos c}{c}-\int_1^c\frac{\cos x}{x^2}\,dx .
         \]
-        As $c\to\infty$, $\frac{\cos c}{c}\to0$, and the last integral
-        converges absolutely: $\int_1^c\bigl|\frac{\cos x}{x^2}\bigr|dx
-        \le\int_1^c\frac{dx}{x^2}\le1$ (\cref{why-measure:ex:sqrt}), so
-        this integral is increasing and bounded in $c$, hence has a limit.
-        An absolutely convergent improper integral converges
-        (\cref{why-measure:exr:abs-conv}). The value of
+        As $c\to\infty$, $\frac{\cos c}{c}\to0$. For the last integral,
+        write $\frac{\cos x}{x^2}=\frac{1+\cos x}{x^2}-\frac1{x^2}$, a
+        difference of two non-negative continuous functions. Each has an
+        integral over $[1,c]$ that increases with $c$ and is bounded, by
+        $\int_1^c\frac{2\,dx}{x^2}\le2$ and $\int_1^c\frac{dx}{x^2}\le1$
+        (\cref{why-measure:ex:sqrt}); so each has a limit as $c\to\infty$,
+        and so does their difference. The value of
         $\int_0^\infty\frac{\sin x}{x}\,dx$ is $\frac\pi2$, a classical
         computation due to Dirichlet that we do not need here.
   \item \emph{It does not converge absolutely.} On
