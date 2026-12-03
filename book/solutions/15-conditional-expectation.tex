@@ -5,8 +5,10 @@
 \solution{conditional-expectation:exr:variance}
 Let $Y=\E[X\mid\mathcal G]$, which is in $L^2$ by the conditional Jensen
 inequality, with $\E[Y]=\E[X]$. Write
-$X-\E X=(X-Y)+(Y-\E X)$. The cross term vanishes: by taking out what is
-known ($Y-\E X$ is $\mathcal G$-measurable) and the expectation rule,
+$X-\E X=(X-Y)+(Y-\E X)$. The cross term vanishes: $(X-Y)(Y-\E X)$ is integrable,
+as a product of two $L^2$ variables (Cauchy--Schwarz), so by taking out
+what is known ($Y-\E X$ is $\mathcal G$-measurable) and the expectation
+rule,
 \[
   \E[(X-Y)(Y-\E X)]=\E\bigl[(Y-\E X)\,\E[X-Y\mid\mathcal G]\bigr]=0,
 \]

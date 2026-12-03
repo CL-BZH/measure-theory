@@ -57,15 +57,21 @@ occurred, our prediction of $X$ is
   \E[X\mid\mathcal G]=\sum_i\E[X\mid A_i]\,\ind_{A_i},
 \end{equation}
 the random variable equal to the average of $X$ over $A_i$ on $A_i$. It
-has two properties that characterize it: it is $\mathcal G$-measurable
-(constant on each $A_i$), and for every $G\in\mathcal G$,
+is integrable, since
+$\sum_i|\E[X\mid A_i]|\Prob(A_i)\le\sum_i\E[|X|\ind_{A_i}]=\E|X|$ (monotone
+convergence for the last equality). It has two properties that
+characterize it: it is $\mathcal G$-measurable (constant on each $A_i$),
+and for every $G\in\mathcal G$,
 \[
   \E\bigl[\E[X\mid\mathcal G]\,\ind_G\bigr]=\E[X\ind_G],
 \]
 because for $G=A_i$ both sides are $\E[X\ind_{A_i}]$, and a general $G$ is
-a disjoint union of $A_i$'s (dominated convergence for the infinite
-sum). Conversely, a $\mathcal G$-measurable $Y$ is constant on each $A_i$,
-equal to $c_i$ say, and $\E[Y\ind_{A_i}]=\E[X\ind_{A_i}]$ forces
+a disjoint union of $A_i$'s (dominated convergence for the infinite sum,
+with dominating functions $\sum_i|\E[X\mid A_i]|\ind_{A_i}$ and $|X|$).
+Conversely, a $\mathcal G$-measurable $Y$ is constant on each $A_i$: for
+$\omega\in A_i$, the event $\{Y=Y(\omega)\}$ is in $\mathcal G$, so it is a
+union of some of the $A_j$, and it meets $A_i$, so it contains $A_i$. If
+$Y=c_i$ on $A_i$, then $\E[Y\ind_{A_i}]=\E[X\ind_{A_i}]$ forces
 $c_i=\E[X\mid A_i]$.
 
 \begin{figure}[ht]
@@ -143,7 +149,8 @@ $|\nu(G)|\le\E|X|$. If $G=\bigcup_kG_k$ disjointly, the partial sums
 $\sum_{k\le n}X\ind_{G_k}$ converge to $X\ind_G$ and are dominated by
 $|X|$, so dominated convergence gives $\nu(G)=\sum_k\nu(G_k)$: $\nu$ is a
 signed measure. It satisfies $\nu\ll\Prob|_{\mathcal G}$ because
-$\E[X\ind_G]=0$ when $\Prob(G)=0$ (\cref{integral:prop:first}(vi)). By the
+$\E[X\ind_G]=0$ when $\Prob(G)=0$ (\cref{integral:prop:first}(vi),
+applied to $X^+$ and $X^-$). By the
 Radon--Nikodym theorem (\cref{signed-rn:cor:rn}) on $(\Omega,\mathcal G)$,
 there is a $\mathcal G$-measurable, $\Prob|_{\mathcal G}$-integrable $Y$
 with $\nu(G)=\int_GY\,d\Prob|_{\mathcal G}$ for $G\in\mathcal G$. For a
@@ -235,23 +242,25 @@ sub-$\sigma$-algebras of $\mathcal F$.
 \end{theorem}
 
 \begin{proof}
-In each case we check that the proposed right side satisfies (i) and
-(ii) of the definition, and conclude by uniqueness.
+In each case we check that the proposed right side satisfies conditions
+(i) and (ii) of the definition, and conclude by uniqueness. Below,
+``rule (k)'' refers to the items of the theorem and ``condition (k)'' to
+those of the definition.
 
-(i) The right side is $\mathcal G$-measurable, and (ii) follows by
-linearity of $\E$.
+(i) The right side is $\mathcal G$-measurable and integrable, and
+condition (ii) follows by linearity of $\E$.
 
 (ii) Let $Y=\E[X\mid\mathcal G]$ and $G=\{Y<0\}\in\mathcal G$. Then
 $\E[-Y\ind_G]=-\E[X\ind_G]\le0$ while $-Y\ind_G\ge0$, so $-Y\ind_G=0$
 a.s.\ (\cref{integral:prop:first}(iv)); as $-Y\ind_G>0$ on $G$, this says
 $\Prob(Y<0)=\Prob(G)=0$. The second statement follows from the first
-applied to $X'-X\ge0$, with (i). The third follows from the second applied
+applied to $X'-X\ge0$, with rule (i). The third follows from the second applied
 to $-|X|\le X\le|X|$, which gives $-\E[|X|\mid\mathcal G]\le
 \E[X\mid\mathcal G]\le\E[|X|\mid\mathcal G]$ a.s.
 
-(iii) Take $G=\Omega$ in (ii) of the definition.
+(iii) Take $G=\Omega$ in condition (ii).
 
-(iv) $X$ itself satisfies (i) and (ii).
+(iv) $X$ itself satisfies conditions (i) and (ii).
 
 (v) Let $Y=\E[X\mid\mathcal G]$. First let $X\ge0$ and $Z\ge0$. For
 $Z=\ind_A$ with $A\in\mathcal G$ and $G\in\mathcal G$,
@@ -259,13 +268,13 @@ $\E[\ind_AY\ind_G]=\E[Y\ind_{A\cap G}]=\E[X\ind_{A\cap G}]=
 \E[\ind_AX\ind_G]$. By linearity this holds for simple
 $\mathcal G$-measurable $Z\ge0$, and for general $Z\ge0$ by monotone
 convergence on both sides (take simple $0\le Z_n\uparrow Z$; note $Y\ge0$
-by (ii)). So $\E[ZY\ind_G]=\E[ZX\ind_G]$ for all $G\in\mathcal G$; with
+by rule (ii)). So $\E[ZY\ind_G]=\E[ZX\ind_G]$ for all $G\in\mathcal G$; with
 $G=\Omega$ this shows that $ZY$ is integrable when $ZX$ is, and $ZY$ is
 $\mathcal G$-measurable, so $ZY=\E[ZX\mid\mathcal G]$. For general $X$
 and $Z$, write $X=X^+-X^-$ and $Z=Z^+-Z^-$. The four products
 $Z^\pm X^\pm$ are integrable, being bounded by $|ZX|$, and $X^\pm$ are
 integrable, so the case just proved gives $\E[Z^\pm X^\pm\mid\mathcal G]=
-Z^\pm\E[X^\pm\mid\mathcal G]$ for each choice of signs. By linearity (i),
+Z^\pm\E[X^\pm\mid\mathcal G]$ for each choice of signs. By linearity (rule (i)),
 since $ZX=Z^+X^+-Z^+X^--Z^-X^++Z^-X^-$,
 \begin{align*}
   \E[ZX\mid\mathcal G]
@@ -286,9 +295,10 @@ $G\in\mathcal G$, $X$ and $\ind_G$ are independent, so
 $\E[X\ind_G]=\E[X]\Prob(G)=\E\bigl[\E[X]\ind_G\bigr]$
 (\cref{expectation:thm:independent}).
 
-(viii) By (ii) the $Y_n=\E[X_n\mid\mathcal G]$ increase a.s.; let
-$Y=\limsup_nY_n$, which is $\mathcal G$-measurable and equals
-$\lim_nY_n$ a.s. For $G\in\mathcal G$, monotone convergence twice gives
+(viii) By rule (ii) the $Y_n=\E[X_n\mid\mathcal G]$ increase a.s., and
+$0\le Y_n\le\E[X\mid\mathcal G]$ a.s., so $\lim_nY_n$ exists and is finite
+a.s. Let $Y=\limsup_nY_n$ where this is finite and $Y=0$ elsewhere; it is
+$\mathcal G$-measurable and equals $\lim_nY_n$ a.s. For $G\in\mathcal G$, monotone convergence twice gives
 $\E[Y\ind_G]=\lim_n\E[Y_n\ind_G]=\lim_n\E[X_n\ind_G]=\E[X\ind_G]$, and
 $Y$ is integrable by $G=\Omega$. So $Y=\E[X\mid\mathcal G]$.
 \end{proof}
@@ -311,15 +321,16 @@ $\varphi=\sup_n\ell_n$.
 \end{lemma}
 
 \begin{proof}
-By the proof of \cref{expectation:lem:support}, chord slopes increase in
-both end points. On $[a,b]$ every chord slope lies between $s(a-1,a)$ and
-$s(b,b+1)$, so $\varphi$ is Lipschitz on $[a,b]$, hence continuous. For
-each rational $q$ let $\ell_q(x)=\varphi(q)+c_q(x-q)$ be a supporting line
-(\cref{expectation:lem:support}), with $c_q\in[s(q-1,q),s(q,q+1)]$. Then
-$\ell_q\le\varphi$, so $\sup_q\ell_q(x)\le\varphi(x)$. Given $x$, take
-rationals $q\to x$ with $|q-x|\le1$; by monotonicity of chord slopes,
-$c_q\in[s(x-2,x-1),s(x+1,x+2)]$, so the slopes stay bounded and
-$\ell_q(x)=\varphi(q)+c_q(x-q)\to\varphi(x)$ by continuity. Hence
+Continuity is part of \cref{expectation:lem:support}. For each rational
+$q$ let $\ell_q(x)=\varphi(q)+c_q(x-q)$ be a supporting line
+(\cref{expectation:lem:support}). Then $\ell_q\le\varphi$, so
+$\sup_q\ell_q(x)\le\varphi(x)$. Evaluating $\ell_q\le\varphi$ at $q+1$
+and at $q-1$ gives $\varphi(q)+c_q\le\varphi(q+1)$ and
+$\varphi(q)-c_q\le\varphi(q-1)$, that is
+$\varphi(q)-\varphi(q-1)\le c_q\le\varphi(q+1)-\varphi(q)$. Given $x$,
+take rationals $q\to x$ with $|q-x|\le1$; as $\varphi$ is continuous,
+hence bounded on $[x-2,x+2]$, these bounds show that the slopes $c_q$
+stay bounded, so $\ell_q(x)=\varphi(q)+c_q(x-q)\to\varphi(x)$. Hence
 $\sup_q\ell_q(x)\ge\varphi(x)$, and equality holds.
 \end{proof}
 
@@ -358,7 +369,8 @@ $\E[X\mid Y]$ is a function of $Y$.
 \label{conditional-expectation:lem:doob-dynkin}
 Let $Y$ be a random variable (or random vector in $\R^n$) and $Z$ a
 $\sigma(Y)$-measurable real random variable. There is a Borel $h$ with
-$Z=h(Y)$.
+$Z=h(Y)$. If $h'$ is another Borel function with $h'(Y)=Z$ a.s., then
+$h'=h$ $\Prob_Y$-almost everywhere.
 \end{lemma}
 
 \begin{proof}
@@ -368,11 +380,14 @@ general take simple $\sigma(Y)$-measurable $Z_n\to Z$ pointwise
 (\cref{measurable-functions:thm:approximation}, applied to $Z^\pm$), with
 $Z_n=h_n(Y)$. Let $h=\limsup_nh_n$ where this is finite, and $h=0$
 elsewhere; $h$ is Borel. At $y=Y(\omega)$, $h_n(y)=Z_n(\omega)\to
-Z(\omega)$, so $h(Y(\omega))=Z(\omega)$.
+Z(\omega)$, so $h(Y(\omega))=Z(\omega)$. For the uniqueness, the set
+$\{h\ne h'\}$ is Borel and
+$\Prob_Y(\{h\ne h'\})=\Prob(h(Y)\ne h'(Y))=0$.
 \end{proof}
 
-So $\E[X\mid Y]=h(Y)$ for a Borel $h$, unique $\Prob_Y$-almost
-everywhere, and one writes $\E[X\mid Y=y]=h(y)$. This is meaningful even
+So $\E[X\mid Y]=h(Y)$ for a Borel $h$, unique $\Prob_Y$-almost everywhere
+(\cref{conditional-expectation:lem:doob-dynkin}; a version of
+$\E[X\mid Y]$ is changed only on a null set), and one writes $\E[X\mid Y=y]=h(y)$. This is meaningful even
 when $\Prob(Y=y)=0$ for every $y$, as a function defined up to a
 $\Prob_Y$-null set.
 
@@ -382,22 +397,26 @@ Let $(X,Y)$ have a joint density $r$, let $q(y)=\int r(x,y)\,dx$ be the
 density of $Y$, and let $g$ be Borel with $g(X)$ integrable. Then
 $\E[g(X)\mid Y]=h(Y)$, where
 \[
-  h(y)=\frac{\int g(x)r(x,y)\,dx}{q(y)}\quad\text{if }q(y)>0,
-  \qquad h(y)=0\text{ otherwise}.
+  h(y)=\frac{\int g(x)r(x,y)\,dx}{q(y)}\quad\text{if }0<q(y)<\infty
+  \text{ and }\int|g(x)|r(x,y)\,dx<\infty,
 \]
+and $h(y)=0$ otherwise.
 That is, given $Y=y$, $X$ has the \emph{conditional density}
 $r(x\mid y)=r(x,y)/q(y)$.
 \end{proposition}
 
 \begin{proof}
-$h$ is Borel (Fubini--Tonelli: the integral of a measurable function of
-$(x,y)$ in $x$ is measurable in $y$). By Tonelli,
-$\int\!\!\int|g(x)|r(x,y)\,dx\,dy=\E|g(X)|<\infty$, so
-$\int|g(x)|r(x,y)\,dx<\infty$ for almost every $y$, and on the exceptional
-null set we may set the inner integral to $0$. If $q(y)=0$, then
-$\int r(x,y)\,dx=0$, so $r(\cdot,y)=0$ a.e.\ and $\int g(x)r(x,y)\,dx=0$.
-Hence $\int g(x)r(x,y)\,dx=h(y)q(y)$ for almost every $y$, for $q(y)>0$
-by definition of $h$ and for $q(y)=0$ because both sides vanish. In
+By Tonelli, the functions $q(y)$, $\int|g(x)|r(x,y)\,dx$ and
+$I^\pm(y)=\int g^\pm(x)r(x,y)\,dx$, with values in $[0,\infty]$, are Borel
+in $y$. So the set $S$ of $y$ with $0<q(y)<\infty$ and
+$\int|g(x)|r(x,y)\,dx<\infty$ is Borel, and $h=\ind_S(I^+-I^-)/q$ (with
+$h=0$ off $S$) is Borel. By Tonelli again,
+$\int q=1$ and $\int\!\!\int|g(x)|r(x,y)\,dx\,dy=\E|g(X)|<\infty$, so
+$q<\infty$ and $\int|g(x)|r(x,y)\,dx<\infty$ for almost every $y$: up to a
+null set, $\{q>0\}\subset S$. If $q(y)=0$, then $\int r(x,y)\,dx=0$, so
+$r(\cdot,y)=0$ a.e.\ and $\int g(x)r(x,y)\,dx=0$. Hence
+$\int g(x)r(x,y)\,dx=h(y)q(y)$ for almost every $y$, for $y\in S$ by
+definition of $h$ and for $q(y)=0$ because both sides vanish. In
 particular $\E|h(Y)|=\int|h|q\le\int\!\!\int|g(x)|r(x,y)\,dx\,dy<\infty$.
 Every $G\in\sigma(Y)$ is $\{Y\in B\}$ for a Borel $B$, and by the transfer
 formula and Fubini
