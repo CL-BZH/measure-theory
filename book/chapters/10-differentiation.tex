@@ -14,8 +14,9 @@ balls. Its proof rests on a covering lemma and the Hardy--Littlewood
 maximal inequality, which say that averages cannot be large on a big set.
 The second half fails in general: the Cantor function is continuous and
 increasing, its derivative is $0$ almost everywhere, and the integral of
-its derivative is $0$, not $1$. The functions for which it holds are
-exactly the absolutely continuous ones. Along the way we prove Lebesgue's
+its derivative is $0$, not $1$. The functions $F$ for which
+$F(x)-F(a)=\int_a^xF'$ holds for every $x$ are exactly the absolutely
+continuous ones. Along the way we prove Lebesgue's
 theorem that monotone functions, and hence functions of bounded
 variation, are differentiable almost everywhere.
 
@@ -428,9 +429,10 @@ equal: $F'(x)$ exists in $[0,\infty]$ for almost every $x$.
 
 \emph{Step 3: integrability.} Extend $F$ by $F(x)=F(b)$ for $x>b$, and let
 $g_n(x)=n\bigl(F(x+\frac1n)-F(x)\bigr)\ge0$. These are measurable
-(monotone functions are Borel measurable: preimages of intervals are
-intervals) and $g_n\to F'$ almost everywhere on $[a,b]$. By Fatou's lemma
-and translation invariance,
+(\cref{measurable-functions:lem:monotone}) and $g_n\to F'$ almost
+everywhere on $[a,b]$. By Fatou's lemma and translation invariance
+(\cref{integral:lem:translation}, applied to $F\ind_{[a+1/n,b+1/n]}$),
+$\int_a^bF(x+\frac1n)\,dx=\int_{a+1/n}^{b+1/n}F$, so
 \[
   \int_a^bF'\le\liminf_n\int_a^bg_n
   =\liminf_nn\Bigl(\int_b^{b+1/n}F-\int_a^{a+1/n}F\Bigr)
@@ -537,8 +539,10 @@ intervals of arbitrarily small total length.
 \end{proposition}
 
 \begin{proof}
-(i) Use $\delta=\min(\delta_1,\delta_2)$ for $\frac\eps2$, by the
-triangle inequality.
+(i) For $F+G$, use $\delta=\min(\delta_1,\delta_2)$, where $\delta_1$ and
+$\delta_2$ work for $F$ and $G$ with $\frac\eps2$, by the triangle
+inequality. For $cF$ with $c\ne0$, use the $\delta$ of $F$ for
+$\eps/|c|$.
 
 (ii) Take $\delta$ for $\eps=1$, and cut $[a,b]$ into $K$ intervals of
 length less than $\delta$. On each, any partition gives a sum less than
@@ -613,8 +617,9 @@ is constant, equal to $G(a)=F(a)$.
   \item \emph{Differentiate an integral:} for every integrable $f$,
         $\frac{d}{dx}\int_a^xf=f(x)$ almost everywhere. No hypothesis
         beyond integrability; the work is in the maximal inequality.
-  \item \emph{Integrate a derivative:} $\int_a^bF'=F(b)-F(a)$ holds
-        exactly for absolutely continuous $F$. Differentiability almost
+  \item \emph{Integrate a derivative:} $F(x)-F(a)=\int_a^xF'$ for every
+        $x\in[a,b]$, with $F'$ integrable, holds exactly for absolutely
+        continuous $F$. Differentiability almost
         everywhere is not enough (Cantor function), and neither is
         differentiability everywhere with a non-integrable derivative
         (\cref{differentiation:exr:not-bv}).
@@ -622,8 +627,9 @@ is constant, equal to $G(a)=F(a)$.
 \end{keyidea}
 
 \begin{mlthread}[Lipschitz losses and paths]
-A network built from ReLUs, max-pooling and affine maps is Lipschitz, but
-not differentiable at its kinks. Along any segment $t\mapsto\theta+tv$,
+A network built from ReLUs, max-pooling and affine maps is locally
+Lipschitz in its parameters, hence Lipschitz on every segment, but not
+differentiable at its kinks. Along any segment $t\mapsto\theta+tv$,
 the function $\varphi(t)=L(\theta+tv)$ is Lipschitz, hence absolutely
 continuous, so $\varphi'(t)$ exists for almost every $t$ and
 $L(\theta+v)-L(\theta)=\int_0^1\varphi'(t)\,dt$. For a network with
