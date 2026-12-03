@@ -428,7 +428,49 @@ gets thinner, and the gap $h(\frac{19}4-2h)$, $h=2/n$, tends to $0$.}
 What made \cref{why-measure:ex:jump} work is that the trouble was confined
 to cells of small total length, on which a \emph{bounded} function cannot
 contribute much to $U-L$. This works for any finite number of
-discontinuities, whatever their kind.
+discontinuities, whatever their kind. Here is the mechanism on a single
+discontinuity at which $f$ does not even have one-sided limits.
+
+\begin{example}[An oscillating discontinuity]
+\label{why-measure:ex:sin}
+Let $f(x)=\sin\frac1x$ for $0<x\le1$ and $f(0)=0$. Then $|f|\le1$ on
+$[0,1]$, and $f$ is continuous on $(0,1]$. At $0$ it has no limit: it
+takes the value $1$ at the points $\frac1{\pi/2+2j\pi}$ and the value $-1$
+at the points $\frac1{3\pi/2+2j\pi}$, $j\ge0$, which accumulate at $0$. So
+every cell $[0,x_1]$, however short, has $M_1=1$ and $m_1=-1$: no choice
+of partition points reduces the oscillation near $0$, only the length of
+the cell containing $0$ can be made small. We show with Riemann's
+criterion that this is enough.
+
+Let $\eps>0$ and choose $c$ with $0<c<\min(1,\frac\eps4)$.
+
+\emph{The cell containing the discontinuity.} On $[0,c]$, $-1\le f\le1$,
+so $M_1-m_1\le2$, and this cell contributes
+$(M_1-m_1)(c-0)\le2c<\frac\eps2$ to $U-L$.
+
+\emph{The rest of the interval.} On $[c,1]$, $f$ is continuous, so its
+restriction to $[c,1]$ is Riemann integrable
+(\cref{why-measure:thm:continuous}), and by Riemann's criterion
+(\cref{why-measure:prop:criterion}) there is a partition
+$P'=(x_1,\dots,x_n)$ of $[c,1]$, with $x_1=c$ and $x_n=1$, such that
+$U(f|_{[c,1]},P')-L(f|_{[c,1]},P')<\frac\eps2$.
+
+\emph{Combining.} Let $P=(x_0,x_1,\dots,x_n)$ with $x_0=0$, a partition of
+$[0,1]$. Its cells are $[0,c]$ and the cells of $P'$, so the sum defining
+$U(f,P)-L(f,P)$ splits into the contribution of $[0,c]$ and the sum
+defining $U(f|_{[c,1]},P')-L(f|_{[c,1]},P')$:
+\[
+  U(f,P)-L(f,P)=(M_1-m_1)(c-0)
+  +\bigl(U(f|_{[c,1]},P')-L(f|_{[c,1]},P')\bigr)
+  <\frac\eps2+\frac\eps2=\eps .
+\]
+As $\eps>0$ is arbitrary, $f$ is Riemann integrable by Riemann's
+criterion. The value $f(0)=0$ played no role beyond $|f(0)|\le1$: with
+another value, take $B=\max(1,|f(0)|)$, so that $M_1-m_1\le2B$, and
+$c<\frac\eps{4B}$.
+\end{example}
+
+The general case repeats this around each discontinuity.
 
 \begin{theorem}[Finitely many discontinuities]
 \label{why-measure:thm:finitely-many}
@@ -438,6 +480,7 @@ integrable.
 \end{theorem}
 
 \begin{proof}
+As in \cref{why-measure:ex:sin}, we isolate each $c_i$ in a short cell.
 If $k=0$ this is \cref{why-measure:thm:continuous}. Let $|f|\le B$, with
 $B>0$, and $\eps>0$. Choose $r>0$ so small that
 \[
@@ -463,10 +506,9 @@ $U(f,P)-L(f,P)<\eps$, and \cref{why-measure:prop:criterion} applies.
 \end{proof}
 
 Boundedness cannot be dropped: an unbounded function has no Darboux sums
-at all (\cref{why-measure:sec:unbounded}). The kind of discontinuity does
-not matter. For instance $f(x)=\sin\frac1x$ for $0<x\le1$, $f(0)=0$, is
-bounded and continuous except at $0$, where it has no one-sided limit, and
-it is Riemann integrable. For discontinuities of the first kind, where both
+at all (\cref{why-measure:sec:unbounded}). As in
+\cref{why-measure:ex:sin}, the kind of discontinuity does not matter. For
+discontinuities of the first kind, where both
 one-sided limits exist, boundedness is automatic:
 
 \begin{corollary}[Piecewise continuous functions]
