@@ -55,8 +55,9 @@ $\E[f(X_n)]\to\E[f(X)]$ for every bounded continuous $f\colon\R\to\R$.
 
 Convergence in distribution depends only on the laws $\Prob_{X_n}$ and
 $\Prob_X$ (it is also called \emph{weak convergence} of these laws). It is
-implied by convergence in probability (\cref{limit-theorems:exr:modes}),
-hence by the other modes. Testing only with continuous $f$ is essential:
+implied by convergence in probability (proved in
+\cref{limit-theorems:exr:modes}; not used below), hence by the other
+modes. Testing only with continuous $f$ is essential:
 $X_n=\frac1n$ converges to $0$ in every sense, but
 $\Prob(X_n\le0)=0\not\to1=\Prob(0\le0)$. The next proposition says that
 this is the only kind of exception for distribution functions.
@@ -80,7 +81,8 @@ $[x,\infty)$. Then $\ind_{(-\infty,x-\delta]}\le h\le
 Let $\delta\to0$ and use the continuity of $F_X$ at $x$.
 \end{proof}
 
-The converse also holds (\cref{limit-theorems:exr:cdf-converse}), so
+The converse also holds (proved in
+\cref{limit-theorems:exr:cdf-converse}; not used below), so
 convergence in distribution is convergence of distribution functions at
 continuity points of the limit.
 
@@ -185,8 +187,10 @@ $k\ge|x|$ together mean $k\ge m(x)$.
 \emph{A martingale.} The variables $Z_k=(Y_k-\E Y_k)/k$ are independent
 (functions of the independent $X_k$), bounded and centred, so
 $M_n=\sum_{k\le n}Z_k$ is a martingale (\cref{martingales:ex:examples}(a))
-with $\E[M_n^2]=\sum_{k\le n}\operatorname{Var}(Y_k)/k^2$
-(\cref{expectation:thm:independent}(i)), bounded by the variance bound. By
+with $\E[M_n^2]=\sum_{k\le n}\operatorname{Var}(Y_k)/k^2$: expanding the
+square, each cross term $\E[Z_jZ_k]$, $j\ne k$, equals
+$\E[Z_j]\E[Z_k]=0$ by \cref{expectation:thm:independent}(i) applied to the
+pair $Z_j,Z_k$. This is bounded by the variance bound. By
 \cref{martingales:thm:l2} it converges almost surely, that is,
 $\sum_kx_k/k$ converges for $x_k=Y_k-\E Y_k$; Kronecker's lemma gives
 $\frac1n\sum_{k\le n}(Y_k-\E Y_k)\to0$ a.s.
@@ -221,9 +225,9 @@ convergence to $L^1$.
 \caption{Five runs of the running average $S_n/n$ of independent
 exponential variables with mean $1$, on a logarithmic $n$-axis (seed $5$,
 \texttt{tools/chapter17\_figures.py}). Every run converges to $1$ (strong
-law); the dashed curves $1\pm\frac2{\sqrt n}$ show the size
-$\frac\sigma{\sqrt n}$ of the fluctuations predicted by the central limit
-theorem. At $n=10\,000$ the five averages lie between $0.999$ and
+law); the dashed curves $1\pm\frac2{\sqrt n}$, two standard deviations
+$\frac{2\sigma}{\sqrt n}$ with $\sigma=1$, show the size of the
+fluctuations predicted by the central limit theorem. At $n=10\,000$ the five averages lie between $0.999$ and
 $1.012$.}
 \label{limit-theorems:fig:lln}
 \end{figure}
@@ -233,7 +237,7 @@ The strong law says more than the weak law: not only is $S_n/n$ likely to
 be close to $\mu$ for each large $n$, but along almost every sample path
 it actually converges. Integrability is exactly the right hypothesis: if
 $\E|X_1|=\infty$, then $|X_n|>n$ infinitely often, almost surely, and
-$S_n/n$ diverges (\cref{limit-theorems:exr:converse}).
+$S_n/n$ diverges (proved in \cref{limit-theorems:exr:converse}).
 \end{intuition}
 
 % =====================================================================
