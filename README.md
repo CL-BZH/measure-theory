@@ -152,6 +152,11 @@ words and referred to by number. See [`STYLE.md`](STYLE.md).
 
 ## Related
 
+[Real Analysis](https://github.com/CL-BZH/real-analysis), the foundation of
+this series, which covers the prerequisites (including the Riemann integral
+and Lebesgue's criterion) and, in Chapters 4 and 8, summable families and
+their comparison with series and improper integrals.
+
 [Advanced Calculus for Machine Learning](https://github.com/CL-BZH/advanced-calculus-for-ml),
 whose Part IV covers measure and integration more briefly, oriented to
 machine learning.
