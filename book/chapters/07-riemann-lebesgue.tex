@@ -81,6 +81,25 @@ a set of finite measure, hence integrable, and
 $\int f\,dm=\int s\,dm=\lim_kL(f,P_k)=\int_a^bf$.
 \end{proof}
 
+\begin{corollary}[Bounded convergence for Riemann integrals (Arzel\`a)]
+\label{riemann-lebesgue:cor:arzela}
+Let $f_k\colon[a,b]\to\R$ be Riemann integrable with $|f_k|\le M$ for all
+$k$, and suppose $f_k\to f$ pointwise, with $f$ Riemann integrable. Then
+$\int_a^bf_k\to\int_a^bf$.
+\end{corollary}
+
+\begin{proof}
+By \cref{riemann-lebesgue:thm:agree}, the $f_k$ and $f$ are Lebesgue
+measurable on $[a,b]$, with $\int_{[a,b]}f_k\,dm=\int_a^bf_k$ and
+$\int_{[a,b]}f\,dm=\int_a^bf$. As $m([a,b])<\infty$, the bounded
+convergence theorem (\cref{integral:cor:bounded}) gives
+$\int_{[a,b]}f_k\,dm\to\int_{[a,b]}f\,dm$.
+\end{proof}
+
+The hypothesis that $f$ is Riemann integrable is needed only to give
+$\int_a^bf$ a meaning: without it, the same proof shows that
+$\int_a^bf_k$ converges to the Lebesgue integral $\int_{[a,b]}f\,dm$.
+
 % =====================================================================
 \section{Lebesgue's criterion for Riemann integrability}
 \label{riemann-lebesgue:sec:criterion}
