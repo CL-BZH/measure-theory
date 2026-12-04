@@ -131,6 +131,51 @@ integral. This is why the dominated convergence theorem
 (Chapter~\ref*{book-ch:integral}) does not apply to the tents.
 
 % ---------------------------------------------------------------------
+\solution{why-measure:exr:abel}
+\emph{(a)} Fix $c\ge a$ and put $G(x)=\int_c^xg$ for $x\ge c$; by
+hypothesis $|G(x)|\le M$, and $G'=g$ by the fundamental theorem of
+calculus. For $d\ge c$, $(fG)'=f'G+fg$, so integrating over $[c,d]$ and
+using $G(c)=0$,
+\[
+  \int_c^dfg=f(d)G(d)+\int_c^d(-f')G .
+\]
+As $f$ is decreasing, $-f'\ge0$, so
+$\bigl|\int_c^d(-f')G\bigr|\le M\int_c^d(-f')=M\bigl(f(c)-f(d)\bigr)$
+(Lemma~\ref*{book-why-measure:lem:properties}), and $|f(d)G(d)|\le Mf(d)$ as
+$f\ge0$. Adding, $\bigl|\int_c^dfg\bigr|\le Mf(c)$.
+
+Put $F(x)=\int_a^xfg$. For $a\le c\le d$, $F(d)-F(c)=\int_c^dfg$
+(Lemma~\ref*{book-why-measure:lem:properties}(ii)), so $|F(d)-F(c)|\le Mf(c)$. Given
+$\eps>0$, choose $c_0$ with $Mf(c_0)<\eps$; as $f$ is decreasing,
+$|F(d)-F(c)|<\eps$ for all $d\ge c\ge c_0$. By the Cauchy criterion for
+limits of functions, $F(x)$ has a finite limit as $x\to\infty$: the
+improper integral converges. Letting $d\to\infty$ in
+$\bigl|\int_c^dfg\bigr|\le Mf(c)$ gives
+$\bigl|\int_c^\infty fg\bigr|\le Mf(c)$.
+
+\emph{(b)} Take $f(x)=\frac1x$, which is continuously differentiable,
+positive, decreasing and tends to $0$, and $g=\sin$, with
+$\bigl|\int_c^d\sin x\,dx\bigr|=|\cos c-\cos d|\le2$. By (a), the improper
+integral converges and $\bigl|\int_c^\infty\frac{\sin x}{x}\,dx\bigr|\le
+\frac2c$. This is a second proof of the first item of the pitfall on
+conditional convergence, with a bound on the tail.
+
+\emph{(c)} For $c\ge1$, the substitution $u=x^2$, $x=\sqrt u$, a
+continuously differentiable increasing bijection of $[1,c^2]$ onto
+$[1,c]$, gives
+\[
+  \int_1^c\cos(x^2)\,dx=\int_1^{c^2}\frac{\cos u}{2\sqrt u}\,du .
+\]
+Apply (a) with $f(u)=\frac1{2\sqrt u}$ and $g=\cos$, for which
+$\bigl|\int_c^d\cos u\,du\bigr|=|\sin d-\sin c|\le2$: the right side has a
+finite limit as $c^2\to\infty$, hence so has the left side as
+$c\to\infty$. So the improper integral converges, and moreover
+$\bigl|\int_c^\infty\cos(x^2)\,dx\bigr|\le2\cdot\frac1{2c}=\frac1c$.
+Yet $\cos(x^2)=1$ at $x=\sqrt{2k\pi}$ for every integer $k\ge1$, so
+$\cos(x^2)$ does not tend to $0$: unlike the terms of a convergent series,
+the integrand of a convergent improper integral need not tend to $0$.
+
+% ---------------------------------------------------------------------
 \solution{why-measure:exr:null}
 ($\Rightarrow$) If $\Jout(E)=0$ and $\eps>0$, there is an elementary
 $B\supset E$ with $\mel(B)<\eps$. By

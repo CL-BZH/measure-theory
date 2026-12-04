@@ -836,6 +836,26 @@ $[a,c]$,
 \]
 and neither implication can be reversed.
 
+\begin{remark}[Bounds or a set: two notations]
+\label{why-measure:rem:notation}
+The two notions call for two notations, as for series. One writes
+$\sum_{n=0}^{\infty}u_n$ for the limit of the partial sums, taken in the
+order of $\N$, and $\sum_{n\in\N}u_n$ only when the series converges
+absolutely: the order of the terms then plays no role, the terms are taken
+``in bulk'' rather than one after the other (Godement's image). The one
+exception is a series of terms $u_n\ge0$, for which
+$\sum_{n\in\N}u_n=+\infty$ is allowed, since a divergent series of
+non-negative terms diverges in every order. In the same way, $\int_a^bf$,
+with bounds, denotes the improper integral, a limit taken in the order of
+$[a,b)$, and an integral written with a set, such as
+$\int_{[a,b)}f\,dm$ from \cref{ch:integral} on, is reserved for integrals
+that do not depend on any order: those of non-negative functions, possibly
+infinite, and absolutely convergent ones. This is the convention of
+B.~Candelpergher, \emph{Calcul int\'egral} (Cassini, 2009), \S1.2.4, and it
+is the one used in \cref{riemann-lebesgue:thm:improper}. The analogy is
+made precise in \cref{integral:rem:families}.
+\end{remark}
+
 \begin{intuition}[Proper, improper, and Lebesgue]
 ``Improper'' is a word about the Riemann integral: since the Riemann
 integral only exists on bounded intervals and for bounded functions, an
@@ -2066,6 +2086,27 @@ $F(x)=\sup_nf_n(x)$. Show that $F(x)\ge\frac{1}{4x}$ for
 $0<x\le\frac12$. Deduce that if $g\colon(0,1]\to\R$ is Riemann integrable on
 every $[a,1]$ with $0<a<1$ and $g\ge f_n$ for every $n$, then
 $\int_a^1g\to+\infty$ as $a\to0$.
+\end{exercise}
+
+\begin{exercise}[Abel's lemma for integrals]
+\label{why-measure:exr:abel}
+Let $f\colon[a,\infty)\to\R$ be continuously differentiable, with
+$f\ge0$, $f$ decreasing and $f(x)\to0$ as $x\to\infty$, and let
+$g\colon[a,\infty)\to\R$ be continuous with
+$\bigl|\int_c^dg\bigr|\le M$ for all $a\le c\le d$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $\bigl|\int_c^dfg\bigr|\le Mf(c)$ for $a\le c\le d$.
+        Deduce that the improper integral $\int_a^\infty fg$ converges,
+        and that $\bigl|\int_c^\infty fg\bigr|\le Mf(c)$ for every
+        $c\ge a$.
+  \item Deduce that $\int_1^\infty\frac{\sin x}{x}\,dx$ converges, with
+        $\bigl|\int_c^\infty\frac{\sin x}{x}\,dx\bigr|\le\frac2c$ for
+        $c\ge1$.
+  \item Show that $\int_1^\infty\cos(x^2)\,dx$ converges, although
+        $\cos(x^2)$ does not tend to $0$ as $x\to\infty$.
+\end{enumerate}
+\hint{integrate by parts on $[c,d]$ with $G(x)=\int_c^xg$, and use
+$-f'\ge0$. For (c), substitute $u=x^2$.}
 \end{exercise}
 
 \begin{exercise}[Jordan null sets]
