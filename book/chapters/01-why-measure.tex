@@ -854,8 +854,14 @@ extension of every improper integral]
 Let $f(x)=\frac{\sin x}{x}$ for $x>0$ and $f(0)=1$, which makes $f$
 continuous on $[0,\infty)$.
 \begin{itemize}
-  \item \emph{The improper integral converges.} On $[0,1]$, $f$ is
-        continuous. On $[1,c]$, integrating by parts with $u=1/x$ and
+  \item \emph{The improper integral converges.} Being continuous, $f$ is
+        Riemann integrable on every $[0,c]$
+        (\cref{why-measure:thm:continuous}), so
+        \cref{why-measure:def:improper} applies. For $c>1$,
+        $\int_0^cf=\int_0^1f+\int_1^cf$
+        (\cref{why-measure:lem:properties}(ii)), and $\int_0^1f$ is a fixed
+        number; so it suffices to show that $\int_1^cf$ has a limit as
+        $c\to\infty$. On $[1,c]$, integrating by parts with $u=1/x$ and
         $dv=\sin x\,dx$,
         \[
           \int_1^c\frac{\sin x}{x}\,dx
@@ -871,8 +877,11 @@ continuous on $[0,\infty)$.
         $\int_0^\infty\frac{\sin x}{x}\,dx$ is $\frac\pi2$, a classical
         computation due to Dirichlet that we do not need here.
   \item \emph{It does not converge absolutely.} On
-        $[k\pi,(k+1)\pi]$, $x\le(k+1)\pi$ and $\int_{k\pi}^{(k+1)\pi}
-        |\sin x|\,dx=2$, so
+        $[k\pi,(k+1)\pi]$, $x\le(k+1)\pi$, so
+        $\bigl|\frac{\sin x}{x}\bigr|\ge\frac{|\sin x|}{(k+1)\pi}$, and
+        $\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx=2$. Splitting $[0,n\pi]$ into
+        these intervals (\cref{why-measure:lem:properties}(ii)) and using
+        monotonicity (\cref{why-measure:lem:properties}(i)),
         \[
           \int_0^{n\pi}\Bigl|\frac{\sin x}{x}\Bigr|dx
           \ge\sum_{k=0}^{n-1}\frac{1}{(k+1)\pi}\cdot2
