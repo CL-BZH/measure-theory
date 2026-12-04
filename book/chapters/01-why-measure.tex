@@ -920,15 +920,48 @@ contains the absolutely convergent improper Riemann integrals
 (\cref{ch:riemann-lebesgue}), but not the conditionally convergent ones.
 
 The restriction is deliberate: the value $\frac\pi2$ depends on
-exhausting $[0,\infty)$ by the intervals $[0,c]$. On the humps
-$H_k=[2k\pi,(2k+1)\pi]$, $\sin x\ge0$, and as in the second item
-$\int_{H_k}f\ge\frac2{(2k+1)\pi}$, terms of a divergent series. So we can
-choose integers $N_1\le N_2\le\cdots$ with $N_n>n$ and
-$\sum_{n\le k<N_n}\frac2{(2k+1)\pi}\ge n-\int_0^{2n\pi}f$, and let
-$E_n=[0,2n\pi]\cup\bigcup_{n\le k<N_n}H_k$. The sets $E_n$ increase to
-$[0,\infty)$, and the integral of $f$ over $E_n$ (the sum of its
-integrals over the intervals of $E_n$) is at least $n$: along this
-exhaustion the integrals tend to $+\infty$. This is the counterpart, for
+exhausting $[0,\infty)$ by the intervals $[0,c]$, and other exhaustions
+give other limits. Here is one along which the integrals tend to
+$+\infty$.
+
+\emph{Step 1: the positive humps carry an infinite amount.} For $k\ge0$,
+let $H_k=[2k\pi,(2k+1)\pi]$. On $H_k$, $\sin x\ge0$ and $x\le(2k+1)\pi$,
+so $f(x)\ge\frac{\sin x}{(2k+1)\pi}$ (at $x=0$, $f(0)=1$). As
+$\int_{H_k}\sin x\,dx=2$, monotonicity
+(\cref{why-measure:lem:properties}(i)) gives
+\[
+  \int_{H_k}f\ge h_k,\qquad h_k=\frac2{(2k+1)\pi}\ge\frac1{(k+1)\pi},
+\]
+so $\sum_kh_k=+\infty$, by comparison with the harmonic series; the same
+holds for every tail $\sum_{k\ge n}h_k$.
+
+\emph{Step 2: the sets.} For each $n\ge1$, since $\sum_{k\ge n}h_k=
++\infty$, there is an integer $N_n>n$ with
+\[
+  \sum_{n\le k<N_n}h_k\ge n-\int_0^{2n\pi}f ,
+\]
+and since increasing $N_n$ only increases the sum, we may take
+$N_n\ge N_{n-1}$ for $n\ge2$. Let $E_n$ be the interval $[0,2n\pi]$ together with the
+humps $H_k$, $n\le k<N_n$, which lie to its right.
+
+\emph{Step 3: the sets $E_n$ increase to $[0,\infty)$.} We have
+$[0,2n\pi]\subset[0,2(n+1)\pi]$ and $H_n\subset[0,2(n+1)\pi]$, and the
+humps $H_k$ with $n+1\le k<N_n$ are among those of $E_{n+1}$ because
+$N_n\le N_{n+1}$; so $E_n\subset E_{n+1}$. Every $x\ge0$ lies in
+$[0,2n\pi]$ for $n$ large, so $\bigcup_nE_n=[0,\infty)$.
+
+\emph{Step 4: the integrals over $E_n$.} $E_n$ is a finite union of
+closed intervals that meet at most at end points, and the integral of $f$
+over $E_n$ is the sum of its integrals over these intervals. By Steps~1
+and~2,
+\[
+  \int_0^{2n\pi}f+\sum_{n\le k<N_n}\int_{H_k}f
+  \ge\int_0^{2n\pi}f+\sum_{n\le k<N_n}h_k\ge n .
+\]
+So along the exhaustion $(E_n)$ the integrals of $f$ tend to $+\infty$,
+while along the intervals $[0,c]$ they tend to $\frac\pi2$.
+
+This is the counterpart, for
 integrals, of Riemann's rearrangement theorem for series; the Lebesgue
 integral, like the sum of a summable family, admits only values that do
 not depend on such choices (\cref{integral:rem:families}).
