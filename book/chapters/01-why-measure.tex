@@ -851,6 +851,7 @@ $\int|f|<\infty$ (\cref{ch:riemann-lebesgue}).
 
 \begin{pitfall}[Conditional convergence: the Lebesgue integral is not an
 extension of every improper integral]
+\label{why-measure:pitfall:sinc}
 Let $f(x)=\frac{\sin x}{x}$ for $x>0$ and $f(0)=1$, which makes $f$
 continuous on $[0,\infty)$.
 \begin{itemize}
@@ -897,6 +898,20 @@ the limit $\lim_{c\to\infty}\int_{[0,c]}f$ of Lebesgue integrals, which
 some authors call an improper Lebesgue integral. So the Lebesgue integral
 contains the absolutely convergent improper integrals
 (\cref{ch:riemann-lebesgue}), but not the conditionally convergent ones.
+
+The restriction is deliberate: the value $\frac\pi2$ depends on
+exhausting $[0,\infty)$ by the intervals $[0,c]$. On the humps
+$H_k=[2k\pi,(2k+1)\pi]$, $\sin x\ge0$, and as in the second item
+$\int_{H_k}f\ge\frac2{(2k+1)\pi}$, terms of a divergent series. So we can
+choose integers $N_1\le N_2\le\cdots$ with $N_n>n$ and
+$\sum_{n\le k<N_n}\frac2{(2k+1)\pi}\ge n-\int_0^{2n\pi}f$, and let
+$E_n=[0,2n\pi]\cup\bigcup_{n\le k<N_n}H_k$. The sets $E_n$ increase to
+$[0,\infty)$, and the integral of $f$ over $E_n$ (the sum of its
+integrals over the intervals of $E_n$) is at least $n$: along this
+exhaustion the integrals tend to $+\infty$. This is the counterpart, for
+integrals, of Riemann's rearrangement theorem for series; the Lebesgue
+integral, like the sum of a summable family, admits only values that do
+not depend on such choices (\cref{integral:rem:families}).
 \end{pitfall}
 
 The improper integral is a patch: it needs to know where the singularities
