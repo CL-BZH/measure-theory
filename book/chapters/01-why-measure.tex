@@ -537,8 +537,9 @@ integrable exactly when its set of discontinuities is ``negligible'', which
 allows infinitely many discontinuities
 (\cref{riemann-lebesgue:thm:criterion}).
 
-The Riemann integral also commutes with limits, provided the convergence is
-uniform.
+The Riemann integral also commutes with limits when the convergence is
+uniform. This is a sufficient condition, not a necessary one (see the
+remark after the proposition).
 
 \begin{proposition}[Uniform limits]
 \label{why-measure:prop:uniform}
@@ -576,9 +577,22 @@ $\int_a^b f\ge\int_a^b f_k-\eta_k(b-a)$ in the same way. Hence
 $\bigl|\int_a^b f-\int_a^b f_k\bigr|\le\eta_k(b-a)\to0$.
 \end{proof}
 
+\begin{remark}[Bounded convergence for Riemann integrals]
+Uniform convergence can be replaced by a uniform bound. Arzel\`a's theorem
+(1885) states: if $f_k\colon[a,b]\to\R$ are Riemann integrable with
+$|f_k|\le M$ for all $k$, $f_k\to f$ pointwise, and $f$ is Riemann
+integrable, then $\int_a^bf_k\to\int_a^bf$. Its direct proof is delicate;
+with the Lebesgue integral it takes two lines
+(\cref{riemann-lebesgue:cor:arzela}). Neither extra hypothesis can be
+dropped: without the bound, \cref{why-measure:ex:spike} below has
+$\int f_k\not\to\int f$; without the integrability of $f$,
+\cref{why-measure:ex:increasing} below has a limit to which the Riemann
+integral does not apply.
+\end{remark}
+
 Uniform convergence is a strong requirement: most limits that occur in
 analysis and in probability are only pointwise, or ``almost everywhere''.
-The next section shows what goes wrong without it.
+The next section shows what goes wrong without it, or without a bound.
 
 % =====================================================================
 \section{What the Riemann integral cannot do}
