@@ -598,6 +598,71 @@ convergent series. So the theory of absolutely convergent series is a
 special case of integration, and the convergence theorems become theorems
 about series.
 
+\begin{remark}[Summable families and series]
+\label{integral:rem:families}
+Let $I$ be a countable set with counting measure $\#$ on $\Pow(I)$. A
+family $(a_i)_{i\in I}$ of real numbers is a function $a\colon I\to\R$.
+If $a_i\ge0$ for all $i$, then
+\[
+  \int_Ia\,d\#=\sup\Bigl\{\sum_{i\in J}a_i:J\subset I\text{ finite}\Bigr\},
+\]
+the sum of a non-negative family. Indeed, for finite $J$,
+$\sum_{i\in J}a_i=\int a\ind_J\,d\#\le\int a\,d\#$ by monotonicity;
+conversely, if $i_1,i_2,\dots$ is an enumeration of $I$, then
+$a=\sum_ka_{i_k}\ind_{\{i_k\}}$, and as for \eqref{integral:eq:counting},
+$\int a\,d\#=\lim_N\sum_{k\le N}a_{i_k}$, a limit of sums over finite sets.
+In particular the sum does not depend on any ordering of $I$. A family is
+\emph{summable} when $\sum_{i\in I}|a_i|<\infty$, that is, when $a$ is
+integrable for $\#$, and its sum is then $\int a\,d\#$. The theory of
+summable families is the Lebesgue integral for counting measure:
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+Families and series & Lebesgue integral\\
+\midrule
+non-negative family: sum in $[0,\infty]$, in any order
+  & $\int f\,d\mu\in[0,\infty]$ for $f\ge0$
+    (\cref{integral:def:nonnegative})\\
+summable family: $\sum_i|a_i|<\infty$
+  & integrable $f$: $\int|f|\,d\mu<\infty$
+    (\cref{integral:def:integrable})\\
+sums by packets: $\sum_{i\in I}a_i=\sum_k\sum_{i\in I_k}a_i$ for a
+  partition $(I_k)$ of $I$
+  & countable additivity of $E\mapsto\int_Ef\,d\mu$
+    (\cref{integral:cor:mct}(v), applied to $f^\pm$)\\
+double families: $\sum_i\sum_ja_{ij}=\sum_j\sum_ia_{ij}$
+  & Tonelli and Fubini
+    (\cref{products:thm:tonelli,products:thm:fubini})\\
+termwise limits of non-negative series increasing in each term
+  & monotone convergence (\cref{integral:thm:mct})\\
+termwise limits under a summable bound (Tannery's theorem)
+  & dominated convergence (\cref{integral:thm:dct})\\
+series $\sum_na_n=\lim_N\sum_{n\le N}a_n$, in the order of $\N$
+  & improper integral $\lim_{c\to\infty}\int_{[0,c]}f\,dm$\\
+Riemann's rearrangement theorem
+  & dependence on the exhaustion of $[0,\infty)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+A series is not a family: its sum depends on the order of $\N$, and it
+plays the role of the improper integral. A series that converges but not
+absolutely, such as $\sum_n(-1)^{n+1}/n$, is in the position of
+$\int_0^\infty\frac{\sin x}{x}\,dx$ (the pitfall on conditional
+convergence in \cref{why-measure:pitfall:sinc}): it
+has a value, but only as a limit in a stated order, and it is not a
+summable family. Riemann's rearrangement theorem (the terms of such a
+series can be reordered to give any sum in $[-\infty,+\infty]$) is the
+counterpart of the fact that such an integral depends on how $[0,\infty)$
+is exhausted. In particular, a real series whose sum is the same in every
+order converges absolutely: for real families, ``independent of the
+order'' and ``absolutely summable'' mean the same. In
+infinite-dimensional Banach spaces they do not (Dvoretzky--Rogers
+theorem), which is one of the difficulties of integrating vector-valued
+functions.
+\end{remark}
+
 \paragraph{Push-forward.} If $T\colon X\to Y$ is measurable, integrals
 against the image measure $T_*\mu$ of
 \cref{measurable-functions:def:distribution} are integrals against $\mu$.
