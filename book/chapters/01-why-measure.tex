@@ -870,6 +870,31 @@ formula $\int_{[1,\infty)}f=\lim_{c\to\infty}\int_{[1,c]}f$ then becomes a
 $\int|f|<\infty$ (\cref{ch:riemann-lebesgue}).
 \end{intuition}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.6cm,y=4.2cm]
+  \input{figures/sinc-humps}
+  \draw[->] (0,0) -- (7.4,0) node[right] {$x$};
+  \draw[->] (0,-0.25) -- (0,1.12);
+  \foreach \t in {1,...,7} \draw (\t,0) -- (\t,-0.02);
+  \foreach \t/\l in {1/\pi,2/2\pi,3/3\pi,4/4\pi,5/5\pi,6/6\pi,7/7\pi}
+    \node[below,font=\scriptsize] at (\t,-0.02) {$\l$};
+  \draw (0,1) -- (-0.1,1) node[left,font=\scriptsize] {$1$};
+  \foreach \k in {1,2,3}
+    \node[font=\scriptsize] at (2*\k+0.5,0.15) {$H_{\k}$};
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror}]
+    (0,-0.27) -- (2,-0.27) node[midway,below=4pt,font=\scriptsize]
+    {$[0,2\pi]$};
+\end{tikzpicture}
+\caption{An exhaustion along which the integrals of
+$f(x)=\frac{\sin x}{x}$ do not tend to $\frac\pi2$. The shaded set is
+$E_1$: all of $[0,2\pi]$, and the positive humps $H_1,H_2,H_3$ further
+out; the negative humps between them (white) are included only at later
+stages. The picture is schematic: with the bounds $h_k$ of the proof,
+the construction takes $N_1=24$, that is, the humps $H_1,\dots,H_{23}$.}
+\label{why-measure:fig:humps}
+\end{figure}
+
 \begin{pitfall}[Conditional convergence: the Lebesgue integral is not an
 extension of every improper integral]
 \label{why-measure:pitfall:sinc}
@@ -922,48 +947,62 @@ contains the absolutely convergent improper Riemann integrals
 
 The restriction is deliberate: the value $\frac\pi2$ depends on
 exhausting $[0,\infty)$ by the intervals $[0,c]$, and other exhaustions
-give other limits. Here is one along which the integrals tend to
-$+\infty$.
+give other limits.
 
-\emph{Step 1: the positive humps carry an infinite amount.} For $k\ge0$,
-let $H_k=[2k\pi,(2k+1)\pi]$. On $H_k$, $\sin x\ge0$ and $x\le(2k+1)\pi$,
-so $f(x)\ge\frac{\sin x}{(2k+1)\pi}$ (at $x=0$, $f(0)=1$). As
-$\int_{H_k}\sin x\,dx=2$, monotonicity
+\emph{The idea.} The graph of $f$ is a sequence of humps over the
+intervals $[k\pi,(k+1)\pi]$, alternately positive and negative, whose
+areas decrease roughly like $\frac1k$. The integral over $[0,c]$ therefore
+behaves like an alternating series, and the compensations between
+consecutive humps give $\frac\pi2$. But the areas of the positive humps
+alone already have an infinite sum. So we let the positive humps come
+ahead of the negative ones: at stage $n$ we take all of $[0,2n\pi]$, plus
+enough positive humps further out to add at least $n$ to the integral
+(\cref{why-measure:fig:humps}). Every point of $[0,\infty)$ is eventually
+included, but the integrals tend to $+\infty$. This is the proof of
+Riemann's rearrangement theorem for series, with humps instead of terms.
+
+\emph{The proof.} For $k\ge0$ let $H_k=[2k\pi,(2k+1)\pi]$, the $k$-th
+positive hump.
+
+\emph{Step 1: the integral up to $2n\pi$ is $\ge0$.} For $k\ge0$, the
+substitution $x=y+\pi$ and $\sin(y+\pi)=-\sin y$ give
+$\int_{(2k+1)\pi}^{(2k+2)\pi}f=-\int_{H_k}\frac{\sin y}{y+\pi}\,dy$, so
+\[
+  \int_{2k\pi}^{(2k+2)\pi}f
+  =\int_{H_k}\Bigl(f(y)-\frac{\sin y}{y+\pi}\Bigr)dy\ge0 ,
+\]
+because on $H_k$ the integrand is $\sin y\,\bigl(\frac1y-\frac1{y+\pi}
+\bigr)\ge0$ (and equals $1$ at $y=0$). Adding over $k<n$
+(\cref{why-measure:lem:properties}(ii)), $\int_0^{2n\pi}f\ge0$.
+
+\emph{Step 2: the positive humps carry an infinite amount.} On $H_k$,
+$\sin x\ge0$ and $x\le(2k+1)\pi$, so $f(x)\ge\frac{\sin x}{(2k+1)\pi}$.
+As $\int_{H_k}\sin x\,dx=2$, monotonicity
 (\cref{why-measure:lem:properties}(i)) gives
 \[
   \int_{H_k}f\ge h_k,\qquad h_k=\frac2{(2k+1)\pi}\ge\frac1{(k+1)\pi},
 \]
-so $\sum_kh_k=+\infty$, by comparison with the harmonic series; the same
-holds for every tail $\sum_{k\ge n}h_k$.
+so, by comparison with the harmonic series, every tail
+$\sum_{k\ge n}h_k$ is $+\infty$.
 
-\emph{Step 2: the sets.} For each $n\ge1$, since $\sum_{k\ge n}h_k=
-+\infty$, there is an integer $N_n>n$ with
+\emph{Step 3: the exhaustion.} For each $n\ge1$ choose an integer
+$N_n>n$ with $\sum_{n\le k<N_n}h_k\ge n$, possible by Step~2, and with
+$N_n\ge N_{n-1}$ for $n\ge2$ (increasing $N_n$ only increases the sum).
+Let
 \[
-  \sum_{n\le k<N_n}h_k\ge n-\int_0^{2n\pi}f ,
+  E_n=[0,2n\pi]\cup H_n\cup H_{n+1}\cup\dots\cup H_{N_n-1}.
 \]
-and since increasing $N_n$ only increases the sum, we may take
-$N_n\ge N_{n-1}$ for $n\ge2$. Let $E_n$ be the interval $[0,2n\pi]$ together with the
-humps $H_k$, $n\le k<N_n$, which lie to its right.
-
-\emph{Step 3: the sets $E_n$ increase to $[0,\infty)$.} We have
-$[0,2n\pi]\subset[0,2(n+1)\pi]$ and $H_n\subset[0,2(n+1)\pi]$, and the
-humps $H_k$ with $n+1\le k<N_n$ are among those of $E_{n+1}$ because
-$N_n\le N_{n+1}$; so $E_n\subset E_{n+1}$. Every $x\ge0$ lies in
-$[0,2n\pi]$ for $n$ large, so $\bigcup_nE_n=[0,\infty)$.
-
-\emph{Step 4: the integrals over $E_n$.} $E_n$ is a finite union of
+The sets increase: $[0,2n\pi]$ and $H_n$ lie in $[0,2(n+1)\pi]$, and the
+humps $H_k$ with $n+1\le k<N_n$ are among those of $E_{n+1}$, as
+$N_n\le N_{n+1}$. Every $x\ge0$ lies in $[0,2n\pi]$ for $n$ large, so
+$\bigcup_nE_n=[0,\infty)$. Finally, $E_n$ is a union of finitely many
 closed intervals that meet at most at end points, and the integral of $f$
-over $E_n$ is the sum of its integrals over these intervals. By Steps~1
-and~2,
+over $E_n$ is the sum of its integrals over them; by Steps~1 and~2,
 \[
-  \int_0^{2n\pi}f+\sum_{n\le k<N_n}\int_{H_k}f
-  \ge\int_0^{2n\pi}f+\sum_{n\le k<N_n}h_k\ge n .
+  \int_0^{2n\pi}f+\sum_{n\le k<N_n}\int_{H_k}f\ \ge\ 0+n=n .
 \]
 So along the exhaustion $(E_n)$ the integrals of $f$ tend to $+\infty$,
-while along the intervals $[0,c]$ they tend to $\frac\pi2$.
-
-This is the counterpart, for
-integrals, of Riemann's rearrangement theorem for series; the Lebesgue
+while along the intervals $[0,c]$ they tend to $\frac\pi2$. The Lebesgue
 integral, like the sum of a summable family, admits only values that do
 not depend on such choices (\cref{integral:rem:families}).
 \end{pitfall}
