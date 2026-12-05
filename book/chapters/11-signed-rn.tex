@@ -492,6 +492,31 @@ measure on $\R$ is a mixture of a discrete part (atoms), an absolutely
 continuous part (a density) and a singular continuous part (like the
 Cantor distribution).
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=7.5cm,y=5cm]
+  \draw[->] (-0.1,0) -- (1.12,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.1);
+  \foreach \y in {0.2,0.4,0.6,0.8,1} {\draw (0.006,\y) -- (-0.006,\y); \node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \foreach \x in {0.25,0.7,1} \node[below,font=\scriptsize] at (\x,0) {$\x$};
+  \input{figures/three-parts}
+  \node[font=\scriptsize,bookaccent,anchor=south] at (1.05,1.01) {$F$};
+  \node[font=\scriptsize,black!60,anchor=west] at (1.11,0.335) {$F_d$};
+  \node[font=\scriptsize,bookexample,anchor=west] at (1.11,0.41) {$F_{ac}$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (1.11,0.265) {$F_{sc}$};
+\end{tikzpicture}
+\caption{A distribution function with all three parts of
+\cref{signed-rn:exr:three-parts}: $F=F_d+F_{ac}+F_{sc}$, with $F_d$
+(dotted) the atoms of mass $0.2$ at $0.25$ and $0.1$ at $0.7$, $F_{ac}(x)=
+0.4x$ on $[0,1]$ (dashed green, density $0.4\ind_{[0,1]}$) and $F_{sc}$
+equal to $0.3$ times the Cantor function (dashed red, carried by the
+Cantor set). $F$ jumps at the atoms, has slope $0.4$ almost everywhere,
+and the rest of its growth, $0.3$, happens on a null set. For instance
+$F(0.25^-)=0.1+0.3\cdot\frac13=0.2$ and $F(0.25)=0.4$. Data from
+\texttt{tools/review\_figures.py}.}
+\label{signed-rn:fig:three-parts}
+\end{figure}
+
 \begin{mlthread}[Likelihood ratios and divergences]
 For probability measures $P\ll Q$, the density $L=\frac{dP}{dQ}$ is the
 \emph{likelihood ratio}, and $\E_P[g]=\E_Q[gL]$
@@ -506,6 +531,28 @@ low-dimensional surfaces, no likelihood ratio exists. This is one
 motivation for comparing such distributions with Wasserstein distances
 rather than divergences, as in Wasserstein GANs.
 \end{mlthread}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.2cm,y=6cm]
+  \input{figures/likelihood}
+  \draw[->] (-3.6,0) -- (4.7,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,0.68);
+  \foreach \x in {-3,-2,-1,1,2,3,4} \node[below,font=\scriptsize] at (\x,0) {$\x$};
+  \node[below left,font=\scriptsize] at (0,0) {$0$};
+  \node[font=\scriptsize,bookaccent,anchor=east] at (-1,0.3) {$q$: $Q=N(0,1)$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (2,0.3) {$p$: $P=N(1,1)$};
+  \node[font=\scriptsize,bookexample,anchor=west] at (3.2,0.62) {$\frac1{10}L$};
+\end{tikzpicture}
+\caption{The likelihood ratio $L=\frac{dP}{dQ}=\frac pq=e^{x-1/2}$ for
+$P=N(1,1)$ and $Q=N(0,1)$ (green, scaled by $\frac1{10}$). Samples from
+$Q$ to the right of $\frac12$ get weight $L>1$ in importance sampling,
+those to the left get weight $L<1$ (for instance $L(0)\approx0.607$,
+$L(2)\approx4.48$), and on average the weight is $\E_Q[L]=1$. Here
+$\mathrm{KL}(P\Vert Q)=\E_P[X-\frac12]=\frac12$. Both values are checked
+by numerical integration in \texttt{tools/review\_figures.py}.}
+\label{signed-rn:fig:likelihood}
+\end{figure}
 
 \begin{sources}
 \textbf{Axler.} Chapter~9 treats real and complex measures: total

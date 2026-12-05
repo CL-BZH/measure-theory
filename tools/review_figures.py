@@ -356,6 +356,78 @@ def jordan():
         "\\draw[bookexample,thick] plot coordinates {" + coords([(xs[i], V[i] - F(xs[i])) for i in pick]) + "};"])
     print(f"jordan: V(1) = {V[-1]:.4f}, V(1)-F(1) = {V[-1]-F(1):.4f}, max F = {max(F(x) for x in xs):.4f}")
 
+# ---------------------------------------------------------------- Chapter 11
+def cantor(x, depth=30):
+    """The Cantor function, from the ternary digits of x in [0,1]."""
+    if x <= 0:
+        return 0.0
+    if x >= 1:
+        return 1.0
+    val, scale = 0.0, 0.5
+    for _ in range(depth):
+        x *= 3
+        d = int(x)
+        x -= d
+        if d == 1:
+            return val + scale
+        val += scale * (d // 2)
+        scale /= 2
+    return val
+
+
+@figure("three-parts")
+def three_parts():
+    """F = 0.2 1_[0.25,oo) + 0.1 1_[0.7,oo) + 0.4 x + 0.3 cantor(x) on [0,1]."""
+    atoms = [(0.25, 0.2), (0.7, 0.1)]
+    Fd = lambda x: sum(w for a, w in atoms if x >= a)
+    Fac = lambda x: 0.4 * min(max(x, 0.0), 1.0)
+    Fsc = lambda x: 0.3 * cantor(x)
+    F = lambda x: Fd(x) + Fac(x) + Fsc(x)
+    xs = [i / 2000 for i in range(-200, 2201)]
+    def pieces(g):
+        out, cur = [], []
+        for x in xs:
+            y = g(x)
+            if cur and abs(y - cur[-1][1]) > 0.02:
+                out.append(cur)
+                cur = []
+            cur.append((x, y))
+        out.append(cur)
+        return out
+    lines = []
+    for c in pieces(F):
+        lines.append("\\draw[bookaccent,thick] plot coordinates {" + coords(c[::2] + [c[-1]]) + "};")
+    for a, w in atoms:
+        lo = F(a - 1e-9)
+        lines.append(f"\\draw[bookaccent,fill=white] ({a},{lo:.4f}) circle (1.4pt);")
+        lines.append(f"\\fill[bookaccent] ({a},{F(a):.4f}) circle (1.4pt);")
+    for g, col in ((Fac, "bookexample"), (Fsc, "bookpitfall")):
+        pts = [(x, g(x)) for x in xs[::4]]
+        lines.append(f"\\draw[{col},thick,dashed] plot coordinates {{" + coords(pts) + "};")
+    for c in pieces(Fd):
+        lines.append("\\draw[black!55,thick,dotted] plot coordinates {" + coords([c[0], c[-1]]) + "};")
+    write("three-parts", lines)
+    print("three-parts: F(0.5) =", round(F(0.5), 4), "F(0.25-) =", round(F(0.25 - 1e-9), 4),
+          "F(0.25) =", round(F(0.25), 4), "cantor(1/3) =", cantor(1 / 3), "cantor(0.25) =", round(cantor(0.25), 4))
+
+
+@figure("likelihood")
+def likelihood():
+    """P = N(1,1), Q = N(0,1): densities and the likelihood ratio L = e^(x-1/2)."""
+    phi = lambda x, m: math.exp(-(x - m) ** 2 / 2) / math.sqrt(2 * math.pi)
+    xs = [-3.5 + i / 100 for i in range(0, 801)]
+    L = lambda x: math.exp(x - 0.5)
+    write("likelihood", [
+        "\\draw[bookaccent,thick] plot coordinates {" + coords([(x, phi(x, 0)) for x in xs]) + "};",
+        "\\draw[bookpitfall,thick] plot coordinates {" + coords([(x, phi(x, 1)) for x in xs]) + "};",
+        "\\draw[bookexample,thick] plot coordinates {"
+        + coords([(x, 0.1 * L(x)) for x in xs if 0.1 * L(x) <= 0.62]) + "};"])
+    h = 0.001
+    grid = [-12 + (i + 0.5) * h for i in range(int(25 / h))]
+    EQL = sum(L(x) * phi(x, 0) for x in grid) * h
+    KL = sum(math.log(L(x)) * phi(x, 1) for x in grid) * h
+    print(f"likelihood: E_Q[L] = {EQL:.5f}, KL(P||Q) = {KL:.5f}, L(0) = {L(0):.4f}, L(2) = {L(2):.4f}")
+
 
 def main():
     names = sys.argv[1:] or list(GEN)
