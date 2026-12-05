@@ -1023,10 +1023,42 @@ $\int_0^1f\le\sum_k2^{-k}\cdot2=2$. But $f$ is unbounded on every interval
 $(c,d)\subset[0,1]$ with $c<d$: such an interval contains some $r_k$, and
 for $x\in(r_k,d)$, $f(x)\ge2^{-k}(x-r_k)^{-1/2}$, which tends to $+\infty$
 as $x$ decreases to $r_k$. So $f$ has no Riemann integral on any interval of
-positive length, proper or improper. The Lebesgue integral gives
-$\int_0^1f=\sum_k2^{-k}\,2\sqrt{1-r_k}\le2$, as expected
-(\cref{ch:integral}).
+positive length, proper or improper (\cref{why-measure:fig:singular}).
+The Lebesgue integral handles $f$ directly. The $g_k$ are non-negative
+and measurable, so monotone convergence for series
+(\cref{integral:cor:mct}(iii)) gives
+$\int_{[0,1]}f\,dm=\sum_k2^{-k}\int_{[0,1]}g_k\,dm$; and
+$\int_{[0,1]}g_k\,dm=\int_{r_k}^1(x-r_k)^{-1/2}dx=2\sqrt{1-r_k}$, by
+\cref{riemann-lebesgue:thm:improper}(i) at the left end point $r_k$. So
+\[
+  \int_{[0,1]}f\,dm=\sum_k2^{-k}\,2\sqrt{1-r_k}\le2 ,
+\]
+as expected; in particular $f$ is finite almost everywhere.
 \end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=11cm,y=0.75cm]
+  \begin{scope}
+    \clip (-0.02,0) rectangle (1.02,4.2);
+    \input{figures/singular-rationals}
+  \end{scope}
+  \draw[->] (0,0) -- (1.06,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,4.5);
+  \foreach \t/\l in {0/0,0.25/\frac14,0.3333/\frac13,0.5/\frac12,
+      0.6667/\frac23,0.75/\frac34,1/1}
+    \draw (\t,0) -- (\t,-0.08) node[below,font=\scriptsize] {$\l$};
+  \foreach \t in {1,2,3,4}
+    \draw (0,\t) -- (-0.008,\t) node[left,font=\scriptsize] {$\t$};
+\end{tikzpicture}
+\caption{The first terms $2^{-k}g_k$ of \cref{why-measure:ex:everywhere-singular}
+(thin) and their sum $\sum_{k\le6}2^{-k}g_k$ (thick), for the rationals
+listed as $0,\frac12,\frac13,\frac23,\frac14,\frac34,\dots$; the graphs
+are cut at height $4$. Each term adds a singularity just to the right of
+its rational; in the limit the singularities are dense in $[0,1]$, so
+$f$ is unbounded on every interval.}
+\label{why-measure:fig:singular}
+\end{figure}
 
 \subsection{Limits}
 
