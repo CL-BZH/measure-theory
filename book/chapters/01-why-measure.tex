@@ -1677,9 +1677,13 @@ of areas $1,2,1,2$; all its other cells are segments or points, of area
 $0$.
 
 \emph{Each decomposition regroups the same cells.} By the common-grid
-lemma, each cell is contained in each of the four boxes or disjoint from
-it. As $B_1,B_2$ are disjoint and cover $E$, every cell inside $E$ lies in
-exactly one $B_i$; likewise it lies in exactly one $B'_j$. For instance, the segment $\{1\}\times(0,1)$ lies in $B_2$, not in
+lemma, a cell never straddles one of the four boxes: take any cell and any
+of the boxes, then the cell either lies inside that box or misses it
+entirely. A cell inside $E$ meets one of $B_1,B_2$, since they cover $E$,
+so it lies inside it, and it cannot lie inside both, since they are
+disjoint: it lies in exactly one $B_i$. In the same way it lies in exactly
+one $B'_j$. So a cell inside $E$ lies in two of the four boxes, one from
+each decomposition: $Q_1$, for example, lies in $B_1$ and in $B'_1$. For instance, the segment $\{1\}\times(0,1)$ lies in $B_2$, not in
 $B_1$, because $1\notin[0,1)$. For the cells of positive area,
 $B_1\supset Q_1,Q_3$ and $B_2\supset Q_2,Q_4$, while $B'_1\supset Q_1,Q_2$
 and $B'_2\supset Q_3,Q_4$. So both sums are the sum of the areas of the
