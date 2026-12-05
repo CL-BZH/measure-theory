@@ -29,8 +29,9 @@ You will learn:
         representation theorem;
   \item the dual of $L^p$ is $L^q$ for $1\le p<\infty$.
 \end{itemize}
-\prerequisites{\cref{ch:integral}, \cref{ch:convergence}, and the
-Radon--Nikodym theorem (\cref{ch:signed-rn}) for the last section.}
+\prerequisites{\cref{ch:integral}, \cref{ch:convergence}, the density
+lemma \cref{differentiation:lem:dense} for \cref{lp:prop:dense}(ii), and
+the Radon--Nikodym theorem (\cref{ch:signed-rn}) for the last section.}
 \end{chapterintro}
 
 % =====================================================================
@@ -55,9 +56,15 @@ is the set of measurable $f\colon X\to\R$ with $\|f\|_p<\infty$, and
 $L^p(\mu)$ is the set of equivalence classes of $\mathcal L^p(\mu)$ for
 the relation $f\sim g$ if $f=g$ $\mu$-almost everywhere (an equivalence
 relation, and $\|\cdot\|_p$ is constant on its classes, by
-\cref{lp:lem:classes}). The \emph{dual exponent} of $p$ is the $q\in[1,\infty]$ with $\frac1p+\frac1q=1$
-($q=\infty$ for $p=1$, and $q=1$ for $p=\infty$).
+\cref{lp:lem:classes}). The \emph{dual exponent} of $p$ is the
+$q\in[1,\infty]$ with $\frac1p+\frac1q=1$ ($q=\infty$ for $p=1$, and
+$q=1$ for $p=\infty$).
 \end{definition}
+
+For $p=1$, $\mathcal L^1(\mu)$ is now the set of real-valued integrable
+functions; every integrable function of \cref{integral:def:integrable} is
+finite almost everywhere (\cref{integral:prop:first}(v)), hence equal
+almost everywhere to a real-valued one, so the classes are the same.
 
 \begin{lemma}
 \label{lp:lem:classes}
@@ -70,6 +77,8 @@ Let $f,g$ be measurable and $1\le p\le\infty$.
         $\|f\|_p=0$ if and only if $f=0$ almost everywhere.
   \item If $f=f'$ and $g=g'$ almost everywhere, and $a,b\in\R$, then
         $af+bg=af'+bg'$ almost everywhere (where these are defined).
+  \item If $f=f'$ and $g=g'$ almost everywhere, then $fg=f'g'$ almost
+        everywhere, so $\int fg=\int f'g'$ when one of them is defined.
 \end{enumerate}
 \end{lemma}
 
@@ -166,10 +175,11 @@ $x^{-s}\ind_{[\eps,1]}$ and $x^{-s}\ind_{[1,R]}$ increase) and
 \cref{integral:prop:riemann} on each $[\eps,1]$ and $[1,R]$, these
 limits are $\int_{(0,1]}x^{-s}\,dm$ and $\int_{[1,\infty)}x^{-s}\,dm$. So $x^{-1/2}$ is in
 $L^1((0,1])$ but not in $L^2((0,1])$, while $x^{-1}$ restricted to
-$[1,\infty)$ is in $L^2$ but not in $L^1$. On $\R$ there is no inclusion
-between $L^p$ and $L^q$ for $p\neq q$: local singularities favour small
-$p$, slow decay at infinity favours large $p$
-(\cref{lp:exr:powers}).
+$[1,\infty)$ is in $L^2$ but not in $L^1$. So on $\R$ neither of $L^1$
+and $L^2$ contains the other, and the same functions with other exponents
+show that there is no inclusion between $L^p$ and $L^q$ for $p\neq q$
+(\cref{lp:exr:powers}): local singularities favour small $p$, slow decay
+at infinity favours large $p$.
 \end{example}
 
 \begin{figure}[ht]
@@ -273,9 +283,27 @@ integrable as soon as $f$ and $g$ are integrable to complementary
 degrees. With $g=1$ on a finite measure space it gives
 $\|f\|_1\le\mu(X)^{1/q}\|f\|_p$, so $L^p\subset L^1$ when $\mu(X)<\infty$;
 more generally, on a finite measure space the $L^p$ spaces decrease as
-$p$ increases (\cref{lp:exr:inclusions}). On a probability space,
+$p$ increases (\cref{lp:cor:inclusions}). On a probability space,
 $\E|X|\le(\E X^2)^{1/2}$.
 \end{intuition}
+
+\begin{corollary}[Inclusions on a finite measure space]
+\label{lp:cor:inclusions}
+Let $\mu(X)<\infty$ and $1\le p<q\le\infty$. Then
+$\|f\|_p\le\mu(X)^{1/p-1/q}\|f\|_q$ for measurable $f$, so
+$L^q\subset L^p$. On a probability space, $\|f\|_p\le\|f\|_q$.
+\end{corollary}
+
+\begin{proof}
+If $q=\infty$: $|f|\le\|f\|_\infty$ a.e.\ (\cref{lp:lem:classes}(i)), so
+$\int|f|^p\le\|f\|_\infty^p\mu(X)$ and $\|f\|_p\le\mu(X)^{1/p}\|f\|_\infty$.
+If $q<\infty$, apply Hölder to $|f|^p\cdot1$ with the exponents
+$\frac qp>1$ and its dual $\frac q{q-p}$:
+\[
+  \int|f|^p\le\Bigl(\int|f|^q\Bigr)^{p/q}\mu(X)^{1-p/q}.
+\]
+Taking $p$-th roots, $\|f\|_p\le\|f\|_q\,\mu(X)^{1/p-1/q}$.
+\end{proof}
 
 \begin{theorem}[Minkowski's inequality]
 \label{lp:thm:minkowski}
@@ -299,8 +327,10 @@ $(p-1)q=p$, so Hölder applied to each of the two products gives
 \]
 If $\int|f+g|^p=0$ there is nothing to prove; otherwise divide by
 $(\int|f+g|^p)^{1/q}$, which is finite, and use $1-\frac1q=\frac1p$. The
-norm axioms: $\|cf\|_p=|c|\,\|f\|_p$ is clear, and $\|f\|_p=0$ only for
-$f=0$ in $L^p$.
+norm axioms: $\|cf\|_p=|c|\,\|f\|_p$, for $p<\infty$ because
+$\int|cf|^p=|c|^p\int|f|^p$, and for $p=\infty$ and $c\ne0$ because
+$\{|cf|>|c|M\}=\{|f|>M\}$ (in particular $cf\in L^p$); and
+$\|f\|_p=0$ only for $f=0$ in $L^p$ (\cref{lp:lem:classes}(iii)).
 \end{proof}
 
 % =====================================================================
@@ -394,7 +424,9 @@ Let $1\le p<\infty$.
 Neither holds for $p=\infty$ in general. For (i): in $L^\infty(\R)$, a
 simple $\varphi$ with $m(\{\varphi\ne0\})<\infty$ has $|1-\varphi|=1$ on
 the set $\{\varphi=0\}$, of infinite measure, so $\|1-\varphi\|_\infty\ge1$.
-For (ii): see \cref{lp:exr:infinity}.
+For (ii): a continuous $g$ with bounded support vanishes outside a bounded
+set, so $|1-g|=1$ on a set of infinite measure and $\|1-g\|_\infty\ge1$
+(even the continuous functions are not dense, \cref{lp:exr:infinity}).
 \end{proposition}
 
 \begin{proof}
@@ -424,9 +456,17 @@ On $L^2$, Hölder's inequality with $p=q=2$ shows that
 \[
   \langle f,g\rangle=\int fg\,d\mu
 \]
-is finite. It is bilinear and symmetric, $\langle f,f\rangle=\|f\|_2^2$,
-and $\langle f,f\rangle=0$ only for $f=0$ in $L^2$: an \emph{inner
-product}. A complete inner product space is a \emph{Hilbert space}; by
+is finite, and it depends only on the classes of $f$ and $g$
+(\cref{lp:lem:classes}(v)). It is bilinear and symmetric,
+$\langle f,f\rangle=\|f\|_2^2$, and $\langle f,f\rangle=0$ only for $f=0$
+in $L^2$: an \emph{inner product}. In any real vector space with an inner
+product, $\|f\|=\langle f,f\rangle^{1/2}$ is a norm: for $g\ne0$ and
+$t=\langle f,g\rangle/\|g\|^2$,
+$0\le\|f-tg\|^2=\|f\|^2-\langle f,g\rangle^2/\|g\|^2$, which is the
+\emph{Cauchy--Schwarz inequality} $|\langle f,g\rangle|\le\|f\|\|g\|$
+(clear for $g=0$), and then
+$\|f+g\|^2=\|f\|^2+2\langle f,g\rangle+\|g\|^2\le(\|f\|+\|g\|)^2$.
+A complete inner product space is a \emph{Hilbert space}; by
 the Riesz--Fischer theorem, $L^2(\mu)$ is one. Expanding
 $\|f\pm g\|^2=\|f\|^2\pm2\langle f,g\rangle+\|g\|^2$ and adding gives the
 \emph{parallelogram identity}
@@ -457,7 +497,8 @@ $f-v_m$,
 \]
 since $\frac{v_n+v_m}2\in V$. The right side tends to $0$, so $(v_n)$ is
 Cauchy; it converges in $H$ (complete) to some $Pf$, which lies in $V$
-(closed), and $\|f-Pf\|=d$.
+(closed), and $\|f-Pf\|=d$, since
+$\bigl|\|f-v_n\|-\|f-Pf\|\bigr|\le\|v_n-Pf\|\to0$.
 
 \emph{Orthogonality.} Let $u\in V$ be any point with $\|f-u\|=d$ (for
 instance $u=Pf$). For $v\in V$ and $t\in\R$, $u+tv\in V$, so
@@ -527,7 +568,9 @@ $\|g-g'\|^2=0$.
 \begin{example}[Projection onto constants]
 \label{lp:ex:constants}
 On a probability space, the constants form a closed subspace $V$ of
-$L^2$ (it is one-dimensional). For $X\in L^2$, $X-c\perp V$ means
+$L^2$: if constants $c_n\to f$ in $L^2$, then
+$|c_n-c_m|=\|c_n-c_m\|_2$ shows that $(c_n)$ is Cauchy in $\R$, so
+$c_n\to c$ and $f=c$. For $X\in L^2$, $X-c\perp V$ means
 $\E[X-c]=0$, so $PX=\E[X]$: the mean is the best constant approximation
 of $X$ in mean square, and the minimal squared distance is
 $\|X-\E X\|_2^2=\operatorname{Var}(X)$. Replacing the constants by the
@@ -559,7 +602,8 @@ $\|\varphi\|=\sup\{|\varphi(f)|:\|f\|_p\le1\}<\infty$; then
 $|\varphi(f)-\varphi(f')|\le\|\varphi\|\,\|f-f'\|_p$, so $\varphi$ is
 continuous. The bounded linear maps form the \emph{dual space}
 $(L^p)^*$. Hölder's inequality provides many of them: for $g\in L^q$,
-$\varphi_g(f)=\int fg\,d\mu$ satisfies $\|\varphi_g\|\le\|g\|_q$.
+$\varphi_g(f)=\int fg\,d\mu$, which depends only on the classes of $f$
+and $g$ (\cref{lp:lem:classes}(v)), satisfies $\|\varphi_g\|\le\|g\|_q$.
 
 \begin{theorem}[The dual of $L^p$]
 \label{lp:thm:duality}
@@ -710,10 +754,9 @@ $g\in L^q(\R)\setminus L^p(\R)$.
 
 \begin{exercise}[Inclusions]
 \label{lp:exr:inclusions}
-(i) Let $\mu(X)<\infty$ and $1\le p<q\le\infty$. Show that
-$\|f\|_p\le\mu(X)^{1/p-1/q}\|f\|_q$, so $L^q\subset L^p$.
-(ii) For counting measure on $\N$, show that $\|x\|_q\le\|x\|_p$ for
-$p<q$, so $\ell^p\subset\ell^q$.
+For counting measure on $\N$, show that $\|x\|_q\le\|x\|_p$ for
+$1\le p<q\le\infty$, so $\ell^p\subset\ell^q$: the inclusions go the
+other way than in \cref{lp:cor:inclusions}.
 \end{exercise}
 
 \begin{exercise}[The limit $p\to\infty$]

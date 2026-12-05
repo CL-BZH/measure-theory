@@ -19,16 +19,8 @@ $\frac qp>1$ gives $g\in L^q$. But $\frac pp=1$, so $g\notin L^p$.
 
 % ---------------------------------------------------------------------
 \solution{lp:exr:inclusions}
-(i) If $q=\infty$: $\int|f|^p\le\|f\|_\infty^p\mu(X)$, so
-$\|f\|_p\le\mu(X)^{1/p}\|f\|_\infty$. If $q<\infty$, apply Hölder to
-$|f|^p\cdot1$ with the exponents $\frac qp$ and its dual
-$\frac q{q-p}$:
-\[
-  \int|f|^p\le\Bigl(\int|f|^q\Bigr)^{p/q}\mu(X)^{1-p/q}.
-\]
-Taking $p$-th roots, $\|f\|_p\le\|f\|_q\,\mu(X)^{1/p-1/q}$.
-
-(ii) Both sides are homogeneous, so we may assume $\|x\|_p=1$. Then
+If $\|x\|_p=\infty$ there is nothing to prove, and if $\|x\|_p=0$ then
+$x=0$. Otherwise both sides are homogeneous, so we may assume $\|x\|_p=1$. Then
 $|x_n|\le1$ for every $n$, so $|x_n|^q\le|x_n|^p$ and
 $\sum_n|x_n|^q\le\sum_n|x_n|^p=1$: $\|x\|_q\le1$. For $q=\infty$,
 $\sup_n|x_n|\le1$ directly. On $\N$ the inclusions go the other way than
@@ -37,8 +29,8 @@ faster decay.
 
 % ---------------------------------------------------------------------
 \solution{lp:exr:limit}
-If $\mu(X)=0$ all norms are $0$. Otherwise, by (i) of the previous
-exercise, $\|f\|_p\le\mu(X)^{1/p}\|f\|_\infty$, and
+If $\mu(X)=0$ all norms are $0$. Otherwise, by
+Corollary~\ref*{book-lp:cor:inclusions}, $\|f\|_p\le\mu(X)^{1/p}\|f\|_\infty$, and
 $\mu(X)^{1/p}\to1$, so $\limsup_p\|f\|_p\le\|f\|_\infty$. For
 $0\le M<\|f\|_\infty$, the set $A=\{|f|>M\}$ has $\mu(A)>0$, and
 $\|f\|_p\ge\bigl(\int_A|f|^p\bigr)^{1/p}\ge M\mu(A)^{1/p}\to M$. So
