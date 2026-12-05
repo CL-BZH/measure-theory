@@ -51,19 +51,27 @@ everywhere.
 
 % ---------------------------------------------------------------------
 \solution{signed-rn:exr:three-parts}
-(i) Let $D_n=\{x:\mu(\{x\})>\frac1n\}$. If $D_n$ contained $n$ points,
-their singletons would be disjoint with total measure greater than $1$.
-So $D_n$ has fewer than $n$ points, and $D=\bigcup_nD_n$ is countable.
+\emph{The discrete parts.} The measures $\mu_{ac}$, $\mu_{sc}$, $\mu'_{ac}$
+and $\mu'_{sc}$ have no atoms (for the absolutely continuous ones,
+$m(\{x\})=0$ gives $\mu_{ac}(\{x\})=\mu'_{ac}(\{x\})=0$). So
+$\mu_d(\{x\})=\mu'_d(\{x\})=\mu(\{x\})$ for every $x$. Let $D'$ be a
+countable set carrying $\mu'_d$, that is $\mu'_d(\R\setminus D')=0$. Then
+every atom $x$ of $\mu$ is in $D'$, since otherwise
+$\mu'_d(\{x\})\le\mu'_d(\R\setminus D')=0$; so $D\subset D'$ and, by
+countable additivity over the countable set $A\cap D'$,
+\[
+  \mu'_d(A)=\mu'_d(A\cap D')=\sum_{x\in A\cap D'}\mu(\{x\})
+  =\sum_{x\in A\cap D}\mu(\{x\})=\mu(A\cap D)=\mu_d(A),
+\]
+the points of $D'\setminus D$ contributing $0$.
 
-(ii) Let $\mu_d(A)=\mu(A\cap D)=\sum_{x\in A\cap D}\mu(\{x\})$ and
-$\mu_c(A)=\mu(A\setminus D)$. Both are finite measures, $\mu=\mu_d+\mu_c$,
-$\mu_d$ is carried by $D$, and $\mu_c$ has no atoms: $\mu_c(\{x\})=0$ for
-$x\in D$ by construction, and $\mu_c(\{x\})\le\mu(\{x\})=0$ for
-$x\notin D$. By the Lebesgue decomposition
-(Theorem~\ref*{book-signed-rn:thm:lebesgue}) with respect to $m$, which
-is $\sigma$-finite, $\mu_c=hm+\lambda$ with $\lambda\perp m$. Let
-$\mu_{ac}=hm\ll m$ and $\mu_{sc}=\lambda$. Since
-$\lambda(\{x\})\le\mu_c(\{x\})=0$, $\mu_{sc}$ has no atoms.
+\emph{The other parts.} Subtracting the finite measure $\mu_d$,
+$\mu_{ac}+\mu_{sc}=\mu'_{ac}+\mu'_{sc}$. By the Radon--Nikodym theorem
+(Theorem~\ref*{book-signed-rn:thm:lebesgue}, $m$ being $\sigma$-finite),
+$\mu'_{ac}=h'm$ for an integrable $h'\ge0$, as $\mu_{ac}=hm$. So both
+sides are Lebesgue decompositions of the same finite measure with respect
+to $m$, and the uniqueness part of that theorem gives $h=h'$ almost
+everywhere, hence $\mu_{ac}=\mu'_{ac}$, and $\mu_{sc}=\mu'_{sc}$.
 
 For example, a mixture of a point mass, a normal distribution and the
 Cantor distribution has all three parts.

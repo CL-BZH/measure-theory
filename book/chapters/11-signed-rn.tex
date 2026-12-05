@@ -210,7 +210,10 @@ and $\nu^-=h^-m$ (red area).}
 \end{figure}
 
 A Hahn decomposition is unique up to sets on which $\nu$ vanishes
-identically (proved in \cref{signed-rn:exr:hahn-unique}). For $\nu=hm$ as in
+identically: if $(P',N')$ is another one, every measurable subset of
+$P\setminus P'\subset P\cap N'$ has $\nu\ge0$ and $\nu\le0$, so $\nu=0$
+on it, and likewise for $P'\setminus P$
+(\cref{signed-rn:exr:hahn-unique} draws the consequence for $|\nu|$). For $\nu=hm$ as in
 \cref{signed-rn:fig:hahn}, one is $P=\{h\ge0\}$; the points where $h=0$
 can go to either side.
 
@@ -276,7 +279,10 @@ By \cref{signed-rn:cor:jordan}, for every Hahn decomposition $(P,N)$,
 $\nu^+(A)=\nu(A\cap P)$ and $\nu^-(A)=-\nu(A\cap N)$; so $\nu^+$, $\nu^-$
 and $|\nu|$ are finite measures, $\nu=\nu^+-\nu^-$ with
 $\nu^+\perp\nu^-$, and $|\nu(A)|\le|\nu|(A)$ for every $A$. For
-$\nu=hm$, $\nu^\pm=h^\pm m$ and $|\nu|=|h|m$.
+$\nu=h\mu$ with $h$ integrable, $P=\{h\ge0\}$ is positive and
+$N=\{h<0\}$ negative, since $\int_Bh\,d\mu\ge0$ for $B\subset P$ and
+$\le0$ for $B\subset N$; so $\nu^+(A)=\int_{A\cap P}h\,d\mu=\int_Ah^+\,d\mu$,
+likewise $\nu^-=h^-\mu$, and $|\nu|=|h|\mu$.
 
 % =====================================================================
 \section{The Lebesgue and Radon--Nikodym theorems}
@@ -421,9 +427,10 @@ $\nu_n=h_n\mu$ with $h_n\ge0$ integrable. An integrable function is
 finite a.e.\ (\cref{integral:prop:first}(v)), and changing $h_n$ on a
 $\mu$-null set does not change $h_n\mu$, so we may take $h_n$
 finite-valued. Replacing $h_n$ by $h_n\ind_{Y_n}$ also changes nothing:
-$\int_A h_n\ind_{Y_n}\,d\mu=\nu_n(A\cap Y_n)=\nu(A\cap Y_n)=\nu_n(A)$. Then $h=\sum_nh_n$ is finite-valued and
-$\nu=\sum_n\nu_n=h\mu$ by \cref{integral:cor:mct}(iii); $h$ is
-finite-valued because at each point at most one $h_n$ is nonzero.
+$\int_A h_n\ind_{Y_n}\,d\mu=\nu_n(A\cap Y_n)=\nu(A\cap Y_n)=\nu_n(A)$.
+Then at each point at most one $h_n$ is nonzero, so $h=\sum_nh_n$ is
+finite-valued, and $\nu=\sum_n\nu_n=h\mu$ by
+\cref{integral:cor:mct}(iii).
 Uniqueness is \cref{signed-rn:lem:unique}, as $\mu$ is $\sigma$-finite.
 \end{proof}
 
@@ -464,11 +471,12 @@ interval. In that case $\frac{d\mu_F}{dm}=F'$ almost everywhere.
 \emph{Step 1: ($\Leftarrow$).} Fix $a<b$. By the fundamental theorem of calculus
 (\cref{differentiation:thm:ftc}), $F(y)-F(x)=\int_x^yF'$ for
 $a\le x\le y\le b$, with $F'\ge0$ integrable on $[a,b]$. So the finite
-measures $A\mapsto\mu_F(A)$ and $A\mapsto\int_AF'\,dm$ on Borel subsets
-of $(a,b]$ agree on the intervals $(x,y]\subset(a,b]$, which together with
-$\varnothing$ form a $\pi$-system generating these Borel sets and
-containing $(a,b]$. By \cref{measure-spaces:thm:uniqueness} they are
-equal. Letting $a\to-\infty$ and $b\to\infty$ (continuity from below),
+measures $A\mapsto\mu_F(A\cap(a,b])$ and $A\mapsto\int_{A\cap(a,b]}F'\,dm$
+on $\mathcal B(\R)$ agree on every interval $(x,y]$, $x\le y$ real, whose
+intersection with $(a,b]$ is again such an interval or empty. These
+intervals with $\varnothing$ form a $\pi$-system generating $\mathcal
+B(\R)$ and containing $(-n,n]\uparrow\R$; by
+\cref{measure-spaces:thm:uniqueness} the two measures are equal. Letting $a\to-\infty$ and $b\to\infty$ (continuity from below),
 $\mu_F(A)=\int_AF'\,dm$ for every Borel $A$, so $\mu_F=F'm\ll m$.
 
 \emph{Step 2: ($\Rightarrow$).} Fix $a<b$. The restrictions of $\mu_F$ and $m$ to the
@@ -483,14 +491,37 @@ So the distribution function of a probability measure $\mu$ on $\R$ is
 absolutely continuous exactly when $\mu$ has a density, and the density
 is $F'$. The Cantor distribution (\cref{measure-spaces:ex:cantor-measure})
 has a continuous distribution function, the Cantor function, which is not
-absolutely continuous, so the Cantor distribution has no density; in
+absolutely continuous (\cref{differentiation:sec:ac}), so the Cantor distribution has no density; in
 fact it is singular with respect to $m$, being carried by the $m$-null
 Cantor set $C$ (\cref{measure-spaces:ex:cantor-measure}).
 Combining the Lebesgue decomposition with the atoms of $\mu$ gives the
-complete picture (\cref{signed-rn:exr:three-parts}): every probability
-measure on $\R$ is a mixture of a discrete part (atoms), an absolutely
-continuous part (a density) and a singular continuous part (like the
-Cantor distribution).
+complete picture: every probability measure on $\R$ is a mixture of a
+discrete part (atoms), an absolutely continuous part (a density) and a
+singular continuous part (like the Cantor distribution).
+
+\begin{proposition}[Three kinds of probability measures]
+\label{signed-rn:prop:three-parts}
+Let $\mu$ be a probability measure on $\mathcal B(\R)$. The set $D$ of
+its atoms, $\{x:\mu(\{x\})>0\}$, is countable, and
+$\mu=\mu_d+\mu_{ac}+\mu_{sc}$, where $\mu_d(A)=\mu(A\cap D)$ is carried
+by $D$, $\mu_{ac}\ll m$, and $\mu_{sc}\perp m$ has no atoms.
+\end{proposition}
+
+\begin{proof}
+\emph{Atoms.} Let $D_n=\{x:\mu(\{x\})>\frac1n\}$. If $D_n$ contained $n$
+points, their singletons would be disjoint with total measure greater than
+$1$. So $D_n$ has fewer than $n$ points, and $D=\bigcup_nD_n$ is
+countable.
+
+\emph{Decomposition.} Let $\mu_c(A)=\mu(A\setminus D)$. Both $\mu_d$ and
+$\mu_c$ are finite measures (restrictions,
+\cref{measure-spaces:ex:measures}), $\mu=\mu_d+\mu_c$, and $\mu_c$ has no
+atoms: $\mu_c(\{x\})=0$ for $x\in D$, and $\mu_c(\{x\})\le\mu(\{x\})=0$
+for $x\notin D$. By \cref{signed-rn:thm:lebesgue} with respect to $m$,
+which is $\sigma$-finite, $\mu_c=hm+\lambda$ with $\lambda\perp m$. Let
+$\mu_{ac}=hm\ll m$ and $\mu_{sc}=\lambda$. Since
+$\lambda(\{x\})\le\mu_c(\{x\})=0$, $\mu_{sc}$ has no atoms.
+\end{proof}
 
 \begin{figure}[ht]
 \centering
@@ -506,7 +537,7 @@ Cantor distribution).
   \node[font=\scriptsize,bookpitfall,anchor=west] at (1.11,0.265) {$F_{sc}$};
 \end{tikzpicture}
 \caption{A distribution function with all three parts of
-\cref{signed-rn:exr:three-parts}: $F=F_d+F_{ac}+F_{sc}$, with $F_d$
+\cref{signed-rn:prop:three-parts}: $F=F_d+F_{ac}+F_{sc}$, with $F_d$
 (dotted) the atoms of mass $0.2$ at $0.25$ and $0.1$ at $0.7$, $F_{ac}(x)=
 0.4x$ on $[0,1]$ (dashed orange, density $0.4\ind_{[0,1]}$) and $F_{sc}$
 equal to $0.3$ times the Cantor function (dashed red, carried by the
@@ -609,7 +640,7 @@ if and only if for every $\eps>0$ there is $\delta>0$ with
 $\nu(A)<\eps$ whenever $\mu(A)<\delta$. Show that the equivalence fails
 for $\nu(A)=\int_A\frac1x\,dx$ on $(0,1]$, with $\mu=m$.
 \hint{for the direct implication, argue by contradiction with the
-Borel--Cantelli lemma (\cref{measurable-sets:exr:borel-cantelli}).}
+Borel--Cantelli lemma (\cref{convergence:exr:fast}(i)).}
 \end{exercise}
 
 \begin{exercise}[Chain rule]
@@ -621,12 +652,12 @@ $\mu\ll\nu$, then $\frac{d\mu}{d\nu}=\bigl(\frac{d\nu}{d\mu}\bigr)^{-1}$
 $\nu$-almost everywhere.
 \end{exercise}
 
-\begin{exercise}[Three kinds of probability measures]
+\begin{exercise}[Uniqueness of the three parts]
 \label{signed-rn:exr:three-parts}
-Let $\mu$ be a probability measure on $\mathcal B(\R)$.
-(i) Show that the set $D$ of atoms, $\{x:\mu(\{x\})>0\}$, is countable.
-(ii) Show that $\mu=\mu_d+\mu_{ac}+\mu_{sc}$, where $\mu_d$ is carried by
-$D$, $\mu_{ac}\ll m$, and $\mu_{sc}\perp m$ has no atoms.
+Show that the decomposition of \cref{signed-rn:prop:three-parts} is
+unique: if $\mu=\mu'_d+\mu'_{ac}+\mu'_{sc}$ with $\mu'_d$ carried by a
+countable set, $\mu'_{ac}\ll m$, and $\mu'_{sc}\perp m$ without atoms,
+then $\mu'_d=\mu_d$, $\mu'_{ac}=\mu_{ac}$ and $\mu'_{sc}=\mu_{sc}$.
 \end{exercise}
 
 \begin{exercise}[Kullback--Leibler divergence]
