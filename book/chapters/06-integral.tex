@@ -247,6 +247,31 @@ uniformity. The trick of the proof is the factor $t<1$: it leaves room for
 $f_n$ to catch up with $\varphi$ on a set that grows to all of $X$.
 \end{intuition}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=7cm,y=0.85cm]
+  \begin{scope}
+    \clip (-0.05,-0.3) rectangle (1.1,5.3);
+    \input{figures/mct-truncation}
+  \end{scope}
+  \draw[->] (0,0) -- (1.08,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,5.4);
+  \foreach \y in {1,2,3,4} {\draw (0.006,\y) -- (-0.006,\y); \node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \node[below,font=\scriptsize] at (1,0) {$1$};
+  \node[below,font=\scriptsize] at (0,0) {$0$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (0.09,4.6) {$f(x)=1/\sqrt x$};
+  \node[font=\scriptsize,bookaccent,anchor=south] at (0.62,2.4) {$f_n=\min(f,n)$, $n=1,2,3,4$};
+\end{tikzpicture}
+\caption{Monotone convergence for $f(x)=1/\sqrt x$ on $(0,1]$ and the
+truncations $f_n=\min(f,n)$, which increase to $f$. The truncation is at
+$x=1/n^2$, and
+$\int_0^1f_n\,dm=n\cdot\frac1{n^2}+\int_{1/n^2}^1x^{-1/2}\,dx=2-\frac1n$:
+$1$, $1.5$, $1.667$, $1.75$ for $n=1,\dots,4$, increasing to
+$\int_0^1f\,dm=2$, although $f$ is unbounded. Data and integrals from
+\texttt{tools/review\_figures.py}.}
+\label{integral:fig:mct}
+\end{figure}
+
 \begin{corollary}[Consequences of monotone convergence]
 \label{integral:cor:mct}
 Let $f,g,f_1,f_2,\dots\colon X\to[0,\infty]$ be measurable.
@@ -508,6 +533,31 @@ The tents of \cref{why-measure:ex:spike} have no integrable dominating
 function (\cref{why-measure:exr:dominate}), which is why their integrals do
 not follow their limit.
 \end{keyidea}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=9cm,y=0.5cm]
+  \begin{scope}
+    \clip (0,0) rectangle (1.05,9.5);
+    \input{figures/tent-envelope}
+  \end{scope}
+  \draw[->] (0,0) -- (1.06,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,9.8);
+  \foreach \y in {2,4,6,8} {\draw (0.004,\y) -- (-0.004,\y); \node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \foreach \x/\l in {0.25/\frac14,0.5/\frac12,1/1} \node[below,font=\scriptsize] at (\x,0) {$\l$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (0.3,3.4) {$F=\sup_nf_n$};
+  \node[font=\scriptsize,bookaccent,anchor=west] at (0.13,8.4) {$f_4$};
+  \node[font=\scriptsize,bookaccent,anchor=west] at (0.52,2.1) {$f_1$};
+\end{tikzpicture}
+\caption{The tents $f_1,\dots,f_4$ of \cref{why-measure:ex:spike} (blue)
+and their upper envelope $F=\sup_nf_n$ (red, cut off at height $9.5$).
+Every dominating function must lie above $F$, hence above $\frac1{4x}$ on
+$(0,\frac12]$ (dashed), and $\int_a^1\frac{dx}{4x}=\frac14\ln\frac1a$
+($0.576$, $1.151$, $1.727$ for $a=10^{-1},10^{-2},10^{-3}$) tends to
+$+\infty$: no integrable function dominates the tents, and dominated
+convergence does not apply. Data from \texttt{tools/review\_figures.py}.}
+\label{integral:fig:envelope}
+\end{figure}
 
 \begin{corollary}[Bounded convergence]
 \label{integral:cor:bounded}

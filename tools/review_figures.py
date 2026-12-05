@@ -165,6 +165,49 @@ def egorov():
     print("egorov: sup over [0,0.9] of x^n is 0.9^n, below 0.05 from n =", N,
           "; 0.9^32 =", round(0.9 ** 32, 4))
 
+# ---------------------------------------------------------------- Chapter 6
+@figure("mct-truncation")
+def mct_truncation():
+    """f(x)=1/sqrt(x) on (0,1] and f_n=min(f,n); int f_n = 2-1/n."""
+    xs = [i / 1000 for i in range(1, 1001)]
+    f = lambda x: x ** -0.5
+    lines = []
+    for n in (1, 2, 3, 4):
+        pts = [(0.0, n)] + [(x, min(f(x), n)) for x in xs]
+        lines.append("\\draw[bookaccent,thick] plot coordinates {" + coords(pts) + "};")
+    top = [(x, f(x)) for x in xs if f(x) <= 5.2]
+    lines.append("\\draw[bookpitfall,thick,dashed] plot coordinates {" + coords(top) + "};")
+    write("mct-truncation", lines)
+    # midpoint sums with the kink 1/n^2 as a grid point
+    for n in (1, 2, 3, 4, 10):
+        a, k = 1 / n ** 2, 200000
+        val = n * a + sum(f(a + (i + 0.5) * (1 - a) / k) for i in range(k)) * (1 - a) / k
+        print(f"mct-truncation: int min(f,{n}) = {val:.5f} (exact {2 - 1 / n:.5f})")
+
+
+def tent(n, x):
+    if x <= 1 / (2 * n):
+        return 4 * n * n * x
+    if x <= 1 / n:
+        return 4 * n - 4 * n * n * x
+    return 0.0
+
+
+@figure("tent-envelope")
+def tent_envelope():
+    lines = []
+    for n in (1, 2, 3, 4):
+        lines.append(f"\\draw[bookaccent] (0,0) -- ({1/(2*n):.4f},{2*n}) -- ({1/n:.4f},0);")
+    xs = [i / 2000 for i in range(20, 2001)]
+    env = [(x, max(tent(n, x) for n in range(1, int(1 / x) + 2))) for x in xs]
+    lines.append("\\draw[bookpitfall,thick] plot coordinates {" + coords(env) + "};")
+    low = [(x, 1 / (4 * x)) for x in xs if 1 / (4 * x) <= 9.5]
+    lines.append("\\draw[bookpitfall,dashed] plot coordinates {" + coords(low) + "};")
+    write("tent-envelope", lines)
+    assert all(y >= 1 / (4 * x) - 1e-9 for x, y in env if x <= 0.5)
+    for a in (0.1, 0.01, 0.001):
+        print(f"tent-envelope: int_a^1 1/(4x) for a={a}: {math.log(1 / a) / 4:.3f}")
+
 
 def main():
     names = sys.argv[1:] or list(GEN)
