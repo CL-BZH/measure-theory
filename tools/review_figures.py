@@ -297,6 +297,24 @@ def layer_cake():
           "measure", round(sum(b - a for a, b in runs), 3), "; f(0.8) =", round(bimodal(x0), 3),
           "; int_0^4.2 f =", round(total, 4))
 
+# ---------------------------------------------------------------- Chapter 9
+@figure("ui-tails")
+def ui_tails():
+    """Tail functions T(M) = sup_n int_{f_n >= M} f_n on [0,1] for
+    (a) tall bumps n 1_[1/n,2/n] and (b) sqrt(n) 1_[0,1/n] (bounded in L^2)."""
+    ns = range(1, 200001)
+    def tail(height, width, M):
+        return max((height(n) * width(n) for n in ns if height(n) >= M), default=0.0)
+    Ms = [1 + i * 0.1 for i in range(0, 91)]
+    a = [(M, tail(lambda n: n, lambda n: 1 / n, M)) for M in Ms]
+    b = [(M, tail(lambda n: math.sqrt(n), lambda n: 1 / n, M)) for M in Ms]
+    write("ui-tails", [
+        "\\draw[bookpitfall,thick] plot coordinates {" + coords(a) + "};",
+        "\\draw[bookaccent,thick] plot coordinates {" + coords(b) + "};"])
+    for M in (2, 5, 10):
+        print(f"ui-tails: M={M}: tall bumps {tail(lambda n: n, lambda n: 1/n, M):.4f}, "
+              f"sqrt bumps {tail(lambda n: math.sqrt(n), lambda n: 1/n, M):.4f}")
+
 
 def main():
     names = sys.argv[1:] or list(GEN)
