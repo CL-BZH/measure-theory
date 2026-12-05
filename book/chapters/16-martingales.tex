@@ -210,11 +210,13 @@ $X^\tau_n=X_{\tau\wedge n}$, where $\tau\wedge n=\min(\tau,n)$, and on
 $\{\tau<\infty\}$, $X_\tau$ is the value at time $\tau$.
 \end{definition}
 
-Both are random variables:
-$X_{\tau\wedge n}=\sum_{k<n}X_k\ind_{\{\tau=k\}}+X_n\ind_{\{\tau\ge n\}}$ is
-$\mathcal F_n$-measurable, and
-$X_\tau\ind_{\{\tau<\infty\}}=\sum_kX_k\ind_{\{\tau=k\}}$ is measurable, as
-a pointwise limit of finite sums.
+Both are random variables: the stopped value
+\[
+  X_{\tau\wedge n}=\sum_{k<n}X_k\ind_{\{\tau=k\}}+X_n\ind_{\{\tau\ge n\}}
+\]
+is $\mathcal F_n$-measurable, and
+$X_\tau\ind_{\{\tau<\infty\}}=\sum_kX_k\ind_{\{\tau=k\}}$ is measurable,
+as a pointwise limit of finite sums.
 
 \begin{lemma}
 \label{martingales:lem:stopping}
