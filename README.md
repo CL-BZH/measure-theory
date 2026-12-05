@@ -134,12 +134,13 @@ cd ../guides/capinski-kopp
 make                                    # the book, then the guide
 ```
 
-Two figures use data computed by scripts (exact arithmetic, no
-dependencies beyond Python 3):
+The data of the quantitative figures are computed by scripts in `tools/`
+(no dependencies beyond Python 3), for example:
 
 ```sh
 python3 tools/disk_grid.py        # grid approximations of the disk (Ch. 1)
 python3 tools/cantor_function.py  # graph of the Cantor function (guide)
+python3 tools/review_figures.py   # the figures added in December 2026 (Ch. 2-17)
 ```
 
 ## Conventions
