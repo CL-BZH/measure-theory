@@ -1533,6 +1533,67 @@ the open rectangles between consecutive grid lines, the open segments of
 the grid lines between grid points, and the grid points
 (\cref{why-measure:fig:grid}).
 
+\begin{example}[The grid of two rectangles]
+\label{why-measure:ex:grid}
+Take $B_1=[0,3]\times[0,2]$ and $B_2=[2,5]\times[1,3]$, as in
+\cref{why-measure:fig:grid}.
+
+\emph{The one-dimensional cells.} The first sides are $[0,3]$ and $[2,5]$,
+so the grid values in $x$ are $0,2,3,5$, and the one-dimensional cells in
+$x$ are the seven sets
+\[
+  \{0\},\ (0,2),\ \{2\},\ (2,3),\ \{3\},\ (3,5),\ \{5\}.
+\]
+The second sides are $[0,2]$ and $[1,3]$, so the grid values in $y$ are
+$0,1,2,3$, and the one-dimensional cells in $y$ are
+\[
+  \{0\},\ (0,1),\ \{1\},\ (1,2),\ \{2\},\ (2,3),\ \{3\}.
+\]
+These seven sets are pairwise disjoint, and so are the seven in $x$.
+
+\emph{The cells.} A cell is a product $C_1\times C_2$ of one cell in $x$
+and one cell in $y$, so there are $7\times7=49$ cells, for instance the
+open rectangle $(0,2)\times(1,2)$, the open segment $(0,2)\times\{1\}$, and
+the point $\{2\}\times\{1\}$. Two different cells differ in at least one
+factor, and different factors are disjoint, so the cells are disjoint: for
+example $(0,2)\times\{1\}$ and $(0,2)\times(1,2)$ have disjoint second
+factors.
+
+\emph{Each box is a union of cells.} Each side of $B_1$ is a union of
+one-dimensional cells:
+\[
+  [0,3]=\{0\}\cup(0,2)\cup\{2\}\cup(2,3)\cup\{3\},\qquad
+  [0,2]=\{0\}\cup(0,1)\cup\{1\}\cup(1,2)\cup\{2\}.
+\]
+Expanding the product of these two unions, $B_1=[0,3]\times[0,2]$ is the
+union of the $5\times5=25$ cells $C_1\times C_2$ with $C_1$ among the five
+sets on the left and $C_2$ among the five on the right. Any other cell has
+a factor outside these lists, which is disjoint from the corresponding side
+of $B_1$, so the cell is disjoint from $B_1$: for instance
+$(3,5)\times(1,2)$ is disjoint from $B_1$ because $(3,5)\cap[0,3]=
+\varnothing$. In the same way $B_2$ is the union of the $25$ cells built
+from
+\[
+  [2,5]=\{2\}\cup(2,3)\cup\{3\}\cup(3,5)\cup\{5\},\qquad
+  [1,3]=\{1\}\cup(1,2)\cup\{2\}\cup(2,3)\cup\{3\}.
+\]
+
+\emph{Volumes.} A cell has area $0$ unless both its factors are open
+intervals. In each side of $B_1$, the lengths of the one-dimensional
+cells add up to the length of the side (the singletons have length $0$):
+$2+1=3$ for $[0,3]$ and $1+1=2$ for $[0,2]$. Expanding the product,
+\[
+  \vol{B_1}=3\cdot2=(2+1)(1+1)
+  =\underbrace{2\cdot1}_{(0,2)\times(0,1)}
+  +\underbrace{2\cdot1}_{(0,2)\times(1,2)}
+  +\underbrace{1\cdot1}_{(2,3)\times(0,1)}
+  +\underbrace{1\cdot1}_{(2,3)\times(1,2)}=6 ,
+\]
+the sum of the areas of the cells contained in $B_1$. The proof of the next
+lemma does exactly this, with $d$ coordinates and general grid values in
+place of two coordinates and these numbers.
+\end{example}
+
 \begin{lemma}[A common grid]
 \label{why-measure:lem:grid}
 Let $B_1,\dots,B_k$ be boxes in $\R^d$ and $\mathcal C$ the set of cells
