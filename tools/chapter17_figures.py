@@ -35,7 +35,7 @@ def lln() -> None:
         for n in range(1, 10_001):
             s += -log(1.0 - rng.random())
             if n <= 30 or n % 20 == 0:
-                y = min(max(s / n, Y0_LLN), 1.6)
+                y = s / n          # the TikZ \clip cuts the picture
                 pts.append(f"({log10(n) * XS_LLN:.3f},"
                            f"{(y - Y0_LLN) * YS_LLN:.3f})")
         finals.append(s / 10_000)
@@ -44,7 +44,7 @@ def lln() -> None:
         pts = []
         for i in range(0, 161):
             n = 10 ** (i / 40)
-            y = min(max(1 + sign * 2 / sqrt(n), Y0_LLN), 1.6)
+            y = 1 + sign * 2 / sqrt(n)
             pts.append(f"({log10(n) * XS_LLN:.3f},{(y - Y0_LLN) * YS_LLN:.3f})")
         lines.append(r"\draw[black,dashed] " + " -- ".join(pts) + ";")
     Path("book/figures/lln.tex").write_text("\n".join(lines) + "\n")
