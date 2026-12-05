@@ -1990,13 +1990,17 @@ prove (iii) and (iv) before (ii), which uses (iv).
   A\subset E\subset B,\qquad A'\subset F\subset B',\qquad
   \mel(B\setminus A)\le\tfrac\eps2,\quad\mel(B'\setminus A')\le\tfrac\eps2 .
 \]
-For each of the three sets $G=E\cup F$, $E\cap F$, $E\setminus F$ we give
-elementary sets $A_G\subset G\subset B_G$ (elementary by
-\cref{why-measure:lem:boolean}) with
+For each of the three sets $G=E\cup F$, $E\cap F$, $E\setminus F$ we
+choose, in the list below, elementary sets $A_G\subset G\subset B_G$
+(elementary by \cref{why-measure:lem:boolean}), and we check there, case
+by case, that
 \[
   B_G\setminus A_G\subset(B\setminus A)\cup(B'\setminus A').
 \]
-Then, $B_G\setminus A_G$ being elementary, monotonicity and subadditivity
+This inclusion is not automatic: it depends on the choice of $A_G$ and
+$B_G$, and says that a point where the two approximations of $G$ disagree
+is a point where the approximations of $E$ or those of $F$ disagree.
+Granting it, $B_G\setminus A_G$ being elementary, monotonicity and subadditivity
 of $\mel$ give $\mel(B_G\setminus A_G)\le\mel(B\setminus A)+
 \mel(B'\setminus A')\le\eps$, and $G$ is Jordan measurable by
 \cref{why-measure:prop:squeeze}, as $\eps$ is arbitrary.
