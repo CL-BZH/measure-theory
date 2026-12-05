@@ -3,21 +3,16 @@
 
 % ---------------------------------------------------------------------
 \solution{probability-spaces:exr:generated}
-Let $\mathcal G=\{X^{-1}(B):B\in\mathcal B(\R^n)\}$. It is a
-$\sigma$-algebra, since preimages commute with complements and countable
-unions.
+The map $f(x,y)=x+y$ is continuous on $\R^2$, hence Borel, and the vector
+$(X,Y)$ is $\sigma(X,Y)$-measurable (Lemma~\ref*{book-probability-spaces:lem:vector}).
+So $\{X+Y\in B\}=(X,Y)^{-1}(f^{-1}(B))\in\sigma(X,Y)$ for every Borel $B$,
+and $\sigma(X+Y)\subset\sigma(X,Y)$.
 
-($\subset$) Each $X_i=\pi_i\circ X$, where $\pi_i(x)=x_i$ is continuous,
-hence Borel. So $\{X_i\in B\}=X^{-1}(\pi_i^{-1}(B))\in\mathcal G$ for every
-Borel $B\subset\R$: every $X_i$ is $\mathcal G$-measurable, and
-$\sigma(X_1,\dots,X_n)\subset\mathcal G$ by minimality.
-
-($\supset$) The collection of $B\in\mathcal B(\R^n)$ with
-$X^{-1}(B)\in\sigma(X_1,\dots,X_n)$ is a $\sigma$-algebra, and it contains
-the boxes $B_1\times\dots\times B_n$, because
-$X^{-1}(B_1\times\dots\times B_n)=\bigcap_i\{X_i\in B_i\}$. The boxes
-generate $\mathcal B(\R^n)$, so the collection is all of
-$\mathcal B(\R^n)$, and $\mathcal G\subset\sigma(X_1,\dots,X_n)$.
+For a strict inclusion, let $X$ take the values $\pm1$ with probability
+$\frac12$ each and $Y=-X$. Then $X+Y=0$, so
+$\sigma(X+Y)=\{\varnothing,\Omega\}$, while $\sigma(X,Y)$ contains
+$\{X=1\}$, of probability $\frac12$, which is neither $\varnothing$ nor
+$\Omega$.
 
 % ---------------------------------------------------------------------
 \solution{probability-spaces:exr:pairwise}
