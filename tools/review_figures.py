@@ -201,12 +201,12 @@ def tent_envelope():
     xs = [i / 2000 for i in range(20, 2001)]
     env = [(x, max(tent(n, x) for n in range(1, int(1 / x) + 2))) for x in xs]
     lines.append("\\draw[bookpitfall,thick] plot coordinates {" + coords(env) + "};")
-    low = [(x, 1 / (4 * x)) for x in xs if 1 / (4 * x) <= 9.5]
+    low = [(x, 1 / (4 * x)) for x in xs if 1 / (4 * x) <= 9.5 and x <= 0.5]
     lines.append("\\draw[bookpitfall,dashed] plot coordinates {" + coords(low) + "};")
     write("tent-envelope", lines)
     assert all(y >= 1 / (4 * x) - 1e-9 for x, y in env if x <= 0.5)
     for a in (0.1, 0.01, 0.001):
-        print(f"tent-envelope: int_a^1 1/(4x) for a={a}: {math.log(1 / a) / 4:.3f}")
+        print(f"tent-envelope: int_a^(1/2) 1/(4x) for a={a}: {math.log(1 / (2 * a)) / 4:.3f}")
 
 # ---------------------------------------------------------------- Chapter 7
 @figure("step-approx")
