@@ -1185,7 +1185,8 @@ measures, weak convergence is convergence in distribution
 \end{remark}
 
 \begin{mlthread}[Gradients of expectations]
-Training a model often requires the gradient of an expected loss,
+In machine learning, training a model often requires the gradient of an
+expected loss,
 $\nabla_\theta\,\E[\ell(X,\theta)]$, and the usual estimator computes
 $\E[\nabla_\theta\ell(X,\theta)]$ instead, by averaging gradients over a
 mini-batch. Exchanging the gradient and the expectation is an exchange of a
