@@ -510,6 +510,49 @@ variable, and by the equivalence
 $\Prob(G(U)\le x)=\Prob(U\le F(x))=F(x)$.
 \end{proof}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=3cm]
+  \draw[->] (-0.6,0) -- (3.6,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.12);
+  \foreach \y in {0.3,0.4,0.5,0.75,1} \draw (0.04,\y) -- (-0.04,\y);
+  \foreach \y/\l in {0.3/0.3,0.5/0.5,1/1} \node[left,font=\scriptsize] at (0,\y) {$\l$};
+  \node[left,font=\scriptsize,bookexample] at (-0.1,0.4) {$u=0.4$};
+  \node[left,font=\scriptsize,bookexample] at (0,0.75) {$u=0.75$};
+  \foreach \x in {1,2,3} \node[below,font=\scriptsize] at (\x,0) {$\x$};
+  \draw[dashed,bookexample] (0,0.4) -- (1,0.4) -- (1,0);
+  \draw[dashed,bookexample] (0,0.75) -- (2.5,0.75) -- (2.5,0);
+  \node[below=7pt,font=\scriptsize,bookexample] at (2.5,0) {$2.5$};
+  \input{figures/inverse-transform-F}
+  \draw[bookaccent,fill=white] (1,0.3) circle (1.5pt);
+  \fill[bookaccent] (1,0.5) circle (1.5pt);
+  \node[bookaccent] at (3.1,1.07) {$F$};
+  \begin{scope}[xshift=6.2cm,x=4cm,y=0.95cm]
+    \draw[->] (0,0) -- (1.1,0) node[right] {$u$};
+    \draw[->] (0,0) -- (0,3.4);
+    \foreach \x in {0.3,0.4,0.5,0.75,1} \draw (\x,0.06) -- (\x,-0.06);
+    \foreach \x in {0.3,0.5,1} \node[below,font=\scriptsize] at (\x,0) {$\x$};
+    \foreach \y in {1,2,3} \node[left,font=\scriptsize] at (0,\y) {$\y$};
+    \foreach \y in {1,2,3} \draw (0.012,\y) -- (-0.012,\y);
+    \draw[dashed,bookexample] (0.4,0) -- (0.4,1) -- (0,1);
+    \draw[dashed,bookexample] (0.75,0) -- (0.75,2.5) -- (0,2.5);
+    \input{figures/inverse-transform-G}
+    \fill[bookpitfall] (0.5,1) circle (1.5pt);
+    \draw[bookpitfall,fill=white] (0.5,2) circle (1.5pt);
+    \node[bookpitfall] at (0.9,3.3) {$G$};
+  \end{scope}
+\end{tikzpicture}
+\caption{\Cref{measurable-functions:prop:inverse-transform} for a
+distribution function $F$ (left) with an atom of mass $0.2$ at $1$ and no
+mass on $(1,2)$, and its generalised inverse $G$ (right). The jump of $F$
+becomes the flat stretch $G=1$ on $(0.3,0.5]$, so
+$\Prob(G(U)=1)=0.2$; the flat stretch of $F$ becomes the jump of $G$ at
+$u=0.5$, so $G(U)$ never takes a value in $(1,2)$. Dashed: $G(0.4)=1$ and
+$G(0.75)=2.5$, read off $F$ by going right from $u$ until $F$ reaches
+it. Data from \texttt{tools/review\_figures.py}.}
+\label{measurable-functions:fig:inverse-transform}
+\end{figure}
+
 \begin{mlthread}[Sampling and reparameterisation]
 Inverse transform sampling is how a computer that produces uniform random
 numbers draws from other distributions: $G(U)$ for exponential, Cauchy or
@@ -573,6 +616,31 @@ a set. So Egorov's theorem fails on spaces of infinite measure
 $\mu(X\setminus E)=0$: the functions $x^n$ on $[0,1)$ converge to $0$
 pointwise but not uniformly on any $[1-\delta,1)$.
 \end{pitfall}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=6cm,y=3.6cm]
+  \fill[bookpitfall!12] (0.9,0) rectangle (1,1.05);
+  \draw[->] (0,0) -- (1.08,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.12);
+  \draw[dashed] (0.9,0) -- (0.9,1.05);
+  \node[below,font=\scriptsize] at (0,0) {$0$};
+  \node[below,font=\scriptsize] at (0.9,0) {$0.9$};
+  \node[below,font=\scriptsize] at (1,0) {$1$};
+  \node[left,font=\scriptsize] at (0,1) {$1$};
+  \draw (0.01,1) -- (-0.01,1);
+  \input{figures/egorov}
+  \node[font=\scriptsize,bookpitfall,align=center] at (0.95,1.16) {discarded};
+  \node[font=\scriptsize,bookexample] at (0.45,0.92) {$E=[0,0.9]$};
+\end{tikzpicture}
+\caption{Egorov's theorem for $f_n(x)=x^n$ on $[0,1)$, $n=1,2,4,8,16,32$
+(steeper as $n$ grows). On $E=[0,0.9]$ the largest value of $x^n$ is
+$0.9^n$, which tends to $0$ (it is below $0.05$ from $n=29$ on), so the
+convergence is uniform on $E$. Near $1$ every $x^n$ is close to $1$, so a
+set of positive measure (shaded) has to be discarded, though it can be
+made as small as we like. Data from \texttt{tools/review\_figures.py}.}
+\label{measurable-functions:fig:egorov}
+\end{figure}
 
 \begin{theorem}[Luzin]
 \label{measurable-functions:thm:luzin}

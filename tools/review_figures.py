@@ -95,6 +95,76 @@ def littlewood():
     print("littlewood: squares", len(sq), "m(A) =", len(sq) * h * h,
           "m(E) =", round(math.pi, 4), "m(E sym diff A) ~", round(diff * cell * cell, 3))
 
+# ---------------------------------------------------------------- Chapter 5
+def F_example(x):
+    """A distribution function with a continuous part, an atom of mass 0.2
+    at 1 and a flat stretch on [1,2)."""
+    if x < 0:
+        return 0.0
+    if x < 1:
+        return 0.3 * x
+    if x < 2:
+        return 0.5
+    if x < 3:
+        return 0.5 + 0.5 * (x - 2)
+    return 1.0
+
+
+def G_example(u, lo=-1.0, hi=4.0):
+    """inf{x : F(x) >= u} by bisection (F is increasing and right-continuous)."""
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if F_example(mid) >= u:
+            hi = mid
+        else:
+            lo = mid
+    return hi
+
+
+@figure("inverse-transform")
+def inverse_transform():
+    xs = [i / 100 for i in range(-50, 351)]
+    pieces, cur = [], []
+    for x in xs:
+        y = F_example(x)
+        if cur and abs(y - cur[-1][1]) > 0.05:
+            pieces.append(cur)
+            cur = []
+        cur.append((x, y))
+    pieces.append(cur)
+    lines = ["\\draw[thick,bookaccent] plot coordinates {" + coords(c) + "};" for c in pieces]
+    write("inverse-transform-F", lines)
+    us = [i / 400 for i in range(1, 400)]
+    pieces, cur = [], []
+    for u in us:
+        g = G_example(u)
+        if cur and abs(g - cur[-1][1]) > 0.05:
+            pieces.append(cur)
+            cur = []
+        cur.append((u, g))
+    pieces.append(cur)
+    write("inverse-transform-G",
+          ["\\draw[thick,bookpitfall] plot coordinates {" + coords(c) + "};" for c in pieces])
+    for u in (0.15, 0.4, 0.5, 0.75):
+        print(f"inverse-transform: G({u}) = {G_example(u):.4f}")
+
+
+@figure("egorov")
+def egorov():
+    lines = []
+    for n in (1, 2, 4, 8, 16, 32):
+        pts = [(i / 200, (i / 200) ** n) for i in range(201)]
+        lines.append("\\draw[bookaccent,thick] plot coordinates {" + coords(pts) + "};")
+        if n <= 4:
+            y = {1: 0.75, 2: 0.5, 4: 0.25}[n]
+            lines.append(f"\\node[font=\\scriptsize,bookaccent,anchor=east,inner sep=1.5pt] at "
+                         f"({y ** (1 / n):.4f},{y}) {{$n={n}$}};")
+    write("egorov", lines)
+    d = 0.1
+    N = next(n for n in range(1, 1000) if (1 - d) ** n < 0.05)
+    print("egorov: sup over [0,0.9] of x^n is 0.9^n, below 0.05 from n =", N,
+          "; 0.9^32 =", round(0.9 ** 32, 4))
+
 
 def main():
     names = sys.argv[1:] or list(GEN)
