@@ -633,6 +633,25 @@ def upcrossings():
     write("upcrossings", lines)
     print("upcrossings: range", min(xs), max(xs), "times", times, "U_n =", len(done), "x_n =", xs[-1])
 
+# ---------------------------------------------------------------- Chapter 17
+@figure("cf-clt")
+def cf_clt():
+    """X uniform on [-sqrt3, sqrt3] (mean 0, variance 1): phi(u) = sin(sqrt3 u)/(sqrt3 u);
+    the characteristic function of S_n/sqrt(n) is phi(t/sqrt(n))^n."""
+    r3 = math.sqrt(3)
+    phi = lambda u: 1.0 if u == 0 else math.sin(r3 * u) / (r3 * u)
+    ts = [-6 + i / 50 for i in range(0, 601)]
+    cols = {1: "bookpitfall", 2: "bookexample", 4: "bookdef", 16: "bookaccent"}
+    lines = []
+    for n, col in cols.items():
+        pts = [(t, phi(t / math.sqrt(n)) ** n) for t in ts]
+        lines.append(f"\\draw[{col},thick] plot coordinates {{" + coords(pts) + "};")
+        err = max(abs(phi(t / math.sqrt(n)) ** n - math.exp(-t * t / 2)) for t in ts)
+        print(f"cf-clt: n={n}: max |phi_Tn - e^(-t^2/2)| on [-6,6] = {err:.4f}")
+    lines.append("\\draw[black,dashed,thick] plot coordinates {"
+                 + coords([(t, math.exp(-t * t / 2)) for t in ts]) + "};")
+    write("cf-clt", lines)
+
 
 def main():
     names = sys.argv[1:] or list(GEN)

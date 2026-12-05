@@ -382,6 +382,31 @@ functions at every $x$.
 
 \begin{figure}[ht]
 \centering
+\begin{tikzpicture}[x=0.85cm,y=2.6cm]
+  \draw[->] (-6.3,0) -- (6.5,0) node[right] {$t$};
+  \draw[->] (0,-0.35) -- (0,1.2);
+  \foreach \x in {-6,-4,-2,2,4,6} {\draw (\x,0.03) -- (\x,-0.03); \node[below,font=\scriptsize] at (\x,-0.23) {$\x$};}
+  \foreach \y in {0.5,1} {\draw (0.08,\y) -- (-0.08,\y); \node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \input{figures/cf-clt}
+  \draw[bookpitfall,thick] (3.4,1.1) -- (3.9,1.1) node[right,text=black,font=\scriptsize] {$n=1$};
+  \draw[bookexample,thick] (3.4,0.95) -- (3.9,0.95) node[right,text=black,font=\scriptsize] {$n=2$};
+  \draw[bookdef,thick] (3.4,0.8) -- (3.9,0.8) node[right,text=black,font=\scriptsize] {$n=4$};
+  \draw[bookaccent,thick] (3.4,0.65) -- (3.9,0.65) node[right,text=black,font=\scriptsize] {$n=16$};
+  \draw[black,dashed,thick] (3.4,0.5) -- (3.9,0.5) node[right,text=black,font=\scriptsize] {$e^{-t^2/2}$};
+\end{tikzpicture}
+\caption{The proof of the central limit theorem in pictures: for $X_k$
+uniform on $[-\sqrt3,\sqrt3]$ (mean $0$, variance $1$),
+$\varphi(u)=\frac{\sin\sqrt3u}{\sqrt3u}$, and the characteristic function
+$\varphi(t/\sqrt n)^n$ of $S_n/\sqrt n$ is shown for $n=1,2,4,16$. It
+converges to $e^{-t^2/2}$ (dashed), the characteristic function of
+$\mathcal N(0,1)$; the largest distance on $[-6,6]$ is $0.261$, $0.068$,
+$0.030$ and $0.007$. Lévy's theorem turns this into convergence of the
+laws. Data from \texttt{tools/review\_figures.py}.}
+\label{limit-theorems:fig:cf}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
 \begin{tikzpicture}
   \input{figures/clt}
   \draw[->] (-4.0,0) -- (4.3,0) node[right] {$x$};
