@@ -110,6 +110,8 @@ A\rvert$ for outer measure). The guides point out such differences.
   and the caption says which earlier figure or example it relates to.
 - Data of figures that are read quantitatively are computed by a script in
   `tools/`, not sketched by hand.
+  `python3 tools/check_figures.py` reruns every script and reports any
+  generated file that is out of date.
 - Prose over bullet lists; lists only for genuinely parallel items.
 - In a titled list, the first item starts on the line after the title.
 - Nothing is copied from the textbooks: statements, proofs and exercises
