@@ -78,7 +78,9 @@
 \newtcolorbox{intuition}[1][In words]{bookbox=bookintuition, title={#1}}
 \newtcolorbox{keyidea}[1][Key idea]{bookbox=bookkey, title={#1}}
 \newtcolorbox{pitfall}[1][Pitfall]{bookbox=bookpitfall, title={#1}}
-\newtcolorbox{mlthread}[1][Machine learning]{bookbox=bookml, title={#1}}
+% the title always says that the box is about machine learning
+\newtcolorbox{mlthread}[1][]{bookbox=bookml,
+  title={Machine learning\ifblank{#1}{}{: #1}}}
 % where the material of a chapter or section is in Axler, Tao and
 % Capinski & Kopp
 \newtcolorbox{sources}[1][In the three books]{bookbox=booksources,

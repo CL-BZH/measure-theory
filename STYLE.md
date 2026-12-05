@@ -63,7 +63,7 @@ solution, and every other one gets a one-line hint (`\axhint`,
 | `intuition` | what a definition or result says, in words | blue box "In words" |
 | `keyidea` | the one thing to remember from a section | purple box |
 | `pitfall` | common mistakes; misprints in a textbook | red box |
-| `mlthread` | where the mathematics shows up in machine learning | teal box |
+| `mlthread` | where the mathematics shows up in machine learning | teal box, titled "Machine learning: <optional title>" |
 | `sources` | matching sections of the three textbooks | brown box |
 | `chapterintro`, `chaptersummary`, `chapterplan` | chapter frame | shaded / grey |
 | `exercise` (+ `\hint`) | exercises of the book, numbered per chapter | plain |
