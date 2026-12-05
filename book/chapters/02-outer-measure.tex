@@ -116,6 +116,25 @@ the total is at most $\eps$, is the \emph{$\eps/2^k$ trick}; it is used
 throughout the chapter.
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=9cm,y=1cm]
+  \draw[gray] (-0.5,0) -- (1.15,0);
+  \draw[very thick] (0,0) -- (1,0);
+  \foreach \t in {0,1} {\draw (\t,0.08) -- (\t,-0.08) node[above=4pt,font=\small] {$\t$};}
+  \input{figures/eps-trick}
+\end{tikzpicture}
+\caption{The $\eps/2^k$ trick of \cref{outer-measure:ex:countable} with
+$\eps=1$, for the first $10$ rationals of $[0,1]$ (red), listed by
+increasing denominator. The $k$-th one is covered by an interval of length
+$2^{-k}$, drawn on the $k$-th row; from the sixth row on the intervals are
+barely wider than the dots. The rationals are dense in $[0,1]$, yet the
+intervals for all of them have total length at most $1$ (here $0.999$ for
+the first ten), and with $\eps$ in place of $1$ the total is at most $\eps$,
+as small as we like.}
+\label{outer-measure:fig:eps-trick}
+\end{figure}
+
 \begin{definition}[Null set]
 \label{outer-measure:def:null}
 A set $E\subset\R^d$ is \emph{null} if $\mout(E)=0$.
