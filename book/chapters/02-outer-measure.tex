@@ -392,18 +392,18 @@ has volume $0$.
 
 \begin{example}[Graphs of continuous functions]
 \label{outer-measure:ex:graph}
-Let $f\colon[0,1]\to\R$ be continuous and let
-$\Gamma=\{(x,f(x)):x\in[0,1]\}\subset\R^2$ be its graph. Let $\eps>0$. By
-uniform continuity there is $n$ such that $|f(s)-f(t)|\le\eps$ whenever
-$|s-t|\le\frac1n$. On the cell $[\frac{j-1}{n},\frac jn]$ let $m_j$ and
-$M_j$ be the minimum and maximum of $f$; then $M_j-m_j\le\eps$, and the
-part of $\Gamma$ above this cell lies in the box
-$[\frac{j-1}{n},\frac jn]\times[m_j,M_j]$
+Let $a<b$, $f\colon[a,b]\to\R$ be continuous and
+$\Gamma=\{(x,f(x)):x\in[a,b]\}\subset\R^2$ its graph. Let $\eps>0$ and
+$h_n=(b-a)/n$. By uniform continuity there is $n$ such that
+$|f(s)-f(t)|\le\eps$ whenever $|s-t|\le h_n$. On the cell
+$[a+(j-1)h_n,a+jh_n]$ let $m_j$ and $M_j$ be the minimum and maximum of
+$f$; then $M_j-m_j\le\eps$, and the part of $\Gamma$ above this cell lies
+in the box $[a+(j-1)h_n,a+jh_n]\times[m_j,M_j]$
 (\cref{outer-measure:fig:graph}). These $n$ boxes cover $\Gamma$, with cost
 \[
-  \sum_{j=1}^{n}\frac1n\,(M_j-m_j)\le n\cdot\frac1n\cdot\eps=\eps .
+  \sum_{j=1}^{n}h_n(M_j-m_j)\le n\cdot h_n\cdot\eps=(b-a)\eps .
 \]
-So $\mout(\Gamma)\le\eps$ for every $\eps>0$: the graph is null.
+So $\mout(\Gamma)\le(b-a)\eps$ for every $\eps>0$: the graph is null.
 \end{example}
 
 \begin{figure}[ht]
@@ -555,9 +555,9 @@ Let $\rho=r/\sqrt d$. Cut each side $I_i$ of $B$, of length $\ell_i$, into
 finitely many pairwise disjoint intervals of lengths less than $\rho$ and
 adding up to $\ell_i$. For instance, if $I_i$ has end points $a<b$, take
 $N$ with $(b-a)/N<\rho$, put $x_j=a+j(b-a)/N$, and take the intervals
-$[x_{j-1},x_j)$, except that the first one contains $a$ only if $I_i$ does
-and the last one contains $b$ only if $I_i$ does (if $\ell_i=0$, keep
-$I_i$ as it is). The
+$[x_{j-1},x_j)$ for $j<N$ and $[x_{N-1},b]$, then remove $a$ from the
+first one if $a\notin I_i$ and $b$ from the last one if $b\notin I_i$ (if
+$\ell_i=0$, keep $I_i$ as it is). The
 products of one piece from each side are pairwise disjoint boxes covering
 $B$. Each has diameter less than $(d\rho^2)^{1/2}=r$, and by
 distributivity
@@ -736,15 +736,15 @@ $6$ & $\frac1{64}$ & $276$ & $3.0752$\\
 \end{tabular}
 \end{center}
 There is no maximal square of generation $0$: no unit square lies in the
-disk. The partial sums are the inner approximations of the closed disk in
-\cref{why-measure:ex:disk}, now organised as a single series: the squares
-of generation $\le n$ are exactly the squares of side $2^{-n}$ inside the
-disk, regrouped. By \cref{outer-measure:lem:open-dyadic} the whole series
+disk. The squares of generation $\le n$ are exactly the closed squares of
+side $2^{-n}$ inside the open disk $D^\circ$, regrouped: the partial sums
+are inner approximations, as in \cref{why-measure:ex:disk}, now organised
+as a single series (and the counts in the table agree with those of
+\cref{why-measure:ex:disk}, computed for the closed disk). By \cref{outer-measure:lem:open-dyadic} the whole series
 sums to $\mout(D^\circ)$. Since the closed disk $D$ differs from $D^\circ$
 by the circle, a null set (it is the union of the graphs of the continuous
-functions $\pm\sqrt{1-x^2}$ on $[-1,1]$, null by the argument of
-\cref{outer-measure:ex:graph}, which works on any closed bounded
-interval), and $\mout(D)=\pi$ by
+functions $\pm\sqrt{1-x^2}$ on $[-1,1]$, null by
+\cref{outer-measure:ex:graph}), and $\mout(D)=\pi$ by
 \cref{outer-measure:cor:jordan}, we get
 $\pi=\mout(D)\le\mout(D^\circ)+0\le\mout(D)$, so the series sums to $\pi$.
 \end{example}
@@ -840,8 +840,8 @@ treat separated sets or dyadic cubes. See the reading guide, Chapter~2.
 Show that $\mout(E)$ does not change if, in
 \cref{outer-measure:def:outer}, only closed boxes are allowed. Do the same
 for covers by cubes (boxes whose sides all have the same length).
-\hint{for cubes, cut each box into small boxes and then into cubes, using
-\cref{outer-measure:lem:cut}; boxes with rational side lengths are easier.}
+\hint{for cubes, enlarge each box slightly to a box with rational side
+lengths, which is a finite union of cubes.}
 \end{exercise}
 
 \begin{exercise}[Interior points]

@@ -50,10 +50,8 @@ Cantor set of Exercise~\ref*{book-outer-measure:exr:fat-cantor}.
 % ---------------------------------------------------------------------
 \solution{outer-measure:exr:graphs}
 \emph{Graph over $\R$.} The argument of
-Example~\ref*{book-outer-measure:ex:graph} works on any closed bounded
-interval $[n,n+1]$: on it $f$ is uniformly continuous, and for $\eps>0$ the
-graph of $f$ over $[n,n+1]$ is covered by boxes of total area at most
-$\eps$. So the graph over each $[n,n+1]$, $n\in\Z$, is null, and the whole
+By Example~\ref*{book-outer-measure:ex:graph}, applied on $[n,n+1]$, the
+graph of $f$ over $[n,n+1]$ is null. So the graph over each $[n,n+1]$, $n\in\Z$, is null, and the whole
 graph, a countable union of these, is null
 (Corollary~\ref*{book-outer-measure:cor:null-union}).
 
@@ -64,7 +62,11 @@ area $0$ (Example~\ref*{book-outer-measure:ex:hyperplane}).
 
 % ---------------------------------------------------------------------
 \solution{outer-measure:exr:fat-cantor}
-\emph{(a) Lengths.} At step $k$ the $2^{k-1}$ intervals of $K_{k-1}$ each
+\emph{(a) Lengths.} We argue by induction on $n$: suppose that
+$K_0,\dots,K_{n-1}$ have been constructed. Then the computations below,
+for the steps already made, give the common length $L_{n-1}$ of the
+intervals of $K_{n-1}$, and $L_{n-1}>4^{-n}$, so step $n$ is possible.
+At step $k$ the $2^{k-1}$ intervals of $K_{k-1}$ each
 lose an open interval of length $4^{-k}$, so the total length removed at
 step $k$ is $2^{k-1}4^{-k}$, and after $n$ steps the total length of $K_n$
 is
