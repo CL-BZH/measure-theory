@@ -369,20 +369,34 @@ or to $\frac12$.
   \item \emph{$n$ even.} The point $1$ is shared by the cells $[1-h,1]$,
         with $m=\frac14$ and $M=1$, and $[1,1+h]$, with $m=\frac14$ and
         $M=(1+h)^2-\frac12$. The same bookkeeping gives
-        $U(f,P_n)-L(f,P_n)=h\bigl((1-h)^2+4\bigr)$.
+        \begin{align*}
+          U(f,P_n)-L(f,P_n)
+          &=\underbrace{h(1-h)^2}_{[0,\,1-h]}
+           +\underbrace{\tfrac34h}_{[1-h,\,1]}
+           +\underbrace{\bigl((1+h)^2-\tfrac34\bigr)h}_{[1,\,1+h]}
+           +\underbrace{\bigl(4-(1+h)^2\bigr)h}_{[1+h,\,2]}\\
+          &=h\bigl((1-h)^2+4\bigr).
+        \end{align*}
 \end{itemize}
 In both cases the gap is at most $5h$. The trap does not close in height
 at the jump, but the cells there get thinner, and the gap tends to $0$:
 $f$ is Riemann integrable by \cref{why-measure:prop:criterion}.
 
 Both sums tend to $\frac13+\frac{11}6=\frac{13}6\approx2.1667$, which is
-therefore $\int_0^2f$. Indeed, adding the point $1$ to $P_n$ changes each
-sum by at most $4h$ (only the cell around $1$ is split, and $0\le f\le4$).
-After that, the sums of $f$ differ from those of the continuous functions
-$x^2$ on $[0,1]$ and $x^2-\frac12$ on $[1,2]$ only on the two cells at $1$,
-by at most $h$ each, and the sums of continuous functions tend to their
-integrals as the cells shrink (proof of
-\cref{why-measure:thm:continuous}). For odd $n$:
+therefore $\int_0^2f$. Here $\int_0^1x^2\,dx=\frac13$
+(\cref{why-measure:ex:x2-integral}) and, by the fundamental theorem of
+calculus as in \cref{why-measure:ex:sqrt},
+$\int_1^2(x^2-\frac12)\,dx=\bigl[\frac{x^3}3-\frac x2\bigr]_1^2
+=\frac73-\frac12=\frac{11}6$. Indeed, adding the point $1$ to $P_n$
+changes each sum by at most $4h$ (only the cell around $1$ is split, and
+$0\le f\le4$). After that, the sums of $f$ differ from those of the
+continuous functions $x^2$ on $[0,1]$ and $x^2-\frac12$ on $[1,2]$ only on
+the two cells at $1$, by at most $h$ each. And the sums of a continuous
+$g$ tend to its integral as the cells shrink: given $\eps>0$, Steps~1--3
+of the proof of \cref{why-measure:thm:continuous} give $U(g,P)-L(g,P)<\eps$
+for every partition $P$ with cells shorter than $\delta$ (equal or not),
+and $\int g$ lies between $L(g,P)$ and $U(g,P)$, so both sums are within
+$\eps$ of $\int g$. For odd $n$:
 \begin{center}
 \begin{tabular}{@{}rcccccc@{}}
 \toprule
@@ -696,7 +710,7 @@ points, so $M_j=1$ and $m_j=-1$, $U(f,P)=1$ and $L(f,P)=-1$ for every
 $P$: $f$ is not Riemann integrable (compare
 \cref{why-measure:ex:dirichlet}).
 
-The proofs below use two elementary properties of the Riemann integral.
+The proofs below use three elementary properties of the Riemann integral.
 
 \begin{lemma}[Monotonicity and additivity]
 \label{why-measure:lem:properties}
@@ -710,6 +724,9 @@ Let $f,g\colon[a,b]\to\R$ be Riemann integrable.
         and $\int_a^bf=\int_a^cf+\int_c^bf$. Conversely, a bounded function
         that is Riemann integrable on $[a,c]$ and on $[c,b]$ is Riemann
         integrable on $[a,b]$.
+  \item \emph{Linearity:} for $k\in\R$, $f+g$ and $kf$ are Riemann
+        integrable, with $\int_a^b(f+g)=\int_a^bf+\int_a^bg$ and
+        $\int_a^bkf=k\int_a^bf$.
 \end{enumerate}
 \end{lemma}
 
@@ -755,8 +772,18 @@ integrals over $[a,c]$ and $[c,b]$.} We prove two inequalities.
         $\lowint_a^ch+L(h,P_2)\le\lowint_a^bh$; then taking the supremum
         over $P_2$ gives $\lowint_a^ch+\lowint_c^bh\le\lowint_a^bh$.
 \end{itemize}
-In the same way, with refinement decreasing upper sums and infima in
-place of suprema, $\upint_a^bh=\upint_a^ch+\upint_c^bh$.
+The same two inequalities hold for upper integrals, with the directions
+reversed:
+\begin{itemize}
+  \item for $P$ and $P'$ as above, refinement decreases upper sums, so
+        $U(h,P)\ge U(h,P')=U(h,P_1')+U(h,P_2')\ge\upint_a^ch+\upint_c^bh$,
+        and taking the infimum over $P$ gives
+        $\upint_a^bh\ge\upint_a^ch+\upint_c^bh$;
+  \item for $P_1$, $P_2$ put end to end into $P$,
+        $U(h,P_1)+U(h,P_2)=U(h,P)\ge\upint_a^bh$, and taking infima over
+        $P_1$ and then $P_2$ gives $\upint_a^ch+\upint_c^bh\ge\upint_a^bh$.
+\end{itemize}
+So $\upint_a^bh=\upint_a^ch+\upint_c^bh$.
 
 \emph{Step 3: conclusion.} Subtracting the two equalities of Step~2,
 \[
@@ -770,6 +797,21 @@ vanish: $f$ is integrable on $[a,c]$ and on $[c,b]$, and the equality for
 lower integrals in Step~2 reads $\int_a^bf=\int_a^cf+\int_c^bf$.
 Conversely, if $h$ is integrable on $[a,c]$ and on $[c,b]$, both brackets
 vanish, so the left side is $0$ and $h$ is integrable on $[a,b]$.
+
+(iii) On every cell, $\inf f+\inf g\le\inf(f+g)$ and
+$\sup(f+g)\le\sup f+\sup g$, so for every partition $P$
+\[
+  L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P).
+\]
+Let $\eps>0$. By \cref{why-measure:prop:criterion} there are partitions
+with $U-L<\eps$ for $f$ and for $g$; their common refinement $P$ works for
+both (\cref{why-measure:lem:refine}). Then $U(f+g,P)-L(f+g,P)<2\eps$, so
+$f+g$ is integrable; and both $\int_a^b(f+g)$ and $\int_a^bf+\int_a^bg$
+lie between $L(f,P)+L(g,P)$ and $U(f,P)+U(g,P)$, which differ by less than
+$2\eps$. As $\eps$ is arbitrary, the two numbers are equal. For $k\ge0$,
+$L(kf,P)=kL(f,P)$ and $U(kf,P)=kU(f,P)$ for every $P$, so the lower and
+upper integrals of $kf$ are $k\int_a^bf$; for $k<0$ write $kf=|k|(-f)$ and
+use (i).
 \end{proof}
 
 \begin{definition}[Improper Riemann integral]
@@ -785,8 +827,30 @@ for its value. It \emph{converges absolutely} if the improper integral of $|f|$ 
 \emph{conditionally} if it converges but not absolutely. Improper integrals
 at the left end point, $\lim_{c\to a^+}\int_c^bf$, are defined in the same
 way; an integral that is improper at both ends, or at an interior point,
-is split into a sum of integrals each improper at one end only.
+is split into a sum of integrals each improper at one end only (the
+result does not depend on where it is split,
+\cref{why-measure:lem:split}).
 \end{definition}
+
+\begin{lemma}[Where to split]
+\label{why-measure:lem:split}
+Let $f$ be Riemann integrable on every closed bounded subinterval of an
+interval $(a,b)$, $-\infty\le a<b\le+\infty$, and $a<c<c'<b$. Then
+$\int_c^bf$ converges if and only if $\int_{c'}^bf$ does, and then
+$\int_c^bf=\int_c^{c'}f+\int_{c'}^bf$; likewise at the left end. Hence if
+$\int_a^cf$ and $\int_c^bf$ converge, so do $\int_a^{c'}f$ and
+$\int_{c'}^bf$, and $\int_a^cf+\int_c^bf=\int_a^{c'}f+\int_{c'}^bf$.
+\end{lemma}
+
+\begin{proof}
+For $c'<x<b$, $\int_c^xf=\int_c^{c'}f+\int_{c'}^xf$
+(\cref{why-measure:lem:properties}(ii)); the first term on the right does
+not depend on $x$, so the two limits as $x\to b^-$ exist together and
+satisfy the stated relation. At the left end, $\int_x^{c'}f=\int_x^cf+
+\int_c^{c'}f$ for $a<x<c$, in the same way. Finally
+$\int_a^cf+\int_c^bf=\int_a^cf+\int_c^{c'}f+\int_{c'}^bf
+=\int_a^{c'}f+\int_{c'}^bf$.
+\end{proof}
 
 By \cref{why-measure:lem:abs}, $|f|$ is Riemann integrable on every
 $[a,c]$, so the improper integral of $|f|$ makes sense. The symbol
@@ -934,7 +998,9 @@ continuous on $[0,\infty)$.
         integral over $[1,c]$ that increases with $c$ and is bounded, by
         $\int_1^c\frac{2\,dx}{x^2}\le2$ and $\int_1^c\frac{dx}{x^2}\le1$
         (\cref{why-measure:ex:sqrt}); so each has a limit as $c\to\infty$,
-        and so does their difference. The value of
+        and so does their difference, which by linearity
+        (\cref{why-measure:lem:properties}(iii)) is
+        $\int_1^c\frac{\cos x}{x^2}\,dx$. The value of
         $\int_0^\infty\frac{\sin x}{x}\,dx$ is $\frac\pi2$, a classical
         computation due to Dirichlet that we do not need here.
   \item \emph{It does not converge absolutely.} On
@@ -983,8 +1049,10 @@ substitution $x=y+\pi$ and $\sin(y+\pi)=-\sin y$ give
 $\int_{(2k+1)\pi}^{(2k+2)\pi}f=-\int_{H_k}\frac{\sin y}{y+\pi}\,dy$, so
 \[
   \int_{2k\pi}^{(2k+2)\pi}f
-  =\int_{H_k}\Bigl(f(y)-\frac{\sin y}{y+\pi}\Bigr)dy\ge0 ,
+  =\int_{H_k}\Bigl(f(y)-\frac{\sin y}{y+\pi}\Bigr)dy\ge0
 \]
+(additivity over intervals and linearity,
+\cref{why-measure:lem:properties}(ii),(iii)),
 because on $H_k$ the integrand is $\sin y\,\bigl(\frac1y-\frac1{y+\pi}
 \bigr)\ge0$ (and equals $1$ at $y=0$). Adding over $k<n$
 (\cref{why-measure:lem:properties}(ii)), $\int_0^{2n\pi}f\ge0$.
@@ -1009,9 +1077,10 @@ Let
 The sets increase: $[0,2n\pi]$ and $H_n$ lie in $[0,2(n+1)\pi]$, and the
 humps $H_k$ with $n+1\le k<N_n$ are among those of $E_{n+1}$, as
 $N_n\le N_{n+1}$. Every $x\ge0$ lies in $[0,2n\pi]$ for $n$ large, so
-$\bigcup_nE_n=[0,\infty)$. Finally, $E_n$ is a union of finitely many
-closed intervals that meet at most at end points, and the integral of $f$
-over $E_n$ is the sum of its integrals over them; by Steps~1 and~2,
+$\bigcup_nE_n=[0,\infty)$. Finally, $E_n$ is the union of the closed
+intervals $[0,2n\pi],H_n,\dots,H_{N_n-1}$, which meet at most at end points,
+and we \emph{define} the integral of $f$ over $E_n$ as the sum of its
+integrals over these intervals; by Steps~1 and~2,
 \[
   \int_0^{2n\pi}f+\sum_{n\le k<N_n}\int_{H_k}f\ \ge\ 0+n=n .
 \]
@@ -1164,7 +1233,10 @@ integral; an extra hypothesis is needed. Uniform convergence
 uses. The Lebesgue theory replaces it by two much weaker ones: monotone
 convergence and domination by an integrable function
 (\cref{ch:integral}). In \cref{why-measure:ex:spike} there is no such
-dominating function (\cref{why-measure:exr:dominate}).
+dominating function: the tents reach $\sup_nf_n(x)\ge\frac1{4x}$ on
+$(0,\frac12]$, which is not integrable near $0$
+(\cref{why-measure:exr:dominate}, and \cref{integral:fig:envelope} in
+\cref{ch:integral}).
 \end{pitfall}
 
 \begin{remark}[Where the mass goes: a Dirac mass in the limit]
@@ -1179,7 +1251,8 @@ $f_n\ge0$, $\int_0^1f_n=1$ and $f_n=0$ outside $[0,\frac1n]$,
   \le\int_0^1f_n\,\bigl|\varphi-\varphi(0)\bigr|
   \le\sup_{[0,1/n]}\bigl|\varphi-\varphi(0)\bigr| ,
 \]
-by \cref{why-measure:lem:properties}(i), and the right side tends to $0$
+using $\int_0^1f_n=1$ and linearity, then monotonicity
+(\cref{why-measure:lem:properties}(iii),(i)); the right side tends to $0$
 by continuity of $\varphi$ at $0$. So $\int_0^1f_n\varphi\to\varphi(0)$
 for every continuous $\varphi$: the measures with densities $f_n$
 converge to the Dirac mass $\delta_0$, in the sense that their integrals
@@ -1212,7 +1285,11 @@ quotients are dominated by an integrable function, and it can fail, as in
 \subsection{Completeness}
 
 The distance $d_1(f,g)=\int_0^1|f-g|$ between continuous functions on
-$[0,1]$ is the one that matters for integration: two functions are close
+$[0,1]$ (a distance: it is symmetric, the triangle inequality follows from
+$|f-h|\le|f-g|+|g-h|$ by monotonicity and linearity,
+\cref{why-measure:lem:properties}, and $d_1(f,g)=0$ forces $f=g$, as shown
+in \cref{why-measure:ex:incomplete}) is the one that matters for
+integration: two functions are close
 when the area between their graphs is small. With this distance, the space
 $C([0,1])$ of continuous functions has a hole, in the same way as $\Q$ has
 holes for the usual distance.
@@ -1346,12 +1423,7 @@ theory of length gives a theory of integration.
     \draw[thick,bookpitfall,domain=0:1,samples=100] plot (\x,{f(\x)});
     \draw[->] (0,0) -- (1.07,0) node[right] {$x$};
     \draw[->] (0,0) -- (0,1.05);
-    \draw[line width=3pt,bookexample] (0.0470,0) -- (0.2863,0);
-    \draw[line width=3pt,bookexample] (0.7137,0) -- (0.9530,0);
-    \draw[bookexample!70,dotted] (0.0470,0) -- (0.0470,0.70);
-    \draw[bookexample!70,dotted] (0.2863,0) -- (0.2863,0.70);
-    \draw[bookexample!70,dotted] (0.7137,0) -- (0.7137,0.70);
-    \draw[bookexample!70,dotted] (0.9530,0) -- (0.9530,0.70);
+    \input{figures/level-set}
     \node[below,align=center] at (0.5,-0.08)
       {Lebesgue: cut the \emph{range}; measure $\{f>t\}$};
   \end{scope}
@@ -1361,7 +1433,8 @@ $f(x)=0.55+0.35\sin(3\pi x)$ (red). Left: cut the $x$-axis into intervals
 and add up rectangles, as in the Riemann integral. Right: cut the $t$-axis
 into thin bands $[t,t+h]$. The part of the area in a band is about $h$
 times the length of the set $\{x: f(x)>t\}$, drawn thick on the $x$-axis
-(here $t=0.70$ and the set is $(0.047,0.286)\cup(0.714,0.953)$). The
+(here $t=0.70$ and the set is $(0.047,0.286)\cup(0.714,0.953)$, computed
+in \texttt{tools/review\_figures.py}). The
 second way needs the length of sets $\{f>t\}$, which for a general $f$ can
 be far from a finite union of intervals.}
 \label{why-measure:fig:slicing}
@@ -1392,7 +1465,7 @@ with three properties:
         $E+x=\{y+x:y\in E\}$.
 \end{enumerate}
 No such function exists, already for $d=1$: Vitali's construction of a
-non-measurable set (\cref{ch:measurable-sets}) shows that
+non-measurable set (\cref{measurable-sets:cor:no-measure}) shows that
 \ref{why-measure:M1}--\ref{why-measure:M3} contradict each other when $m$
 must be defined on \emph{all} subsets. The way out is to define $m$ only on
 a class of ``measurable'' sets, as large as possible, and to keep the three
@@ -1432,20 +1505,33 @@ does the approximation.
 An \emph{interval} is a subset of $\R$ of one of the forms
 $[a,b]$, $[a,b)$, $(a,b]$, $(a,b)$ with $a\le b$ real; degenerate intervals
 are allowed, so $[a,a]=\{a\}$ and $(a,a)=[a,a)=(a,a]=\varnothing$ are
-intervals. A non-empty box $I_1\times\dots\times I_d$ determines its factors
-$I_k$ (they are its projections onto the axes), and an empty box has at
-least one empty factor, of length $0$. So the volume in the following
-definition depends only on the box, not on how it is written.
+intervals.
 
 \begin{definition}[Intervals, boxes, elementary sets]
 \label{why-measure:def:box}
 The \emph{length} of an interval $I$ with end points $a\le b$ is
 $\vol I=b-a$. A \emph{box} in $\R^d$ is a product
 $B=I_1\times\dots\times I_d$ of $d$ intervals; its \emph{volume} is
-$\vol B=\vol{I_1}\cdots\vol{I_d}$. An \emph{elementary set} is a union of
+$\vol B=\vol{I_1}\cdots\vol{I_d}$, which depends only on $B$
+(\cref{why-measure:lem:volume}). An \emph{elementary set} is a union of
 finitely many boxes. We write $\Elem(\R^d)$ for the collection of
 elementary subsets of $\R^d$.
 \end{definition}
+
+\begin{lemma}[The volume is well defined]
+\label{why-measure:lem:volume}
+If a box is written in two ways as a product of $d$ intervals, the two
+products of lengths are equal.
+\end{lemma}
+
+\begin{proof}
+A non-empty box $I_1\times\dots\times I_d$ determines its factors: $I_k$ is
+its projection onto the $k$-th axis. So two ways of writing it have the
+same factors, of the same lengths. An empty box has at least one empty
+factor in each way of writing it, of length $0$ (an empty interval
+$(a,a)$, $[a,a)$ or $(a,a]$ has length $a-a=0$ whatever $a$), so both
+products are $0$.
+\end{proof}
 
 \begin{lemma}[Boolean closure]
 \label{why-measure:lem:boolean}
@@ -1532,7 +1618,7 @@ Let $B_1,\dots,B_k$ be boxes in $\R^d$, with
 $B_i=I_{i,1}\times\dots\times I_{i,d}$. For each coordinate
 $r=1,\dots,d$, the \emph{grid values} in coordinate $r$ are the end points
 $c_{r,1}<c_{r,2}<\dots<c_{r,p_r}$ of the intervals
-$I_{1,r},\dots,I_{k,r}$, each counted once. The \emph{one-dimensional
+$I_{1,r},\dots,I_{k,r}$ as they are written, each counted once. The \emph{one-dimensional
 cells} in coordinate $r$ are the $p_r$ singletons $\{c_{r,q}\}$ and the
 $p_r-1$ open intervals $(c_{r,q},c_{r,q+1})$ between consecutive grid
 values. A \emph{cell} of the grid of $B_1,\dots,B_k$ is a product
@@ -1844,8 +1930,8 @@ Elementary measure is the volume of school geometry, made precise for
 finite unions of boxes: cut the set into non-overlapping boxes and add up
 their volumes. The only real work was to check that the answer does not
 depend on the cutting, and the common grid does that. Up to a constant,
-finite additivity and translation invariance already force this definition
-(\cref{why-measure:exr:uniqueness}).
+non-negativity, finite additivity and translation invariance already force
+this definition, at least on $\R$ (\cref{why-measure:exr:uniqueness}).
 \end{intuition}
 
 % =====================================================================
@@ -1929,8 +2015,11 @@ The area $\pi$ lies in between (\cref{why-measure:ex:disk}).}
 Let $D=\{(x,y):x^2+y^2\le1\}$. Cut $[-1,1]^2$ into closed squares of side
 $1/n$; let $A_n$ be the union of the squares contained in $D$ and $B_n$ the
 union of the squares that meet $D$. Then $A_n\subset D\subset B_n$, and
-since the squares overlap only along their sides (sets of volume $0$),
-$\mel(A_n)$ and $\mel(B_n)$ are the numbers of squares times $1/n^2$.
+$\mel(A_n)$ and $\mel(B_n)$ are the numbers of squares times $1/n^2$: by
+subadditivity (\cref{why-measure:prop:elementary}) each is at most that
+number, and each contains the open squares, which are pairwise disjoint
+boxes with the same volumes, so by additivity and monotonicity it is at
+least that number.
 Counting them (with the script \texttt{tools/disk\_grid.py} of the
 repository) gives:
 \begin{center}
@@ -2108,8 +2197,8 @@ Let $E=\Q\cap[0,1]$.
 \begin{itemize}
   \item \emph{$\Jin(E)=0$.} Let $A\subset E$ be elementary, a finite
         union of intervals. Each of these intervals lies in $\Q$; an
-        interval $[a,b]$ with $a<b$ contains irrational numbers, so each of
-        them has length $0$. By subadditivity, $\mel(A)=0$.
+        interval with end points $a<b$ contains irrational numbers, so each
+        of them has length $0$. By subadditivity, $\mel(A)=0$.
   \item \emph{$\Jout(E)=1$.} Let $B\supset E$ be elementary, and write it
         as a union of pairwise disjoint intervals $I_1,\dots,I_k$
         (\cref{why-measure:lem:grid}), with end points $a_i\le b_i$. The
@@ -2189,14 +2278,8 @@ the Jordan measure of the region under the graph.
 \centering
 \begin{tikzpicture}[x=9cm,y=4.2cm,
   declare function={f(\x)=0.6+0.3*sin(360*\x);}]
-  % B_P: rectangles of height M_j
-  \foreach \j/\M in {0/0.8598,1/0.9,2/0.8598,3/0.6,4/0.3402,5/0.6}
-    \filldraw[fill=bookexample!25,draw=bookexample!80]
-      ({\j/6},0) rectangle ({(\j+1)/6},\M);
-  % A_P: rectangles of height m_j
-  \foreach \j/\m in {0/0.6,1/0.8598,2/0.6,3/0.3402,4/0.3,5/0.3402}
-    \filldraw[fill=bookaccent!45,draw=bookaccent]
-      ({\j/6},0) rectangle ({(\j+1)/6},\m);
+  % B_P (heights M_j) and A_P (heights m_j)
+  \input{figures/darboux-sixths}
   \draw[thick,bookpitfall,domain=0:1,samples=120] plot (\x,{f(\x)});
   \draw[->] (0,0) -- (1.06,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,1.05) node[above] {$t$};
@@ -2211,7 +2294,8 @@ $[0,1]$ (red curve) and the partition into $6$ equal cells. The dark
 rectangles, of heights $m_j=\inf f$ on each cell, form $A_P\subset\Omega_f$,
 with $\mel(A_P)=L(f,P)$. Dark and light together, of heights $M_j=\sup f$,
 form $B_P\supset\Omega_f$, with $\mel(B_P)\le U(f,P)$. The region
-$\Omega_f$ under the curve is squeezed between them.}
+$\Omega_f$ under the curve is squeezed between them. Heights from
+\texttt{tools/review\_figures.py}.}
 \label{why-measure:fig:region}
 \end{figure}
 
@@ -2344,8 +2428,13 @@ continuous, so by \cref{why-measure:thm:continuous} and
   =\Bigl[\tfrac12\bigl(x\sqrt{1-x^2}+\arcsin x\bigr)\Bigr]_{-1}^{1}
   =\tfrac12\bigl(\tfrac\pi2-(-\tfrac\pi2)\bigr)=\tfrac\pi2 .
 \]
-The reflection $(x,t)\mapsto(x,-t)$ maps boxes to boxes of the same volume,
-so it preserves elementary measure, Jordan measurability and Jordan
+The reflection $R(x,t)=(x,-t)$ is a bijection of $\R^2$, equal to its own
+inverse, that maps a box to a box of the same volume ($I\times J$ to
+$I\times(-J)$), hence a disjoint decomposition of an elementary set $A$
+into boxes to one of $R(A)$: $R(A)$ is elementary and
+$\mel(R(A))=\mel(A)$. Steps~1--4 of the proof of
+\cref{why-measure:prop:jordan}(v) then apply word for word with $R$ in
+place of the translation, so $R$ preserves Jordan measurability and Jordan
 measure; it maps $D^+$ onto the lower half $D^-$, so $\Jm(D^-)=\pi/2$. The
 two halves meet in the segment $S=[-1,1]\times\{0\}$, a box of area $0$.
 By \cref{why-measure:prop:jordan}, $D=D^+\cup(D^-\setminus S)$ is Jordan
@@ -2436,7 +2525,7 @@ detail.
         limits, and its space of integrable functions has holes for the
         distance $\int|f-g|$.
   \item Integrating and measuring sets are the same problem. A measure on
-        all subsets of $\R^d$ with the volume of boxes, countable
+        all subsets of $\R$ with the length of intervals, countable
         additivity and translation invariance does not exist, so a class
         of measurable sets must be chosen. Countable additivity is what
         makes limits work, and what gives $\Q$ probability $0$.

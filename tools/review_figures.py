@@ -33,6 +33,52 @@ def coords(pts, fmt="({:.4f},{:.4f})"):
     return " ".join(fmt.format(x, y) for x, y in pts)
 
 
+# ---------------------------------------------------------------- Chapter 1
+@figure("level-set")
+def level_set():
+    """{f > t} for f(x) = 0.55 + 0.35 sin(3 pi x) on [0,1], t = 0.70:
+    sin(3 pi x) > 3/7, i.e. two intervals (the third arch peaks at x=5/6)."""
+    t = 0.70
+    a = math.asin((t - 0.55) / 0.35) / (3 * math.pi)      # first crossing
+    ivs = [(a, 1 / 3 - a), (2 / 3 + a, 1 - a)]
+    f = lambda x: 0.55 + 0.35 * math.sin(3 * math.pi * x)
+    for lo, hi in ivs:
+        assert abs(f(lo) - t) < 1e-12 and abs(f(hi) - t) < 1e-12
+    assert all((f(x) > t) == any(lo < x < hi for lo, hi in ivs)
+               for x in [i / 10000 for i in range(10001)] if min(abs(x - e) for iv in ivs for e in iv) > 1e-6)
+    lines = []
+    for lo, hi in ivs:
+        lines.append(f"\\draw[line width=3pt,bookexample] ({lo:.4f},0) -- ({hi:.4f},0);")
+        for e in (lo, hi):
+            lines.append(f"\\draw[bookexample!70,dotted] ({e:.4f},0) -- ({e:.4f},{t});")
+    write("level-set", lines)
+    print("level-set: {f > 0.7} =", [(round(lo, 4), round(hi, 4)) for lo, hi in ivs])
+
+
+@figure("darboux-sixths")
+def darboux_sixths():
+    """Inf and sup of f(x) = 0.6 + 0.3 sin(2 pi x) on the six cells of [0,1]:
+    f is monotone between its critical points 1/4 and 3/4, so the extremes on
+    a cell are at its end points or at a critical point inside it."""
+    f = lambda x: 0.6 + 0.3 * math.sin(2 * math.pi * x)
+    m, M = [], []
+    for j in range(6):
+        a, b = j / 6, (j + 1) / 6
+        pts = [a, b] + [c for c in (0.25, 0.75) if a < c < b]
+        vals = [f(x) for x in pts]
+        m.append(min(vals))
+        M.append(max(vals))
+    write("darboux-sixths", [
+        "\\foreach \\j/\\M in {" + ",".join(f"{j}/{v:.4f}" for j, v in enumerate(M)) + "}",
+        "  \\filldraw[fill=bookexample!25,draw=bookexample!80]",
+        "    ({\\j/6},0) rectangle ({(\\j+1)/6},\\M);",
+        "\\foreach \\j/\\m in {" + ",".join(f"{j}/{v:.4f}" for j, v in enumerate(m)) + "}",
+        "  \\filldraw[fill=bookaccent!45,draw=bookaccent]",
+        "    ({\\j/6},0) rectangle ({(\\j+1)/6},\\m);"])
+    print("darboux-sixths: M =", [round(v, 4) for v in M], "m =", [round(v, 4) for v in m],
+          "U - L =", round(sum(M) / 6 - sum(m) / 6, 4))
+
+
 # ---------------------------------------------------------------- Chapter 2
 def rationals(n):
     """The first n rationals of [0,1]: 0, 1, then by increasing denominator."""
