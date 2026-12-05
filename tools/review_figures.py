@@ -307,7 +307,18 @@ def ui_tails():
         return max((height(n) * width(n) for n in ns if height(n) >= M), default=0.0)
     Ms = [1 + i * 0.1 for i in range(0, 91)]
     a = [(M, tail(lambda n: n, lambda n: 1 / n, M)) for M in Ms]
-    b = [(M, tail(lambda n: math.sqrt(n), lambda n: 1 / n, M)) for M in Ms]
+    # (b) is a step function: on (sqrt(k-1), sqrt(k)] it equals 1/sqrt(k)
+    # (the bumps reaching M are those with n >= M^2); draw the exact steps
+    b = []
+    for k in range(1, 101):
+        lo, hi = max(math.sqrt(k - 1), 1.0), math.sqrt(k)
+        if k > 1:
+            b += [(lo, 1 / math.sqrt(k)), (hi, 1 / math.sqrt(k))]
+        else:
+            b += [(1.0, 1.0)]
+    for M in (1.2, 2.5, 7.3):           # check the steps against the supremum
+        k = math.ceil(M * M)
+        assert abs(tail(lambda n: math.sqrt(n), lambda n: 1 / n, M) - 1 / math.sqrt(k)) < 1e-12
     write("ui-tails", [
         "\\draw[bookpitfall,thick] plot coordinates {" + coords(a) + "};",
         "\\draw[bookaccent,thick] plot coordinates {" + coords(b) + "};"])

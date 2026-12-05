@@ -160,7 +160,7 @@ The following four sequences on $\R$ or $[0,1]$, with Lebesgue measure, all
 the graphs of three terms are drawn, darker for larger $n$ (in (c) the
 heights are drawn at half scale). In (d) each horizontal bar is the
 support of $f_n$, the interval where $f_n=1$, for $n=1,\dots,7$: every
-point of $[0,1]$ is covered once at every level, so $f_n(x)=1$ for
+point of $[0,1]$ is covered at every level, so $f_n(x)=1$ for
 infinitely many $n$, although the bars shrink.}
 \label{convergence:fig:bumps}
 \end{figure}
@@ -305,7 +305,8 @@ imply $L^1$ convergence.
 \caption{Implications between the modes of convergence. Solid arrows hold
 in every measure space (\cref{convergence:thm:implications}); dashed green
 arrows need finite measure; the dotted red arrow holds for a subsequence
-(\cref{convergence:thm:riesz}). Uniform integrability turns convergence in
+(\cref{convergence:thm:riesz}). On a finite measure space, uniform
+integrability turns convergence in
 measure into $L^1$ convergence (\cref{convergence:thm:vitali}).}
 \label{convergence:fig:implications}
 \end{figure}
@@ -539,9 +540,10 @@ An estimator $\hat\theta_n$ computed from $n$ samples is \emph{consistent}
 if $\hat\theta_n\to\theta$ in probability, and \emph{strongly consistent}
 if the convergence is almost sure. Neither implies that the bias
 $\E[\hat\theta_n]-\theta$ or the mean squared error goes to $0$: that is
-convergence of expectations, which needs uniform integrability, typically
-from a bound on $\E[|\hat\theta_n|^p]$ with $p>1$
-(\cref{convergence:prop:ui}(iv)). Scheff\'e's lemma is the reason density
+convergence of expectations, which follows from uniform integrability (of
+$\hat\theta_n$ for the bias, of $(\hat\theta_n-\theta)^2$ for the mean
+squared error), typically from a bound on $\E[|\hat\theta_n|^p]$ with
+$p>1$, respectively $p>2$ (\cref{convergence:prop:ui}(iv)). Scheff\'e's lemma is the reason density
 estimates that converge pointwise also converge in total variation: if the
 densities $p_n\to p$ a.e., then $\sup_A|P_n(A)-P(A)|\le\int|p_n-p|\to0$
 (\cref{convergence:exr:scheffe}).
