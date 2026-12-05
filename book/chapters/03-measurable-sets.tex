@@ -437,8 +437,8 @@ properties \ref{why-measure:M1}--\ref{why-measure:M3} asked for in
 (\cref{outer-measure:thm:elementary}), it is countably additive
 (\cref{measurable-sets:thm:additivity}), and it is translation invariant
 (\cref{measurable-sets:lem:invariance}). By
-\cref{measurable-sets:sec:vitali}, it cannot be extended to all subsets of
-$\R^d$ with these properties.
+\cref{measurable-sets:cor:no-measure}, it cannot be extended to all
+subsets of $\R$ with these properties.
 \end{keyidea}
 
 The rest of this section derives the everyday rules for computing with
@@ -496,9 +496,11 @@ dropped.
         by countable additivity
         $m([0,1]\setminus C)=\sum_{n\ge1}2^{n-1}3^{-n}
         =\frac13\cdot\frac{1}{1-2/3}=1$.
-  \item The bounded open set $U$ of \cref{outer-measure:exr:open-not-jordan}
-        is not Jordan measurable, but it is Lebesgue measurable, with
-        $m(U)\le\frac23$.
+  \item Let $r_1,r_2,\dots$ list $\Q\cap(0,1)$ and
+        $U=(0,1)\cap\bigcup_k(r_k-4^{-k},r_k+4^{-k})$. It is open, hence
+        Lebesgue measurable, with
+        $m(U)\le\sum_k2\cdot4^{-k}=\frac23$ by subadditivity; but it is
+        not Jordan measurable (\cref{outer-measure:exr:open-not-jordan}).
 \end{enumerate}
 \end{example}
 
@@ -637,7 +639,8 @@ Call two real numbers \emph{equivalent} if their difference is rational.
 \begin{lemma}
 \label{measurable-sets:lem:equivalence}
 Equivalence is an equivalence relation on $\R$, and every equivalence class
-meets $[0,1]$.
+meets $[0,1]$. Consequently, by the axiom of choice, there is a set
+$V\subset[0,1]$ that contains exactly one element of each class.
 \end{lemma}
 
 \begin{proof}
@@ -645,18 +648,17 @@ For $x,y,z\in\R$: $x-x=0$ is rational; if $x-y$ is rational, so is
 $y-x=-(x-y)$; if $x-y$ and $y-z$ are rational, so is
 $x-z=(x-y)+(y-z)$. For $x\in\R$, the number $x-\lfloor x\rfloor$ lies in
 $[0,1)$, and its difference with $x$ is the integer $\lfloor x\rfloor$,
-which is rational; so the class of $x$ meets $[0,1]$.
+which is rational; so the class of $x$ meets $[0,1]$. The sets
+(class $\cap\,[0,1]$) are therefore non-empty, and the axiom of choice
+picks one element in each of them.
 \end{proof}
 
 \begin{definition}[Vitali set]
 \label{measurable-sets:def:vitali}
 A \emph{Vitali set} is a set $V\subset[0,1]$ that contains exactly one
-element of each equivalence class.
+element of each equivalence class; one exists by
+\cref{measurable-sets:lem:equivalence}.
 \end{definition}
-
-Each equivalence class meets $[0,1]$ (\cref{measurable-sets:lem:equivalence}),
-so the axiom of choice, applied to the family of the non-empty sets
-(class $\cap\,[0,1]$), provides such a set.
 
 \begin{theorem}[Vitali]
 \label{measurable-sets:thm:vitali}
@@ -687,6 +689,21 @@ $m(V+q_k)=m(V)$, and by countable additivity and monotonicity
 The series $\sum_km(V)$ is $0$ if $m(V)=0$ and $+\infty$ otherwise; it
 cannot lie between $1$ and $3$. This contradiction shows that $V$ is not
 measurable.
+\end{proof}
+
+\begin{corollary}[No measure on all subsets of $\R$]
+\label{measurable-sets:cor:no-measure}
+There is no function $\mu$ from all subsets of $\R$ to $[0,\infty]$ that
+is countably additive, translation invariant, and gives every interval
+its length.
+\end{corollary}
+
+\begin{proof}
+The proof above used only these three properties of $m$ (on the sets
+involved), and monotonicity, which follows from additivity: if $E\subset
+F$, then $\mu(F)=\mu(E)+\mu(F\setminus E)\ge\mu(E)$. Applied to such a
+$\mu$, it gives a contradiction, since now $V$ would have a value
+$\mu(V)$.
 \end{proof}
 
 \begin{figure}[ht]
