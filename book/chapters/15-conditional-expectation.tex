@@ -443,6 +443,34 @@ case. The prediction error $X-\rho Y=\sqrt{1-\rho^2}\,W$ is independent of
 $Y$, with variance $1-\rho^2$ (\cref{conditional-expectation:exr:gaussian}).
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.62cm,y=0.55cm]
+  \foreach \s in {0,7.5} {
+    \draw[->] (\s-3,0) -- (\s+3.2,0) node[right] {$y$};
+    \draw[->] (\s,-3) -- (\s,5.7) node[above] {$x$};
+  }
+  \draw[bookdef,thick,dashed] (7.5-2.9,1) -- (7.5+2.9,1);
+  \input{figures/regression}
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (1.6,2.6) {$\E[X\mid Y]=0.7\,Y$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (9.3,5.4) {$\E[X\mid Y]=Y^2$};
+  \node[font=\scriptsize,bookdef,anchor=west] at (10.45,1) {best line};
+  \node[font=\small] at (0,-3.7) {$X=0.7\,Y+\sqrt{0.51}\,W$};
+  \node[font=\small] at (7.5,-3.7) {$X=Y^2+0.5\,W$};
+\end{tikzpicture}
+\caption{Conditional expectation as a regression function, with $Y,W$
+independent standard normal and 400 of 1500 simulated points $(Y,X)$
+shown. Circles: averages of $X$ over the points with $Y$ in bins of width
+$\frac12$, which estimate $\E[X\mid Y]$ (red). Left:
+\cref{conditional-expectation:ex:gaussian} with $\rho=0.7$; the
+regression function is the line $x=0.7y$ (sample slope $0.699$). Right: a
+non-Gaussian pair, $X=Y^2+0.5W$; now $\E[X\mid Y]=Y^2$ is not linear, and
+the best linear predictor is the constant $\E X=1$ (green dashed), since
+$\operatorname{Cov}(X,Y)=\E[Y^3]=0$: it misses the dependence entirely.
+Data from \texttt{tools/review\_figures.py}.}
+\label{conditional-expectation:fig:regression}
+\end{figure}
+
 \begin{pitfall}[Conditioning on a null event]
 Since $\E[X\mid Y]$ is only defined up to null sets, $\E[X\mid Y=y]$ for
 a single $y$ is not well defined without further structure, such as the

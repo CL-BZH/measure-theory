@@ -556,6 +556,42 @@ def lognormal():
           f"mean e^(1/2) = {math.exp(0.5):.4f}; sample mean {sum(ys)/N:.4f}; P(Y>=5) = {1-Phi(math.log(5)):.4f}, "
           f"sample {beyond:.4f}")
 
+# ---------------------------------------------------------------- Chapter 15
+@figure("regression")
+def regression():
+    """Left: X = rho Y + sqrt(1-rho^2) W, rho = 0.7.  Right: X = Y^2 + 0.5 W.
+    Points (Y, X), the regression function E[X|Y], and binned sample means."""
+    rng = random.Random(15)
+    N, rho = 1500, 0.7
+    lines = []
+    panels = [
+        (0.0, lambda y, w: rho * y + math.sqrt(1 - rho * rho) * w, lambda y: rho * y),
+        (7.5, lambda y, w: y * y + 0.5 * w, lambda y: y * y),
+    ]
+    for shift, gen, reg in panels:
+        pts = [(y, gen(y, w)) for y, w in ((rng.gauss(0, 1), rng.gauss(0, 1)) for _ in range(N))]
+        for y, x in pts[:400]:
+            if abs(y) < 2.8 and -2.8 < x < 5.4:
+                lines.append(f"\\fill[bookaccent!55] ({y + shift:.3f},{x:.3f}) circle (0.8pt);")
+        curve = [(y / 50, reg(y / 50)) for y in range(-140, 141) if -2.8 < reg(y / 50) < 5.4]
+        lines.append("\\draw[bookpitfall,thick] plot coordinates {"
+                     + coords([(y + shift, x) for y, x in curve]) + "};")
+        means = []
+        for k in range(-5, 5):
+            a, b = k * 0.5, k * 0.5 + 0.5
+            xs = [x for y, x in pts if a <= y < b]
+            if len(xs) >= 20:
+                means.append(((a + b) / 2, sum(xs) / len(xs)))
+        for y, x in means:
+            lines.append(f"\\draw[black,fill=white] ({y + shift:.3f},{x:.3f}) circle (1.6pt);")
+        ybar = sum(y for y, _ in pts) / N
+        xbar = sum(x for _, x in pts) / N
+        cov = sum((y - ybar) * (x - xbar) for y, x in pts) / N
+        var = sum((y - ybar) ** 2 for y, _ in pts) / N
+        print(f"regression: shift {shift}: sample slope of the best line {cov / var:.3f}, "
+              f"binned means {[(round(y, 2), round(x, 2)) for y, x in means]}")
+    write("regression", lines)
+
 
 def main():
     names = sys.argv[1:] or list(GEN)
