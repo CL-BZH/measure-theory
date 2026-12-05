@@ -266,6 +266,29 @@ $\sigma$-algebra occurred does not change the probabilities of events of
 the other (\cref{ch:conditional-expectation} makes this precise).
 \end{intuition}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.72]
+  \foreach \s/\t in {0/{$\rho=0$: independent},7/{$\rho=0.8$: dependent}} {
+    \fill[bookpitfall!12] (\s+0.5,0.5) rectangle (\s+3,3);
+    \draw[bookpitfall] (\s+0.5,3) -- (\s+0.5,0.5) -- (\s+3,0.5);
+    \draw[->] (\s-3,0) -- (\s+3.2,0) node[right] {$x$};
+    \draw[->] (\s,-3) -- (\s,3.2) node[above] {$y$};
+    \node[font=\small] at (\s,-3.55) {\t};
+  }
+  \input{figures/product-law}
+\end{tikzpicture}
+\caption{The intuition above, with two coordinate functions $X(x,y)=x$
+and $Y(x,y)=y$ on $\R^2$ and 300 sample points of each law. Left: the
+product $N(0,1)\otimes N(0,1)$; the quadrant $\{X>0.5,Y>0.5\}$ (shaded)
+has probability $(1-\Phi(0.5))^2\approx0.095$, the product of the two
+marginal probabilities, and $X,Y$ are independent. Right: the Gaussian law
+with the same $N(0,1)$ marginals and correlation $0.8$; the same quadrant
+has probability $\approx0.219$, so $X,Y$ are not independent. Points and
+probabilities from \texttt{tools/review\_figures.py}.}
+\label{probability-spaces:fig:product-law}
+\end{figure}
+
 % =====================================================================
 \section{The Borel--Cantelli lemmas}
 \label{probability-spaces:sec:borel-cantelli}

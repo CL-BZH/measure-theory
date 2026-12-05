@@ -474,6 +474,44 @@ def young():
     A, B = a ** p / p, b ** q / q
     print(f"young: a^p/p = {A:.4f}, b^q/q = {B:.4f}, sum = {A + B:.4f}, ab = {a * b:.4f}")
 
+# ---------------------------------------------------------------- Chapter 13
+def Phi(x):
+    return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+
+def gauss_quadrant(rho, a, n=4000):
+    """P(X > a, Y > a) for standard Gaussians with correlation rho:
+    integrate over x the density times P(Y > a | X = x)."""
+    lo, hi = a, 9.0
+    h = (hi - lo) / n
+    s = 0.0
+    for i in range(n):
+        x = lo + (i + 0.5) * h
+        cond = 1 - Phi((a - rho * x) / math.sqrt(1 - rho * rho)) if rho < 1 else 1.0
+        s += math.exp(-x * x / 2) / math.sqrt(2 * math.pi) * cond
+    return s * h
+
+
+@figure("product-law")
+def product_law():
+    rng = random.Random(13)
+    N, a = 300, 0.5
+    lines = []
+    for k, rho in enumerate((0.0, 0.8)):
+        pts = []
+        for _ in range(N):
+            z1, z2 = rng.gauss(0, 1), rng.gauss(0, 1)
+            pts.append((z1, rho * z1 + math.sqrt(1 - rho * rho) * z2))
+        shift = 7.0 * k
+        for x, y in pts:
+            if max(abs(x), abs(y)) < 3:
+                lines.append(f"\\fill[bookaccent!80] ({x + shift:.3f},{y:.3f}) circle (0.9pt);")
+        inside = sum(1 for x, y in pts if x > a and y > a)
+        print(f"product-law: rho={rho}: P(X>{a},Y>{a}) = {gauss_quadrant(rho, a):.4f}, "
+              f"sample frequency {inside}/{N}")
+    write("product-law", lines)
+    print(f"product-law: (1-Phi({a}))^2 = {(1 - Phi(a)) ** 2:.4f}")
+
 
 def main():
     names = sys.argv[1:] or list(GEN)
