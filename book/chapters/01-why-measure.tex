@@ -1661,11 +1661,13 @@ $\sum_{i=1}^{k}\vol{B_i}=\sum_{j=1}^{l}\vol{B'_j}$.
 \end{lemma}
 
 \begin{proof}
-Apply \cref{why-measure:lem:grid} to the $k+l$ boxes
-$B_1,\dots,B_k,B'_1,\dots,B'_l$ together, and let $\mathcal C_E$ be the set
-of cells contained in $E$. A cell $C\in\mathcal C_E$ is non-empty and lies
-in $E$, so it meets some $B_i$; by \cref{why-measure:lem:grid} it is then
-contained in that $B_i$, and in no other $B_{i'}$, because the $B_i$ are
+Consider the grid of all $k+l$ boxes $B_1,\dots,B_k,B'_1,\dots,B'_l$
+together (\cref{why-measure:def:grid}), so that the same cells serve both
+decompositions, and let $\mathcal C_E$ be the set of its cells contained in
+$E$. \Cref{why-measure:lem:grid} applies to this grid, and each of the
+$k+l$ boxes is one of its $B$'s. A cell $C\in\mathcal C_E$ is non-empty and
+lies in $E$, so it meets some $B_i$; by \cref{why-measure:lem:grid} it is
+then contained in that $B_i$, and in no other $B_{i'}$, because the $B_i$ are
 disjoint. Conversely each $B_i$ is the union of the cells it contains, and
 these are in $\mathcal C_E$. So every cell of $\mathcal C_E$ is counted
 exactly once in the following double sum, and by
@@ -1675,8 +1677,10 @@ exactly once in the following double sum, and by
   =\sum_{i=1}^{k}\ \sum_{C\subset B_i}\vol C
   =\sum_{C\in\mathcal C_E}\vol C .
 \]
-The same argument with the $B'_j$ gives
-$\sum_j\vol{B'_j}=\sum_{C\in\mathcal C_E}\vol C$.
+The same argument with the $B'_j$ in place of the $B_i$, and with the same
+cells, gives $\sum_j\vol{B'_j}=\sum_{C\in\mathcal C_E}\vol C$. This is
+where the common grid is needed: a grid built from the $B_i$ alone need not
+cut the $B'_j$ into cells, and conversely.
 \end{proof}
 
 By \cref{why-measure:lem:grid}, every elementary set can be written as a
