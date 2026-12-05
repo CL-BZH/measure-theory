@@ -454,6 +454,27 @@ Y_n-Y_0$ and $Y_0\ge0$,
 \]
 \end{proof}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.2cm,y=0.5cm]
+  \input{figures/upcrossings}
+  \draw[->] (0,0) -- (62,0) node[right] {$k$};
+  \draw[black!50,dashed] (0,-1) -- (60,-1) node[right,black] {$a=-1$};
+  \draw[black!50,dashed] (0,2) -- (60,2) node[right,black] {$b=2$};
+  \draw (0,-2.6) -- (0,3.6);
+  \foreach \y in {-2,0,2} \node[left,font=\scriptsize] at (0,\y) {$\y$};
+\end{tikzpicture}
+\caption{Upcrossings of $[a,b]=[-1,2]$ by a simulated simple random walk
+(a martingale) up to time $n=60$. The greedy times $s_j$ (red: first time
+at or below $a$) and $t_j$ (green: first later time at or above $b$) give
+$U_{60}[-1,2]=3$ completed upcrossings and a fourth in progress. The
+shaded stretches are the times when the predictable strategy $H$ of
+Step~2 holds the process; each completed stretch gains at least
+$b-a=3$ for $Y=(X-a)^+$, and the last one, still open at time $60$,
+gains $Y_{60}=(0-a)^+=1\ge0$. Data from \texttt{tools/review\_figures.py}.}
+\label{martingales:fig:upcrossings}
+\end{figure}
+
 \begin{theorem}[Martingale convergence theorem]
 \label{martingales:thm:convergence}
 Let $X$ be a submartingale with $\sup_n\E[X_n^+]<\infty$ (for instance, a

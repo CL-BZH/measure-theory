@@ -592,6 +592,47 @@ def regression():
               f"binned means {[(round(y, 2), round(x, 2)) for y, x in means]}")
     write("regression", lines)
 
+# ---------------------------------------------------------------- Chapter 16
+def upcross_times(xs, a, b):
+    """Greedy s_1 < t_1 < s_2 < ... (t_j = None if not completed)."""
+    out, k, n = [], 0, len(xs)
+    while True:
+        s_ = next((i for i in range(k, n) if xs[i] <= a), None)
+        if s_ is None:
+            return out
+        t_ = next((i for i in range(s_ + 1, n) if xs[i] >= b), None)
+        out.append((s_, t_))
+        if t_ is None:
+            return out
+        k = t_ + 1
+
+
+@figure("upcrossings")
+def upcrossings():
+    rng = random.Random(16)
+    n, a, b = 60, -1.0, 2.0
+    while True:
+        xs = [0.0]
+        for _ in range(n):
+            xs.append(xs[-1] + rng.choice((-1.0, 1.0)))
+        times = upcross_times(xs, a, b)
+        done = [st for st in times if st[1] is not None]
+        if len(done) >= 3 and times[-1][1] is None:
+            break
+    lines = []
+    for s_, t_ in times:
+        end = t_ if t_ is not None else n
+        lines.append(f"\\fill[bookdef!15] ({s_},{min(xs) - 0.6}) rectangle ({end},{max(xs) + 0.6});")
+    lines.append("\\draw[bookaccent,thick] plot coordinates {" + coords(list(enumerate(xs)), "({},{:.0f})") + "};")
+    for j, (s_, t_) in enumerate(times, start=1):
+        lines.append(f"\\fill[bookpitfall] ({s_},{xs[s_]:.0f}) circle (2pt);")
+        lines.append(f"\\node[below,font=\\scriptsize] at ({s_},{min(xs) - 0.6}) {{$s_{j}$}};")
+        if t_ is not None:
+            lines.append(f"\\fill[bookdef] ({t_},{xs[t_]:.0f}) circle (2pt);")
+            lines.append(f"\\node[below,font=\\scriptsize] at ({t_},{min(xs) - 0.6}) {{$t_{j}$}};")
+    write("upcrossings", lines)
+    print("upcrossings: range", min(xs), max(xs), "times", times, "U_n =", len(done), "x_n =", xs[-1])
+
 
 def main():
     names = sys.argv[1:] or list(GEN)
