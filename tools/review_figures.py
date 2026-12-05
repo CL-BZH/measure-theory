@@ -315,6 +315,47 @@ def ui_tails():
         print(f"ui-tails: M={M}: tall bumps {tail(lambda n: n, lambda n: 1/n, M):.4f}, "
               f"sqrt bumps {tail(lambda n: math.sqrt(n), lambda n: 1/n, M):.4f}")
 
+# ---------------------------------------------------------------- Chapter 10
+@figure("maximal")
+def maximal():
+    """Mf for f = 1_[0,1] on R, as a supremum over a grid of radii."""
+    def avg(x, r):
+        lo, hi = max(x - r, 0.0), min(x + r, 1.0)
+        return max(hi - lo, 0.0) / (2 * r)
+    rs = [10 ** (-4 + 8 * k / 4000) for k in range(4001)]
+    def M(x):
+        best = max(avg(x, r) for r in rs + [abs(x), abs(x - 1)] if r > 0)
+        return max(best, 1.0 if 0 < x < 1 else best)
+    xs = [-4 + i / 50 for i in range(0, 451)]
+    pts = [(x, M(x)) for x in xs]
+    # the points 0 and 1 themselves, where Mf = 1/2
+    write("maximal", ["\\draw[bookpitfall,thick] plot coordinates {"
+                      + coords([p for p in pts if p[0] < 0] + [(0, 0.5)]) + "};",
+                      "\\draw[bookpitfall,thick] plot coordinates {"
+                      + coords([(1, 0.5)] + [p for p in pts if p[0] > 1]) + "};",
+                      "\\draw[bookpitfall,thick] (0,1) -- (1,1);"])
+    for x in (1.5, 2, 4, -3):
+        print(f"maximal: Mf({x}) = {M(x):.4f}, formula {1/(2*max(x, 1-x)):.4f}")
+    t = 0.2
+    print("maximal: {Mf > 0.2} =", (1 - 1 / (2 * t), 1 / (2 * t)), "measure", 1 / t - 1, "bound", 3 / t)
+
+
+@figure("jordan")
+def jordan():
+    F = lambda x: math.sin(2 * math.pi * x) + x
+    n = 4000
+    xs = [i / n for i in range(n + 1)]
+    V = [0.0]
+    for a, b in zip(xs, xs[1:]):
+        V.append(V[-1] + abs(F(b) - F(a)))
+    step = 10
+    pick = range(0, n + 1, step)
+    write("jordan", [
+        "\\draw[bookaccent,thick] plot coordinates {" + coords([(xs[i], F(xs[i])) for i in pick]) + "};",
+        "\\draw[bookpitfall,thick] plot coordinates {" + coords([(xs[i], V[i]) for i in pick]) + "};",
+        "\\draw[bookexample,thick] plot coordinates {" + coords([(xs[i], V[i] - F(xs[i])) for i in pick]) + "};"])
+    print(f"jordan: V(1) = {V[-1]:.4f}, V(1)-F(1) = {V[-1]-F(1):.4f}, max F = {max(F(x) for x in xs):.4f}")
+
 
 def main():
     names = sys.argv[1:] or list(GEN)

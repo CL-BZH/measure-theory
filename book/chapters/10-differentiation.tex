@@ -158,6 +158,34 @@ everywhere for integrable functions''. Note that $Mf$ itself is usually
 not integrable (\cref{differentiation:exr:maximal-indicator}).
 \end{intuition}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=2.6cm]
+  \fill[bookexample!15] (-1.5,0) rectangle (2.5,0.2);
+  \draw[bookaccent,line width=2.5pt] (0,0) -- (1,0);
+  \input{figures/maximal}
+  \draw[->] (-4.2,0) -- (5.3,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.2);
+  \draw[black!40,dashed] (-4.2,0.2) -- (5.1,0.2);
+  \node[left,font=\scriptsize] at (-4.2,0.2) {$t=0.2$};
+  \foreach \x in {-3,-1.5,1,2.5,4} \node[below,font=\scriptsize] at (\x,0) {$\x$};
+  \node[below left,font=\scriptsize] at (0,0) {$0$};
+  \foreach \y in {0.5,1} \node[left,font=\scriptsize] at (0,\y) {$\y$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (2.2,0.38) {$Mf(x)=\frac1{2x}$};
+  \node[font=\scriptsize,bookaccent,anchor=north] at (0.5,-0.12) {$f=\ind_{[0,1]}$};
+  \node[font=\scriptsize,bookexample] at (-0.75,0.1) {$\{Mf>0.2\}$};
+\end{tikzpicture}
+\caption{The maximal function of $f=\ind_{[0,1]}$ on $\R$ (red), computed
+as a supremum of averages over a grid of radii: $Mf=1$ on $(0,1)$,
+$Mf(x)=\frac1{2x}$ for $x\ge1$ and $\frac1{2(1-x)}$ for $x\le0$
+(\cref{differentiation:exr:maximal-indicator}). The set $\{Mf>t\}$ for
+$t=0.2$ is $(-1.5,2.5)$ (shaded), of measure $4$, within the bound
+$\frac3t\int f=15$ of \cref{differentiation:thm:maximal}. The tails
+$\frac1{2|x|}$ make $\int Mf=\infty$. Data from
+\texttt{tools/review\_figures.py}.}
+\label{differentiation:fig:maximal}
+\end{figure}
+
 % =====================================================================
 \section{The Lebesgue differentiation theorem}
 \label{differentiation:sec:ldt}
@@ -510,6 +538,28 @@ $V(y)\ge V(x)+|F(y)-F(x)|$. Hence $V$ and $V-F$ are increasing
 ($V(y)-V(x)\ge F(y)-F(x)$), and $F=V-(V-F)$. The last statement follows
 from \cref{differentiation:thm:monotone}.
 \end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=7cm,y=1.1cm]
+  \draw[->] (0,0) -- (1.08,0) node[right] {$x$};
+  \draw[->] (0,-0.9) -- (0,4.4);
+  \foreach \y in {-0.5,1,2,3,4} {\draw (0.006,\y) -- (-0.006,\y); \node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \node[below,font=\scriptsize] at (1,0) {$1$};
+  \input{figures/jordan}
+  \node[font=\scriptsize,bookaccent,anchor=west] at (1.01,1) {$F$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (1.01,4.05) {$V$};
+  \node[font=\scriptsize,bookexample,anchor=west] at (1.01,3.05) {$V-F$};
+\end{tikzpicture}
+\caption{The Jordan decomposition $F=V-(V-F)$ of
+\cref{differentiation:thm:jordan} for $F(x)=\sin(2\pi x)+x$ on $[0,1]$.
+The variation $V(x)=V_0^x(F)$ grows with slope $|F'|$: like $F$ where $F$
+increases, and against it where $F$ decreases, so $V-F$ is constant on
+the first kind of interval and increases on the second. Here
+$V(1)=\int_0^1|1+2\pi\cos2\pi t|\,dt\approx4.051$, computed with
+partition sums in \texttt{tools/review\_figures.py}.}
+\label{differentiation:fig:jordan}
+\end{figure}
 
 % =====================================================================
 \section{Absolute continuity and the fundamental theorem}
