@@ -1979,49 +1979,83 @@ Let $E,F\subset\R^d$ be Jordan measurable.
 \end{proposition}
 
 \begin{proof}
-Let $\eps>0$, and by \cref{why-measure:prop:squeeze} choose elementary sets
-$A\subset E\subset B$ and $A'\subset F\subset B'$ with
-$\mel(B\setminus A)\le\eps/2$ and $\mel(B'\setminus A')\le\eps/2$.
+Recall that for a Jordan measurable set the inner measure, the outer
+measure and the Jordan measure are the same number. The properties of
+$\mel$ used below are those of \cref{why-measure:prop:elementary}. We
+prove (iii) and (iv) before (ii), which uses (iv).
 
-(i) In each of the three cases we exhibit elementary sets (by
-\cref{why-measure:lem:boolean}) squeezing the new set, whose difference is
-contained in $(B\setminus A)\cup(B'\setminus A')$; by monotonicity and
-subadditivity of $\mel$ that difference then has elementary measure at most
-$\eps$, and \cref{why-measure:prop:squeeze} applies.
+(i) The three sets are bounded, as $E$ and $F$ are. Let $\eps>0$. By
+\cref{why-measure:prop:squeeze} there are elementary sets
+\[
+  A\subset E\subset B,\qquad A'\subset F\subset B',\qquad
+  \mel(B\setminus A)\le\tfrac\eps2,\quad\mel(B'\setminus A')\le\tfrac\eps2 .
+\]
+For each of the three sets $G=E\cup F$, $E\cap F$, $E\setminus F$ we give
+elementary sets $A_G\subset G\subset B_G$ (elementary by
+\cref{why-measure:lem:boolean}) with
+\[
+  B_G\setminus A_G\subset(B\setminus A)\cup(B'\setminus A').
+\]
+Then, $B_G\setminus A_G$ being elementary, monotonicity and subadditivity
+of $\mel$ give $\mel(B_G\setminus A_G)\le\mel(B\setminus A)+
+\mel(B'\setminus A')\le\eps$, and $G$ is Jordan measurable by
+\cref{why-measure:prop:squeeze}, as $\eps$ is arbitrary.
 \begin{itemize}
-  \item $A\cup A'\subset E\cup F\subset B\cup B'$, and a point of
-        $B\cup B'$ outside $A\cup A'$ is in $B\setminus A$ or in
+  \item $G=E\cup F$: take $A_G=A\cup A'$ and $B_G=B\cup B'$. A point of
+        $B\cup B'$ that is not in $A\cup A'$ is in $B$ and not in $A$, or
+        in $B'$ and not in $A'$: it is in $B\setminus A$ or in
         $B'\setminus A'$.
-  \item $A\cap A'\subset E\cap F\subset B\cap B'$, and a point of
-        $B\cap B'$ outside $A\cap A'$ is outside $A$ (so in
-        $B\setminus A$) or outside $A'$ (so in $B'\setminus A'$).
-  \item $A\setminus B'\subset E\setminus F\subset B\setminus A'$. A point
-        $y$ of $B\setminus A'$ that is not in $A\setminus B'$ is either
-        outside $A$, so $y\in B\setminus A$, or in $B'$, so
-        $y\in B'\setminus A'$ since $y\notin A'$.
+  \item $G=E\cap F$: take $A_G=A\cap A'$ and $B_G=B\cap B'$. A point of
+        $B\cap B'$ that is not in $A\cap A'$ is not in $A$, so in
+        $B\setminus A$, or not in $A'$, so in $B'\setminus A'$.
+  \item $G=E\setminus F$: take $A_G=A\setminus B'$ and
+        $B_G=B\setminus A'$. These squeeze $G$: a point of $A\setminus B'$
+        is in $E$ and not in $F$, and a point of $E\setminus F$ is in $B$
+        and not in $A'$. A point $y$ of $B\setminus A'$ that is not in
+        $A\setminus B'$ is either not in $A$, so $y\in B\setminus A$, or in
+        $B'$, and then $y\in B'\setminus A'$ since $y\notin A'$.
 \end{itemize}
-(ii) If $A_0\subset E$ and $A_0'\subset F$ are elementary, they are
-disjoint, so $\mel(A_0)+\mel(A_0')=\mel(A_0\cup A_0')\le\Jin(E\cup F)$;
-taking suprema, $\Jm(E)+\Jm(F)\le\Jm(E\cup F)$. If $B_0\supset E$ and
-$B_0'\supset F$ are elementary, then
-$\Jm(E\cup F)\le\mel(B_0\cup B_0')\le\mel(B_0)+\mel(B_0')$; taking infima,
-$\Jm(E\cup F)\le\Jm(E)+\Jm(F)$.
-(iii) Every elementary subset of $E$ is an elementary subset of $F$, so
-$\Jm(E)=\Jin(E)\le\Jin(F)=\Jm(F)$.
-(iv) This is the second half of (ii), which did not use disjointness: if
-$B_0\supset E$ and $B_0'\supset F$ are elementary, then $B_0\cup
-B_0'\supset E\cup F$ is elementary, so
-$\Jm(E\cup F)=\Jout(E\cup F)\le\mel(B_0\cup B_0')\le\mel(B_0)+\mel(B_0')$
-by subadditivity of $\mel$; taking the infimum over $B_0$, then over
-$B_0'$, gives $\Jm(E\cup F)\le\Jm(E)+\Jm(F)$.
-(v) $A+x\subset E+x\subset B+x$, these sets are elementary by
-\cref{why-measure:lem:boolean}, and $(B+x)\setminus(A+x)=(B\setminus A)+x$
-has the same elementary measure as $B\setminus A$, at most $\eps/2$; so
-$E+x$ is Jordan measurable by \cref{why-measure:prop:squeeze}. For the
-value: if $A_0\subset E$ is elementary, then $A_0+x\subset E+x$ is
-elementary with $\mel(A_0+x)=\mel(A_0)$, so $\mel(A_0)\le\Jin(E+x)$ and,
-taking the supremum, $\Jin(E)\le\Jin(E+x)$. Applying this to $E+x$ and
-$-x$ gives the reverse inequality. Hence
+
+(iii) If $E\subset F$, every elementary subset of $E$ is an elementary
+subset of $F$, so the supremum defining $\Jin(E)$ is taken over fewer sets
+than that defining $\Jin(F)$: $\Jm(E)=\Jin(E)\le\Jin(F)=\Jm(F)$.
+
+(iv) By (i), $E\cup F$ is Jordan measurable, so
+$\Jm(E\cup F)=\Jout(E\cup F)$. Let $B_0\supset E$ and $B_0'\supset F$ be
+elementary. Then $B_0\cup B_0'$ is an elementary set containing $E\cup F$,
+so, by subadditivity of $\mel$,
+\[
+  \Jm(E\cup F)\le\mel(B_0\cup B_0')\le\mel(B_0)+\mel(B_0').
+\]
+Fix $B_0'$ and take the infimum over $B_0$: $\Jm(E\cup F)\le\Jout(E)+
+\mel(B_0')$. Then take the infimum over $B_0'$: $\Jm(E\cup F)\le
+\Jout(E)+\Jout(F)=\Jm(E)+\Jm(F)$.
+
+(ii) By (iv), $\Jm(E\cup F)\le\Jm(E)+\Jm(F)$; we prove the reverse
+inequality when $E\cap F=\varnothing$. By (i), $\Jm(E\cup F)=
+\Jin(E\cup F)$. Let $A_0\subset E$ and $A_0'\subset F$ be elementary. They
+are disjoint, because $E$ and $F$ are, and $A_0\cup A_0'$ is an elementary
+subset of $E\cup F$, so, by finite additivity of $\mel$,
+\[
+  \mel(A_0)+\mel(A_0')=\mel(A_0\cup A_0')\le\Jin(E\cup F)=\Jm(E\cup F).
+\]
+Fix $A_0'$ and take the supremum over $A_0$: $\Jin(E)+\mel(A_0')\le
+\Jm(E\cup F)$. Then take the supremum over $A_0'$:
+$\Jm(E)+\Jm(F)=\Jin(E)+\Jin(F)\le\Jm(E\cup F)$.
+
+(v) Translation by $x$ is a bijection of $\R^d$, so it preserves
+inclusions and differences: $(G+x)\setminus(H+x)=(G\setminus H)+x$. Take
+$A\subset E\subset B$ as in (i), with $\mel(B\setminus A)\le\eps$ this
+time. Then $A+x\subset E+x\subset B+x$, these sets are elementary
+(\cref{why-measure:lem:boolean}), and
+$\mel\bigl((B+x)\setminus(A+x)\bigr)=\mel\bigl((B\setminus A)+x\bigr)=
+\mel(B\setminus A)\le\eps$ by translation invariance of $\mel$; so $E+x$,
+which is bounded, is Jordan measurable by
+\cref{why-measure:prop:squeeze}. For the value: if $A_0\subset E$ is elementary, then $A_0+x$ is
+an elementary subset of $E+x$ with $\mel(A_0+x)=\mel(A_0)$, so
+$\mel(A_0)\le\Jin(E+x)$; taking the supremum over $A_0$,
+$\Jin(E)\le\Jin(E+x)$. The same argument applied to $E+x$ and to the
+translation by $-x$ gives $\Jin(E+x)\le\Jin(E)$. Hence
 $\Jm(E+x)=\Jin(E+x)=\Jin(E)=\Jm(E)$.
 \end{proof}
 
