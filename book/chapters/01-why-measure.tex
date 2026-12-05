@@ -1652,6 +1652,86 @@ For the last sentence: if $E=B_1\cup\dots\cup B_k$, then $E$ is the union of
 the cells contained in some $B_i$, and these are pairwise disjoint.
 \end{proof}
 
+A set can be cut into disjoint boxes in many ways, and the sum of their
+volumes should not depend on the way. Here is the idea of the proof on an
+example.
+
+\begin{example}[Two decompositions of a rectangle]
+\label{why-measure:ex:two-decompositions}
+Let $E=[0,3]\times[0,2]$, of area $6$, and cut it in two ways
+(\cref{why-measure:fig:two-decompositions}):
+\begin{align*}
+  &\text{vertically:}   & B_1&=[0,1)\times[0,2], & B_2&=[1,3]\times[0,2],
+    & \vol{B_1}+\vol{B_2}&=2+4,\\
+  &\text{horizontally:} & B'_1&=[0,3]\times[0,1), & B'_2&=[0,3]\times[1,2],
+    & \vol{B'_1}+\vol{B'_2}&=3+3.
+\end{align*}
+\emph{The common grid.} The grid of the four boxes $B_1,B_2,B'_1,B'_2$
+together has grid values $0,1,3$ in $x$ and $0,1,2$ in $y$. Its cells of
+positive area are the four open squares and rectangles
+\[
+  Q_1=(0,1)\times(0,1),\quad Q_2=(1,3)\times(0,1),\quad
+  Q_3=(0,1)\times(1,2),\quad Q_4=(1,3)\times(1,2),
+\]
+of areas $1,2,1,2$; all its other cells are segments or points, of area
+$0$.
+
+\emph{Each decomposition regroups the same cells.} By the common-grid
+lemma, each cell is contained in each of the four boxes or disjoint from
+it. As $B_1,B_2$ are disjoint and cover $E$, every cell inside $E$ lies in
+exactly one $B_i$; likewise it lies in exactly one $B'_j$. For instance, the segment $\{1\}\times(0,1)$ lies in $B_2$, not in
+$B_1$, because $1\notin[0,1)$. For the cells of positive area,
+$B_1\supset Q_1,Q_3$ and $B_2\supset Q_2,Q_4$, while $B'_1\supset Q_1,Q_2$
+and $B'_2\supset Q_3,Q_4$. So both sums are the sum of the areas of the
+same four cells, grouped differently:
+\[
+  \underbrace{(1+1)}_{B_1}+\underbrace{(2+2)}_{B_2}
+  =6=
+  \underbrace{(1+2)}_{B'_1}+\underbrace{(1+2)}_{B'_2}.
+\]
+\emph{Why the grid must be common.} The grid of $B_1,B_2$ alone has grid
+values $0,1,3$ in $x$ but only $0,2$ in $y$; its cell $(0,1)\times(0,2)$
+is neither contained in $B'_1$ nor disjoint from it, so the $B'_j$ are not
+unions of its cells and the sum $\vol{B'_1}+\vol{B'_2}$ cannot be read off
+it.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.75]
+  \begin{scope}
+    \filldraw[fill=bookaccent!20,draw=bookaccent,thick] (0,0) rectangle (1,2);
+    \filldraw[fill=bookexample!25,draw=bookexample,thick] (1,0) rectangle (3,2);
+    \node at (0.5,1) {$B_1$};
+    \node at (2,1) {$B_2$};
+    \node[below] at (1.5,-0.2) {vertical cut};
+  \end{scope}
+  \begin{scope}[xshift=4.5cm]
+    \filldraw[fill=bookaccent!20,draw=bookaccent,thick] (0,0) rectangle (3,1);
+    \filldraw[fill=bookexample!25,draw=bookexample,thick] (0,1) rectangle (3,2);
+    \node at (1.5,0.5) {$B'_1$};
+    \node at (1.5,1.5) {$B'_2$};
+    \node[below] at (1.5,-0.2) {horizontal cut};
+  \end{scope}
+  \begin{scope}[xshift=9cm]
+    \foreach \x/\y/\w/\l in {0/0/1/Q_1, 1/0/2/Q_2, 0/1/1/Q_3, 1/1/2/Q_4}
+      \filldraw[fill=bookdef!15,draw=bookdef] (\x,\y) rectangle ++(\w,1)
+        node[midway] {$\l$};
+    \foreach \x in {0,1,3}
+      \draw[black!40,dashed] (\x,-0.15) -- (\x,2.15);
+    \foreach \y in {0,1,2}
+      \draw[black!40,dashed] (-0.15,\y) -- (3.15,\y);
+    \node[below] at (1.5,-0.2) {common grid};
+  \end{scope}
+\end{tikzpicture}
+\caption{The rectangle $[0,3]\times[0,2]$ cut vertically into $B_1,B_2$
+and horizontally into $B'_1,B'_2$. The grid of all four boxes cuts it into
+the cells $Q_1,\dots,Q_4$ of positive area (and segments and points of area
+$0$); each $B_i$ and each $B'_j$ is a union of cells, so both sums of
+volumes equal $\vol{Q_1}+\dots+\vol{Q_4}=6$.}
+\label{why-measure:fig:two-decompositions}
+\end{figure}
+
 \begin{lemma}[The total volume does not depend on the decomposition]
 \label{why-measure:lem:well-defined}
 Let $E\in\Elem(\R^d)$, and suppose that $E=B_1\cup\dots\cup B_k$ and
