@@ -2047,19 +2047,37 @@ Fix $A_0'$ and take the supremum over $A_0$: $\Jin(E)+\mel(A_0')\le
 \Jm(E\cup F)$. Then take the supremum over $A_0'$:
 $\Jm(E)+\Jm(F)=\Jin(E)+\Jin(F)\le\Jm(E\cup F)$.
 
-(v) Translation by $x$ is a bijection of $\R^d$, so it preserves
-inclusions and differences: $(G+x)\setminus(H+x)=(G\setminus H)+x$. Take
-$A\subset E\subset B$ as in (i), with $\mel(B\setminus A)\le\eps$ this
-time. Then $A+x\subset E+x\subset B+x$, these sets are elementary
-(\cref{why-measure:lem:boolean}), and
-$\mel\bigl((B+x)\setminus(A+x)\bigr)=\mel\bigl((B\setminus A)+x\bigr)=
-\mel(B\setminus A)\le\eps$ by translation invariance of $\mel$; so $E+x$,
-which is bounded, is Jordan measurable by
-\cref{why-measure:prop:squeeze}. For the value: if $A_0\subset E$ is elementary, then $A_0+x$ is
-an elementary subset of $E+x$ with $\mel(A_0+x)=\mel(A_0)$, so
-$\mel(A_0)\le\Jin(E+x)$; taking the supremum over $A_0$,
-$\Jin(E)\le\Jin(E+x)$. The same argument applied to $E+x$ and to the
-translation by $-x$ gives $\Jin(E+x)\le\Jin(E)$. Hence
+(v) The idea: translating by $x$ matches the elementary subsets of $E$
+with those of $E+x$, one to one and without changing their measure, so
+the inner measures of $E$ and $E+x$ are suprema of the same numbers; the
+same holds for supersets and outer measures.
+
+\emph{Step 1: translation preserves inclusion.} The map $y\mapsto y+x$ is a
+bijection of $\R^d$, with inverse $y\mapsto y-x$. So for any sets $G,H$,
+$G\subset H$ if and only if $G+x\subset H+x$. Moreover, if $A$ is
+elementary, then $A+x$ is elementary (\cref{why-measure:lem:boolean}) and
+$\mel(A+x)=\mel(A)$ (translation invariance of $\mel$).
+
+\emph{Step 2: the elementary subsets of $E+x$ are the translates of those
+of $E$.} If $A\subset E$ is elementary, then $A+x$ is an elementary
+subset of $E+x$, by Step~1. Conversely, if $A'\subset E+x$ is elementary,
+then $A=A'-x$ is elementary, $A\subset E$ by Step~1 (translate by $-x$),
+and $A'=A+x$. In the same way, the elementary supersets of $E+x$ are the
+translates $B+x$ of the elementary supersets $B$ of $E$.
+
+\emph{Step 3: the inner and outer measures are unchanged.} By Steps~1
+and~2,
+\[
+  \{\mel(A'):A'\subset E+x\text{ elementary}\}
+  =\{\mel(A+x):A\subset E\text{ elementary}\}
+  =\{\mel(A):A\subset E\text{ elementary}\}.
+\]
+The two sides have the same supremum: $\Jin(E+x)=\Jin(E)$. The same
+reasoning with supersets and infima gives $\Jout(E+x)=\Jout(E)$.
+
+\emph{Step 4: conclusion.} $E+x$ is bounded, as $E$ is, and
+$\Jin(E+x)=\Jin(E)=\Jout(E)=\Jout(E+x)$, because $E$ is Jordan
+measurable. So $E+x$ is Jordan measurable, and
 $\Jm(E+x)=\Jin(E+x)=\Jin(E)=\Jm(E)$.
 \end{proof}
 
