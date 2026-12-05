@@ -512,6 +512,50 @@ def product_law():
     write("product-law", lines)
     print(f"product-law: (1-Phi({a}))^2 = {(1 - Phi(a)) ** 2:.4f}")
 
+# ---------------------------------------------------------------- Chapter 14
+@figure("jensen")
+def jensen():
+    """phi(x) = x^2, X = 0.2 with prob. 0.6 and 1.8 with prob. 0.4."""
+    phi = lambda x: x * x
+    (x1, p1), (x2, p2) = (0.2, 0.6), (1.8, 0.4)
+    m = p1 * x1 + p2 * x2
+    e = p1 * phi(x1) + p2 * phi(x2)
+    c = 2 * m                                  # slope of the supporting line at m
+    xs = [-0.3 + i / 100 for i in range(0, 241)]
+    write("jensen", [
+        "\\draw[bookaccent,thick] plot coordinates {" + coords([(x, phi(x)) for x in xs if phi(x) <= 4.4]) + "};",
+        f"\\draw[black!60] ({x1},{phi(x1):.4f}) -- ({x2},{phi(x2):.4f});",
+        f"\\draw[bookdef,thick] ({-0.3},{phi(m) + c * (-0.3 - m):.4f}) -- ({2.1},{phi(m) + c * (2.1 - m):.4f});",
+        f"\\draw[dashed,black!50] ({m:.4f},0) -- ({m:.4f},{e:.4f});",
+        f"\\fill ({x1},{phi(x1):.4f}) circle (1.5pt) ({x2},{phi(x2):.4f}) circle (1.5pt);",
+        f"\\fill[bookpitfall] ({m:.4f},{e:.4f}) circle (1.8pt);",
+        f"\\fill[bookaccent] ({m:.4f},{phi(m):.4f}) circle (1.8pt);",
+        f"\\node[below,font=\\scriptsize] at ({m:.4f},0) {{$\\E X={m:.2f}$}};",
+        f"\\node[left,font=\\scriptsize,bookpitfall] at ({m - 0.04:.4f},{e + 0.12:.4f}) {{$\\E\\varphi(X)={e:.2f}$}};",
+        f"\\node[right,font=\\scriptsize,bookaccent] at ({m + 0.05:.4f},{phi(m) - 0.2:.4f}) {{$\\varphi(\\E X)={phi(m):.2f}$}};"])
+    print(f"jensen: E X = {m:.4f}, E phi(X) = {e:.4f}, phi(E X) = {phi(m):.4f}, slope c = {c:.4f}")
+
+
+@figure("lognormal")
+def lognormal():
+    rng = random.Random(14)
+    N, w, top = 5000, 0.25, 5.0
+    ys = [math.exp(rng.gauss(0, 1)) for _ in range(N)]
+    lines = []
+    for k in range(int(top / w)):
+        a = k * w
+        h = sum(1 for y in ys if a <= y < a + w) / (N * w)
+        lines.append(f"\\fill[bookaccent!20] ({a:.2f},0) rectangle ({a + w:.2f},{h:.4f});")
+        lines.append(f"\\draw[bookaccent!50] ({a:.2f},0) rectangle ({a + w:.2f},{h:.4f});")
+    q = lambda y: math.exp(-math.log(y) ** 2 / 2) / (math.sqrt(2 * math.pi) * y)
+    pts = [(0.0, 0.0)] + [(i / 200, q(i / 200)) for i in range(1, 1001)]
+    lines.append("\\draw[bookpitfall,thick] plot coordinates {" + coords(pts) + "};")
+    write("lognormal", lines)
+    beyond = sum(1 for y in ys if y >= top) / N
+    print(f"lognormal: mode e^-1 = {math.exp(-1):.4f}, q(mode) = {q(math.exp(-1)):.4f}, median 1, "
+          f"mean e^(1/2) = {math.exp(0.5):.4f}; sample mean {sum(ys)/N:.4f}; P(Y>=5) = {1-Phi(math.log(5)):.4f}, "
+          f"sample {beyond:.4f}")
+
 
 def main():
     names = sys.argv[1:] or list(GEN)

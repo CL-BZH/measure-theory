@@ -229,6 +229,30 @@ $\E[\log X]\le\log\E[X]$, the inequality behind the evidence lower bound
 in variational inference (see the ML box below).
 \end{intuition}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3.2cm,y=1.2cm]
+  \draw[->] (-0.35,0) -- (2.2,0) node[right] {$x$};
+  \draw[->] (0,-0.9) -- (0,4.5);
+  \begin{scope}
+    \clip (-0.35,-0.9) rectangle (2.2,4.5);
+    \input{figures/jensen}
+  \end{scope}
+  \foreach \x in {0.2,1.8} \node[below,font=\scriptsize] at (\x,0) {$\x$};
+  \node[font=\scriptsize,bookaccent,anchor=west] at (2.0,4.0) {$\varphi(x)=x^2$};
+  \node[font=\scriptsize,bookdef,anchor=west] at (1.85,2.6) {supporting line};
+\end{tikzpicture}
+\caption{Jensen's inequality for $\varphi(x)=x^2$ and $X$ equal to $0.2$
+with probability $0.6$ and to $1.8$ with probability $0.4$. The point
+$(\E X,\E\varphi(X))=(0.84,1.32)$ (red) is the weighted average of the two
+points of the graph, so it lies on the chord between them, above the
+graph, where $\varphi(\E X)\approx0.71$ (blue). The proof uses the
+supporting line at $\E X$, of slope $c=1.68$ (green): $\varphi(X)$ lies
+above it, and so does its average. Data from
+\texttt{tools/review\_figures.py}.}
+\label{expectation:fig:jensen}
+\end{figure}
+
 % =====================================================================
 \section{Densities and transformations}
 \label{expectation:sec:densities}
@@ -314,6 +338,28 @@ $|(g^{-1})'(y)|=\lambda e^{-\lambda y}$; so $Y=g(U)$ has density
 $1\cdot\lambda e^{-\lambda y}$ on $(0,\infty)$: the exponential law with
 rate $\lambda$, in agreement with \cref{measurable-functions:ex:exponential}.
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2cm,y=4.5cm]
+  \input{figures/lognormal}
+  \draw[->] (0,0) -- (5.2,0) node[right] {$y$};
+  \draw[->] (0,0) -- (0,0.8);
+  \foreach \x in {1,2,3,4,5} \node[below,font=\scriptsize] at (\x,0) {$\x$};
+  \foreach \y in {0.2,0.4,0.6} {\draw (0.04,\y) -- (-0.04,\y); \node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \draw[dashed,black!50] (1.6487,0) -- (1.6487,0.5);
+  \node[font=\scriptsize,anchor=south] at (1.6487,0.5) {mean $e^{1/2}$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (2.2,0.33) {$q(y)=\frac{\gamma(\log y)}{y}$};
+\end{tikzpicture}
+\caption{The log-normal density of \cref{expectation:ex:lognormal} (red)
+and a histogram of $5000$ simulated values of $e^Z$, $Z$ standard normal
+(bins of width $0.25$, scaled to have area $1$). The density peaks at
+$e^{-1}\approx0.368$, the median is $e^0=1$, and the long right tail pulls
+the mean up to $e^{1/2}\approx1.649$ (sample mean $1.647$); a fraction
+$\Prob(Z>\log5)\approx0.054$ of the mass lies beyond $5$, outside the
+picture. Data from \texttt{tools/review\_figures.py}.}
+\label{expectation:fig:lognormal}
+\end{figure}
 
 The formula in $\R^n$ involves the Jacobian determinant,
 $q(y)=p(g^{-1}(y))\,|\det Dg^{-1}(y)|$; its proof is the general change of
