@@ -121,8 +121,10 @@ measurable.
 \end{lemma}
 
 \begin{proof}
-Let $f$ be increasing (for decreasing $f$, use $-f$), $a\in\R$ and
-$J=\{f>a\}$. If $x\in J$ and $y\in I$ with $y>x$, then $f(y)\ge f(x)>a$,
+Let $f$ be increasing, $a\in\R$ and
+$J=\{f>a\}$. (For decreasing $f$, the same argument with the roles of left
+and right exchanged shows that $J$ is $I\cap(-\infty,c)$ or
+$I\cap(-\infty,c]$ with $c=\sup J$.) If $x\in J$ and $y\in I$ with $y>x$, then $f(y)\ge f(x)>a$,
 so $y\in J$. If $J$ is not empty, let $c=\inf J\in[-\infty,\infty)$.
 Every $y\in I$ with $y>c$ lies to the right of some point of $J$ (by
 definition of the infimum), so $y\in J$; and no $y<c$ is in $J$. Hence
@@ -281,6 +283,43 @@ $[-\infty,\infty]$, the set $\{g<h\}=\bigcup_{q\in\Q}(\{g<q\}\cap\{q<h\})$
 is measurable, and $\{g=h\}$ is the complement of $\{g<h\}\cup\{h<g\}$.
 \end{proof}
 
+\Cref{measurable-functions:thm:algebra} is about real-valued functions.
+The integral of \cref{ch:integral} also needs a few operations on
+functions with infinite values.
+
+\begin{lemma}[Operations with infinite values]
+\label{measurable-functions:lem:extended-operations}
+Let $f,g\colon X\to[-\infty,\infty]$ be measurable, $E\in\mathcal A$
+and $c\in\R$.
+\begin{enumerate}[label=(\roman*)]
+  \item $\max(f,g)$, $\min(f,g)$, $-f$, $f^+=\max(f,0)$,
+        $f^-=\max(-f,0)$ and $|f|$ are measurable, and so are the sets
+        $\{f<g\}$, $\{f\le g\}$ and $\{f=g\}$.
+  \item If $f,g\ge0$, then $f+g$, $cf$ for $c\ge0$ (with $0\cdot\infty=0$)
+        and $f\ind_E$ are measurable.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $\{\max(f,g)>a\}=\{f>a\}\cup\{g>a\}$ and $\{-f>a\}=\{f<-a\}$;
+then $\min(f,g)=-\max(-f,-g)$, and $f^\pm$ are maxima with the constant
+$0$. The sets $\{f<g\}$ and $\{f=g\}$ were shown to be measurable in the
+proof of \cref{measurable-functions:thm:limits}, and $\{f\le g\}$ is the
+complement of $\{g<f\}$. Finally $|f|=\max(f^+,f^-)$, since one of the
+two is $0$ at each point.
+
+(ii) \emph{Sum.} The identity
+$\{f+g>a\}=\bigcup_{q\in\Q}(\{f>q\}\cap\{g>a-q\})$ of
+\cref{measurable-functions:thm:algebra} still holds. If $f(x)>q$ and
+$g(x)>a-q$, then $f(x)+g(x)>a$ (sums in $[0,\infty]$). Conversely, let
+$f(x)+g(x)>a$. If both values are finite, a rational $q$ with
+$f(x)>q>a-g(x)$ exists as before. If $f(x)=\infty$, take a rational
+$q>a-g(x)$ (possible since $g(x)\ge0$). If $g(x)=\infty$, take $q=-1<f(x)$.
+\emph{Multiple.} For $c>0$, $\{cf>a\}=\{f>a/c\}$; for $c=0$, $cf=0$.
+\emph{Restriction.} $\{f\ind_E>a\}=\{f>a\}\cap E$ if $a\ge0$, and $X$ if
+$a<0$.
+\end{proof}
+
 \begin{keyidea}[Measurability survives limits]
 Dirichlet's function is the pointwise limit of the integrable functions
 $\ind_{\{r_1,\dots,r_k\}}$, and the limit fell outside the Riemann theory
@@ -293,13 +332,29 @@ well.
 
 \paragraph{Almost everywhere.} In a measure space $(X,\mathcal A,\mu)$,
 functions $f$ and $g$ are \emph{equal almost everywhere}, $f=g$ a.e., if
-$\{f\neq g\}$ is contained in a null set. In a \emph{complete} measure
-space (such as $(\R^d,\mathcal L,m)$), if $f$ is measurable and $g=f$
-a.e., then $g$ is measurable: $\{g>a\}$ differs from $\{f>a\}$ by a subset
-of a null set, which is measurable. Consequently, in a complete space, if
-$f_n$ are measurable and $f_n(x)\to f(x)$ for almost every $x$, then $f$ is
-measurable (it equals $\limsup_nf_n$ a.e.). Without completeness this can
-fail (\cref{measurable-functions:exr:ae-limit}).
+$\{f\neq g\}$ is contained in a null set.
+
+\begin{lemma}[Almost everywhere in a complete space]
+\label{measurable-functions:lem:ae}
+Let $(X,\mathcal A,\mu)$ be complete (such as $(\R^d,\mathcal L,m)$).
+\begin{enumerate}[label=(\roman*)]
+  \item If $f$ is measurable and $g=f$ a.e., then $g$ is measurable.
+  \item If $f_n$ are measurable and $f_n(x)\to f(x)$ for almost every $x$,
+        then $f$ is measurable.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $N$ be a null set containing $\{f\neq g\}$. For $a\in\R$,
+$\{g>a\}=(\{f>a\}\setminus N)\cup(\{g>a\}\cap N)$. The first set is
+in $\mathcal A$, and the second is a subset of $N$, hence in $\mathcal A$
+by completeness.
+(ii) $f=\limsup_nf_n$ outside a null set, and $\limsup_nf_n$ is
+measurable (\cref{measurable-functions:thm:limits}); apply (i).
+\end{proof}
+
+Without completeness (ii) can fail
+(\cref{measurable-functions:exr:ae-limit}).
 
 % =====================================================================
 \section{Simple functions}
@@ -470,9 +525,9 @@ any statement about probabilities of their values.
 
 \begin{example}[An exponential random variable]
 \label{measurable-functions:ex:exponential}
-On $([0,1],\mathcal B,m)$, let $U(\omega)=\omega$ (uniform) and
-$X=-\ln(1-U)$, which is measurable as a continuous function of $U$ (with
-$X(1)=+\infty$ on a null set, or set $X(1)=0$). For $x\ge0$,
+On $([0,1),\mathcal B,m)$, let $U(\omega)=\omega$ (uniform) and
+$X=-\ln(1-U)$, which is real-valued and measurable as a continuous
+function of $U$. For $x\ge0$,
 \[
   F_X(x)=\Prob(-\ln(1-U)\le x)=\Prob(U\le1-e^{-x})=1-e^{-x},
 \]
@@ -614,7 +669,9 @@ infinitely many $[n,n+1]$; a set $E$ with $m(\R\setminus E)<\eps<1$ is such
 a set. So Egorov's theorem fails on spaces of infinite measure
 (\cref{measurable-functions:exr:egorov}). It also cannot give
 $\mu(X\setminus E)=0$: the functions $x^n$ on $[0,1)$ converge to $0$
-pointwise but not uniformly on any $[1-\delta,1)$.
+pointwise, but a set $E$ with $m([0,1)\setminus E)=0$ meets every
+$[1-\delta,1)$, which has positive measure, so $\sup_Ex^n=1$ for every
+$n$.
 \end{pitfall}
 
 \begin{figure}[ht]
