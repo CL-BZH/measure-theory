@@ -81,7 +81,7 @@ As $S-s\ge0$, $S=s$ almost everywhere (\cref{integral:prop:first}(iv)), so
 $f=s$ almost everywhere.
 
 \emph{Step 4: conclusion.} Lebesgue measure is complete, so $f$ is
-measurable (\cref{measurable-functions:sec:operations}); it is bounded on
+measurable (\cref{measurable-functions:lem:ae}); it is bounded on
 a set of finite measure, hence integrable, and
 $\int f\,dm=\int s\,dm=\lim_kL(f,P_k)=\int_a^bf$.
 \end{proof}
@@ -175,7 +175,7 @@ $\omega_f(x)>0\iff\omega_f(x)\ge\frac1k$ for some $k$.
   \node[below] at (0,-0.1) {$a$};
   \node[below] at (1,-0.1) {$b$};
   % open intervals covering D_eps
-  \foreach \c/\w in {0.18/0.05,0.47/0.035,0.52/0.03,0.81/0.06}
+  \foreach \c/\w in {0.18/0.05,0.495/0.085,0.81/0.06}
     \fill[bookpitfall!25] (\c-\w/2,-0.25) rectangle (\c+\w/2,0.25);
   \foreach \x in {0.17,0.19,0.465,0.475,0.525,0.79,0.80,0.82,0.83}
     \fill[bookpitfall] (\x,0) circle (0.9pt);
@@ -259,15 +259,19 @@ and $f$ is Riemann integrable by Riemann's criterion.
         null set: Riemann integrable.
   \item Dirichlet's function $\ind_\Q$ is discontinuous at every point of
         $[0,1]$: not Riemann integrable.
-  \item For a set $E\subset[a,b]$, $\ind_E$ is discontinuous exactly on the
-        boundary $\partial E$, except possibly at $a$ and $b$. So $\ind_E$ is Riemann integrable iff
-        $\partial E$ is null, which by \cref{measurable-sets:exr:boundary}
+  \item For a set $E\subset[a,b]$, $\ind_E$ is discontinuous exactly on
+        the boundary $\partial E$, except possibly at $a$ and $b$: near
+        a point of the interior of $E$ or of its complement $\ind_E$ is
+        constant, and every neighbourhood of a point of $\partial E$
+        contains points of $E$ and of its complement. So $\ind_E$ is
+        Riemann integrable iff $\partial E$ is null, which by \cref{measurable-sets:exr:boundary}
         and \cref{why-measure:exr:indicator} is again Jordan
         measurability.
   \item The indicator of the Cantor set is Riemann integrable (its
         boundary is $C$, null), with integral $0$; the indicator of the fat
         Cantor set $K$ of \cref{outer-measure:exr:fat-cantor} is not
-        (its boundary is $K$, of measure $\frac12$).
+        (its boundary is $K$, of measure $\frac12$; both facts are proved
+        in \cref{riemann-lebesgue:prop:holes} below).
 \end{enumerate}
 \end{example}
 
@@ -313,8 +317,9 @@ the sequence since $c\mapsto\int_a^cf$ is increasing.
 (\cref{why-measure:lem:abs}), so by (i) applied to $|f|$,
 $\int_{[a,b)}|f|\,dm=\int_a^b|f|<\infty$.
 Then $|f\ind_{[a,c_n]}|\le|f|$, and dominated convergence gives
-$\int_a^{c_n}f=\int_{[a,c_n]}f\,dm\to\int_{[a,b)}f\,dm$. This holds for
-every sequence $c_n\uparrow b$ with $c_n>a$, so
+$\int_a^{c_n}f=\int_{[a,c_n]}f\,dm\to\int_{[a,b)}f\,dm$ for every
+sequence $c_n\to b$ with $a<c_n<b$ (then $f\ind_{[a,c_n]}\to f\ind_{[a,b)}$
+pointwise). So
 $\lim_{c\to b^-}\int_a^cf$ exists and equals $\int_{[a,b)}f\,dm$: the
 improper integral of $f$ converges, and $\int_a^bf=\int_{[a,b)}f\,dm$.
 
@@ -387,17 +392,9 @@ Since $|\psi|\le\psi_n+\psi'_n\le|f|$, $\psi$ is integrable, so
 $|c_i|m(A_i)\le\int|\psi|<\infty$ and $m(A_i)<\infty$.
 
 \emph{Step 2: indicators of sets of finite measure.} Each $A_i$ is close
-to a finite union of intervals $B_i$: $m(A_i\symdiff B_i)<\eps/(3k|c_i|)$.
-This is Littlewood's first principle, which we prove here: take an open
-$V\supset A_i$ with $m(V\setminus A_i)$ small
-(\cref{measurable-sets:thm:equivalent}(i)), write $V$ as a countable union of almost
-disjoint closed intervals of total length $m(V)<\infty$
-(\cref{outer-measure:lem:open-dyadic}), and keep finitely many of them,
-whose union $B_i\subset V$ has $m(V\setminus B_i)$ small (the tail of a
-convergent series). Since $A_i$ and $B_i$ both lie in $V$,
-$A_i\symdiff B_i\subset(V\setminus A_i)\cup(V\setminus B_i)$, so
-$m(A_i\symdiff B_i)\le m(V\setminus A_i)+m(V\setminus B_i)$ is small too.
-Then
+to a finite union of intervals $B_i$: $m(A_i\symdiff B_i)<\eps/(3k|c_i|)$,
+by Littlewood's first principle (\cref{measurable-sets:lem:littlewood}; in
+dimension one, closed cubes are closed intervals). Then
 $\varphi=\sum_ic_i\ind_{B_i}$ is a step function, and
 $\int|\psi-\varphi|\le\sum_i|c_i|\,m(A_i\symdiff B_i)<\eps/3$. So
 $\int|f-\varphi|<\frac23\eps$.
@@ -474,10 +471,12 @@ $d_1(f,g)=\int|f-g|$. We can now prove it.
 
 \begin{proposition}[A Cauchy sequence with no Riemann integrable limit]
 \label{riemann-lebesgue:prop:holes}
-Let $K\subset[0,1]$ be the fat Cantor set of
-\cref{outer-measure:exr:fat-cantor}, $U=[0,1]\setminus K$, and $U_n$ the
-union of the open intervals removed in the first $n$ steps of its
-construction. Then:
+Let $K_0=[0,1]$ and, for $n\ge1$, let $K_n$ be obtained from $K_{n-1}$ by
+removing an open interval of length $4^{-n}$ from the middle of each of its
+$2^{n-1}$ intervals (this is possible, see the proof). Let
+$K=\bigcap_nK_n$, the fat Cantor set of \cref{outer-measure:exr:fat-cantor},
+$U=[0,1]\setminus K$, and $U_n=[0,1]\setminus K_n$, the union of the open
+intervals removed in the first $n$ steps. Then:
 \begin{enumerate}[label=(\roman*)]
   \item the step functions $\varphi_n=\ind_{U_n}$ form a Cauchy sequence
         for $d_1$, and $d_1(\varphi_n,\ind_U)\to0$;
@@ -487,22 +486,26 @@ construction. Then:
 \end{proposition}
 
 \begin{proof}
-(i) $U_n\uparrow U$, so
-$d_1(\varphi_n,\ind_U)=m(U\setminus U_n)\to0$ by continuity from below
-($m(U)\le1<\infty$). A sequence
+\emph{The construction.} By induction on $n$, $K_n$ is the union of $2^n$
+disjoint closed intervals of the same length $L_n=2^{-n-1}+2^{-2n-1}$. For
+$n=0$, $L_0=\frac12+\frac12=1$. If it holds for $n-1$, then
+$L_{n-1}=2^{-n}+2^{-2n+1}>4^{-n}$, so the open middle interval of length
+$4^{-n}$ can be removed from each interval of $K_{n-1}$, leaving two
+closed intervals of length
+$\frac12(L_{n-1}-4^{-n})=\frac12(2^{-n}+2^{-2n+1}-2^{-2n})
+=2^{-n-1}+2^{-2n-1}$. So $L_n\to0$, and $K$ is closed, as an intersection
+of finite unions of closed intervals, hence measurable.
+
+(i) $U_n\uparrow U$, so $m(U_n)\to m(U)$ by continuity from below, and
+$d_1(\varphi_n,\ind_U)=m(U\setminus U_n)=m(U)-m(U_n)\to0$, $m(U)\le1$
+being finite. A sequence
 converging for $d_1$ is Cauchy, by the triangle inequality.
 
 (ii) Suppose $h$ is Riemann integrable with $d_1(\varphi_n,h)\to0$. Then
 $\int|h-\ind_U|\le d_1(h,\varphi_n)+d_1(\varphi_n,\ind_U)\to0$, so
 $h=\ind_U$ almost everywhere. We show that $h$ is discontinuous at every
 point of $K$; since $m(K)>0$ (shown below), this contradicts Lebesgue's
-criterion. Recall that at step $k$ an open interval of length $4^{-k}$
-is removed from the middle of each of the $2^{k-1}$ intervals of
-$K_{k-1}$. By induction on $n$, the $2^n$ intervals of $K_n$ all have
-the same length $L_n$: if those of $K_{n-1}$ all have length $L_{n-1}$,
-those of $K_n$ all have length $(L_{n-1}-4^{-n})/2$; with $L_0=1$ this
-gives $L_n=2^{-n-1}+2^{-2n-1}$ (as one checks by induction), so
-$L_n\to0$.
+criterion.
 
 Let $x\in K$ and $\delta>0$. The point $x$ lies in one of the $2^n$
 closed intervals $J$ of $K_n$, and for $n$ large $J$ lies in
@@ -515,7 +518,8 @@ $\sum_{k=n+1}^N2^{k-1-n}4^{-k}$, and by continuity from above
   =L_n-2^{-2n-1}=2^{-n-1}>0 .
 \]
 In particular $m(K)\ge m(K\cap J)>0$. And $J$ contains the open
-interval removed from it at step $n+1$, so $m(U\cap J)>0$. Since $h=\ind_U$ a.e., $h$ takes the value $1$ at points
+interval removed from it at step $n+1$, so $m(U\cap J)>0$. Since
+$h=\ind_U$ a.e., $h$ takes the value $1$ at points
 of $U\cap J$ and the value $0$ at points of $K\cap J$, in every
 neighbourhood of $x$. So $\omega_h(x)\ge1$: $h$ is discontinuous at $x$.
 \end{proof}
