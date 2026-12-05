@@ -260,6 +260,43 @@ def fat_cantor():
     assert all(abs(L[n] - (2 ** (-n - 1) + 2 ** (-2 * n - 1))) < 1e-12 for n in range(6))
     print("fat-cantor: m(U) = 1/2, lengths L_n =", [round(x, 5) for x in L])
 
+# ---------------------------------------------------------------- Chapter 8
+def bimodal(x):
+    return 1.6 * math.exp(-(x - 1.1) ** 2 / 0.35) + 1.0 * math.exp(-(x - 3.0) ** 2 / 0.45)
+
+
+@figure("layer-cake")
+def layer_cake():
+    xs = [i / 200 for i in range(0, 841)]
+    pts = [(x, bimodal(x)) for x in xs]
+    t, x0 = 0.6, 0.8
+    lines = ["\\fill[bookaccent!15] (0,0) -- plot coordinates {" + coords(pts) + "} -- (4.2,0) -- cycle;",
+             "\\draw[bookaccent,thick] plot coordinates {" + coords(pts) + "};"]
+    # the set {f > t}: maximal runs of grid points with f > t, end points by bisection
+    def cross(a, b):
+        for _ in range(60):
+            c = (a + b) / 2
+            if (bimodal(a) > t) == (bimodal(c) > t):
+                a = c
+            else:
+                b = c
+        return (a + b) / 2
+    ends, inside = [], False
+    for a, b in zip(xs, xs[1:]):
+        if (bimodal(a) > t) != (bimodal(b) > t):
+            ends.append(cross(a, b))
+    runs = list(zip(ends[0::2], ends[1::2]))
+    for a, b in runs:
+        lines.append(f"\\draw[bookpitfall,line width=2.2pt] ({a:.4f},{t}) -- ({b:.4f},{t});")
+        lines.append(f"\\draw[bookpitfall,line width=2.2pt] ({a:.4f},0) -- ({b:.4f},0);")
+        lines.append(f"\\draw[bookpitfall,densely dotted] ({a:.4f},{t}) -- ({a:.4f},0) ({b:.4f},{t}) -- ({b:.4f},0);")
+    lines.append(f"\\draw[bookexample,line width=2.2pt] ({x0},0) -- ({x0},{bimodal(x0):.4f});")
+    write("layer-cake", lines)
+    total = sum(bimodal((i + 0.5) / 2000) for i in range(8400)) / 2000
+    print("layer-cake: {f > 0.6} =", [(round(a, 3), round(b, 3)) for a, b in runs],
+          "measure", round(sum(b - a for a, b in runs), 3), "; f(0.8) =", round(bimodal(x0), 3),
+          "; int_0^4.2 f =", round(total, 4))
+
 
 def main():
     names = sys.argv[1:] or list(GEN)

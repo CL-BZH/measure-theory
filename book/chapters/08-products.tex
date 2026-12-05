@@ -287,6 +287,41 @@ iterated sums in Chapter~4 of the companion book \emph{Real Analysis}.)
 \Cref{products:exr:classic} gives a continuous example on $(0,1]^2$.
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \foreach \m in {1,...,5} {
+    \node[font=\scriptsize] at (0.2,-\m) {$m=\m$};
+    \foreach \n in {1,...,5} {
+      \draw[black!25] (\n,-\m-0.5) rectangle (\n+1,-\m+0.5);
+      \pgfmathtruncatemacro{\d}{\n-\m}
+      \ifnum\d=0 \node[bookaccent] at (\n+0.5,-\m) {$1$};
+      \else\ifnum\d=1 \node[bookpitfall] at (\n+0.5,-\m) {$-1$};
+      \else \node[black!40] at (\n+0.5,-\m) {$0$};\fi\fi
+    }
+    \node at (6.9,-\m) {$0$};
+  }
+  \foreach \n in {1,...,5} \node[font=\scriptsize] at (\n+0.5,0.05) {$\n$};
+  \node[font=\scriptsize] at (0.2,0.05) {$n=$};
+  \node at (1.5,-6.6) {$1$};
+  \foreach \n in {2,...,5} \node at (\n+0.5,-6.6) {$0$};
+  \node at (6.9,-5.75) {$\vdots$};
+  \node at (3.5,-5.75) {$\vdots$};
+  \node[font=\scriptsize,align=center] at (6.9,0.05) {row\\[-2pt]sums};
+  \node[font=\scriptsize,anchor=east] at (0.9,-6.6) {column sums};
+  \node[font=\scriptsize,anchor=west] at (7.6,-3) {$\sum_m\sum_na_{m,n}=0$};
+  \node[font=\scriptsize,anchor=west] at (7.6,-6.6) {$\sum_n\sum_ma_{m,n}=1$};
+\end{tikzpicture}
+\caption{The array of \cref{products:ex:no-integrability}: $1$ on the
+diagonal, $-1$ just to its right. Every row sums to $0$; column~$1$ sums to
+$1$ and every other column to $0$. Each $\pm1$ is cancelled by its
+neighbour in the same row, but in its column it is cancelled by the entry
+of the previous row, and the $1$ in the corner has no partner: the
+cancellation is pushed off to infinity. With absolute values every entry
+counts, and $\sum|a_{m,n}|=\infty$.}
+\label{products:fig:fubini-array}
+\end{figure}
+
 \begin{example}[$\sigma$-finiteness cannot be dropped]
 \label{products:ex:no-sigma}
 Let $X=Y=[0,1]$, $\mu=m$ on $\mathcal B([0,1])$ and $\nu=\#$, counting
@@ -435,6 +470,32 @@ exactly Lebesgue's idea of slicing the range
 measures of the sets where $f$ exceeds $t$. In probability it reads
 $\E[X]=\int_0^\infty\Prob(X>t)\,dt$ for $X\ge0$.
 \end{intuition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.3cm,y=2.2cm]
+  \input{figures/layer-cake}
+  \draw[->] (0,0) -- (4.35,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.85) node[above] {$t$};
+  \draw[black!40,dashed] (0,0.6) -- (4.2,0.6);
+  \node[left,font=\scriptsize] at (0,0.6) {$t=0.6$};
+  \node[below,font=\scriptsize,bookexample] at (0.8,0) {$x$};
+  \node[font=\scriptsize,bookexample,anchor=east] at (0.78,1.0) {$[0,f(x))$};
+  \node[font=\scriptsize,bookpitfall,anchor=south] at (2.1,0.62) {$\{f>t\}\times\{t\}$};
+  \node[font=\scriptsize,bookpitfall,anchor=north] at (2.1,-0.06) {$\{f>t\}$};
+  \node[font=\scriptsize,bookaccent] at (1.9,1.35) {$G_f$};
+\end{tikzpicture}
+\caption{\Cref{products:thm:area} for
+$f(x)=1.6e^{-(x-1.1)^2/0.35}+e^{-(x-3)^2/0.45}$ on $[0,4.2]$. The region
+$G_f$ under the graph is measured by vertical sections (green: the section
+at $x$ is $[0,f(x))$, of length $f(x)$) or by horizontal ones (red: the
+section at height $t$ is $\{f>t\}$, here two intervals of total length
+$2.146$ for $t=0.6$). Integrating the first over $x$ gives $\int f\,dm$;
+integrating the second over $t$ gives $\int_0^\infty m(\{f>t\})\,dt$; both
+equal $(m\otimes m)(G_f)\approx2.853$. Data from
+\texttt{tools/review\_figures.py}.}
+\label{products:fig:layer-cake}
+\end{figure}
 
 \begin{example}[The Gaussian integral]
 \label{products:ex:gaussian}
