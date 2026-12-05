@@ -93,9 +93,10 @@ taking out what is known and independence,
   +(1-\rho^2)\E[W^2]=\rho^2Y^2+1-\rho^2 .
 \]
 Hence $\operatorname{Var}(X\mid\sigma(Y))=\E[X^2\mid Y]-(\E[X\mid Y])^2
-=\rho^2Y^2+1-\rho^2-\rho^2Y^2=1-\rho^2$. (Expanding
-$\E[(X-\E[X\mid Y])^2\mid Y]$ with the rules gives
-$\E[X^2\mid Y]-(\E[X\mid Y])^2$.) Knowing $Y$ reduces the variance of $X$
+=\rho^2Y^2+1-\rho^2-\rho^2Y^2=1-\rho^2$. Directly: $X-\E[X\mid Y]=
+X-\rho Y=\sqrt{1-\rho^2}\,W$, so $\E[(X-\E[X\mid Y])^2\mid Y]=
+(1-\rho^2)\E[W^2\mid Y]=(1-\rho^2)\E[W^2]=1-\rho^2$ ($W$ is independent
+of $Y$). Knowing $Y$ reduces the variance of $X$
 from $1$ to $1-\rho^2$, by the same amount whatever the value of $Y$.
 
 % ---------------------------------------------------------------------

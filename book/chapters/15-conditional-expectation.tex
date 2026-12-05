@@ -50,7 +50,10 @@ $\Prob(\cdot\mid A)$.
 
 Now let $A_1,A_2,\ldots$ be a finite or countable partition of $\Omega$
 into events of positive probability, and $\mathcal G$ the $\sigma$-algebra
-it generates: the unions of some of the $A_i$. If we learn which $A_i$
+it generates: the unions of some of the $A_i$. (These unions form a
+$\sigma$-algebra, since the partition is countable and the complement of
+$\bigcup_{i\in J}A_i$ is $\bigcup_{i\notin J}A_i$, and they lie in every
+$\sigma$-algebra containing the $A_i$.) If we learn which $A_i$
 occurred, our prediction of $X$ is
 \begin{equation}
 \label{conditional-expectation:eq:partition}
@@ -171,8 +174,13 @@ $\mathcal F$, and that is what produces a $\mathcal G$-measurable density.
 For square-integrable $X$ there is a second, geometric construction. Let
 $L^2(\mathcal G)$ be the set of elements of $L^2=L^2(\Omega,\mathcal F,
 \Prob)$ that have a $\mathcal G$-measurable representative. It is a
-subspace, complete by the Riesz--Fischer theorem applied to
-$(\Omega,\mathcal G,\Prob|_{\mathcal G})$, hence closed in $L^2$.
+subspace, and it is closed in $L^2$: integrals of $\mathcal G$-measurable
+functions are the same for $\Prob|_{\mathcal G}$ and $\Prob$ (as in the
+proof of \cref{conditional-expectation:thm:existence}), so $\|\cdot\|_2$ is
+the same for both, and a sequence of $L^2(\mathcal G)$ that converges in
+$L^2$ is Cauchy in $L^2(\Omega,\mathcal G,\Prob|_{\mathcal G})$; by the
+Riesz--Fischer theorem it converges there to a $\mathcal G$-measurable
+limit, which is then also its limit in $L^2$.
 
 \begin{theorem}[Conditional expectation as a projection]
 \label{conditional-expectation:thm:projection}
@@ -349,7 +357,9 @@ $\E[b_n\mid\mathcal G]=b_n$ (rule (iv)) give
 $\E[\varphi(X)\mid\mathcal G]\ge\E[\ell_n(X)\mid\mathcal G]=
 \ell_n(\E[X\mid\mathcal G])$ outside a null set $N_n$. Outside the null
 set $\bigcup_nN_n$, take the supremum over $n$. For the second statement
-apply this to $\varphi(x)=|x|^p$ and take expectations:
+apply this to $\varphi(x)=|x|^p$ (convex: $t\mapsto t^p$ is convex and
+increasing on $[0,\infty)$, having an increasing derivative, and $|\cdot|$
+is convex) and take expectations:
 $\E\bigl[|\E[X\mid\mathcal G]|^p\bigr]\le\E\bigl[\E[|X|^p\mid\mathcal G]
 \bigr]=\E[|X|^p]$, by positivity of $\E$ and rule (iii); take $p$-th
 roots.
@@ -374,7 +384,8 @@ $h'=h$ $\Prob_Y$-almost everywhere.
 \end{lemma}
 
 \begin{proof}
-If $Z=\ind_A$ with $A\in\sigma(Y)$, then $A=\{Y\in B\}$ for a Borel $B$,
+If $Z=\ind_A$ with $A\in\sigma(Y)$, then $A=\{Y\in B\}$ for a Borel $B$
+(\cref{probability-spaces:lem:vector}),
 and $h=\ind_B$ works. By linearity the lemma holds for simple $Z$. In
 general take simple $\sigma(Y)$-measurable $Z_n\to Z$ pointwise
 (\cref{measurable-functions:thm:approximation}, applied to $Z^\pm$), with
@@ -430,8 +441,9 @@ formula and Fubini
 \begin{example}[Correlated Gaussians]
 \label{conditional-expectation:ex:gaussian}
 Let $Y,W$ be independent standard normal, $\rho\in[-1,1]$, and
-$X=\rho Y+\sqrt{1-\rho^2}\,W$. Then $X$ is standard normal
-(\cref{expectation:ex:normal-sum}), $\operatorname{Cov}(X,Y)=\rho$, and
+$X=\rho Y+\sqrt{1-\rho^2}\,W$. Then $X$ is standard normal (by
+\cref{expectation:ex:normal-sum} if $\rho\ne0,\pm1$; the cases
+$\rho=0,\pm1$ are immediate), $\operatorname{Cov}(X,Y)=\rho$, and
 without any integral,
 \[
   \E[X\mid Y]=\rho Y+\sqrt{1-\rho^2}\,\E[W\mid Y]=\rho Y+\sqrt{1-\rho^2}
@@ -449,6 +461,8 @@ $Y$, with variance $1-\rho^2$ (\cref{conditional-expectation:exr:gaussian}).
   \foreach \s in {0,7.5} {
     \draw[->] (\s-3,0) -- (\s+3.2,0) node[right] {$y$};
     \draw[->] (\s,-3) -- (\s,5.7) node[above] {$x$};
+    \foreach \v in {-2,2} \draw (\s+\v,0.1) -- (\s+\v,-0.1) node[below,font=\scriptsize] {$\v$};
+    \foreach \v in {1,4} \draw (\s+0.1,\v) -- (\s-0.1,\v) node[left,font=\scriptsize] {$\v$};
   }
   \draw[bookdef,thick,dashed] (7.5-2.9,1) -- (7.5+2.9,1);
   \input{figures/regression}
@@ -473,8 +487,8 @@ Data from \texttt{tools/review\_figures.py}.}
 
 \begin{pitfall}[Conditioning on a null event]
 Since $\E[X\mid Y]$ is only defined up to null sets, $\E[X\mid Y=y]$ for
-a single $y$ is not well defined without further structure, such as the
-continuous conditional density above. Different ways of approaching a
+a single $y$ is not well defined without further structure, such as a
+joint density that is continuous in $y$. Different ways of approaching a
 null event can give different answers (the Borel--Kolmogorov paradox):
 conditioning a uniform point on the sphere to lie on a great circle gives
 a uniform distribution on it or not, depending on which family of
