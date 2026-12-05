@@ -42,7 +42,11 @@ You will learn:
 \label{differentiation:sec:maximal}
 % =====================================================================
 
-Throughout this section we work in $\R^d$ with Lebesgue measure $m$.
+Throughout this section we work in $\R^d$ with Lebesgue measure $m$. An
+integrable function is finite almost everywhere
+(\cref{integral:prop:first}(v)); in this chapter we replace it by $0$ on
+the null set where it is infinite, which changes no integral, so that
+integrable functions are real-valued.
 $B(x,r)=\{y:|y-x|<r\}$ is the open ball of centre $x$ and radius $r>0$,
 and $cB(x,r)=B(x,cr)$. By \cref{measurable-sets:lem:invariance},
 $m(B(x,r))=r^dm(B(0,1))$, and $0<m(B(0,1))<\infty$ because $B(0,1)$
@@ -142,9 +146,13 @@ balls $B'_1,\dots,B'_k$ among them with
   m(K)\le3^d\sum_jm(B'_j)<\frac{3^d}t\sum_j\int_{B'_j}|f|
   \le\frac{3^d}t\int|f| .
 \]
-The open set $U$ is the increasing union of the compact sets
+If $U\ne\R^d$, $U$ is the increasing union of the sets
 $K_n=\{x\in U:|x|\le n,\ \operatorname{dist}(x,\R^d\setminus U)\ge
-\frac1n\}$, so by continuity from below $m(U)=\lim_nm(K_n)$ satisfies the
+\frac1n\}$. They are bounded and closed, since
+$x\mapsto\operatorname{dist}(x,\R^d\setminus U)$ is continuous and
+positive only on $U$, hence compact; they increase with $n$; and every
+$x\in U$ has positive distance to the closed set $\R^d\setminus U$, so it
+is in $K_n$ for $n$ large. If $U=\R^d$, take $K_n=\{|x|\le n\}$. So by continuity from below $m(U)=\lim_nm(K_n)$ satisfies the
 same bound.
 \end{proof}
 
@@ -177,8 +185,10 @@ not integrable (\cref{differentiation:exr:maximal-indicator}).
 \end{tikzpicture}
 \caption{The maximal function of $f=\ind_{[0,1]}$ on $\R$ (red), computed
 as a supremum of averages over a grid of radii: $Mf=1$ on $(0,1)$,
-$Mf(x)=\frac1{2x}$ for $x\ge1$ and $\frac1{2(1-x)}$ for $x\le0$
-(\cref{differentiation:exr:maximal-indicator}). The set $\{Mf>t\}$ for
+$Mf(x)=\frac1{2x}$ for $x\ge1$
+(\cref{differentiation:exr:maximal-indicator}) and, by the symmetry
+$x\mapsto1-x$, $\frac1{2(1-x)}$ for $x\le0$; on $(0,1)$ small balls lie
+inside $[0,1]$, so $Mf=1$. The set $\{Mf>t\}$ for
 $t=0.2$ is $(-1.5,2.5)$ (shaded), of measure $4$, within the bound
 $\frac3t\int f=15$ of \cref{differentiation:thm:maximal}. The tails
 $\frac1{2|x|}$ make $\int Mf=\infty$. Data from
@@ -372,7 +382,7 @@ $\mout\bigl(E\setminus\bigcup_{k=1}^{N}I_k\bigr)<\eps$.
 \end{lemma}
 
 \begin{proof}
-\emph{Step 1: a bounded open set.} Choose an open $U\supset E$ with
+\emph{Step 1: an open set of finite measure.} Choose an open $U\supset E$ with
 $m(U)<\infty$ (outer regularity) and keep
 only the intervals of $\mathcal V$ contained in $U$; they still form a
 Vitali cover of $E$, since $U$ is open.
@@ -509,8 +519,11 @@ $V_a^b(F)<\infty$.
 The total variation is the length of the projection onto the vertical axis
 of the path traced by the graph, counted with multiplicity: how far a
 point moving up and down along the graph travels vertically. Monotone
-functions are of bounded variation, with $V_a^b(F)=|F(b)-F(a)|$; so are
-Lipschitz functions, with $V_a^b(F)\le L(b-a)$.
+functions are of bounded variation, with $V_a^b(F)=|F(b)-F(a)|$: for
+increasing $F$ every partition sum telescopes to $F(b)-F(a)$ (and likewise
+for decreasing $F$). So are $L$-Lipschitz functions, with
+$V_a^b(F)\le L(b-a)$: every partition sum is at most
+$L\sum_k(x_k-x_{k-1})=L(b-a)$.
 
 \begin{theorem}[Jordan decomposition]
 \label{differentiation:thm:jordan}
@@ -554,11 +567,15 @@ from \cref{differentiation:thm:monotone}.
 \end{tikzpicture}
 \caption{The Jordan decomposition $F=V-(V-F)$ of
 \cref{differentiation:thm:jordan} for $F(x)=\sin(2\pi x)+x$ on $[0,1]$.
-The variation $V(x)=V_0^x(F)$ grows with slope $|F'|$: like $F$ where $F$
-increases, and against it where $F$ decreases, so $V-F$ is constant on
-the first kind of interval and increases on the second. Here
-$V(1)=\int_0^1|1+2\pi\cos2\pi t|\,dt\approx4.051$, computed with
-partition sums in \texttt{tools/review\_figures.py}.}
+On each of the three intervals where $F$ is monotone, the variation
+$V(x)=V_0^x(F)$ increases by $|\Delta F|$: on such an interval $[x,y]$,
+$V(y)\ge V(x)+|F(y)-F(x)|$ by the proof of
+\cref{differentiation:thm:jordan}; conversely, adding the point $x$ to a
+partition of $[0,y]$ splits it into a partition of $[0,x]$, of sum at most
+$V(x)$, and one of $[x,y]$, of sum $|F(y)-F(x)|$ by monotonicity. So $V$ grows like $F$ where $F$ increases, and
+against it where $F$ decreases, so $V-F$ is constant on the first kind of
+interval and increases on the second. Here $V(1)\approx4.051$, computed
+with partition sums in \texttt{tools/review\_figures.py}.}
 \label{differentiation:fig:jordan}
 \end{figure}
 
@@ -580,9 +597,11 @@ intervals $(x_k,y_k)\subset[a,b]$,
 
 With a single interval this is uniform continuity. Lipschitz functions are
 absolutely continuous (take $\delta=\eps/L$). The Cantor function is
-uniformly continuous but not absolutely continuous
-(\cref{differentiation:exr:cantor-ac}): it climbs by $1$ over unions of
-intervals of arbitrarily small total length.
+uniformly continuous but not absolutely continuous: it climbs by $1$ over
+unions of intervals of arbitrarily small total length
+(\cref{differentiation:exr:cantor-ac}); alternatively, $\int_0^1F'=0\ne
+F(1)-F(0)$ (\cref{differentiation:ex:cantor}), which is impossible for an
+absolutely continuous $F$ by \cref{differentiation:thm:ftc} below.
 
 \begin{proposition}[Properties]
 \label{differentiation:prop:ac}
@@ -610,7 +629,7 @@ does not decrease its sum).
 (iii) The single function $f$ is uniformly integrable, hence uniformly
 absolutely continuous (\cref{convergence:prop:ui}(i),(ii)): there is
 $\delta$ with
-$\int_E|f|<\eps$ when $m(E)<\delta$. For disjoint intervals $(x_k,y_k)$
+$\int_E|f|\le\frac\eps2<\eps$ when $m(E)<\delta$. For disjoint intervals $(x_k,y_k)$
 of total length less than $\delta$, with $E$ their union,
 $\sum_k|F(y_k)-F(x_k)|\le\sum_k\int_{x_k}^{y_k}|f|=\int_E|f|<\eps$.
 \end{proof}
