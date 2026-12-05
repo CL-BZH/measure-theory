@@ -1534,13 +1534,13 @@ boxes.
 intervals $B_1,\dots,B_k$ (each counted once). Take as cells the $p$
 singletons $\{c_q\}$ and the $p-1$ open intervals $(c_q,c_{q+1})$. They are
 non-empty and pairwise disjoint. A non-empty interval $B_i$ has end points
-$c_s\le c_t$, and it is the union of the open cells between $c_s$ and
-$c_t$, of the singletons $\{c_q\}$ with $s<q<t$, and of those of
-$\{c_s\},\{c_t\}$ that it contains; for example
+$c_s\le c_t$, and it is the union of the open-interval cells
+$(c_q,c_{q+1})$ with $s\le q<t$, of the singletons $\{c_q\}$ with
+$s<q<t$, and of those of $\{c_s\},\{c_t\}$ that it contains; for example
 $[c_s,c_t)=\{c_s\}\cup(c_s,c_{s+1})\cup\{c_{s+1}\}\cup\dots
 \cup(c_{t-1},c_t)$. Every other cell is disjoint from $B_i$. An empty $B_i$
-is the empty union of cells. The lengths of the open cells inside $B_i$ add
-up to $(c_{s+1}-c_s)+\dots+(c_t-c_{t-1})=c_t-c_s=\vol{B_i}$, and the
+is the empty union of cells. The lengths of the open-interval cells inside
+$B_i$ add up to $(c_{s+1}-c_s)+\dots+(c_t-c_{t-1})=c_t-c_s=\vol{B_i}$, and the
 singletons have length $0$; this is \eqref{why-measure:eq:grid-volume}.
 
 \emph{Dimension $d$.} Write $B_i=I_{i,1}\times\dots\times I_{i,d}$. For each
