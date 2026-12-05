@@ -283,7 +283,9 @@ $\{s:h(s)\in A\}$ is $[h^{-1}(\alpha),h^{-1}(\beta)]$, and by the
 fundamental theorem of calculus for the continuous function $h'$,
 $\nu_2(A)=h(h^{-1}(\beta))-h(h^{-1}(\alpha))=\beta-\alpha=\nu_1(A)$.
 These intervals, with $\varnothing$, form a $\pi$-system generating the
-Borel sets of $I$, and $I$ is an increasing union of such intervals, of
+Borel sets of $I$ (an open interval $(a,b)\subset I$ is the countable
+union of the $[a+\frac1k,b-\frac1k]$, and open subsets of $I$ are
+countable unions of open intervals), and $I$ is an increasing union of such intervals, of
 finite measure for both. By \cref{measure-spaces:thm:uniqueness},
 $\nu_1=\nu_2$. The formula then holds for simple $f$ by linearity, and
 for all $f\ge0$ by monotone convergence.
@@ -362,8 +364,10 @@ picture. Data from \texttt{tools/review\_figures.py}.}
 \end{figure}
 
 The formula in $\R^n$ involves the Jacobian determinant,
-$q(y)=p(g^{-1}(y))\,|\det Dg^{-1}(y)|$; its proof is the general change of
-variables theorem of multivariable calculus, which we do not prove here.
+$q(y)=p(g^{-1}(y))\,|\det Dg^{-1}(y)|$ for a $C^1$ diffeomorphism $g$
+between open subsets of $\R^n$ with $\Prob(X\in U)=1$ for its domain $U$;
+its proof is the general change of variables theorem of multivariable
+calculus, which we do not prove here.
 
 % =====================================================================
 \section{Joint laws, independence and sums}
@@ -410,10 +414,16 @@ By \cref{probability-spaces:cor:rv}, $\Prob_{(X,Y)}=\Prob_X\otimes\Prob_Y$.
 
 (i) By the transfer formula and Tonelli,
 $\E[|XY|]=\int\!\!\int|x||y|\,d\Prob_X\,d\Prob_Y=\E|X|\,\E|Y|<\infty$,
-and then Fubini gives $\E[XY]=\E[X]\E[Y]$ in the same way. Applied to the
-independent centred variables $X-\E X$ and $Y-\E Y$ (functions of $X$ and
-of $Y$), this gives $\operatorname{Cov}(X,Y)=0$, and expanding the square
-gives the variance of the sum.
+and then Fubini gives
+$\E[XY]=\int\!\!\int xy\,d\Prob_X\,d\Prob_Y=\E[X]\E[Y]$. The centred
+variables $X-\E X$ and $Y-\E Y$ are functions of $X$ and of $Y$, hence
+independent (\cref{probability-spaces:prop:grouping}), so
+$\operatorname{Cov}(X,Y)=\E[(X-\E X)(Y-\E Y)]=0$, and
+\[
+  \operatorname{Var}(X+Y)=\E\bigl[\bigl((X-\E X)+(Y-\E Y)\bigr)^2\bigr]
+  =\operatorname{Var}(X)+2\operatorname{Cov}(X,Y)+\operatorname{Var}(Y)
+  =\operatorname{Var}(X)+\operatorname{Var}(Y).
+\]
 
 (ii) By the transfer formula and Tonelli,
 $\Prob(X+Y\in B)=\int\!\!\int\ind_B(x+y)\,d\Prob_X(x)\,d\Prob_Y(y)
@@ -467,8 +477,10 @@ same mean and variance.
 Uncorrelated variables need not be independent
 (\cref{expectation:exr:uncorrelated}); for independence, the product rule
 must hold for all bounded functions: $X,Y$ are independent if and only if
-$\E[f(X)g(Y)]=\E[f(X)]\E[g(Y)]$ for all bounded Borel $f,g$ (take
-indicators for the converse).
+$\E[f(X)g(Y)]=\E[f(X)]\E[g(Y)]$ for all bounded Borel $f,g$ ($f(X)$ and
+$g(Y)$ are independent by \cref{probability-spaces:prop:grouping} and
+bounded, hence integrable, so \cref{expectation:thm:independent}(i)
+applies; take indicators for the converse).
 
 % =====================================================================
 \section{Characteristic functions}
@@ -485,12 +497,14 @@ $|\int f|=e^{-i\theta}\int f=\int\operatorname{Re}(e^{-i\theta}f)
 \begin{definition}[Characteristic function]
 \label{expectation:def:cf}
 The \emph{characteristic function} of a random variable $X$ is
-$\varphi_X(t)=\E[e^{itX}]=\int e^{itx}\,d\Prob_X(x)$, for $t\in\R$. The
-expectation exists because the real and imaginary parts
-$\cos(tX)$ and $\sin(tX)$ are measurable and bounded by $1$; the second
-expression is the transfer formula (\cref{expectation:prop:transfer})
-applied to the bounded Borel functions $\cos(tx)$ and $\sin(tx)$.
+$\varphi_X(t)=\E[e^{itX}]$, for $t\in\R$.
 \end{definition}
+
+The expectation exists because the real and imaginary parts $\cos(tX)$
+and $\sin(tX)$ are measurable and bounded by $1$, and
+$\varphi_X(t)=\int e^{itx}\,d\Prob_X(x)$ by the transfer formula
+(\cref{expectation:prop:transfer}) applied to the bounded Borel functions
+$\cos(tx)$ and $\sin(tx)$.
 
 So $\varphi_X$ depends only on the law of $X$: it is the Fourier transform
 of $\Prob_X$.
@@ -540,9 +554,14 @@ integrand is continuous in $t$ and bounded by $|X|^k$.
 \begin{itemize}
   \item A fair sign $\pm1$: $\varphi(t)=\frac12(e^{it}+e^{-it})=\cos t$.
   \item Uniform on $[-1,1]$: $\varphi(t)=\frac12\int_{-1}^{1}\cos(tx)\,dx
-        =\frac{\sin t}t$ ($t\ne0$).
+        =\frac{\sin t}t$ ($t\ne0$); the sine part vanishes, being the
+        integral of an odd function.
   \item Exponential with rate $1$: $\varphi(t)=\int_0^\infty e^{(it-1)x}
-        \,dx=\frac1{1-it}$ (integrate on $[0,R]$ and let $R\to\infty$).
+        \,dx=\frac1{1-it}$: on $[0,R]$, $\frac{e^{(it-1)x}}{it-1}$ is an
+        antiderivative of $e^{(it-1)x}$ (checked on real and imaginary
+        parts), so the integral is $\frac{e^{(it-1)R}-1}{it-1}$, and
+        $|e^{(it-1)R}|=e^{-R}\to0$ (dominated convergence for
+        $R\to\infty$).
 \end{itemize}
 \end{example}
 
@@ -580,13 +599,21 @@ If $\varphi_X=\varphi_Y$, then $X$ and $Y$ have the same law.
 \end{theorem}
 
 \begin{proof}
-\emph{Smoothing.} Enlarging the probability space if necessary (replace
-$\Omega$ by $\Omega\times\R$ with $\Prob\otimes\mathcal N(0,1)$), let $Z$ be
-standard normal and independent of $X$. For $\sigma>0$, by
-\cref{expectation:thm:independent}(iii), $X+\sigma Z$ has the density
+\emph{Smoothing.} Enlarging the probability space if necessary, let $Z$
+be standard normal and independent of $X$: on $\Omega\times\R$ with
+$\Prob\otimes\mathcal N(0,1)$, the variables $(\omega,z)\mapsto X(\omega)$
+(same law as $X$) and $(\omega,z)\mapsto z$ have the product of their laws
+as joint law (check on rectangles), so they are independent by
+\cref{probability-spaces:cor:rv}. For $\sigma>0$, $\sigma Z$ has the
+density $\frac1\sigma\gamma(\frac\cdot\sigma)$
+(\cref{expectation:ex:normal} with $\mu=0$), so by
+\cref{expectation:thm:independent}(iii), with the roles of the two
+variables exchanged, $X+\sigma Z$ has the density
 $p_\sigma(z)=\E\bigl[\frac1\sigma\gamma\bigl(\frac{z-X}\sigma\bigr)\bigr]$.
 By \cref{expectation:prop:gaussian-cf}, written as an integral and
-substituting $s=\sigma t$ (dilation, as in \cref{products:ex:gaussian}),
+substituting $s=\sigma t$ (dilation, as in \cref{products:ex:gaussian},
+applied on each half-line to the positive and negative parts of the real
+and imaginary parts),
 \[
   \frac1\sigma\gamma\Bigl(\frac u\sigma\Bigr)
   =\frac1{2\pi\sigma}\int e^{-isu/\sigma}e^{-s^2/2}\,ds
