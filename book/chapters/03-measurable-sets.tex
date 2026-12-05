@@ -412,6 +412,24 @@ $U\setminus E$. Hence, by subadditivity,
 $m(E\symdiff A)\le m(U\setminus E)+\sum_{k>N}\vol{Q_k}\le2\eps$.
 \end{proof}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.6]
+  \input{figures/littlewood}
+  \draw[thick,bookpitfall] (0,0) circle (1);
+  \node[bookpitfall,font=\small] at (0.95,0.95) {$E$};
+  \node[bookaccent,font=\small] at (0,0) {$A$};
+\end{tikzpicture}
+\caption{Littlewood's first principle (\cref{measurable-sets:lem:littlewood})
+for the unit disc $E$ (red circle), with $m(E)=\pi\approx3.1416$. The
+elementary set $A$ (shaded) is the union of the $52$ squares of side
+$\frac14$ of the grid whose centres lie in $E$, so $m(A)=3.25$. The symmetric
+difference consists of the bits of squares outside the circle and the bits of
+the disc outside the squares; its measure is about $0.27$. Smaller squares
+make it as small as we like.}
+\label{measurable-sets:fig:littlewood}
+\end{figure}
+
 \begin{keyidea}[The problem of measure, solved on $\mathcal L$]
 On the $\sigma$-algebra $\mathcal L(\R^d)$, Lebesgue measure has the three
 properties \ref{why-measure:M1}--\ref{why-measure:M3} asked for in

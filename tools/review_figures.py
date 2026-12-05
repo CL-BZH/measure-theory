@@ -64,6 +64,38 @@ def eps_trick():
     print("eps-trick: total length of the first", n, "intervals", round(total, 6))
 
 
+# ---------------------------------------------------------------- Chapter 3
+@figure("littlewood")
+def littlewood():
+    """Unit disc E and A = union of the squares of side 1/4 of the grid whose
+    centres lie in E; area of the symmetric difference on a fine grid."""
+    h = 0.25
+    sq = []
+    for i in range(-4, 4):
+        for j in range(-4, 4):
+            cx, cy = (i + 0.5) * h, (j + 0.5) * h
+            if cx * cx + cy * cy < 1:
+                sq.append((i * h, j * h))
+    lines = [f"\\fill[bookaccent!25] ({x:.2f},{y:.2f}) rectangle ({x+h:.2f},{y+h:.2f});" for x, y in sq]
+    lines += [f"\\draw[bookaccent!70,thin] ({x:.2f},{y:.2f}) rectangle ({x+h:.2f},{y+h:.2f});" for x, y in sq]
+    write("littlewood", lines)
+    n = 2000
+    inA = lambda x, y: any(a <= x < a + h and b <= y < b + h for a, b in sq)
+    cell = 2.0 / n
+    diff = 0
+    sqset = set((round(a / h), round(b / h)) for a, b in sq)
+    for i in range(n):
+        x = -1 + (i + 0.5) * cell
+        for j in range(n):
+            y = -1 + (j + 0.5) * cell
+            e = x * x + y * y < 1
+            a = (math.floor(x / h), math.floor(y / h)) in sqset
+            diff += e != a
+    # A lies inside [-1,1]^2, so the grid covers both sets
+    print("littlewood: squares", len(sq), "m(A) =", len(sq) * h * h,
+          "m(E) =", round(math.pi, 4), "m(E sym diff A) ~", round(diff * cell * cell, 3))
+
+
 def main():
     names = sys.argv[1:] or list(GEN)
     for name in names:
