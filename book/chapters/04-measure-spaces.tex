@@ -225,6 +225,28 @@ $\mu(E_1)-\mu(E)=\mu(E_1\setminus E)=\lim_n\mu(E_1\setminus E_n)
 =\mu(E_1)-\lim_n\mu(E_n)$, and $\mu(E_1)$ can be subtracted.
 \end{proof}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \foreach \r/\c in {2.0/12,1.55/24,1.1/38,0.65/55} {\fill[bookaccent!\c] (0,0) circle (\r);}
+  \foreach \r in {2.0,1.55,1.1,0.65} {\draw[bookaccent] (0,0) circle (\r);}
+  \node[font=\small] at (0,0) {$D_1=E_1$};
+  \node[font=\small] at (0,0.88) {$D_2$};
+  \node[font=\small] at (0,1.33) {$D_3$};
+  \node[font=\small] at (0,1.78) {$D_4$};
+  \draw[bookaccent,dashed] (0,0) circle (2.35);
+  \node[bookaccent,font=\small,anchor=west] at (1.75,1.75) {$E=\bigcup_nE_n$};
+  \draw[->,bookaccent] (1.1,0) -- (1.55,0);
+  \node[font=\small,anchor=north] at (1.33,-0.05) {$E_3$};
+\end{tikzpicture}
+\caption{Continuity from below (\cref{measure-spaces:prop:rules}~(iii)): the
+increasing sets $E_1\subset E_2\subset\cdots$ (discs) are cut into the
+disjoint rings $D_1=E_1$ and $D_n=E_n\setminus E_{n-1}$. Then
+$E_N=D_1\cup\dots\cup D_N$ and $E=\bigcup_nD_n$, and countable additivity
+turns $\mu(E)=\sum_n\mu(D_n)$ into $\mu(E)=\lim_N\mu(E_N)$.}
+\label{measure-spaces:fig:below}
+\end{figure}
+
 % =====================================================================
 \section{Null sets and completion}
 \label{measure-spaces:sec:completion}
@@ -408,6 +430,31 @@ this (\cref{measurable-sets:cor:not-additive}). The theorem says that the
 sets that cut cleanly are closed under all countable operations and that
 outer measure is countably additive on them, with no topology involved.
 \end{intuition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \begin{scope}
+    \clip (-0.2,0) .. controls (0.2,1.6) and (2.6,1.9) .. (3.2,0.8)
+      .. controls (3.6,-0.4) and (0.6,-1.2) .. (-0.2,0) -- cycle;
+    \fill[bookdef!30] (1.6,-1.6) rectangle (4,2.2);
+    \fill[bookexample!25] (-0.5,-1.6) rectangle (1.6,2.2);
+  \end{scope}
+  \draw[thick] (-0.2,0) .. controls (0.2,1.6) and (2.6,1.9) .. (3.2,0.8)
+      .. controls (3.6,-0.4) and (0.6,-1.2) .. (-0.2,0) -- cycle;
+  \draw[thick,bookdef] (1.6,-1.4) -- (1.6,2.0);
+  \node[bookdef,font=\small,anchor=south west] at (1.6,1.95) {$E$ (to the right)};
+  \node[font=\small] at (0.6,0.35) {$A\setminus E$};
+  \node[font=\small] at (2.45,0.35) {$A\cap E$};
+  \node[font=\small] at (-0.45,0.6) {$A$};
+\end{tikzpicture}
+\caption{Carath\'eodory's criterion \eqref{measure-spaces:eq:caratheodory}: a
+set $E$ (here the half-plane to the right of the green line) is measurable
+when it cuts every test set $A$ into two pieces whose outer measures add up:
+$\mu^*(A)=\mu^*(A\cap E)+\mu^*(A\setminus E)$. Only $\ge$ needs checking, as
+subadditivity gives $\le$.}
+\label{measure-spaces:fig:caratheodory}
+\end{figure}
 
 % =====================================================================
 \section{Extending a measure from an algebra}
