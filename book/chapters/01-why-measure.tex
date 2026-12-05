@@ -2108,35 +2108,28 @@ Hence $\Jin(E)=0<1=\Jout(E)$.
 
 \begin{proposition}[Where Jordan measure stops]
 \label{why-measure:prop:jordan-stops}
-List $\Q\cap[0,1]$ as $r_1,r_2,\dots$.
-\begin{enumerate}[label=(\roman*)]
-  \item Each singleton $\{r_k\}$ is Jordan measurable with
-        $\Jm(\{r_k\})=0$, but their union $\Q\cap[0,1]$ is not Jordan
-        measurable: Jordan measurable sets are not closed under countable
-        unions.
-  \item Let $\mathcal C$ be a collection of subsets of $\R$ that
-        contains the singletons and $\Q\cap[0,1]$, and let
-        $\mu\colon\mathcal C\to[0,+\infty]$ satisfy
-        \ref{why-measure:M2} on $\mathcal C$: if
-        $E_1,E_2,\dots\in\mathcal C$ are pairwise disjoint and
-        $\bigcup_kE_k\in\mathcal C$, then
-        $\mu\bigl(\bigcup_kE_k\bigr)=\sum_k\mu(E_k)$. If $\mu(\{x\})=0$ for
-        every $x$, then $\mu(\Q\cap[0,1])=0$, whereas
-        $\Jout(\Q\cap[0,1])=1$. (This condition is the countable additivity
-        that will define a measure in \cref{measure-spaces:def:measure}.)
-\end{enumerate}
+List $\Q\cap[0,1]$ as $r_1,r_2,\dots$. Each singleton $\{r_k\}$ is Jordan
+measurable with $\Jm(\{r_k\})=0$, but their union $\Q\cap[0,1]$ is not
+Jordan measurable. So Jordan measurable sets are not closed under
+countable unions.
 \end{proposition}
 
 \begin{proof}
-(i) $\{r_k\}=[r_k,r_k]$ is a box of length $0$, hence Jordan measurable
-with measure $0$ by \cref{why-measure:cor:elementary-jordan}; the union is
-\cref{why-measure:ex:rationals-jordan}. (ii) The singletons
-$\{r_1\},\{r_2\},\dots$ belong to $\mathcal C$, are pairwise disjoint, and
-their union $\Q\cap[0,1]$ belongs to $\mathcal C$. So the hypothesis on
-$\mu$ applies, and
-$\mu(\Q\cap[0,1])=\sum_k\mu(\{r_k\})=\sum_k0=0$. The value
-$\Jout(\Q\cap[0,1])=1$ is \cref{why-measure:ex:rationals-jordan}.
+$\{r_k\}=[r_k,r_k]$ is a box of length $0$, hence Jordan measurable with
+measure $0$ by \cref{why-measure:cor:elementary-jordan}. That the union is
+not Jordan measurable is \cref{why-measure:ex:rationals-jordan}.
 \end{proof}
+
+So Jordan measure cannot even state countable additivity
+\ref{why-measure:M2} for the sets $\{r_1\},\{r_2\},\dots$: their union has
+no Jordan measure. And the number that finite covers do give to the union,
+$\Jout(\Q\cap[0,1])=1$, is not the one countable additivity asks for. A
+point has size $0$, so, as in the paragraph \emph{Why countable
+additivity}, any notion of size $m$ satisfying \ref{why-measure:M2} must
+give
+\[
+  m(\Q\cap[0,1])=\sum_{k=1}^{\infty}m(\{r_k\})=\sum_{k=1}^{\infty}0=0 .
+\]
 
 \begin{keyidea}[Finite covers overestimate]
 Why does Jordan measure fail on $\Q\cap[0,1]$? The outer measure
@@ -2156,8 +2149,7 @@ cover cannot leave a gap between the rationals.
         $\Q\cap[0,1]$, and their lengths add up to
         $\sum_{k\ge1}\eps/2^k=\eps$. As $\eps$ is arbitrary, measured by
         countable covers $\Q\cap[0,1]$ has size $0$, the value that
-        countable additivity forces in
-        \cref{why-measure:prop:jordan-stops}(ii).
+        countable additivity asks for.
 \end{itemize}
 So the fix is to allow countable covers: for a set $E\subset\R^d$, the
 infimum of $\sum_k\vol{B_k}$ over all sequences of boxes $B_1,B_2,\dots$
