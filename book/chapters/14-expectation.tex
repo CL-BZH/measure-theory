@@ -419,11 +419,11 @@ $\E[XY]=\int\!\!\int xy\,d\Prob_X\,d\Prob_Y=\E[X]\E[Y]$. The centred
 variables $X-\E X$ and $Y-\E Y$ are functions of $X$ and of $Y$, hence
 independent (\cref{probability-spaces:prop:grouping}), so
 $\operatorname{Cov}(X,Y)=\E[(X-\E X)(Y-\E Y)]=0$, and
-\[
-  \operatorname{Var}(X+Y)=\E\bigl[\bigl((X-\E X)+(Y-\E Y)\bigr)^2\bigr]
-  =\operatorname{Var}(X)+2\operatorname{Cov}(X,Y)+\operatorname{Var}(Y)
-  =\operatorname{Var}(X)+\operatorname{Var}(Y).
-\]
+\begin{align*}
+  \operatorname{Var}(X+Y)&=\E\bigl[\bigl((X-\E X)+(Y-\E Y)\bigr)^2\bigr]
+  =\operatorname{Var}(X)+2\operatorname{Cov}(X,Y)+\operatorname{Var}(Y)\\
+  &=\operatorname{Var}(X)+\operatorname{Var}(Y).
+\end{align*}
 
 (ii) By the transfer formula and Tonelli,
 $\Prob(X+Y\in B)=\int\!\!\int\ind_B(x+y)\,d\Prob_X(x)\,d\Prob_Y(y)
