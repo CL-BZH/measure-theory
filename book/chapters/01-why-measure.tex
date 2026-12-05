@@ -1503,24 +1503,43 @@ along a common grid (\cref{why-measure:fig:grid}).
 \caption{Left: an elementary set in $\R^2$ given as the union of two
 overlapping rectangles $B_1=[0,3]\times[0,2]$ and $B_2=[2,5]\times[1,3]$.
 Right: the grid made of all end points of the sides ($x\in\{0,2,3,5\}$,
-$y\in\{0,1,2,3\}$, dashed) cuts the set into seven cells that do not
-overlap, and each of $B_1$, $B_2$ is a union of cells. The cells drawn
-here share their edges. In the proof of \cref{why-measure:lem:grid} they
-are made exactly disjoint: in each coordinate the cells are the open
-intervals between consecutive grid values and the grid values themselves,
-so in $\R^2$ the cells are the open rectangles, the open segments of the
-grid lines between grid points, and the grid points; the last two kinds
-have area $0$.}
+$y\in\{0,1,2,3\}$, dashed) cuts the set into seven rectangles that do
+not overlap, and each of $B_1$, $B_2$ is a union of them. The rectangles
+drawn here share their edges. The cells of the grid
+(\cref{why-measure:def:grid}) are exactly disjoint: in $\R^2$ they are the
+open rectangles, the open segments of the grid lines between grid points,
+and the grid points; the last two kinds have area $0$.}
 \label{why-measure:fig:grid}
 \end{figure}
 
+\begin{definition}[Grid and cells]
+\label{why-measure:def:grid}
+Let $B_1,\dots,B_k$ be boxes in $\R^d$, with
+$B_i=I_{i,1}\times\dots\times I_{i,d}$. For each coordinate
+$r=1,\dots,d$, the \emph{grid values} in coordinate $r$ are the end points
+$c_{r,1}<c_{r,2}<\dots<c_{r,p_r}$ of the intervals
+$I_{1,r},\dots,I_{k,r}$, each counted once. The \emph{one-dimensional
+cells} in coordinate $r$ are the $p_r$ singletons $\{c_{r,q}\}$ and the
+$p_r-1$ open intervals $(c_{r,q},c_{r,q+1})$ between consecutive grid
+values. A \emph{cell} of the grid of $B_1,\dots,B_k$ is a product
+$C=C_1\times\dots\times C_d$ in which each $C_r$ is a one-dimensional cell
+in coordinate $r$.
+\end{definition}
+
+So a cell is a box each of whose sides is either a single grid value or
+the open interval between two consecutive grid values. In $\R$ the cells
+are the grid points and the open intervals between them; in $\R^2$ they are
+the open rectangles between consecutive grid lines, the open segments of
+the grid lines between grid points, and the grid points
+(\cref{why-measure:fig:grid}).
+
 \begin{lemma}[A common grid]
 \label{why-measure:lem:grid}
-Let $B_1,\dots,B_k$ be boxes in $\R^d$. There is a finite family
-$\mathcal C$ of non-empty, pairwise disjoint boxes (the \emph{cells}) such
-that each $B_i$ is the union of the cells it contains, and such that for
-each box $B_i$ and each cell $C$, either $C\subset B_i$ or
-$C\cap B_i=\varnothing$. Moreover, for every $i$,
+Let $B_1,\dots,B_k$ be boxes in $\R^d$ and $\mathcal C$ the set of cells
+of their grid. The cells are non-empty and pairwise disjoint; for each box
+$B_i$ and each cell $C$, either $C\subset B_i$ or $C\cap B_i=\varnothing$;
+and each $B_i$ is the union of the cells it contains. Moreover, for every
+$i$,
 \begin{equation}
 \label{why-measure:eq:grid-volume}
   \vol{B_i}=\sum_{C\in\mathcal C,\ C\subset B_i}\vol C .
@@ -1530,25 +1549,25 @@ boxes.
 \end{lemma}
 
 \begin{proof}
-\emph{Dimension one.} Let $c_1<c_2<\dots<c_p$ be the end points of the
-intervals $B_1,\dots,B_k$ (each counted once). Take as cells the $p$
-singletons $\{c_q\}$ and the $p-1$ open intervals $(c_q,c_{q+1})$. They are
-non-empty and pairwise disjoint. A non-empty interval $B_i$ has end points
-$c_s\le c_t$, and it is the union of the open-interval cells
-$(c_q,c_{q+1})$ with $s\le q<t$, of the singletons $\{c_q\}$ with
+\emph{Dimension one.} Write $c_1<c_2<\dots<c_p$ for the grid values, so
+that the cells are the singletons $\{c_q\}$ and the open intervals
+$(c_q,c_{q+1})$. They are non-empty and pairwise disjoint. A non-empty
+interval $B_i$ has end points $c_s\le c_t$, and it is the union of the
+cells $(c_q,c_{q+1})$ with $s\le q<t$, of the cells $\{c_q\}$ with
 $s<q<t$, and of those of $\{c_s\},\{c_t\}$ that it contains; for example
 $[c_s,c_t)=\{c_s\}\cup(c_s,c_{s+1})\cup\{c_{s+1}\}\cup\dots
 \cup(c_{t-1},c_t)$. Every other cell is disjoint from $B_i$. An empty $B_i$
-is the empty union of cells. The lengths of the open-interval cells inside
-$B_i$ add up to $(c_{s+1}-c_s)+\dots+(c_t-c_{t-1})=c_t-c_s=\vol{B_i}$, and the
-singletons have length $0$; this is \eqref{why-measure:eq:grid-volume}.
+is the empty union of cells. The lengths of the cells $(c_q,c_{q+1})$ with
+$s\le q<t$ add up to $(c_{s+1}-c_s)+\dots+(c_t-c_{t-1})=c_t-c_s=
+\vol{B_i}$, and the cells $\{c_q\}$ have length $0$; this is
+\eqref{why-measure:eq:grid-volume}.
 
-\emph{Dimension $d$.} Write $B_i=I_{i,1}\times\dots\times I_{i,d}$. For each
-coordinate $r=1,\dots,d$, apply the one-dimensional case to the intervals
-$I_{1,r},\dots,I_{k,r}$, which gives a family $\mathcal C_r$ of
-one-dimensional cells. Take as $\mathcal C$ all products
-$C=C_1\times\dots\times C_d$ with $C_r\in\mathcal C_r$. These boxes are
-non-empty, and two different products differ in some coordinate, where
+\emph{Dimension $d$.} For each coordinate $r=1,\dots,d$, let
+$\mathcal C_r$ be the set of one-dimensional cells in coordinate $r$:
+these are the cells of the grid of the intervals $I_{1,r},\dots,I_{k,r}$
+in $\R$, so the one-dimensional case applies to them. The cells of
+$\mathcal C$ are the products $C=C_1\times\dots\times C_d$ with
+$C_r\in\mathcal C_r$. They are non-empty, and two different products differ in some coordinate, where
 their factors are disjoint, so they are disjoint. For each $r$, $I_{i,r}$
 is the union of the cells of $\mathcal C_r$ it contains, so, expanding the
 product,
@@ -1616,8 +1635,9 @@ and the sum does not depend on it by \cref{why-measure:lem:well-defined}.
 \end{definition}
 
 For example, $\mel\bigl((1,2)\cup[3,6]\bigr)=(2-1)+(6-3)=4$, and in
-\cref{why-measure:fig:grid}, $\mel(B_1\cup B_2)=6+6-1=11$: the seven cells
-have areas $2,1,2,1,2,1,2$.
+\cref{why-measure:fig:grid}, $\mel(B_1\cup B_2)=6+6-1=11$: the cells
+contained in $B_1\cup B_2$ are seven open rectangles, of areas
+$2,1,2,1,2,1,2$, and segments and points, of area $0$.
 
 \begin{proposition}[Properties of elementary measure]
 \label{why-measure:prop:elementary}
