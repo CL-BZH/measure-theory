@@ -461,7 +461,7 @@ interval. In that case $\frac{d\mu_F}{dm}=F'$ almost everywhere.
 \end{theorem}
 
 \begin{proof}
-($\Leftarrow$) Fix $a<b$. By the fundamental theorem of calculus
+\emph{Step 1: ($\Leftarrow$).} Fix $a<b$. By the fundamental theorem of calculus
 (\cref{differentiation:thm:ftc}), $F(y)-F(x)=\int_x^yF'$ for
 $a\le x\le y\le b$, with $F'\ge0$ integrable on $[a,b]$. So the finite
 measures $A\mapsto\mu_F(A)$ and $A\mapsto\int_AF'\,dm$ on Borel subsets
@@ -471,7 +471,7 @@ containing $(a,b]$. By \cref{measure-spaces:thm:uniqueness} they are
 equal. Letting $a\to-\infty$ and $b\to\infty$ (continuity from below),
 $\mu_F(A)=\int_AF'\,dm$ for every Borel $A$, so $\mu_F=F'm\ll m$.
 
-($\Rightarrow$) Fix $a<b$. The restrictions of $\mu_F$ and $m$ to the
+\emph{Step 2: ($\Rightarrow$).} Fix $a<b$. The restrictions of $\mu_F$ and $m$ to the
 Borel subsets of $(a,b]$ are finite, and $\mu_F\ll m$ there. By the
 Radon--Nikodym theorem there is an integrable $h\ge0$ on $(a,b]$ with
 $F(x)-F(a)=\mu_F((a,x])=\int_a^xh$ for $x\in[a,b]$. By

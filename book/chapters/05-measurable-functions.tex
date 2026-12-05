@@ -548,14 +548,16 @@ $|f_n-f|$ is small depends on $x$. For each tolerance $\frac1k$, the
 points that need a large index form a set of small measure; we discard
 them, with $\eps2^{-k}$ for the $k$-th tolerance.
 
-For $k,N\ge1$ let
+\emph{Step 1: the bad sets.} For $k,N\ge1$ let
 \[
   B_{k,N}=\bigcup_{n\ge N}\Bigl\{x:|f_n(x)-f(x)|\ge\frac1k\Bigr\},
 \]
 the points where some $f_n$, $n\ge N$, is still $\frac1k$ away from $f$.
 These sets are measurable and decrease in $N$, and their intersection over
 $N$ is empty, since $f_n(x)\to f(x)$. As $\mu(X)<\infty$, continuity from
-above gives $\mu(B_{k,N})\to0$ as $N\to\infty$; choose $N_k$ with
+above gives $\mu(B_{k,N})\to0$ as $N\to\infty$.
+
+\emph{Step 2: discarding them.} Choose $N_k$ with
 $\mu(B_{k,N_k})<\eps2^{-k}$. Let $E=X\setminus\bigcup_kB_{k,N_k}$. Then
 $\mu(X\setminus E)\le\sum_k\eps2^{-k}=\eps$, and on $E$, for every $k$,
 $|f_n-f|<\frac1k$ for all $n\ge N_k$: this is uniform convergence. (Use

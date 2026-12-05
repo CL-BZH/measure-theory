@@ -361,13 +361,14 @@ $M$, $\E[\max_{k\le n}M_k^2]\le4\E[M_n^2]$.
 \end{theorem}
 
 \begin{proof}
-We may assume $\|X_n\|_p<\infty$; then $X_n^*\le X_0+\dots+X_n$ (the
+\emph{Step 1: integrability.} We may assume $\|X_n\|_p<\infty$; then $X_n^*\le X_0+\dots+X_n$ (the
 $X_k$ are $\ge0$) is in $L^p$. Indeed each $X_k^p$ is integrable: as
 $0\le X_k\le\E[X_n\mid\mathcal F_k]$ (\cref{martingales:lem:steps}) and
 $x\mapsto x^p$ is increasing on
 $[0,\infty)$, $X_k^p\le\E[X_n\mid\mathcal F_k]^p\le\E[X_n^p\mid
 \mathcal F_k]$ by conditional Jensen, whose expectation is $\E[X_n^p]$.
-Pointwise, $(X_n^*)^p=\int_0^{X_n^*}p\lambda^{p-1}\,d\lambda=
+
+\emph{Step 2: the layer-cake formula and the maximal inequality.} Pointwise, $(X_n^*)^p=\int_0^{X_n^*}p\lambda^{p-1}\,d\lambda=
 \int_0^\infty p\lambda^{p-1}\ind_{\{X_n^*\ge\lambda\}}\,d\lambda$, and the
 set $\{(\omega,\lambda):X_n^*(\omega)\ge\lambda\ge0\}$ is measurable for
 $\mathcal F\otimes\mathcal B$, as in \cref{products:thm:area}. Taking
@@ -382,9 +383,12 @@ $\int_0^\infty p\lambda^{p-2}\ind_{\{X_n^*\ge\lambda\}}\,d\lambda=
   \ind_{\{X_n^*\ge\lambda\}}\bigr]d\lambda
   =\frac p{p-1}\E\bigl[X_n(X_n^*)^{p-1}\bigr].
 \]
-By Hölder with
+\emph{Step 3: Hölder.} By Hölder with
 exponents $p$ and $\frac p{p-1}$, the right side is at most
-$\frac p{p-1}\|X_n\|_p\,\E[(X_n^*)^p]^{(p-1)/p}$. If
+\[
+  \frac p{p-1}\|X_n\|_p\,\E[(X_n^*)^p]^{(p-1)/p}.
+\]
+If
 $\E[(X_n^*)^p]>0$, divide by $\E[(X_n^*)^p]^{(p-1)/p}<\infty$ to get
 $\E[(X_n^*)^p]^{1/p}\le\frac p{p-1}\|X_n\|_p$; if $\E[(X_n^*)^p]=0$ there
 is nothing to prove. For a martingale $M$, apply this to the
@@ -420,18 +424,26 @@ If $X$ is a submartingale, $(b-a)\E\bigl[U_n[a,b]\bigr]\le
 \end{lemma}
 
 \begin{proof}
-$Y_k=(X_k-a)^+$ is a non-negative submartingale
+\emph{Step 1: reduction to $[0,b-a]$.} $Y_k=(X_k-a)^+$ is a non-negative
+submartingale
 (\cref{martingales:ex:examples}(e)), and the upcrossings of $[a,b]$ by $X$
-are the upcrossings of $[0,b-a]$ by $Y$. Let $H_k=1$ if time $k$ lies in an
+are the upcrossings of $[0,b-a]$ by $Y$.
+
+\emph{Step 2: the strategy that buys at the bottom.} Let $H_k=1$ if time $k$
+lies in an
 interval $(s_j,t_j]$ of an upcrossing in progress (completed or not), and
 $H_k=0$ otherwise; that is, $H_k=1$ when $s_j\le k-1<t_j$ for some $j$
 (with $t_j=\infty$ if the $j$-th upcrossing is never completed). The
 times $s_j,t_j$ that are $\le k-1$ are determined by $Y_0,\dots,Y_{k-1}$,
-so $\{H_k=1\}\in\mathcal F_{k-1}$: $H$ is predictable. Each completed upcrossing
+so $\{H_k=1\}\in\mathcal F_{k-1}$: $H$ is predictable.
+
+\emph{Step 3: its gains.} Each completed upcrossing
 contributes the telescoping sum $Y_{t_j}-Y_{s_j}\ge b-a$ to
 $(H\cdot Y)_n$ (as $Y_{s_j}=0$ and $Y_{t_j}\ge b-a$), and an incomplete
 last one contributes $Y_n-Y_{s_j}=Y_n\ge0$; hence
-$(H\cdot Y)_n\ge(b-a)U_n[a,b]$. On the other hand $((1-H)\cdot Y)$ is a
+$(H\cdot Y)_n\ge(b-a)U_n[a,b]$.
+
+\emph{Step 4: the complementary strategy.} On the other hand $((1-H)\cdot Y)$ is a
 submartingale by \cref{martingales:prop:transform}, with value $0$ at time
 $0$, so $\E[((1-H)\cdot Y)_n]\ge0$. As $(H\cdot Y)_n+((1-H)\cdot Y)_n=
 Y_n-Y_0$ and $Y_0\ge0$,
@@ -450,19 +462,27 @@ integrable random variable $X_\infty$.
 \end{theorem}
 
 \begin{proof}
-For rationals $a<b$, $U_n[a,b]$ increases to the total number
+\emph{Step 1: finitely many upcrossings.} For rationals $a<b$, $U_n[a,b]$
+increases to the total number
 $U_\infty[a,b]$ of upcrossings, and by monotone convergence and the
 lemma, $(b-a)\E[U_\infty]=\lim_n(b-a)\E[U_n]\le\sup_n\E[(X_n-a)^+]\le
 \sup_n\E[X_n^+]+|a|<\infty$, using $(x-a)^+\le x^++|a|$; so
-$U_\infty[a,b]<\infty$ almost surely. The event that $X_n$
+$U_\infty[a,b]<\infty$ almost surely.
+
+\emph{Step 2: convergence in $[-\infty,\infty]$.} The event that $X_n$
 does not converge in $[-\infty,\infty]$ is
-$\bigcup_{a<b\text{ rational}}\{\liminf X_n<a<b<\limsup X_n\}$, and each
+\[
+  \bigcup_{a<b\text{ rational}}\{\liminf X_n<a<b<\limsup X_n\},
+\]
+and each
 of these events is contained in $\{U_\infty[a,b]=\infty\}$, which is null:
 if $\liminf X_n<a$ and $\limsup X_n>b$, then $X_n<a$ and $X_n>b$ both
 hold for infinitely many $n$, so the greedy construction never stops and
 there are infinitely many upcrossings. A countable union of null events is
 null.
-So $X_\infty=\lim X_n$ exists in $[-\infty,\infty]$ almost surely. Since
+So $X_\infty=\lim X_n$ exists in $[-\infty,\infty]$ almost surely.
+
+\emph{Step 3: the limit is integrable.} Since
 $\E[X_n]\ge\E[X_0]$, $\E|X_n|=2\E[X_n^+]-\E[X_n]\le2\sup_k\E[X_k^+]-
 \E[X_0]$ (as $|x|=2x^+-x$), and by Fatou, since $|X_n|\to|X_\infty|$
 a.s., $\E|X_\infty|\le\liminf\E|X_n|<\infty$; in
@@ -574,19 +594,23 @@ $\E[X_n^2]=\E[X_0^2]+\sum_{k=1}^{n}\E[(X_k-X_{k-1})^2]$.
 \end{theorem}
 
 \begin{proof}
-For $j<k$, the increments $D_j=X_j-X_{j-1}$ and $D_k$ are orthogonal:
+\emph{Step 1: orthogonal increments.} For $j<k$, the increments
+$D_j=X_j-X_{j-1}$ and $D_k$ are orthogonal:
 $D_jD_k$ is integrable (Hölder), $D_j$ is $\mathcal F_{k-1}$-measurable,
 and
 $\E[D_jD_k]=\E\bigl[\E[D_jD_k\mid\mathcal F_{k-1}]\bigr]=
 \E[D_j\E[D_k\mid\mathcal F_{k-1}]]=0$ (taking out what is known), and
 similarly $\E[X_0D_k]=0$. Expanding $X_n^2=(X_0+\sum_{k\le n}D_k)^2$ and
-taking expectations, the cross terms vanish, which gives the formula. So
+taking expectations, the cross terms vanish, which gives the formula.
+
+\emph{Step 2: convergence in $L^2$.} So
 the partial sums of $\sum_k\E[D_k^2]$ are bounded by
 $\sup_n\E[X_n^2]$, and the series converges. For $m>n$, the same
 orthogonality gives $\E[(X_m-X_n)^2]=\E[(\sum_{k=n+1}^mD_k)^2]=
 \sum_{k=n+1}^{m}\E[D_k^2]$, which tends to $0$ as $n\to\infty$: the
-sequence is Cauchy in $L^2$, hence converges in $L^2$ (Riesz--Fischer). It
-is bounded in $L^1$, as $\E|X_n|\le(\E[X_n^2])^{1/2}$ (Hölder), so it
+sequence is Cauchy in $L^2$, hence converges in $L^2$ (Riesz--Fischer).
+
+\emph{Step 3: almost sure convergence.} It is bounded in $L^1$, as $\E|X_n|\le(\E[X_n^2])^{1/2}$ (Hölder), so it
 converges almost surely by \cref{martingales:thm:convergence}, and the two
 limits agree almost surely: by \cref{lp:thm:riesz-fischer} a subsequence
 converges a.s.\ to the $L^2$ limit, and it also converges a.s.\ to the

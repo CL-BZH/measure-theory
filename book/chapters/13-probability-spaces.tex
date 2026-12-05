@@ -156,13 +156,15 @@ independent.
 \end{proposition}
 
 \begin{proof}
-Independence involves finitely many indices at a time, so let
-$I=\{1,\dots,n\}$. Adding $\Omega$ to each $\mathcal P_i$ keeps them
+\emph{Step 1: reductions.} Independence involves finitely many indices at
+a time, so let $I=\{1,\dots,n\}$. Adding $\Omega$ to each $\mathcal P_i$ keeps them
 $\pi$-systems and independent (an equation with $\Omega$ in it is an
 equation for fewer indices), so assume $\Omega\in\mathcal P_i$; then it is
 enough to prove
 $\Prob(A_1\cap\dots\cap A_n)=\prod_i\Prob(A_i)$ for all $A_i$ (sub-families
-are obtained by taking $A_i=\Omega$). Fix $A_2\in\mathcal P_2,\dots,
+are obtained by taking $A_i=\Omega$).
+
+\emph{Step 2: the first index.} Fix $A_2\in\mathcal P_2,\dots,
 A_n\in\mathcal P_n$, and let $\mathcal L$ be the set of $A\in\mathcal F$
 with $\Prob(A\cap A_2\cap\dots\cap A_n)=\Prob(A)\Prob(A_2)\cdots\Prob(A_n)$.
 It contains $\Omega$ and $\mathcal P_1$, is closed under proper
@@ -171,7 +173,9 @@ unions (continuity from below): it is a $\lambda$-system. By the $\pi$-$\lambda$
 theorem (\cref{measure-spaces:thm:pi-lambda}) it contains
 $\sigma(\mathcal P_1)$. As $A_2,\dots,A_n$ were arbitrary,
 $\sigma(\mathcal P_1),\mathcal P_2,\dots,\mathcal P_n$ are independent
-$\pi$-systems containing $\Omega$. The same argument applied to the
+$\pi$-systems containing $\Omega$.
+
+\emph{Step 3: the other indices.} The same argument applied to the
 second index, with $\sigma(\mathcal P_1),\mathcal P_3,\dots,\mathcal P_n$
 in place of $\mathcal P_1,\mathcal P_3,\dots,\mathcal P_n$, shows that
 $\sigma(\mathcal P_1),\sigma(\mathcal P_2),\mathcal P_3,\dots,\mathcal P_n$
@@ -223,18 +227,23 @@ $g(X_{n+1},\dots,X_{n+m})$ are independent.
 \end{proposition}
 
 \begin{proof}
-Let $\mathcal P_j$ be the set of finite intersections
+\emph{Step 1: generating $\pi$-systems.} Let $\mathcal P_j$ be the set of
+finite intersections
 $A_1\cap\dots\cap A_r$ with $A_i\in\mathcal F_{k_i}$ for distinct
 $k_1,\dots,k_r\in K_j$. It is a $\pi$-system: in the intersection of two
 such sets, the factors coming from the same $\mathcal F_k$ can be merged
 into one, as $\mathcal F_k$ is closed under intersections. It contains
 every $\mathcal F_k$, $k\in K_j$, and is contained in $\mathcal G_j$, so
-it generates $\mathcal G_j$. The $\mathcal P_j$ are independent: the probability of an
+it generates $\mathcal G_j$.
+
+\emph{Step 2: they are independent.} The $\mathcal P_j$ are independent: the probability of an
 intersection of elements of different $\mathcal P_j$ is the product of
 the probabilities of all the $A_i$ involved, because these come from
 distinct $\mathcal F_k$, and grouping the factors by $j$ gives the
 product of the probabilities of the elements of the $\mathcal P_j$.
-Apply \cref{probability-spaces:prop:pi}. For the last statement,
+Apply \cref{probability-spaces:prop:pi}.
+
+\emph{Step 3: functions of disjoint blocks.} For the last statement,
 $f(X_1,\dots,X_n)$ is $\sigma(X_1,\dots,X_n)$-measurable, which is
 $\mathcal G_1$ for $K_1=\{1,\dots,n\}$, and similarly for $g$.
 \end{proof}
@@ -439,7 +448,8 @@ uniform on $[0,1]$: $\Prob(V\le x)=x$ for $x\in[0,1]$.
 \end{lemma}
 
 \begin{proof}
-For $y\ge0$, $\lfloor2y\rfloor-2\lfloor y\rfloor\in\{0,1\}$, so it is
+\emph{Step 1: digits and dyadic intervals.} For $y\ge0$,
+$\lfloor2y\rfloor-2\lfloor y\rfloor\in\{0,1\}$, so it is
 the parity of $\lfloor2y\rfloor$; with $y=2^{k-1}\omega$ this gives
 $d_k(\omega)=\lfloor2^k\omega\rfloor-2\lfloor2^{k-1}\omega\rfloor$, and
 induction on $n$ gives
@@ -448,7 +458,10 @@ $\lfloor\omega\rfloor=0$. So for $e_1,\dots,e_n\in\{0,1\}$ and
 $j=\sum_{k\le n}e_k2^{n-k}$, we have $d_k(\omega)=e_k$ for all $k\le n$ if
 and only if $\lfloor2^n\omega\rfloor=j$ (the binary expansion of the
 integer $j$ is unique), that is, if and only if
-$\omega\in[j2^{-n},(j+1)2^{-n})$, a set of measure $2^{-n}$. Summing over the $2^{n-1}$ choices of the other digits,
+$\omega\in[j2^{-n},(j+1)2^{-n})$, a set of measure $2^{-n}$.
+
+\emph{Step 2: independence of the digits.} Summing over the $2^{n-1}$ choices
+of the other digits,
 $m(d_k=e)=2^{n-1}2^{-n}=\frac12$ for $k\le n$ and $e\in\{0,1\}$, so
 $m(d_1=e_1,\dots,d_n=e_n)=\prod_{k\le n}m(d_k=e_k)$. For Borel
 $B_1,\dots,B_n$, the event $\{d_1\in B_1,\dots,d_n\in B_n\}$ is the
@@ -460,12 +473,16 @@ gives the product formula for the sub-family $(d_k)_{k\in J}$; as $n$ is
 arbitrary, every finite sub-family of $(d_k)$ is independent, which is
 independence of the sequence.
 
-Conversely, fix $n$, and for $j<2^n$ let $E_j$ be the event that
+\emph{Step 3: $V$ has no atoms.} Conversely, fix $n$, and for $j<2^n$ let
+$E_j$ be the event that
 $\xi_1,\dots,\xi_n$ are the first $n$ binary digits of $j2^{-n}$; by
 independence $\Prob(E_j)=2^{-n}$, and on $E_j$,
 $V\in[j2^{-n},(j+1)2^{-n}]$. A point $a\in[0,1]$ lies in at most two of
 these closed intervals, so $\Prob(V=a)\le2\cdot2^{-n}$ for every $n$: $V$
-has no atoms. If the first $n$ digits are those of $i2^{-n}$ with $i\ge
+has no atoms.
+
+\emph{Step 4: the distribution function.} If the first $n$ digits are those
+of $i2^{-n}$ with $i\ge
 j$, then $V\ge j2^{-n}$; so $\{V<j2^{-n}\}\subset\bigcup_{i<j}E_i\subset
 \{V\le j2^{-n}\}$, and since $V$ has no atoms,
 $\Prob(V\le j2^{-n})=\Prob(V<j2^{-n})=\sum_{i<j}\Prob(E_i)=j2^{-n}$
@@ -524,7 +541,8 @@ $X_1,X_2,\ldots$ with $\Prob_{X_i}=\mu_i$ for every $i$.
 \end{theorem}
 
 \begin{proof}
-Every $k\ge1$ is uniquely $k=2^{i-1}(2j-1)$ with $i,j\ge1$ (factor out the
+\emph{Step 1: splitting the digits.} Every $k\ge1$ is uniquely
+$k=2^{i-1}(2j-1)$ with $i,j\ge1$ (factor out the
 largest power of $2$); write $k(i,j)$. Let
 $U_i=\sum_jd_{k(i,j)}2^{-j}$ (\cref{probability-spaces:fig:digits}). For
 each $i$, the digits $d_{k(i,1)},d_{k(i,2)},\dots$ are independent fair
@@ -533,7 +551,10 @@ on $[0,1]$ by \cref{probability-spaces:lem:digits}. Each $U_i$ is a
 measurable function of the digits with indices in
 $K_i=\{k(i,j):j\ge1\}$ (a limit of finite sums), and the $K_i$ are
 disjoint; by \cref{probability-spaces:prop:grouping}, $U_1,U_2,\ldots$ are
-independent. Let $G_i$ be the generalised inverse of the distribution
+independent.
+
+\emph{Step 2: transforming the uniforms.} Let $G_i$ be the generalised
+inverse of the distribution
 function of $\mu_i$, and $X_i=G_i(U_i)$ (with $X_i=0$ on the null set
 where $U_i\in\{0,1\}$). By inverse transform sampling
 (\cref{measurable-functions:prop:inverse-transform}), $X_i$ has law $\mu_i$,

@@ -554,12 +554,17 @@ $\mout(E\cup F)=\mout(E)+\mout(F)$.
 
 \begin{proof}
 Subadditivity gives $\le$. For $\ge$ we may assume
-$\mout(E\cup F)<\infty$. Let $r=\operatorname{dist}(E,F)>0$ and $\eps>0$,
+$\mout(E\cup F)<\infty$.
+
+\emph{Step 1: a cover by small boxes.} Let $r=\operatorname{dist}(E,F)>0$ and $\eps>0$,
 and let $(B_k)$ be a cover of $E\cup F$ by boxes with
 $\sum_k\vol{B_k}\le\mout(E\cup F)+\eps$. By \cref{outer-measure:lem:cut},
 replace each $B_k$ by finitely many boxes of diameter less than $r$ and the
 same total volume; this gives a new countable cover $(B'_j)$ of $E\cup F$
-with the same cost. A box of diameter less than $r$ cannot meet both $E$
+with the same cost.
+
+\emph{Step 2: the cover splits.} A box of diameter less than $r$ cannot meet
+both $E$
 and $F$: a point $x\in E$ and a point $y\in F$ in it would satisfy
 $|x-y|<r$. So the boxes $B'_j$ that meet $E$ cover $E$, the boxes that
 meet $F$ cover $F$, and no box is in both families. Hence

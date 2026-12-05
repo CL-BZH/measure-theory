@@ -169,7 +169,7 @@ Moreover $\varphi$ is continuous on $I$.
 \end{lemma}
 
 \begin{proof}
-For $x<y$ in $I$ let $s(x,y)=\frac{\varphi(y)-\varphi(x)}{y-x}$, the slope
+\emph{Step 1: slopes of chords increase.} For $x<y$ in $I$ let $s(x,y)=\frac{\varphi(y)-\varphi(x)}{y-x}$, the slope
 of the chord. Let $x<y<z$ in $I$, and write $y=\lambda x+(1-\lambda)z$
 with $\lambda=\frac{z-y}{z-x}\in(0,1)$, so that $1-\lambda=
 \frac{y-x}{z-x}$. Convexity gives $\varphi(y)\le\lambda\varphi(x)+
@@ -178,7 +178,10 @@ $\varphi(y)-\varphi(x)\le(1-\lambda)(\varphi(z)-\varphi(x))$, that is
 $s(x,y)\le s(x,z)$, and $\varphi(z)-\varphi(y)\ge\lambda(\varphi(z)-
 \varphi(x))$, that is $s(x,z)\le s(y,z)$. So
 $s(x,y)\le s(x,z)\le s(y,z)$: slopes of chords increase as either end
-point moves right. Hence $s(x,x_0)\le s(x,y)\le s(x_0,y)$ whenever
+point moves right.
+
+\emph{Step 2: a supporting line.} Hence $s(x,x_0)\le s(x,y)\le s(x_0,y)$
+whenever
 $x<x_0<y$. The set of $x<x_0$ in $I$ is not empty ($I$ is open), so
 $c=\sup_{x<x_0}s(x,x_0)$ is finite, bounded by any $s(x_0,y)$, and
 $s(x,x_0)\le c\le s(x_0,y)$. Multiplying the first inequality by
@@ -186,7 +189,8 @@ $x_0-x>0$ gives $\varphi(x_0)-\varphi(x)\le c(x_0-x)$, that is
 $\varphi(x)\ge\varphi(x_0)+c(x-x_0)$ for $x<x_0$; multiplying the second
 by $y-x_0>0$ gives $\varphi(y)\ge\varphi(x_0)+c(y-x_0)$ for $y>x_0$.
 
-For continuity, let $[a,b]\subset I$ and choose $a'<a$ and $b'>b$ in $I$.
+\emph{Step 3: continuity.} Let $[a,b]\subset I$ and choose $a'<a$ and $b'>b$
+in $I$.
 For $a\le x<y\le b$, the monotonicity of slopes gives
 $s(a',a)\le s(a',y)\le s(x,y)\le s(x,b')\le s(b,b')$, so
 $|\varphi(y)-\varphi(x)|\le L|y-x|$ with
@@ -274,7 +278,9 @@ onto an open interval $J$, with $g'\ne0$. Then $Y=g(X)$ has the density
 
 \begin{proof}
 As $g'$ is continuous and never $0$ on the interval $I$, it has constant
-sign (intermediate value theorem). Suppose first $g'>0$. By the inverse
+sign (intermediate value theorem).
+
+\emph{Step 1: increasing $g$.} Suppose first $g'>0$. By the inverse
 function theorem of one-variable calculus, $h=g^{-1}\colon J\to I$ is
 differentiable with $h'=1/(g'\circ h)>0$, which is continuous. For Borel $B\subset\R$, the set
 $h(B\cap J)=g^{-1}(B\cap J)$ is Borel ($g$ is continuous), and, as
@@ -286,7 +292,7 @@ $X\in I$ a.s.,
 by \cref{expectation:lem:substitution}, since
 $\ind_{h(B\cap J)}(h(s))=\ind_B(s)$ for $s\in J$ ($h$ is injective).
 
-If $g'<0$, then $\tilde g=-g$ is a bijection of $I$ onto $-J$ with
+\emph{Step 2: decreasing $g$.} If $g'<0$, then $\tilde g=-g$ is a bijection of $I$ onto $-J$ with
 $\tilde g'>0$, so $\tilde Y=-Y$ has density $\tilde q(y)=
 p(\tilde g^{-1}(y))(\tilde g^{-1})'(y)$ on $-J$. A variable $W$ with
 density $q_W$ has $\Prob(-W\in B)=\int\ind_{-B}q_W\,dm=

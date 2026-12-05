@@ -173,11 +173,15 @@ refines $P$. Then
 \end{lemma}
 
 \begin{proof}
-The middle inequality holds because $m_j\le M_j$ on every cell. For the
-outer ones, $P'$ is obtained from $P$ by adding finitely many points one at
+\emph{Step 1: the middle inequality} holds because $m_j\le M_j$ on every cell.
+
+\emph{Step 2: reduction to one added point.} For the
+outer inequalities, $P'$ is obtained from $P$ by adding finitely many points one at
 a time, so it is enough to treat the case where $P'$ has exactly one more
 point $y$ than $P=(x_0,\dots,x_n)$, say $x_{k-1}<y<x_k$. Only the $k$-th
-cell changes: it is split into $[x_{k-1},y]$ and $[y,x_k]$. Let
+cell changes: it is split into $[x_{k-1},y]$ and $[y,x_k]$.
+
+\emph{Step 3: the lower sum.} Let
 \[
   m'=\inf_{[x_{k-1},y]}f,\qquad m''=\inf_{[y,x_k]}f .
 \]
@@ -187,8 +191,9 @@ the lower sum changes from $m_k\,\Delta x_k$ to
 \[
   m'(y-x_{k-1})+m''(x_k-y)\;\ge\;m_k(y-x_{k-1})+m_k(x_k-y)=m_k\,\Delta x_k,
 \]
-and all other terms are unchanged; so $L(f,P)\le L(f,P')$. In the same way
-the two suprema on the halves are at most $M_k$, so $U(f,P')\le U(f,P)$.
+and all other terms are unchanged; so $L(f,P)\le L(f,P')$.
+
+\emph{Step 4: the upper sum.} In the same way the two suprema on the halves are at most $M_k$, so $U(f,P')\le U(f,P)$.
 \end{proof}
 
 \begin{lemma}[Lower sums never exceed upper sums]
@@ -300,22 +305,27 @@ Every continuous function $f\colon[a,b]\to\R$ is Riemann integrable.
 \end{theorem}
 
 \begin{proof}
-A continuous function on a closed bounded interval is bounded and
-uniformly continuous (standard results of real analysis). Let $\eps>0$. By
+\emph{Step 1: a mesh from uniform continuity.} A continuous function on a
+closed bounded interval is bounded and uniformly continuous (standard
+results of real analysis, proved in the companion book \emph{Real
+Analysis}). Let $\eps>0$. By
 uniform continuity there is $\delta>0$ such that
 \[
   |f(s)-f(t)|<\frac{\eps}{2(b-a)}\quad\text{whenever }s,t\in[a,b],\
   |s-t|<\delta .
 \]
 Choose a partition $P$ whose cells all have length less than $\delta$, for
-instance $n$ equal cells with $(b-a)/n<\delta$. Fix a cell
+instance $n$ equal cells with $(b-a)/n<\delta$.
+
+\emph{Step 2: oscillation on a cell.} Fix a cell
 $[x_{j-1},x_j]$ and write $\eta=\eps/(2(b-a))$. Any two points $s,t$ of the
 cell satisfy $|s-t|<\delta$, so $f(s)<f(t)+\eta$. Fix $t$: the inequality
 holds for every $s$ in the cell, so $f(t)+\eta$ is an upper bound of $f$ on
 the cell, and $M_j\le f(t)+\eta$. Now this holds for every $t$ in the cell,
 so $M_j-\eta\le f(t)$ for all $t$: $M_j-\eta$ is a lower bound of $f$ on the
 cell, and $M_j-\eta\le m_j$. Hence $M_j-m_j\le\eta$ for every $j$.
-Therefore
+
+\emph{Step 3: the criterion.} Therefore
 \[
   U(f,P)-L(f,P)=\sum_{j=1}^{n}(M_j-m_j)\,\Delta x_j
   \le\frac{\eps}{2(b-a)}\sum_{j=1}^{n}\Delta x_j=\frac{\eps}{2}<\eps,
@@ -482,14 +492,18 @@ integrable.
 
 \begin{proof}
 As in \cref{why-measure:ex:sin}, we isolate each $c_i$ in a short cell.
-If $k=0$ this is \cref{why-measure:thm:continuous}. Let $|f|\le B$, with
+If $k=0$ this is \cref{why-measure:thm:continuous}.
+
+\emph{Step 1: short intervals around the bad points.} Let $|f|\le B$, with
 $B>0$, and $\eps>0$. Choose $r>0$ so small that
 \[
   4kBr<\frac\eps2
 \]
 and that the intervals $J_i=[c_i-r,c_i+r]\cap[a,b]$, $i=1,\dots,k$, are
 disjoint and do not cover $[a,b]$ (it suffices that $2r$ is less than $b-a$
-and than every $c_{i+1}-c_i$). Removing
+and than every $c_{i+1}-c_i$).
+
+\emph{Step 2: the pieces where $f$ is continuous.} Removing
 the interiors of the $J_i$ from $[a,b]$ leaves finitely many closed
 intervals $K_1,\dots,K_p$ (at most $k+1$; drop those reduced to a point).
 No $c_i$ lies in any $K_l$, so $f$ is continuous on each $K_l$, and by
@@ -497,8 +511,8 @@ No $c_i$ lies in any $K_l$, so $f$ is continuous on each $K_l$, and by
 there is a partition $Q_l$ of $K_l$ whose upper and lower sums for the
 restriction of $f$ differ by less than $\eps/(2p)$.
 
-Let $P$ be the partition of $[a,b]$ made of the points of all the $Q_l$ and
-the end points of all the $J_i$. Its cells are the cells of the $Q_l$ and
+\emph{Step 3: gluing the partitions.} Let $P$ be the partition of $[a,b]$
+made of the points of all the $Q_l$ and the end points of all the $J_i$. Its cells are the cells of the $Q_l$ and
 the intervals $J_i$. The cells of $Q_l$ contribute to $U(f,P)-L(f,P)$
 exactly as in $U(f|_{K_l},Q_l)-L(f|_{K_l},Q_l)$, less than $\eps/(2p)$ for
 each $l$. On $J_i$, $M-m\le2B$, and $J_i$ has length at most $2r$, so the
@@ -1745,15 +1759,20 @@ $\sum_{i=1}^{k}\vol{B_i}=\sum_{j=1}^{l}\vol{B'_j}$.
 \end{lemma}
 
 \begin{proof}
-Consider the grid of all $k+l$ boxes $B_1,\dots,B_k,B'_1,\dots,B'_l$
+\emph{Step 1: a common grid.} Consider the grid of all $k+l$ boxes $B_1,\dots,B_k,B'_1,\dots,B'_l$
 together (\cref{why-measure:def:grid}), so that the same cells serve both
 decompositions, and let $\mathcal C_E$ be the set of its cells contained in
 $E$. \Cref{why-measure:lem:grid} applies to this grid, with the $k+l$
-boxes in the role of the boxes of the lemma. A cell $C\in\mathcal C_E$ is non-empty and
+boxes in the role of the boxes of the lemma.
+
+\emph{Step 2: each cell of $E$ lies in exactly one $B_i$.} A cell
+$C\in\mathcal C_E$ is non-empty and
 lies in $E$, so it meets some $B_i$; by \cref{why-measure:lem:grid} it is
 then contained in that $B_i$, and in no other $B_{i'}$, because the $B_i$ are
 disjoint. Conversely each $B_i$ is the union of the cells it contains, and
-these are in $\mathcal C_E$. So every cell of $\mathcal C_E$ is counted
+these are in $\mathcal C_E$.
+
+\emph{Step 3: counting volumes.} So every cell of $\mathcal C_E$ is counted
 exactly once in the following double sum, and by
 \eqref{why-measure:eq:grid-volume}
 \[

@@ -52,7 +52,8 @@ measurable, Lebesgue integrable, and $\int_{[a,b]}f\,dm=\int_a^bf$.
 \end{theorem}
 
 \begin{proof}
-Let $|f|\le M$. By Riemann's criterion choose partitions $Q_k$ with
+\emph{Step 1: step functions from partitions.} Let $|f|\le M$. By Riemann's
+criterion choose partitions $Q_k$ with
 $U(f,Q_k)-L(f,Q_k)<\frac1k$, and let $P_k=Q_1\cup\dots\cup Q_k$, so that
 each $P_{k+1}$ refines $P_k$ and still $U(f,P_k)-L(f,P_k)<\frac1k$
 (\cref{why-measure:lem:refine}). For each $k$ let $s_k$ and $S_k$ be the
@@ -63,19 +64,23 @@ the proof of \cref{integral:prop:riemann},
 $\int s_k\,dm=L(f,P_k)$ and $\int S_k\,dm=U(f,P_k)$ (the values at
 finitely many points do not matter).
 
-Since $P_{k+1}$ refines $P_k$, every cell of $P_{k+1}$ lies in a cell of
-$P_k$, and an infimum over a smaller set is larger; at the points of
+\emph{Step 2: monotone limits.} Since $P_{k+1}$ refines $P_k$, every cell of
+$P_{k+1}$ lies in a cell of $P_k$, and an infimum over a smaller set is larger; at the points of
 $P_{k+1}$, $s_{k+1}=f$, which is at least the infimum of $f$ over any cell
 of $P_k$ containing the point. So $s_k\le s_{k+1}$, and in the same way,
 with suprema, $S_k\ge S_{k+1}$. Let
 $s=\lim_ks_k$ and $S=\lim_kS_k$, Borel measurable with $s\le f\le S$ and
-$|s|,|S|\le M$. By dominated convergence,
+$|s|,|S|\le M$.
+
+\emph{Step 3: the limits agree a.e.} By dominated convergence,
 \[
   \int(S-s)\,dm=\lim_k\int(S_k-s_k)\,dm=\lim_k\bigl(U(f,P_k)-L(f,P_k)\bigr)
   =0 .
 \]
 As $S-s\ge0$, $S=s$ almost everywhere (\cref{integral:prop:first}(iv)), so
-$f=s$ almost everywhere. Lebesgue measure is complete, so $f$ is
+$f=s$ almost everywhere.
+
+\emph{Step 4: conclusion.} Lebesgue measure is complete, so $f$ is
 measurable (\cref{measurable-functions:sec:operations}); it is bounded on
 a set of finite measure, hence integrable, and
 $\int f\,dm=\int s\,dm=\lim_kL(f,P_k)=\int_a^bf$.

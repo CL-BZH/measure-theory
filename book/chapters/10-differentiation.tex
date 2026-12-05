@@ -344,9 +344,12 @@ $\mout\bigl(E\setminus\bigcup_{k=1}^{N}I_k\bigr)<\eps$.
 \end{lemma}
 
 \begin{proof}
-Choose an open $U\supset E$ with $m(U)<\infty$ (outer regularity) and keep
+\emph{Step 1: a bounded open set.} Choose an open $U\supset E$ with
+$m(U)<\infty$ (outer regularity) and keep
 only the intervals of $\mathcal V$ contained in $U$; they still form a
-Vitali cover of $E$, since $U$ is open. Choose disjoint intervals
+Vitali cover of $E$, since $U$ is open.
+
+\emph{Step 2: greedy choice.} Choose disjoint intervals
 $I_1,I_2,\dots$ greedily: if $I_1,\dots,I_n$ already cover $E$, stop
 (then the lemma holds). Otherwise let $k_n$ be the supremum of the lengths
 of the intervals of $\mathcal V$ disjoint from $I_1\cup\dots\cup I_n$.
@@ -355,9 +358,13 @@ positive distance to it, and is in arbitrarily short intervals of
 $\mathcal V$. So $0<k_n\le m(U)$. Choose $I_{n+1}$ among them with
 $|I_{n+1}|>\frac12k_n$.
 
-If the process does not stop, the $I_n$ are disjoint and in $U$, so
+\emph{Step 3: the lengths are summable.} If the process does not stop, the
+$I_n$ are disjoint and in $U$, so
 $\sum_n|I_n|\le m(U)<\infty$, and $|I_n|\to0$. Choose $N$ with
-$\sum_{n>N}|I_n|<\frac\eps5$. Let $x\in E\setminus(I_1\cup\dots\cup I_N)$.
+$\sum_{n>N}|I_n|<\frac\eps5$.
+
+\emph{Step 4: the rest of $E$ lies in the enlarged intervals.} Let
+$x\in E\setminus(I_1\cup\dots\cup I_N)$.
 As before, some $I\in\mathcal V$ contains $x$ and is disjoint from
 $I_1,\dots,I_N$. It meets some $I_n$: otherwise $|I|\le k_n<2|I_{n+1}|$
 for every $n$, so $|I|=0$. Let $n$ be the smallest index with
