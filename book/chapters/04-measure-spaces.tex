@@ -158,7 +158,10 @@ $X_n\in\mathcal A$ and $\mu(X_n)<\infty$.
   \item \emph{Counting measure} on $\Pow(X)$: $\#(E)$ is the number of
         elements of $E$, or $+\infty$ if $E$ is infinite. Countable
         additivity holds because the number of elements of a disjoint union
-        is the sum of the numbers of elements. On $\N$ it is
+        is the sum of the numbers of elements: if the union is finite, only
+        finitely many $E_n$ are non-empty and all are finite; if it is
+        infinite, either some $E_n$ is infinite or infinitely many $E_n$ are
+        non-empty, and in both cases the sum is $+\infty$. On $\N$ it is
         $\sigma$-finite; on $\R$ it is not.
   \item \emph{Point mass.} For $x\in X$, the \emph{Dirac measure} on
         $\Pow(X)$ is $\delta_x(E)=1$ if $x\in E$ and $0$ otherwise.
@@ -172,7 +175,10 @@ $X_n\in\mathcal A$ and $\mu(X_n)<\infty$.
         number of tosses of a fair coin up to the first head.
   \item \emph{Restriction.} If $\mu$ is a measure on $\mathcal A$ and
         $A\in\mathcal A$, then $\mu_A(E)=\mu(E\cap A)$ is a measure on
-        $\mathcal A$. For example $m_{[0,1]}$ is the uniform distribution
+        $\mathcal A$: $\mu_A(\varnothing)=0$, and if the $E_n$ are pairwise
+        disjoint, so are the $E_n\cap A$, with union
+        $\bigl(\bigcup_nE_n\bigr)\cap A$, so countable additivity of $\mu$
+        gives that of $\mu_A$. For example $m_{[0,1]}$ is the uniform distribution
         on $[0,1]$.
 \end{enumerate}
 \end{example}
@@ -236,8 +242,8 @@ $\mu(E_1)-\mu(E)=\mu(E_1\setminus E)=\lim_n\mu(E_1\setminus E_n)
   \node[font=\small] at (0,1.78) {$D_4$};
   \draw[bookaccent,dashed] (0,0) circle (2.35);
   \node[bookaccent,font=\small,anchor=west] at (1.75,1.75) {$E=\bigcup_nE_n$};
-  \draw[->,bookaccent] (1.1,0) -- (1.55,0);
-  \node[font=\small,anchor=north] at (1.33,-0.05) {$E_3$};
+  \draw[->,bookaccent] (2.3,-1.6) -- (1.29,-0.88);
+  \node[font=\small,anchor=north west] at (2.2,-1.55) {$E_3$: inside this circle};
 \end{tikzpicture}
 \caption{Continuity from below (\cref{measure-spaces:prop:rules}~(iii)): the
 increasing sets $E_1\subset E_2\subset\cdots$ (discs) are cut into the
@@ -370,8 +376,10 @@ set $N$ with $\mu^*(N)=0$.} Condition
 \eqref{measure-spaces:eq:caratheodory} is symmetric in $E$ and $X\setminus
 E$. If $\mu^*(N)=0$, then for every $A$,
 $\mu^*(A\cap N)+\mu^*(A\setminus N)\le0+\mu^*(A)$ by monotonicity. In
-particular $\varnothing\in\mathcal M$, and the final completeness
-statement follows.
+particular $\varnothing\in\mathcal M$. And if $Z\subset N$ with
+$N\in\mathcal M$ and $\mu^*(N)=0$, then $\mu^*(Z)\le\mu^*(N)=0$ by
+monotonicity, so $Z\in\mathcal M$: this is the final completeness
+statement.
 
 \emph{Step 2: finite unions.} Let $E,F\in\mathcal M$ and $A\subset X$.
 Apply \eqref{measure-spaces:eq:caratheodory} for $E$ with test set $A$,
@@ -717,7 +725,9 @@ $\mathcal A_0$. Finally $A\cup B=\R\setminus\bigl((\R\setminus A)\cap
 (ii) Let $A=\bigcup_i(a_i,b_i]=\bigcup_j(c_j,d_j]$, both disjoint unions
 of non-empty intervals. Each $(a_i,b_i]$ is the disjoint union of the
 non-empty intervals $(a_i,b_i]\cap(c_j,d_j]$, which, ordered from left to
-right, are consecutive, since their union is an interval. Their sum of
+right, are consecutive: if the right end $t$ of one were smaller than the
+left end $s$ of the next, the points of $(t,s]$ would lie in
+$(a_i,b_i]$ but in none of the pieces. Their sum of
 $F(\text{right end})-F(\text{left end})$ telescopes to $F(b_i)-F(a_i)$:
 all the intermediate end points are real, so the cancelling values of $F$
 are finite. Hence the first sum equals the sum over all non-empty
@@ -741,9 +751,11 @@ By induction on $N$. Some interval contains $d$, say
 $\alpha_N<d<\beta_N$. If $\alpha_N<c$, then
 $F(d)-F(c)\le F(\beta_N)-F(\alpha_N)$ since $F$ is increasing. Otherwise
 $c\le\alpha_N$; the points of $[c,\alpha_N]$ are not in
-$(\alpha_N,\beta_N)$, so they are covered by the other $N-1$ intervals, and
-(if $c<\alpha_N$) by the induction hypothesis
-$F(\alpha_N)-F(c)\le\sum_{k<N}(F(\beta_k)-F(\alpha_k))$. Adding
+$(\alpha_N,\beta_N)$, so they are covered by the other $N-1$ intervals.
+If $c<\alpha_N$, the induction hypothesis gives
+$F(\alpha_N)-F(c)\le\sum_{k<N}(F(\beta_k)-F(\alpha_k))$; if
+$c=\alpha_N$, the same inequality holds because its left side is $0$ and
+every term of the sum is $\ge0$. Adding
 $F(d)-F(\alpha_N)\le F(\beta_N)-F(\alpha_N)$ gives the claim.
 \end{proof}
 
@@ -753,6 +765,8 @@ There is a unique measure $\mu_F$ on $\mathcal B(\R)$ with
 \[
   \mu_F((a,b])=F(b)-F(a)\qquad\text{for all }a\le b\text{ real}.
 \]
+The same formula holds for $-\infty\le a<b\le+\infty$, with
+$(a,+\infty]=(a,+\infty)$: $\mu_F$ agrees with $\mu_0$ on $\mathcal A_0$.
 \end{theorem}
 
 \begin{proof}
@@ -763,7 +777,9 @@ $\mathcal A_0$ given by \cref{measure-spaces:lem:stieltjes-algebra}.
 union of intervals $(a_k,b_k]$, $k\ge1$. For every $N$, the non-empty
 intervals among $(a_k,b_k]$, $k\le N$, are disjoint subintervals of
 $(a,b]$. Relabel them in increasing order as $(s_1,t_1],\dots,(s_p,t_p]$,
-so that $a\le s_1<t_1\le s_2<t_2\le\dots\le s_p<t_p\le b$. Then
+so that $a\le s_1<t_1\le s_2<t_2\le\dots\le s_p<t_p\le b$. If
+$\mu_0((a,b])=+\infty$ there is nothing to prove; otherwise $F(a)$ and
+$F(b)$ are finite, hence so are all the values below, and
 \[
   F(b)-F(a)=\bigl(F(s_1)-F(a)\bigr)+\sum_{i=1}^{p}\bigl(F(t_i)-F(s_i)\bigr)
   +\sum_{i=1}^{p-1}\bigl(F(s_{i+1})-F(t_i)\bigr)+\bigl(F(b)-F(t_p)\bigr),
@@ -799,11 +815,16 @@ intersections with the intervals of $A$
 $\mu_0(A)=\sum_n\mu_0(A_n)$.
 
 \emph{Existence and uniqueness.} By \cref{measure-spaces:thm:extension},
-$\mu_0$ extends to a measure on $\sigma(\mathcal A_0)=\mathcal B(\R)$
-(\cref{measure-spaces:prop:borel-generators}). The sets $(-n,n]$ are in
-$\mathcal A_0$, have finite measure $F(n)-F(-n)$ and increase to $\R$, so
-the extension is unique (\cref{measure-spaces:cor:lebesgue-unique} and its
-proof).
+$\mu_0$ extends to a measure $\mu_F$ on $\sigma(\mathcal A_0)$, which
+agrees with $\mu_0$ on all of $\mathcal A_0$; this gives the formula for
+bounded and unbounded intervals. And $\sigma(\mathcal A_0)=\mathcal B(\R)$:
+$\mathcal A_0$ contains the intervals $(a,b]$ with $a<b$ real, which
+generate $\mathcal B(\R)$ (\cref{measure-spaces:prop:borel-generators}),
+and all its sets are Borel. Two measures with the stated values agree on
+the $\pi$-system of the intervals $(a,b]$, $a\le b$ real (with
+$\varnothing$), which generates $\mathcal B(\R)$ and contains the sets
+$(-n,n]\uparrow\R$ of finite measure $F(n)-F(-n)$; they are equal by
+\cref{measure-spaces:thm:uniqueness}.
 \end{proof}
 
 For $F(x)=x$ this is again Lebesgue measure on $\mathcal B(\R)$. In
@@ -946,7 +967,9 @@ property that holds outside a null event holds \emph{almost surely}
 The dictionary is short: the rules of
 \cref{measure-spaces:prop:rules} become the rules of probability, for
 instance $\Prob(\Omega\setminus A)=1-\Prob(A)$ and
-$\Prob(A\cup B)=\Prob(A)+\Prob(B)-\Prob(A\cap B)$ (finite measure). The
+$\Prob(A\cup B)=\Prob(A)+\Prob(B)-\Prob(A\cap B)$ (since $A\cup B$ is
+the disjoint union of $A$ and $B\setminus(A\cap B)$, and
+$\Prob(B\setminus(A\cap B))=\Prob(B)-\Prob(A\cap B)$ by (i)). The
 examples so far fit:
 \begin{itemize}
   \item a finite experiment: $\Omega$ finite, $\mathcal F=\Pow(\Omega)$,
