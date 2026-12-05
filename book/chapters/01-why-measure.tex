@@ -2114,29 +2114,55 @@ List $\Q\cap[0,1]$ as $r_1,r_2,\dots$.
         $\Jm(\{r_k\})=0$, but their union $\Q\cap[0,1]$ is not Jordan
         measurable: Jordan measurable sets are not closed under countable
         unions.
-  \item Let $\mu$ be any countably additive function, defined on a
-        collection of subsets of $\R$ that contains the singletons and
-        $\Q\cap[0,1]$, with $\mu(\{x\})=0$ for every $x$. Then
-        $\mu(\Q\cap[0,1])=0$, whereas $\Jout(\Q\cap[0,1])=1$.
+  \item Let $\mathcal C$ be a collection of subsets of $\R$ that
+        contains the singletons and $\Q\cap[0,1]$, and let
+        $\mu\colon\mathcal C\to[0,+\infty]$ satisfy
+        \ref{why-measure:M2} on $\mathcal C$: if
+        $E_1,E_2,\dots\in\mathcal C$ are pairwise disjoint and
+        $\bigcup_kE_k\in\mathcal C$, then
+        $\mu\bigl(\bigcup_kE_k\bigr)=\sum_k\mu(E_k)$. If $\mu(\{x\})=0$ for
+        every $x$, then $\mu(\Q\cap[0,1])=0$, whereas
+        $\Jout(\Q\cap[0,1])=1$. (This condition is the countable additivity
+        that will define a measure in \cref{measure-spaces:def:measure}.)
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
 (i) $\{r_k\}=[r_k,r_k]$ is a box of length $0$, hence Jordan measurable
 with measure $0$ by \cref{why-measure:cor:elementary-jordan}; the union is
-\cref{why-measure:ex:rationals-jordan}. (ii) The singletons are pairwise
-disjoint, so
-$\mu(\Q\cap[0,1])=\sum_k\mu(\{r_k\})=0$.
+\cref{why-measure:ex:rationals-jordan}. (ii) The singletons
+$\{r_1\},\{r_2\},\dots$ belong to $\mathcal C$, are pairwise disjoint, and
+their union $\Q\cap[0,1]$ belongs to $\mathcal C$. So the hypothesis on
+$\mu$ applies, and
+$\mu(\Q\cap[0,1])=\sum_k\mu(\{r_k\})=\sum_k0=0$. The value
+$\Jout(\Q\cap[0,1])=1$ is \cref{why-measure:ex:rationals-jordan}.
 \end{proof}
 
 \begin{keyidea}[Finite covers overestimate]
-A finite union of intervals that covers a dense subset of $[0,1]$ must
-cover all of $[0,1]$ except finitely many points, so finite covers cannot
-see that $\Q\cap[0,1]$ is small. Countable covers can: cover $r_k$ by an
-interval of length $\eps/2^k$; the total length is at most
-$\sum_k\eps/2^k=\eps$, for any $\eps>0$. Replacing finite covers by
-countable ones in the definition of $\Jout$ gives Lebesgue outer measure,
-the subject of \cref{ch:outer-measure}.
+Why does Jordan measure fail on $\Q\cap[0,1]$? The outer measure
+$\Jout$ only allows covers by \emph{finitely many} intervals, and such a
+cover cannot leave a gap between the rationals.
+\begin{itemize}
+  \item \emph{Finitely many intervals.} Let $B\supset\Q\cap[0,1]$ be a
+        finite union of intervals. In
+        \cref{why-measure:ex:rationals-jordan} we saw that the closure of
+        $B$ contains $[0,1]$, and closing $B$ only adds the finitely many
+        end points of its intervals. So $B$ contains all of $[0,1]$ except
+        at most finitely many points: it leaves no gap of positive
+        length. Hence $\mel(B)\ge1$, and $\Jout(\Q\cap[0,1])=1$.
+  \item \emph{Countably many intervals.} Let $\eps>0$, and cover each
+        $r_k$ by the interval $I_k=[r_k-\eps/2^{k+1},\,r_k+\eps/2^{k+1}]$,
+        of length $\eps/2^k$. The intervals $I_1,I_2,\dots$ cover
+        $\Q\cap[0,1]$, and their lengths add up to
+        $\sum_{k\ge1}\eps/2^k=\eps$. As $\eps$ is arbitrary, measured by
+        countable covers $\Q\cap[0,1]$ has size $0$, the value that
+        countable additivity forces in
+        \cref{why-measure:prop:jordan-stops}(ii).
+\end{itemize}
+So the fix is to allow countable covers: for a set $E\subset\R^d$, the
+infimum of $\sum_k\vol{B_k}$ over all sequences of boxes $B_1,B_2,\dots$
+whose union contains $E$ is the Lebesgue outer measure of $E$
+(\cref{outer-measure:def:outer}), the subject of \cref{ch:outer-measure}.
 \end{keyidea}
 
 % =====================================================================
