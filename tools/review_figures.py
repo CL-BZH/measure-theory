@@ -428,6 +428,52 @@ def likelihood():
     KL = sum(math.log(L(x)) * phi(x, 1) for x in grid) * h
     print(f"likelihood: E_Q[L] = {EQL:.5f}, KL(P||Q) = {KL:.5f}, L(0) = {L(0):.4f}, L(2) = {L(2):.4f}")
 
+# ---------------------------------------------------------------- Chapter 12
+@figure("lp-powers")
+def lp_powers():
+    """p -> int |f|^p for f = x^(-1/2) on (0,1] and g = 1/x on [1,oo),
+    by midpoint sums on [eps,1] and [1,R] (exact: 1/(1-p/2), 1/(p-1))."""
+    ps = [1 + i / 100 for i in range(0, 201)]
+    f_exact = lambda p: 1 / (1 - p / 2) if p < 2 else math.inf
+    g_exact = lambda p: 1 / (p - 1) if p > 1 else math.inf
+    cap = 8.5
+    fa = [(p, f_exact(p)) for p in ps if f_exact(p) <= cap]
+    ga = [(p, g_exact(p)) for p in ps if g_exact(p) <= cap]
+    write("lp-powers", [
+        "\\draw[bookaccent,thick] plot coordinates {" + coords(fa) + "};",
+        "\\draw[bookpitfall,thick] plot coordinates {" + coords(ga) + "};"])
+    # check two values numerically (substitution x = e^t turns both into smooth integrals)
+    def num_f(p, n=200000):
+        # int_0^1 x^(-p/2) dx = int_{-oo}^0 e^{t(1-p/2)} dt
+        c, T = 1 - p / 2, 40 / (1 - p / 2)
+        return sum(math.exp(-(i + 0.5) / n * T * c) for i in range(n)) * T / n
+    def num_g(p, n=200000):
+        c, T = p - 1, 40 / (p - 1)
+        return sum(math.exp(-(i + 0.5) / n * T * c) for i in range(n)) * T / n
+    for p in (1.5, 1.9):
+        print(f"lp-powers: p={p}: int f^p = {num_f(p):.4f} (exact {f_exact(p):.4f}), "
+              f"int g^p = {num_g(p):.4f} (exact {g_exact(p):.4f})")
+
+
+@figure("young")
+def young():
+    """Young's inequality with p = 3, q = 3/2, a = 1.2, b = 1: the curve
+    y = x^(p-1) = x^2, i.e. x = y^(q-1) = sqrt(y)."""
+    p, a, b = 3.0, 1.2, 1.0
+    q = p / (p - 1)
+    xs = [i * a / 200 for i in range(201)]
+    under = [(x, x ** (p - 1)) for x in xs]                  # area a^p/p
+    ys = [j * b / 200 for j in range(201)]
+    left = [(y ** (q - 1), y) for y in ys]                   # area b^q/q
+    top = max(b, a ** (p - 1))
+    curve = [(x, x ** (p - 1)) for x in [i * 1.3 / 200 for i in range(201)] if x ** (p - 1) <= top + 0.25]
+    write("young", [
+        "\\fill[bookaccent!20] (0,0) -- plot coordinates {" + coords(under) + f"}} -- ({a},0) -- cycle;",
+        "\\fill[bookexample!25] (0,0) -- plot coordinates {" + coords(left) + f"}} -- (0,{b}) -- cycle;",
+        "\\draw[thick] plot coordinates {" + coords(curve) + "};"])
+    A, B = a ** p / p, b ** q / q
+    print(f"young: a^p/p = {A:.4f}, b^q/q = {B:.4f}, sum = {A + B:.4f}, ab = {a * b:.4f}")
+
 
 def main():
     names = sys.argv[1:] or list(GEN)

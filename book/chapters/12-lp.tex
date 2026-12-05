@@ -172,6 +172,27 @@ $p$, slow decay at infinity favours large $p$
 (\cref{lp:exr:powers}).
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=4cm,y=0.5cm]
+  \input{figures/lp-powers}
+  \draw[->] (1,0) -- (3.1,0) node[right] {$p$};
+  \draw[->] (1,0) -- (1,9);
+  \draw[dashed,bookaccent] (2,0) -- (2,8.8);
+  \foreach \x in {1,1.5,2,2.5,3} {\draw (\x,0.12) -- (\x,-0.12); \node[below,font=\scriptsize] at (\x,0) {$\x$};}
+  \foreach \y in {2,4,6,8} {\draw (1.015,\y) -- (0.985,\y); \node[left,font=\scriptsize] at (1,\y) {$\y$};}
+  \node[font=\scriptsize,bookaccent,anchor=west] at (2.05,7.6) {$\int_{(0,1]}x^{-p/2}\,dm=\frac{1}{1-p/2}$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (2.05,2.6) {$\int_{[1,\infty)}x^{-p}\,dm=\frac1{p-1}$};
+\end{tikzpicture}
+\caption{The two functions of \cref{lp:ex:powers}: $\|f\|_p^p$ for
+$f(x)=x^{-1/2}$ on $(0,1]$ (blue) is finite exactly for $p<2$, and
+$\|g\|_p^p$ for $g(x)=\frac1x$ on $[1,\infty)$ (red) exactly for $p>1$.
+On $\R$, $f$ is in $L^1$ but not in $L^2$, and $g$ is in $L^2$ but not in
+$L^1$. For instance, at $p=1.5$ the values are $4$ and $2$, checked by
+numerical integration in \texttt{tools/review\_figures.py}.}
+\label{lp:fig:powers}
+\end{figure}
+
 % =====================================================================
 \section{Hölder's and Minkowski's inequalities}
 \label{lp:sec:inequalities}
@@ -193,6 +214,29 @@ convex (its second derivative is positive) and $\frac1p+\frac1q=1$,
 \qedhere
 \]
 \end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=3]
+  \input{figures/young}
+  \draw[bookpitfall,thick] (0,0) rectangle (1.2,1);
+  \draw[->] (0,0) -- (1.45,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.6) node[above] {$y$};
+  \node[below,font=\scriptsize] at (1.2,0) {$a$};
+  \node[left,font=\scriptsize] at (0,1) {$b$};
+  \node[font=\scriptsize] at (0.95,0.28) {$\frac{a^p}p$};
+  \node[font=\scriptsize] at (0.25,0.7) {$\frac{b^q}q$};
+  \node[font=\scriptsize,anchor=west] at (1.22,1.5) {$y=x^{p-1}$, $x=y^{q-1}$};
+\end{tikzpicture}
+\caption{Young's inequality for $p=3$, $q=\frac32$, $a=1.2$, $b=1$. The
+area under the curve $y=x^{p-1}$ from $0$ to $a$ is $\frac{a^p}p=0.576$
+(blue); the area to the left of the same curve, $x=y^{q-1}$, from $0$ to
+$b$ is $\frac{b^q}q\approx0.667$ (orange). Together they cover the
+rectangle $[0,a]\times[0,b]$ (red) of area $ab=1.2$, with some to spare:
+$1.243\ge1.2$. Equality holds when the corner $(a,b)$ is on the curve,
+$b=a^{p-1}$. Data from \texttt{tools/review\_figures.py}.}
+\label{lp:fig:young}
+\end{figure}
 
 \begin{theorem}[Hölder's inequality]
 \label{lp:thm:holder}
