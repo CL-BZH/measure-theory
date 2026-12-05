@@ -42,8 +42,9 @@ carries a fixed amount of expectation. The strategy needs unbounded credit.
 
 % ---------------------------------------------------------------------
 \solution{martingales:exr:polya}
-\emph{Martingale.} Given $\mathcal F_n$, a red ball is drawn with
-probability $M_n=R_n/(n+2)$, so
+\emph{Martingale.} With $\mathcal F_n=\sigma(R_0,\dots,R_n)$, the description
+of the draw says that $\Prob(R_{n+1}=R_n+1\mid\mathcal F_n)=M_n=R_n/(n+2)$
+and that otherwise $R_{n+1}=R_n$, so
 $\E[R_{n+1}\mid\mathcal F_n]=R_n+M_n=R_n\frac{n+3}{n+2}$ and
 $\E[M_{n+1}\mid\mathcal F_n]=\frac{R_n}{n+2}=M_n$. Since $0\le M_n\le1$, the
 martingale is bounded in $L^1$ (and uniformly integrable), so it converges
@@ -63,8 +64,13 @@ holds at $k=1$ and $k=n+2$).
 
 \emph{The limit.} For a bounded continuous $f$, dominated convergence
 gives $\E[f(M_n)]\to\E[f(M_\infty)]$, while
-$\E[f(M_n)]=\frac1{n+1}\sum_{k=1}^{n+1}f\bigl(\frac k{n+2}\bigr)\to
-\int_0^1f(x)\,dx$, a Riemann sum. So $\E[f(M_\infty)]=\int_0^1f$ for every
+\[
+  \E[f(M_n)]=\frac1{n+1}\sum_{k=1}^{n+1}f\Bigl(\frac k{n+2}\Bigr)
+  =\frac{n+2}{n+1}\Bigl(\frac1{n+2}\sum_{k=1}^{n+2}f\Bigl(\frac k{n+2}\Bigr)
+  -\frac{f(1)}{n+2}\Bigr)\to\int_0^1f(x)\,dx,
+\]
+since the inner sum is a Riemann sum of the continuous $f$ on $[0,1]$ with
+mesh $\frac1{n+2}$, and the other two factors tend to $1$ and $0$. So $\E[f(M_\infty)]=\int_0^1f$ for every
 bounded continuous $f$, and approximating $\ind_{(-\infty,a]}$ by
 continuous functions as in the proof of
 Theorem~\ref*{book-expectation:thm:uniqueness} gives

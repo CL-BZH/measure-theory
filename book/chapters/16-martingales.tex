@@ -129,7 +129,10 @@ martingale, apply this to the submartingales $X$ and $-X$.
         $\E[\varphi(X_{n+1})\mid\mathcal F_n]\ge\varphi(\E[X_{n+1}\mid
         \mathcal F_n])=\varphi(X_n)$. For instance $|X_n|$, $X_n^2$ and
         $(X_n-a)^+$. If $X$ is only a submartingale, the same holds for
-        $\varphi$ convex and increasing.
+        $\varphi$ convex and increasing:
+        $\E[\varphi(X_{n+1})\mid\mathcal F_n]\ge\varphi(\E[X_{n+1}\mid
+        \mathcal F_n])\ge\varphi(X_n)$, by conditional Jensen and then
+        $\E[X_{n+1}\mid\mathcal F_n]\ge X_n$ with $\varphi$ increasing.
 \end{enumerate}
 \end{example}
 
@@ -206,6 +209,12 @@ $\{\tau=n\}\in\mathcal F_n$ for every $n$). The \emph{stopped process} is
 $X^\tau_n=X_{\tau\wedge n}$, where $\tau\wedge n=\min(\tau,n)$, and on
 $\{\tau<\infty\}$, $X_\tau$ is the value at time $\tau$.
 \end{definition}
+
+Both are random variables:
+$X_{\tau\wedge n}=\sum_{k<n}X_k\ind_{\{\tau=k\}}+X_n\ind_{\{\tau\ge n\}}$ is
+$\mathcal F_n$-measurable, and
+$X_\tau\ind_{\{\tau<\infty\}}=\sum_kX_k\ind_{\{\tau=k\}}$ is measurable, as
+a pointwise limit of finite sums.
 
 \begin{lemma}
 \label{martingales:lem:stopping}
@@ -300,7 +309,8 @@ same reasoning gives $\E[\tau]=ab=24$ (proved in
 \caption{Six paths of the simple random walk, each stopped (dot) at the
 first time $\tau$ it hits $-4$ or $6$ (seed $7$,
 \texttt{tools/chapter16\_figures.py}). By optional stopping, a path ends
-at $6$ with probability $\frac4{10}$, and $\E[\tau]=24$.}
+at $6$ with probability $\frac4{10}$, and $\E[\tau]=24$
+(\cref{martingales:exr:ruin-time}).}
 \label{martingales:fig:ruin}
 \end{figure}
 
@@ -371,7 +381,9 @@ $[0,\infty)$, $X_k^p\le\E[X_n\mid\mathcal F_k]^p\le\E[X_n^p\mid
 \emph{Step 2: the layer-cake formula and the maximal inequality.} Pointwise, $(X_n^*)^p=\int_0^{X_n^*}p\lambda^{p-1}\,d\lambda=
 \int_0^\infty p\lambda^{p-1}\ind_{\{X_n^*\ge\lambda\}}\,d\lambda$, and the
 set $\{(\omega,\lambda):X_n^*(\omega)\ge\lambda\ge0\}$ is measurable for
-$\mathcal F\otimes\mathcal B$, as in \cref{products:thm:area}. Taking
+$\mathcal F\otimes\mathcal B$: it is
+$\bigcap_k\{(\omega,\lambda):0\le\lambda<X_n^*(\omega)+\frac1k\}$, and each of
+these sets is measurable as in \cref{products:thm:area}. Taking
 expectations and exchanging the order by Tonelli gives the first equality
 below; the inequality is the maximal inequality; and the last equality is
 Tonelli again, with
@@ -411,11 +423,31 @@ For $a<b$ and a sequence $x_0,x_1,\dots$, the number $U_n[a,b]$ of
 intervals of time $[s,t]\subset[0,n]$ with $x_s\le a$ and $x_t\ge b$, counted
 greedily: $s_1$ is the first time with $x\le a$, $t_1$ the first time
 after it with $x\ge b$, $s_2$ the first time after $t_1$ with $x\le a$,
-and so on. For a process $X$, whether $s_j\le k$ or $t_j\le k$ is
-decided by $X_0,\dots,X_k$, so $\{s_j\le k\},\{t_j\le k\}\in\mathcal F_k$
-(the $s_j$, $t_j$ are stopping times), and
-$U_n[a,b]=\sum_{j\ge1}\ind_{\{t_j\le n\}}$ is an $\mathcal F_n$-measurable
-random variable.
+and so on (a time that does not exist is set to $\infty$). Then
+$U_n[a,b]=\sum_{j\ge1}\ind_{\{t_j\le n\}}$.
+
+\begin{lemma}[Upcrossing times]
+\label{martingales:lem:upcrossing-times}
+For an adapted process $X$, the $s_j$ and $t_j$ are stopping times, and
+$U_n[a,b]$ is an $\mathcal F_n$-measurable random variable.
+\end{lemma}
+
+\begin{proof}
+For every $k$,
+\begin{align*}
+  \{s_1\le k\}&=\textstyle\bigcup_{i\le k}\{X_i\le a\},\qquad
+  \{t_j\le k\}=\bigcup_{i\le k}\bigl(\{s_j\le i-1\}\cap\{X_i\ge b\}\bigr),\\
+  \{s_{j+1}\le k\}&=\textstyle\bigcup_{i\le k}\bigl(\{t_j\le i-1\}\cap
+  \{X_i\le a\}\bigr),
+\end{align*}
+since, for instance, $t_j\le k$ exactly when some time $i\le k$ after
+$s_j$ has $X_i\ge b$. By induction on $j$, each of these sets is in
+$\mathcal F_k$: the sets on the right are in $\mathcal F_i\subset\mathcal
+F_k$, using $\{s_j\le i-1\},\{t_j\le i-1\}\in\mathcal F_{i-1}$. Finally
+$U_n[a,b]=\sum_j\ind_{\{t_j\le n\}}$ is a pointwise limit of
+$\mathcal F_n$-measurable finite sums (at most $\frac{n+1}2$ terms are
+non-zero), with values in $\{0,1,\dots,n\}$.
+\end{proof}
 
 \begin{lemma}[Upcrossing inequality]
 \label{martingales:lem:upcrossing}
@@ -425,17 +457,18 @@ If $X$ is a submartingale, $(b-a)\E\bigl[U_n[a,b]\bigr]\le
 
 \begin{proof}
 \emph{Step 1: reduction to $[0,b-a]$.} $Y_k=(X_k-a)^+$ is a non-negative
-submartingale
-(\cref{martingales:ex:examples}(e)), and the upcrossings of $[a,b]$ by $X$
+submartingale (\cref{martingales:ex:examples}(e): $x\mapsto(x-a)^+$ is
+convex and increasing, and $(X_k-a)^+\le|X_k|+|a|$ is integrable), and the upcrossings of $[a,b]$ by $X$
 are the upcrossings of $[0,b-a]$ by $Y$.
 
 \emph{Step 2: the strategy that buys at the bottom.} Let $H_k=1$ if time $k$
 lies in an
 interval $(s_j,t_j]$ of an upcrossing in progress (completed or not), and
 $H_k=0$ otherwise; that is, $H_k=1$ when $s_j\le k-1<t_j$ for some $j$
-(with $t_j=\infty$ if the $j$-th upcrossing is never completed). The
-times $s_j,t_j$ that are $\le k-1$ are determined by $Y_0,\dots,Y_{k-1}$,
-so $\{H_k=1\}\in\mathcal F_{k-1}$: $H$ is predictable.
+(with $t_j=\infty$ if the $j$-th upcrossing is never completed). So
+$\{H_k=1\}=\bigcup_j\bigl(\{s_j\le k-1\}\setminus\{t_j\le k-1\}\bigr)$, which
+is in $\mathcal F_{k-1}$ by \cref{martingales:lem:upcrossing-times} (for
+$Y$, which has the same times): $H$ is predictable.
 
 \emph{Step 3: its gains.} Each completed upcrossing
 contributes the telescoping sum $Y_{t_j}-Y_{s_j}\ge b-a$ to
@@ -541,8 +574,8 @@ $-X_n$, hence $X_n$, converges almost surely.
 $1000$ draws, on a logarithmic time axis
 (\texttt{tools/chapter16\_figures.py}). The proportion $M_n$ of red balls
 is a martingale with values in $[0,1]$; each run converges, but to its own
-random limit (here between $0.11$ and $0.97$). The limit is uniform on
-$[0,1]$, as shown in the exercise.}
+random limit (the values after $1000$ draws lie between $0.11$ and
+$0.97$). The limit is uniform on $[0,1]$, as shown in the exercise.}
 \label{martingales:fig:polya}
 \end{figure}
 
@@ -664,7 +697,8 @@ converges almost surely, although $\sum_k\frac1k$ diverges.
 \begin{mlthread}[Anytime-valid tests and stochastic approximation]
 Under a null hypothesis $Q$, the likelihood ratio $L_n=\prod_{k\le n}
 \frac{p(x_k)}{q(x_k)}$ of independent observations against an alternative
-$p$ is a non-negative martingale with mean $1$. Doob's maximal inequality
+$p$ is a non-negative martingale with mean $1$ (when $p=0$ where $q=0$;
+otherwise it is a supermartingale, and what follows still holds). Doob's maximal inequality
 gives \emph{Ville's inequality} $Q(\sup_nL_n\ge\frac1\alpha)\le\alpha$
 (\cref{martingales:exr:ville}): rejecting the null hypothesis as soon as
 $L_n\ge\frac1\alpha$ keeps the error probability at most $\alpha$ however
