@@ -208,6 +208,58 @@ def tent_envelope():
     for a in (0.1, 0.01, 0.001):
         print(f"tent-envelope: int_a^1 1/(4x) for a={a}: {math.log(1 / a) / 4:.3f}")
 
+# ---------------------------------------------------------------- Chapter 7
+@figure("step-approx")
+def step_approx():
+    """f = x^(-1/2) on (0,1]; phi = f(i/16) on ((i-1)/16, i/16]: phi <= f,
+    int |f - phi| = 2 - (1/16) sum f(i/16)."""
+    k = 16
+    f = lambda x: x ** -0.5
+    lines = []
+    for i in range(1, k + 1):
+        a, b, v = (i - 1) / k, i / k, f(i / k)
+        lines.append(f"\\fill[bookaccent!20] ({a:.4f},0) rectangle ({b:.4f},{v:.4f});")
+        lines.append(f"\\draw[bookaccent,thick] ({a:.4f},{v:.4f}) -- ({b:.4f},{v:.4f});")
+    xs = [i / 2000 for i in range(1, 2001)]
+    lines.append("\\draw[bookpitfall,thick] plot coordinates {"
+                 + coords([(x, f(x)) for x in xs if f(x) <= 5.2]) + "};")
+    write("step-approx", lines)
+    lower = sum(f(i / k) for i in range(1, k + 1)) / k
+    print(f"step-approx: int phi = {lower:.4f}, int |f-phi| = {2 - lower:.4f}")
+
+
+@figure("fat-cantor")
+def fat_cantor():
+    """K_n: from each of the 2^(k-1) intervals of K_(k-1) remove the open
+    middle interval of length 4^-k."""
+    ivs, removed_total = [(0.0, 1.0)], 0.0
+    lines = []
+    for n in range(0, 5):
+        y = -0.45 * n
+        for a, b in ivs:
+            lines.append(f"\\draw[bookaccent,line width=3pt] ({a:.5f},{y:.2f}) -- ({b:.5f},{y:.2f});")
+        lines.append(f"\\node[font=\\scriptsize,anchor=east] at (-0.03,{y:.2f}) {{$K_{n}$}};")
+        lines.append(f"\\node[font=\\scriptsize,anchor=west] at (1.03,{y:.2f}) "
+                     f"{{$m(U_{n})={removed_total:.4f}$}};" if n else
+                     f"\\node[font=\\scriptsize,anchor=west] at (1.03,{y:.2f}) {{$m(U_0)=0$}};")
+        r = 4.0 ** -(n + 1)
+        new = []
+        for a, b in ivs:
+            c = (a + b) / 2
+            new += [(a, c - r / 2), (c + r / 2, b)]
+            removed_total += r
+        if n < 4:
+            for a, b in ivs:
+                c = (a + b) / 2
+                lines.append(f"\\draw[bookpitfall,line width=3pt] ({c - r/2:.5f},{y-0.45:.2f}) -- ({c + r/2:.5f},{y-0.45:.2f});")
+        ivs = new
+    write("fat-cantor", lines)
+    L = [1.0]
+    for n in range(1, 6):
+        L.append((L[-1] - 4.0 ** -n) / 2)
+    assert all(abs(L[n] - (2 ** (-n - 1) + 2 ** (-2 * n - 1))) < 1e-12 for n in range(6))
+    print("fat-cantor: m(U) = 1/2, lengths L_n =", [round(x, 5) for x in L])
+
 
 def main():
     names = sys.argv[1:] or list(GEN)
