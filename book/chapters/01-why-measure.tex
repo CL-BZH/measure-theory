@@ -1153,6 +1153,37 @@ convergence and domination by an integrable function
 dominating function (\cref{why-measure:exr:dominate}).
 \end{pitfall}
 
+\begin{remark}[Where the mass goes: a Dirac mass in the limit]
+\label{why-measure:rem:dirac}
+In \cref{why-measure:ex:spike} the mass does not vanish: it concentrates
+at $0$. To see it, test the $f_n$ against a continuous
+$\varphi\colon[0,1]\to\R$ instead of integrating them alone. As
+$f_n\ge0$, $\int_0^1f_n=1$ and $f_n=0$ outside $[0,\frac1n]$,
+\[
+  \Bigl|\int_0^1f_n\varphi-\varphi(0)\Bigr|
+  =\Bigl|\int_0^1f_n\,\bigl(\varphi-\varphi(0)\bigr)\Bigr|
+  \le\int_0^1f_n\,\bigl|\varphi-\varphi(0)\bigr|
+  \le\sup_{[0,1/n]}\bigl|\varphi-\varphi(0)\bigr| ,
+\]
+by \cref{why-measure:lem:properties}(i), and the right side tends to $0$
+by continuity of $\varphi$ at $0$. So $\int_0^1f_n\varphi\to\varphi(0)$
+for every continuous $\varphi$: the measures with densities $f_n$
+converge to the Dirac mass $\delta_0$, in the sense that their integrals
+of continuous functions converge (\emph{weak convergence} of measures; in
+the language of distributions, $f_n\to\delta_0$). Two limits coexist:
+\begin{itemize}
+  \item pointwise, $f_n\to0$, a function of integral $0$;
+  \item weakly, $f_n\to\delta_0$, a measure of total mass $1$ carried by
+        the single point $0$, a set of length $0$, so it has no density.
+\end{itemize}
+Pointwise convergence sees the value at each point; weak convergence sees
+where the mass goes. Fatou's lemma (\cref{integral:thm:fatou}) says that
+the first kind of limit can only lose mass, never create it:
+$\int\liminf_nf_n\le\liminf_n\int f_n$, here $0\le1$. For probability
+measures, weak convergence is convergence in distribution
+(\cref{limit-theorems:def:distribution}).
+\end{remark}
+
 \begin{mlthread}[Gradients of expectations]
 Training a model often requires the gradient of an expected loss,
 $\nabla_\theta\,\E[\ell(X,\theta)]$, and the usual estimator computes
