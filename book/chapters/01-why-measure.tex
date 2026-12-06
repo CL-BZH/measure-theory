@@ -2342,6 +2342,54 @@ integrable, the two ends of \eqref{why-measure:eq:squeeze} are equal to
 $\int_a^bf$, hence so are the two middle terms: $\Omega_f$ is Jordan
 measurable and $\Jm(\Omega_f)=\int_a^bf$.
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.6cm,y=2.6cm,
+  declare function={f(\x)=1+0.5*sin(90*\x);}]
+  % B: two boxes
+  \filldraw[fill=bookexample!25,draw=bookexample!80]
+    (0,0) rectangle (2.5,1.6);
+  \filldraw[fill=bookexample!25,draw=bookexample!80]
+    (2.5,0) rectangle (4,1.1);
+  % A: four boxes
+  \foreach \u/\v/\w/\h in {0/0/2/0.9, 0.5/0.9/1.5/1.3, 2/0/3.5/0.45,
+                            3.5/0/4/0.6}
+    \filldraw[fill=bookaccent!45,draw=bookaccent] (\u,\v) rectangle (\w,\h);
+  % the strip S_j, shaded over the boxes
+  \fill[black,opacity=0.08] (0.5,-0.05) rectangle (1.5,1.85);
+  \draw[thick,bookpitfall,domain=0:4,samples=120] plot (\x,{f(\x)});
+  % a vertical line in the strip
+  \draw[densely dotted,thick] (1,0) -- (1,1.85);
+  % partition points
+  \foreach \p in {0,0.5,1.5,2,2.5,3.5,4}
+    \draw[densely dashed,gray] (\p,-0.05) -- (\p,1.85);
+  \draw[->] (0,0) -- (4.2,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.95) node[above] {$t$};
+  \node[below] at (0,-0.05) {$a$};
+  \node[below] at (0.5,-0.05) {$x_{j-1}$};
+  \node[below] at (1.5,-0.05) {$x_j$};
+  \node[below] at (4,-0.05) {$b$};
+  \node at (0.75,1.75) {$S_j$};
+  % the two sections, drawn on the left of the t-axis
+  \draw[line width=2.5pt,bookexample!80] (-0.12,0) -- (-0.12,1.6);
+  \draw[line width=2.5pt,bookaccent] (-0.24,0) -- (-0.24,1.3);
+  \draw[densely dotted,gray] (-0.24,1.3) -- (1,1.3);
+  \draw[densely dotted,gray] (-0.12,1.6) -- (1,1.6);
+  \node[bookaccent,left] at (-0.24,0.65) {$A^{(j)}$};
+  \node[bookexample!80!black,left] at (-0.12,1.6) {$B^{(j)}$};
+\end{tikzpicture}
+\caption{Step~3 of the proof of \cref{why-measure:thm:jordan-riemann}.
+The elementary set $A\subset\Omega_f$ (dark, four boxes) and the
+elementary set $B\supset\Omega_f$ (dark and light, two boxes) under the
+graph of $f$ (red curve). The dashed lines are the points of $P$: $a$, $b$
+and the end points of the first factors of all the boxes. Inside an open
+strip $S_j=(x_{j-1},x_j)\times\R$ (shaded) no box starts or stops, so
+every vertical line in the strip, such as the dotted one, cuts $A$ and $B$
+along the same sets of heights $t$: $A^{(j)}=[0,1.3]$ and $B^{(j)}=[0,1.6]$
+here, drawn as bars on the left of the $t$-axis.}
+\label{why-measure:fig:strip}
+\end{figure}
+
 \emph{Step 3: measurable $\Rightarrow$ integrable.} Suppose $\Omega_f$ is
 Jordan measurable, let $0\le f\le K$ on $[a,b]$, and let $\eps>0$. By
 \cref{why-measure:prop:squeeze} there are elementary sets
@@ -2350,13 +2398,27 @@ and $B$ as finite unions of boxes, and let $P=(x_0,\dots,x_n)$ be the
 partition of $[a,b]$ whose points are $a$, $b$, and the end points of the
 first factors of these boxes that lie in $(a,b)$.
 
-Fix $j$ and consider the open strip $S_j=(x_{j-1},x_j)\times\R$. No first
-factor $I$ of a box of $A$ or $B$ has an end point strictly between
-$x_{j-1}$ and $x_j$, so $I$ either contains $(x_{j-1},x_j)$ or is disjoint
-from it. Consequently the vertical section $\{t:(x,t)\in A\}$ is the same
-set $A^{(j)}$ for all $x\in(x_{j-1},x_j)$, namely the union of the second
-factors of the boxes of $A$ whose first factor contains $(x_{j-1},x_j)$;
-likewise for $B$, with a section $B^{(j)}$. These sections are elementary
+Fix $j$ and consider the open strip $S_j=(x_{j-1},x_j)\times\R$
+(\cref{why-measure:fig:strip}). Let $I$ be the first factor of a box of
+$A$ or $B$, with end points $c\le d$. Neither end point lies strictly
+between $x_{j-1}$ and $x_j$. Indeed, an end point that lies in $(a,b)$ is
+one of the points of $P$, by the choice of $P$, and no point of $P$ lies
+strictly between the consecutive points $x_{j-1}$ and $x_j$; an end point
+that does not lie in $(a,b)$ is $\le a\le x_{j-1}$ or $\ge b\ge x_j$. So
+$I$ either contains $(x_{j-1},x_j)$ or is disjoint from it:
+\begin{itemize}
+  \item if $d\le x_{j-1}$ or $c\ge x_j$, then $I$ is disjoint from
+        $(x_{j-1},x_j)$;
+  \item otherwise $d>x_{j-1}$ and $c<x_j$, hence $d\ge x_j$ and
+        $c\le x_{j-1}$ by what we just saw, and
+        $(x_{j-1},x_j)\subset(c,d)\subset I$.
+\end{itemize}
+Consequently, for $x\in(x_{j-1},x_j)$, a point $(x,t)$ lies in a box
+$I\times J$ of $A$ exactly when $I$ contains $(x_{j-1},x_j)$ and $t\in J$.
+So the vertical section $\{t:(x,t)\in A\}$ is the same set $A^{(j)}$ for
+all $x\in(x_{j-1},x_j)$, namely the union of the second factors $J$ of the
+boxes of $A$ whose first factor contains $(x_{j-1},x_j)$; likewise for
+$B$, with a section $B^{(j)}$. These sections are elementary
 subsets of $\R$, and $A^{(j)}\subset B^{(j)}$ since $A\subset B$.
 \begin{itemize}
   \item For $x\in(x_{j-1},x_j)$, $A\subset\Omega_f$ gives
