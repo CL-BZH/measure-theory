@@ -780,6 +780,69 @@ not measurable.
 \end{proof}
 
 % =====================================================================
+\section{Inner measure}
+\label{measurable-sets:sec:inner}
+% =====================================================================
+
+Lebesgue's own definition of measurability (1902) compared the outer
+measure with an \emph{inner} measure, obtained by approximating from
+inside, as Jordan does with elementary sets
+(\cref{why-measure:def:jordan-inner-outer}).
+
+\begin{definition}[Lebesgue inner measure]
+\label{measurable-sets:def:inner}
+The \emph{Lebesgue inner measure} of $E\subset\R^d$ is
+\[
+  m_*(E)=\sup\{m(F):F\subset E\text{ closed}\}.
+\]
+\end{definition}
+
+\begin{proposition}[Inner and outer measure]
+\label{measurable-sets:prop:inner}
+Let $E\subset\R^d$.
+\begin{enumerate}[label=(\roman*)]
+  \item $m_*(E)\le\mout(E)$, with equality if $E$ is measurable.
+  \item If $\mout(E)<\infty$, then $E$ is measurable if and only if
+        $m_*(E)=\mout(E)$.
+  \item A Vitali set $V$ has $m_*(V)=0<\mout(V)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) A closed $F\subset E$ is measurable, and $m(F)=\mout(F)\le\mout(E)$ by
+monotonicity; so $m_*(E)\le\mout(E)$. If $E$ is measurable and $\eps>0$,
+\cref{measurable-sets:lem:inner-closed} gives a closed $F\subset E$ with
+$\mout(E\setminus F)\le\eps$, and by subadditivity
+$m(E)\le m(F)+\mout(E\setminus F)\le m_*(E)+\eps$. So $m(E)\le m_*(E)$.
+
+(ii) If $E$ is measurable, this is (i). Conversely, let
+$m_*(E)=\mout(E)<\infty$ and $\eps>0$. Choose a closed $F\subset E$ with
+$m(F)>\mout(E)-\eps$. As $F$ is measurable, Carath\'eodory's criterion
+(\cref{measurable-sets:thm:equivalent}(v), with $A=E$) gives
+$\mout(E)=\mout(E\cap F)+\mout(E\setminus F)=m(F)+\mout(E\setminus F)$, so
+$\mout(E\setminus F)=\mout(E)-m(F)<\eps$, the subtraction being allowed
+because $\mout(E)$ is finite. This is
+\cref{measurable-sets:thm:equivalent}(ii), so $E$ is measurable.
+
+(iii) By the first step of the proof of
+\cref{measurable-sets:prop:nonmeasurable-subset} (with $q=0$), every
+measurable subset of $V$ is null; closed subsets are measurable, so
+$m_*(V)=0$. If $\mout(V)$ were $0$, $V$ would be null, hence measurable
+(\cref{measurable-sets:cor:complete}), contradicting
+\cref{measurable-sets:thm:vitali}.
+\end{proof}
+
+\begin{remark}
+Compact sets give the same inner measure as closed sets, by the argument
+of \cref{measurable-sets:exr:inner}. The criterion (ii) is not used as the
+definition of measurability for two reasons. It fails without the
+hypothesis $\mout(E)<\infty$ (\cref{measurable-sets:exr:inner-measure}).
+And it needs closed sets, so it does not carry over to abstract measure
+spaces, where Carath\'eodory's criterion, which uses outer measure alone,
+does (\cref{ch:measure-spaces}).
+\end{remark}
+
+% =====================================================================
 \section{The Cantor function, and a measurable set that is not Borel}
 \label{measurable-sets:sec:cantor-function}
 % =====================================================================
@@ -1008,6 +1071,9 @@ See the reading guide, Chapter~2.
         criterion; subsets of null sets are measurable.
   \item A Vitali set is not measurable; outer measure is not additive;
         every set of positive outer measure contains a non-measurable set.
+  \item The inner measure $m_*(E)$ approximates $E$ from inside by closed
+        sets; a set of finite outer measure is measurable iff
+        $m_*(E)=\mout(E)$. A Vitali set has inner measure $0$.
   \item The Cantor function is continuous, increasing from $0$ to $1$ and
         constant off the Cantor set; $x\mapsto x+F(x)$ maps the null set
         $C$ onto a set of measure $1$, which yields a measurable set that
@@ -1024,6 +1090,16 @@ Show that for every measurable $E\subset\R^d$,
 $m(E)=\sup\{m(K):K\subset E\text{ compact}\}$.
 \hint{treat $m(E)<\infty$ first; for $m(E)=\infty$ use
 $E\cap[-n,n]^d$.}
+\end{exercise}
+
+\begin{exercise}[Inner measure]
+\label{measurable-sets:exr:inner-measure}
+(a) Let $V$ be a Vitali set and $E=V\cup[2,\infty)$. Show that
+$m_*(E)=\mout(E)=\infty$, but that $E$ is not measurable.
+(b) Show that $m_*(E)=1-\mout([0,1]\setminus E)$ for every
+$E\subset[0,1]$.
+\hint{(b) use outer regularity (\cref{outer-measure:prop:outer-regular})
+for $[0,1]\setminus E$, and pass to complements in $[0,1]$.}
 \end{exercise}
 
 \begin{exercise}[The first Borel--Cantelli lemma]

@@ -77,6 +77,7 @@ solution, and every other one gets a one-line hint (`\axhint`,
 | $m_0$ | `\mel` | elementary measure |
 | $J_*$, $J^*$, $J$ | `\Jin`, `\Jout`, `\Jm` | Jordan inner, outer measure, Jordan measure |
 | $m^*$ | `\mout` | Lebesgue outer measure |
+| $m_*$ | | Lebesgue inner measure |
 | $m$ | | Lebesgue measure |
 | $L(f,P)$, $U(f,P)$ | | lower and upper Darboux sums |
 | $\mathbf 1_E$ | `\ind_E` | indicator function |

@@ -20,6 +20,29 @@ measure. By the first case $E_n$ contains compact sets of measure at least
 $m(E_n)-1$. So $E$ contains compact sets of arbitrarily large measure.
 
 % ---------------------------------------------------------------------
+\solution{measurable-sets:exr:inner-measure}
+(a) $[2,n]\subset E$ is closed, so $m_*(E)\ge m([2,n])=n-2$ for every $n$,
+and $m_*(E)=\infty$; by
+Proposition~\ref*{book-measurable-sets:prop:inner}(i),
+$\mout(E)=\infty$ too. If $E$ were measurable, so would be
+$E\cap[0,1]=V$, which contradicts
+Theorem~\ref*{book-measurable-sets:thm:vitali}.
+
+(b) Let $G=[0,1]\setminus E$.
+
+\emph{Step 1: $m_*(E)\le1-\mout(G)$.} If $F\subset E$ is closed, then
+$[0,1]\setminus F$ is measurable and contains $G$, so
+$\mout(G)\le m([0,1]\setminus F)=1-m(F\cap[0,1])=1-m(F)$, as
+$F\subset E\subset[0,1]$. Take the supremum over $F$.
+
+\emph{Step 2: $m_*(E)\ge1-\mout(G)$.} Let $\eps>0$. By outer regularity
+(Proposition~\ref*{book-outer-measure:prop:outer-regular}) there is an open
+$U\supset G$ with $m(U)\le\mout(G)+\eps$. Then $F=[0,1]\setminus U$ is
+closed, $F\subset[0,1]\setminus G=E$, and
+$m(F)\ge1-m(U\cap[0,1])\ge1-\mout(G)-\eps$. So
+$m_*(E)\ge1-\mout(G)-\eps$ for every $\eps>0$.
+
+% ---------------------------------------------------------------------
 \solution{measurable-sets:exr:borel-cantelli}
 A point $x$ belongs to infinitely many $E_n$ if and only if for every $N$
 there is $n\ge N$ with $x\in E_n$, that is, $x\in\bigcup_{n\ge N}E_n$ for
