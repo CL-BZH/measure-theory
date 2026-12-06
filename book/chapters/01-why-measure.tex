@@ -2342,8 +2342,19 @@ is proved in the same way, with $\sup(g+h)\le\sup g+\sup h$ on each cell.
 (iii) If $I\cap[a,b]$ is empty, then $g=0$ and both integrals are $0$.
 Otherwise $I\cap[a,b]$ is an interval with end points $p\le q$ in $[a,b]$,
 of length $q-p$. So $0\le g\le c$, $g=c$ on $(p,q)$, and $g=0$ outside
-$[p,q]$. Let $\delta>0$; one partition with three cells gives a lower
-bound, another an upper bound.
+$[p,q]$.
+
+Why not simply use the partition $a\le p\le q\le b$? Because the end
+points $p$ and $q$ may or may not belong to $I$, so the value of $g$ there
+may be $c$ or $0$. If $p\notin I$, the infimum of $g$ on the cell $[p,q]$
+is $0$, and the lower sum misses the plateau. If $p\in I$, the cell
+$[a,p]$ contains the point $p$, where $g=c$, so its supremum is $c$, and
+the upper sum counts the whole of $[a,p]$. The cure is to keep the end
+points away from the cells that matter: for the lower bound, shrink the
+middle cell to $[p+\delta,q-\delta]$, which lies inside $(p,q)$; for the
+upper bound, widen it to $[p-\delta,q+\delta]$, so that the outer cells
+lie outside $[p,q]$. Either way the error is at most $2c\delta$, which
+can be made as small as we like. Precisely, let $\delta>0$.
 \begin{itemize}
   \item \emph{Below.} If $q-p>2\delta$, take the partition
         $a<p+\delta<q-\delta<b$. Its middle cell $[p+\delta,q-\delta]$
