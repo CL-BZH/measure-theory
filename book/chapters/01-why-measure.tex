@@ -2341,32 +2341,27 @@ is proved in the same way, with $\sup(g+h)\le\sup g+\sup h$ on each cell.
 
 (iii) If $I\cap[a,b]$ is empty, then $g=0$ and both integrals are $0$.
 Otherwise $I\cap[a,b]$ is an interval with end points $p\le q$ in $[a,b]$,
-of length $q-p$. Let $\delta>0$, and let $P$ be the partition of $[a,b]$
-whose points are $a$, $b$, and those of the four numbers $p-\delta$,
-$p+\delta$, $q-\delta$, $q+\delta$ that lie in $(a,b)$. We bound $L(g,P)$
-from below and $U(g,P)$ from above.
+of length $q-p$. So $0\le g\le c$, $g=c$ on $(p,q)$, and $g=0$ outside
+$[p,q]$. Let $\delta>0$; one partition with three cells gives a lower
+bound, another an upper bound.
 \begin{itemize}
-  \item \emph{Lower sum.} All the terms of $L(g,P)$ are $\ge0$, since
-        $g\ge0$. If $q-p>2\delta$, the interval $[p+\delta,q-\delta]$ is a
-        cell of $P$: its end points are points of $P$, and no point of $P$
-        lies between them. It lies inside $(p,q)\subset I\cap[a,b]$, where
-        $g=c$, so its term is $c\,(q-p-2\delta)$. Hence
-        $L(g,P)\ge c\,(q-p-2\delta)$, and this also holds if
-        $q-p\le2\delta$, the right-hand side being then $\le0$.
-  \item \emph{Upper sum.} On a cell where $\sup g>0$, $g$ takes the
-        value $c$ at some point of $I\cap[a,b]\subset[p,q]$, so the cell
-        meets $[p,q]$. Let $p'=\max(a,p-\delta)$ and
-        $q'=\min(b,q+\delta)$; both are points of $P$. A cell that meets
-        $[p,q]$ has its right end point $\ge p\ge p'$, hence, as $p'$ is a
-        point of $P$, its left end point $\ge p'$; in the same way its
-        right end point is $\le q'$. So these cells lie in $[p',q']$, and
-        their lengths add up to at most $q'-p'\le q-p+2\delta$. As
-        $\sup g\le c$ on each of them, $U(g,P)\le c\,(q-p+2\delta)$.
+  \item \emph{Below.} If $q-p>2\delta$, take the partition
+        $a<p+\delta<q-\delta<b$. Its middle cell $[p+\delta,q-\delta]$
+        lies in $(p,q)$, where $g=c$, and the other two terms are $\ge0$.
+        So $\lowint_a^bg\ge L(g,P)\ge c\,(q-p-2\delta)$. If
+        $q-p\le2\delta$, this bound holds anyway, since
+        $\lowint_a^bg\ge0$.
+  \item \emph{Above.} Take the partition
+        $a\le p-\delta<q+\delta\le b$, replacing $p-\delta$ by $a$ if it
+        is less than $a$, and $q+\delta$ by $b$ if it is greater than
+        $b$ (and dropping repeated points). The first and last cells lie
+        outside $[p,q]$, where $g=0$. The middle cell has length at most
+        $q-p+2\delta$, and $g\le c$ on it. So
+        $\upint_a^bg\le U(g,P)\le c\,(q-p+2\delta)$.
 \end{itemize}
-Therefore
-$c\,(q-p)-2c\delta\le L(g,P)\le\lowint_a^bg\le\upint_a^bg\le U(g,P)
-\le c\,(q-p)+2c\delta$, using \cref{why-measure:lem:lower-upper} in the
-middle. As $\delta>0$ is arbitrary, both integrals equal $c\,(q-p)$.
+With \cref{why-measure:lem:lower-upper} in the middle,
+$c\,(q-p)-2c\delta\le\lowint_a^bg\le\upint_a^bg\le c\,(q-p)+2c\delta$. As
+$\delta>0$ is arbitrary, both integrals equal $c\,(q-p)$.
 \end{proof}
 
 \begin{theorem}[Riemann integral $=$ Jordan measure of the region under the
