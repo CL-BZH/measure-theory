@@ -2344,17 +2344,21 @@ Otherwise $I\cap[a,b]$ is an interval with end points $p\le q$ in $[a,b]$,
 of length $q-p$. So $0\le g\le c$, $g=c$ on $(p,q)$, and $g=0$ outside
 $[p,q]$.
 
-Why not simply use the partition $a\le p\le q\le b$? Because the end
-points $p$ and $q$ may or may not belong to $I$, so the value of $g$ there
-may be $c$ or $0$. If $p\notin I$, the infimum of $g$ on the cell $[p,q]$
-is $0$, and the lower sum misses the plateau. If $p\in I$, the cell
-$[a,p]$ contains the point $p$, where $g=c$, so its supremum is $c$, and
-the upper sum counts the whole of $[a,p]$. The cure is to keep the end
-points away from the cells that matter: for the lower bound, shrink the
-middle cell to $[p+\delta,q-\delta]$, which lies inside $(p,q)$; for the
-upper bound, widen it to $[p-\delta,q+\delta]$, so that the outer cells
-lie outside $[p,q]$. Either way the error is at most $2c\delta$, which
-can be made as small as we like. Precisely, let $\delta>0$.
+The natural first attempt is to take $[p,q]$ itself as a cell, with the
+partition $a\le p\le q\le b$. It does not work, because the end points $p$
+and $q$ may or may not belong to $I$, so that $g$ may be $c$ or $0$ there:
+\begin{itemize}
+  \item if $p\notin I$, then $g(p)=0$, so the infimum of $g$ on the cell
+        $[p,q]$ is $0$, and the lower sum misses the plateau;
+  \item if $p\in I$, then $g(p)=c$, so the supremum of $g$ on the cell
+        $[a,p]$ is $c$, and the upper sum counts the whole of $[a,p]$.
+\end{itemize}
+So we keep the end points away from the cells that matter, using a small
+$\delta>0$ and two partitions. For the lower bound, we shrink the middle
+cell to $[p+\delta,q-\delta]$, which lies inside $(p,q)$. For the upper
+bound, we widen it to $[p-\delta,q+\delta]$, so that the outer cells lie
+outside $[p,q]$. Either way the error is at most $2c\delta$, which can be
+made as small as we like. Here are the details.
 \begin{itemize}
   \item \emph{Below.} If $q-p>2\delta$, take the partition
         $a<p+\delta<q-\delta<b$. Its middle cell $[p+\delta,q-\delta]$
