@@ -2299,6 +2299,76 @@ $\Omega_f$ under the curve is squeezed between them. Heights from
 \label{why-measure:fig:region}
 \end{figure}
 
+The proof of the next theorem compares $f$ with \emph{staircases}: sums
+of functions that are constant on an interval and $0$ elsewhere. We first
+collect the three facts about lower and upper integrals that it uses.
+
+\begin{lemma}[Lower and upper integrals of staircases]
+\label{why-measure:lem:staircase}
+Let $g,h\colon[a,b]\to\R$ be bounded.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Monotonicity:} if $g\le h$ on $[a,b]$, then
+        $\lowint_a^bg\le\lowint_a^bh$ and $\upint_a^bg\le\upint_a^bh$.
+  \item \emph{Sums:} $\lowint_a^b(g+h)\ge\lowint_a^bg+\lowint_a^bh$ and
+        $\upint_a^b(g+h)\le\upint_a^bg+\upint_a^bh$.
+  \item \emph{Plateaus:} let $I\subset\R$ be an interval and $c\ge0$, and
+        let $g(x)=c$ for $x\in I\cap[a,b]$ and $g(x)=0$ for the other
+        $x\in[a,b]$. Then
+        $\lowint_a^bg=\upint_a^bg=c\,\abs{I\cap[a,b]}$, where
+        $\abs{I\cap[a,b]}$ is the length of the interval $I\cap[a,b]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) On each cell of a partition $P$, $g\le h$ gives
+$\inf g\le\inf h$ and $\sup g\le\sup h$, so $L(g,P)\le L(h,P)$ and
+$U(g,P)\le U(h,P)$. Hence $L(g,P)\le\lowint_a^bh$ for every $P$, and
+taking the supremum over $P$ gives $\lowint_a^bg\le\lowint_a^bh$. In the
+same way $\upint_a^bg\le U(g,P)\le U(h,P)$ for every $P$, and taking the
+infimum over $P$ gives $\upint_a^bg\le\upint_a^bh$.
+
+(ii) Let $P$ and $Q$ be partitions, and let $R$ be their common
+refinement. On a cell of $R$, every $x$ satisfies
+$g(x)+h(x)\ge\inf g+\inf h$ (infima over that cell), so
+$\inf(g+h)\ge\inf g+\inf h$ there. Multiplying by the length of the cell
+and adding, then using \cref{why-measure:lem:refine},
+\[
+  L(g+h,R)\ge L(g,R)+L(h,R)\ge L(g,P)+L(h,Q).
+\]
+So $\lowint_a^b(g+h)\ge L(g,P)+L(h,Q)$ for all $P$ and $Q$. Taking the
+supremum over $P$, then over $Q$, gives the first inequality. The second
+is proved in the same way, with $\sup(g+h)\le\sup g+\sup h$ on each cell.
+
+(iii) If $I\cap[a,b]$ is empty, then $g=0$ and both integrals are $0$.
+Otherwise $I\cap[a,b]$ is an interval with end points $p\le q$ in $[a,b]$,
+of length $q-p$. Let $\delta>0$, and let $P$ be the partition of $[a,b]$
+whose points are $a$, $b$, and those of the four numbers $p-\delta$,
+$p+\delta$, $q-\delta$, $q+\delta$ that lie in $(a,b)$. We bound $L(g,P)$
+from below and $U(g,P)$ from above.
+\begin{itemize}
+  \item \emph{Lower sum.} All the terms of $L(g,P)$ are $\ge0$, since
+        $g\ge0$. If $q-p>2\delta$, the interval $[p+\delta,q-\delta]$ is a
+        cell of $P$: its end points are points of $P$, and no point of $P$
+        lies between them. It lies inside $(p,q)\subset I\cap[a,b]$, where
+        $g=c$, so its term is $c\,(q-p-2\delta)$. Hence
+        $L(g,P)\ge c\,(q-p-2\delta)$, and this also holds if
+        $q-p\le2\delta$, the right-hand side being then $\le0$.
+  \item \emph{Upper sum.} On a cell where $\sup g>0$, $g$ takes the
+        value $c$ at some point of $I\cap[a,b]\subset[p,q]$, so the cell
+        meets $[p,q]$. Let $p'=\max(a,p-\delta)$ and
+        $q'=\min(b,q+\delta)$; both are points of $P$. A cell that meets
+        $[p,q]$ has its right end point $\ge p\ge p'$, hence, as $p'$ is a
+        point of $P$, its left end point $\ge p'$; in the same way its
+        right end point is $\le q'$. So these cells lie in $[p',q']$, and
+        their lengths add up to at most $q'-p'\le q-p+2\delta$. As
+        $\sup g\le c$ on each of them, $U(g,P)\le c\,(q-p+2\delta)$.
+\end{itemize}
+Therefore
+$c\,(q-p)-2c\delta\le L(g,P)\le\lowint_a^bg\le\upint_a^bg\le U(g,P)
+\le c\,(q-p)+2c\delta$, using \cref{why-measure:lem:lower-upper} in the
+middle. As $\delta>0$ is arbitrary, both integrals equal $c\,(q-p)$.
+\end{proof}
+
 \begin{theorem}[Riemann integral $=$ Jordan measure of the region under the
 graph]
 \label{why-measure:thm:jordan-riemann}
@@ -2306,7 +2376,11 @@ Let $f\colon[a,b]\to[0,\infty)$ be bounded, and let
 \[
   \Omega_f=\{(x,t)\in\R^2:\ a\le x\le b,\ 0\le t\le f(x)\}.
 \]
-Then $f$ is Riemann integrable if and only if $\Omega_f$ is Jordan
+Then
+\[
+  \lowint_a^bf=\Jin(\Omega_f)\quad\text{and}\quad\upint_a^bf=\Jout(\Omega_f).
+\]
+Consequently $f$ is Riemann integrable if and only if $\Omega_f$ is Jordan
 measurable, and in that case $\int_a^bf=\Jm(\Omega_f)$.
 \end{theorem}
 
@@ -2337,147 +2411,111 @@ second,
   \lowint_a^bf\le\Jin(\Omega_f)\le\Jout(\Omega_f)\le\upint_a^bf .
 \end{equation}
 
-\emph{Step 2: integrable $\Rightarrow$ measurable.} If $f$ is Riemann
-integrable, the two ends of \eqref{why-measure:eq:squeeze} are equal to
-$\int_a^bf$, hence so are the two middle terms: $\Omega_f$ is Jordan
-measurable and $\Jm(\Omega_f)=\int_a^bf$.
-
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[x=2.6cm,y=2.6cm,
+\begin{tikzpicture}[x=1.55cm,y=2.1cm,
   declare function={f(\x)=1+0.5*sin(90*\x);}]
-  % B: two boxes
-  \filldraw[fill=bookexample!25,draw=bookexample!80]
-    (0,0) rectangle (2.5,1.6);
-  \filldraw[fill=bookexample!25,draw=bookexample!80]
-    (2.5,0) rectangle (4,1.1);
-  % A: four boxes
-  \foreach \u/\v/\w/\h in {0/0/2/0.9, 0.5/0.9/1.5/1.3, 2/0/3.5/0.45,
+  \foreach \u/\v/\w/\h in {0/0/2/0.9, 0.5/1.0/1.5/1.3, 2/0/3.5/0.45,
                             3.5/0/4/0.6}
     \filldraw[fill=bookaccent!45,draw=bookaccent] (\u,\v) rectangle (\w,\h);
-  % the strip S_j, shaded over the boxes
-  \fill[black,opacity=0.08] (0.5,-0.05) rectangle (1.5,1.85);
   \draw[thick,bookpitfall,domain=0:4,samples=120] plot (\x,{f(\x)});
-  % a vertical line in the strip
-  \draw[densely dotted,thick] (1,0) -- (1,1.85);
-  % partition points
-  \foreach \p in {0,0.5,1.5,2,2.5,3.5,4}
-    \draw[densely dashed,gray] (\p,-0.05) -- (\p,1.85);
-  \draw[->] (0,0) -- (4.2,0) node[right] {$x$};
-  \draw[->] (0,0) -- (0,1.95) node[above] {$t$};
-  \node[below] at (0,-0.05) {$a$};
-  \node[below] at (0.5,-0.05) {$x_{j-1}$};
-  \node[below] at (1.5,-0.05) {$x_j$};
-  \node[below] at (4,-0.05) {$b$};
-  \node at (0.75,1.75) {$S_j$};
-  % the two sections, drawn on the left of the t-axis
-  \draw[line width=2.5pt,bookexample!80] (-0.12,0) -- (-0.12,1.6);
-  \draw[line width=2.5pt,bookaccent] (-0.24,0) -- (-0.24,1.3);
-  \draw[densely dotted,gray] (-0.24,1.3) -- (1,1.3);
-  \draw[densely dotted,gray] (-0.12,1.6) -- (1,1.6);
-  \node[bookaccent,left] at (-0.24,0.65) {$A^{(j)}$};
-  \node[bookexample!80!black,left] at (-0.12,1.6) {$B^{(j)}$};
+  \draw[->] (0,0) -- (4.25,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.7) node[above] {$t$};
+  \node[below] at (0,0) {$a$};
+  \node[below] at (4,0) {$b$};
+  \node at (1,1.15) {\small $I_2\times J_2$};
+  \node at (2,-0.3) {elementary set $A\subset\Omega_f$};
 \end{tikzpicture}
-\caption{Step~3 of the proof of \cref{why-measure:thm:jordan-riemann}.
-The elementary set $A\subset\Omega_f$ (dark, four boxes) and the
-elementary set $B\supset\Omega_f$ (dark and light, two boxes) under the
-graph of $f$ (red curve). The dashed lines are the points of $P$: the grid
-values in $x$, which are $a$, $b$ and the end points of the first sides of
-the boxes. Inside an open
-strip $S_j=(x_{j-1},x_j)\times\R$ (shaded) no box starts or stops, so
-every vertical line in the strip, such as the dotted one, cuts $A$ and $B$
-along the same sets of heights $t$: $A^{(j)}=[0,1.3]$ and $B^{(j)}=[0,1.6]$
-here, drawn as bars on the left of the $t$-axis.}
-\label{why-measure:fig:strip}
+\hfill
+\begin{tikzpicture}[x=1.55cm,y=2.1cm,
+  declare function={f(\x)=1+0.5*sin(90*\x);}]
+  \foreach \u/\v/\w/\h in {0/0/2/0.9, 2/0/3.5/0.45, 3.5/0/4/0.6}
+    \filldraw[fill=bookaccent!45,draw=bookaccent] (\u,\v) rectangle (\w,\h);
+  \filldraw[fill=bookaccent!25,draw=bookaccent,densely dashed]
+    (0.5,0.9) rectangle (1.5,1.2);
+  \draw[densely dotted,bookaccent] (0.5,1.0) rectangle (1.5,1.3);
+  \draw[->,bookaccent] (1,1.27) -- (1,1.13);
+  \draw[very thick,bookaccent!70!black]
+    (0,0.9) -- (0.5,0.9) -- (0.5,1.2) -- (1.5,1.2) -- (1.5,0.9) -- (2,0.9)
+    -- (2,0.45) -- (3.5,0.45) -- (3.5,0.6) -- (4,0.6);
+  \draw[thick,bookpitfall,domain=0:4,samples=120] plot (\x,{f(\x)});
+  \draw[->] (0,0) -- (4.25,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.7) node[above] {$t$};
+  \node[below] at (0,0) {$a$};
+  \node[below] at (4,0) {$b$};
+  \node[bookaccent!70!black] at (2.75,0.62) {$g$};
+  \node at (2,-0.3) {staircase $g\le f$};
+\end{tikzpicture}
+\caption{Step~2 of the proof of \cref{why-measure:thm:jordan-riemann}.
+Left: an elementary set $A\subset\Omega_f$, made of four boxes under the
+graph of $f$ (red curve); the box $I_2\times J_2$ floats above the first
+one. Right: the boxes slid down onto the $x$-axis, the floating one coming
+to rest on the first. The top of the stack is the staircase
+$g(x)=\sum_{i:\,x\in I_i}\abs{J_i}$, the total height of the boxes above
+$x$. It stays below $f$, and the area under it is $\mel(A)$.}
+\label{why-measure:fig:staircase}
 \end{figure}
 
-\emph{Step 3: measurable $\Rightarrow$ integrable.} The idea: cut the
-plane into vertical strips at the grid values of the boxes of the
-elementary sets that squeeze $\Omega_f$. Inside a strip no box starts or
-stops, so every vertical line cuts these sets along the same sets of
-heights $t$ (\cref{why-measure:fig:strip}). Their lengths are constants
-below and above $f$ on the strip, and they play the roles of $m_j$ and
-$M_j$ in a Darboux sum.
+\emph{Step 2: the reverse inequalities.} We show that
+$\Jin(\Omega_f)\le\lowint_a^bf$ and $\upint_a^bf\le\Jout(\Omega_f)$. The
+idea: an elementary set $A$ inside $\Omega_f$ gives a staircase $g\le f$
+whose integral is $\mel(A)$; it is obtained by sliding the boxes of $A$
+down onto the $x$-axis (\cref{why-measure:fig:staircase}).
 
-Suppose $\Omega_f$ is Jordan measurable, let $0\le f\le K$ on $[a,b]$, and
-let $\eps>0$. By \cref{why-measure:prop:squeeze} there are elementary sets
-$A\subset\Omega_f\subset B$ with $\mel(B\setminus A)\le\eps$.
-
-\emph{The partition.} Write $A$ and $B$ as finite unions of boxes, and
-consider the grid (\cref{why-measure:def:grid}) of all these boxes together
-with the box $[a,b]\times[0,K]$. Let $P=(x_0,\dots,x_n)$ be the grid values
-in the first coordinate that lie in $[a,b]$. As $a$ and $b$ are grid
-values, $x_0=a$ and $x_n=b$, so $P$ is a partition of $[a,b]$. As
-$x_{j-1}$ and $x_j$ are consecutive grid values, the open interval
-$(x_{j-1},x_j)$ is a one-dimensional cell in the first coordinate.
-
-\emph{The sections.} By \cref{why-measure:lem:grid}, each cell lies in a
-box or is disjoint from it. As $A$ is a union of some of the boxes, each
-cell lies in $A$ or is disjoint from $A$, and $A$ is the union of the
-cells it contains; the same holds for $B$. Fix $j$, and let
-$x\in(x_{j-1},x_j)$. If $(x,t)\in A$, then $(x,t)$ lies in a cell
-$C=C_1\times C_2\subset A$; as $x\in C_1$ and the one-dimensional cells are
-disjoint, $C_1=(x_{j-1},x_j)$. Hence the vertical section of $A$ at $x$ is
+\emph{Inside.} Let $A\subset\Omega_f$ be elementary. By
+\cref{why-measure:lem:grid}, $A$ is the union of pairwise disjoint
+non-empty boxes $I_1\times J_1,\dots,I_k\times J_k$, so
+$\mel(A)=\sum_i\abs{I_i}\,\abs{J_i}$. Each $I_i$ lies in $[a,b]$, since
+$A\subset\Omega_f$. For $x\in[a,b]$, let $g(x)$ be the total height of the
+boxes above $x$:
 \[
-  \{t:(x,t)\in A\}=A^{(j)},\quad\text{the union of the cells $C_2$ with
-  $(x_{j-1},x_j)\times C_2\subset A$,}
+  g(x)=\sum_{i:\ x\in I_i}\abs{J_i}.
 \]
-the same set for all $x\in(x_{j-1},x_j)$. Likewise the vertical sections
-of $B$ in the strip are all equal to the union $B^{(j)}$ of the cells $C_2$
-with $(x_{j-1},x_j)\times C_2\subset B$. These sections are finite unions
-of pairwise disjoint intervals, so $\mel(A^{(j)})$ and $\mel(B^{(j)})$ are
-the sums of the lengths of these $C_2$; and $A^{(j)}\subset B^{(j)}$ since
-$A\subset B$.
-
-\emph{Comparison with $f$.} Let $x\in(x_{j-1},x_j)$.
 \begin{itemize}
-  \item $A\subset\Omega_f$ gives $A^{(j)}\subset[0,f(x)]$, so
-        $\mel(A^{(j)})\le f(x)$. Hence $\mel(A^{(j)})\le m_j^\circ$, where
-        $m_j^\circ=\inf_{(x_{j-1},x_j)}f$.
-  \item $\Omega_f\subset B$ gives $[0,f(x)]\subset B^{(j)}$, so
-        $f(x)\le\mel(B^{(j)})$. Hence $M_j^\circ\le\mel(B^{(j)})$, where
-        $M_j^\circ=\sup_{(x_{j-1},x_j)}f$.
+  \item \emph{$g\le f$.} Fix $x\in[a,b]$. The intervals $J_i$ with
+        $x\in I_i$ are pairwise disjoint: a $t$ in two of them would put
+        $(x,t)$ in two of the disjoint boxes. They lie in $[0,f(x)]$: a $t$
+        in one of them gives $(x,t)\in A\subset\Omega_f$, so
+        $0\le t\le f(x)$. By additivity and monotonicity of elementary
+        measure in $\R$ (\cref{why-measure:prop:elementary}),
+        $g(x)=\mel\bigl(\bigcup_{i:\,x\in I_i}J_i\bigr)\le\mel([0,f(x)])
+        =f(x)$.
+  \item \emph{The lower integral of $g$.} $g$ is the sum of the $k$
+        plateaus equal to $\abs{J_i}$ on $I_i$ and $0$ elsewhere, of lower
+        integrals $\abs{J_i}\,\abs{I_i}$ by \cref{why-measure:lem:staircase}(iii).
+        By \cref{why-measure:lem:staircase}(ii), applied $k-1$ times,
+        $\lowint_a^bg\ge\sum_i\abs{I_i}\,\abs{J_i}=\mel(A)$.
 \end{itemize}
+With \cref{why-measure:lem:staircase}(i),
+$\mel(A)\le\lowint_a^bg\le\lowint_a^bf$. Taking the supremum over $A$,
+$\Jin(\Omega_f)\le\lowint_a^bf$.
 
-\emph{The gap.} For each $j$, the cells $(x_{j-1},x_j)\times C_2$ with
-$C_2\subset B^{(j)}\setminus A^{(j)}$ lie in $B$ and not in $A$. Over all
-$j$, they are pairwise disjoint boxes contained in $B\setminus A$, of
-volumes $\Delta x_j\,\vol{C_2}$. So their union is an elementary subset of
-$B\setminus A$ whose elementary measure is the sum of these volumes, and
-by monotonicity this sum is at most $\mel(B\setminus A)$. Adding first
-over $C_2$, then over $j$, and using $\mel(B^{(j)}\setminus A^{(j)})
-=\mel(B^{(j)})-\mel(A^{(j)})$,
-\[
-  \sum_{j=1}^{n}\Delta x_j\,\bigl(\mel(B^{(j)})-\mel(A^{(j)})\bigr)
-  \le\mel(B\setminus A)\le\eps .
-\]
-By the comparison with $f$,
-$M_j^\circ-m_j^\circ\le\mel(B^{(j)})-\mel(A^{(j)})$ for every $j$, so
-\begin{equation}
-\label{why-measure:eq:open-cells}
-  \sum_{j=1}^{n}\Delta x_j\,(M_j^\circ-m_j^\circ)\le\eps .
-\end{equation}
-This is almost Riemann's criterion, except that the infima and suprema are
-over open cells. To pass to closed cells, choose $\delta>0$ smaller than
-half of every $\Delta x_j$ and refine $P$ into $P_\delta$ by adding the
-points $x_{j-1}+\delta$ and $x_j-\delta$ for every $j$. The cells of
-$P_\delta$ are of two kinds:
+\emph{Outside.} Let $B\supset\Omega_f$ be elementary, the union of
+pairwise disjoint non-empty boxes $I_1\times J_1,\dots,I_l\times J_l$, and
+for $x\in[a,b]$ let $h(x)=\sum_{i:\,x\in I_i}\abs{J_i}$.
 \begin{itemize}
-  \item the $n$ cells $[x_{j-1}+\delta,x_j-\delta]$, which lie inside the
-        open cells $(x_{j-1},x_j)$, so that on them
-        $\sup f-\inf f\le M_j^\circ-m_j^\circ$;
-  \item $2n$ cells of length $\delta$, on which $\sup f-\inf f\le K$.
+  \item \emph{$f\le h$.} Fix $x\in[a,b]$. Every $t\in[0,f(x)]$ gives
+        $(x,t)\in\Omega_f\subset B$, so $t$ lies in some $J_i$ with
+        $x\in I_i$. So $[0,f(x)]$ is contained in the union of these
+        $J_i$, which are pairwise disjoint as above, and
+        $f(x)=\mel([0,f(x)])\le\sum_{i:\,x\in I_i}\abs{J_i}=h(x)$.
+  \item \emph{The upper integral of $h$.} By
+        \cref{why-measure:lem:staircase}(ii) and (iii),
+        $\upint_a^bh\le\sum_i\abs{J_i}\,\abs{I_i\cap[a,b]}
+        \le\sum_i\abs{J_i}\,\abs{I_i}=\mel(B)$.
 \end{itemize}
-Therefore, by \eqref{why-measure:eq:open-cells},
-\[
-  U(f,P_\delta)-L(f,P_\delta)
-  \le\sum_{j=1}^{n}(\Delta x_j-2\delta)(M_j^\circ-m_j^\circ)+2n\delta K
-  \le\eps+2n\delta K .
-\]
-Taking $\delta\le\eps/(2nK+1)$ makes the right-hand side less than $2\eps$.
-As $\eps$ is arbitrary, $f$ is Riemann integrable by
-\cref{why-measure:prop:criterion}, and then Step~2 gives
-$\Jm(\Omega_f)=\int_a^bf$.
+With \cref{why-measure:lem:staircase}(i),
+$\upint_a^bf\le\upint_a^bh\le\mel(B)$. Taking the infimum over $B$,
+$\upint_a^bf\le\Jout(\Omega_f)$.
+
+Together with \eqref{why-measure:eq:squeeze}, this proves
+$\lowint_a^bf=\Jin(\Omega_f)$ and $\upint_a^bf=\Jout(\Omega_f)$.
+
+\emph{Step 3: conclusion.} $\Omega_f$ is bounded, since $f$ is. By the
+two equalities, the lower and upper integrals of $f$ are equal if and only
+if the inner and outer Jordan measures of $\Omega_f$ are equal: $f$ is
+Riemann integrable if and only if $\Omega_f$ is Jordan measurable, and
+then $\int_a^bf=\Jin(\Omega_f)=\Jm(\Omega_f)$.
 \end{proof}
 
 \begin{intuition}
