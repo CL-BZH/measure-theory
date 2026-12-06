@@ -2381,8 +2381,9 @@ measurable and $\Jm(\Omega_f)=\int_a^bf$.
 \caption{Step~3 of the proof of \cref{why-measure:thm:jordan-riemann}.
 The elementary set $A\subset\Omega_f$ (dark, four boxes) and the
 elementary set $B\supset\Omega_f$ (dark and light, two boxes) under the
-graph of $f$ (red curve). The dashed lines are the points of $P$: $a$, $b$
-and the end points of the first factors of all the boxes. Inside an open
+graph of $f$ (red curve). The dashed lines are the points of $P$: the grid
+values in $x$, which are $a$, $b$ and the end points of the first sides of
+the boxes. Inside an open
 strip $S_j=(x_{j-1},x_j)\times\R$ (shaded) no box starts or stops, so
 every vertical line in the strip, such as the dotted one, cuts $A$ and $B$
 along the same sets of heights $t$: $A^{(j)}=[0,1.3]$ and $B^{(j)}=[0,1.6]$
@@ -2390,58 +2391,68 @@ here, drawn as bars on the left of the $t$-axis.}
 \label{why-measure:fig:strip}
 \end{figure}
 
-\emph{Step 3: measurable $\Rightarrow$ integrable.} Suppose $\Omega_f$ is
-Jordan measurable, let $0\le f\le K$ on $[a,b]$, and let $\eps>0$. By
-\cref{why-measure:prop:squeeze} there are elementary sets
-$A\subset\Omega_f\subset B$ with $\mel(B\setminus A)\le\eps$. Write $A$
-and $B$ as finite unions of boxes, and let $P=(x_0,\dots,x_n)$ be the
-partition of $[a,b]$ whose points are $a$, $b$, and the end points of the
-first factors of these boxes that lie in $(a,b)$.
+\emph{Step 3: measurable $\Rightarrow$ integrable.} The idea: cut the
+plane into vertical strips at the grid values of the boxes of the
+elementary sets that squeeze $\Omega_f$. Inside a strip no box starts or
+stops, so every vertical line cuts these sets along the same sets of
+heights $t$ (\cref{why-measure:fig:strip}). Their lengths are constants
+below and above $f$ on the strip, and they play the roles of $m_j$ and
+$M_j$ in a Darboux sum.
 
-Fix $j$ and consider the open strip $S_j=(x_{j-1},x_j)\times\R$
-(\cref{why-measure:fig:strip}). Let $I$ be the first factor of a box of
-$A$ or $B$, with end points $c\le d$. Neither end point lies strictly
-between $x_{j-1}$ and $x_j$. Indeed, an end point that lies in $(a,b)$ is
-one of the points of $P$, by the choice of $P$, and no point of $P$ lies
-strictly between the consecutive points $x_{j-1}$ and $x_j$; an end point
-that does not lie in $(a,b)$ is $\le a\le x_{j-1}$ or $\ge b\ge x_j$. So
-$I$ either contains $(x_{j-1},x_j)$ or is disjoint from it:
+Suppose $\Omega_f$ is Jordan measurable, let $0\le f\le K$ on $[a,b]$, and
+let $\eps>0$. By \cref{why-measure:prop:squeeze} there are elementary sets
+$A\subset\Omega_f\subset B$ with $\mel(B\setminus A)\le\eps$.
+
+\emph{The partition.} Write $A$ and $B$ as finite unions of boxes, and
+consider the grid (\cref{why-measure:def:grid}) of all these boxes together
+with the box $[a,b]\times[0,K]$. Let $P=(x_0,\dots,x_n)$ be the grid values
+in the first coordinate that lie in $[a,b]$. As $a$ and $b$ are grid
+values, $x_0=a$ and $x_n=b$, so $P$ is a partition of $[a,b]$. As
+$x_{j-1}$ and $x_j$ are consecutive grid values, the open interval
+$(x_{j-1},x_j)$ is a one-dimensional cell in the first coordinate.
+
+\emph{The sections.} By \cref{why-measure:lem:grid}, each cell lies in a
+box or is disjoint from it. As $A$ is a union of some of the boxes, each
+cell lies in $A$ or is disjoint from $A$, and $A$ is the union of the
+cells it contains; the same holds for $B$. Fix $j$, and let
+$x\in(x_{j-1},x_j)$. If $(x,t)\in A$, then $(x,t)$ lies in a cell
+$C=C_1\times C_2\subset A$; as $x\in C_1$ and the one-dimensional cells are
+disjoint, $C_1=(x_{j-1},x_j)$. Hence the vertical section of $A$ at $x$ is
+\[
+  \{t:(x,t)\in A\}=A^{(j)},\quad\text{the union of the cells $C_2$ with
+  $(x_{j-1},x_j)\times C_2\subset A$,}
+\]
+the same set for all $x\in(x_{j-1},x_j)$. Likewise the vertical sections
+of $B$ in the strip are all equal to the union $B^{(j)}$ of the cells $C_2$
+with $(x_{j-1},x_j)\times C_2\subset B$. These sections are finite unions
+of pairwise disjoint intervals, so $\mel(A^{(j)})$ and $\mel(B^{(j)})$ are
+the sums of the lengths of these $C_2$; and $A^{(j)}\subset B^{(j)}$ since
+$A\subset B$.
+
+\emph{Comparison with $f$.} Let $x\in(x_{j-1},x_j)$.
 \begin{itemize}
-  \item if $d\le x_{j-1}$ or $c\ge x_j$, then $I$ is disjoint from
-        $(x_{j-1},x_j)$;
-  \item otherwise $d>x_{j-1}$ and $c<x_j$, hence $d\ge x_j$ and
-        $c\le x_{j-1}$ by what we just saw, and
-        $(x_{j-1},x_j)\subset(c,d)\subset I$.
-\end{itemize}
-Consequently, for $x\in(x_{j-1},x_j)$, a point $(x,t)$ lies in a box
-$I\times J$ of $A$ exactly when $I$ contains $(x_{j-1},x_j)$ and $t\in J$.
-So the vertical section $\{t:(x,t)\in A\}$ is the same set $A^{(j)}$ for
-all $x\in(x_{j-1},x_j)$, namely the union of the second factors $J$ of the
-boxes of $A$ whose first factor contains $(x_{j-1},x_j)$; likewise for
-$B$, with a section $B^{(j)}$. These sections are elementary
-subsets of $\R$, and $A^{(j)}\subset B^{(j)}$ since $A\subset B$.
-\begin{itemize}
-  \item For $x\in(x_{j-1},x_j)$, $A\subset\Omega_f$ gives
-        $A^{(j)}\subset[0,f(x)]$, so $\mel(A^{(j)})\le f(x)$. Hence
-        $\mel(A^{(j)})\le m_j^\circ$, where
+  \item $A\subset\Omega_f$ gives $A^{(j)}\subset[0,f(x)]$, so
+        $\mel(A^{(j)})\le f(x)$. Hence $\mel(A^{(j)})\le m_j^\circ$, where
         $m_j^\circ=\inf_{(x_{j-1},x_j)}f$.
-  \item For $x\in(x_{j-1},x_j)$, $\Omega_f\subset B$ gives
-        $[0,f(x)]\subset B^{(j)}$, so $f(x)\le\mel(B^{(j)})$. Hence
-        $M_j^\circ\le\mel(B^{(j)})$, where
+  \item $\Omega_f\subset B$ gives $[0,f(x)]\subset B^{(j)}$, so
+        $f(x)\le\mel(B^{(j)})$. Hence $M_j^\circ\le\mel(B^{(j)})$, where
         $M_j^\circ=\sup_{(x_{j-1},x_j)}f$.
 \end{itemize}
-The set $(B\setminus A)\cap S_j$ is $(x_{j-1},x_j)\times(B^{(j)}\setminus
-A^{(j)})$. If $G\subset\R$ is elementary, written as a disjoint union of
-intervals $K_l$, then $I\times G$ is the disjoint union of the boxes
-$I\times K_l$, so $\mel(I\times G)=\vol I\,\mel(G)$. The sets
-$(B\setminus A)\cap S_j$, $j=1,\dots,n$, are disjoint elementary subsets of
-$B\setminus A$, so by additivity and monotonicity
+
+\emph{The gap.} For each $j$, the cells $(x_{j-1},x_j)\times C_2$ with
+$C_2\subset B^{(j)}\setminus A^{(j)}$ lie in $B$ and not in $A$. Over all
+$j$, they are pairwise disjoint boxes contained in $B\setminus A$, of
+volumes $\Delta x_j\,\vol{C_2}$. So their union is an elementary subset of
+$B\setminus A$ whose elementary measure is the sum of these volumes, and
+by monotonicity this sum is at most $\mel(B\setminus A)$. Adding first
+over $C_2$, then over $j$, and using $\mel(B^{(j)}\setminus A^{(j)})
+=\mel(B^{(j)})-\mel(A^{(j)})$,
 \[
   \sum_{j=1}^{n}\Delta x_j\,\bigl(\mel(B^{(j)})-\mel(A^{(j)})\bigr)
-  =\sum_{j=1}^{n}\mel\bigl((B\setminus A)\cap S_j\bigr)
   \le\mel(B\setminus A)\le\eps .
 \]
-With the two bullet points,
+By the comparison with $f$,
+$M_j^\circ-m_j^\circ\le\mel(B^{(j)})-\mel(A^{(j)})$ for every $j$, so
 \begin{equation}
 \label{why-measure:eq:open-cells}
   \sum_{j=1}^{n}\Delta x_j\,(M_j^\circ-m_j^\circ)\le\eps .
@@ -2518,10 +2529,12 @@ which agrees with the bounds $3.0752\le\Jm(D)\le3.1992$ of
 Jordan measure measures a set by finitely many boxes, from inside and from
 outside. It extends elementary measure, it is finitely additive and
 translation invariant, and it is exactly what the Riemann integral needs.
-Its weakness is the one shown by $\Q\cap[0,1]$: finite covers cannot be
-economical for sets that are spread out, so Jordan measure cannot be
-countably additive, and its measurable sets are not closed under countable
-unions. The next chapters build a measure without this weakness.
+Its weakness is the one shown by $\Q\cap[0,1]$. A finite union of
+intervals that contains every rational of $[0,1]$ has length at least $1$,
+although $\Q\cap[0,1]$ is a countable union of points of measure $0$. So
+the Jordan measurable sets are not closed under countable unions, and
+Jordan outer measure is not countably additive: $\Jout(\Q\cap[0,1])=1$,
+whereas $\Jout(\{r\})=0$ for every rational $r$. The next chapters build a measure without this weakness.
 \begin{itemize}
   \item \Cref{ch:outer-measure} replaces finite covers by countable ones:
         the \emph{Lebesgue outer measure} $\mout(E)$ is the infimum of
@@ -2580,12 +2593,15 @@ detail.
         functions are integrable, and so are bounded functions with
         finitely many discontinuities; uniform limits commute with the
         integral.
-  \item The Riemann integral cannot integrate $\ind_{\Q}$, needs bounded
-        functions on bounded intervals (other cases are improper integrals,
-        defined as limits; the conditionally convergent ones are not
-        Lebesgue integrals), is not closed under increasing
-        limits, and its space of integrable functions has holes for the
-        distance $\int|f-g|$.
+  \item The Riemann integral has four limitations. It cannot integrate
+        $\ind_{\Q}$. It is defined only for bounded functions on bounded
+        intervals; the other cases need improper integrals, defined as
+        limits, and the conditionally convergent ones, such as
+        $\int_0^\infty\frac{\sin x}{x}\,dx$, are not Lebesgue integrals.
+        An increasing limit of Riemann integrable functions need not be
+        Riemann integrable. And for the distance $\int|f-g|$, the space of
+        Riemann integrable functions has holes: some Cauchy sequences
+        have no Riemann integrable limit.
   \item Integrating and measuring sets are the same problem. A measure on
         all subsets of $\R$ with the length of intervals, countable
         additivity and translation invariance does not exist, so a class
@@ -2598,9 +2614,12 @@ detail.
         bounded $f\ge0$ is Riemann integrable if and only if the region
         under its graph is Jordan measurable, and the integral is its
         Jordan measure.
-  \item $\Q\cap[0,1]$ is a countable union of Jordan null sets with
-        $\Jin=0$ and $\Jout=1$: finite covers overestimate, and countable
-        covers are needed.
+  \item $\Q\cap[0,1]$ is a countable union of points, each Jordan
+        measurable with measure $0$, but it is not Jordan measurable:
+        $\Jin(\Q\cap[0,1])=0$ and $\Jout(\Q\cap[0,1])=1$. A finite union of
+        intervals containing it has length at least $1$, whereas countably
+        many intervals can cover it with total length as small as we like.
+        Countable covers lead to Lebesgue outer measure.
 \end{itemize}
 \end{chaptersummary}
 
