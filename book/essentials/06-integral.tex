@@ -1,0 +1,220 @@
+% Essentials of Chapter 6: The Lebesgue Integral
+\esschapter{ch:integral}{The Lebesgue Integral}{The integral is defined on
+simple functions, then as a supremum for nonnegative functions, then by
+$f=f^+-f^-$. Three convergence theorems (monotone convergence, Fatou,
+dominated convergence) say when a limit passes under the integral.}
+
+Throughout, $(X,\mathcal A,\mu)$ is a measure space.
+
+\esssection{Construction}
+
+\begin{essdef}[3]{Integral of a nonnegative simple function}{integral:def:simple}
+For a simple function $\varphi=\sum_ia_i\ind_{B_i}$ with $a_i\ge0$ and
+$B_i\in\mathcal A$, $\int\varphi\,d\mu=\sum_ia_i\mu(B_i)\in[0,\infty]$,
+with the convention $0\cdot\infty=0$. The value does not depend on the
+representation of $\varphi$ (\bk{integral:lem:representation}). For
+$E\in\mathcal A$, $\int_E\varphi\,d\mu=\int\varphi\ind_E\,d\mu$.
+\end{essdef}
+
+\begin{essdef}[3]{Integral of a nonnegative measurable function}
+  {integral:def:nonnegative}
+For measurable $f\colon X\to[0,\infty]$,
+\[
+  \int f\,d\mu=\sup\Bigl\{\int\varphi\,d\mu:\ \varphi\text{ simple},\
+  0\le\varphi\le f\Bigr\}\in[0,\infty],
+\]
+and $\int_Ef\,d\mu=\int f\ind_E\,d\mu$ for $E\in\mathcal A$. For simple
+$f$ this agrees with the previous definition (\bk{integral:lem:consistent}).
+\end{essdef}
+
+\begin{essthm}[3]{First properties}{integral:prop:first}
+Let $f,g\colon X\to[0,\infty]$ be measurable.
+\begin{tight}
+  \item Monotonicity: $f\le g$ implies $\int f\le\int g$; $E\subset F$
+        implies $\int_Ef\le\int_Ff$.
+  \item $\int cf=c\int f$ for constants $c\in[0,\infty)$.
+  \item Markov's inequality: $\mu(\{f\ge t\})\le\frac1t\int f\,d\mu$ for
+        every $t>0$.
+  \item $\int f=0$ if and only if $f=0$ almost everywhere.
+  \item If $\int f<\infty$, then $f<\infty$ almost everywhere.
+  \item If $\mu(E)=0$, then $\int_Ef=0$.
+\end{tight}
+\end{essthm}
+
+\begin{essproof}[3]{Markov's inequality and $\int f=0$}{integral:prop:first}
+The simple function $t\ind_{\{f\ge t\}}$ lies below $f$, so its integral
+$t\mu(\{f\ge t\})$ is at most $\int f$. If $\int f=0$, Markov gives
+$\mu(\{f\ge\frac1n\})=0$ for every $n$, and $\{f>0\}=\bigcup_n\{f\ge
+\frac1n\}$ is a countable union of null sets.
+\end{essproof}
+
+\esssection{Monotone convergence and Fatou's lemma}
+
+\begin{essthm}[3]{Monotone convergence theorem}{integral:thm:mct}
+Let $f_1\le f_2\le\cdots$ be measurable functions $X\to[0,\infty]$, and
+$f=\lim_nf_n$. Then $\int f\,d\mu=\lim_n\int f_n\,d\mu$ (both sides may
+be $+\infty$).
+\end{essthm}
+
+\begin{essproof}[3]{monotone convergence}{integral:thm:mct}
+The integrals $\int f_n$ increase and are bounded by $\int f$, so their
+limit $L$ satisfies $L\le\int f$. Conversely, fix a simple $\varphi$ with
+$0\le\varphi\le f$ and a number $t\in(0,1)$, and let $E_n=\{f_n\ge
+t\varphi\}$. The sets $E_n$ increase to $X$ (at each $x$, eventually
+$f_n(x)\ge t\varphi(x)$, because $t\varphi(x)<f(x)$ or $\varphi(x)=0$).
+Then $\int f_n\ge\int_{E_n}t\varphi=t\int_{E_n}\varphi\to t\int\varphi$,
+because $E\mapsto\int_E\varphi$ is a measure, continuous from below. So
+$L\ge t\int\varphi$; let $t\to1$ and take the supremum over $\varphi$.
+\end{essproof}
+
+\begin{essthm}[3]{Consequences of monotone convergence}{integral:cor:mct}
+Let $f,g,f_1,f_2,\dots\colon X\to[0,\infty]$ be measurable.
+\begin{tight}
+  \item If $\varphi_n$ are simple and $0\le\varphi_n\uparrow f$, then
+        $\int f=\lim_n\int\varphi_n$.
+  \item Additivity: $\int(f+g)=\int f+\int g$.
+  \item Series: $\int\sum_nf_n=\sum_n\int f_n$.
+  \item If $f=g$ almost everywhere, then $\int f=\int g$.
+  \item $\nu(E)=\int_Ef\,d\mu$ defines a measure on $\mathcal A$, and
+        $\nu(E)=0$ whenever $\mu(E)=0$.
+\end{tight}
+\end{essthm}
+
+\begin{essthm}[3]{Fatou's lemma}{integral:thm:fatou}
+For measurable $f_n\colon X\to[0,\infty]$,
+$\int\liminf_nf_n\,d\mu\le\liminf_n\int f_n\,d\mu$.
+\end{essthm}
+
+\begin{essproof}[3]{Fatou's lemma}{integral:thm:fatou}
+Let $g_k=\inf_{n\ge k}f_n$. Then $g_k$ increases to $\liminf_nf_n$, and
+$\int g_k\le\int f_n$ for every $n\ge k$, so $\int g_k\le\inf_{n\ge
+k}\int f_n$. Let $k\to\infty$ and apply monotone convergence to $(g_k)$.
+\end{essproof}
+
+\esssection{Integrable functions}
+
+\begin{essdef}[3]{Integrable function}{integral:def:integrable}
+A measurable $f\colon X\to[-\infty,\infty]$ is integrable if $\int|f|\,
+d\mu<\infty$. Then $\int f^+$ and $\int f^-$ are finite
+(\bk{integral:lem:parts}), and $\int f\,d\mu=\int f^+\,d\mu-\int
+f^-\,d\mu\in\R$. The integrable functions form $\mathcal L^1(\mu)$.
+\end{essdef}
+
+\begin{essthm}[3]{Linearity and monotonicity}{integral:thm:linearity}
+Let $f,g\in\mathcal L^1(\mu)$ be real-valued and $c\in\R$. Then $f+g$ and
+$cf$ are integrable, $\int(f+g)=\int f+\int g$ and $\int cf=c\int f$. If
+$f\le g$ almost everywhere, then $\int f\le\int g$. Always
+$\bigl|\int f\bigr|\le\int|f|$.
+\end{essthm}
+
+\begin{essthm}[3]{Dominated convergence theorem}{integral:thm:dct}
+Let $f_n,f$ be measurable with $f_n\to f$ almost everywhere, and suppose
+there is one integrable function $g$ with $|f_n|\le g$ almost everywhere,
+for every $n$. Then $f$ is integrable, $\int|f_n-f|\,d\mu\to0$, and
+$\int f_n\,d\mu\to\int f\,d\mu$.
+\end{essthm}
+
+\begin{essproof}[3]{dominated convergence}{integral:thm:dct}
+Discard a null set so that everything holds everywhere and $g$ is finite.
+Then $|f|\le g$, so $f$ is integrable. The functions $2g-|f_n-f|$ are
+nonnegative and tend to $2g$. Fatou's lemma gives $\int2g\le\liminf_n\int
+(2g-|f_n-f|)=\int2g-\limsup_n\int|f_n-f|$. Since $\int2g$ is finite, it can
+be cancelled: $\limsup_n\int|f_n-f|\le0$.
+\end{essproof}
+
+\begin{essthm}[2]{Bounded convergence}{integral:cor:bounded}
+If $\mu(X)<\infty$, the $f_n$ are measurable, $f_n\to f$ almost everywhere,
+and $|f_n|\le M$ for all $n$ and a constant $M$, then $\int f_n\to\int f$
+(dominate by the constant $M$, which is integrable on a finite measure
+space).
+\end{essthm}
+
+\begin{essmethod}[3]{pass a limit under the integral}
+\begin{steps}
+  \item If the $f_n$ are nonnegative and increasing: monotone
+        convergence; nothing else to check.
+  \item If the $f_n$ are nonnegative and an inequality is enough:
+        Fatou's lemma.
+  \item Otherwise: find one integrable $g$, independent of $n$, with
+        $|f_n|\le g$, and apply dominated convergence. Usual dominating
+        functions: a constant on a finite measure space; $e^{-x}$ for
+        $(1-\frac xn)^n\ind_{[0,n]}$; a bound from a Taylor expansion or the
+        mean value theorem.
+  \item For a series $\sum_nf_n$: monotone convergence if $f_n\ge0$;
+        dominated convergence with $g=\sum_n|f_n|$ if $\sum_n\int|f_n|<
+        \infty$.
+\end{steps}
+\end{essmethod}
+
+\begin{essthm}[3]{Differentiation under the integral sign}{integral:thm:differentiation}
+Let $I\subset\R$ be an open interval and $f\colon X\times I\to\R$ with
+$f(\cdot,t)$ integrable for each $t\in I$. Suppose that $\partial_tf(x,t)$
+exists for all $x$ and $t$, and that there is an integrable $g$ with
+$|\partial_tf(x,t)|\le g(x)$ for all $x$ and $t$. Then
+$F(t)=\int f(x,t)\,d\mu(x)$ is differentiable on $I$ and
+$F'(t)=\int\partial_tf(x,t)\,d\mu(x)$.
+\inwords{by the mean value theorem, the difference quotients of
+$f(x,\cdot)$ are values of $\partial_tf$, hence bounded by $g$; apply
+dominated convergence along any sequence $h_n\to0$.}
+\end{essthm}
+
+\esssection{Links with other integrals}
+
+\begin{essthm}[3]{Riemann and Lebesgue integrals agree}{integral:prop:riemann}
+If $f\colon[a,b]\to\R$ is Riemann integrable and Lebesgue measurable (for
+example continuous), then $f$ is Lebesgue integrable on $[a,b]$ and
+$\int_{[a,b]}f\,dm=\int_a^bf$. So integrals of familiar functions are
+computed with antiderivatives. (Measurability is in fact automatic,
+Chapter~\bk{ch:riemann-lebesgue}.)
+\end{essthm}
+
+\begin{essthm}[3]{Change of variables for image measures}{integral:thm:pushforward}
+Let $T\colon(X,\mathcal A)\to(Y,\mathcal C)$ be measurable and $g\colon
+Y\to[0,\infty]$ measurable. Then $\int_Yg\,d(T_*\mu)=\int_Xg\circ T\,d\mu$.
+The same holds for $g\in\mathcal L^1(T_*\mu)$, and then $g\circ T\in
+\mathcal L^1(\mu)$. For a random variable $X$:
+$\E[g(X)]=\int_\R g\,d\Prob_X$.
+\end{essthm}
+
+\begin{essthm}[2]{Translations and restrictions}{integral:lem:translation}
+For Lebesgue measurable $h\colon\R^d\to[0,\infty]$ and $y\in\R^d$,
+$\int h(x+y)\,dx=\int h(x)\,dx$. For the restriction $\mu_A(E)=\mu(E\cap
+A)$ and measurable $g\ge0$, $\int g\,d\mu_A=\int_Ag\,d\mu$
+(\bk{integral:lem:restriction}).
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Monotone convergence needs an increasing sequence: on $\R$,
+        $\ind_{[n,\infty)}$ decreases to $0$, but each integral is
+        $\infty$ (\exr{integral:exr:decreasing}).
+  \item Fatou's inequality can be strict: mass can vanish in the limit,
+        as for the tents of area $1$ or for $\ind_{[n,n+1]}$
+        (\bk{integral:ex:fatou-strict}). It also needs $f_n\ge0$: for
+        $f_n=-n\ind_{(0,1/n)}$ the inequality fails
+        (\exr{integral:exr:fatou-sign}).
+  \item Dominated convergence needs a single $g$ that works for all $n$.
+  \item Integrability requires $f$ to be measurable, not only
+        $\int|f|<\infty$. And $\int f$ is not defined when $\int f^+=\int
+        f^-=\infty$.
+  \item $f<\infty$ almost everywhere does not give $\int f<\infty$: for
+        $f=\sum_n\ind_{[0,1/n]}$ on $[0,1]$, $f$ is finite on $(0,1]$ but
+        $\int f=\sum_n\frac1n=\infty$ (\exr{integral:exr:series}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{integral:exr:dct}: $\int_0^1(1-\frac xn)^n\,dx\to1-e^{-1}$, by
+        dominated convergence (\stars{3}).
+  \item \exr{integral:exr:differentiation}: for $F(t)=\int_0^1\cos(tx)\,dx$,
+        justify $F'(t)=-\int_0^1x\sin(tx)\,dx$ (\stars{2}).
+  \item \exr{integral:exr:markov}: for $U$ uniform on $[0,1]$, compare
+        $\Prob(U\ge0.9)$ with Markov's bound applied to $U$, $U^2$, $U^4$
+        (\stars{2}).
+  \item \exr{integral:exr:expectation}: compute $\E[U^2]$ and
+        $\E[-\log(1-U)]$ through the law.
+  \item \exr{integral:exr:simple}: integrate a simple function from two
+        different representations.
+\end{tight}
+\end{essexercises}

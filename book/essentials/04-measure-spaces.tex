@@ -1,0 +1,210 @@
+% Essentials of Chapter 4: Abstract Measure Spaces
+\esschapter{ch:measure-spaces}{Abstract Measure Spaces}{A measure is a
+countably additive function on a $\sigma$-algebra. To build one, define it
+on an algebra of simple sets and extend it (Carathéodory); to identify
+one, check its values on a family closed under intersections (Dynkin).}
+
+\esssection{Measures}
+
+\begin{essdef}[3]{Measure, measure space}{measure-spaces:def:measure}
+Let $\mathcal A$ be a $\sigma$-algebra on a set $X$; $(X,\mathcal A)$ is a
+measurable space (\bk{measure-spaces:def:measurable-space}). A measure is
+a function $\mu\colon\mathcal A\to[0,\infty]$ with $\mu(\varnothing)=0$
+that is countably additive: $\mu\bigl(\bigcup_nE_n\bigr)=\sum_n\mu(E_n)$
+for pairwise disjoint $E_n\in\mathcal A$. Then $(X,\mathcal A,\mu)$ is a
+measure space. It is finite if $\mu(X)<\infty$, $\sigma$-finite if $X$ is
+a countable union of sets of finite measure, and a probability space if
+$\mu(X)=1$ (\bk{measure-spaces:def:probability}).
+\end{essdef}
+
+\begin{essex}[2]{Standard measures}{measure-spaces:ex:measures}
+Counting measure $\#(E)$ (the number of points of $E$, possibly
+$\infty$); the Dirac mass $\delta_a(E)=1$ if $a\in E$ and $0$ otherwise;
+Lebesgue measure on $\mathcal L(\R^d)$ or $\mathcal B(\R^d)$; weighted sums
+$\sum_nc_n\delta_{a_n}$ with $c_n\ge0$; the restriction
+$\mu_A(E)=\mu(E\cap A)$ of a measure to a set $A\in\mathcal A$.
+\end{essex}
+
+\begin{essthm}[3]{Rules in a measure space}{measure-spaces:prop:rules}
+Let $(X,\mathcal A,\mu)$ be a measure space and $E,F,E_n\in\mathcal A$.
+\begin{tight}
+  \item Monotonicity: if $E\subset F$, then $\mu(E)\le\mu(F)$, and
+        $\mu(F\setminus E)=\mu(F)-\mu(E)$ when $\mu(E)<\infty$.
+  \item Countable subadditivity: $\mu\bigl(\bigcup_nE_n\bigr)\le\sum_n
+        \mu(E_n)$.
+  \item Continuity from below: if $E_1\subset E_2\subset\cdots$, then
+        $\mu(E_n)\to\mu\bigl(\bigcup_nE_n\bigr)$.
+  \item Continuity from above: if $E_1\supset E_2\supset\cdots$ and
+        $\mu(E_1)<\infty$, then $\mu(E_n)\to\mu\bigl(\bigcap_nE_n\bigr)$.
+\end{tight}
+\end{essthm}
+
+\begin{essdef}[3]{Null sets, almost everywhere, completeness}{measure-spaces:def:complete}
+A set $N\in\mathcal A$ with $\mu(N)=0$ is null. A property of points holds
+almost everywhere (a.e.) if the set where it fails is contained in a null
+set. The measure space is complete if every subset of a null set belongs
+to $\mathcal A$. Every measure space has a completion, obtained by adding
+all subsets of null sets (\bk{measure-spaces:thm:completion}), and
+$(\R^d,\mathcal L,m)$ is the completion of $(\R^d,\mathcal B,m)$
+(\bk{measure-spaces:cor:lebesgue-completion}).
+\end{essdef}
+
+\esssection{Building measures}
+
+\begin{essdef}[2]{Outer measure, Carathéodory measurability}
+  {measure-spaces:def:outer}
+An outer measure on $X$ is a function $\mu^*$ on all subsets of $X$, with
+values in $[0,\infty]$, such that $\mu^*(\varnothing)=0$, $\mu^*$ is
+monotone, and $\mu^*$ is countably subadditive. A set $E\subset X$ is
+$\mu^*$-measurable if $\mu^*(A)=\mu^*(A\cap E)+\mu^*(A\setminus E)$ for
+every test set $A\subset X$.
+\end{essdef}
+
+\begin{essthm}[2]{Carathéodory's theorem}{measure-spaces:thm:caratheodory}
+For an outer measure $\mu^*$, the $\mu^*$-measurable sets form a
+$\sigma$-algebra, and the restriction of $\mu^*$ to it is a complete
+measure.
+\end{essthm}
+
+\begin{essdef}[2]{Algebra, premeasure}{measure-spaces:def:algebra}
+An algebra on $X$ is a collection $\mathcal A_0$ containing
+$\varnothing$ and closed under complements and finite unions. A
+premeasure on $\mathcal A_0$ is a function $\mu_0\colon\mathcal
+A_0\to[0,\infty]$ with $\mu_0(\varnothing)=0$ that is countably additive
+whenever it makes sense: if $A_1,A_2,\dots\in\mathcal A_0$ are pairwise
+disjoint and their union happens to be in $\mathcal A_0$, then
+$\mu_0\bigl(\bigcup_nA_n\bigr)=\sum_n\mu_0(A_n)$.
+\end{essdef}
+
+\begin{essthm}[3]{Carathéodory's extension theorem}{measure-spaces:thm:extension}
+Let $\mu_0$ be a premeasure on an algebra $\mathcal A_0$, and for
+$E\subset X$ let $\mu^*(E)=\inf\bigl\{\sum_k\mu_0(A_k):A_k\in\mathcal
+A_0,\ E\subset\bigcup_kA_k\bigr\}$. Then $\mu^*$ is an outer measure, the
+sets of $\mathcal A_0$ are $\mu^*$-measurable, and $\mu^*=\mu_0$ on
+$\mathcal A_0$. So the restriction of $\mu^*$ to $\sigma(\mathcal A_0)$ is
+a measure that extends $\mu_0$.
+\end{essthm}
+
+\begin{essmethod}[3]{construct a measure}
+\begin{steps}
+  \item Choose an algebra of simple sets: finite unions of intervals
+        $(a,b]$, of boxes, or of cylinder sets.
+  \item Define $\mu_0$ on it by a formula, and check that it is a
+        premeasure. Finite additivity is usually easy; countable
+        additivity is the real work, usually done with a compactness
+        argument.
+  \item Extend $\mu_0$ to $\sigma(\mathcal A_0)$ by Carathéodory's theorem.
+  \item Prove uniqueness with Dynkin's theorem (next section).
+\end{steps}
+\end{essmethod}
+
+\esssection{Uniqueness}
+
+\begin{essdef}[2]{$\pi$-system, $\lambda$-system}{measure-spaces:def:pi-lambda}
+A non-empty collection $\mathcal P$ of subsets of $X$ is a $\pi$-system if
+it is closed under intersections of two sets. A collection $\mathcal D$
+is a $\lambda$-system (Dynkin system) if $X\in\mathcal D$; $B\setminus
+A\in\mathcal D$ whenever $A\subset B$ are in $\mathcal D$; and the union
+of every increasing sequence of sets of $\mathcal D$ is in $\mathcal D$.
+\end{essdef}
+
+\begin{essthm}[3]{Dynkin's $\pi$-$\lambda$ theorem}{measure-spaces:thm:pi-lambda}
+If a $\lambda$-system $\mathcal D$ contains a $\pi$-system $\mathcal P$,
+then it contains $\sigma(\mathcal P)$.
+\end{essthm}
+
+\begin{essthm}[3]{Uniqueness of measures}{measure-spaces:thm:uniqueness}
+Let $\mathcal P$ be a $\pi$-system on $X$, and $\mu,\nu$ measures on
+$\sigma(\mathcal P)$ that agree on $\mathcal P$. Suppose there are sets
+$X_1\subset X_2\subset\cdots$ in $\mathcal P$ with $\bigcup_nX_n=X$ and
+$\mu(X_n)<\infty$. Then $\mu=\nu$ on $\sigma(\mathcal P)$.
+\inwords{to identify a measure, it is enough to check it on intervals,
+boxes or cylinders, provided they include an exhausting sequence of
+finite measure.}
+\end{essthm}
+
+\begin{essproof}[2]{uniqueness}{measure-spaces:thm:uniqueness}
+Suppose first $\mu(X)=\nu(X)<\infty$. The sets $E\in\sigma(\mathcal P)$
+with $\mu(E)=\nu(E)$ form a $\lambda$-system: it contains $X$, it is closed
+under proper differences (subtract finite numbers) and under increasing
+unions (continuity from below). It contains $\mathcal P$, so by Dynkin it
+contains $\sigma(\mathcal P)$. In general, apply this to the restrictions
+of $\mu$ and $\nu$ to each $X_n$, and let $n\to\infty$.
+\end{essproof}
+
+\begin{essthm}[2]{Lebesgue measure is determined by lengths}
+  {measure-spaces:cor:lebesgue-unique}
+Lebesgue measure is the only measure on $\mathcal B(\R)$ with
+$\mu((a,b])=b-a$ for all $a<b$. Each of the following families generates
+$\mathcal B(\R)$: the open intervals, the intervals $(a,b]$, the
+half-lines $(-\infty,x]$ (\bk{measure-spaces:prop:borel-generators}).
+\end{essthm}
+
+\esssection{Measures on the real line}
+
+\begin{essthm}[3]{Lebesgue--Stieltjes measures}{measure-spaces:thm:stieltjes}
+Let $F\colon\R\to\R$ be increasing and right-continuous. There is a unique
+measure $\mu_F$ on $\mathcal B(\R)$ with $\mu_F((a,b])=F(b)-F(a)$ for all
+$a\le b$.
+\end{essthm}
+
+\begin{essthm}[2]{Atoms and jumps}{measure-spaces:prop:atoms}
+With $F$ and $\mu_F$ as above and $F(x^-)=\lim_{t\uparrow x}F(t)$:
+$\mu_F(\{x\})=F(x)-F(x^-)$, so $\mu_F$ gives positive mass to a point
+exactly when $F$ jumps there. Also $\mu_F([a,b])=F(b)-F(a^-)$ and
+$\mu_F((a,b))=F(b^-)-F(a)$.
+\end{essthm}
+
+\begin{essthm}[3]{Probability measures on $\R$ and distribution functions}
+  {measure-spaces:cor:distributions}
+The distribution function of a probability measure $\mu$ on $\mathcal
+B(\R)$ is $F_\mu(x)=\mu((-\infty,x])$
+(\bk{measure-spaces:def:distribution}). The map $\mu\mapsto F_\mu$ is a
+bijection from the probability measures on $\mathcal B(\R)$ onto the
+functions $F$ that are increasing, right-continuous, with
+$F(x)\to0$ as $x\to-\infty$ and $F(x)\to1$ as $x\to+\infty$.
+\end{essthm}
+
+\begin{essex}[1]{Mixed and singular distributions}{measure-spaces:ex:mixed}
+A distribution function can jump (atoms) and also increase continuously.
+For $F=0$ on $(-\infty,0)$, $F(x)=0.3+0.5x$ on $[0,1)$ and $F=1$ on
+$[1,\infty)$, the measure $\mu_F$ has an atom $0.3$ at $0$, an atom $0.2$
+at $1$, and spreads mass $0.5$ uniformly over $(0,1)$. The Cantor function is the distribution function of a
+probability measure that has no atoms but lives on the null Cantor set
+(\bk{measure-spaces:ex:cantor-measure}).
+\end{essex}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Uniqueness needs a family closed under intersections. On
+        $\{1,2,3,4\}$, $\delta_1+\delta_3$ and $\delta_2+\delta_4$ agree on
+        $\{1,2\}$, $\{2,3\}$ and on the whole space, but they are
+        different measures (\exr{measure-spaces:exr:not-unique}).
+  \item Uniqueness needs the exhausting sets of finite measure. On
+        $\mathcal B(\R)$, counting measure and the measure that is
+        $\infty$ on every non-null set ($\infty\cdot m$) agree on all
+        intervals $(a,b]$, but not on single points.
+  \item Continuity from above needs a set of finite measure: for counting
+        measure on $\N$, $E_n=\{n,n+1,\dots\}$ decreases to $\varnothing$
+        while $\#(E_n)=\infty$ (\exr{measure-spaces:exr:counting}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{measure-spaces:exr:compute}: for $F(x)=1-\frac12e^{-x}$
+        ($x\ge0$), $F=0$ before $0$, compute $\mu_F(\{0\})=\frac12$ and the
+        masses of $(0,1]$, $[0,1]$, $(1,\infty)$ (\stars{2}).
+  \item \exr{measure-spaces:exr:translation}: a translation-invariant
+        measure on $\mathcal B(\R)$ that is finite on bounded sets is
+        $c\,m$ with $c=\mu((0,1])$ (\stars{2}).
+  \item \exr{measure-spaces:exr:atoms}: an increasing function has at
+        most countably many jumps, so $\mu_F$ has at most countably many
+        atoms.
+  \item \exr{measure-spaces:exr:finite}: a finite $\sigma$-algebra
+        consists of the unions of the blocks of a finite partition.
+  \item \exr{measure-spaces:exr:cantor}: the Cantor distribution gives
+        mass $2^{-n}$ to each of the $2^n$ intervals of $C_n$, and lives
+        on a set disjoint from where $m$ lives.
+\end{tight}
+\end{essexercises}

@@ -1,0 +1,154 @@
+% Essentials of Chapter 17: Limit Theorems
+\esschapter{ch:limit-theorems}{Limit Theorems}{For i.i.d.\ variables,
+$S_n/n\to\mu$ almost surely as soon as the mean exists (strong law), and
+the fluctuations around $n\mu$ are of size $\sigma\sqrt n$ and Gaussian
+(central limit theorem). Characteristic functions are the tool for
+convergence in distribution.}
+
+Throughout, $S_n=X_1+\dots+X_n$.
+
+\esssection{Convergence in distribution}
+
+\begin{essdef}[3]{Convergence in distribution}{limit-theorems:def:distribution}
+Random variables $X_n$, possibly defined on different probability spaces,
+converge in distribution to $X$, written $X_n\Rightarrow X$, if
+$\E[f(X_n)]\to\E[f(X)]$ for every bounded continuous $f\colon\R\to\R$. It
+is a statement about the laws only.
+\end{essdef}
+
+\begin{essthm}[2]{Distribution functions}{limit-theorems:prop:cdf}
+If $X_n\Rightarrow X$, then $F_{X_n}(x)\to F_X(x)$ at every point $x$
+where $F_X$ is continuous. Conversely, convergence of the distribution
+functions at all continuity points of $F_X$ implies $X_n\Rightarrow X$
+(\exr{limit-theorems:exr:cdf-converse}).
+\end{essthm}
+
+\begin{essthm}[2]{Comparison with the other modes (\exr{limit-theorems:exr:modes})}{}
+Convergence in probability implies convergence in distribution.
+Conversely, convergence in distribution to a constant $c$ implies
+convergence in probability to $c$. In general it does not: if $X$ is a
+fair sign $\pm1$ and $X_n=-X$, then $X_n\Rightarrow X$ but
+$|X_n-X|=2$.
+\end{essthm}
+
+\begin{essthm}[3]{Lévy's continuity theorem}{limit-theorems:thm:levy}
+$X_n\Rightarrow X$ if and only if $\varphi_{X_n}(t)\to\varphi_X(t)$ for
+every $t\in\R$.
+\end{essthm}
+
+\esssection{Laws of large numbers}
+
+\begin{essthm}[3]{Weak law of large numbers}{limit-theorems:thm:weak}
+Let $X_1,X_2,\dots\in L^2$ be uncorrelated ($\operatorname{Cov}(X_j,X_k)=0$
+for $j\ne k$), with the same mean $\mu$ and $\operatorname{Var}(X_k)\le
+C$. Then $\E\bigl[(\frac{S_n}n-\mu)^2\bigr]\le\frac Cn$, so
+$\frac{S_n}n\to\mu$ in $L^2$, and by Chebyshev
+$\Prob\bigl(\bigl|\frac{S_n}n-\mu\bigr|\ge\eps\bigr)\le\frac C{n\eps^2}$.
+\end{essthm}
+
+\begin{essproof}[3]{weak law}{limit-theorems:thm:weak}
+The variance of a sum of uncorrelated variables is the sum of the
+variances: $\E[(S_n-n\mu)^2]=\sum_k\operatorname{Var}(X_k)\le nC$. Divide
+by $n^2$, and apply Chebyshev's inequality.
+\end{essproof}
+
+\begin{essthm}[2]{Kronecker's lemma}{limit-theorems:lem:kronecker}
+If $x_1,x_2,\dots$ are real numbers and $\sum_kx_k/k$ converges, then
+$\frac1n\sum_{k\le n}x_k\to0$.
+\end{essthm}
+
+\begin{essthm}[3]{Kolmogorov's strong law of large numbers}{limit-theorems:thm:strong}
+Let $X_1,X_2,\dots$ be independent, identically distributed and
+integrable, with mean $\mu$. Then $\frac{S_n}n\to\mu$ almost surely and in
+$L^1$. Integrability is necessary: if $\E|X_1|=\infty$, $S_n/n$ converges
+with probability $0$ (\exr{limit-theorems:exr:converse}).
+\end{essthm}
+
+\begin{essproof}[2]{strong law, the plan}{limit-theorems:thm:strong}
+Truncate: $Y_k=X_k\ind_{\{|X_k|\le k\}}$; the layer cake formula and
+Borel--Cantelli show that $Y_k=X_k$ for all large $k$, almost surely.
+The centred variables $(Y_k-\E Y_k)/k$ form a martingale bounded in $L^2$,
+since $\sum_k\operatorname{Var}(Y_k)/k^2<\infty$; so their series
+converges almost surely, and Kronecker's lemma gives
+$\frac1n\sum_{k\le n}(Y_k-\E Y_k)\to0$. Finally $\E Y_k\to\mu$ by dominated
+convergence. Convergence in $L^1$ follows from uniform integrability of
+$\{S_n/n\}$.
+\end{essproof}
+
+\esssection{The central limit theorem}
+
+\begin{essthm}[3]{Central limit theorem}{limit-theorems:thm:clt}
+Let $X_1,X_2,\dots$ be i.i.d.\ with mean $\mu$ and variance
+$\sigma^2\in(0,\infty)$. Then
+\[
+  \frac{S_n-n\mu}{\sigma\sqrt n}\Rightarrow Z\sim\mathcal N(0,1);\quad
+  \text{in particular}\quad\Prob\Bigl(\frac{S_n-n\mu}{\sigma\sqrt n}\le x
+  \Bigr)\to\Phi(x)=\int_{-\infty}^x\frac{e^{-z^2/2}}{\sqrt{2\pi}}\,dz
+\]
+for every $x\in\R$.
+\end{essthm}
+
+\begin{essproof}[3]{central limit theorem}{limit-theorems:thm:clt}
+Assume $\mu=0$, $\sigma=1$, and let $\varphi$ be the characteristic
+function of $X_1$. Then $T_n=S_n/\sqrt n$ has characteristic function
+$\varphi(t/\sqrt n)^n$. The Taylor bound $|e^{ix}-1-ix+\frac{x^2}2|\le
+\min(\frac{|x|^3}6,x^2)$ (\bk{limit-theorems:lem:taylor}) and dominated
+convergence give $\varphi(u)=1-\frac{u^2}2+u^2\eps(u)$ with
+$\eps(u)\to0$. Since $|\prod a_k-\prod b_k|\le\sum|a_k-b_k|$ for complex
+numbers of modulus at most $1$, $\varphi(t/\sqrt n)^n$ is within
+$t^2\eps(t/\sqrt n)$ of $(1-\frac{t^2}{2n})^n\to e^{-t^2/2}$. Conclude by
+Lévy's continuity theorem.
+\end{essproof}
+
+\begin{essmethod}[3]{approximate a probability with the central limit
+theorem}
+\begin{steps}
+  \item Identify $S_n$ as a sum of i.i.d.\ variables, and compute $n\mu$
+        and $\sigma\sqrt n$.
+  \item Standardise: $\Prob(S_n\ge s)=\Prob\bigl(\frac{S_n-n\mu}{\sigma
+        \sqrt n}\ge\frac{s-n\mu}{\sigma\sqrt n}\bigr)\approx1-\Phi\bigl(
+        \frac{s-n\mu}{\sigma\sqrt n}\bigr)$.
+  \item For integer-valued $S_n$, use the continuity correction: replace
+        $s$ by $s-\frac12$.
+\end{steps}
+Example: for $1000$ fair coins, $\Prob(S\ge530)\approx1-\Phi\bigl(
+\frac{29.5}{\sqrt{250}}\bigr)\approx0.031$, the exact value
+(\bk{limit-theorems:ex:coins}).
+\end{essmethod}
+
+\begin{essex}[2]{Laws of large numbers and CLT together}{}
+For i.i.d.\ variables with mean $\mu$ and variance $\sigma^2$,
+$\frac{S_n}n\approx\mu+\frac\sigma{\sqrt n}Z$ with $Z\sim\mathcal N(0,1)$:
+the strong law gives the first term, the central limit theorem the
+second. Only $\mu$ and $\sigma$ survive in the limit.
+\end{essex}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Without a mean, averaging does not help: if the $X_k$ are i.i.d.\
+        standard Cauchy (density $\frac1{\pi(1+x^2)}$, characteristic
+        function $e^{-|t|}$), then $S_n/n$ is standard Cauchy for every
+        $n$ (\exr{limit-theorems:exr:cauchy}).
+  \item The central limit theorem is a statement about distributions:
+        $\frac{S_n-n\mu}{\sigma\sqrt n}$ does not converge in probability
+        or almost surely.
+  \item Convergence of distribution functions is only required at
+        continuity points of the limit: $X_n=\frac1n$ converges in
+        distribution to $0$, but $F_{X_n}(0)=0\not\to1=F_0(0)$.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{limit-theorems:exr:bernstein}: the Bernstein polynomials
+        $B_n(p)=\E[f(S_n/n)]$ converge uniformly to $f$ on $[0,1]$, by the
+        weak law (Weierstrass's theorem) (\stars{3}).
+  \item \exr{limit-theorems:exr:empirical}: empirical distribution
+        functions converge almost surely, with Gaussian fluctuations of
+        variance $F(x)(1-F(x))/n$ (\stars{2}).
+  \item \exr{limit-theorems:exr:converse}: if $\E|X_1|=\infty$, then
+        $|X_n|>n$ infinitely often, and $S_n/n$ diverges almost surely.
+  \item \exr{limit-theorems:exr:modes}: convergence in probability,
+        in distribution, and to a constant.
+\end{tight}
+\end{essexercises}

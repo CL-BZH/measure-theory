@@ -1,0 +1,184 @@
+% Essentials of Chapter 14: Expectation, Laws and Characteristic Functions
+\esschapter{ch:expectation}{Expectation, Laws and Characteristic
+Functions}{Expectation is the integral over $\Omega$, computed through the
+law (transfer formula). Independence multiplies expectations and
+convolves laws. Characteristic functions turn convolutions into products
+and determine the law.}
+
+Throughout, $(\Omega,\mathcal F,\Prob)$ is a probability space and $X,Y$
+are random variables on it.
+
+\esssection{Expectation and moments}
+
+\begin{essdef}[3]{Expectation, moments, variance, covariance}
+  {expectation:def:expectation}
+For $X\ge0$, or $X$ integrable, $\E[X]=\int_\Omega X\,d\Prob$. We write
+$X\in L^p$ if $\E|X|^p<\infty$; then $\E[X^k]$ is the $k$-th moment, for
+integers $1\le k\le p$. For $X,Y\in L^2$, $\operatorname{Var}(X)=\E[(X-
+\E X)^2]=\E[X^2]-(\E X)^2$ and $\operatorname{Cov}(X,Y)=\E[(X-\E X)(Y-\E
+Y)]=\E[XY]-\E X\,\E Y$ (\bk{expectation:lem:moments}).
+\end{essdef}
+
+\begin{essthm}[3]{Transfer formula}{expectation:prop:transfer}
+Let $X$ have law $\Prob_X$ and let $g\colon\R\to\R$ be Borel. Then $g(X)$
+is integrable if and only if $g\in\mathcal L^1(\Prob_X)$, and
+$\E[g(X)]=\int_\R g\,d\Prob_X$. The same holds for $g\ge0$ without
+integrability, and for random vectors and Borel $g\colon\R^n\to\R$. If
+$\Prob_X$ has density $p$, then $\E[g(X)]=\int g(x)p(x)\,dx$.
+\end{essthm}
+
+\begin{essthm}[3]{Markov's and Chebyshev's inequalities}{expectation:prop:chebyshev}
+For $t>0$: $\Prob(|X|\ge t)\le\E|X|/t$; and if $X\in L^2$,
+$\Prob(|X-\E X|\ge t)\le\operatorname{Var}(X)/t^2$.
+\end{essthm}
+
+\begin{essthm}[3]{Jensen's inequality}{expectation:thm:jensen}
+Let $\varphi$ be convex on an open interval $I$, and $X$ integrable with
+$X\in I$ almost surely. Then $\E X\in I$, $\E[\varphi(X)]$ is defined in
+$(-\infty,\infty]$, and $\varphi(\E X)\le\E[\varphi(X)]$.
+\end{essthm}
+
+\begin{essproof}[3]{Jensen's inequality}{expectation:thm:jensen}
+A convex function has a supporting line at each point of $I$
+(\bk{expectation:lem:support}): with $x_0=\E X$, there is $c$ with
+$\varphi(x)\ge\varphi(x_0)+c(x-x_0)$ for all $x\in I$. Put $x=X$ and take
+expectations: $\E[\varphi(X)]\ge\varphi(x_0)+c(\E X-x_0)=\varphi(\E X)$.
+\end{essproof}
+
+\begin{essex}[2]{Normal moments}{expectation:ex:normal}
+A standard normal $Z$ has density $\gamma(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}$,
+$\E Z=0$ and $\E Z^2=1$; more generally $\E Z^{2k}=(2k-1)(2k-3)\cdots1$ and
+$\E Z^{2k+1}=0$ (\exr{expectation:exr:normal-moments}). The variable
+$\mu+\sigma Z$ ($\sigma>0$) has the law $\mathcal N(\mu,\sigma^2)$, with
+mean $\mu$ and variance $\sigma^2$.
+\end{essex}
+
+\esssection{Densities}
+
+\begin{essthm}[3]{Densities under monotone maps}{expectation:thm:transformation}
+Let $X$ have density $p$, with $X\in I$ almost surely for an open interval
+$I$, and let $g\colon I\to J$ be a continuously differentiable bijection
+onto an open interval $J$, with $g'\ne0$. Then $Y=g(X)$ has density
+$q(y)=p(g^{-1}(y))\,|(g^{-1})'(y)|$ for $y\in J$, and $q=0$ outside $J$.
+\end{essthm}
+
+\begin{essmethod}[3]{find the law of $Y=g(X)$}
+\begin{steps}
+  \item If $g$ is a $C^1$ bijection with $g'\ne0$: use the formula above.
+        Examples: $e^Z$ is log-normal, and $-\frac1\lambda\log U$ is
+        exponential with rate $\lambda$ for $U$ uniform
+        (\bk{expectation:ex:lognormal}).
+  \item Otherwise, compute $\Prob(Y\le y)$ by splitting the domain into
+        pieces where $g$ is monotone, then differentiate. Example: $Z^2$
+        has density $\frac1{\sqrt{2\pi y}}e^{-y/2}$ on $(0,\infty)$
+        (\exr{expectation:exr:chi-square}).
+  \item Or compute $\E[h(Y)]=\int h(g(x))p(x)\,dx$ for every bounded Borel
+        $h$, and change variables to read off the density.
+  \item For a sum of independent variables, use convolution or
+        characteristic functions (below).
+\end{steps}
+\end{essmethod}
+
+\esssection{Independence}
+
+\begin{essthm}[3]{Independence and densities}{expectation:prop:joint}
+Let $X$ and $Y$ have densities $p$ and $q$. Then $X$ and $Y$ are
+independent if and only if $(X,Y)$ has the joint density $p(x)q(y)$.
+\end{essthm}
+
+\begin{essthm}[3]{Products and sums of independent variables}
+  {expectation:thm:independent}
+Let $X$ and $Y$ be independent.
+\begin{tight}
+  \item If $X,Y$ are integrable, then $XY$ is integrable and $\E[XY]=\E
+        X\,\E Y$. If $X,Y\in L^2$, then $\operatorname{Cov}(X,Y)=0$ and
+        $\operatorname{Var}(X+Y)=\operatorname{Var}X+\operatorname{Var}Y$.
+  \item The law of $X+Y$ is the convolution $\Prob_X*\Prob_Y(B)=\int
+        \Prob_X(B-y)\,d\Prob_Y(y)$.
+  \item If $X$ has density $p$, then $X+Y$ has density $z\mapsto\int
+        p(z-y)\,d\Prob_Y(y)$; if $Y$ also has density $q$, this is
+        $(p*q)(z)=\int p(z-y)q(y)\,dy$.
+\end{tight}
+\end{essthm}
+
+\begin{essproof}[2]{$\E[XY]=\E X\,\E Y$}{expectation:thm:independent}
+The joint law of $(X,Y)$ is $\Prob_X\otimes\Prob_Y$. By the transfer
+formula, $\E|XY|=\int\!\int|x||y|\,d\Prob_X\,d\Prob_Y=\E|X|\,\E|Y|$ by
+Tonelli, so $XY$ is integrable; then Fubini gives $\E[XY]=\int\!\int
+xy\,d\Prob_X\,d\Prob_Y=\E X\,\E Y$.
+\end{essproof}
+
+\esssection{Characteristic functions}
+
+\begin{essdef}[3]{Characteristic function}{expectation:def:cf}
+The characteristic function of $X$ is $\varphi_X(t)=\E[e^{itX}]=\E[\cos
+tX]+i\,\E[\sin tX]$, for $t\in\R$. It depends only on the law of $X$.
+\end{essdef}
+
+\begin{essthm}[3]{Properties of characteristic functions}{expectation:prop:cf}
+\begin{tight}
+  \item $\varphi_X(0)=1$, $|\varphi_X(t)|\le1$,
+        $\varphi_X(-t)=\overline{\varphi_X(t)}$, and $\varphi_X$ is
+        uniformly continuous.
+  \item $\varphi_{aX+b}(t)=e^{itb}\varphi_X(at)$ for real $a,b$.
+  \item If $X$ and $Y$ are independent, $\varphi_{X+Y}=\varphi_X\varphi_Y$.
+  \item If $\E|X|^k<\infty$, then $\varphi_X$ is $k$ times continuously
+        differentiable, $\varphi_X^{(j)}(t)=\E[(iX)^je^{itX}]$ for $j\le
+        k$, and in particular $\varphi_X^{(j)}(0)=i^j\E[X^j]$.
+\end{tight}
+\end{essthm}
+
+\begin{essthm}[3]{Standard characteristic functions}{expectation:prop:gaussian-cf}
+If $Z$ is standard normal, $\varphi_Z(t)=e^{-t^2/2}$, so $\mathcal
+N(\mu,\sigma^2)$ has characteristic function $e^{i\mu t-\sigma^2t^2/2}$.
+A fair sign $\pm1$ gives $\cos t$; the uniform law on $[-1,1]$ gives
+$\frac{\sin t}t$; the exponential law with rate $1$ gives
+$\frac1{1-it}$ (\bk{expectation:ex:cf}).
+\end{essthm}
+
+\begin{essthm}[3]{Uniqueness}{expectation:thm:uniqueness}
+If $\varphi_X=\varphi_Y$, then $X$ and $Y$ have the same law.
+\inwords{add an independent $\sigma Z$, with $Z$ standard normal: the
+density of $X+\sigma Z$ is an explicit integral of $\varphi_X$, so the
+law of $X+\sigma Z$ is determined by $\varphi_X$; let $\sigma\to0$.}
+\end{essthm}
+
+\begin{essex}[3]{Sums of independent normal or Poisson variables}
+  {expectation:ex:normal-sum}
+If $X\sim\mathcal N(\mu_1,\sigma_1^2)$ and $Y\sim\mathcal
+N(\mu_2,\sigma_2^2)$ are independent, then $\varphi_{X+Y}(t)=
+e^{i(\mu_1+\mu_2)t-(\sigma_1^2+\sigma_2^2)t^2/2}$, so $X+Y\sim\mathcal
+N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$ by uniqueness. In the same way, the
+sum of independent Poisson variables with parameters $\lambda$ and $\mu$
+is Poisson with parameter $\lambda+\mu$, since
+$\varphi(t)=e^{\lambda(e^{it}-1)}$ (\exr{expectation:exr:poisson}).
+\end{essex}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Uncorrelated does not mean independent: if $X$ is uniform on
+        $\{-1,0,1\}$ and $Y=X^2$, then $\operatorname{Cov}(X,Y)=0$, but
+        $Y$ is a function of $X$ (\exr{expectation:exr:uncorrelated}).
+  \item The additivity of variances only needs $\operatorname{Cov}(X,Y)
+        =0$; but $\E[XY]=\E X\,\E Y$ does not imply independence.
+  \item The density formula needs a bijection; for $Z^2$, the two
+        branches $\pm\sqrt y$ must be added.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{expectation:exr:exponentials}: for independent exponentials
+        with rates $\lambda,\mu$, $\min(X,Y)$ is exponential with rate
+        $\lambda+\mu$ and $\Prob(X<Y)=\frac\lambda{\lambda+\mu}$
+        (\stars{3}).
+  \item \exr{expectation:exr:poisson}: the Poisson characteristic
+        function, its mean and variance $\lambda$, and sums (\stars{3}).
+  \item \exr{expectation:exr:jensen}: from Jensen, $\|X\|_p\le\|X\|_q$ for
+        $p\le q$, $\E\log X\le\log\E X$, and the AM--GM inequality
+        (\stars{2}).
+  \item \exr{expectation:exr:inversion}: if $\int|\varphi_X|<\infty$,
+        then $X$ has the density $\frac1{2\pi}\int e^{-itz}\varphi_X(t)\,
+        dt$.
+\end{tight}
+\end{essexercises}

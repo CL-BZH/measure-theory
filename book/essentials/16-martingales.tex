@@ -1,0 +1,240 @@
+% Essentials of Chapter 16: Martingales
+\esschapter{ch:martingales}{Martingales}{A martingale is a fair game: the
+best prediction of tomorrow's value is today's value. No bounded strategy
+and no bounded stopping rule can beat it (optional stopping), a martingale
+bounded in $L^1$ converges almost surely (upcrossings), and uniform
+integrability adds convergence in $L^1$.}
+
+Throughout, $(\Omega,\mathcal F,\Prob)$ is a probability space.
+
+\esssection{Definitions and examples}
+
+\begin{essdef}[3]{Filtration, martingale}{martingales:def:martingale}
+A filtration is an increasing sequence of $\sigma$-algebras $\mathcal
+F_0\subset\mathcal F_1\subset\dots\subset\mathcal F$; $\mathcal F_n$ is
+the information available at time $n$. A sequence $(X_n)_{n\ge0}$ is
+adapted if each $X_n$ is $\mathcal F_n$-measurable. An adapted sequence of
+integrable random variables is a martingale if $\E[X_{n+1}\mid\mathcal
+F_n]=X_n$ for all $n$; a submartingale if $\E[X_{n+1}\mid\mathcal F_n]\ge
+X_n$; a supermartingale if $\E[X_{n+1}\mid\mathcal F_n]\le X_n$.
+\end{essdef}
+
+\begin{essthm}[3]{Several steps}{martingales:lem:steps}
+If $X$ is a martingale, then $\E[X_m\mid\mathcal F_n]=X_n$ for all $m\ge
+n$, and $\E X_n=\E X_0$ for all $n$. For a submartingale,
+$\E[X_m\mid\mathcal F_n]\ge X_n$ and $\E X_n$ increases with $n$. (Tower
+rule, by induction on $m$.)
+\end{essthm}
+
+\begin{essex}[3]{The main examples}{martingales:ex:examples}
+\begin{tight}
+  \item Sums: if $\xi_1,\xi_2,\dots$ are independent, integrable, with
+        $\E\xi_k=0$, then $S_n=\xi_1+\dots+\xi_n$ ($S_0=0$) is a martingale
+        for $\mathcal F_n=\sigma(\xi_1,\dots,\xi_n)$. With fair $\pm1$
+        steps, $S$ is the simple random walk.
+  \item Squares: if moreover $\E\xi_k^2=\sigma^2<\infty$, then
+        $S_n^2-n\sigma^2$ is a martingale.
+  \item Products: if $\eta_k\ge0$ are independent with $\E\eta_k=1$, then
+        $M_n=\eta_1\cdots\eta_n$ ($M_0=1$) is a martingale; likelihood
+        ratios are of this form.
+  \item Doob's martingale: for integrable $X$ and any filtration,
+        $X_n=\E[X\mid\mathcal F_n]$ is a martingale (tower rule): the
+        successive predictions of $X$ as information accumulates.
+  \item Convex functions: if $X$ is a martingale and $\varphi$ is convex
+        with $\varphi(X_n)$ integrable, $\varphi(X_n)$ is a submartingale
+        (conditional Jensen); for example $|X_n|$, $X_n^2$, $(X_n-a)^+$.
+\end{tight}
+\end{essex}
+
+\begin{essmethod}[3]{show that a process is a martingale}
+\begin{steps}
+  \item Check that $X_n$ is $\mathcal F_n$-measurable and integrable.
+  \item Write $X_{n+1}$ as $X_n$ plus a term involving the new
+        information, for example $X_{n+1}=X_n+\xi_{n+1}$ or
+        $X_{n+1}=X_n\eta_{n+1}$.
+  \item Compute $\E[X_{n+1}\mid\mathcal F_n]$ with the rules: take out
+        what is known ($X_n$), and use independence for the new variable.
+\end{steps}
+\end{essmethod}
+
+\esssection{Strategies and stopping times}
+
+\begin{essthm}[3]{You cannot beat a fair game}{martingales:prop:transform}
+A sequence $(H_n)_{n\ge1}$ is predictable if each $H_n$ is $\mathcal
+F_{n-1}$-measurable (a stake decided before round $n$). The martingale
+transform is $(H\cdot X)_n=\sum_{k=1}^nH_k(X_k-X_{k-1})$, the fortune of a
+player staking $H_k$ in round $k$. If $H$ is predictable and bounded and
+$X$ is a martingale, then $H\cdot X$ is a martingale. If $X$ is a sub-
+(super)martingale and moreover $H\ge0$, so is $H\cdot X$.
+\end{essthm}
+
+\begin{essthm}[2]{Doob decomposition}{martingales:prop:doob-decomposition}
+Every adapted integrable sequence $X$ can be written uniquely as
+$X_n=X_0+M_n+A_n$, with $M$ a martingale, $A$ predictable, and
+$M_0=A_0=0$. $X$ is a submartingale if and only if $A$ is increasing.
+(Take $A_n-A_{n-1}=\E[X_n-X_{n-1}\mid\mathcal F_{n-1}]$.)
+\end{essthm}
+
+\begin{essdef}[3]{Stopping time, stopped process}{martingales:def:stopping}
+A stopping time is a random variable $\tau$ with values in
+$\{0,1,2,\dots\}\cup\{\infty\}$ such that $\{\tau\le n\}\in\mathcal F_n$
+for every $n$; equivalently $\{\tau=n\}\in\mathcal F_n$ for every $n$
+(\bk{martingales:lem:stopping}). Whether to stop at time $n$ is decided
+from the information at time $n$. The stopped process is
+$X^\tau_n=X_{\tau\wedge n}$, with $\tau\wedge n=\min(\tau,n)$. The first
+time a process enters a Borel set is a stopping time; the last time is
+not, in general.
+\end{essdef}
+
+\begin{essthm}[3]{Optional stopping theorem}{martingales:thm:optional}
+Let $X$ be a martingale and $\tau$ a stopping time.
+\begin{tight}
+  \item The stopped process $X^\tau$ is a martingale; in particular
+        $\E[X_{\tau\wedge n}]=\E X_0$ for every $n$.
+  \item If $\tau$ is bounded, then $\E[X_\tau]=\E X_0$.
+  \item If $\tau<\infty$ almost surely and the family
+        $(X_{\tau\wedge n})_n$ is uniformly integrable (for instance
+        $|X_{\tau\wedge n}|\le C$ for all $n$), then $X_\tau$ is
+        integrable and $\E[X_\tau]=\E X_0$.
+\end{tight}
+For submartingales the same holds with $\ge$, for supermartingales with
+$\le$.
+\end{essthm}
+
+\begin{essproof}[3]{optional stopping}{martingales:thm:optional}
+(i) $X_{\tau\wedge n}=X_0+(H\cdot X)_n$ with the predictable stake
+$H_k=\ind_{\{\tau\ge k\}}$ (bet one unit until stopping), and
+$\{\tau\ge k\}=\{\tau\le k-1\}^c\in\mathcal F_{k-1}$; apply the transform
+proposition. (ii) If $\tau\le N$, then $X_\tau=X_{\tau\wedge N}$. (iii)
+$X_{\tau\wedge n}\to X_\tau$ almost surely, and uniform integrability lets
+the expectations pass to the limit (Vitali's theorem).
+\end{essproof}
+
+\begin{essex}[3]{Gambler's ruin}{martingales:ex:ruin}
+Let $S$ be the simple random walk and, for integers $a,b>0$, let $\tau$ be
+the first time $S$ hits $-a$ or $b$. Then $\tau<\infty$ almost surely, and
+the stopped walk is bounded by $\max(a,b)$, so optional stopping gives
+$\E[S_\tau]=0$, that is $b\,\Prob(S_\tau=b)-a\,(1-\Prob(S_\tau=b))=0$:
+\[
+  \Prob(S_\tau=b)=\frac a{a+b}.
+\]
+Applied to the martingale $S_n^2-n$, the same method gives
+$\E\tau=ab$ (\exr{martingales:exr:ruin-time}).
+\end{essex}
+
+\begin{essmethod}[3]{compute with optional stopping}
+\begin{steps}
+  \item Choose a martingale adapted to the question: $S_n$ for exit
+        probabilities, $S_n^2-n\sigma^2$ for expected durations, a product
+        martingale for likelihood ratios.
+  \item Check that $\tau<\infty$ almost surely and that the stopped
+        process is bounded or uniformly integrable; or apply the theorem
+        at $\tau\wedge n$ and let $n\to\infty$ with monotone or dominated
+        convergence.
+  \item Write $\E[X_\tau]=\E X_0$ and solve for the unknown.
+\end{steps}
+\end{essmethod}
+
+\esssection{Inequalities and convergence}
+
+\begin{essthm}[2]{Doob's maximal inequality}{martingales:thm:maximal}
+Let $X$ be a nonnegative submartingale, $X_n^*=\max_{k\le n}X_k$, and
+$\lambda>0$. Then $\lambda\,\Prob(X_n^*\ge\lambda)\le\E\bigl[X_n
+\ind_{\{X_n^*\ge\lambda\}}\bigr]\le\E X_n$.
+\inwords{Markov's inequality for the running maximum, at the cost of the
+last value only. Stop at the first time $X_k\ge\lambda$.}
+\end{essthm}
+
+\begin{essthm}[2]{Doob's $L^p$ inequality}{martingales:thm:lp}
+Let $X$ be a nonnegative submartingale and $1<p<\infty$. Then
+$\|X_n^*\|_p\le\frac p{p-1}\|X_n\|_p$. In particular, for a martingale
+$M$, $\E\bigl[\max_{k\le n}M_k^2\bigr]\le4\E[M_n^2]$.
+\end{essthm}
+
+\begin{essthm}[2]{Upcrossing inequality}{martingales:lem:upcrossing}
+For $a<b$, let $U_n[a,b]$ be the number of upcrossings of $[a,b]$ by
+$X_0,\dots,X_n$ (passages from below $a$ to above $b$). If $X$ is a
+submartingale, $(b-a)\E\bigl[U_n[a,b]\bigr]\le\E[(X_n-a)^+]$.
+\inwords{buy below $a$, sell above $b$: each upcrossing gains at least
+$b-a$, and a fair game cannot pay more on average than the final
+position.}
+\end{essthm}
+
+\begin{essthm}[3]{Martingale convergence theorem}{martingales:thm:convergence}
+Let $X$ be a submartingale with $\sup_n\E[X_n^+]<\infty$ (for instance a
+martingale bounded in $L^1$). Then $X_n$ converges almost surely to an
+integrable random variable $X_\infty$. In particular, a nonnegative
+supermartingale converges almost surely (\bk{martingales:cor:nonnegative}).
+\end{essthm}
+
+\begin{essproof}[2]{martingale convergence}{martingales:thm:convergence}
+For rationals $a<b$, the upcrossing inequality and monotone convergence
+give $\E[U_\infty[a,b]]<\infty$, so $X$ crosses $[a,b]$ finitely often,
+almost surely. If $X_n$ did not converge in $[-\infty,\infty]$, there
+would be rationals with $\liminf X_n<a<b<\limsup X_n$, hence infinitely
+many upcrossings: a countable union of null events. Fatou's lemma gives
+$\E|X_\infty|\le\liminf\E|X_n|<\infty$, so the limit is finite and
+integrable.
+\end{essproof}
+
+\begin{essthm}[3]{Uniformly integrable martingales}{martingales:thm:ui}
+For a martingale $X$ the following are equivalent:
+\begin{tight}
+  \item $X$ is uniformly integrable;
+  \item $X_n$ converges almost surely and in $L^1$ to some $X_\infty$;
+  \item there is an integrable $Y$ with $X_n=\E[Y\mid\mathcal F_n]$ for all
+        $n$.
+\end{tight}
+Then $X_n=\E[X_\infty\mid\mathcal F_n]$, and if $X_n=\E[Y\mid\mathcal
+F_n]$, then $X_\infty=\E[Y\mid\mathcal F_\infty]$ with $\mathcal
+F_\infty=\sigma\bigl(\bigcup_n\mathcal F_n\bigr)$ (Lévy's upward
+theorem).
+\end{essthm}
+
+\begin{essthm}[3]{Martingales bounded in $L^2$}{martingales:thm:l2}
+Let $X$ be a martingale with $\sup_n\E[X_n^2]<\infty$. Then $X_n$
+converges almost surely and in $L^2$. Moreover the increments are
+orthogonal: $\E[X_n^2]=\E[X_0^2]+\sum_{k=1}^n\E[(X_k-X_{k-1})^2]$.
+\end{essthm}
+
+\begin{essex}[2]{Random signs}{martingales:ex:signs}
+Let $\eps_k$ be independent fair signs $\pm1$ and $\sum_ka_k^2<\infty$.
+Then $X_n=\sum_{k\le n}\eps_ka_k$ is a martingale with $\E[X_n^2]=
+\sum_{k\le n}a_k^2$ bounded, so the series $\sum_k\eps_ka_k$ converges
+almost surely. For example $\sum_k\pm\frac1k$ converges almost surely,
+although $\sum_k\frac1k$ diverges.
+\end{essex}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Optional stopping needs its hypotheses. For the simple random
+        walk and $\sigma=\inf\{n:S_n=1\}$, $\sigma<\infty$ almost surely
+        and $S_\sigma=1$, so $\E S_\sigma=1\ne0=\E S_0$: the stopped walk
+        is not uniformly integrable (it can go very low before reaching
+        $1$).
+  \item The doubling strategy wins $1$ almost surely, but needs unbounded
+        stakes and unbounded credit; at every bounded time its expected
+        gain is $0$ (\exr{martingales:exr:doubling}).
+  \item A martingale bounded in $L^1$ converges almost surely, but not
+        necessarily in $L^1$: the product martingale of independent
+        factors $\eta_k\in\{0,2\}$ with probability $\frac12$ each tends to
+        $0$, while $\E M_n=1$.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{martingales:exr:ruin-time}: expected duration $\E\tau=ab$ in
+        the gambler's ruin, with the martingale $S_n^2-n$ (\stars{3}).
+  \item \exr{martingales:exr:polya}: in Pólya's urn the proportion of red
+        balls is a martingale and converges almost surely (to a uniform
+        limit) (\stars{2}).
+  \item \exr{martingales:exr:ville}: Ville's inequality
+        $\Prob(\sup_nX_n\ge c)\le\frac1c$ for a nonnegative supermartingale
+        with $X_0=1$, applied to likelihood ratios (\stars{2}).
+  \item \exr{martingales:exr:zero-one}: Kolmogorov's zero--one law from
+        Lévy's upward theorem.
+  \item \exr{martingales:exr:dyadic}: dyadic averages of $f$ form a
+        martingale that converges to $f$ a.e.\ and in $L^1$.
+\end{tight}
+\end{essexercises}

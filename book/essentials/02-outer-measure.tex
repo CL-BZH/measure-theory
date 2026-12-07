@@ -1,0 +1,145 @@
+% Essentials of Chapter 2: Lebesgue Outer Measure
+\esschapter{ch:outer-measure}{Lebesgue Outer Measure}{Allowing countably
+many boxes in the covers gives an outer measure that is defined for every
+subset of $\R^d$, is countably subadditive, and still gives each box its
+volume.}
+
+\esssection{Definition and first properties}
+
+\begin{essdef}[3]{Lebesgue outer measure}{outer-measure:def:outer}
+For $E\subset\R^d$,
+\[
+  \mout(E)=\inf\Bigl\{\sum_{k=1}^\infty|B_k|:\ B_1,B_2,\dots\text{ boxes
+  with }E\subset\bigcup_kB_k\Bigr\}\in[0,\infty],
+\]
+where $|B|$ is the volume of the box $B$. Restricting to open boxes, or to
+closed boxes, gives the same infimum (\bk{outer-measure:lem:open-boxes},
+\exr{outer-measure:exr:closed-boxes}).
+\inwords{the cheapest way to cover $E$ by countably many boxes.}
+\end{essdef}
+
+\begin{essthm}[3]{Properties of outer measure}{outer-measure:prop:properties}
+For all subsets $E,F,E_1,E_2,\dots$ of $\R^d$:
+\begin{tight}
+  \item $\mout(\varnothing)=0$;
+  \item monotonicity: $E\subset F$ implies $\mout(E)\le\mout(F)$;
+  \item countable subadditivity: $\mout\bigl(\bigcup_nE_n\bigr)\le
+        \sum_n\mout(E_n)$;
+  \item translation invariance: $\mout(E+x)=\mout(E)$ for $x\in\R^d$;
+  \item dilations: $\mout(\lambda E)=\lambda^d\mout(E)$ for $\lambda>0$,
+        and $\mout(-E)=\mout(E)$.
+\end{tight}
+\end{essthm}
+
+\begin{essdef}[3]{Null set}{outer-measure:def:null}
+A set $E\subset\R^d$ is null if $\mout(E)=0$. A subset of a null set is
+null, a countable union of null sets is null
+(\bk{outer-measure:cor:null-union}), and every countable set is null
+(\bk{outer-measure:ex:countable}).
+\end{essdef}
+
+\begin{essmethod}[3]{show that a set is null}
+\begin{steps}
+  \item Fix $\eps>0$.
+  \item Cover the set by countably many boxes of total volume at most
+        $\eps$. For a countable set $\{x_1,x_2,\dots\}$, cover $x_k$ by a
+        box of volume $\eps2^{-k}$. For a set built in stages (such as the
+        Cantor set), cover it by the pieces of the $n$-th stage, whose
+        total volume tends to $0$.
+  \item Alternatively, write the set as a countable union of sets already
+        known to be null.
+\end{steps}
+\end{essmethod}
+
+\esssection{Outer measure agrees with volume}
+
+\begin{essthm}[3]{Outer measure of elementary sets}{outer-measure:thm:elementary}
+For every elementary set $E\subset\R^d$ (a finite union of boxes),
+$\mout(E)$ equals its elementary measure. In particular $\mout(B)=|B|$
+for every box $B$.
+\end{essthm}
+
+\begin{essproof}[2]{a box cannot be covered more cheaply}{outer-measure:thm:elementary}
+The inequality $\mout(B)\le|B|$ is clear ($B$ covers itself). For the
+converse, let $B\subset\bigcup_kB_k$ and $\eps>0$. Replace $B$ by a closed
+box inside it of volume at least $|B|-\eps$, and each $B_k$ by an open box
+containing it of volume at most $|B_k|+\eps2^{-k}$. The closed box is
+compact, so finitely many of the open boxes cover it, and for finitely
+many boxes elementary measure is subadditive. Hence
+$|B|-\eps\le\sum_k|B_k|+\eps$; let $\eps\to0$.
+\end{essproof}
+
+\begin{essthm}[1]{Comparison with Jordan measure}{outer-measure:cor:jordan}
+For every bounded $E\subset\R^d$, $\Jin(E)\le\mout(E)\le\Jout(E)$; so if
+$E$ is Jordan measurable, $\mout(E)$ is its Jordan measure. Also, every
+interval $[a,b]$ with $a<b$ is uncountable, since it has positive outer
+measure (\bk{outer-measure:cor:uncountable}).
+\end{essthm}
+
+\begin{essex}[2]{The Cantor set}{outer-measure:prop:cantor}
+Let $C_0=[0,1]$ and let $C_n$ be obtained from $C_{n-1}$ by removing the
+open middle third of each of its intervals; $C_n$ consists of $2^n$
+intervals of length $3^{-n}$. The Cantor set $C=\bigcap_nC_n$ is closed,
+null ($\mout(C)\le(2/3)^n$ for every $n$) and uncountable (it consists of
+the numbers with a ternary expansion using only the digits $0$ and $2$).
+\end{essex}
+
+\begin{essex}[1]{Lower-dimensional sets}{outer-measure:ex:hyperplane}
+Every hyperplane of $\R^d$, and the graph of every continuous function
+$f\colon\R\to\R$ in $\R^2$, is null (\exr{outer-measure:exr:graphs}).
+\end{essex}
+
+\esssection{Additivity in special cases}
+
+\begin{essthm}[2]{Separated sets}{outer-measure:lem:separated}
+If $E,F\subset\R^d$ are non-empty and at positive distance,
+$\operatorname{dist}(E,F)>0$, then $\mout(E\cup F)=\mout(E)+\mout(F)$.
+\end{essthm}
+
+\begin{essthm}[2]{Almost disjoint boxes}{outer-measure:lem:almost-disjoint}
+If the boxes $B_1,B_2,\dots$ have pairwise disjoint interiors (they are
+almost disjoint), then $\mout\bigl(\bigcup_kB_k\bigr)=\sum_k|B_k|$.
+\end{essthm}
+
+\begin{essthm}[3]{Open sets are unions of dyadic cubes}
+  {outer-measure:lem:open-dyadic}
+A dyadic cube of generation $n$ is a cube $\prod_i[j_i2^{-n},
+(j_i+1)2^{-n}]$ with integers $j_i$; two dyadic cubes are either nested
+or almost disjoint (\bk{outer-measure:lem:nesting}). Every open set
+$U\subset\R^d$ is a countable union of almost disjoint dyadic cubes, so
+$\mout(U)$ is the sum of their volumes.
+\end{essthm}
+
+\begin{essthm}[3]{Outer regularity}{outer-measure:prop:outer-regular}
+For every $E\subset\R^d$, $\mout(E)=\inf\{\mout(U):U\supset E,\ U\text{
+open}\}$. Taking an intersection of such open sets gives a $G_\delta$
+set $G\supset E$ with $\mout(G)=\mout(E)$ (\exr{outer-measure:exr:gdelta}).
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Outer measure is subadditive, not additive: there are disjoint
+        sets $E,F$ with $\mout(E\cup F)<\mout(E)+\mout(F)$. Such sets are
+        not measurable (Vitali's construction, next chapter).
+  \item Null does not mean small in every sense. A null set can be
+        uncountable (the Cantor set), dense ($\Q$) or unbounded (a line in
+        $\R^2$). But a null set has empty interior
+        (\exr{outer-measure:exr:interior}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{outer-measure:exr:fat-cantor}: removing intervals of length
+        $4^{-n}$ instead of thirds gives a fat Cantor set: closed, with no
+        interior, of measure $\frac12$.
+  \item \exr{outer-measure:exr:open-not-jordan}: the union of intervals
+        $(r_k-4^{-k},r_k+4^{-k})$ around the rationals of $(0,1)$ is a
+        bounded open set with $\mout\le\frac23$ and $\Jout=1$, hence not
+        Jordan measurable.
+  \item \exr{outer-measure:exr:graphs}: graphs of continuous functions and
+        lines are null in $\R^2$.
+  \item \exr{outer-measure:exr:quarter}: $\frac14$ is in the Cantor set
+        but is not an end point of its intervals.
+\end{tight}
+\end{essexercises}

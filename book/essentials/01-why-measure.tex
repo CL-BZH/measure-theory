@@ -1,0 +1,195 @@
+% Essentials of Chapter 1: Why Measure Theory?
+\esschapter{ch:why-measure}{Why Measure Theory?}{The Riemann integral and
+Jordan measure are built from finitely many pieces. They break down as
+soon as countably many operations are needed, and this failure is the
+motivation for everything that follows.}
+
+\esssection{The Riemann integral}
+
+\begin{essdef}[2]{Darboux sums, Riemann integral}{why-measure:def:riemann}
+Let $f\colon[a,b]\to\R$ be bounded, and let $P$ be a partition
+$a=x_0<x_1<\dots<x_n=b$, with cells $[x_{j-1},x_j]$ of length $\Delta
+x_j$. Write $m_j$ and $M_j$ for the infimum and the supremum of $f$ on
+the $j$-th cell. The lower and upper sums are
+\[
+  L(f,P)=\sum_jm_j\,\Delta x_j,\qquad U(f,P)=\sum_jM_j\,\Delta x_j .
+\]
+The function $f$ is Riemann integrable if $\sup_PL(f,P)=\inf_PU(f,P)$;
+this common value is $\int_a^bf$.
+\inwords{the area under the graph is squeezed between step functions
+below and above $f$.}
+\end{essdef}
+
+\begin{essthm}[1]{Refining a partition}{why-measure:lem:refine}
+If a partition $P'$ is obtained from $P$ by adding points, then
+$L(f,P)\le L(f,P')$ and $U(f,P')\le U(f,P)$. Consequently every lower sum
+is at most every upper sum, for any two partitions
+(\bk{why-measure:lem:lower-upper}).
+\end{essthm}
+
+\begin{essthm}[2]{Riemann's criterion}{why-measure:prop:criterion}
+A bounded function $f\colon[a,b]\to\R$ is Riemann integrable if and only
+if for every $\eps>0$ there is a partition $P$ with $U(f,P)-L(f,P)<\eps$.
+\end{essthm}
+
+\begin{essthm}[2]{Classes of Riemann integrable functions}
+  {why-measure:thm:continuous}
+On $[a,b]$ the following functions are Riemann integrable:
+\begin{tight}
+  \item every continuous function (it is uniformly continuous on the
+        compact interval);
+  \item every bounded function with finitely many points of
+        discontinuity (\bk{why-measure:thm:finitely-many});
+  \item every uniform limit of Riemann integrable functions, and then the
+        integrals converge to the integral of the limit
+        (\bk{why-measure:prop:uniform});
+  \item $|f|$, whenever $f$ is Riemann integrable
+        (\bk{why-measure:lem:abs}).
+\end{tight}
+\end{essthm}
+
+\begin{essmethod}[2]{show that a function is Riemann integrable}
+\begin{steps}
+  \item Choose a partition adapted to $f$: equal cells when $f$ is
+        continuous or monotone, and very short cells around the points
+        where $f$ misbehaves.
+  \item Bound $U(f,P)-L(f,P)=\sum_j(M_j-m_j)\Delta x_j$: on most cells
+        the oscillation $M_j-m_j$ is small; the remaining cells have a
+        small total length, and $M_j-m_j\le2\sup|f|$ there.
+  \item Conclude with Riemann's criterion.
+\end{steps}
+\end{essmethod}
+
+\begin{essdef}[1]{Improper integral}{why-measure:def:improper}
+Let $f\colon[a,b)\to\R$, with $b\le+\infty$, be Riemann integrable on
+every $[a,c]$ with $a<c<b$. The improper integral is
+$\int_a^bf=\lim_{c\to b^-}\int_a^cf$ when this limit exists. If the
+improper integral of $|f|$ exists, so does that of $f$
+(\bk{why-measure:prop:abs-conv}).
+\end{essdef}
+
+\esssection{Where the Riemann integral fails}
+
+\begin{essex}[2]{Dirichlet's function}{why-measure:ex:dirichlet}
+The indicator $\ind_\Q$ of the rationals on $[0,1]$ is bounded, but every
+cell of every partition contains rationals and irrationals. So every
+lower sum is $0$ and every upper sum is $1$: $\ind_\Q$ is not Riemann
+integrable, although $\Q$ is countable and should have ``length $0$''.
+\end{essex}
+
+\begin{essex}[2]{An increasing limit that is not integrable}
+  {why-measure:ex:increasing}
+Enumerate the rationals of $[0,1]$ as $r_1,r_2,\dots$, and let
+$f_k=\ind_{\{r_1,\dots,r_k\}}$. Each $f_k$ is Riemann integrable with
+integral $0$ (finitely many discontinuities), and $f_k$ increases to
+$\ind_\Q$, which is not integrable. The class of Riemann integrable
+functions is not closed under increasing limits.
+\end{essex}
+
+\begin{essex}[3]{Mass escaping into a spike}{why-measure:ex:spike}
+Let $f_n$ be the tent function on $[0,1]$ with base $[0,\frac1n]$ and
+height $2n$, and $f_n=0$ elsewhere. Then $f_n(x)\to0$ for every $x$, but
+$\int_0^1f_n=1$ for every $n$. So pointwise convergence alone never
+allows us to exchange limit and integral. The mass concentrates at $0$:
+in the limit it becomes a point mass (a Dirac mass,
+\bk{why-measure:rem:dirac}).
+\end{essex}
+
+\begin{essex}[1]{A Cauchy sequence without a continuous limit}
+  {why-measure:ex:incomplete}
+Let $g_n$ on $[0,1]$ be $0$ on $[0,\frac12]$, $1$ on
+$[\frac12+\frac1n,1]$, and linear in between. For the distance
+$d_1(f,g)=\int_0^1|f-g|$ the sequence is Cauchy, but no continuous
+function is its limit (the limit would have to be $\ind_{(1/2,1]}$). Continuous functions, and
+Riemann integrable ones, are not complete for $d_1$; the space $L^1$
+will be.
+\end{essex}
+
+\begin{essex}[1]{An unbounded function}{why-measure:ex:sqrt}
+The function $1/\sqrt x$ on $(0,1]$ is unbounded, so it has no upper
+sums, but the region under its graph has finite area $2$, obtained only
+as an improper integral.
+\end{essex}
+
+\esssection{Elementary measure and Jordan measure}
+
+\begin{essdef}[1]{Boxes and elementary sets}{why-measure:def:box}
+A box in $\R^d$ is a product $B=I_1\times\dots\times I_d$ of bounded
+intervals; its volume $|B|$ is the product of their lengths. An
+elementary set is a finite union of boxes. Unions, intersections,
+differences and translates of elementary sets are elementary
+(\bk{why-measure:lem:boolean}), and every elementary set is a finite
+disjoint union of boxes, obtained by cutting along a common grid
+(\bk{why-measure:lem:grid}).
+\end{essdef}
+
+\begin{essdef}[1]{Elementary measure}{why-measure:def:elementary-measure}
+If $E$ is the disjoint union of boxes $B_1,\dots,B_k$, its elementary
+measure is $\mel(E)=\sum_i|B_i|$; this does not depend on the choice of
+the boxes (\bk{why-measure:lem:well-defined}). Elementary measure is
+finitely additive, monotone, finitely subadditive and translation
+invariant (\bk{why-measure:prop:elementary}).
+\end{essdef}
+
+\begin{essdef}[1]{Jordan measure}{why-measure:def:jordan}
+For a bounded $E\subset\R^d$, the Jordan inner measure is
+$\Jin(E)=\sup\{\mel(A):A\subset E\text{ elementary}\}$ and the Jordan
+outer measure is $\Jout(E)=\inf\{\mel(B):B\supset E\text{
+elementary}\}$. The set $E$ is Jordan measurable if they are equal. This
+holds if and only if for every $\eps>0$ there are elementary sets
+$A\subset E\subset B$ with $\mel(B\setminus A)\le\eps$
+(\bk{why-measure:prop:squeeze}).
+\end{essdef}
+
+\begin{essthm}[2]{Where Jordan measure stops}{why-measure:prop:jordan-stops}
+Every single point $\{r_k\}$ has Jordan measure $0$, but $\Q\cap[0,1]$
+is not Jordan measurable: $\Jin=0$ (it contains no interval) and
+$\Jout=1$ (a finite union of intervals containing it must cover
+$[0,1]$ up to finitely many points). So Jordan measurable sets are not
+closed under countable unions.
+\inwords{finitely many pieces cannot leave gaps between the rationals.}
+\end{essthm}
+
+\begin{essthm}[1]{The Riemann integral is the area under the graph}
+  {why-measure:thm:jordan-riemann}
+Let $f\colon[a,b]\to[0,\infty)$ be bounded, and $\Omega_f=\{(x,y):a\le
+x\le b,\ 0\le y\le f(x)\}$. The lower integral of $f$ (the supremum of
+the lower sums) is $\Jin(\Omega_f)$, and the upper integral is
+$\Jout(\Omega_f)$. So $f$ is Riemann integrable if and only if $\Omega_f$
+is Jordan measurable, and then $\int_a^bf=\Jm(\Omega_f)$.
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item The improper integral $\int_0^\infty\frac{\sin x}x\,dx$
+        converges, but $\int_0^\infty\bigl|\frac{\sin x}x\bigr|\,dx=
+        \infty$. The Lebesgue integral will not include such conditionally
+        convergent improper integrals.
+  \item The two failures are different. Dirichlet's function falls
+        outside the theory. The spikes stay inside it, but the integrals
+        of the $f_n$ do not converge to the integral of their limit.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{why-measure:exr:monotone}: an increasing function on
+        $[a,b]$ is Riemann integrable (with $n$ equal cells, $U-L$
+        telescopes to $\frac{b-a}n(f(b)-f(a))$).
+  \item \exr{why-measure:exr:thomae}: Thomae's function ($\frac1q$ at
+        $\frac pq$ in lowest terms, $0$ at irrationals) is continuous
+        exactly at the irrationals and Riemann integrable with integral
+        $0$.
+  \item \exr{why-measure:exr:dominate}: no function integrable on
+        $(0,1]$ dominates all the spikes, since their supremum is at
+        least $\frac1{4x}$.
+  \item \exr{why-measure:exr:null}: a bounded set is Jordan null if and
+        only if it can be covered by finitely many intervals of total
+        length less than any $\eps$.
+  \item \exr{why-measure:exr:digits}: the numbers of $[0,1)$ without the
+        digit $7$ form a Jordan null set ($9^n$ intervals of length
+        $10^{-n}$).
+  \item \exr{why-measure:exr:indicator}: if $\ind_E$ is Riemann
+        integrable, then $E$ is Jordan measurable with $\Jm(E)=\int\ind_E$.
+\end{tight}
+\end{essexercises}
