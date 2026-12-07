@@ -72,7 +72,8 @@ take the stars and the label of the book result they restate:
 - Stars: 3 core (statement by heart, and the proof idea if a box gives
   it), 2 working knowledge, 1 recognise, 0 reference. They are proposed
   from how often a result is cited later in the book and the solutions,
-  then adjusted by hand.
+  then adjusted by hand and against the weight the result has in standard
+  textbooks of the same level.
 - Nothing that is not in the book.
 
 ## Environments
