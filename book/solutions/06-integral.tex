@@ -157,3 +157,63 @@ $\frac{d}{du}\bigl[(1-u)\ln(1-u)-(1-u)\bigr]=-\ln(1-u)$, so
 \]
 By monotone convergence $\E[X]=\lim_n\bigl(1-\frac{1+\ln n}{n}\bigr)=1$:
 the exponential distribution with parameter $1$ has mean $1$.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:log}
+Let $f(x,t)=\frac{x^t-1}{\log x}$ for $x\in(0,1)$ and $t>-1$.
+
+\emph{Step 1: an integral formula.} For fixed $x\in(0,1)$, $s\mapsto x^s=
+e^{s\log x}$ has derivative $x^s\log x$, so $x^t-1=\log x\int_0^tx^s\,ds$
+and, as $\log x\ne0$,
+\[
+  f(x,t)=\int_0^tx^s\,ds ,
+\]
+with the convention $\int_0^t=-\int_t^0$ for $t<0$. In particular
+$f(x,0)=0$, and $f(x,t)$ has the sign of $t$.
+
+\emph{Step 2: $F$ is defined.} For each $t$, $f(\cdot,t)$ is continuous
+on $(0,1)$, hence measurable. If $t\ge0$, $0\le x^s\le1$ for $s\in[0,t]$,
+so $0\le f(x,t)\le t$. If $-1<t<0$, $x^s\le x^t$ for $s\in[t,0]$, so
+$|f(x,t)|=\int_t^0x^s\,ds\le|t|\,x^t$. For $c>-1$, $x^c$ is integrable on
+$(0,1)$: by
+monotone convergence and Proposition~\ref*{book-integral:prop:riemann},
+\[
+  \int_{(0,1)}x^c\,dm(x)=\lim_{n\to\infty}\int_{1/n}^1x^c\,dx
+  =\lim_{n\to\infty}\frac{1-n^{-(c+1)}}{c+1}=\frac1{c+1}.
+\]
+So $f(\cdot,t)$ is integrable for every $t>-1$.
+
+\emph{Step 3: the derivative.} By Step~1 and the fundamental theorem of
+calculus, $\partial_tf(x,t)=x^t$ for all $x\in(0,1)$ and $t>-1$. Fix
+$-1<a<b$. For $t\in(a,b)$ and $x\in(0,1)$, $0<x^t\le x^a$, and $x^a$ is
+integrable since $a>-1$. Theorem~\ref*{book-integral:thm:differentiation}
+on $(a,b)$ gives
+\[
+  F'(t)=\int_{(0,1)}x^t\,dm(x)=\frac1{1+t}\qquad(a<t<b),
+\]
+and since $a<b$ are arbitrary, this holds on $(-1,\infty)$.
+
+\emph{Step 4: the value.} $G(t)=F(t)-\log(1+t)$ is differentiable on
+$(-1,\infty)$ with $G'=0$, so it is constant by the mean value theorem,
+and $G(0)=F(0)-0=0$. Hence $F(t)=\log(1+t)$; for instance
+$\int_0^1\frac{x-1}{\log x}\,dx=\log2\approx0.6931$.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:laplace}
+Let $h(x,t)=e^{-tx}f(x)$ for $x,t\ge0$.
+
+\emph{Step 1: continuity.} For each $t$, $h(\cdot,t)$ is the product of a
+continuous function and a measurable one, hence measurable. For each $x$,
+$t\mapsto h(x,t)$ is continuous. And $|h(x,t)|\le|f(x)|$ for all $x,t\ge0$,
+with $|f|$ integrable. Theorem~\ref*{book-integral:thm:continuity} with
+$T=[0,\infty)$ shows that $L$ is defined and continuous on $[0,\infty)$.
+
+\emph{Step 2: the limit.} Let $t_n\to\infty$. For $x>0$, $e^{-t_nx}f(x)\to0$;
+the exceptional set $\{0\}$ is null. The functions are dominated by $|f|$,
+so $L(t_n)\to0$ by dominated convergence. As this holds for every
+sequence $t_n\to\infty$, $L(t)\to0$ as $t\to\infty$.
+
+\emph{Step 3: the example.} For $f=\ind_{[0,1]}$, $L(0)=1$ and, for $t>0$,
+$L(t)=\int_0^1e^{-tx}\,dx=\frac{1-e^{-t}}t$. As $t\to0^+$,
+$\frac{1-e^{-t}}t\to1=L(0)$ (the derivative of $-e^{-t}$ at $0$), and
+$0\le L(t)\le\frac1t\to0$ as $t\to\infty$.

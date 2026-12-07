@@ -147,3 +147,67 @@ proof. The direct proof is shorter: both iterated sums equal the supremum
 of the finite sums $\sum_{n\le N,\,k\le K}x_{n,k}$, because finite sums can
 be exchanged and suprema of increasing families can be taken in either
 order.
+
+% ---------------------------------------------------------------------
+\solution{products:exr:ellipse}
+\emph{Step 1: the ellipse is the image of the disk.} Let $D$ be the
+closed unit disk and $T(x,y)=(ax,by)$, with $\det T=ab$. A point $(x,y)$
+is in $E$ if and only if $(x/a,y/b)\in D$, that is, $(x,y)=T(u,v)$ with
+$(u,v)\in D$. So $E=T(D)$, and by
+Theorem~\ref*{book-products:thm:linear}, $m(E)=ab\,m(D)$.
+
+\emph{Step 2: the disk.} $\ind_D(x,y)=h\bigl(\sqrt{x^2+y^2}\bigr)$ with
+$h=\ind_{[0,1]}$, so by Corollary~\ref*{book-products:cor:polar},
+$m(D)=2\pi\int_0^1r\,dr=\pi$. Hence $m(E)=\pi ab$; for $a=b=r$ this is
+$\pi r^2$.
+
+% ---------------------------------------------------------------------
+\solution{products:exr:radial}
+By Corollary~\ref*{book-products:cor:polar} applied to the radial functions
+$|z|^{-\alpha}\ind_{\{|z|\le1\}}$ and $|z|^{-\alpha}\ind_{\{|z|\ge1\}}$,
+\[
+  \int_{\{|z|\le1\}}|z|^{-\alpha}\,dz=2\pi\int_{(0,1]}r^{1-\alpha}\,dr,
+  \qquad
+  \int_{\{|z|\ge1\}}|z|^{-\alpha}\,dz=2\pi\int_{[1,\infty)}r^{1-\alpha}\,dr
+\]
+(the point $z=0$ is null). By monotone convergence on $[\frac1k,1]$ and
+$[1,k]$ and Proposition~\ref*{book-integral:prop:riemann}, as in
+Example~\ref*{book-riemann-lebesgue:ex:improper}:
+$\int_{(0,1]}r^{1-\alpha}\,dr$ is finite if and only if $1-\alpha>-1$, that
+is $\alpha<2$, and then equals $\frac1{2-\alpha}$; and
+$\int_{[1,\infty)}r^{1-\alpha}\,dr$ is finite if and only if $1-\alpha<-1$,
+that is $\alpha>2$, and then equals $\frac1{\alpha-2}$. So the two
+integrals are $\frac{2\pi}{2-\alpha}$ ($\alpha<2$) and
+$\frac{2\pi}{\alpha-2}$ ($\alpha>2$).
+
+On $\R$ the thresholds are $1$ instead of $2$: $|x|^{-\alpha}$ is
+integrable near $0$ if and only if $\alpha<1$, and near infinity if and
+only if $\alpha>1$. The factor $r$ of polar coordinates moves both
+thresholds by one: in the plane, the threshold is the dimension $2$.
+
+% ---------------------------------------------------------------------
+\solution{products:exr:gaussian-rotation}
+\emph{Step 1: invariance.} Let $R$ be a rotation and $A$ a Borel set.
+$R(A)=(R^{-1})^{-1}(A)$ is Borel ($R^{-1}$ is continuous, hence Borel
+measurable, Lemma~\ref*{book-measurable-functions:lem:generators}), and
+$\gamma_2(R(A))=\int f$ with
+$f=\ind_{R(A)}p$, a non-negative Borel function. By
+Theorem~\ref*{book-products:thm:linear}(ii) with $T=R$ and $|\det R|=1$,
+$\int f(Rz)\,dz=\int f(y)\,dy$. Since $R$ is injective,
+$\ind_{R(A)}(Rz)=\ind_A(z)$, and since $|Rz|=|z|$, $p(Rz)=p(z)$. Hence
+\[
+  \gamma_2(R(A))=\int f(y)\,dy=\int\ind_A(z)p(z)\,dz=\gamma_2(A).
+\]
+
+\emph{Step 2: half-planes.} Let $u=(\cos\alpha,\sin\alpha)$ and let $R$ be
+the rotation by the angle $\alpha$, so that $Re_1=u$. Rotations preserve
+the inner product, so for every $z$, $\langle Rz,u\rangle=\langle Rz,
+Re_1\rangle=\langle z,e_1\rangle$. Hence $z\in H_0=\{z:\langle z,e_1\rangle
+\le t\}$ if and only if $Rz\in H_\alpha=\{w:\langle w,u\rangle\le t\}$,
+that is, $H_\alpha=R(H_0)$, and Step~1 gives $\gamma_2(H_\alpha)=
+\gamma_2(H_0)$. By Tonelli, $\gamma_2(H_0)=\int_{-\infty}^t\frac{e^{-x^2/2}}
+{\sqrt{2\pi}}\,dx$, using $\int_\R e^{-y^2/2}\,dy=\sqrt{2\pi}$
+(Example~\ref*{book-products:ex:gaussian}). In the language of
+probability: if $X,Y$ are independent standard normal variables, the law
+of $(X,Y)$ is $\gamma_2$ (Proposition~\ref*{book-expectation:prop:joint}),
+so $X\cos\alpha+Y\sin\alpha$ is again standard normal.

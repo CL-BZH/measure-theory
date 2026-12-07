@@ -108,6 +108,48 @@ Tonelli, so $XY$ is integrable; then Fubini gives $\E[XY]=\int\!\int
 xy\,d\Prob_X\,d\Prob_Y=\E X\,\E Y$.
 \end{essproof}
 
+
+\esssection{Generating functions}
+
+\begin{essdef}[3]{Generating function}{expectation:def:gf}
+For $X$ with values in $\N_0=\{0,1,2,\dots\}$ and $p_k=\Prob(X=k)$,
+$G_X(s)=\E[s^X]=\sum_kp_ks^k$ for $-1\le s\le1$ (with $0^0=1$).
+\end{essdef}
+
+\begin{essthm}[3]{Properties of generating functions}{expectation:prop:gf}
+Let $X,Y$ take values in $\N_0$.
+\begin{tight}
+  \item $G_X$ is continuous on $[-1,1]$, $G_X(1)=1$, infinitely
+        differentiable on $(-1,1)$, and $p_k=G_X^{(k)}(0)/k!$: $G_X$
+        determines the law.
+  \item For $j\ge1$, $G_X^{(j)}(s)$ increases to $\E[X(X-1)\cdots
+        (X-j+1)]\in[0,\infty]$ as $s\to1^-$; writing $G_X^{(j)}(1^-)$ for
+        this limit, $\E X=G_X'(1^-)$ and, if $\E X^2<\infty$,
+        $\operatorname{Var}X=G_X''(1^-)+G_X'(1^-)-G_X'(1^-)^2$.
+  \item If $X,Y$ are independent, $G_{X+Y}=G_XG_Y$.
+\end{tight}
+\end{essthm}
+
+\begin{essex}[3]{Bernoulli, binomial, Poisson}{expectation:ex:gf}
+Bernoulli($p$): $1-p+ps$. Binomial($n,p$), a sum of $n$ independent
+Bernoulli variables: $(1-p+ps)^n$, mean $np$, variance $np(1-p)$.
+Poisson($\lambda$): $e^{\lambda(s-1)}$, mean and variance $\lambda$; a sum
+of independent Poisson variables with parameters $\lambda,\mu$ is Poisson
+with parameter $\lambda+\mu$.
+\end{essex}
+
+\begin{essmethod}[3]{use a generating function}
+\begin{steps}
+  \item Compute $G_X(s)=\sum_kp_ks^k$ in closed form (geometric or
+        exponential series).
+  \item For a sum of independent variables, multiply the generating
+        functions; for a random number $N$ of terms, compose:
+        $G_S=G_N\circ G_X$.
+  \item Read the moments from the derivatives at $1$, and identify the law
+        by comparing with a known generating function.
+\end{steps}
+\end{essmethod}
+
 \esssection{Characteristic functions}
 
 \begin{essdef}[3]{Characteristic function}{expectation:def:cf}
@@ -174,6 +216,11 @@ $\varphi(t)=e^{\lambda(e^{it}-1)}$ (\exr{expectation:exr:poisson}).
         (\stars{3}).
   \item \exr{expectation:exr:poisson}: the Poisson characteristic
         function, its mean and variance $\lambda$, and sums (\stars{3}).
+  \item \exr{expectation:exr:geometric}: the geometric law has
+        $G(s)=\frac{ps}{1-(1-p)s}$, mean $\frac1p$, variance
+        $\frac{1-p}{p^2}$ (\stars{3}).
+  \item \exr{expectation:exr:random-sum}: for a random sum,
+        $G_S=G_N\circ G_X$ and $\E S=\E N\,\E X$ (\stars{2}).
   \item \exr{expectation:exr:jensen}: from Jensen, $\|X\|_p\le\|X\|_q$ for
         $p\le q$, $\E\log X\le\log\E X$, and the AM--GM inequality
         (\stars{2}).

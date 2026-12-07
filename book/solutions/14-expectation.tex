@@ -118,3 +118,56 @@ all $a<b$. In particular $\int_a^bp\ge0$ for all intervals, so the
 continuous $p$ is $\ge0$. The measures $\Prob_X$ and $pm$ agree on the
 $\pi$-system of intervals $(a,b]$ and are finite, so they are equal: $p$
 is a density of $X$.
+
+% ---------------------------------------------------------------------
+\solution{expectation:exr:geometric}
+Let $q=1-p\in[0,1)$. For $|s|\le1$, $|qs|<1$, so the geometric series gives
+\[
+  G_X(s)=\sum_{k\ge1}q^{k-1}ps^k=ps\sum_{j\ge0}(qs)^j=\frac{ps}{1-qs}.
+\]
+This rational function is smooth on $(-\frac1q,\frac1q)\supset[-1,1]$
+(on all of $\R$ if $q=0$), so the limits at $1^-$ of
+Proposition~\ref*{book-expectation:prop:gf}(ii) are the values at $1$:
+\[
+  G_X'(s)=\frac{p(1-qs)+pqs}{(1-qs)^2}=\frac p{(1-qs)^2},\qquad
+  G_X''(s)=\frac{2pq}{(1-qs)^3}.
+\]
+At $s=1$, $1-q=p$, so $\E X=G_X'(1)=\frac1p$ and $\E[X(X-1)]=G_X''(1)=
+\frac{2q}{p^2}<\infty$; so $\E X^2<\infty$ and
+\[
+  \operatorname{Var}X=\frac{2q}{p^2}+\frac1p-\frac1{p^2}
+  =\frac{2q+p-1}{p^2}=\frac{q}{p^2}=\frac{1-p}{p^2}.
+\]
+For a fair coin ($p=\frac12$), the first head comes on average at the
+second toss, with variance $2$.
+
+% ---------------------------------------------------------------------
+\solution{expectation:exr:random-sum}
+Write $S_n=X_1+\dots+X_n$ ($S_0=0$), so that $S=S_n$ on $\{N=n\}$, and
+$S=\sum_nS_n\ind_{\{N=n\}}$ is a pointwise limit of measurable functions,
+hence a random variable with values in $\N_0$.
+
+\emph{Step 1: the generating function.} Let $s\in[-1,1]$. Pointwise,
+$s^S=\sum_{n\ge0}s^{S_n}\ind_{\{N=n\}}$ (only one term is non-zero), and
+the partial sums are bounded by $1$ in absolute value; by dominated
+convergence, $\E[s^S]=\sum_n\E[s^{S_n}\ind_{\{N=n\}}]$. The variable $N$ is
+independent of $(X_1,\dots,X_n)$
+(Proposition~\ref*{book-probability-spaces:prop:grouping}),
+so $s^{S_n}$ and $\ind_{\{N=n\}}$ are independent and bounded, and
+$\E[s^{S_n}\ind_{\{N=n\}}]=\E[s^{S_n}]\,\Prob(N=n)$. By
+Proposition~\ref*{book-expectation:prop:gf}(iii) and induction,
+$\E[s^{S_n}]=G_{X_1}(s)^n$. Hence, as $G_{X_1}(s)\in[-1,1]$,
+\[
+  G_S(s)=\sum_n\Prob(N=n)\,G_{X_1}(s)^n=G_N\bigl(G_{X_1}(s)\bigr).
+\]
+
+\emph{Step 2: the mean.} If $\Prob(X_1=0)=1$, then $S=0$ almost surely
+and $\E S=0=
+\E N\,\E X_1$. Otherwise $0\le G_{X_1}(s)<1$ for $0<s<1$, since
+$G_{X_1}(s)=\sum_kp_ks^k<\sum_kp_k=1$. By the chain rule,
+$G_S'(s)=G_N'\bigl(G_{X_1}(s)\bigr)\,G_{X_1}'(s)$ for $0<s<1$. As
+$s\uparrow1$, $G_{X_1}(s)$ increases to $1$ (continuity), $G_N'$ is
+increasing on $[0,1)$ (its coefficients are non-negative), so
+$G_N'(G_{X_1}(s))\to\E N$, and $G_{X_1}'(s)\to\E X_1$, by
+Proposition~\ref*{book-expectation:prop:gf}(ii). Hence $\E S=\lim_{s\to1^-}
+G_S'(s)=\E N\,\E X_1$ (Wald's identity).

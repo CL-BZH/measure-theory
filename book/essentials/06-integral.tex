@@ -146,6 +146,17 @@ space).
 \end{steps}
 \end{essmethod}
 
+\begin{essthm}[3]{Continuity of integrals depending on a parameter}
+  {integral:thm:continuity}
+Let $T\subset\R^d$ and $f\colon X\times T\to\R$ such that $f(\cdot,t)$ is
+measurable for every $t$, $t\mapsto f(x,t)$ is continuous for almost every
+$x$, and there is one integrable $g$ with $|f(x,t)|\le g(x)$ for all $t$
+and almost every $x$. Then $F(t)=\int f(x,t)\,d\mu(x)$ is continuous on
+$T$. Since continuity is local, it is enough to find such a $g$ for each
+point on a neighbourhood of it.
+\inwords{dominated convergence along every sequence $t_n\to t_0$.}
+\end{essthm}
+
 \begin{essthm}[3]{Differentiation under the integral sign}{integral:thm:differentiation}
 Let $I\subset\R$ be an open interval and $f\colon X\times I\to\R$ with
 $f(\cdot,t)$ integrable for each $t\in I$. Suppose that $\partial_tf(x,t)$
@@ -157,6 +168,16 @@ $F'(t)=\int\partial_tf(x,t)\,d\mu(x)$.
 $f(x,\cdot)$ are values of $\partial_tf$, hence bounded by $g$; apply
 dominated convergence along any sequence $h_n\to0$.}
 \end{essthm}
+
+\begin{essex}[3]{The Gamma function is infinitely differentiable}
+  {integral:ex:gamma}
+For $x>0$, $\Gamma(x)=\int_{(0,\infty)}t^{x-1}e^{-t}\,dt$. No single
+function dominates the integrand for all $x>0$, but on each $(a,b)$ with
+$0<a<b$, $|(\log t)^kt^{x-1}e^{-t}|\le|\log t|^k(t^{a-1}+t^{b-1})e^{-t}$,
+which is integrable. Hence $\Gamma$ is continuous and infinitely
+differentiable, with $\Gamma^{(k)}(x)=\int(\log t)^kt^{x-1}e^{-t}\,dt$;
+in particular $\Gamma''>0$, so $\Gamma$ is strictly convex.
+\end{essex}
 
 \esssection{Links with other integrals}
 
@@ -210,6 +231,11 @@ A)$ and measurable $g\ge0$, $\int g\,d\mu_A=\int_Ag\,d\mu$
         dominated convergence (\stars{3}).
   \item \exr{integral:exr:differentiation}: for $F(t)=\int_0^1\cos(tx)\,dx$,
         justify $F'(t)=-\int_0^1x\sin(tx)\,dx$ (\stars{2}).
+  \item \exr{integral:exr:log}: $\int_0^1\frac{x^t-1}{\log x}\,dx=\log(1+t)$
+        by differentiating in $t$ (\stars{2}).
+  \item \exr{integral:exr:laplace}: a Laplace transform
+        $\int e^{-tx}f(x)\,dx$ of an integrable $f$ is continuous and tends
+        to $0$ (\stars{2}).
   \item \exr{integral:exr:markov}: for $U$ uniform on $[0,1]$, compare
         $\Prob(U\ge0.9)$ with Markov's bound applied to $U$, $U^2$, $U^4$
         (\stars{2}).

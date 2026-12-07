@@ -2,7 +2,9 @@
 \esschapter{ch:products}{Product Measures and Fubini's Theorem}{On
 $\sigma$-finite spaces, the measure of a set in a product is the integral
 of the measures of its slices. Nonnegative functions can be integrated in
-either order (Tonelli), and so can integrable ones (Fubini).}
+either order (Tonelli), and so can integrable ones (Fubini). A linear
+map multiplies volumes by $|\det T|$, and a $C^1$ change of variables by
+$|\det D\varphi|$.}
 
 Throughout, $(X,\mathcal A,\mu)$ and $(Y,\mathcal C,\nu)$ are
 $\sigma$-finite measure spaces.
@@ -130,6 +132,70 @@ $I^2=\int_0^\infty\int_0^\infty xe^{-x^2(1+s^2)}\,dx\,ds=\int_0^\infty
 $\frac1{\sqrt{2\pi}}e^{-x^2/2}$ is a probability density.
 \end{essex}
 
+
+\esssection{Linear maps and changes of variables}
+
+\begin{essthm}[2]{Translation-invariant measures on $\R^n$}
+  {products:lem:translation-invariant}
+A measure $\nu$ on $\mathcal B(\R^n)$ that is translation invariant, with
+$c=\nu([0,1)^n)<\infty$, is $c\,m$.
+\end{essthm}
+
+\begin{essthm}[3]{Lebesgue measure under a linear map}{products:thm:linear}
+Let $T\colon\R^n\to\R^n$ be linear. For every Lebesgue measurable $E$,
+$T(E)$ is Lebesgue measurable and $m(T(E))=|\det T|\,m(E)$ (with
+$0\cdot\infty=0$). If $T$ is
+invertible, $\int f(Tx)\,dx=|\det T|^{-1}\int f(y)\,dy$ for Lebesgue
+measurable $f\ge0$, and for integrable $f$. For example, rotations
+(orthogonal matrices with determinant $1$) preserve Lebesgue measure, and the
+parallelepiped spanned by
+$v_1,\dots,v_n$ has volume $|\det(v_1,\dots,v_n)|$
+(\bk{products:ex:linear}).
+\end{essthm}
+
+\begin{essproof}[2]{linear maps}{products:thm:linear}
+For invertible $T$, $B\mapsto m(T(B))$ is a translation-invariant measure,
+so it equals $c(T)\,m$ by the lemma. The factor $c$ is multiplicative,
+and equals $|\det|$ on elementary matrices: an exchange of coordinates
+maps the unit cube onto itself, a scaling by $\lambda$ multiplies one side
+by $|\lambda|$, and a shear keeps every section of length $1$ (Tonelli).
+Every invertible matrix is a product of elementary ones. A singular $T$
+maps $\R^n$ into a null hyperplane.
+\end{essproof}
+
+\begin{essthm}[3]{Change of variables}{products:thm:change}
+Let $U,V\subset\R^n$ be open and $\varphi\colon U\to V$ a $C^1$
+diffeomorphism. For Lebesgue measurable $f\colon V\to[0,\infty]$,
+$\int_Vf(y)\,dy=\int_Uf(\varphi(u))\,|\det D\varphi(u)|\,du$; a measurable
+$f$ is integrable on $V$ if and only if $(f\circ\varphi)|\det D\varphi|$
+is integrable on $U$, and then the formula holds. (Proved in
+\emph{Advanced Calculus for Machine Learning}, Theorem~20.1.)
+\end{essthm}
+
+\begin{essthm}[3]{Polar coordinates}{products:cor:polar}
+For Lebesgue measurable $f\colon\R^2\to[0,\infty]$, or integrable $f$,
+$\int_{\R^2}f=\int_0^\infty\int_0^{2\pi}f(r\cos\theta,r\sin\theta)\,
+d\theta\,r\,dr$. For a radial function $f(z)=h(|z|)$, with
+$h\colon[0,\infty)\to[0,\infty]$ Borel measurable,
+$\int_{\R^2}f=2\pi\int_0^\infty h(r)\,r\,dr$. Example:
+$\bigl(\int_\R e^{-x^2}\bigr)^2=2\pi\int_0^\infty e^{-r^2}r\,dr=\pi$
+(\bk{products:ex:gaussian-polar}).
+\end{essthm}
+
+\begin{essmethod}[3]{change variables in a multiple integral}
+\begin{steps}
+  \item Choose $\varphi$ adapted to the domain or the integrand: polar
+        coordinates for disks and radial functions, a linear map for
+        ellipses and parallelepipeds.
+  \item Check that $\varphi$ is a $C^1$ bijection between open sets with
+        $\det D\varphi\ne0$ (it is then a diffeomorphism), after removing
+        null sets such as a half-line.
+  \item Compute $|\det D\varphi|$ ($r$ for polar coordinates) and apply the
+        formula, to $|f|$ first if $f$ has both signs.
+  \item Finish with Tonelli or Fubini in the new variables.
+\end{steps}
+\end{essmethod}
+
 \begin{esspitfall}
 \begin{tight}
   \item Without integrability, the two iterated integrals can differ. For
@@ -153,6 +219,13 @@ $\frac1{\sqrt{2\pi}}e^{-x^2/2}$ is a probability density.
         =\int g\,d\mu\int h\,d\nu$ (\stars{2}).
   \item \exr{products:exr:layer}: moments from tails; for an exponential
         variable, $\E X=1$ and $\E X^2=2$ (\stars{2}).
+  \item \exr{products:exr:radial}: in the plane, $|z|^{-\alpha}$ is
+        integrable near $0$ if and only if $\alpha<2$, and near infinity if
+        and only if $\alpha>2$ (\stars{3}).
+  \item \exr{products:exr:ellipse}: the ellipse with semi-axes $a,b$ has
+        area $\pi ab$ (\stars{2}).
+  \item \exr{products:exr:gaussian-rotation}: the standard Gaussian measure
+        on $\R^2$ is invariant under rotations (\stars{2}).
   \item \exr{products:exr:ball}: the volume $\frac43\pi$ of the unit ball
         of $\R^3$, by integrating the areas of the slices.
 \end{tight}

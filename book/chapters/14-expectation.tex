@@ -25,6 +25,7 @@ You will learn:
   \item densities and their transformation under monotone maps;
   \item joint densities, independence, and the law of a sum
         (convolution);
+  \item generating functions of variables with values in $\N_0$;
   \item characteristic functions, the Gaussian example, and the
         uniqueness theorem.
 \end{itemize}
@@ -366,8 +367,9 @@ picture. Data from \texttt{tools/review\_figures.py}.}
 The formula in $\R^n$ involves the Jacobian determinant,
 $q(y)=p(g^{-1}(y))\,|\det Dg^{-1}(y)|$ for a $C^1$ diffeomorphism $g$
 between open subsets of $\R^n$ with $\Prob(X\in U)=1$ for its domain $U$;
-its proof is the general change of variables theorem of multivariable
-calculus, which we do not prove here.
+it follows from the change of variables theorem
+(\cref{products:thm:change}) as \cref{expectation:thm:transformation}
+follows from \cref{expectation:lem:substitution}.
 
 % =====================================================================
 \section{Joint laws, independence and sums}
@@ -481,6 +483,116 @@ $\E[f(X)g(Y)]=\E[f(X)]\E[g(Y)]$ for all bounded Borel $f,g$ ($f(X)$ and
 $g(Y)$ are independent by \cref{probability-spaces:prop:grouping} and
 bounded, hence integrable, so \cref{expectation:thm:independent}(i)
 applies; take indicators for the converse).
+
+% =====================================================================
+\section{Generating functions}
+\label{expectation:sec:generating}
+% =====================================================================
+
+For a random variable with values in $\N_0=\{0,1,2,\dots\}$, the law is
+the sequence $p_k=\Prob(X=k)$, and the simplest way to handle it is to
+make it the sequence of coefficients of a power series.
+
+\begin{definition}[Generating function]
+\label{expectation:def:gf}
+Let $X$ be a random variable with values in $\N_0$, and $p_k=\Prob(X=k)$.
+Its \emph{generating function} is
+\[
+  G_X(s)=\E\bigl[s^X\bigr]\qquad(-1\le s\le1),
+\]
+with the convention $0^0=1$.
+\end{definition}
+
+The expectation is defined, since $|s^X|\le1$. It is a power series in
+$s$: the series $\sum_kp_ks^k$ converges absolutely, since $|p_ks^k|\le
+p_k$ and $\sum_kp_k=1$, and $G_X(s)=\sum_kp_ks^k$: $s^X=\sum_ks^k\ind_{\{X=k\}}$
+pointwise (only one term is non-zero), the partial sums are bounded by $1$
+in absolute value, and dominated convergence gives
+$\E[s^X]=\sum_ks^k\Prob(X=k)$.
+
+\begin{proposition}[Properties of generating functions]
+\label{expectation:prop:gf}
+Let $X$ and $Y$ be random variables with values in $\N_0$.
+\begin{enumerate}[label=(\roman*)]
+  \item $G_X$ is continuous on $[-1,1]$, with $G_X(1)=1$, and infinitely
+        differentiable on $(-1,1)$, with $p_k=G_X^{(k)}(0)/k!$. Hence
+        $G_X$ determines the law of $X$: if $G_X=G_Y$ on $(-1,1)$, then $X$
+        and $Y$ have the same law.
+  \item For every integer $j\ge1$, $G_X^{(j)}(s)$ increases to
+        $\E[X(X-1)\cdots(X-j+1)]\in[0,\infty]$ as $s\to1^-$. In particular
+        $\E X=\lim_{s\to1^-}G_X'(s)$, and if $\E X^2<\infty$, then
+        $\operatorname{Var}X=G_X''(1^-)+G_X'(1^-)-G_X'(1^-)^2$, where
+        $G^{(j)}(1^-)$ denotes the limit as $s\to1^-$.
+  \item If $X$ and $Y$ are independent, then $G_{X+Y}=G_XG_Y$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: continuity.} Apply \cref{integral:thm:continuity} on
+$\Omega$, with $T=[-1,1]$ and $f(\omega,s)=s^{X(\omega)}$: for each $s$,
+$f(\cdot,s)$ is measurable (a Borel function of $X$); for each $\omega$,
+$s\mapsto s^{X(\omega)}$ is a polynomial, hence continuous; and
+$|f(\omega,s)|\le1$, which is integrable on a probability space. So $G_X$
+is continuous on $[-1,1]$, and $G_X(1)=\sum_kp_k=1$.
+
+\emph{Step 2: derivatives and coefficients.} The power series $\sum_kp_ks^k$
+converges at $s=1$, so its radius of convergence is at least $1$ (it
+would diverge at $1$ otherwise; \emph{Real Analysis}, Theorem~9.10). By
+term-by-term differentiation (\emph{Real Analysis}, Theorem~9.11), $G_X$ is
+infinitely differentiable on $(-1,1)$, with
+\[
+  G_X^{(j)}(s)=\sum_{k\ge j}k(k-1)\cdots(k-j+1)\,p_ks^{k-j},
+\]
+and $p_k=G_X^{(k)}(0)/k!$. If $G_X=G_Y$ on $(-1,1)$, all their derivatives
+at $0$ agree, so $\Prob(X=k)=\Prob(Y=k)$ for every $k$, and the laws,
+both carried by $\N_0$, are equal.
+
+\emph{Step 3: moments.} Let $0<s<1$. Each term
+$k(k-1)\cdots(k-j+1)p_ks^{k-j}$ is non-negative and increases to
+$k(k-1)\cdots(k-j+1)p_k$ as $s\uparrow1$ (it is $0$ for $k<j$). By
+the formula above, $G_X^{(j)}$ is non-decreasing on $[0,1)$. For every
+sequence $s_n\uparrow1$, monotone convergence for counting measure on
+$\N_0$ (\cref{integral:thm:mct,integral:rem:families}) gives
+$G_X^{(j)}(s_n)\to\sum_kk(k-1)\cdots(k-j+1)p_k$; hence $G_X^{(j)}(s)$
+increases to this sum as $s\to1^-$. This is $\E[X(X-1)\cdots(X-j+1)]$, by
+monotone convergence applied
+to $X(X-1)\cdots(X-j+1)=\sum_kk(k-1)\cdots(k-j+1)\ind_{\{X=k\}}$
+(\cref{integral:cor:mct}). For the variance, $\E X^2=\E[X(X-1)]+\E X$ and
+$\operatorname{Var}X=\E X^2-(\E X)^2$.
+
+\emph{Step 4: sums.} $s^X$ and $s^Y$ are bounded Borel functions of the
+independent variables $X$ and $Y$, so they are independent
+(\cref{probability-spaces:prop:grouping}) and integrable, and
+\cref{expectation:thm:independent}(i) gives $\E[s^{X+Y}]=\E[s^X]\,
+\E[s^Y]$.
+\end{proof}
+
+\begin{example}[Bernoulli, binomial, Poisson]
+\label{expectation:ex:gf}
+\begin{itemize}
+  \item A Bernoulli variable with $\Prob(X=1)=p$, $\Prob(X=0)=1-p$ has
+        $G(s)=1-p+ps$.
+  \item Let $S$ be a sum of $n$ independent Bernoulli variables with
+        parameter $p$. By (iii), $G_S(s)=(1-p+ps)^n=\sum_k\binom nk
+        p^k(1-p)^{n-k}s^k$, so by (i) $\Prob(S=k)=\binom nkp^k
+        (1-p)^{n-k}$: $S$ is binomial. Then $G_S'(1)=np$ and
+        $G_S''(1)=n(n-1)p^2$, so
+        $\E S=np$ and $\operatorname{Var}S=n(n-1)p^2+np-n^2p^2=np(1-p)$.
+  \item A Poisson variable with parameter $\lambda>0$,
+        $\Prob(X=k)=e^{-\lambda}\lambda^k/k!$, has $G_X(s)=\sum_ke^{-\lambda}
+        \frac{(\lambda s)^k}{k!}=e^{\lambda(s-1)}$, so $\E X=\lambda$,
+        $G_X''(1)=\lambda^2$ and $\operatorname{Var}X=\lambda$. If $X$ and
+        $Y$ are independent Poisson variables with parameters $\lambda$ and
+        $\mu$, then $G_{X+Y}(s)=e^{(\lambda+\mu)(s-1)}$, so by (i) $X+Y$ is
+        Poisson with parameter $\lambda+\mu$.
+\end{itemize}
+\end{example}
+
+Here the limits $G^{(j)}(1^-)$ are simply the values at $1$, since these
+generating functions are polynomials or entire functions. For a variable
+with values in $\N_0$, the characteristic function of the next section is
+$\varphi_X(t)=\E[e^{itX}]=\sum_kp_ke^{itk}$: the same series, at the points
+$e^{it}$ of the unit circle.
 
 % =====================================================================
 \section{Characteristic functions}
@@ -704,6 +816,9 @@ functions), which gives uniqueness.
         monotone $C^1$ maps $g$.
   \item Independence: joint density $p(x)q(y)$; $\E[XY]=\E X\,\E Y$;
         variances add; the law of a sum is a convolution.
+  \item For $X$ with values in $\N_0$, $G_X(s)=\E s^X$ determines the
+        law, gives the factorial moments as limits of derivatives at
+        $1^-$, and $G_{X+Y}=G_XG_Y$ for independent $X,Y$.
   \item $\varphi_X(t)=\E e^{itX}$: products for independent sums,
         moments as derivatives, $e^{-t^2/2}$ for the standard normal, and
         $\varphi_X$ determines the law of $X$.
@@ -765,3 +880,20 @@ Suppose $\int|\varphi_X(t)|\,dt<\infty$. Using the proof of
 \cref{expectation:thm:uniqueness}, show that $X$ has the bounded continuous
 density $p(z)=\frac1{2\pi}\int e^{-itz}\varphi_X(t)\,dt$.
 \end{exercise}
+
+\begin{exercise}[The geometric law]
+\label{expectation:exr:geometric}
+Let $0<p\le1$ and $X$ with $\Prob(X=k)=(1-p)^{k-1}p$ for $k\ge1$ (the
+number of trials up to the first success). Compute $G_X$, and deduce
+$\E X=\frac1p$ and $\operatorname{Var}X=\frac{1-p}{p^2}$.
+\end{exercise}
+
+\begin{exercise}[Random sums]
+\label{expectation:exr:random-sum}
+Let $N,X_1,X_2,\dots$ be independent random variables with values in
+$\N_0$, the $X_k$ with the same law, and $S=X_1+\dots+X_N$ ($S=0$ if
+$N=0$). Show that $G_S=G_N\circ G_{X_1}$. Deduce that if $N$ and $X_1$ are
+integrable, then $\E S=\E N\,\E X_1$. \hint{$\E[s^S]=\sum_n\E[s^{X_1+\dots+
+X_n}\ind_{\{N=n\}}]$.}
+\end{exercise}
+

@@ -27,8 +27,8 @@ You will learn:
         series, densities);
   \item Fatou's lemma;
   \item integrable functions and linearity of the integral;
-  \item the dominated convergence theorem, and differentiation under the
-        integral sign;
+  \item the dominated convergence theorem, and continuity and
+        differentiation of integrals depending on a parameter;
   \item that the Lebesgue integral agrees with the Riemann integral on
         continuous functions, sums series for counting measure, and
         transforms under push-forward.
@@ -588,6 +588,48 @@ everywhere and $|f_n|\le M$ for all $n$, then $\int f_n\to\int f$.
 The constant $M$ is integrable, with integral $M\mu(X)$.
 \end{proof}
 
+\begin{theorem}[Continuity of integrals depending on a parameter]
+\label{integral:thm:continuity}
+Let $T$ be a subset of $\R^d$, $t_0\in T$, and $f\colon X\times T\to\R$
+such that
+\begin{enumerate}[label=(\roman*)]
+  \item for every $t\in T$, the function $f(\cdot,t)$ is measurable;
+  \item for almost every $x\in X$, the function $t\mapsto f(x,t)$ is
+        continuous at $t_0$;
+  \item there is an integrable $g\colon X\to[0,\infty]$ such that, for
+        every $t\in T$, $|f(x,t)|\le g(x)$ for almost every $x$.
+\end{enumerate}
+Then $F(t)=\int f(x,t)\,d\mu(x)$ is defined for every $t\in T$, and $F$ is
+continuous at $t_0$. If (ii) holds at every $t_0\in T$, then $F$ is
+continuous on $T$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: $F$ is defined.} For each $t$, $f(\cdot,t)$ is measurable and
+$|f(\cdot,t)|\le g$ almost everywhere, so $\int|f(\cdot,t)|\le\int g<
+\infty$ and $f(\cdot,t)$ is integrable.
+
+\emph{Step 2: along a sequence.} Let $t_n\in T$ with $t_n\to t_0$. Let $N$
+be the union of the null set outside which (ii) holds and of the null sets
+outside which $|f(\cdot,t_n)|\le g$, for $n\ge1$: a countable union of null
+sets, hence null. For $x\notin N$, $f(x,t_n)\to f(x,t_0)$ by (ii), and
+$|f(x,t_n)|\le g(x)$ for every $n$. By dominated convergence,
+$F(t_n)=\int f(x,t_n)\,d\mu(x)\to\int f(x,t_0)\,d\mu(x)=F(t_0)$.
+
+\emph{Step 3: continuity.} A function on a subset of $\R^d$ is continuous
+at $t_0$ if $F(t_n)\to F(t_0)$ for every sequence $t_n\to t_0$ in $T$;
+this is Step~2.
+\end{proof}
+
+Continuity is a local property, so (iii) is only needed near each point:
+if every $t_0\in T$ has a neighbourhood $W$ in $T$ and an integrable $g_W$
+with $|f(\cdot,t)|\le g_W$ almost everywhere for $t\in W$, the theorem
+applied on each $W$ shows that $F$ is continuous on $T$. The same remark
+applies to the next theorem, whose conclusion is local too: it is enough
+to dominate $\partial_tf$ on each subinterval $(a,b)$ with $[a,b]\subset
+I$. A single bound valid for all $t$ at once is often false, as the next
+example shows.
+
 \begin{theorem}[Differentiation under the integral sign]
 \label{integral:thm:differentiation}
 Let $I\subset\R$ be an open interval and $f\colon X\times I\to\R$ with
@@ -611,6 +653,61 @@ $\bigl(F(t_n)-F(t)\bigr)/(t_n-t)=\int q_n\to\int\partial_tf(\cdot,t)$.
 Since this holds for every sequence $t_n\to t$, $F$ is differentiable at
 $t$ with the stated derivative.
 \end{proof}
+
+\begin{example}[The Gamma function is infinitely differentiable]
+\label{integral:ex:gamma}
+For $x>0$ let
+\[
+  \Gamma(x)=\int_{(0,\infty)}t^{x-1}e^{-t}\,dm(t).
+\]
+The integrand is continuous and positive on $(0,\infty)$, so by monotone
+convergence on $[\frac1n,n]$ and \cref{integral:prop:riemann}, $\Gamma(x)$
+is the limit of the Riemann integrals $\int_{1/n}^nt^{x-1}e^{-t}\,dt$: it
+is Euler's integral, the Gamma function of \emph{Real Analysis},
+Chapter~13, which shows that it is finite and satisfies
+$\Gamma(x+1)=x\Gamma(x)$ and $\Gamma(n+1)=n!$. Here we show that $\Gamma$
+is continuous, and in fact infinitely differentiable with
+\[
+  \Gamma^{(k)}(x)=\int_{(0,\infty)}(\log t)^kt^{x-1}e^{-t}\,dm(t)
+  \qquad(k\ge0,\ x>0).
+\]
+\emph{Step 1: a dominating function on each $(a,b)$.} Fix $0<a<b$ and an
+integer $k\ge0$. For $x\in(a,b)$ and $t>0$, $t^{x-1}\le t^{a-1}$ if $t\le1$
+and $t^{x-1}\le t^{b-1}$ if $t\ge1$, so
+\[
+  \bigl|(\log t)^kt^{x-1}e^{-t}\bigr|\le g_k(t),\qquad
+  g_k(t)=|\log t|^k\bigl(t^{a-1}+t^{b-1}\bigr)e^{-t}.
+\]
+No single function works for all $x>0$: as $x\to0$ the integrand blows up
+near $t=0$, and as $x\to\infty$ it grows like $t^{x-1}$ for large $t$.
+
+\emph{Step 2: $g_k$ is integrable.} On $(0,1]$: $t^{a/2}|\log t|^k\to0$
+as $t\to0^+$, so it is bounded on $(0,1]$, by $C$ say; then $g_k(t)\le
+2Ct^{a/2-1}$, and $\int_{(0,1]}t^{a/2-1}\,dm(t)=\lim_n\int_{1/n}^1
+t^{a/2-1}\,dt=\frac2a$ by monotone convergence. On $[1,\infty)$:
+$|\log t|\le t$, so $g_k(t)\le2t^{k+b-1}e^{-t}$; the continuous function
+$t^{k+b+1}e^{-t}$ tends to $0$ at infinity, so it is bounded on
+$[1,\infty)$, by $C'$ say, and $g_k(t)\le2C't^{-2}$, whose integral over
+$[1,\infty)$ is $2C'$ (monotone convergence on $[1,n]$).
+
+\emph{Step 3: continuity and derivatives.} Let $f_k(t,x)=(\log
+t)^kt^{x-1}e^{-t}$. For each $x$, $f_k(\cdot,x)$ is continuous, hence
+measurable, and integrable by Steps~1--2; for each $t$, $x\mapsto
+f_k(t,x)$ is continuous, with $\partial_xf_k=f_{k+1}$. On $(a,b)$, with
+the roles of the letters exchanged ($t$ is the variable of integration and
+$x$ the parameter),
+\cref{integral:thm:continuity} with $g=g_0$ shows that $\Gamma$ is
+continuous, and \cref{integral:thm:differentiation} with $g=g_{k+1}$
+shows that $\Gamma_k(x)=\int f_k(t,x)\,dm(t)$ is differentiable with
+derivative $\Gamma_{k+1}$. By induction on $k$, $\Gamma$ is $k$ times
+differentiable on $(a,b)$ with $\Gamma^{(k)}=\Gamma_k$, for every $k$ and
+every $0<a<b$, hence on $(0,\infty)$.
+
+In particular $\Gamma''(x)=\int(\log t)^2t^{x-1}e^{-t}\,dm(t)>0$, since
+the integrand is non-negative and vanishes only at $t=1$, and a
+non-negative function with integral $0$ vanishes almost everywhere
+(\cref{integral:prop:first}). So $\Gamma$ is strictly convex.
+\end{example}
 
 \begin{mlthread}[Gradients of expectations, justified]
 \Cref{integral:thm:differentiation}, applied coordinate by coordinate, is
@@ -808,8 +905,10 @@ in 4.7.
         functions, and measures with densities.
   \item Fatou: $\int\liminf f_n\le\liminf\int f_n$ for $f_n\ge0$.
   \item Dominated convergence: $f_n\to f$ a.e. and $|f_n|\le g\in
-        \mathcal L^1$ give $\int|f_n-f|\to0$; hence differentiation under
-        the integral sign.
+        \mathcal L^1$ give $\int|f_n-f|\to0$; hence continuity and
+        differentiation under the integral sign, with a dominating
+        function needed only locally in the parameter ($\Gamma$ is
+        infinitely differentiable).
   \item The integral agrees with the Riemann integral on Riemann
         integrable measurable functions, is a sum for counting measure,
         and transforms by $\int g\,d(T_*\mu)=\int g\circ T\,d\mu$.
@@ -875,3 +974,20 @@ Let $U$ be uniform on $[0,1)$ and $X=-\ln(1-U)$
 d\Prob$ using \cref{integral:thm:pushforward}, and compute $\E[X]$ as
 $\int_{[0,1)}-\ln(1-u)\,du$, justifying each step.
 \end{exercise}
+
+\begin{exercise}[A logarithm as a parameter integral]
+\label{integral:exr:log}
+For $t>-1$ let $F(t)=\int_{(0,1)}\frac{x^t-1}{\log x}\,dm(x)$. Show that
+$F$ is defined and differentiable on $(-1,\infty)$ with
+$F'(t)=\frac1{1+t}$, and deduce that $F(t)=\log(1+t)$. \hint{write
+$\frac{x^t-1}{\log x}=\int_0^tx^s\,ds$.}
+\end{exercise}
+
+\begin{exercise}[Continuity of a Laplace transform]
+\label{integral:exr:laplace}
+Let $f\colon[0,\infty)\to\R$ be integrable and $L(t)=\int_{[0,\infty)}
+e^{-tx}f(x)\,dm(x)$ for $t\ge0$. Show that $L$ is continuous on
+$[0,\infty)$ and that $L(t)\to0$ as $t\to\infty$. Compute $L$ for
+$f=\ind_{[0,1]}$ and check both properties.
+\end{exercise}
+

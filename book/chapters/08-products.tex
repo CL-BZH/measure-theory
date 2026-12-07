@@ -27,7 +27,9 @@ You will learn:
   \item Lebesgue measure on $\R^{d+e}$ as a product, and Fubini for
         Lebesgue measurable functions;
   \item the integral as the area under the graph, the layer-cake formula,
-        and the Gaussian integral.
+        and the Gaussian integral;
+  \item how Lebesgue measure changes under a linear map ($|\det T|$), the
+        change of variables formula, and polar coordinates.
 \end{itemize}
 \prerequisites{\cref{ch:measure-spaces} ($\pi$-$\lambda$ theorem,
 uniqueness of measures) and \cref{ch:integral}.}
@@ -538,6 +540,265 @@ In particular $\frac1{\sqrt{2\pi}}e^{-x^2/2}$ (substituting $x=u/\sqrt2$)
 integrates to $1$: it is the density of the standard normal distribution.
 \end{example}
 
+% =====================================================================
+\section{Linear maps and changes of variables}
+\label{products:sec:change}
+% =====================================================================
+
+A translation does not change Lebesgue measure, and a dilation by
+$\lambda$ multiplies it by $\lambda^d$
+(\cref{measurable-sets:lem:invariance}). A general linear map multiplies
+it by the absolute value of its determinant. We prove this from the
+uniqueness of measures, then state the formula for nonlinear changes of
+variables, which follows from the linear case by approximating a map by
+its differential on small cubes.
+
+\begin{lemma}[Translation-invariant measures on $\R^n$]
+\label{products:lem:translation-invariant}
+Let $\nu$ be a measure on $\mathcal B(\R^n)$ such that $\nu(B+x)=\nu(B)$
+for all $B\in\mathcal B(\R^n)$ and $x\in\R^n$, and $c=\nu([0,1)^n)<\infty$.
+Then $\nu=c\,m$ on $\mathcal B(\R^n)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: small dyadic cubes.} For $k\ge0$, $[0,1)^n$ is the disjoint
+union of the $2^{kn}$ translates $Q+2^{-k}j$, $j\in\{0,\dots,2^k-1\}^n$, of
+$Q=[0,2^{-k})^n$. They all have the same $\nu$-measure, so
+$\nu(Q)=c\,2^{-kn}=c\,m(Q)$, and the same holds for every translate of $Q$.
+
+\emph{Step 2: dyadic boxes.} Let $\mathcal P$ consist of $\varnothing$ and
+the boxes $\prod_{i=1}^n[a_i,b_i)$ with $a_i<b_i$ dyadic rationals (of the
+form $j2^{-k}$, $j\in\Z$, $k\ge0$). Each such box is, for $k$ large, a
+finite disjoint union of translates of $[0,2^{-k})^n$, so by Step~1
+$\nu=c\,m$ on $\mathcal P$. The intersection of two boxes of $\mathcal P$
+is empty or in $\mathcal P$: $\mathcal P$ is a $\pi$-system.
+
+\emph{Step 3: $\mathcal P$ generates $\mathcal B(\R^n)$.} Let $U$ be open
+and $x\in U$. For each $k$, $x$ lies in a box $\prod_i[j_i2^{-k},
+(j_i+1)2^{-k})$ of $\mathcal P$, of diameter $\sqrt n\,2^{-k}$, which lies
+in $U$ for $k$ large. So $U$ is the union of the boxes of $\mathcal P$
+contained in it, a countable union since $\mathcal P$ is countable. Hence
+every open set is in $\sigma(\mathcal P)$, and $\sigma(\mathcal P)=
+\mathcal B(\R^n)$.
+
+\emph{Step 4: conclusion.} The boxes $[-j,j)^n\in\mathcal P$ increase to
+$\R^n$ and have finite measure $c\,(2j)^n$. By
+\cref{measure-spaces:thm:uniqueness}, $\nu=c\,m$ on $\mathcal B(\R^n)$.
+\end{proof}
+
+\begin{theorem}[Lebesgue measure under a linear map]
+\label{products:thm:linear}
+Let $T\colon\R^n\to\R^n$ be linear.
+\begin{enumerate}[label=(\roman*)]
+  \item For every Lebesgue measurable $E\subset\R^n$, the set $T(E)$ is
+        Lebesgue measurable and $m(T(E))=|\det T|\,m(E)$ (with
+        $0\cdot\infty=0$).
+  \item If $T$ is invertible, then for every Lebesgue measurable
+        $f\colon\R^n\to[0,\infty]$, $f\circ T$ is Lebesgue measurable and
+        \[
+          \int_{\R^n}f(Tx)\,dx=\frac1{|\det T|}\int_{\R^n}f(y)\,dy ;
+        \]
+        the same holds for integrable $f$, and then $f\circ T$ is
+        integrable.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $T$ as a matrix $(a_{ij})$ in the standard basis.
+
+\emph{Step 1: $T$ maps null sets to null sets.} Let $K=\max_i\sum_j
+|a_{ij}|$. If $x,y$ lie in a cube $Q$ of side $s$, then
+$|(Tx-Ty)_i|\le\sum_j|a_{ij}||x_j-y_j|\le Ks$ for each $i$, so $T(Q)$ lies
+in a cube of side $2Ks$, of volume $(2K)^n|Q|$. Let $N$ be null and
+$\eps>0$. By outer regularity (\cref{outer-measure:prop:outer-regular})
+there is an open $U\supset N$ with $m(U)<\eps$, and $U$ is the union of
+almost disjoint dyadic cubes $Q_k$ with $\sum_k|Q_k|=m(U)$
+(\cref{outer-measure:lem:open-dyadic}). Then
+$\mout(T(N))\le\sum_k\mout(T(Q_k))\le(2K)^n\sum_k|Q_k|<(2K)^n\eps$. So
+$T(N)$ is null.
+
+\emph{Step 2: $T$ not invertible.} Then $T(\R^n)$ is a proper subspace,
+contained in a hyperplane $H$. Choose an invertible linear $S$ with
+$S(H)=\{y:y_n=0\}$ (send a basis of $H$, completed to a basis of $\R^n$,
+to the standard basis). The hyperplane $\{y_n=0\}$ is null
+(\cref{outer-measure:ex:hyperplane}), so $H=S^{-1}(\{y_n=0\})$ is null by
+Step~1 applied to $S^{-1}$. So $T(E)\subset H$ is null, hence measurable
+(\cref{measurable-sets:cor:complete}), and $m(T(E))=0=|\det T|\,m(E)$.
+
+From now on $T$ is invertible.
+
+\emph{Step 3: Borel sets and measurable sets.} $T^{-1}$ is continuous,
+so preimages of open sets under it are open, and it is Borel measurable
+(\cref{measurable-functions:lem:generators}); hence for $B$ Borel,
+$T(B)=(T^{-1})^{-1}(B)$ is Borel. A Lebesgue measurable $E$
+is $B\cup N$ with $B$ Borel and $N$ null
+(\cref{measurable-sets:thm:equivalent}), so $T(E)=T(B)\cup T(N)$ is
+Lebesgue measurable by Step~1, with $m(T(E))=m(T(B))$ and $m(E)=m(B)$. It
+remains to prove (i) for Borel sets.
+
+\emph{Step 4: a translation-invariant measure.} $\nu_T(B)=m(T(B))$ is a
+measure on $\mathcal B(\R^n)$, since $T$ is injective and so preserves
+disjoint unions. It is translation invariant, since $T(B+x)=T(B)+Tx$, and
+$c(T)=\nu_T([0,1)^n)$ is finite, since $T([0,1)^n)$ is bounded. By
+\cref{products:lem:translation-invariant}, $m(T(B))=c(T)\,m(B)$ for every
+Borel $B$.
+
+\emph{Step 5: $c$ is multiplicative.} For invertible $S,T$, applying
+Step~4 to $S$ and the Borel set $T([0,1)^n)$ gives
+$c(ST)=m(S(T([0,1)^n)))=c(S)\,c(T)$.
+
+\emph{Step 6: elementary matrices.} Consider the three kinds of elementary
+matrices (\emph{Linear Algebra}, Definition~3.37), whose determinants
+are $-1$, $\lambda$ and $1$ (\emph{Linear Algebra}, Corollary~5.14(4),
+applied to $I_n$). Exchanging two coordinates maps $[0,1)^n$ onto itself,
+so $c=1=|\det|$. Multiplying
+coordinate $i$ by $\lambda\ne0$ maps $[0,1)^n$ onto a box whose $i$-th
+side has length $|\lambda|$ and whose other sides have length $1$, so
+$c=|\lambda|=|\det|$ (\cref{outer-measure:thm:elementary}). Adding
+$\lambda$ times coordinate $j$ to coordinate $i\ne j$ maps $[0,1)^n$ onto
+\[
+  A=\{y:\ y_k\in[0,1)\text{ for }k\ne i,\ \ \lambda y_j\le y_i<\lambda
+  y_j+1\},
+\]
+a Borel set by Step~3. Order the coordinates so that $y_i$ comes last;
+by the first case and Step~4, this does not change Lebesgue measure. By
+\cref{products:prop:lebesgue} and
+Tonelli, $m(A)$ is the integral over $[0,1)^{n-1}$ of the length of the
+section in $y_i$, which is the interval $[\lambda y_j,\lambda y_j+1)$ of
+length $1$. So $c=1=|\det|$.
+
+\emph{Step 7: all invertible maps.} $T$ is a product $E_1\cdots E_r$ of
+elementary matrices (\emph{Linear Algebra}, Corollary~3.42), and the
+determinant is multiplicative (\emph{Linear Algebra}, Corollary~5.14). By
+Steps~5 and~6, $c(T)=\prod_kc(E_k)=\prod_k|\det E_k|=|\det T|$. This proves
+(i).
+
+\emph{Step 8: integrals.} Let $T$ be invertible. For Lebesgue measurable
+$A$, $\ind_A\circ T=\ind_{T^{-1}(A)}$, which is Lebesgue measurable by
+(i) applied to $T^{-1}$, and, since $\det T^{-1}=(\det T)^{-1}$,
+\[
+  \int\ind_A(Tx)\,dx=m(T^{-1}(A))=|\det T|^{-1}m(A).
+\]
+For Lebesgue
+measurable $f$ and Borel $C$, $(f\circ T)^{-1}(C)=T^{-1}(f^{-1}(C))$ is
+Lebesgue measurable, so $f\circ T$ is measurable. The formula extends to
+simple functions by linearity, to $f\ge0$ by monotone convergence with
+simple $\varphi_k\uparrow f$, and to integrable $f$ by applying it to
+$f^+$ and $f^-$.
+\end{proof}
+
+\begin{example}[Rotations and parallelepipeds]
+\label{products:ex:linear}
+A rotation is an orthogonal matrix $R$ ($R^\top R=I$, so that
+$|Rz|=|z|$ and $\langle Rz,Rw\rangle=\langle z,w\rangle$) with $\det R=1$;
+it preserves Lebesgue measure. The
+parallelepiped $\{\sum_it_iv_i:t\in[0,1]^n\}$ spanned by $v_1,\dots,v_n$ is
+the image of $[0,1]^n$ by the matrix with columns $v_i$, so its volume is
+$|\det(v_1,\dots,v_n)|$, the formula that motivates determinants in
+linear algebra.
+\end{example}
+
+For a nonlinear map, the same factor appears point by point, with the
+differential in place of $T$. We state the theorem and refer to
+\emph{Advanced Calculus for Machine Learning} for the proof, which applies
+\cref{products:thm:linear} to the differential on small cubes and
+controls the error uniformly.
+
+\begin{theorem}[Change of variables]
+\label{products:thm:change}
+Let $U,V\subset\R^n$ be open and $\varphi\colon U\to V$ a diffeomorphism of
+class $C^1$ (a bijection, of class $C^1$ with a $C^1$ inverse). For every
+Lebesgue measurable $f\colon V\to[0,\infty]$,
+\[
+  \int_Vf(y)\,dy=\int_Uf(\varphi(u))\,|\det D\varphi(u)|\,du .
+\]
+A Lebesgue measurable $f\colon V\to\R$ is integrable on $V$ if and only if
+$(f\circ\varphi)\,|\det D\varphi|$ is integrable on $U$, and the formula
+then holds. (\emph{Advanced Calculus for Machine Learning},
+Theorem~20.1.)
+\end{theorem}
+
+By the inverse function theorem, an injective map of class $C^1$ on an
+open set whose differential is invertible at every point is a
+diffeomorphism onto its image, which is open (\emph{Advanced Calculus for
+Machine Learning}, Corollary~10.5). For a linear $\varphi=T$,
+$D\varphi=T$ everywhere, and the theorem is \cref{products:thm:linear}(ii)
+applied to $f$, multiplied by $|\det T|$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.2]
+  \draw[->] (-0.2,0) -- (2.6,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,2.0) node[above] {$y$};
+  \draw[dashed] (0,0) -- (30:2.15);
+  \draw[dashed] (0,0) -- (45:2.15);
+  \fill[bookaccent!20] (30:1.5) arc (30:45:1.5) -- (45:2.0)
+    arc (45:30:2.0) -- cycle;
+  \draw[bookaccent,thick] (30:1.5) arc (30:45:1.5) -- (45:2.0)
+    arc (45:30:2.0) -- cycle;
+  \draw (0.45,0) arc (0:30:0.45);
+  \node at (15:0.62) {$\theta$};
+  \draw (30:0.85) arc (30:45:0.85);
+  \node at (37.5:1.05) {\small$d\theta$};
+  \draw[|<->|] ($(30:1.5)+(-60:0.12)$) -- ($(30:2.0)+(-60:0.12)$)
+    node[midway,below right] {\small$dr$};
+  \node[bookaccent] at (37.5:2.3) {\small$r\,d\theta$};
+  \node[below right] at (30:1.0) {\small$r$};
+\end{tikzpicture}
+\caption{Polar coordinates. The image of the small rectangle
+$[r,r+dr]\times[\theta,\theta+d\theta]$ is a piece of annulus with sides
+$dr$ and $r\,d\theta$, of area about $r\,dr\,d\theta$: the factor $r$ is
+$|\det D\varphi(r,\theta)|$.}
+\label{products:fig:polar}
+\end{figure}
+
+\begin{corollary}[Polar coordinates]
+\label{products:cor:polar}
+For every Lebesgue measurable $f\colon\R^2\to[0,\infty]$,
+\[
+  \int_{\R^2}f(x,y)\,dx\,dy=\int_0^\infty\Bigl(\int_0^{2\pi}f(r\cos\theta,
+  r\sin\theta)\,d\theta\Bigr)r\,dr ,
+\]
+and the same holds for integrable $f$. In particular, if $f(x,y)=
+h\bigl(\sqrt{x^2+y^2}\bigr)$ with $h\colon[0,\infty)\to[0,\infty]$
+Borel measurable, then $f$ is Borel measurable and
+$\int_{\R^2}f=2\pi\int_0^\infty h(r)\,r\,dr$.
+\end{corollary}
+
+\begin{proof}
+\emph{Step 1: the map.} Let $U=(0,\infty)\times(0,2\pi)$, $V=\R^2$ minus
+the half-line $L=\{(x,0):x\ge0\}$, and $\varphi(r,\theta)=(r\cos\theta,
+r\sin\theta)$. Every point of $V$ has a unique polar angle in $(0,2\pi)$
+and a unique positive modulus, and $\varphi(U)\subset V$ since
+$\sin\theta=0$ only at $\theta=\pi$ in $(0,2\pi)$, where $\cos\theta<0$;
+so $\varphi\colon U\to V$ is a bijection. It is of class $C^1$, with
+\[
+  \det D\varphi(r,\theta)=\det\begin{pmatrix}\cos\theta&-r\sin\theta\\
+  \sin\theta&r\cos\theta\end{pmatrix}=r>0 ,
+\]
+so it is a diffeomorphism (\emph{Advanced Calculus for Machine
+Learning}, Corollary~10.5).
+
+\emph{Step 2: the formula.} $L$ lies in the line $\{y=0\}$, so it is
+null (\cref{outer-measure:ex:hyperplane}), and $\int_{\R^2}f=\int_Vf$.
+\Cref{products:thm:change} gives $\int_Vf=\int_Uf(\varphi(r,\theta))\,r\,
+d(r,\theta)$, and \cref{products:cor:lebesgue} (Tonelli, or Fubini for
+integrable $f$) writes this as the iterated integral. For a radial
+function, $f$ is the composition of the Borel function $h$ with the
+continuous function $z\mapsto|z|$, hence Borel measurable
+(\cref{measurable-functions:prop:composition}), and the inner integral is
+$2\pi h(r)$.
+\end{proof}
+
+\begin{example}[The Gaussian integral in polar coordinates]
+\label{products:ex:gaussian-polar}
+By Tonelli, $\bigl(\int_\R e^{-x^2}\,dx\bigr)^2=\int_{\R^2}e^{-(x^2+y^2)}
+\,dx\,dy$, and by \cref{products:cor:polar} this is
+$2\pi\int_0^\infty e^{-r^2}r\,dr=2\pi\bigl[-\frac12e^{-r^2}\bigr]_0^\infty
+=\pi$. This gives again $\int_\R e^{-x^2}\,dx=\sqrt\pi$
+(\cref{products:ex:gaussian}), now in two lines.
+\end{example}
+
 \begin{sources}
 \textbf{Axler.} Chapter~5: product $\sigma$-algebras and sections
 (5A), monotone class theorem and product measures (5B, with the iterated
@@ -571,6 +832,10 @@ distributions and independence (6.5).
         Lebesgue measurable functions, almost everywhere.
   \item $\int f\,d\mu$ is the area under the graph and equals
         $\int_0^\infty\mu(f>t)\,dt$; $\int_\R e^{-x^2}=\sqrt\pi$.
+  \item $m(T(E))=|\det T|\,m(E)$ for linear $T$, from the uniqueness of
+        translation-invariant measures; for a $C^1$ diffeomorphism,
+        $\int_Vf=\int_U(f\circ\varphi)|\det D\varphi|$; in polar
+        coordinates $dx\,dy=r\,dr\,d\theta$.
 \end{itemize}
 \end{chaptersummary}
 
@@ -624,3 +889,31 @@ Deduce Tonelli's theorem for double series
 \eqref{outer-measure:eq:tonelli-series} from Tonelli's theorem for counting
 measure on $\N\times\N$. Is this circular?
 \end{exercise}
+
+\begin{exercise}[The area of an ellipse]
+\label{products:exr:ellipse}
+For $a,b>0$, show that the ellipse $E=\{(x,y):\frac{x^2}{a^2}+
+\frac{y^2}{b^2}\le1\}$ has area $\pi ab$, using \cref{products:thm:linear}
+and the area of the unit disk. Check the area of the unit disk with
+\cref{products:cor:polar}.
+\end{exercise}
+
+\begin{exercise}[Powers of the distance in the plane]
+\label{products:exr:radial}
+For $\alpha>0$, show that $\int_{\{|z|\le1\}}|z|^{-\alpha}\,dz$ is finite if
+and only if $\alpha<2$, and that $\int_{\{|z|\ge1\}}|z|^{-\alpha}\,dz$ is
+finite if and only if $\alpha>2$; compute both when they are finite. Here
+$z\in\R^2$ and $|z|$ is the Euclidean norm. Compare with the thresholds on
+$\R$.
+\end{exercise}
+
+\begin{exercise}[The standard Gaussian measure is invariant under
+rotations]
+\label{products:exr:gaussian-rotation}
+Let $\gamma_2$ be the measure on $\mathcal B(\R^2)$ with density
+$p(z)=\frac1{2\pi}e^{-|z|^2/2}$. Show that $\gamma_2(R(A))=\gamma_2(A)$ for
+every rotation $R$ and every Borel set $A$. Deduce that, for every angle
+$\alpha$ and every $t\in\R$, the half-plane $\{(x,y):x\cos\alpha+y\sin\alpha
+\le t\}$ has the same $\gamma_2$-measure as $\{(x,y):x\le t\}$.
+\end{exercise}
+
