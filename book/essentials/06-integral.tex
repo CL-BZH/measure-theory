@@ -123,7 +123,7 @@ be cancelled: $\limsup_n\int|f_n-f|\le0$.
 \end{essproof}
 
 \begin{essthm}[2]{Bounded convergence}{integral:cor:bounded}
-If $\mu(X)<\infty$, the $f_n$ are measurable, $f_n\to f$ almost everywhere,
+If $\mu(X)<\infty$, the $f_n$ and $f$ are measurable, $f_n\to f$ almost everywhere,
 and $|f_n|\le M$ for all $n$ and a constant $M$, then $\int f_n\to\int f$
 (dominate by the constant $M$, which is integrable on a finite measure
 space).
@@ -172,8 +172,9 @@ Chapter~\bk{ch:riemann-lebesgue}.)
 Let $T\colon(X,\mathcal A)\to(Y,\mathcal C)$ be measurable and $g\colon
 Y\to[0,\infty]$ measurable. Then $\int_Yg\,d(T_*\mu)=\int_Xg\circ T\,d\mu$.
 The same holds for $g\in\mathcal L^1(T_*\mu)$, and then $g\circ T\in
-\mathcal L^1(\mu)$. For a random variable $X$:
-$\E[g(X)]=\int_\R g\,d\Prob_X$.
+\mathcal L^1(\mu)$. In probability this is the transfer formula
+$\E[g(Z)]=\int_\R g\,d\Prob_Z$ for a random variable $Z$
+(\bk{expectation:prop:transfer}).
 \end{essthm}
 
 \begin{essthm}[2]{Translations and restrictions}{integral:lem:translation}

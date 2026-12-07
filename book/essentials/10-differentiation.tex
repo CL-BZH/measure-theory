@@ -66,8 +66,9 @@ made arbitrarily small. Hence $\Omega f=0$ almost everywhere.
 \end{essproof}
 
 \begin{essdef}[1]{Lebesgue points, density}{differentiation:def:lebesgue-point}
-A point $x$ where the first limit of the differentiation theorem is $0$
-is a Lebesgue point of $f$. For measurable $E\subset\R^d$, the density of
+Let $f\in L^1_{\mathrm{loc}}(\R^d)$. A point $x$ with
+$\lim_{r\to0}\frac1{m(B(x,r))}\int_{B(x,r)}|f(y)-f(x)|\,dy=0$ is a Lebesgue
+point of $f$. For measurable $E\subset\R^d$, the density of
 $E$ at $x$ is $\lim_{r\to0}m(E\cap B(x,r))/m(B(x,r))$, when it exists.
 \end{essdef}
 

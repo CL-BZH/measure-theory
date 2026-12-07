@@ -67,7 +67,8 @@ with probability $0$ (\exr{limit-theorems:exr:converse}).
 \begin{essproof}[2]{strong law, the plan}{limit-theorems:thm:strong}
 Truncate: $Y_k=X_k\ind_{\{|X_k|\le k\}}$; the layer cake formula and
 Borel--Cantelli show that $Y_k=X_k$ for all large $k$, almost surely.
-The centred variables $(Y_k-\E Y_k)/k$ form a martingale bounded in $L^2$,
+The partial sums of the independent centred variables $(Y_k-\E Y_k)/k$
+form a martingale bounded in $L^2$,
 since $\sum_k\operatorname{Var}(Y_k)/k^2<\infty$; so their series
 converges almost surely, and Kronecker's lemma gives
 $\frac1n\sum_{k\le n}(Y_k-\E Y_k)\to0$. Finally $\E Y_k\to\mu$ by dominated
@@ -129,9 +130,8 @@ second. Only $\mu$ and $\sigma$ survive in the limit.
         standard Cauchy (density $\frac1{\pi(1+x^2)}$, characteristic
         function $e^{-|t|}$), then $S_n/n$ is standard Cauchy for every
         $n$ (\exr{limit-theorems:exr:cauchy}).
-  \item The central limit theorem is a statement about distributions:
-        $\frac{S_n-n\mu}{\sigma\sqrt n}$ does not converge in probability
-        or almost surely.
+  \item The central limit theorem is a statement about the laws of the
+        normalised sums, not about the sums themselves.
   \item Convergence of distribution functions is only required at
         continuity points of the limit: $X_n=\frac1n$ converges in
         distribution to $0$, but $F_{X_n}(0)=0\not\to1=F_0(0)$.
