@@ -33,6 +33,12 @@ jobs:
           root_file: solutions.tex
           working_directory: book
 
+      - name: Compile the Essentials
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: essentials.tex
+          working_directory: book
+
       - name: Compile the guide to Capinski & Kopp
         uses: xu-cheng/latex-action@v3
         with:
@@ -56,6 +62,7 @@ jobs:
           mkdir -p out
           cp book/main.pdf out/Measure_Theory.pdf
           cp book/solutions.pdf out/Measure_Theory_Solutions.pdf
+          cp book/essentials.pdf out/Measure_Theory_Essentials.pdf
           cp guides/capinski-kopp/main.pdf out/Guide_Capinski_Kopp.pdf
           cp guides/axler/main.pdf out/Guide_Axler.pdf
           cp guides/tao/main.pdf out/Guide_Tao.pdf
