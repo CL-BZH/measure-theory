@@ -4,20 +4,16 @@ is the integral over $\Omega$, computed through the law (transfer formula).
 Independence multiplies expectations and convolves laws. Characteristic
 functions turn convolutions into products and determine the law.}
 
-Throughout, $(\Omega,\mathcal F,\Prob)$ is a probability space and $X,Y$
-are random variables on it.
-
 \esssection{Expectation and moments}
 
 \begin{essdef}[3]{Expectation, moments, variance, covariance}
-  {expectation:def:expectation}
-Let $X,Y$ be random variables on a probability space $(\Omega,\mathcal
-F,\Prob)$. For $X\ge0$, or $X$ integrable, the expectation is
-$\E[X]=\int_\Omega X\,d\Prob$. We write $X\in L^p$ ($1\le p<\infty$) if
-$\E|X|^p<\infty$; then $\E[X^k]$ is the $k$-th moment, for integers $1\le k\le
-p$. For $X,Y\in L^2$, $\operatorname{Var}(X)=\E[(X- \E X)^2]=\E[X^2]-(\E X)^2$
-and $\operatorname{Cov}(X,Y)=\E[(X-\E X)(Y-\E Y)]=\E[XY]-\E X\,\E Y$
-(\bk{expectation:lem:moments}).
+  {expectation:def:expectation} Let $X,Y$ be random variables on a probability
+space $(\Omega,\mathcal F,\Prob)$. For $X\ge0$, or $X$ integrable, the
+expectation is $\E[X]=\int_\Omega X\,d\Prob$. We write $X\in L^p$ ($1\le
+p<\infty$) if $\E|X|^p<\infty$; then $\E[X^k]$ is the $k$-th moment, for
+integers $1\le k\le p$. For $X,Y\in L^2$, $\operatorname{Var}(X)=\E[(X- \E
+X)^2]=\E[X^2]-(\E X)^2$ and $\operatorname{Cov}(X,Y)=\E[(X-\E X)(Y-\E
+Y)]=\E[XY]-\E X\,\E Y$ (\bk{expectation:lem:moments}).
 \end{essdef}
 
 \begin{essthm}[3]{Transfer formula}{expectation:prop:transfer}
@@ -101,9 +97,9 @@ $p(x)q(y)$ with respect to Lebesgue measure on $\R^2$.
 \end{essthm}
 
 \begin{essthm}[3]{Products and sums of independent variables}
-  {expectation:thm:independent}
-Let $X$ and $Y$ be independent random variables on a probability space
-$(\Omega,\mathcal F,\Prob)$, with laws $\Prob_X$ and $\Prob_Y$.
+  {expectation:thm:independent} Let $X$ and $Y$ be independent random
+variables on a probability space $(\Omega,\mathcal F,\Prob)$, with laws
+$\Prob_X$ and $\Prob_Y$.
 \begin{tight}
   \item If $X,Y$ are integrable, then $XY$ is integrable and $\E[XY]=\E
         X\,\E Y$. If $X,Y\in L^2$, then $\operatorname{Cov}(X,Y)=0$ and
@@ -186,8 +182,8 @@ Let $X,Y$ be random variables on a probability space, with characteristic
 functions $\varphi_X(t)=\E[e^{itX}]$ and $\varphi_Y$.
 \begin{tight}
   \item $\varphi_X(0)=1$, $|\varphi_X(t)|\le1$,
-        $\varphi_X(-t)=\overline{\varphi_X(t)}$, and $\varphi_X$ is
-        uniformly continuous.
+        $\varphi_X(-t)=\overline{\varphi_X(t)}$, and $\varphi_X$ is uniformly
+        continuous.
   \item $\varphi_{aX+b}(t)=e^{itb}\varphi_X(at)$ for real $a,b$.
   \item If $X$ and $Y$ are independent, $\varphi_{X+Y}=\varphi_X\varphi_Y$.
   \item If $\E|X|^k<\infty$ for an integer $k\ge1$, then $\varphi_X$ is $k$
@@ -208,18 +204,18 @@ law with rate $1$ gives $\frac1{1-it}$ (\bk{expectation:ex:cf}).
 \begin{essthm}[3]{Uniqueness}{expectation:thm:uniqueness}
 Let $X,Y$ be random variables, with characteristic functions
 $\varphi_X(t)=\E[e^{itX}]$ and $\varphi_Y$. If $\varphi_X=\varphi_Y$, then $X$
-and $Y$ have the same law.
-\inwords{add an independent $\sigma Z$, with $Z$ standard normal: the
-density of $X+\sigma Z$ is an explicit integral of $\varphi_X$, so the
-law of $X+\sigma Z$ is determined by $\varphi_X$; let $\sigma\to0$.}
+and $Y$ have the same law. \inwords{add an independent $\sigma Z$, with $Z$
+standard normal: the density of $X+\sigma Z$ is an explicit integral of
+$\varphi_X$, so the law of $X+\sigma Z$ is determined by $\varphi_X$; let
+$\sigma\to0$.}
 \end{essthm}
 
 \begin{essex}[3]{Sums of independent normal or Poisson variables}
-  {expectation:ex:normal-sum}
-If $X\sim\mathcal N(\mu_1,\sigma_1^2)$ and $Y\sim\mathcal
-N(\mu_2,\sigma_2^2)$ are independent, then the characteristic function of the
-sum is $\varphi_{X+Y}(t)= e^{i(\mu_1+\mu_2)t-(\sigma_1^2+\sigma_2^2)t^2/2}$,
-so $X+Y\sim\mathcal N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$ by uniqueness
+  {expectation:ex:normal-sum} If $X\sim\mathcal N(\mu_1,\sigma_1^2)$ and
+$Y\sim\mathcal N(\mu_2,\sigma_2^2)$ are independent, then the characteristic
+function of the sum is $\varphi_{X+Y}(t)=
+e^{i(\mu_1+\mu_2)t-(\sigma_1^2+\sigma_2^2)t^2/2}$, so $X+Y\sim\mathcal
+N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$ by uniqueness
 (\bk{expectation:thm:uniqueness}). In the same way, the sum of independent
 Poisson variables with parameters $\lambda$ and $\mu$ is Poisson with
 parameter $\lambda+\mu$, since a Poisson variable with parameter $\lambda$ has

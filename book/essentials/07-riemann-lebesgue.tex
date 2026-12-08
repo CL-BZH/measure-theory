@@ -7,9 +7,9 @@ functions and continuous functions are dense in $\mathcal L^1$.}
 \esssection{Comparison of the two integrals}
 
 \begin{essthm}[3]{Riemann integrable implies Lebesgue integrable}
-  {riemann-lebesgue:thm:agree}
-If $f\colon[a,b]\to\R$ is Riemann integrable, then $f$ is Lebesgue
-measurable and Lebesgue integrable, and $\int_{[a,b]}f\,dm=\int_a^bf$.
+  {riemann-lebesgue:thm:agree} If $f\colon[a,b]\to\R$ is Riemann integrable,
+then $f$ is Lebesgue measurable and Lebesgue integrable, and
+$\int_{[a,b]}f\,dm=\int_a^bf$.
 \end{essthm}
 
 \begin{essthm}[1]{Arzelà's bounded convergence theorem}{riemann-lebesgue:cor:arzela}
@@ -85,11 +85,10 @@ $\frac1{p-1}$. These powers are the usual dominating functions.
 \esssection{Density}
 
 \begin{essthm}[3]{Density of step functions and continuous functions}
-  {riemann-lebesgue:thm:density}
-Let $f\in\mathcal L^1(\R)$ and $\eps>0$. There is a step function
-$\varphi$ (a finite linear combination of indicators of bounded
-intervals) with $\int|f-\varphi|\,dm<\eps$, and a continuous function $g$
-with bounded support with $\int|f-g|\,dm<\eps$.
+  {riemann-lebesgue:thm:density} Let $f\in\mathcal L^1(\R)$ and $\eps>0$.
+There is a step function $\varphi$ (a finite linear combination of indicators
+of bounded intervals) with $\int|f-\varphi|\,dm<\eps$, and a continuous
+function $g$ with bounded support with $\int|f-g|\,dm<\eps$.
 \end{essthm}
 
 \begin{essmethod}[3]{prove a statement about all $f\in\mathcal L^1$ by
@@ -109,22 +108,21 @@ $n\to\infty$ for every $f\in\mathcal L^1(\R)$
 \end{essmethod}
 
 \begin{essthm}[1]{The Riemann integrable functions are not complete}
-  {riemann-lebesgue:prop:holes}
-Let $K$ be a fat Cantor set in $[0,1]$ (positive measure, no interior),
-$U=[0,1]\setminus K$, and $U_n$ the complement of the $n$-th stage of its
-construction. The indicators $\ind_{U_n}$ are Riemann integrable and form
-a Cauchy sequence for $\int|f-g|$, but their limit $\ind_U$ is not equal
-almost everywhere to any Riemann integrable function.
+  {riemann-lebesgue:prop:holes} Let $K$ be a fat Cantor set in $[0,1]$
+(positive measure, no interior), $U=[0,1]\setminus K$, and $U_n$ the
+complement of the $n$-th stage of its construction. The indicators
+$\ind_{U_n}$ are Riemann integrable and form a Cauchy sequence for
+$\int|f-g|$, but their limit $\ind_U$ is not equal almost everywhere to any
+Riemann integrable function.
 \end{essthm}
 
 \begin{esspitfall}
 \begin{tight}
   \item A conditionally convergent improper integral is not a Lebesgue
-        integral. For $f=\sum_n\frac{(-1)^n}n\ind_{[n,n+1)}$ on
-        $[1,\infty)$, the improper integral converges (to $-\log2$), but
-        $\int|f|=\sum_n\frac1n=\infty$
-        (\exr{riemann-lebesgue:exr:staircase}). The same holds for
-        $\frac{\sin x}x$ on $[1,\infty)$.
+        integral. For $f=\sum_n\frac{(-1)^n}n\ind_{[n,n+1)}$ on $[1,\infty)$,
+        the improper integral converges (to $-\log2$), but
+        $\int|f|=\sum_n\frac1n=\infty$ (\exr{riemann-lebesgue:exr:staircase}).
+        The same holds for $\frac{\sin x}x$ on $[1,\infty)$.
   \item ``Continuous almost everywhere'' (the criterion) is not ``equal
         almost everywhere to a continuous function''. The function
         $\ind_{[0,1/2]}$ is continuous except at one point, but no

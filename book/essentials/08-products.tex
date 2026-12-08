@@ -6,9 +6,6 @@ either order (Tonelli), and so can integrable ones (Fubini). A linear
 map multiplies volumes by $|\det T|$, and a $C^1$ change of variables by
 $|\det D\varphi|$.}
 
-Throughout, $(X,\mathcal A,\mu)$ and $(Y,\mathcal C,\nu)$ are
-$\sigma$-finite measure spaces.
-
 \esssection{The product measure}
 
 \begin{essdef}[3]{Product $\sigma$-algebra, sections}{products:def:product}
@@ -101,20 +98,19 @@ and $f^-$: all their integrals are finite, so they can be subtracted.
 \end{essmethod}
 
 \begin{essthm}[2]{Fubini--Tonelli for Lebesgue measurable functions}
-  {products:cor:lebesgue}
-Let $f$ be Lebesgue measurable on $\R^{d+e}$, nonnegative or integrable.
-Then for almost every $x\in\R^d$ the section $f_x$ is Lebesgue measurable,
-$x\mapsto\int f(x,y)\,dy$ is defined almost everywhere and measurable, and
-$\int f\,dm^{d+e}=\int\bigl(\int f(x,y)\,dy\bigr)dx$; the same holds in the
-other order. (The proof replaces $f$ by a Borel function equal to it
-almost everywhere, \bk{products:lem:borel-version}.)
+  {products:cor:lebesgue} Let $f$ be Lebesgue measurable on $\R^{d+e}$,
+nonnegative or integrable. Then for almost every $x\in\R^d$ the section $f_x$
+is Lebesgue measurable, $x\mapsto\int f(x,y)\,dy$ is defined almost everywhere
+and measurable, and $\int f\,dm^{d+e}=\int\bigl(\int f(x,y)\,dy\bigr)dx$; the
+same holds in the other order. (The proof replaces $f$ by a Borel function
+equal to it almost everywhere, \bk{products:lem:borel-version}.)
 \end{essthm}
 
 \begin{essthm}[3]{The integral is the area under the graph; layer cake
-formula}{products:thm:area}
-Let $(X,\mathcal A,\mu)$ be a $\sigma$-finite measure space and $f\colon
-X\to[0,\infty]$ measurable. The region $G_f=\{(x,t)\in X\times\R:0\le
-t<f(x)\}$ is in $\mathcal A\otimes\mathcal B(\R)$, and
+formula}{products:thm:area} Let $(X,\mathcal A,\mu)$ be a $\sigma$-finite
+measure space and $f\colon X\to[0,\infty]$ measurable. The region
+$G_f=\{(x,t)\in X\times\R:0\le t<f(x)\}$ is in $\mathcal A\otimes\mathcal
+B(\R)$, and
 \[
   (\mu\otimes m)(G_f)=\int_Xf\,d\mu=\int_0^\infty\mu(\{f>t\})\,dt .
 \]
@@ -142,10 +138,10 @@ $\frac1{\sqrt{2\pi}}e^{-x^2/2}$ is a probability density.
 \esssection{Linear maps and changes of variables}
 
 \begin{essthm}[2]{Translation-invariant measures on $\R^n$}
-  {products:lem:translation-invariant}
-A measure $\nu$ on $\mathcal B(\R^n)$ that is translation invariant
-($\nu(B+x)=\nu(B)$ for all $B\in\mathcal B(\R^n)$ and $x\in\R^n$), with
-$c=\nu([0,1)^n)<\infty$, is $c\,m$, with $m$ Lebesgue measure.
+  {products:lem:translation-invariant} A measure $\nu$ on $\mathcal B(\R^n)$
+that is translation invariant ($\nu(B+x)=\nu(B)$ for all $B\in\mathcal
+B(\R^n)$ and $x\in\R^n$), with $c=\nu([0,1)^n)<\infty$, is $c\,m$, with $m$
+Lebesgue measure.
 \end{essthm}
 
 \begin{essthm}[3]{Lebesgue measure under a linear map}{products:thm:linear}

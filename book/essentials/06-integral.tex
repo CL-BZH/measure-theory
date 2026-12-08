@@ -4,8 +4,6 @@ simple functions, then as a supremum for nonnegative functions, then by
 $f=f^+-f^-$. Three convergence theorems (monotone convergence, Fatou,
 dominated convergence) say when a limit passes under the integral.}
 
-Throughout, $(X,\mathcal A,\mu)$ is a measure space.
-
 \esssection{Construction}
 
 \begin{essdef}[3]{Integral of a nonnegative simple function}{integral:def:simple}
@@ -18,9 +16,8 @@ $\int_E\varphi\,d\mu=\int\varphi\ind_E\,d\mu$.
 \end{essdef}
 
 \begin{essdef}[3]{Integral of a nonnegative measurable function}
-  {integral:def:nonnegative}
-Let $(X,\mathcal A,\mu)$ be a measure space. For measurable $f\colon
-X\to[0,\infty]$,
+  {integral:def:nonnegative} Let $(X,\mathcal A,\mu)$ be a measure space. For
+measurable $f\colon X\to[0,\infty]$,
 \[
   \int f\,d\mu=\sup\Bigl\{\int\varphi\,d\mu:\ \varphi\text{ simple},\
   0\le\varphi\le f\Bigr\}\in[0,\infty],
@@ -158,14 +155,13 @@ measure space).
 \end{essmethod}
 
 \begin{essthm}[3]{Continuity of integrals depending on a parameter}
-  {integral:thm:continuity}
-Let $(X,\mathcal A,\mu)$ be a measure space, $T\subset\R^d$, and $f\colon
-X\times T\to\R$ such that $f(\cdot,t)$ is measurable for every $t\in T$,
-$t\mapsto f(x,t)$ is continuous on $T$ for almost every $x$, and there is one
-integrable $g\colon X\to[0,\infty]$ such that, for every $t\in T$,
-$|f(x,t)|\le g(x)$ for almost every $x$. Then $F(t)=\int f(x,t)\,d\mu(x)$ is
-continuous on $T$. Since continuity is local, it is enough to find such a $g$
-for each point on a neighbourhood of it.
+  {integral:thm:continuity} Let $(X,\mathcal A,\mu)$ be a measure space,
+$T\subset\R^d$, and $f\colon X\times T\to\R$ such that $f(\cdot,t)$ is
+measurable for every $t\in T$, $t\mapsto f(x,t)$ is continuous on $T$ for
+almost every $x$, and there is one integrable $g\colon X\to[0,\infty]$ such
+that, for every $t\in T$, $|f(x,t)|\le g(x)$ for almost every $x$. Then
+$F(t)=\int f(x,t)\,d\mu(x)$ is continuous on $T$. Since continuity is local,
+it is enough to find such a $g$ for each point on a neighbourhood of it.
 \inwords{dominated convergence along every sequence $t_n\to t_0$.}
 \end{essthm}
 
@@ -175,21 +171,19 @@ $f\colon X\times I\to\R$ with $f(\cdot,t)$ integrable for each $t\in I$.
 Suppose that $\partial_tf(x,t)$ exists for all $x$ and $t$, and that there is
 an integrable $g$ with $|\partial_tf(x,t)|\le g(x)$ for all $x$ and $t$. Then
 $F(t)=\int f(x,t)\,d\mu(x)$ is differentiable on $I$ and
-$F'(t)=\int\partial_tf(x,t)\,d\mu(x)$.
-\inwords{by the mean value theorem, the difference quotients of
-$f(x,\cdot)$ are values of $\partial_tf$, hence bounded by $g$; apply
-dominated convergence along any sequence $h_n\to0$.}
+$F'(t)=\int\partial_tf(x,t)\,d\mu(x)$. \inwords{by the mean value theorem, the
+difference quotients of $f(x,\cdot)$ are values of $\partial_tf$, hence
+bounded by $g$; apply dominated convergence along any sequence $h_n\to0$.}
 \end{essthm}
 
 \begin{essex}[3]{The Gamma function is infinitely differentiable}
-  {integral:ex:gamma}
-For $x>0$, $\Gamma(x)=\int_{(0,\infty)}t^{x-1}e^{-t}\,dt$ (a Lebesgue
-integral). No single function dominates the integrand for all $x>0$, but on
-each $(a,b)$ with $0<a<b$, $|(\log t)^kt^{x-1}e^{-t}|\le|\log
-t|^k(t^{a-1}+t^{b-1})e^{-t}$, which is integrable. Hence $\Gamma$ is
-continuous and infinitely differentiable, with $\Gamma^{(k)}(x)=\int(\log
-t)^kt^{x-1}e^{-t}\,dt$; in particular $\Gamma''>0$, so $\Gamma$ is strictly
-convex.
+  {integral:ex:gamma} For $x>0$,
+$\Gamma(x)=\int_{(0,\infty)}t^{x-1}e^{-t}\,dt$ (a Lebesgue integral). No
+single function dominates the integrand for all $x>0$, but on each $(a,b)$
+with $0<a<b$, $|(\log t)^kt^{x-1}e^{-t}|\le|\log t|^k(t^{a-1}+t^{b-1})e^{-t}$,
+which is integrable. Hence $\Gamma$ is continuous and infinitely
+differentiable, with $\Gamma^{(k)}(x)=\int(\log t)^kt^{x-1}e^{-t}\,dt$; in
+particular $\Gamma''>0$, so $\Gamma$ is strictly convex.
 \end{essex}
 
 \esssection{Links with other integrals}

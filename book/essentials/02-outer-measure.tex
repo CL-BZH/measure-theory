@@ -14,8 +14,8 @@ For $E\subset\R^d$,
 \]
 where $|B|$ is the volume of the box $B$. Restricting to open boxes, or to
 closed boxes, gives the same infimum (\bk{outer-measure:lem:open-boxes},
-\exr{outer-measure:exr:closed-boxes}).
-\inwords{the cheapest way to cover $E$ by countably many boxes.}
+\exr{outer-measure:exr:closed-boxes}). \inwords{the cheapest way to cover $E$
+by countably many boxes.}
 \end{essdef}
 
 \begin{essthm}[3]{Properties of outer measure}{outer-measure:prop:properties}
@@ -32,10 +32,9 @@ For all subsets $E,F,E_1,E_2,\dots$ of $\R^d$:
 \end{essthm}
 
 \begin{essdef}[3]{Null set}{outer-measure:def:null}
-A set $E\subset\R^d$ is null if $\mout(E)=0$. A subset of a null set is
-null, a countable union of null sets is null
-(\bk{outer-measure:cor:null-union}), and every countable set is null
-(\bk{outer-measure:ex:countable}).
+A set $E\subset\R^d$ is null if $\mout(E)=0$. A subset of a null set is null,
+a countable union of null sets is null (\bk{outer-measure:cor:null-union}),
+and every countable set is null (\bk{outer-measure:ex:countable}).
 \end{essdef}
 
 \begin{essmethod}[3]{show that a set is null}
@@ -102,11 +101,10 @@ are almost disjoint), then $\mout\bigl(\bigcup_kB_k\bigr)=\sum_k|B_k|$.
 \end{essthm}
 
 \begin{essthm}[3]{Open sets are unions of dyadic cubes}
-  {outer-measure:lem:open-dyadic}
-A dyadic cube of generation $n$ is a cube $\prod_i[j_i2^{-n},
-(j_i+1)2^{-n}]$ with integers $j_i$; two dyadic cubes are either nested
-or almost disjoint (\bk{outer-measure:lem:nesting}). Every open set
-$U\subset\R^d$ is a countable union of almost disjoint dyadic cubes, so
+  {outer-measure:lem:open-dyadic} A dyadic cube of generation $n$ is a cube
+$\prod_i[j_i2^{-n}, (j_i+1)2^{-n}]$ with integers $j_i$; two dyadic cubes are
+either nested or almost disjoint (\bk{outer-measure:lem:nesting}). Every open
+set $U\subset\R^d$ is a countable union of almost disjoint dyadic cubes, so
 $\mout(U)$ is the sum of their volumes.
 \end{essthm}
 

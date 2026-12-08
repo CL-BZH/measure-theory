@@ -54,12 +54,11 @@ completion of $(\R^d,\mathcal B,m)$
 \esssection{Building measures}
 
 \begin{essdef}[2]{Outer measure, Carathéodory measurability}
-  {measure-spaces:def:outer}
-An outer measure on a set $X$ is a function $\mu^*$ on all subsets of $X$,
-with values in $[0,\infty]$, such that $\mu^*(\varnothing)=0$, $\mu^*$ is
-monotone, and $\mu^*$ is countably subadditive. A set $E\subset X$ is
-$\mu^*$-measurable if $\mu^*(A)=\mu^*(A\cap E)+\mu^*(A\setminus E)$ for every
-test set $A\subset X$.
+  {measure-spaces:def:outer} An outer measure on a set $X$ is a function
+$\mu^*$ on all subsets of $X$, with values in $[0,\infty]$, such that
+$\mu^*(\varnothing)=0$, $\mu^*$ is monotone, and $\mu^*$ is countably
+subadditive. A set $E\subset X$ is $\mu^*$-measurable if $\mu^*(A)=\mu^*(A\cap
+E)+\mu^*(A\setminus E)$ for every test set $A\subset X$.
 \end{essdef}
 
 \begin{essthm}[2]{Carathéodory's theorem}{measure-spaces:thm:caratheodory}
@@ -81,11 +80,11 @@ $\mu_0\bigl(\bigcup_nA_n\bigr)=\sum_n\mu_0(A_n)$.
 \begin{essthm}[3]{Carathéodory's extension theorem}{measure-spaces:thm:extension}
 Let $\mu_0$ be a premeasure on an algebra $\mathcal A_0$ of subsets of a set
 $X$, and for $E\subset X$ let
-$\mu^*(E)=\inf\bigl\{\sum_k\mu_0(A_k):A_k\in\mathcal A_0,\
-E\subset\bigcup_kA_k\bigr\}$. Then $\mu^*$ is an outer measure, the sets of
-$\mathcal A_0$ are $\mu^*$-measurable, and $\mu^*=\mu_0$ on $\mathcal A_0$. So
-the restriction of $\mu^*$ to $\sigma(\mathcal A_0)$ is a measure that extends
-$\mu_0$.
+$\mu^*(E)=\inf\bigl\{\sum_k\mu_0(A_k):A_k\in\mathcal
+A_0,\ E\subset\bigcup_kA_k\bigr\}$. Then $\mu^*$ is an outer measure, the sets
+of $\mathcal A_0$ are $\mu^*$-measurable, and $\mu^*=\mu_0$ on $\mathcal A_0$.
+So the restriction of $\mu^*$ to $\sigma(\mathcal A_0)$ is a measure that
+extends $\mu_0$.
 \end{essthm}
 
 \begin{essmethod}[3]{construct a measure}
@@ -137,11 +136,11 @@ $\nu$ to each $X_n$, and let $n\to\infty$.
 \end{essproof}
 
 \begin{essthm}[2]{Lebesgue measure is determined by lengths}
-  {measure-spaces:cor:lebesgue-unique}
-Lebesgue measure is the only measure on $\mathcal B(\R)$ with
-$\mu((a,b])=b-a$ for all $a<b$. Each of the following families generates
-$\mathcal B(\R)$: the open intervals, the intervals $(a,b]$, the
-half-lines $(-\infty,x]$ (\bk{measure-spaces:prop:borel-generators}).
+  {measure-spaces:cor:lebesgue-unique} Lebesgue measure is the only measure on
+$\mathcal B(\R)$ with $\mu((a,b])=b-a$ for all $a<b$. Each of the following
+families generates $\mathcal B(\R)$: the open intervals, the intervals
+$(a,b]$, the half-lines $(-\infty,x]$
+(\bk{measure-spaces:prop:borel-generators}).
 \end{essthm}
 
 \esssection{Measures on the real line}
@@ -161,13 +160,12 @@ and $\mu_F((a,b))=F(b^-)-F(a)$.
 \end{essthm}
 
 \begin{essthm}[3]{Probability measures on $\R$ and distribution functions}
-  {measure-spaces:cor:distributions}
-The distribution function of a probability measure $\mu$ on $\mathcal
-B(\R)$ is $F_\mu(x)=\mu((-\infty,x])$
+  {measure-spaces:cor:distributions} The distribution function of a
+probability measure $\mu$ on $\mathcal B(\R)$ is $F_\mu(x)=\mu((-\infty,x])$
 (\bk{measure-spaces:def:distribution}). The map $\mu\mapsto F_\mu$ is a
-bijection from the probability measures on $\mathcal B(\R)$ onto the
-functions $F$ that are increasing, right-continuous, with
-$F(x)\to0$ as $x\to-\infty$ and $F(x)\to1$ as $x\to+\infty$.
+bijection from the probability measures on $\mathcal B(\R)$ onto the functions
+$F$ that are increasing, right-continuous, with $F(x)\to0$ as $x\to-\infty$
+and $F(x)\to1$ as $x\to+\infty$.
 \end{essthm}
 
 \begin{essex}[1]{Mixed and singular distributions}{measure-spaces:ex:mixed}

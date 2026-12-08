@@ -5,8 +5,6 @@ part (Hahn) and is the difference of two measures (Jordan). A measure that
 vanishes on the null sets of a $\sigma$-finite $\mu$ has a density with
 respect to $\mu$ (Radon--Nikodym).}
 
-Throughout, $(X,\mathcal A)$ is a measurable space.
-
 \esssection{Densities}
 
 \begin{essthm}[3]{Integrating against a density}{signed-rn:prop:chain}
@@ -14,9 +12,9 @@ Let $(X,\mathcal A,\mu)$ be a measure space and $h\colon X\to[0,\infty]$
 measurable, and let $\nu=h\mu$ be the measure $\nu(A)=\int_Ah\,d\mu$ on
 $\mathcal A$. For measurable $g\colon X\to[0,\infty]$, $\int g\,d\nu=\int
 gh\,d\mu$. The same holds for measurable $g$ of any sign with $gh\in\mathcal
-L^1(\mu)$, and then $g\in\mathcal L^1(\nu)$.
-\inwords{$d\nu=h\,d\mu$. Proof by the standard machine: indicators,
-simple functions, monotone limits, $g^+-g^-$.}
+L^1(\mu)$, and then $g\in\mathcal L^1(\nu)$. \inwords{$d\nu=h\,d\mu$. Proof by
+the standard machine: indicators, simple functions, monotone limits,
+$g^+-g^-$.}
 \end{essthm}
 
 \begin{essthm}[2]{Densities are unique}{signed-rn:lem:unique}
@@ -128,21 +126,20 @@ The function $h$ is the Radon--Nikodym derivative $\frac{d\nu}{d\mu}$.
 \end{essmethod}
 
 \begin{essthm}[2]{$\eps$-$\delta$ form of absolute continuity
-(\exr{signed-rn:exr:eps-delta})}{}
-Let $\nu$ be a finite measure and $\mu$ a measure on a measurable space
-$(X,\mathcal A)$. Then $\nu\ll\mu$ (that is, $\nu(A)=0$ whenever $\mu(A)=0$)
-if and only if for every $\eps>0$ there is $\delta>0$ with $\nu(A)<\eps$
-whenever $A\in\mathcal A$ and $\mu(A)<\delta$. This fails for infinite $\nu$:
-on $(0,1]$ with Lebesgue measure $m$, $\nu(A)=\int_A\frac{dx}x$ satisfies
-$\nu\ll m$, but $\nu((0,\delta))= \infty$ for every $\delta$.
+(\exr{signed-rn:exr:eps-delta})}{} Let $\nu$ be a finite measure and $\mu$ a
+measure on a measurable space $(X,\mathcal A)$. Then $\nu\ll\mu$ (that is,
+$\nu(A)=0$ whenever $\mu(A)=0$) if and only if for every $\eps>0$ there is
+$\delta>0$ with $\nu(A)<\eps$ whenever $A\in\mathcal A$ and $\mu(A)<\delta$.
+This fails for infinite $\nu$: on $(0,1]$ with Lebesgue measure $m$,
+$\nu(A)=\int_A\frac{dx}x$ satisfies $\nu\ll m$, but $\nu((0,\delta))= \infty$
+for every $\delta$.
 \end{essthm}
 
 \esssection{Measures on the real line}
 
 \begin{essthm}[3]{Densities and absolutely continuous functions}
-  {signed-rn:thm:stieltjes-ac}
-Let $F\colon\R\to\R$ be increasing and right-continuous, $\mu_F$ its
-Lebesgue--Stieltjes measure on $\mathcal B(\R)$
+  {signed-rn:thm:stieltjes-ac} Let $F\colon\R\to\R$ be increasing and
+right-continuous, $\mu_F$ its Lebesgue--Stieltjes measure on $\mathcal B(\R)$
 (\bk{measure-spaces:thm:stieltjes}) and $m$ Lebesgue measure. Then $\mu_F\ll
 m$ if and only if $F$ is absolutely continuous on every bounded interval, and
 in that case $\frac{d\mu_F}{dm}=F'$ almost everywhere.

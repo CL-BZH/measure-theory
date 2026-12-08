@@ -5,10 +5,6 @@ same integral as $X$ over every set of $\mathcal G$. It exists by
 Radon--Nikodym, and in $L^2$ it is the orthogonal projection onto the
 $\mathcal G$-measurable variables.}
 
-Throughout, $(\Omega,\mathcal F,\Prob)$ is a probability space, $X$ is an
-integrable random variable, and $\mathcal H\subset\mathcal G\subset
-\mathcal F$ are $\sigma$-algebras.
-
 \esssection{Definition}
 
 \begin{essdef}[3]{Conditional expectation}{conditional-expectation:def:ce}
@@ -43,14 +39,13 @@ G$-measurable and satisfies the definition.
 \end{essproof}
 
 \begin{essthm}[3]{Conditional expectation as a projection}
-  {conditional-expectation:thm:projection}
-Let $(\Omega,\mathcal F,\Prob)$ be a probability space and $\mathcal
-G\subset\mathcal F$ a $\sigma$-algebra. For a random variable $X\in
-L^2(\Prob)$, $\E[X\mid\mathcal G]$ is the orthogonal projection of $X$ onto
-the closed subspace $L^2(\mathcal G)$ of $\mathcal G$-measurable variables in
-$L^2$. So it is the best prediction of $X$ in mean square:
-$\E\bigl[(X-\E[X\mid\mathcal G])^2\bigr]\le\E[(X-Z)^2]$ for every $\mathcal
-G$-measurable $Z\in L^2$.
+  {conditional-expectation:thm:projection} Let $(\Omega,\mathcal F,\Prob)$ be
+a probability space and $\mathcal G\subset\mathcal F$ a $\sigma$-algebra. For
+a random variable $X\in L^2(\Prob)$, $\E[X\mid\mathcal G]$ is the orthogonal
+projection of $X$ onto the closed subspace $L^2(\mathcal G)$ of $\mathcal
+G$-measurable variables in $L^2$. So it is the best prediction of $X$ in mean
+square: $\E\bigl[(X-\E[X\mid\mathcal G])^2\bigr]\le\E[(X-Z)^2]$ for every
+$\mathcal G$-measurable $Z\in L^2$.
 \end{essthm}
 
 \esssection{Rules}

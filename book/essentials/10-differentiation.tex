@@ -8,23 +8,21 @@ continuous.}
 \esssection{Differentiating integrals}
 
 \begin{essthm}[2]{Vitali covering lemma, finite version}
-  {differentiation:lem:vitali-finite}
-Let $B_1,\dots,B_n$ be open balls in $\R^d$. There are pairwise disjoint
-balls $B'_1,\dots,B'_k$ among them such that $\bigcup_iB_i\subset
-\bigcup_j3B'_j$, where $3B$ is the ball with the same centre and three
-times the radius. Hence, for Lebesgue measure $m$,
-$m\bigl(\bigcup_iB_i\bigr)\le3^d\sum_jm(B'_j)$.
-\inwords{greedy choice: take the largest ball, discard the balls that meet
-it (they lie in its triple), and repeat.}
+  {differentiation:lem:vitali-finite} Let $B_1,\dots,B_n$ be open balls in
+$\R^d$. There are pairwise disjoint balls $B'_1,\dots,B'_k$ among them such
+that $\bigcup_iB_i\subset \bigcup_j3B'_j$, where $3B$ is the ball with the
+same centre and three times the radius. Hence, for Lebesgue measure $m$,
+$m\bigl(\bigcup_iB_i\bigr)\le3^d\sum_jm(B'_j)$. \inwords{greedy choice: take
+the largest ball, discard the balls that meet it (they lie in its triple), and
+repeat.}
 \end{essthm}
 
 \begin{essdef}[2]{Locally integrable functions, maximal function}
-  {differentiation:def:maximal}
-On $\R^d$ with Lebesgue measure $m$, write $B(x,r)$ for the open ball of
-centre $x$ and radius $r>0$. A Lebesgue measurable $f\colon\R^d\to\R$ is
-locally integrable, $f\in L^1_{\mathrm{loc}}(\R^d)$, if $\int_K|f|\,dm<\infty$
-for every bounded measurable $K\subset\R^d$. Its Hardy--Littlewood maximal
-function is
+  {differentiation:def:maximal} On $\R^d$ with Lebesgue measure $m$, write
+$B(x,r)$ for the open ball of centre $x$ and radius $r>0$. A Lebesgue
+measurable $f\colon\R^d\to\R$ is locally integrable, $f\in
+L^1_{\mathrm{loc}}(\R^d)$, if $\int_K|f|\,dm<\infty$ for every bounded
+measurable $K\subset\R^d$. Its Hardy--Littlewood maximal function is
 \[
   Mf(x)=\sup_{r>0}\frac1{m(B(x,r))}\int_{B(x,r)}|f|\,dm ,
 \]
@@ -36,9 +34,8 @@ measurable (\bk{differentiation:lem:open}).
 \begin{essthm}[2]{Hardy--Littlewood maximal inequality}{differentiation:thm:maximal}
 Let $f\in\mathcal L^1(\R^d)$ for Lebesgue measure $m$, with maximal function
 $Mf$ (\bk{differentiation:def:maximal}). For every $t>0$,
-$m(\{Mf>t\})\le\frac{3^d}t\int|f|\,dm$.
-\inwords{a Markov inequality for $Mf$, although $Mf$ itself is usually
-not integrable.}
+$m(\{Mf>t\})\le\frac{3^d}t\int|f|\,dm$. \inwords{a Markov inequality for $Mf$,
+although $Mf$ itself is usually not integrable.}
 \end{essthm}
 
 \begin{essproof}[2]{maximal inequality}{differentiation:thm:maximal}
@@ -100,11 +97,10 @@ every $x$.
 \esssection{Differentiating functions}
 
 \begin{essthm}[2]{Lebesgue's theorem on monotone functions}
-  {differentiation:thm:monotone}
-Let $F\colon[a,b]\to\R$ be increasing. Then $F$ is differentiable almost
-everywhere, $F'$ is integrable on $[a,b]$, and $\int_a^bF'\le F(b)-F(a)$.
-(The proof uses the Vitali covering lemma for intervals,
-\bk{differentiation:lem:vitali}.)
+  {differentiation:thm:monotone} Let $F\colon[a,b]\to\R$ be increasing. Then
+$F$ is differentiable almost everywhere, $F'$ is integrable on $[a,b]$, and
+$\int_a^bF'\le F(b)-F(a)$. (The proof uses the Vitali covering lemma for
+intervals, \bk{differentiation:lem:vitali}.)
 \end{essthm}
 
 \begin{essex}[3]{The Cantor function}{differentiation:ex:cantor}
@@ -118,9 +114,9 @@ function.
 
 \begin{essdef}[2]{Bounded variation}{differentiation:def:bv}
 The total variation of $F\colon[a,b]\to\R$ is
-$V_a^b(F)=\sup\sum_k|F(x_k)-F(x_{k-1})|$, the supremum over all
-partitions $a=x_0<\dots<x_n=b$. The function $F$ has bounded variation,
-$F\in BV([a,b])$, if $V_a^b(F)<\infty$.
+$V_a^b(F)=\sup\sum_k|F(x_k)-F(x_{k-1})|$, the supremum over all partitions
+$a=x_0<\dots<x_n=b$. The function $F$ has bounded variation, $F\in BV([a,b])$,
+if $V_a^b(F)<\infty$.
 \end{essdef}
 
 \begin{essthm}[2]{Jordan decomposition of a function}{differentiation:thm:jordan}
@@ -139,12 +135,12 @@ implies $\sum_k|F(y_k)-F(x_k)|<\eps$.
 \end{essdef}
 
 \begin{essthm}[2]{Properties of absolutely continuous functions}
-  {differentiation:prop:ac}
-Consider functions $[a,b]\to\R$. Sums and constant multiples of absolutely
-continuous functions (\bk{differentiation:def:ac}) are absolutely continuous.
-An absolutely continuous function has bounded variation. For $f\in\mathcal
-L^1([a,b])$, $F(x)=\int_a^xf$ is absolutely continuous. A Lipschitz function
-is absolutely continuous (\exr{differentiation:exr:lipschitz}).
+  {differentiation:prop:ac} Consider functions $[a,b]\to\R$. Sums and constant
+multiples of absolutely continuous functions (\bk{differentiation:def:ac}) are
+absolutely continuous. An absolutely continuous function has bounded
+variation. For $f\in\mathcal L^1([a,b])$, $F(x)=\int_a^xf$ is absolutely
+continuous. A Lipschitz function is absolutely continuous
+(\exr{differentiation:exr:lipschitz}).
 \end{essthm}
 
 \begin{essthm}[3]{Fundamental theorem of calculus}{differentiation:thm:ftc}
@@ -160,12 +156,11 @@ integrals, and absolute continuity is that of \bk{differentiation:def:ac}):
 \end{essthm}
 
 \begin{essproof}[2]{absolutely continuous implies an integral}
-  {differentiation:thm:ftc}
-An absolutely continuous $F\colon[a,b]\to\R$ has bounded variation, so $F'$
-exists a.e.\ and is integrable. Then $G(x)=F(x)-\int_a^xF'$ is absolutely
-continuous and, by the first fundamental theorem
-(\bk{differentiation:thm:ftc1}), $G'=0$ almost everywhere. An absolutely
-continuous function with zero derivative a.e.\ is constant
+  {differentiation:thm:ftc} An absolutely continuous $F\colon[a,b]\to\R$ has
+bounded variation, so $F'$ exists a.e.\ and is integrable. Then
+$G(x)=F(x)-\int_a^xF'$ is absolutely continuous and, by the first fundamental
+theorem (\bk{differentiation:thm:ftc1}), $G'=0$ almost everywhere. An
+absolutely continuous function with zero derivative a.e.\ is constant
 (\bk{differentiation:lem:zero}, proved with the Vitali covering lemma), so
 $G=G(a)=F(a)$.
 \end{essproof}

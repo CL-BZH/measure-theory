@@ -5,8 +5,6 @@ and no bounded stopping rule can beat it (optional stopping), a martingale
 bounded in $L^1$ converges almost surely (upcrossings), and uniform
 integrability adds convergence in $L^1$.}
 
-Throughout, $(\Omega,\mathcal F,\Prob)$ is a probability space.
-
 \esssection{Definitions and examples}
 
 \begin{essdef}[3]{Filtration, martingale}{martingales:def:martingale}
@@ -166,9 +164,9 @@ Let $(\mathcal F_n)_{n\ge0}$ be a filtration on a probability space
 $(\Omega,\mathcal F,\Prob)$, $X=(X_n)_{n\ge0}$ a nonnegative submartingale for
 it, $X_n^*=\max_{k\le n}X_k$, and $\lambda>0$. Then
 $\lambda\,\Prob(X_n^*\ge\lambda)\le\E\bigl[X_n
-\ind_{\{X_n^*\ge\lambda\}}\bigr]\le\E X_n$.
-\inwords{Markov's inequality for the running maximum, at the cost of the
-last value only. Stop at the first time $X_k\ge\lambda$.}
+\ind_{\{X_n^*\ge\lambda\}}\bigr]\le\E X_n$. \inwords{Markov's inequality for
+the running maximum, at the cost of the last value only. Stop at the first
+time $X_k\ge\lambda$.}
 \end{essthm}
 
 \begin{essthm}[2]{Doob's $L^p$ inequality}{martingales:thm:lp}

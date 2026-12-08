@@ -14,18 +14,16 @@ the $j$-th cell. The lower and upper sums are
 \[
   L(f,P)=\sum_jm_j\,\Delta x_j,\qquad U(f,P)=\sum_jM_j\,\Delta x_j .
 \]
-The function $f$ is Riemann integrable if $\sup_PL(f,P)=\inf_PU(f,P)$;
-this common value is $\int_a^bf$.
-\inwords{the area under the graph is squeezed between step functions
-below and above $f$.}
+The function $f$ is Riemann integrable if $\sup_PL(f,P)=\inf_PU(f,P)$; this
+common value is $\int_a^bf$. \inwords{the area under the graph is squeezed
+between step functions below and above $f$.}
 \end{essdef}
 
 \begin{essthm}[1]{Refining a partition}{why-measure:lem:refine}
-Let $f\colon[a,b]\to\R$ be bounded. If a partition $P'$ is obtained from
-$P$ by adding points, then
-$L(f,P)\le L(f,P')$ and $U(f,P')\le U(f,P)$. Consequently every lower sum
-is at most every upper sum, for any two partitions
-(\bk{why-measure:lem:lower-upper}).
+Let $f\colon[a,b]\to\R$ be bounded. If a partition $P'$ is obtained from $P$
+by adding points, then $L(f,P)\le L(f,P')$ and $U(f,P')\le U(f,P)$.
+Consequently every lower sum is at most every upper sum, for any two
+partitions (\bk{why-measure:lem:lower-upper}).
 \end{essthm}
 
 \begin{essthm}[2]{Riemann's criterion}{why-measure:prop:criterion}
@@ -34,8 +32,8 @@ if for every $\eps>0$ there is a partition $P$ with $U(f,P)-L(f,P)<\eps$.
 \end{essthm}
 
 \begin{essthm}[2]{Classes of Riemann integrable functions}
-  {why-measure:thm:continuous}
-On $[a,b]$ the following functions are Riemann integrable:
+  {why-measure:thm:continuous} On $[a,b]$ the following functions are Riemann
+integrable:
 \begin{tight}
   \item every continuous function (it is uniformly continuous on the
         compact interval);
@@ -44,8 +42,7 @@ On $[a,b]$ the following functions are Riemann integrable:
   \item every uniform limit of Riemann integrable functions, and then the
         integrals converge to the integral of the limit
         (\bk{why-measure:prop:uniform});
-  \item $|f|$, whenever $f$ is Riemann integrable
-        (\bk{why-measure:lem:abs}).
+  \item $|f|$, whenever $f$ is Riemann integrable (\bk{why-measure:lem:abs}).
 \end{tight}
 \end{essthm}
 
@@ -79,12 +76,11 @@ integrable, although $\Q$ is countable and should have ``length $0$''.
 \end{essex}
 
 \begin{essex}[2]{An increasing limit that is not integrable}
-  {why-measure:ex:increasing}
-Enumerate the rationals of $[0,1]$ as $r_1,r_2,\dots$, and let
-$f_k=\ind_{\{r_1,\dots,r_k\}}$. Each $f_k$ is Riemann integrable with
-integral $0$ (finitely many discontinuities), and $f_k$ increases to
-$\ind_\Q$, which is not integrable. The class of Riemann integrable
-functions is not closed under increasing limits.
+  {why-measure:ex:increasing} Enumerate the rationals of $[0,1]$ as
+$r_1,r_2,\dots$, and let $f_k=\ind_{\{r_1,\dots,r_k\}}$. Each $f_k$ is Riemann
+integrable with integral $0$ (finitely many discontinuities), and $f_k$
+increases to $\ind_\Q$, which is not integrable. The class of Riemann
+integrable functions is not closed under increasing limits.
 \end{essex}
 
 \begin{essex}[3]{Mass escaping into a spike}{why-measure:ex:spike}
@@ -97,13 +93,12 @@ in the limit it becomes a point mass (a Dirac mass,
 \end{essex}
 
 \begin{essex}[1]{A Cauchy sequence without a continuous limit}
-  {why-measure:ex:incomplete}
-Let $g_n$ on $[0,1]$ be $0$ on $[0,\frac12]$, $1$ on
-$[\frac12+\frac1n,1]$, and linear in between. For the distance
-$d_1(f,g)=\int_0^1|f-g|$ the sequence is Cauchy, but no continuous
-function is its limit (the limit would have to be $\ind_{(1/2,1]}$).
-Continuous functions, and Riemann integrable ones, are not complete for $d_1$;
-the space $L^1$ will be.
+  {why-measure:ex:incomplete} Let $g_n$ on $[0,1]$ be $0$ on $[0,\frac12]$,
+$1$ on $[\frac12+\frac1n,1]$, and linear in between. For the distance
+$d_1(f,g)=\int_0^1|f-g|$ the sequence is Cauchy, but no continuous function is
+its limit (the limit would have to be $\ind_{(1/2,1]}$). Continuous functions,
+and Riemann integrable ones, are not complete for $d_1$; the space $L^1$ will
+be.
 \end{essex}
 
 \begin{essex}[1]{An unbounded function}{why-measure:ex:sqrt}
@@ -143,22 +138,20 @@ $A\subset E\subset B$ with $\mel(B\setminus A)\le\eps$
 \end{essdef}
 
 \begin{essthm}[2]{Where Jordan measure stops}{why-measure:prop:jordan-stops}
-List $\Q\cap[0,1]$ as $r_1,r_2,\dots$. Every single point $\{r_k\}$ has
-Jordan measure $0$, but $\Q\cap[0,1]$
-is not Jordan measurable: $\Jin=0$ (it contains no interval) and
-$\Jout=1$ (a finite union of intervals containing it must cover
-$[0,1]$ up to finitely many points). So Jordan measurable sets are not
-closed under countable unions.
-\inwords{finitely many pieces cannot leave gaps between the rationals.}
+List $\Q\cap[0,1]$ as $r_1,r_2,\dots$. Every single point $\{r_k\}$ has Jordan
+measure $0$, but $\Q\cap[0,1]$ is not Jordan measurable: $\Jin=0$ (it contains
+no interval) and $\Jout=1$ (a finite union of intervals containing it must
+cover $[0,1]$ up to finitely many points). So Jordan measurable sets are not
+closed under countable unions. \inwords{finitely many pieces cannot leave gaps
+between the rationals.}
 \end{essthm}
 
 \begin{essthm}[1]{The Riemann integral is the area under the graph}
-  {why-measure:thm:jordan-riemann}
-Let $f\colon[a,b]\to[0,\infty)$ be bounded, and $\Omega_f=\{(x,y):a\le
-x\le b,\ 0\le y\le f(x)\}$. The lower integral of $f$ (the supremum of
-the lower sums) is $\Jin(\Omega_f)$, and the upper integral is
-$\Jout(\Omega_f)$. So $f$ is Riemann integrable if and only if $\Omega_f$
-is Jordan measurable, and then $\int_a^bf=\Jm(\Omega_f)$.
+  {why-measure:thm:jordan-riemann} Let $f\colon[a,b]\to[0,\infty)$ be bounded,
+and $\Omega_f=\{(x,y):a\le x\le b,\ 0\le y\le f(x)\}$. The lower integral of
+$f$ (the supremum of the lower sums) is $\Jin(\Omega_f)$, and the upper
+integral is $\Jout(\Omega_f)$. So $f$ is Riemann integrable if and only if
+$\Omega_f$ is Jordan measurable, and then $\int_a^bf=\Jm(\Omega_f)$.
 \end{essthm}
 
 \begin{esspitfall}

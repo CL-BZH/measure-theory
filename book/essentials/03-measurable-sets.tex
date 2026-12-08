@@ -7,11 +7,10 @@ measurable.}
 \esssection{Measurable sets and $\sigma$-algebras}
 
 \begin{essdef}[3]{Lebesgue measurable set}{measurable-sets:def:measurable}
-A set $E\subset\R^d$ is Lebesgue measurable if for every $\eps>0$ there is
-an open set $U\supset E$ with $\mout(U\setminus E)\le\eps$. The collection
-of measurable sets is written $\mathcal L(\R^d)$.
-\inwords{$E$ can be approximated from outside by open sets, with an error
-of small outer measure.}
+A set $E\subset\R^d$ is Lebesgue measurable if for every $\eps>0$ there is an
+open set $U\supset E$ with $\mout(U\setminus E)\le\eps$. The collection of
+measurable sets is written $\mathcal L(\R^d)$. \inwords{$E$ can be
+approximated from outside by open sets, with an error of small outer measure.}
 \end{essdef}
 
 \begin{essdef}[3]{$\sigma$-algebra}{measurable-sets:def:sigma}
@@ -22,10 +21,9 @@ closed under countable intersections and differences.
 \end{essdef}
 
 \begin{essthm}[3]{The measurable sets form a $\sigma$-algebra}
-  {measurable-sets:thm:sigma}
-The collection $\mathcal L(\R^d)$ of Lebesgue measurable subsets of $\R^d$ is
-a $\sigma$-algebra on $\R^d$, and it contains every open set, every closed set
-and every null set.
+  {measurable-sets:thm:sigma} The collection $\mathcal L(\R^d)$ of Lebesgue
+measurable subsets of $\R^d$ is a $\sigma$-algebra on $\R^d$, and it contains
+every open set, every closed set and every null set.
 \end{essthm}
 
 \begin{essdef}[3]{Generated $\sigma$-algebra, Borel sets}{measurable-sets:def:borel}
@@ -83,8 +81,8 @@ Let all sets below be Lebesgue measurable subsets of $\R^d$.
 \end{essthm}
 
 \begin{essthm}[3]{Characterisations of measurable sets}
-  {measurable-sets:thm:equivalent}
-For $E\subset\R^d$ the following are equivalent:
+  {measurable-sets:thm:equivalent} For $E\subset\R^d$ the following are
+equivalent:
 \begin{tight}
   \item $E$ is measurable (outer approximation by open sets);
   \item for every $\eps>0$ there is a closed $F\subset E$ with
@@ -101,9 +99,8 @@ For $E\subset\R^d$ the following are equivalent:
 \begin{essthm}[2]{Littlewood's first principle}{measurable-sets:lem:littlewood}
 Let $E\subset\R^d$ be Lebesgue measurable with $m(E)<\infty$. For every
 $\eps>0$ there is a finite union $A$ of closed cubes with $m(E\symdiff
-A)\le2\eps$.
-\inwords{a measurable set of finite measure is nearly a finite union of
-cubes.}
+A)\le2\eps$. \inwords{a measurable set of finite measure is nearly a finite
+union of cubes.}
 \end{essthm}
 
 \begin{essthm}[2]{Completeness}{measurable-sets:cor:complete}
