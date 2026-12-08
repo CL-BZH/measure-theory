@@ -34,14 +34,15 @@ if the set of points where $f$ is discontinuous is null.
 \end{essthm}
 
 \begin{essproof}[1]{Lebesgue's criterion}{riemann-lebesgue:thm:criterion}
-Let $D_\eps=\{\omega_f\ge\eps\}$; the set of discontinuities is
-$\bigcup_kD_{1/k}$. If $f$ is Riemann integrable, the cells of a partition
-whose interior meets $D_\eps$ each contribute at least $\eps$ times their
-length to $U-L$, so $D_\eps$ can be covered by cells of small total
-length: it is null. Conversely, if the discontinuities form a null set,
-cover the compact set $D_\eps$ by finitely many open intervals of small
-total length; on the rest of $[a,b]$ the oscillation is less than $\eps$,
-and Riemann's criterion applies.
+Let $f\colon[a,b]\to\R$ be bounded, with oscillation $\omega_f$
+(\bk{riemann-lebesgue:def:oscillation}), and let $D_\eps=\{\omega_f\ge\eps\}$;
+the set of discontinuities is $\bigcup_kD_{1/k}$. If $f$ is Riemann
+integrable, the cells of a partition whose interior meets $D_\eps$ each
+contribute at least $\eps$ times their length to $U-L$, so $D_\eps$ can be
+covered by cells of small total length: it is null. Conversely, if the
+discontinuities form a null set, cover the compact set $D_\eps$ by finitely
+many open intervals of small total length; on the rest of $[a,b]$ the
+oscillation is less than $\eps$, and Riemann's criterion applies.
 \end{essproof}
 
 \begin{essmethod}[2]{decide whether a function is Riemann integrable}
@@ -51,9 +52,10 @@ and Riemann's criterion applies.
   \item Find the set of discontinuities. Countable sets and the Cantor set
         are null.
   \item Conclude by Lebesgue's criterion. For instance, if $f,g$ are
-        Riemann integrable and $h$ is continuous, then $fg$ and $h\circ f$
-        are Riemann integrable, since their discontinuities lie among
-        those of $f$ and $g$ (\exr{riemann-lebesgue:exr:products}).
+        Riemann integrable on $[a,b]$ and $h\colon\R\to\R$ is continuous, then
+        $fg$ and $h\circ f$ are Riemann integrable, since their
+        discontinuities lie among those of $f$ and $g$
+        (\exr{riemann-lebesgue:exr:products}).
 \end{steps}
 \end{essmethod}
 
@@ -101,7 +103,8 @@ density}
         \eps$, and use that the quantity of interest changes by at most a
         constant times $\int|f-\varphi|$.
 \end{steps}
-Example: the Riemann--Lebesgue lemma $\int f(x)\cos(nx)\,dx\to0$
+Example: the Riemann--Lebesgue lemma, $\int f(x)\cos(nx)\,dx\to0$ as
+$n\to\infty$ for every $f\in\mathcal L^1(\R)$
 (\exr{riemann-lebesgue:exr:riemann-lebesgue}).
 \end{essmethod}
 
@@ -133,11 +136,13 @@ almost everywhere to any Riemann integrable function.
 \begin{essexercises}
 \begin{tight}
   \item \exr{riemann-lebesgue:exr:riemann-lebesgue}: the
-        Riemann--Lebesgue lemma by density (\stars{3}).
+        Riemann--Lebesgue lemma by density: $\int f(x)\cos(nx)\,dx\to0$ for
+        every $f\in\mathcal L^1(\R)$ (\stars{3}).
   \item \exr{riemann-lebesgue:exr:sin}: $\sin\frac1x$ (with value $0$ at
         $0$) is Riemann integrable on $[0,1]$, and its oscillation at $0$
         is $2$ (\stars{1}).
   \item \exr{riemann-lebesgue:exr:trapezoid}: the error made by
-        approximating $\ind_{[0,1]}$ by a trapezoid.
+        approximating $\ind_{[0,1]}$ in $\mathcal L^1(\R)$ by a continuous
+        trapezoid function.
 \end{tight}
 \end{essexercises}

@@ -101,9 +101,9 @@ in the limit it becomes a point mass (a Dirac mass,
 Let $g_n$ on $[0,1]$ be $0$ on $[0,\frac12]$, $1$ on
 $[\frac12+\frac1n,1]$, and linear in between. For the distance
 $d_1(f,g)=\int_0^1|f-g|$ the sequence is Cauchy, but no continuous
-function is its limit (the limit would have to be $\ind_{(1/2,1]}$). Continuous functions, and
-Riemann integrable ones, are not complete for $d_1$; the space $L^1$
-will be.
+function is its limit (the limit would have to be $\ind_{(1/2,1]}$).
+Continuous functions, and Riemann integrable ones, are not complete for $d_1$;
+the space $L^1$ will be.
 \end{essex}
 
 \begin{essex}[1]{An unbounded function}{why-measure:ex:sqrt}
@@ -125,11 +125,11 @@ disjoint union of boxes, obtained by cutting along a common grid
 \end{essdef}
 
 \begin{essdef}[1]{Elementary measure}{why-measure:def:elementary-measure}
-If $E$ is the disjoint union of boxes $B_1,\dots,B_k$, its elementary
-measure is $\mel(E)=\sum_i|B_i|$; this does not depend on the choice of
-the boxes (\bk{why-measure:lem:well-defined}). Elementary measure is
-finitely additive, monotone, finitely subadditive and translation
-invariant (\bk{why-measure:prop:elementary}).
+If $E\subset\R^d$ is the disjoint union of boxes $B_1,\dots,B_k$, its
+elementary measure is $\mel(E)=\sum_i|B_i|$; this does not depend on the
+choice of the boxes (\bk{why-measure:lem:well-defined}). Elementary measure is
+finitely additive, monotone, finitely subadditive and translation invariant
+(\bk{why-measure:prop:elementary}).
 \end{essdef}
 
 \begin{essdef}[1]{Jordan measure}{why-measure:def:jordan}
@@ -183,15 +183,16 @@ is Jordan measurable, and then $\int_a^bf=\Jm(\Omega_f)$.
         exactly at the irrationals and Riemann integrable with integral
         $0$.
   \item \exr{why-measure:exr:dominate}: no function integrable on
-        $(0,1]$ dominates all the spikes, since their supremum is at
-        least $\frac1{4x}$.
-  \item \exr{why-measure:exr:null}: a bounded set is Jordan null if and
-        only if it can be covered by finitely many intervals of total
-        length less than any $\eps$.
+        $(0,1]$ dominates all the spikes $f_n$ of \bk{why-measure:ex:spike},
+        since their supremum is at least $\frac1{4x}$ for $0<x\le\frac12$.
+  \item \exr{why-measure:exr:null}: a bounded set $E\subset\R$ is Jordan null,
+        that is, $\Jout(E)=0$, if and only if for every $\eps>0$ it can be
+        covered by finitely many intervals of total length less than $\eps$.
   \item \exr{why-measure:exr:digits}: the numbers of $[0,1)$ without the
         digit $7$ form a Jordan null set ($9^n$ intervals of length
         $10^{-n}$).
-  \item \exr{why-measure:exr:indicator}: if $\ind_E$ is Riemann
-        integrable, then $E$ is Jordan measurable with $\Jm(E)=\int\ind_E$.
+  \item \exr{why-measure:exr:indicator}: if $E\subset[a,b]$ and $\ind_E$ is
+        Riemann integrable, then $E$ is Jordan measurable with
+        $\Jm(E)=\int_a^b\ind_E$.
 \end{tight}
 \end{essexercises}

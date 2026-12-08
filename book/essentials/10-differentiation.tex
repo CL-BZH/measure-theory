@@ -12,42 +12,50 @@ continuous.}
 Let $B_1,\dots,B_n$ be open balls in $\R^d$. There are pairwise disjoint
 balls $B'_1,\dots,B'_k$ among them such that $\bigcup_iB_i\subset
 \bigcup_j3B'_j$, where $3B$ is the ball with the same centre and three
-times the radius. Hence $m\bigl(\bigcup_iB_i\bigr)\le3^d\sum_jm(B'_j)$.
+times the radius. Hence, for Lebesgue measure $m$,
+$m\bigl(\bigcup_iB_i\bigr)\le3^d\sum_jm(B'_j)$.
 \inwords{greedy choice: take the largest ball, discard the balls that meet
 it (they lie in its triple), and repeat.}
 \end{essthm}
 
 \begin{essdef}[2]{Locally integrable functions, maximal function}
   {differentiation:def:maximal}
-A measurable $f\colon\R^d\to\R$ is locally integrable, $f\in
-L^1_{\mathrm{loc}}(\R^d)$, if $\int_K|f|<\infty$ for every bounded
-measurable $K$. Its Hardy--Littlewood maximal function is
+On $\R^d$ with Lebesgue measure $m$, write $B(x,r)$ for the open ball of
+centre $x$ and radius $r>0$. A Lebesgue measurable $f\colon\R^d\to\R$ is
+locally integrable, $f\in L^1_{\mathrm{loc}}(\R^d)$, if $\int_K|f|\,dm<\infty$
+for every bounded measurable $K\subset\R^d$. Its Hardy--Littlewood maximal
+function is
 \[
   Mf(x)=\sup_{r>0}\frac1{m(B(x,r))}\int_{B(x,r)}|f|\,dm ,
 \]
-the largest average of $|f|$ over balls centred at $x$. For every $t\ge0$
-the set $\{Mf>t\}$ is open, so $Mf$ is measurable
-(\bk{differentiation:lem:open}).
+the largest average of $|f|$ over balls centred at $x$, with values in
+$[0,\infty]$. For every $t\ge0$ the set $\{Mf>t\}$ is open, so $Mf$ is
+measurable (\bk{differentiation:lem:open}).
 \end{essdef}
 
 \begin{essthm}[2]{Hardy--Littlewood maximal inequality}{differentiation:thm:maximal}
-For $f\in\mathcal L^1(\R^d)$ and $t>0$,
+Let $f\in\mathcal L^1(\R^d)$ for Lebesgue measure $m$, with maximal function
+$Mf$ (\bk{differentiation:def:maximal}). For every $t>0$,
 $m(\{Mf>t\})\le\frac{3^d}t\int|f|\,dm$.
 \inwords{a Markov inequality for $Mf$, although $Mf$ itself is usually
 not integrable.}
 \end{essthm}
 
 \begin{essproof}[2]{maximal inequality}{differentiation:thm:maximal}
-Let $K$ be a compact subset of the open set $\{Mf>t\}$. Each $x\in K$ is
-the centre of a ball $B_x$ with $\int_{B_x}|f|>t\,m(B_x)$. Finitely many
-of these balls cover $K$; the covering lemma gives disjoint ones
-$B'_1,\dots,B'_k$ with $m(K)\le3^d\sum_jm(B'_j)<\frac{3^d}t\sum_j
+Let $f\in\mathcal L^1(\R^d)$, with maximal function $Mf$, and $t>0$. Let $K$
+be a compact subset of the open set $\{Mf>t\}$. Each $x\in K$ is the centre of
+a ball $B_x$ with $\int_{B_x}|f|>t\,m(B_x)$. Finitely many of these balls
+cover $K$; the covering lemma (\bk{differentiation:lem:vitali-finite}) gives
+disjoint ones $B'_1,\dots,B'_k$ with
+$m(K)\le3^d\sum_jm(B'_j)<\frac{3^d}t\sum_j
 \int_{B'_j}|f|\le\frac{3^d}t\int|f|$. An open set is an increasing union of
 compact sets, so the bound passes to $\{Mf>t\}$.
 \end{essproof}
 
 \begin{essthm}[3]{Lebesgue differentiation theorem}{differentiation:thm:ldt}
-Let $f\in L^1_{\mathrm{loc}}(\R^d)$. For almost every $x\in\R^d$,
+Let $f\colon\R^d\to\R$ be locally integrable for Lebesgue measure $m$, $f\in
+L^1_{\mathrm{loc}}(\R^d)$, and write $B(x,r)$ for the open ball of centre $x$
+and radius $r$. For almost every $x\in\R^d$,
 \[
   \lim_{r\to0}\frac1{m(B(x,r))}\int_{B(x,r)}|f(y)-f(x)|\,dy=0,
   \quad\text{hence}\quad
@@ -56,32 +64,37 @@ Let $f\in L^1_{\mathrm{loc}}(\R^d)$. For almost every $x\in\R^d$,
 \end{essthm}
 
 \begin{essproof}[2]{Lebesgue differentiation}{differentiation:thm:ldt}
-It suffices to treat integrable $f$. Let $\Omega f(x)$ be the $\limsup$
-of the averages of $|f-f(x)|$. For continuous $g$, $\Omega g=0$
+Let $f\in L^1_{\mathrm{loc}}(\R^d)$; it suffices to treat integrable $f$. Let
+$\Omega f(x)$ be the $\limsup$, as $r\to0$, of the averages of $|f-f(x)|$ over
+the balls $B(x,r)$, and let $M$ be the maximal function
+(\bk{differentiation:def:maximal}). For continuous $g$, $\Omega g=0$
 everywhere. For $g$ continuous with $\int|f-g|$ small
-(\bk{differentiation:lem:dense}), $\Omega f\le M(f-g)+|f-g|$. So
-$\{\Omega f>2t\}\subset\{M(f-g)>t\}\cup\{|f-g|>t\}$, a set of measure at
-most $\frac{3^d+1}t\int|f-g|$ (maximal inequality and Markov), which can be
-made arbitrarily small. Hence $\Omega f=0$ almost everywhere.
+(\bk{differentiation:lem:dense}), $\Omega f\le M(f-g)+|f-g|$. So $\{\Omega
+f>2t\}\subset\{M(f-g)>t\}\cup\{|f-g|>t\}$, a set of measure at most
+$\frac{3^d+1}t\int|f-g|$ (maximal inequality and Markov), which can be made
+arbitrarily small. Hence $\Omega f=0$ almost everywhere.
 \end{essproof}
 
 \begin{essdef}[1]{Lebesgue points, density}{differentiation:def:lebesgue-point}
-Let $f\in L^1_{\mathrm{loc}}(\R^d)$. A point $x$ with
+Let $f\in L^1_{\mathrm{loc}}(\R^d)$ for Lebesgue measure $m$, and $B(x,r)$ the
+open ball of centre $x$ and radius $r$. A point $x\in\R^d$ with
 $\lim_{r\to0}\frac1{m(B(x,r))}\int_{B(x,r)}|f(y)-f(x)|\,dy=0$ is a Lebesgue
-point of $f$. For measurable $E\subset\R^d$, the density of
-$E$ at $x$ is $\lim_{r\to0}m(E\cap B(x,r))/m(B(x,r))$, when it exists.
+point of $f$. For Lebesgue measurable $E\subset\R^d$, the density of $E$ at
+$x$ is $\lim_{r\to0}m(E\cap B(x,r))/m(B(x,r))$, when it exists.
 \end{essdef}
 
 \begin{essthm}[2]{Lebesgue density theorem}{differentiation:cor:density}
-Let $E\subset\R^d$ be measurable. Then $E$ has density $1$ at almost every
-point of $E$, and density $0$ at almost every point of $\R^d\setminus E$
-(apply the differentiation theorem to $\ind_E$).
+Let $E\subset\R^d$ be Lebesgue measurable. Then $E$ has density $1$
+(\bk{differentiation:def:lebesgue-point}) at almost every point of $E$, and
+density $0$ at almost every point of $\R^d\setminus E$ (apply the
+differentiation theorem \bk{differentiation:thm:ldt} to $\ind_E$).
 \end{essthm}
 
 \begin{essthm}[3]{First fundamental theorem of calculus}{differentiation:thm:ftc1}
-Let $f\in\mathcal L^1([a,b])$ and $F(x)=\int_a^xf$. Then $F$ is
-continuous, and $F'(x)=f(x)$ at every Lebesgue point $x\in(a,b)$ of $f$,
-hence for almost every $x$.
+Let $f\in\mathcal L^1([a,b])$ for Lebesgue measure and
+$F(x)=\int_a^xf=\int_{[a,x]}f\,dm$ for $x\in[a,b]$. Then $F$ is continuous,
+and $F'(x)=f(x)$ at every Lebesgue point $x\in(a,b)$ of $f$, hence for almost
+every $x$.
 \end{essthm}
 
 \esssection{Differentiating functions}
@@ -95,10 +108,12 @@ everywhere, $F'$ is integrable on $[a,b]$, and $\int_a^bF'\le F(b)-F(a)$.
 \end{essthm}
 
 \begin{essex}[3]{The Cantor function}{differentiation:ex:cantor}
-The Cantor function $F$ is continuous and increasing, with $F(0)=0$ and
-$F(1)=1$, and $F'=0$ outside the Cantor set, that is almost everywhere.
-So $\int_0^1F'=0<1=F(1)-F(0)$: the inequality above can be strict, even
-for a continuous function.
+The Cantor function $F\colon[0,1]\to[0,1]$
+(\bk{measurable-sets:prop:cantor-function}) is continuous and increasing, with
+$F(0)=0$ and $F(1)=1$, and $F'=0$ outside the Cantor set, that is almost
+everywhere. So $\int_0^1F'=0<1=F(1)-F(0)$: the inequality of
+\bk{differentiation:thm:monotone} can be strict, even for a continuous
+function.
 \end{essex}
 
 \begin{essdef}[2]{Bounded variation}{differentiation:def:bv}
@@ -109,8 +124,9 @@ $F\in BV([a,b])$, if $V_a^b(F)<\infty$.
 \end{essdef}
 
 \begin{essthm}[2]{Jordan decomposition of a function}{differentiation:thm:jordan}
-$F\in BV([a,b])$ if and only if $F$ is the difference of two increasing
-functions (for instance $x\mapsto V_a^x(F)$ and $x\mapsto
+A function $F\colon[a,b]\to\R$ has bounded variation, $F\in BV([a,b])$
+(\bk{differentiation:def:bv}), if and only if $F$ is the difference of two
+increasing functions (for instance $x\mapsto V_a^x(F)$ and $x\mapsto
 V_a^x(F)-F(x)$). Consequently a function of bounded variation is
 differentiable almost everywhere, with integrable derivative.
 \end{essthm}
@@ -124,15 +140,16 @@ implies $\sum_k|F(y_k)-F(x_k)|<\eps$.
 
 \begin{essthm}[2]{Properties of absolutely continuous functions}
   {differentiation:prop:ac}
-Sums and constant multiples of absolutely continuous functions are
-absolutely continuous. An absolutely continuous function has bounded
-variation. For $f\in\mathcal L^1([a,b])$, $F(x)=\int_a^xf$ is absolutely
-continuous. A Lipschitz function is absolutely continuous
-(\exr{differentiation:exr:lipschitz}).
+Consider functions $[a,b]\to\R$. Sums and constant multiples of absolutely
+continuous functions (\bk{differentiation:def:ac}) are absolutely continuous.
+An absolutely continuous function has bounded variation. For $f\in\mathcal
+L^1([a,b])$, $F(x)=\int_a^xf$ is absolutely continuous. A Lipschitz function
+is absolutely continuous (\exr{differentiation:exr:lipschitz}).
 \end{essthm}
 
 \begin{essthm}[3]{Fundamental theorem of calculus}{differentiation:thm:ftc}
-For $F\colon[a,b]\to\R$ the following are equivalent:
+For $F\colon[a,b]\to\R$ the following are equivalent (integrals are Lebesgue
+integrals, and absolute continuity is that of \bk{differentiation:def:ac}):
 \begin{tight}
   \item $F$ is absolutely continuous;
   \item $F$ is differentiable almost everywhere, $F'\in\mathcal
@@ -144,32 +161,33 @@ For $F\colon[a,b]\to\R$ the following are equivalent:
 
 \begin{essproof}[2]{absolutely continuous implies an integral}
   {differentiation:thm:ftc}
-An absolutely continuous $F$ has bounded variation, so $F'$ exists a.e.\
-and is integrable. Then $G(x)=F(x)-\int_a^xF'$ is absolutely continuous
-and, by the first fundamental theorem, $G'=0$ almost everywhere. An
-absolutely continuous function with zero derivative a.e.\ is constant
+An absolutely continuous $F\colon[a,b]\to\R$ has bounded variation, so $F'$
+exists a.e.\ and is integrable. Then $G(x)=F(x)-\int_a^xF'$ is absolutely
+continuous and, by the first fundamental theorem
+(\bk{differentiation:thm:ftc1}), $G'=0$ almost everywhere. An absolutely
+continuous function with zero derivative a.e.\ is constant
 (\bk{differentiation:lem:zero}, proved with the Vitali covering lemma), so
 $G=G(a)=F(a)$.
 \end{essproof}
 
 \begin{essmethod}[3]{use the fundamental theorem}
 \begin{steps}
-  \item To differentiate $x\mapsto\int_a^xf$: only $f\in\mathcal L^1$ is
-        needed, and the derivative is $f$ almost everywhere.
+  \item To differentiate $x\mapsto\int_a^xf$ on $[a,b]$: only $f\in\mathcal
+        L^1([a,b])$ is needed, and the derivative is $f$ almost everywhere.
   \item To write $F(b)-F(a)=\int_a^bF'$: prove that $F$ is absolutely
         continuous (for example Lipschitz, $C^1$, or already an integral).
         Differentiability almost everywhere is not enough.
-  \item Integration by parts holds for absolutely continuous $F,G$:
-        $\int_a^bFG'=F(b)G(b)-F(a)G(a)-\int_a^bF'G$
+  \item Integration by parts holds for absolutely continuous
+        $F,G\colon[a,b]\to\R$: $\int_a^bFG'=F(b)G(b)-F(a)G(a)-\int_a^bF'G$
         (\exr{differentiation:exr:parts}).
 \end{steps}
 \end{essmethod}
 
 \begin{esspitfall}
 \begin{tight}
-  \item A continuous increasing function with $F'=0$ almost everywhere
-        need not be constant: the Cantor function, which is not absolutely
-        continuous (\exr{differentiation:exr:cantor-ac}).
+  \item A continuous increasing function $F$ on $[0,1]$ with $F'=0$ almost
+        everywhere need not be constant: the Cantor function, which is not
+        absolutely continuous (\exr{differentiation:exr:cantor-ac}).
   \item A function differentiable at every point need not have an
         integrable derivative: $G(x)=x^2\sin\frac1{x^2}$, $G(0)=0$, on
         $[0,1]$ (\exr{differentiation:exr:not-bv}).
@@ -182,16 +200,19 @@ $G=G(a)=F(a)$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{differentiation:exr:lipschitz}: a Lipschitz function is
-        absolutely continuous with $|F'|\le L$ a.e.; $\sqrt x$ on $[0,1]$
-        is absolutely continuous but not Lipschitz (\stars{2}).
-  \item \exr{differentiation:exr:not-bv}: $x\sin\frac1x$ is continuous on
-        $[0,1]$ but not of bounded variation (\stars{2}).
-  \item \exr{differentiation:exr:half}: no measurable $E\subset\R$
+  \item \exr{differentiation:exr:lipschitz}: a Lipschitz function $F$ on
+        $[a,b]$, with constant $L$, is absolutely continuous with $|F'|\le L$
+        a.e.; $\sqrt x$ on $[0,1]$ is absolutely continuous but not Lipschitz
+        (\stars{2}).
+  \item \exr{differentiation:exr:not-bv}: $x\sin\frac1x$ (with value $0$ at
+        $0$) is continuous on $[0,1]$ but not of bounded variation
+        (\stars{2}).
+  \item \exr{differentiation:exr:half}: no Lebesgue measurable $E\subset\R$
         satisfies $m(E\cap I)=\frac12m(I)$ for every bounded interval $I$
         (density theorem).
-  \item \exr{differentiation:exr:distribution}: a distribution function
-        is differentiable a.e.\ with $\int F'\le1$; if the law has density
-        $p$, then $F'=p$ almost everywhere (\stars{2}).
+  \item \exr{differentiation:exr:distribution}: the distribution function $F$
+        of a probability measure $\mu$ on $\mathcal B(\R)$ is differentiable
+        a.e.\ with $\int_\R F'\le1$; if $\mu$ has density $p$, then $F'=p$
+        almost everywhere (\stars{2}).
 \end{tight}
 \end{essexercises}

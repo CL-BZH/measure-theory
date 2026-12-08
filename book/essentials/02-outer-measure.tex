@@ -60,12 +60,12 @@ for every box $B$.
 \end{essthm}
 
 \begin{essproof}[2]{a box cannot be covered more cheaply}{outer-measure:thm:elementary}
-The inequality $\mout(B)\le|B|$ is clear ($B$ covers itself). For the
-converse, let $B\subset\bigcup_kB_k$ and $\eps>0$. Replace $B$ by a closed
-box inside it of volume at least $|B|-\eps$, and each $B_k$ by an open box
-containing it of volume at most $|B_k|+\eps2^{-k}$. The closed box is
-compact, so finitely many of the open boxes cover it, and for finitely
-many boxes elementary measure is subadditive. Hence
+Let $B\subset\R^d$ be a box. The inequality $\mout(B)\le|B|$ is clear ($B$
+covers itself). For the converse, let $B\subset\bigcup_kB_k$ and $\eps>0$.
+Replace $B$ by a closed box inside it of volume at least $|B|-\eps$, and each
+$B_k$ by an open box containing it of volume at most $|B_k|+\eps2^{-k}$. The
+closed box is compact, so finitely many of the open boxes cover it, and for
+finitely many boxes elementary measure is subadditive. Hence
 $|B|-\eps\le\sum_k|B_k|+\eps$; let $\eps\to0$.
 \end{essproof}
 
@@ -97,8 +97,8 @@ $\operatorname{dist}(E,F)>0$, then $\mout(E\cup F)=\mout(E)+\mout(F)$.
 \end{essthm}
 
 \begin{essthm}[2]{Almost disjoint boxes}{outer-measure:lem:almost-disjoint}
-If the boxes $B_1,B_2,\dots$ have pairwise disjoint interiors (they are
-almost disjoint), then $\mout\bigl(\bigcup_kB_k\bigr)=\sum_k|B_k|$.
+If the boxes $B_1,B_2,\dots$ of $\R^d$ have pairwise disjoint interiors (they
+are almost disjoint), then $\mout\bigl(\bigcup_kB_k\bigr)=\sum_k|B_k|$.
 \end{essthm}
 
 \begin{essthm}[3]{Open sets are unions of dyadic cubes}
@@ -113,7 +113,8 @@ $\mout(U)$ is the sum of their volumes.
 \begin{essthm}[3]{Outer regularity}{outer-measure:prop:outer-regular}
 For every $E\subset\R^d$, $\mout(E)=\inf\{\mout(U):U\supset E,\ U\text{
 open}\}$. Taking an intersection of such open sets gives a $G_\delta$
-set (a countable intersection of open sets) $G\supset E$ with $\mout(G)=\mout(E)$ (\exr{outer-measure:exr:gdelta}).
+set (a countable intersection of open sets) $G\supset E$ with
+$\mout(G)=\mout(E)$ (\exr{outer-measure:exr:gdelta}).
 \end{essthm}
 
 \begin{esspitfall}
@@ -135,8 +136,8 @@ set (a countable intersection of open sets) $G\supset E$ with $\mout(G)=\mout(E)
         interior, of measure $\frac12$.
   \item \exr{outer-measure:exr:open-not-jordan}: with $r_1,r_2,\dots$ the
         rationals of $(0,1)$, the intersection of $(0,1)$ with the union of
-        the intervals $(r_k-4^{-k},r_k+4^{-k})$ is a bounded open set with $\mout\le\frac23$ and $\Jout=1$, hence not
-        Jordan measurable.
+        the intervals $(r_k-4^{-k},r_k+4^{-k})$ is a bounded open set with
+        $\mout\le\frac23$ and $\Jout=1$, hence not Jordan measurable.
   \item \exr{outer-measure:exr:graphs}: graphs of continuous functions and
         lines are null in $\R^2$.
   \item \exr{outer-measure:exr:quarter}: $\frac14$ is in the Cantor set

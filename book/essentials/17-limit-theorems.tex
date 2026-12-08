@@ -11,45 +11,54 @@ Throughout, $S_n=X_1+\dots+X_n$.
 
 \begin{essdef}[3]{Convergence in distribution}{limit-theorems:def:distribution}
 Random variables $X_n$, possibly defined on different probability spaces,
-converge in distribution to $X$, written $X_n\Rightarrow X$, if
-$\E[f(X_n)]\to\E[f(X)]$ for every bounded continuous $f\colon\R\to\R$. It
+converge in distribution to a random variable $X$, written $X_n\Rightarrow X$,
+if $\E[f(X_n)]\to\E[f(X)]$ for every bounded continuous $f\colon\R\to\R$. It
 is a statement about the laws only.
 \end{essdef}
 
 \begin{essthm}[2]{Distribution functions}{limit-theorems:prop:cdf}
-If $X_n\Rightarrow X$, then $F_{X_n}(x)\to F_X(x)$ at every point $x$
-where $F_X$ is continuous. Conversely, convergence of the distribution
-functions at all continuity points of $F_X$ implies $X_n\Rightarrow X$
-(\exr{limit-theorems:exr:cdf-converse}).
+Let $X_n,X$ be random variables, with distribution functions
+$F_{X_n}(x)=\Prob(X_n\le x)$ and $F_X$. If $X_n\Rightarrow X$ (convergence in
+distribution, \bk{limit-theorems:def:distribution}), then $F_{X_n}(x)\to
+F_X(x)$ at every point $x$ where $F_X$ is continuous. Conversely, convergence
+of the distribution functions at all continuity points of $F_X$ implies
+$X_n\Rightarrow X$ (\exr{limit-theorems:exr:cdf-converse}).
 \end{essthm}
 
 \begin{essthm}[2]{Comparison with the other modes (\exr{limit-theorems:exr:modes})}{}
-Convergence in probability implies convergence in distribution.
-Conversely, convergence in distribution to a constant $c$ implies
-convergence in probability to $c$. In general it does not: if $X$ is a
-fair sign $\pm1$ and $X_n=-X$, then $X_n\Rightarrow X$ but
-$|X_n-X|=2$.
+Let $X_n,X$ be random variables on one probability space $(\Omega,\mathcal
+F,\Prob)$. Convergence in probability ($\Prob(|X_n-X|\ge\eps)\to0$ for every
+$\eps>0$) implies convergence in distribution, $X_n\Rightarrow X$. Conversely,
+convergence in distribution to a constant $c$ implies convergence in
+probability to $c$. In general it does not: if $X$ is a fair sign $\pm1$ and
+$X_n=-X$, then $X_n\Rightarrow X$ but $|X_n-X|=2$.
 \end{essthm}
 
 \begin{essthm}[3]{Lévy's continuity theorem}{limit-theorems:thm:levy}
-$X_n\Rightarrow X$ if and only if $\varphi_{X_n}(t)\to\varphi_X(t)$ for
-every $t\in\R$.
+Let $X_n,X$ be random variables, with characteristic functions
+$\varphi_{X_n}(t)=\E[e^{itX_n}]$ and $\varphi_X$. Then $X_n\Rightarrow X$
+(convergence in distribution, \bk{limit-theorems:def:distribution}) if and
+only if $\varphi_{X_n}(t)\to\varphi_X(t)$ for every $t\in\R$.
 \end{essthm}
 
 \esssection{Laws of large numbers}
 
 \begin{essthm}[3]{Weak law of large numbers}{limit-theorems:thm:weak}
-Let $X_1,X_2,\dots\in L^2$ be uncorrelated ($\operatorname{Cov}(X_j,X_k)=0$
-for $j\ne k$), with the same mean $\mu$ and $\operatorname{Var}(X_k)\le
-C$. Then $\E\bigl[(\frac{S_n}n-\mu)^2\bigr]\le\frac Cn$, so
-$\frac{S_n}n\to\mu$ in $L^2$, and by Chebyshev
+Let $X_1,X_2,\dots\in L^2$ be random variables on a probability space
+$(\Omega,\mathcal F,\Prob)$, uncorrelated ($\operatorname{Cov}(X_j,X_k)=0$ for
+$j\ne k$), with the same mean $\mu$ and $\operatorname{Var}(X_k)\le C$ for a
+constant $C$, and let $S_n=X_1+\dots+X_n$. Then
+$\E\bigl[(\frac{S_n}n-\mu)^2\bigr]\le\frac Cn$, so $\frac{S_n}n\to\mu$ in
+$L^2$, and by Chebyshev, for every $\eps>0$,
 $\Prob\bigl(\bigl|\frac{S_n}n-\mu\bigr|\ge\eps\bigr)\le\frac C{n\eps^2}$.
 \end{essthm}
 
 \begin{essproof}[3]{weak law}{limit-theorems:thm:weak}
-The variance of a sum of uncorrelated variables is the sum of the
-variances: $\E[(S_n-n\mu)^2]=\sum_k\operatorname{Var}(X_k)\le nC$. Divide
-by $n^2$, and apply Chebyshev's inequality.
+Let $X_1,X_2,\dots\in L^2$ be uncorrelated, with mean $\mu$ and variances at
+most $C$, and $S_n=X_1+\dots+X_n$. The variance of a sum of uncorrelated
+variables is the sum of the variances:
+$\E[(S_n-n\mu)^2]=\sum_k\operatorname{Var}(X_k)\le nC$. Divide by $n^2$, and
+apply Chebyshev's inequality.
 \end{essproof}
 
 \begin{essthm}[2]{Kronecker's lemma}{limit-theorems:lem:kronecker}
@@ -58,29 +67,33 @@ $\frac1n\sum_{k\le n}x_k\to0$.
 \end{essthm}
 
 \begin{essthm}[3]{Kolmogorov's strong law of large numbers}{limit-theorems:thm:strong}
-Let $X_1,X_2,\dots$ be independent, identically distributed and
-integrable, with mean $\mu$. Then $\frac{S_n}n\to\mu$ almost surely and in
-$L^1$. Integrability is necessary: if $\E|X_1|=\infty$, $S_n/n$ converges
-with probability $0$ (\exr{limit-theorems:exr:converse}).
+Let $X_1,X_2,\dots$ be independent, identically distributed (i.i.d.) random
+variables on a probability space $(\Omega,\mathcal F,\Prob)$, integrable, with
+mean $\mu$, and let $S_n=X_1+\dots+X_n$. Then $\frac{S_n}n\to\mu$ almost
+surely and in $L^1$. Integrability is necessary: if $\E|X_1|=\infty$, $S_n/n$
+converges with probability $0$ (\exr{limit-theorems:exr:converse}).
 \end{essthm}
 
 \begin{essproof}[2]{strong law, the plan}{limit-theorems:thm:strong}
-Truncate: $Y_k=X_k\ind_{\{|X_k|\le k\}}$; the layer cake formula and
-Borel--Cantelli show that $Y_k=X_k$ for all large $k$, almost surely.
-The partial sums of the independent centred variables $(Y_k-\E Y_k)/k$
-form a martingale bounded in $L^2$,
-since $\sum_k\operatorname{Var}(Y_k)/k^2<\infty$; so their series
-converges almost surely, and Kronecker's lemma gives
-$\frac1n\sum_{k\le n}(Y_k-\E Y_k)\to0$. Finally $\E Y_k\to\mu$ by dominated
-convergence. Convergence in $L^1$ follows from uniform integrability of
-$\{S_n/n\}$.
+Let $X_1,X_2,\dots$ be i.i.d.\ and integrable, with mean $\mu$, and
+$S_n=X_1+\dots+X_n$. Truncate: $Y_k=X_k\ind_{\{|X_k|\le k\}}$; the layer cake
+formula and Borel--Cantelli show that $Y_k=X_k$ for all large $k$, almost
+surely. The partial sums of the independent centred variables $(Y_k-\E Y_k)/k$
+form a martingale bounded in $L^2$, since
+$\sum_k\operatorname{Var}(Y_k)/k^2<\infty$; so their series converges almost
+surely (\bk{martingales:thm:l2}), and Kronecker's lemma
+(\bk{limit-theorems:lem:kronecker}) gives $\frac1n\sum_{k\le n}(Y_k-\E
+Y_k)\to0$. Finally $\E Y_k\to\mu$ by dominated convergence. Convergence in
+$L^1$ follows from uniform integrability of $\{S_n/n\}$.
 \end{essproof}
 
 \esssection{The central limit theorem}
 
 \begin{essthm}[3]{Central limit theorem}{limit-theorems:thm:clt}
-Let $X_1,X_2,\dots$ be i.i.d.\ with mean $\mu$ and variance
-$\sigma^2\in(0,\infty)$. Then
+Let $X_1,X_2,\dots$ be independent, identically distributed (i.i.d.) random
+variables on a probability space $(\Omega,\mathcal F,\Prob)$, with mean $\mu$
+and variance $\sigma^2\in(0,\infty)$, and let $S_n=X_1+\dots+X_n$. Then, in
+distribution (\bk{limit-theorems:def:distribution}),
 \[
   \frac{S_n-n\mu}{\sigma\sqrt n}\Rightarrow Z\sim\mathcal N(0,1);\quad
   \text{in particular}\quad\Prob\Bigl(\frac{S_n-n\mu}{\sigma\sqrt n}\le x
@@ -90,46 +103,52 @@ for every $x\in\R$.
 \end{essthm}
 
 \begin{essproof}[3]{central limit theorem}{limit-theorems:thm:clt}
-Assume $\mu=0$, $\sigma=1$, and let $\varphi$ be the characteristic
-function of $X_1$. Then $T_n=S_n/\sqrt n$ has characteristic function
-$\varphi(t/\sqrt n)^n$. The Taylor bound $|e^{ix}-1-ix+\frac{x^2}2|\le
-\min(\frac{|x|^3}6,x^2)$ (\bk{limit-theorems:lem:taylor}) and dominated
-convergence give $\varphi(u)=1-\frac{u^2}2+u^2\eps(u)$ with
-$\eps(u)\to0$. Since $|\prod a_k-\prod b_k|\le\sum|a_k-b_k|$ for complex
-numbers of modulus at most $1$, $\varphi(t/\sqrt n)^n$ is within
-$t^2\eps(t/\sqrt n)$ of $(1-\frac{t^2}{2n})^n\to e^{-t^2/2}$. Conclude by
-Lévy's continuity theorem.
+Let $X_1,X_2,\dots$ be i.i.d.\ with mean $\mu$ and variance
+$\sigma^2\in(0,\infty)$, and $S_n=X_1+\dots+X_n$. Assume $\mu=0$, $\sigma=1$,
+and let $\varphi$ be the characteristic function of $X_1$. Then $T_n=S_n/\sqrt
+n$ has characteristic function $\varphi(t/\sqrt n)^n$. The Taylor bound
+$|e^{ix}-1-ix+\frac{x^2}2|\le \min(\frac{|x|^3}6,x^2)$
+(\bk{limit-theorems:lem:taylor}) and dominated convergence give
+$\varphi(u)=1-\frac{u^2}2+u^2\eps(u)$ with $\eps(u)\to0$. Since $|\prod
+a_k-\prod b_k|\le\sum|a_k-b_k|$ for complex numbers of modulus at most $1$,
+$\varphi(t/\sqrt n)^n$ is within $t^2\eps(t/\sqrt n)$ of
+$(1-\frac{t^2}{2n})^n\to e^{-t^2/2}$. Conclude by Lévy's continuity theorem
+(\bk{limit-theorems:thm:levy}).
 \end{essproof}
 
 \begin{essmethod}[3]{approximate a probability with the central limit
 theorem}
 \begin{steps}
-  \item Identify $S_n$ as a sum of i.i.d.\ variables, and compute $n\mu$
-        and $\sigma\sqrt n$.
+  \item Identify $S_n=X_1+\dots+X_n$ as a sum of i.i.d.\ variables with mean
+        $\mu$ and variance $\sigma^2\in(0,\infty)$, and compute $n\mu$ and
+        $\sigma\sqrt n$.
   \item Standardise: $\Prob(S_n\ge s)=\Prob\bigl(\frac{S_n-n\mu}{\sigma
         \sqrt n}\ge\frac{s-n\mu}{\sigma\sqrt n}\bigr)\approx1-\Phi\bigl(
-        \frac{s-n\mu}{\sigma\sqrt n}\bigr)$.
+        \frac{s-n\mu}{\sigma\sqrt n}\bigr)$, with $\Phi$ the standard normal
+        distribution function.
   \item For integer-valued $S_n$, use the continuity correction: replace
         $s$ by $s-\frac12$.
 \end{steps}
-Example: for $1000$ fair coins, $\Prob(S\ge530)\approx1-\Phi\bigl(
+Example: for the number $S$ of heads in $1000$ tosses of a fair coin
+($n\mu=500$, $\sigma^2n=250$), $\Prob(S\ge530)\approx1-\Phi\bigl(
 \frac{29.5}{\sqrt{250}}\bigr)\approx0.031$, the exact value
 (\bk{limit-theorems:ex:coins}).
 \end{essmethod}
 
 \begin{essex}[2]{Laws of large numbers and CLT together}{}
-For i.i.d.\ variables with mean $\mu$ and variance $\sigma^2$,
-$\frac{S_n}n\approx\mu+\frac\sigma{\sqrt n}Z$ with $Z\sim\mathcal N(0,1)$:
-the strong law gives the first term, the central limit theorem the
-second. Only $\mu$ and $\sigma$ survive in the limit.
+For i.i.d.\ random variables $X_1,X_2,\dots$ with mean $\mu$ and variance
+$\sigma^2\in(0,\infty)$, and $S_n=X_1+\dots+X_n$,
+$\frac{S_n}n\approx\mu+\frac\sigma{\sqrt n}Z$ with $Z\sim\mathcal N(0,1)$: the
+strong law gives the first term, the central limit theorem the second. Only
+$\mu$ and $\sigma$ survive in the limit.
 \end{essex}
 
 \begin{esspitfall}
 \begin{tight}
   \item Without a mean, averaging does not help: if the $X_k$ are i.i.d.\
         standard Cauchy (density $\frac1{\pi(1+x^2)}$, characteristic
-        function $e^{-|t|}$), then $S_n/n$ is standard Cauchy for every
-        $n$ (\exr{limit-theorems:exr:cauchy}).
+        function $e^{-|t|}$), then $S_n/n$, with $S_n=X_1+\dots+X_n$, is
+        standard Cauchy for every $n$ (\exr{limit-theorems:exr:cauchy}).
   \item The central limit theorem is a statement about the laws of the
         normalised sums, not about the sums themselves.
   \item Convergence of distribution functions is only required at
@@ -140,15 +159,20 @@ second. Only $\mu$ and $\sigma$ survive in the limit.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{limit-theorems:exr:bernstein}: the Bernstein polynomials
+  \item \exr{limit-theorems:exr:bernstein}: for $f$ continuous on $[0,1]$ and
+        $S_n$ binomial with parameters $n,p$, the Bernstein polynomials
         $B_n(p)=\E[f(S_n/n)]$ converge uniformly to $f$ on $[0,1]$, by the
         weak law (Weierstrass's theorem) (\stars{3}).
-  \item \exr{limit-theorems:exr:empirical}: empirical distribution
-        functions converge almost surely, with Gaussian fluctuations of
-        variance $F(x)(1-F(x))/n$ (\stars{2}).
-  \item \exr{limit-theorems:exr:converse}: if $\E|X_1|=\infty$, then
-        $|X_n|>n$ infinitely often, and $S_n/n$ diverges almost surely.
-  \item \exr{limit-theorems:exr:modes}: convergence in probability,
-        in distribution, and to a constant.
+  \item \exr{limit-theorems:exr:empirical}: for i.i.d.\ $X_k$ with
+        distribution function $F$, the empirical distribution functions
+        $F_n(x)=\frac1n\#\{k\le n:X_k\le x\}$ converge to $F(x)$ almost surely
+        for each $x$, with Gaussian fluctuations of variance $F(x)(1-F(x))/n$
+        (\stars{2}).
+  \item \exr{limit-theorems:exr:converse}: if $X_1,X_2,\dots$ are i.i.d.\ with
+        $\E|X_1|=\infty$ and $S_n=X_1+\dots+X_n$, then $|X_n|>n$ infinitely
+        often, and $S_n/n$ diverges almost surely.
+  \item \exr{limit-theorems:exr:modes}: convergence in probability implies
+        convergence in distribution; the converse holds when the limit is a
+        constant, and fails in general.
 \end{tight}
 \end{essexercises}

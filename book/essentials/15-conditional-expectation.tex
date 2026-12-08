@@ -12,44 +12,54 @@ integrable random variable, and $\mathcal H\subset\mathcal G\subset
 \esssection{Definition}
 
 \begin{essdef}[3]{Conditional expectation}{conditional-expectation:def:ce}
-A conditional expectation of $X$ given $\mathcal G$ is a random variable
-$Y$ such that $Y$ is $\mathcal G$-measurable and integrable, and
-$\E[Y\ind_G]=\E[X\ind_G]$ for every $G\in\mathcal G$. Given a random
+Let $X$ be an integrable random variable on a probability space
+$(\Omega,\mathcal F,\Prob)$ and $\mathcal G\subset\mathcal F$ a
+$\sigma$-algebra. A conditional expectation of $X$ given $\mathcal G$ is a
+random variable $Y$ such that $Y$ is $\mathcal G$-measurable and integrable,
+and $\E[Y\ind_G]=\E[X\ind_G]$ for every $G\in\mathcal G$. Given a random
 variable $Z$, $\E[X\mid Z]$ means $\E[X\mid\sigma(Z)]$.
 \inwords{the best guess of $X$ using only the information in $\mathcal
 G$.}
 \end{essdef}
 
 \begin{essthm}[3]{Existence and uniqueness}{conditional-expectation:thm:existence}
-A conditional expectation of $X$ given $\mathcal G$ exists, and two of
-them are equal almost surely. Any of them is written $\E[X\mid\mathcal
-G]$.
+Let $X$ be an integrable random variable on a probability space
+$(\Omega,\mathcal F,\Prob)$ and $\mathcal G\subset\mathcal F$ a
+$\sigma$-algebra. A conditional expectation of $X$ given $\mathcal G$
+(\bk{conditional-expectation:def:ce}) exists, and two of them are equal almost
+surely. Any of them is written $\E[X\mid\mathcal G]$.
 \end{essthm}
 
 \begin{essproof}[3]{existence and uniqueness}{conditional-expectation:thm:existence}
-Uniqueness: if $Y,Y'$ both qualify, the event $G=\{Y>Y'\}$ is in
-$\mathcal G$, and $\E[(Y-Y')\ind_G]=\E[X\ind_G]-\E[X\ind_G]=0$ with a
+Let $X$ be integrable on $(\Omega,\mathcal F,\Prob)$ and $\mathcal
+G\subset\mathcal F$ a $\sigma$-algebra. Uniqueness: if $Y,Y'$ are both
+conditional expectations of $X$ given $\mathcal G$, the event $G=\{Y>Y'\}$ is
+in $\mathcal G$, and $\E[(Y-Y')\ind_G]=\E[X\ind_G]-\E[X\ind_G]=0$ with a
 nonnegative integrand, so $\Prob(Y>Y')=0$; symmetrically $\Prob(Y'>Y)=0$.
-Existence: $\nu(G)=\E[X\ind_G]$ is a signed measure on $(\Omega,\mathcal
-G)$, absolutely continuous with respect to the restriction of $\Prob$ to
-$\mathcal G$. Its Radon--Nikodym derivative is $\mathcal G$-measurable and
-satisfies the definition.
+Existence: $\nu(G)=\E[X\ind_G]$ is a signed measure on $(\Omega,\mathcal G)$,
+absolutely continuous with respect to the restriction of $\Prob$ to $\mathcal
+G$. Its Radon--Nikodym derivative (\bk{signed-rn:cor:rn}) is $\mathcal
+G$-measurable and satisfies the definition.
 \end{essproof}
 
 \begin{essthm}[3]{Conditional expectation as a projection}
   {conditional-expectation:thm:projection}
-For $X\in L^2$, $\E[X\mid\mathcal G]$ is the orthogonal projection of $X$
-onto the closed subspace $L^2(\mathcal G)$ of $\mathcal G$-measurable
-variables in $L^2$. So it is the best prediction of $X$ in mean square:
-$\E\bigl[(X-\E[X\mid\mathcal G])^2\bigr]\le\E[(X-Z)^2]$ for every
-$\mathcal G$-measurable $Z\in L^2$.
+Let $(\Omega,\mathcal F,\Prob)$ be a probability space and $\mathcal
+G\subset\mathcal F$ a $\sigma$-algebra. For a random variable $X\in
+L^2(\Prob)$, $\E[X\mid\mathcal G]$ is the orthogonal projection of $X$ onto
+the closed subspace $L^2(\mathcal G)$ of $\mathcal G$-measurable variables in
+$L^2$. So it is the best prediction of $X$ in mean square:
+$\E\bigl[(X-\E[X\mid\mathcal G])^2\bigr]\le\E[(X-Z)^2]$ for every $\mathcal
+G$-measurable $Z\in L^2$.
 \end{essthm}
 
 \esssection{Rules}
 
 \begin{essthm}[3]{Rules for conditional expectation}{conditional-expectation:thm:rules}
-Let $X,X'$ be integrable and $a,b\in\R$. All equalities hold almost
-surely.
+Let $X,X'$ be integrable random variables on a probability space
+$(\Omega,\mathcal F,\Prob)$, $a,b\in\R$, and $\mathcal H\subset\mathcal
+G\subset\mathcal F$ $\sigma$-algebras. All equalities and inequalities hold
+almost surely.
 \begin{tight}
   \item Linearity: $\E[aX+bX'\mid\mathcal G]=a\E[X\mid\mathcal G]+b\E[X'
         \mid\mathcal G]$.
@@ -74,40 +84,46 @@ surely.
 
 \begin{essmethod}[3]{prove that $\E[X\mid\mathcal G]=Y$}
 \begin{steps}
-  \item Check that $Y$ is $\mathcal G$-measurable and integrable.
+  \item For $X$ integrable on $(\Omega,\mathcal F,\Prob)$ and a
+        $\sigma$-algebra $\mathcal G\subset\mathcal F$, check that $Y$ is
+        $\mathcal G$-measurable and integrable.
   \item Check $\E[Y\ind_G]=\E[X\ind_G]$ for $G$ in a $\pi$-system that
         generates $\mathcal G$ and contains $\Omega$; the sets $G$ where
         the identity holds form a $\lambda$-system, so Dynkin's theorem
         extends it to all of $\mathcal G$.
   \item Or compute with the rules: split $X$ into a $\mathcal
         G$-measurable part and a part independent of $\mathcal G$ (as in
-        the Gaussian example below).
+        the Gaussian example \bk{conditional-expectation:ex:gaussian}).
 \end{steps}
 \end{essmethod}
 
 \begin{essthm}[2]{Conditional Jensen inequality}{conditional-expectation:thm:jensen}
-Let $\varphi\colon\R\to\R$ be convex, with $X$ and $\varphi(X)$
-integrable. Then $\varphi(\E[X\mid\mathcal G])\le\E[\varphi(X)\mid
-\mathcal G]$ almost surely. In particular $\|\E[X\mid\mathcal G]\|_p\le
-\|X\|_p$ for $p\ge1$. (A convex function is the supremum of countably
-many affine functions, \bk{conditional-expectation:lem:convex}; apply
-positivity to each.)
+Let $X$ be a random variable on a probability space $(\Omega,\mathcal
+F,\Prob)$, $\mathcal G\subset\mathcal F$ a $\sigma$-algebra, and
+$\varphi\colon\R\to\R$ convex, with $X$ and $\varphi(X)$ integrable. Then
+$\varphi(\E[X\mid\mathcal G])\le\E[\varphi(X)\mid \mathcal G]$ almost surely.
+In particular $\|\E[X\mid\mathcal G]\|_p\le\|X\|_p$ for $p\ge1$ and $X\in
+L^p$. (A convex function is the supremum of countably many affine functions,
+\bk{conditional-expectation:lem:convex}; apply positivity to each.)
 \end{essthm}
 
 \esssection{Computing conditional expectations}
 
 \begin{essthm}[3]{Doob--Dynkin lemma}{conditional-expectation:lem:doob-dynkin}
-Let $Y$ be a random variable (or random vector) and $Z$ a
+On a probability space $(\Omega,\mathcal F,\Prob)$, let $Y$ be a random
+variable (or random vector in $\R^n$), with law $\Prob_Y$, and $Z$ a
 $\sigma(Y)$-measurable real random variable. There is a Borel function $h$
-with $Z=h(Y)$, unique up to $\Prob_Y$-null sets. So $\E[X\mid Y]=h(Y)$,
-and the notation $\E[X\mid Y=y]$ means $h(y)$, which is defined only for
+with $Z=h(Y)$, unique up to $\Prob_Y$-null sets. So, for an integrable random
+variable $X$, $\E[X\mid Y]=\E[X\mid\sigma(Y)]=h(Y)$ for a Borel $h$, and the
+notation $\E[X\mid Y=y]$ means $h(y)$, which is defined only for
 $\Prob_Y$-almost every $y$.
 \end{essthm}
 
 \begin{essthm}[3]{Conditional densities}{conditional-expectation:prop:density}
-Let $(X,Y)$ have a joint density $r$, let $q(y)=\int r(x,y)\,dx$ be the
-density of $Y$, and let $g$ be Borel with $g(X)$ integrable. Then
-$\E[g(X)\mid Y]=h(Y)$ with
+Let $X,Y$ be random variables on a probability space such that $(X,Y)$ has a
+joint density $r$ with respect to Lebesgue measure on $\R^2$, let $q(y)=\int
+r(x,y)\,dx$ be the density of $Y$, and let $g\colon\R\to\R$ be Borel with
+$g(X)$ integrable. Then $\E[g(X)\mid Y]=h(Y)$ with
 \[
   h(y)=\frac{\int g(x)r(x,y)\,dx}{q(y)}\quad\text{when }0<q(y)<\infty
   \text{ and }\int|g(x)|r(x,y)\,dx<\infty,
@@ -117,17 +133,20 @@ density $x\mapsto r(x,y)/q(y)$.
 \end{essthm}
 
 \begin{essex}[3]{Correlated Gaussians}{conditional-expectation:ex:gaussian}
-Let $Y,W$ be independent standard normal variables, $\rho\in[-1,1]$, and
-$X=\rho Y+\sqrt{1-\rho^2}\,W$. Then $X$ is standard normal and
-$\operatorname{Cov}(X,Y)=\rho$. Without any integral:
+Let $Y,W$ be independent standard normal random variables on a probability
+space, $\rho\in[-1,1]$, and $X=\rho Y+\sqrt{1-\rho^2}\,W$. Then $X$ is
+standard normal and $\operatorname{Cov}(X,Y)=\rho$. Without any integral:
 $\E[X\mid Y]=\rho Y+\sqrt{1-\rho^2}\,\E[W\mid Y]=\rho Y$, by linearity,
-``known variables'' and independence. The conditional variance is
-$1-\rho^2$, whatever $Y$ (\exr{conditional-expectation:exr:gaussian}).
+``known variables'' and independence (\bk{conditional-expectation:thm:rules}).
+The conditional variance is $1-\rho^2$, whatever $Y$
+(\exr{conditional-expectation:exr:gaussian}).
 \end{essex}
 
 \begin{essex}[3]{Finite partitions}{conditional-expectation:sec:partition}
-If $\mathcal G$ is generated by a partition of $\Omega$ into events
-$A_1,\dots,A_n$ of positive probability, then
+Let $X$ be an integrable random variable on a probability space
+$(\Omega,\mathcal F,\Prob)$. If the $\sigma$-algebra $\mathcal G$ is generated
+by a partition of $\Omega$ into events $A_1,\dots,A_n$ of positive
+probability, then
 \[
   \E[X\mid\mathcal G]=\sum_j\frac{\E[X\ind_{A_j}]}{\Prob(A_j)}\ind_{A_j},
 \]
@@ -139,14 +158,15 @@ expectation $\E X=\sum_j\E[X\mid A_j]\Prob(A_j)$
 
 \begin{esspitfall}
 \begin{tight}
-  \item $\E[X\mid\mathcal G]$ is a random variable, defined up to a null
-        set; every identity between conditional expectations holds
+  \item For an integrable random variable $X$ and a $\sigma$-algebra $\mathcal
+        G$ of events, $\E[X\mid\mathcal G]$ is a random variable, defined up
+        to a null set; every identity between conditional expectations holds
         almost surely.
   \item $\E[X\mid Y=y]$ for one value $y$ of probability $0$ has no
         meaning by itself: different ways of approaching the null event
         give different answers (the Borel--Kolmogorov paradox).
-  \item In the tower rule, the smaller $\sigma$-algebra wins, in either
-        order.
+  \item In the tower rule for $\sigma$-algebras $\mathcal H\subset\mathcal G$,
+        the smaller $\sigma$-algebra $\mathcal H$ wins, in either order.
   \item The independence rule needs $\sigma(X)$ independent of the whole
         of $\mathcal G$, not just $X$ uncorrelated with some variables.
 \end{tight}
@@ -154,15 +174,19 @@ expectation $\E X=\sum_j\E[X\mid A_j]\Prob(A_j)$
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{conditional-expectation:exr:variance}: the law of total
-        variance $\operatorname{Var}X=\E[\operatorname{Var}(X\mid\mathcal
+  \item \exr{conditional-expectation:exr:variance}: for $X\in L^2$ and
+        $\operatorname{Var}(X\mid\mathcal G)=\E[(X-\E[X\mid\mathcal G])^2
+        \mid\mathcal G]$, the law of total variance
+        $\operatorname{Var}X=\E[\operatorname{Var}(X\mid\mathcal
         G)]+\operatorname{Var}(\E[X\mid\mathcal G])$ (\stars{3}).
   \item \exr{conditional-expectation:exr:symmetry}: for i.i.d.\ integrable
         $X_1,\dots,X_n$ with sum $S$, $\E[X_1\mid S]=S/n$ (\stars{3}).
-  \item \exr{conditional-expectation:exr:bayes}: Bayes' formula, and the
-        probability of having a rare condition after a positive test
-        (\stars{2}).
-  \item \exr{conditional-expectation:exr:dyadic}: dyadic averages
+  \item \exr{conditional-expectation:exr:bayes}: Bayes' formula for a finite
+        partition into events of positive probability, and the probability of
+        having a rare condition after a positive test (\stars{2}).
+  \item \exr{conditional-expectation:exr:dyadic}: on $[0,1)$ with Lebesgue
+        measure, with $\mathcal G_n$ generated by the dyadic intervals
+        $[j2^{-n},(j+1)2^{-n})$ and $f$ integrable, the dyadic averages
         $\E[f\mid\mathcal G_n]$ converge to $f$ almost everywhere.
 \end{tight}
 \end{essexercises}

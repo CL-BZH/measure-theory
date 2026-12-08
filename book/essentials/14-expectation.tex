@@ -1,8 +1,8 @@
 % Essentials of Chapter 14: Expectation, Laws and Characteristic Functions
-\esschapter{ch:expectation}{Expectation and Distributions}{Expectation is the integral over $\Omega$, computed through the
-law (transfer formula). Independence multiplies expectations and
-convolves laws. Characteristic functions turn convolutions into products
-and determine the law.}
+\esschapter{ch:expectation}{Expectation and Distributions}{Expectation
+is the integral over $\Omega$, computed through the law (transfer formula).
+Independence multiplies expectations and convolves laws. Characteristic
+functions turn convolutions into products and determine the law.}
 
 Throughout, $(\Omega,\mathcal F,\Prob)$ is a probability space and $X,Y$
 are random variables on it.
@@ -11,61 +11,73 @@ are random variables on it.
 
 \begin{essdef}[3]{Expectation, moments, variance, covariance}
   {expectation:def:expectation}
-For $X\ge0$, or $X$ integrable, $\E[X]=\int_\Omega X\,d\Prob$. We write
-$X\in L^p$ if $\E|X|^p<\infty$; then $\E[X^k]$ is the $k$-th moment, for
-integers $1\le k\le p$. For $X,Y\in L^2$, $\operatorname{Var}(X)=\E[(X-
-\E X)^2]=\E[X^2]-(\E X)^2$ and $\operatorname{Cov}(X,Y)=\E[(X-\E X)(Y-\E
-Y)]=\E[XY]-\E X\,\E Y$ (\bk{expectation:lem:moments}).
+Let $X,Y$ be random variables on a probability space $(\Omega,\mathcal
+F,\Prob)$. For $X\ge0$, or $X$ integrable, the expectation is
+$\E[X]=\int_\Omega X\,d\Prob$. We write $X\in L^p$ ($1\le p<\infty$) if
+$\E|X|^p<\infty$; then $\E[X^k]$ is the $k$-th moment, for integers $1\le k\le
+p$. For $X,Y\in L^2$, $\operatorname{Var}(X)=\E[(X- \E X)^2]=\E[X^2]-(\E X)^2$
+and $\operatorname{Cov}(X,Y)=\E[(X-\E X)(Y-\E Y)]=\E[XY]-\E X\,\E Y$
+(\bk{expectation:lem:moments}).
 \end{essdef}
 
 \begin{essthm}[3]{Transfer formula}{expectation:prop:transfer}
-Let $X$ have law $\Prob_X$ and let $g\colon\R\to\R$ be Borel. Then $g(X)$
+Let $X$ be a random variable on a probability space $(\Omega,\mathcal
+F,\Prob)$, with law $\Prob_X$, and let $g\colon\R\to\R$ be Borel. Then $g(X)$
 is integrable if and only if $g\in\mathcal L^1(\Prob_X)$, and
 $\E[g(X)]=\int_\R g\,d\Prob_X$. The same holds for $g\ge0$ without
 integrability, and for random vectors and Borel $g\colon\R^n\to\R$. If
-$\Prob_X$ has density $p$, then $\E[g(X)]=\int g(x)p(x)\,dx$.
+$\Prob_X$ has density $p$ with respect to Lebesgue measure, then
+$\E[g(X)]=\int g(x)p(x)\,dx$.
 \end{essthm}
 
 \begin{essthm}[3]{Markov's and Chebyshev's inequalities}{expectation:prop:chebyshev}
-For $t>0$: $\Prob(|X|\ge t)\le\E|X|/t$; and if $X\in L^2$,
+Let $X$ be a random variable on a probability space $(\Omega,\mathcal
+F,\Prob)$ and $t>0$. Then $\Prob(|X|\ge t)\le\E|X|/t$; and if $X\in L^2$,
 $\Prob(|X-\E X|\ge t)\le\operatorname{Var}(X)/t^2$.
 \end{essthm}
 
 \begin{essthm}[3]{Jensen's inequality}{expectation:thm:jensen}
-Let $\varphi$ be convex on an open interval $I$, and $X$ integrable with
-$X\in I$ almost surely. Then $\E X\in I$, $\E[\varphi(X)]$ is defined in
-$(-\infty,\infty]$, and $\varphi(\E X)\le\E[\varphi(X)]$.
+Let $\varphi\colon I\to\R$ be convex on an open interval $I\subset\R$, and $X$
+an integrable random variable on a probability space $(\Omega,\mathcal
+F,\Prob)$ with $X\in I$ almost surely. Then $\E X\in I$, $\E[\varphi(X)]$ is
+defined in $(-\infty,\infty]$, and $\varphi(\E X)\le\E[\varphi(X)]$.
 \end{essthm}
 
 \begin{essproof}[3]{Jensen's inequality}{expectation:thm:jensen}
-A convex function has a supporting line at each point of $I$
-(\bk{expectation:lem:support}): with $x_0=\E X$, there is $c$ with
-$\varphi(x)\ge\varphi(x_0)+c(x-x_0)$ for all $x\in I$. Put $x=X$ and take
-expectations: $\E[\varphi(X)]\ge\varphi(x_0)+c(\E X-x_0)=\varphi(\E X)$.
+Let $\varphi$ be convex on an open interval $I$ and $X$ an integrable random
+variable with $X\in I$ almost surely. A convex function has a supporting line
+at each point of $I$ (\bk{expectation:lem:support}): with $x_0=\E X\in I$,
+there is $c$ with $\varphi(x)\ge\varphi(x_0)+c(x-x_0)$ for all $x\in I$. Put
+$x=X$ and take expectations: $\E[\varphi(X)]\ge\varphi(x_0)+c(\E
+X-x_0)=\varphi(\E X)$.
 \end{essproof}
 
 \begin{essex}[2]{Normal moments}{expectation:ex:normal}
-A standard normal $Z$ has density $\gamma(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}$,
-$\E Z=0$ and $\E Z^2=1$; more generally $\E Z^{2k}=(2k-1)(2k-3)\cdots1$ and
-$\E Z^{2k+1}=0$ (\exr{expectation:exr:normal-moments}). The variable
-$\mu+\sigma Z$ ($\sigma>0$) has the law $\mathcal N(\mu,\sigma^2)$, with
-mean $\mu$ and variance $\sigma^2$.
+A standard normal random variable $Z$ has density
+$\gamma(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}$, $\E Z=0$ and $\E Z^2=1$; more
+generally $\E Z^{2k}=(2k-1)(2k-3)\cdots1$ and $\E Z^{2k+1}=0$
+(\exr{expectation:exr:normal-moments}). The variable $\mu+\sigma Z$
+($\mu\in\R$, $\sigma>0$) has the law $\mathcal N(\mu,\sigma^2)$, with mean
+$\mu$ and variance $\sigma^2$.
 \end{essex}
 
 \esssection{Densities}
 
 \begin{essthm}[3]{Densities under monotone maps}{expectation:thm:transformation}
-Let $X$ have density $p$, with $X\in I$ almost surely for an open interval
-$I$, and let $g\colon I\to J$ be a continuously differentiable bijection
-onto an open interval $J$, with $g'\ne0$. Then $Y=g(X)$ has density
+Let $X$ be a random variable whose law has density $p$ with respect to
+Lebesgue measure, with $X\in I$ almost surely for an open interval
+$I\subset\R$, and let $g\colon I\to J$ be a continuously differentiable
+bijection onto an open interval $J$, with $g'\ne0$. Then $Y=g(X)$ has density
 $q(y)=p(g^{-1}(y))\,|(g^{-1})'(y)|$ for $y\in J$, and $q=0$ outside $J$.
 \end{essthm}
 
 \begin{essmethod}[3]{find the law of $Y=g(X)$}
 \begin{steps}
-  \item If $g$ is a $C^1$ bijection with $g'\ne0$: use the formula above.
-        Examples: $e^Z$ is log-normal, and $-\frac1\lambda\log U$ is
-        exponential with rate $\lambda$ for $U$ uniform
+  \item Let $X$ have density $p$. If $g$ is a $C^1$ bijection between open
+        intervals with $g'\ne0$: use the formula of
+        \bk{expectation:thm:transformation}. Examples: $e^Z$ is log-normal for
+        $Z$ standard normal, and $-\frac1\lambda\log U$ is exponential with
+        rate $\lambda>0$ for $U$ uniform on $(0,1)$
         (\bk{expectation:ex:lognormal}).
   \item Otherwise, compute $\Prob(Y\le y)$ by splitting the domain into
         pieces where $g$ is monotone, then differentiate. Example: $Z^2$
@@ -74,34 +86,39 @@ $q(y)=p(g^{-1}(y))\,|(g^{-1})'(y)|$ for $y\in J$, and $q=0$ outside $J$.
   \item Or compute $\E[h(Y)]=\int h(g(x))p(x)\,dx$ for every bounded Borel
         $h$, and change variables to read off the density.
   \item For a sum of independent variables, use convolution or
-        characteristic functions (below).
+        characteristic functions (\bk{expectation:thm:independent},
+        \bk{expectation:prop:cf}).
 \end{steps}
 \end{essmethod}
 
 \esssection{Independence}
 
 \begin{essthm}[3]{Independence and densities}{expectation:prop:joint}
-Let $X$ and $Y$ have densities $p$ and $q$. Then $X$ and $Y$ are
-independent if and only if $(X,Y)$ has the joint density $p(x)q(y)$.
+Let $X$ and $Y$ be random variables on the same probability space, whose laws
+have densities $p$ and $q$ with respect to Lebesgue measure on $\R$. Then $X$
+and $Y$ are independent if and only if $(X,Y)$ has the joint density
+$p(x)q(y)$ with respect to Lebesgue measure on $\R^2$.
 \end{essthm}
 
 \begin{essthm}[3]{Products and sums of independent variables}
   {expectation:thm:independent}
-Let $X$ and $Y$ be independent.
+Let $X$ and $Y$ be independent random variables on a probability space
+$(\Omega,\mathcal F,\Prob)$, with laws $\Prob_X$ and $\Prob_Y$.
 \begin{tight}
   \item If $X,Y$ are integrable, then $XY$ is integrable and $\E[XY]=\E
         X\,\E Y$. If $X,Y\in L^2$, then $\operatorname{Cov}(X,Y)=0$ and
         $\operatorname{Var}(X+Y)=\operatorname{Var}X+\operatorname{Var}Y$.
   \item The law of $X+Y$ is the convolution $\Prob_X*\Prob_Y(B)=\int
         \Prob_X(B-y)\,d\Prob_Y(y)$.
-  \item If $X$ has density $p$, then $X+Y$ has density $z\mapsto\int
-        p(z-y)\,d\Prob_Y(y)$; if $Y$ also has density $q$, this is
-        $(p*q)(z)=\int p(z-y)q(y)\,dy$.
+  \item If $X$ has density $p$ (with respect to Lebesgue measure), then $X+Y$
+        has density $z\mapsto\int p(z-y)\,d\Prob_Y(y)$; if $Y$ also has
+        density $q$, this is $(p*q)(z)=\int p(z-y)q(y)\,dy$.
 \end{tight}
 \end{essthm}
 
 \begin{essproof}[2]{$\E[XY]=\E X\,\E Y$}{expectation:thm:independent}
-The joint law of $(X,Y)$ is $\Prob_X\otimes\Prob_Y$. By the transfer
+Let $X,Y$ be independent and integrable. The joint law of $(X,Y)$ is
+$\Prob_X\otimes\Prob_Y$ (\bk{probability-spaces:cor:rv}). By the transfer
 formula, $\E|XY|=\int\!\int|x||y|\,d\Prob_X\,d\Prob_Y=\E|X|\,\E|Y|$ by
 Tonelli, so $XY$ is integrable; then Fubini gives $\E[XY]=\int\!\int
 xy\,d\Prob_X\,d\Prob_Y=\E X\,\E Y$.
@@ -111,12 +128,15 @@ xy\,d\Prob_X\,d\Prob_Y=\E X\,\E Y$.
 \esssection{Generating functions}
 
 \begin{essdef}[3]{Generating function}{expectation:def:gf}
-For $X$ with values in $\N_0=\{0,1,2,\dots\}$ and $p_k=\Prob(X=k)$,
-$G_X(s)=\E[s^X]=\sum_kp_ks^k$ for $-1\le s\le1$ (with $0^0=1$).
+For a random variable $X$ with values in $\N_0=\{0,1,2,\dots\}$ and
+$p_k=\Prob(X=k)$, the generating function is $G_X(s)=\E[s^X]=\sum_kp_ks^k$ for
+$-1\le s\le1$ (with $0^0=1$).
 \end{essdef}
 
 \begin{essthm}[3]{Properties of generating functions}{expectation:prop:gf}
-Let $X,Y$ take values in $\N_0$.
+Let $X,Y$ be random variables on a probability space, with values in
+$\N_0=\{0,1,2,\dots\}$, with generating functions $G_X(s)=\E[s^X]$,
+$G_Y(s)=\E[s^Y]$ and $p_k=\Prob(X=k)$.
 \begin{tight}
   \item $G_X$ is continuous on $[-1,1]$, $G_X(1)=1$, infinitely
         differentiable on $(-1,1)$, and $p_k=G_X^{(k)}(0)/k!$: $G_X$
@@ -130,20 +150,24 @@ Let $X,Y$ take values in $\N_0$.
 \end{essthm}
 
 \begin{essex}[3]{Bernoulli, binomial, Poisson}{expectation:ex:gf}
-Bernoulli($p$): $1-p+ps$. Binomial($n,p$), a sum of $n$ independent
-Bernoulli variables: $(1-p+ps)^n$, mean $np$, variance $np(1-p)$.
-Poisson($\lambda$): $e^{\lambda(s-1)}$, mean and variance $\lambda$; a sum
-of independent Poisson variables with parameters $\lambda,\mu$ is Poisson
-with parameter $\lambda+\mu$.
+The generating functions $G(s)=\E[s^X]$ of the standard laws on $\N_0$ are as
+follows. Bernoulli($p$), $\Prob(X=1)=p$ and $\Prob(X=0)=1-p$: $1-p+ps$.
+Binomial($n,p$), a sum of $n$ independent Bernoulli variables: $(1-p+ps)^n$,
+mean $np$, variance $np(1-p)$. Poisson($\lambda$),
+$\Prob(X=k)=e^{-\lambda}\lambda^k/k!$ with $\lambda>0$: $e^{\lambda(s-1)}$,
+mean and variance $\lambda$; a sum of independent Poisson variables with
+parameters $\lambda,\mu$ is Poisson with parameter $\lambda+\mu$.
 \end{essex}
 
 \begin{essmethod}[3]{use a generating function}
 \begin{steps}
-  \item Compute $G_X(s)=\sum_kp_ks^k$ in closed form (geometric or
-        exponential series).
+  \item For $X$ with values in $\N_0$ and $p_k=\Prob(X=k)$, compute
+        $G_X(s)=\sum_kp_ks^k$ in closed form (geometric or exponential
+        series).
   \item For a sum of independent variables, multiply the generating
-        functions; for a random number $N$ of terms, compose:
-        $G_S=G_N\circ G_X$.
+        functions; for a sum $S$ of a random number $N$ of independent terms
+        with the law of $X$, with $N$ independent of the terms, compose:
+        $G_S=G_N\circ G_X$ (\exr{expectation:exr:random-sum}).
   \item Read the moments from the derivatives at $1$, and identify the law
         by comparing with a known generating function.
 \end{steps}
@@ -152,33 +176,39 @@ with parameter $\lambda+\mu$.
 \esssection{Characteristic functions}
 
 \begin{essdef}[3]{Characteristic function}{expectation:def:cf}
-The characteristic function of $X$ is $\varphi_X(t)=\E[e^{itX}]=\E[\cos
+The characteristic function of a random variable $X$ on a probability space
+$(\Omega,\mathcal F,\Prob)$ is $\varphi_X(t)=\E[e^{itX}]=\E[\cos
 tX]+i\,\E[\sin tX]$, for $t\in\R$. It depends only on the law of $X$.
 \end{essdef}
 
 \begin{essthm}[3]{Properties of characteristic functions}{expectation:prop:cf}
+Let $X,Y$ be random variables on a probability space, with characteristic
+functions $\varphi_X(t)=\E[e^{itX}]$ and $\varphi_Y$.
 \begin{tight}
   \item $\varphi_X(0)=1$, $|\varphi_X(t)|\le1$,
         $\varphi_X(-t)=\overline{\varphi_X(t)}$, and $\varphi_X$ is
         uniformly continuous.
   \item $\varphi_{aX+b}(t)=e^{itb}\varphi_X(at)$ for real $a,b$.
   \item If $X$ and $Y$ are independent, $\varphi_{X+Y}=\varphi_X\varphi_Y$.
-  \item If $\E|X|^k<\infty$, then $\varphi_X$ is $k$ times continuously
-        differentiable, $\varphi_X^{(j)}(t)=\E[(iX)^je^{itX}]$ for $j\le
-        k$, and in particular $\varphi_X^{(j)}(0)=i^j\E[X^j]$.
+  \item If $\E|X|^k<\infty$ for an integer $k\ge1$, then $\varphi_X$ is $k$
+        times continuously differentiable,
+        $\varphi_X^{(j)}(t)=\E[(iX)^je^{itX}]$ for $j\le k$, and in particular
+        $\varphi_X^{(j)}(0)=i^j\E[X^j]$.
 \end{tight}
 \end{essthm}
 
 \begin{essthm}[3]{Standard characteristic functions}{expectation:prop:gaussian-cf}
-If $Z$ is standard normal, $\varphi_Z(t)=e^{-t^2/2}$, so $\mathcal
-N(\mu,\sigma^2)$ has characteristic function $e^{i\mu t-\sigma^2t^2/2}$.
-A fair sign $\pm1$ gives $\cos t$; the uniform law on $[-1,1]$ gives
-$\frac{\sin t}t$; the exponential law with rate $1$ gives
-$\frac1{1-it}$ (\bk{expectation:ex:cf}).
+If $Z$ is a standard normal random variable, its characteristic function is
+$\varphi_Z(t)=\E[e^{itZ}]=e^{-t^2/2}$, so $\mathcal N(\mu,\sigma^2)$ has
+characteristic function $e^{i\mu t-\sigma^2t^2/2}$. A fair sign $\pm1$ gives
+$\cos t$; the uniform law on $[-1,1]$ gives $\frac{\sin t}t$; the exponential
+law with rate $1$ gives $\frac1{1-it}$ (\bk{expectation:ex:cf}).
 \end{essthm}
 
 \begin{essthm}[3]{Uniqueness}{expectation:thm:uniqueness}
-If $\varphi_X=\varphi_Y$, then $X$ and $Y$ have the same law.
+Let $X,Y$ be random variables, with characteristic functions
+$\varphi_X(t)=\E[e^{itX}]$ and $\varphi_Y$. If $\varphi_X=\varphi_Y$, then $X$
+and $Y$ have the same law.
 \inwords{add an independent $\sigma Z$, with $Z$ standard normal: the
 density of $X+\sigma Z$ is an explicit integral of $\varphi_X$, so the
 law of $X+\sigma Z$ is determined by $\varphi_X$; let $\sigma\to0$.}
@@ -187,11 +217,12 @@ law of $X+\sigma Z$ is determined by $\varphi_X$; let $\sigma\to0$.}
 \begin{essex}[3]{Sums of independent normal or Poisson variables}
   {expectation:ex:normal-sum}
 If $X\sim\mathcal N(\mu_1,\sigma_1^2)$ and $Y\sim\mathcal
-N(\mu_2,\sigma_2^2)$ are independent, then $\varphi_{X+Y}(t)=
-e^{i(\mu_1+\mu_2)t-(\sigma_1^2+\sigma_2^2)t^2/2}$, so $X+Y\sim\mathcal
-N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$ by uniqueness. In the same way, the
-sum of independent Poisson variables with parameters $\lambda$ and $\mu$
-is Poisson with parameter $\lambda+\mu$, since
+N(\mu_2,\sigma_2^2)$ are independent, then the characteristic function of the
+sum is $\varphi_{X+Y}(t)= e^{i(\mu_1+\mu_2)t-(\sigma_1^2+\sigma_2^2)t^2/2}$,
+so $X+Y\sim\mathcal N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$ by uniqueness
+(\bk{expectation:thm:uniqueness}). In the same way, the sum of independent
+Poisson variables with parameters $\lambda$ and $\mu$ is Poisson with
+parameter $\lambda+\mu$, since a Poisson variable with parameter $\lambda$ has
 $\varphi(t)=e^{\lambda(e^{it}-1)}$ (\exr{expectation:exr:poisson}).
 \end{essex}
 
@@ -200,31 +231,38 @@ $\varphi(t)=e^{\lambda(e^{it}-1)}$ (\exr{expectation:exr:poisson}).
   \item Uncorrelated does not mean independent: if $X$ is uniform on
         $\{-1,0,1\}$ and $Y=X^2$, then $\operatorname{Cov}(X,Y)=0$, but
         $Y$ is a function of $X$ (\exr{expectation:exr:uncorrelated}).
-  \item The additivity of variances only needs $\operatorname{Cov}(X,Y)
-        =0$; but $\E[XY]=\E X\,\E Y$ does not imply independence.
-  \item The density formula needs a bijection; for $Z^2$, the two
-        branches $\pm\sqrt y$ must be added.
+  \item For $X,Y\in L^2$, the additivity of variances only needs
+        $\operatorname{Cov}(X,Y)=0$; but $\E[XY]=\E X\,\E Y$ does not imply
+        independence.
+  \item The density formula of \bk{expectation:thm:transformation} needs a
+        bijection; for $Z^2$ with $Z$ standard normal, the two branches
+        $\pm\sqrt y$ must be added.
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{expectation:exr:exponentials}: for independent exponentials
-        with rates $\lambda,\mu$, $\min(X,Y)$ is exponential with rate
-        $\lambda+\mu$ and $\Prob(X<Y)=\frac\lambda{\lambda+\mu}$
+  \item \exr{expectation:exr:exponentials}: for independent exponential
+        variables $X,Y$ with rates $\lambda,\mu$, $\min(X,Y)$ is exponential
+        with rate $\lambda+\mu$ and $\Prob(X<Y)=\frac\lambda{\lambda+\mu}$
         (\stars{3}).
-  \item \exr{expectation:exr:poisson}: the Poisson characteristic
-        function, its mean and variance $\lambda$, and sums (\stars{3}).
-  \item \exr{expectation:exr:geometric}: the geometric law has
-        $G(s)=\frac{ps}{1-(1-p)s}$, mean $\frac1p$, variance
-        $\frac{1-p}{p^2}$ (\stars{3}).
-  \item \exr{expectation:exr:random-sum}: for a random sum,
-        $G_S=G_N\circ G_X$ and $\E S=\E N\,\E X$ (\stars{2}).
-  \item \exr{expectation:exr:jensen}: from Jensen, $\|X\|_p\le\|X\|_q$ for
-        $p\le q$, $\E\log X\le\log\E X$, and the AM--GM inequality
-        (\stars{2}).
-  \item \exr{expectation:exr:inversion}: if $\int|\varphi_X|<\infty$,
-        then $X$ has the density $\frac1{2\pi}\int e^{-itz}\varphi_X(t)\,
-        dt$.
+  \item \exr{expectation:exr:poisson}: a Poisson variable with parameter
+        $\lambda>0$ has characteristic function $\exp(\lambda(e^{it}-1))$,
+        mean and variance $\lambda$; sums of independent Poisson variables are
+        Poisson (\stars{3}).
+  \item \exr{expectation:exr:geometric}: the geometric law
+        $\Prob(X=k)=(1-p)^{k-1}p$, $k\ge1$, $0<p\le1$, has
+        $G(s)=\frac{ps}{1-(1-p)s}$, mean $\frac1p$, variance $\frac{1-p}{p^2}$
+        (\stars{3}).
+  \item \exr{expectation:exr:random-sum}: for a random sum $S=X_1+\dots+X_N$,
+        with $N,X_1,X_2,\dots$ independent with values in $\N_0$ and the $X_k$
+        of the same law, $G_S=G_N\circ G_{X_1}$, and $\E S=\E N\,\E X_1$ if
+        $N$ and $X_1$ are integrable (\stars{2}).
+  \item \exr{expectation:exr:jensen}: from Jensen, on a probability space,
+        $\|X\|_p\le\|X\|_q$ for $1\le p\le q<\infty$, $\E\log X\le\log\E X$
+        for integrable $X>0$, and the AM--GM inequality (\stars{2}).
+  \item \exr{expectation:exr:inversion}: if the characteristic function of $X$
+        satisfies $\int|\varphi_X(t)|\,dt<\infty$, then $X$ has the bounded
+        continuous density $\frac1{2\pi}\int e^{-itz}\varphi_X(t)\, dt$.
 \end{tight}
 \end{essexercises}

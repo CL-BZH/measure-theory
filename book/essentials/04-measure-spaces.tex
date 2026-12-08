@@ -18,11 +18,12 @@ $\mu(X)=1$ (\bk{measure-spaces:def:probability}).
 \end{essdef}
 
 \begin{essex}[2]{Standard measures}{measure-spaces:ex:measures}
-Counting measure $\#(E)$ (the number of points of $E$, possibly
-$\infty$); the Dirac mass $\delta_a(E)=1$ if $a\in E$ and $0$ otherwise;
-Lebesgue measure on $\mathcal L(\R^d)$ or $\mathcal B(\R^d)$; weighted sums
-$\sum_nc_n\delta_{a_n}$ with $c_n\ge0$; the restriction
-$\mu_A(E)=\mu(E\cap A)$ of a measure to a set $A\in\mathcal A$.
+On all subsets of a set $X$: counting measure $\#(E)$ (the number of points of
+$E$, possibly $\infty$); the Dirac mass $\delta_a(E)=1$ if $a\in E$ and $0$
+otherwise, for $a\in X$; weighted sums $\sum_nc_n\delta_{a_n}$ with $a_n\in X$
+and $c_n\ge0$. Also Lebesgue measure on $\mathcal L(\R^d)$ or $\mathcal
+B(\R^d)$, and the restriction $\mu_A(E)=\mu(E\cap A)$ of a measure $\mu$ on a
+$\sigma$-algebra $\mathcal A$ to a set $A\in\mathcal A$.
 \end{essex}
 
 \begin{essthm}[3]{Rules in a measure space}{measure-spaces:prop:rules}
@@ -40,12 +41,13 @@ Let $(X,\mathcal A,\mu)$ be a measure space and $E,F,E_n\in\mathcal A$.
 \end{essthm}
 
 \begin{essdef}[3]{Null sets, almost everywhere, completeness}{measure-spaces:def:complete}
-A set $N\in\mathcal A$ with $\mu(N)=0$ is null. A property of points holds
-almost everywhere (a.e.) if the set where it fails is contained in a null
-set. The measure space is complete if every subset of a null set belongs
-to $\mathcal A$. Every measure space has a completion, obtained by adding
-all subsets of null sets (\bk{measure-spaces:thm:completion}), and
-$(\R^d,\mathcal L,m)$ is the completion of $(\R^d,\mathcal B,m)$
+Let $(X,\mathcal A,\mu)$ be a measure space. A set $N\in\mathcal A$ with
+$\mu(N)=0$ is null. A property of points holds almost everywhere (a.e.) if the
+set where it fails is contained in a null set. The measure space is complete
+if every subset of a null set belongs to $\mathcal A$. Every measure space has
+a completion, obtained by adding all subsets of null sets
+(\bk{measure-spaces:thm:completion}), and $(\R^d,\mathcal L,m)$ is the
+completion of $(\R^d,\mathcal B,m)$
 (\bk{measure-spaces:cor:lebesgue-completion}).
 \end{essdef}
 
@@ -53,22 +55,22 @@ $(\R^d,\mathcal L,m)$ is the completion of $(\R^d,\mathcal B,m)$
 
 \begin{essdef}[2]{Outer measure, Carathéodory measurability}
   {measure-spaces:def:outer}
-An outer measure on $X$ is a function $\mu^*$ on all subsets of $X$, with
-values in $[0,\infty]$, such that $\mu^*(\varnothing)=0$, $\mu^*$ is
+An outer measure on a set $X$ is a function $\mu^*$ on all subsets of $X$,
+with values in $[0,\infty]$, such that $\mu^*(\varnothing)=0$, $\mu^*$ is
 monotone, and $\mu^*$ is countably subadditive. A set $E\subset X$ is
-$\mu^*$-measurable if $\mu^*(A)=\mu^*(A\cap E)+\mu^*(A\setminus E)$ for
-every test set $A\subset X$.
+$\mu^*$-measurable if $\mu^*(A)=\mu^*(A\cap E)+\mu^*(A\setminus E)$ for every
+test set $A\subset X$.
 \end{essdef}
 
 \begin{essthm}[2]{Carathéodory's theorem}{measure-spaces:thm:caratheodory}
-For an outer measure $\mu^*$, the $\mu^*$-measurable sets form a
-$\sigma$-algebra, and the restriction of $\mu^*$ to it is a complete
-measure.
+For an outer measure $\mu^*$ on a set $X$, the $\mu^*$-measurable sets
+(\bk{measure-spaces:def:outer}) form a $\sigma$-algebra, and the restriction
+of $\mu^*$ to it is a complete measure.
 \end{essthm}
 
 \begin{essdef}[2]{Algebra, premeasure}{measure-spaces:def:algebra}
-An algebra on $X$ is a collection $\mathcal A_0$ containing
-$\varnothing$ and closed under complements and finite unions. A
+An algebra on a set $X$ is a collection $\mathcal A_0$ of subsets of $X$
+containing $\varnothing$ and closed under complements and finite unions. A
 premeasure on $\mathcal A_0$ is a function $\mu_0\colon\mathcal
 A_0\to[0,\infty]$ with $\mu_0(\varnothing)=0$ that is countably additive
 whenever it makes sense: if $A_1,A_2,\dots\in\mathcal A_0$ are pairwise
@@ -77,12 +79,13 @@ $\mu_0\bigl(\bigcup_nA_n\bigr)=\sum_n\mu_0(A_n)$.
 \end{essdef}
 
 \begin{essthm}[3]{Carathéodory's extension theorem}{measure-spaces:thm:extension}
-Let $\mu_0$ be a premeasure on an algebra $\mathcal A_0$, and for
-$E\subset X$ let $\mu^*(E)=\inf\bigl\{\sum_k\mu_0(A_k):A_k\in\mathcal
-A_0,\ E\subset\bigcup_kA_k\bigr\}$. Then $\mu^*$ is an outer measure, the
-sets of $\mathcal A_0$ are $\mu^*$-measurable, and $\mu^*=\mu_0$ on
-$\mathcal A_0$. So the restriction of $\mu^*$ to $\sigma(\mathcal A_0)$ is
-a measure that extends $\mu_0$.
+Let $\mu_0$ be a premeasure on an algebra $\mathcal A_0$ of subsets of a set
+$X$, and for $E\subset X$ let
+$\mu^*(E)=\inf\bigl\{\sum_k\mu_0(A_k):A_k\in\mathcal A_0,\
+E\subset\bigcup_kA_k\bigr\}$. Then $\mu^*$ is an outer measure, the sets of
+$\mathcal A_0$ are $\mu^*$-measurable, and $\mu^*=\mu_0$ on $\mathcal A_0$. So
+the restriction of $\mu^*$ to $\sigma(\mathcal A_0)$ is a measure that extends
+$\mu_0$.
 \end{essthm}
 
 \begin{essmethod}[3]{construct a measure}
@@ -101,20 +104,20 @@ a measure that extends $\mu_0$.
 \esssection{Uniqueness}
 
 \begin{essdef}[2]{$\pi$-system, $\lambda$-system}{measure-spaces:def:pi-lambda}
-A non-empty collection $\mathcal P$ of subsets of $X$ is a $\pi$-system if
-it is closed under intersections of two sets. A collection $\mathcal D$
-is a $\lambda$-system (Dynkin system) if $X\in\mathcal D$; $B\setminus
-A\in\mathcal D$ whenever $A\subset B$ are in $\mathcal D$; and the union
-of every increasing sequence of sets of $\mathcal D$ is in $\mathcal D$.
+A non-empty collection $\mathcal P$ of subsets of a set $X$ is a $\pi$-system
+if it is closed under intersections of two sets. A collection $\mathcal D$ of
+subsets of $X$ is a $\lambda$-system (Dynkin system) if $X\in\mathcal D$;
+$B\setminus A\in\mathcal D$ whenever $A\subset B$ are in $\mathcal D$; and the
+union of every increasing sequence of sets of $\mathcal D$ is in $\mathcal D$.
 \end{essdef}
 
 \begin{essthm}[3]{Dynkin's $\pi$-$\lambda$ theorem}{measure-spaces:thm:pi-lambda}
-If a $\lambda$-system $\mathcal D$ contains a $\pi$-system $\mathcal P$,
-then it contains $\sigma(\mathcal P)$.
+If a $\lambda$-system $\mathcal D$ on a set $X$ contains a $\pi$-system
+$\mathcal P$ on $X$, then it contains $\sigma(\mathcal P)$.
 \end{essthm}
 
 \begin{essthm}[3]{Uniqueness of measures}{measure-spaces:thm:uniqueness}
-Let $\mathcal P$ be a $\pi$-system on $X$, and $\mu,\nu$ measures on
+Let $\mathcal P$ be a $\pi$-system on a set $X$, and $\mu,\nu$ measures on
 $\sigma(\mathcal P)$ that agree on $\mathcal P$. Suppose there are sets
 $X_1\subset X_2\subset\cdots$ in $\mathcal P$ with $\bigcup_nX_n=X$ and
 $\mu(X_n)<\infty$. Then $\mu=\nu$ on $\sigma(\mathcal P)$.
@@ -124,12 +127,13 @@ finite measure.}
 \end{essthm}
 
 \begin{essproof}[2]{uniqueness}{measure-spaces:thm:uniqueness}
-Suppose first $\mu(X)=\nu(X)<\infty$. The sets $E\in\sigma(\mathcal P)$
-with $\mu(E)=\nu(E)$ form a $\lambda$-system: it contains $X$, it is closed
-under proper differences (subtract finite numbers) and under increasing
-unions (continuity from below). It contains $\mathcal P$, so by Dynkin it
-contains $\sigma(\mathcal P)$. In general, apply this to the restrictions
-of $\mu$ and $\nu$ to each $X_n$, and let $n\to\infty$.
+In the setting of \bk{measure-spaces:thm:uniqueness}, suppose first
+$\mu(X)=\nu(X)<\infty$. The sets $E\in\sigma(\mathcal P)$ with $\mu(E)=\nu(E)$
+form a $\lambda$-system: it contains $X$, it is closed under proper
+differences (subtract finite numbers) and under increasing unions (continuity
+from below). It contains $\mathcal P$, so by Dynkin it contains
+$\sigma(\mathcal P)$. In general, apply this to the restrictions of $\mu$ and
+$\nu$ to each $X_n$, and let $n\to\infty$.
 \end{essproof}
 
 \begin{essthm}[2]{Lebesgue measure is determined by lengths}
@@ -149,10 +153,11 @@ $a\le b$.
 \end{essthm}
 
 \begin{essthm}[2]{Atoms and jumps}{measure-spaces:prop:atoms}
-With $F$ and $\mu_F$ as above and $F(x^-)=\lim_{t\uparrow x}F(t)$:
-$\mu_F(\{x\})=F(x)-F(x^-)$, so $\mu_F$ gives positive mass to a point
-exactly when $F$ jumps there. Also $\mu_F([a,b])=F(b)-F(a^-)$ and
-$\mu_F((a,b))=F(b^-)-F(a)$.
+Let $F\colon\R\to\R$ be increasing and right-continuous, $\mu_F$ the measure
+of \bk{measure-spaces:thm:stieltjes}, and $F(x^-)=\lim_{t\uparrow x}F(t)$.
+Then $\mu_F(\{x\})=F(x)-F(x^-)$ for every $x\in\R$, so $\mu_F$ gives positive
+mass to a point exactly when $F$ jumps there. Also $\mu_F([a,b])=F(b)-F(a^-)$
+and $\mu_F((a,b))=F(b^-)-F(a)$.
 \end{essthm}
 
 \begin{essthm}[3]{Probability measures on $\R$ and distribution functions}
@@ -169,9 +174,9 @@ $F(x)\to0$ as $x\to-\infty$ and $F(x)\to1$ as $x\to+\infty$.
 A distribution function can jump (atoms) and also increase continuously.
 For $F=0$ on $(-\infty,0)$, $F(x)=0.3+0.5x$ on $[0,1)$ and $F=1$ on
 $[1,\infty)$, the measure $\mu_F$ has an atom $0.3$ at $0$, an atom $0.2$
-at $1$, and spreads mass $0.5$ uniformly over $(0,1)$. The Cantor function is the distribution function of a
-probability measure that has no atoms but lives on the null Cantor set
-(\bk{measure-spaces:ex:cantor-measure}).
+at $1$, and spreads mass $0.5$ uniformly over $(0,1)$. The Cantor function is
+the distribution function of a probability measure that has no atoms but lives
+on the null Cantor set (\bk{measure-spaces:ex:cantor-measure}).
 \end{essex}
 
 \begin{esspitfall}
@@ -194,13 +199,14 @@ probability measure that has no atoms but lives on the null Cantor set
   \item \exr{measure-spaces:exr:translation}: a translation-invariant
         measure on $\mathcal B(\R)$ that is finite on bounded sets is
         $c\,m$ with $c=\mu((0,1])$ (\stars{2}).
-  \item \exr{measure-spaces:exr:atoms}: an increasing function has at
-        most countably many jumps, so $\mu_F$ has at most countably many
-        atoms.
+  \item \exr{measure-spaces:exr:atoms}: an increasing right-continuous
+        function $F$ has at most countably many jumps, so $\mu_F$ has at most
+        countably many atoms.
   \item \exr{measure-spaces:exr:finite}: a finite $\sigma$-algebra
         consists of the unions of the blocks of a finite partition.
-  \item \exr{measure-spaces:exr:cantor}: the Cantor distribution gives
-        mass $2^{-n}$ to each of the $2^n$ intervals of $C_n$, and lives
-        on a set disjoint from where $m$ lives.
+  \item \exr{measure-spaces:exr:cantor}: the Cantor distribution
+        (\bk{measure-spaces:ex:cantor-measure}) gives mass $2^{-n}$ to each of
+        the $2^n$ intervals of the $n$-th stage $C_n$ of the Cantor set, and
+        lives on a set disjoint from where $m$ lives.
 \end{tight}
 \end{essexercises}
