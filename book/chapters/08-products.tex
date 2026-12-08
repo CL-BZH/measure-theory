@@ -334,14 +334,14 @@ counts, and $\sum|a_{m,n}|=\infty$.}
 
 \begin{example}[$\sigma$-finiteness cannot be dropped]
 \label{products:ex:no-sigma}
-Let $X=Y=[0,1]$, $\mu=m$ on $\mathcal B([0,1])$ and $\nu=\#$, counting
-measure on $\mathcal B([0,1])$, which is not $\sigma$-finite. Let
-$\Delta=\{(x,x):x\in[0,1]\}$. With $I_{n,j}=[\frac{j-1}{2^n},\frac
-j{2^n}]$, $\Delta=\bigcap_n\bigcup_{j=1}^{2^n}I_{n,j}\times I_{n,j}$ (if
-$x=y$, the point $(x,y)$ lies in $I_{n,j}\times I_{n,j}$ for any
-$I_{n,j}\ni x$; if $|x-y|>2^{-n}$, no $I_{n,j}$ contains both $x$ and $y$), a countable intersection of finite unions of measurable
-rectangles, so $\Delta\in\mathcal B\otimes\mathcal B$. Its sections are single
-points, so
+Let $X=Y=[0,1]$, $\mu=m$ on $\mathcal B([0,1])$ and $\nu=\#$, counting measure
+on $\mathcal B([0,1])$, which is not $\sigma$-finite. Let
+$\Delta=\{(x,x):x\in[0,1]\}$. With $I_{n,j}=[\frac{j-1}{2^n},\frac j{2^n}]$,
+$\Delta=\bigcap_n\bigcup_{j=1}^{2^n}I_{n,j}\times I_{n,j}$ (if $x=y$, the point
+$(x,y)$ lies in $I_{n,j}\times I_{n,j}$ for any $I_{n,j}\ni x$; if
+$|x-y|>2^{-n}$, no $I_{n,j}$ contains both $x$ and $y$), a countable
+intersection of finite unions of measurable rectangles, so
+$\Delta\in\mathcal B\otimes\mathcal B$. Its sections are single points, so
 \[
   \int_X\#(\Delta_x)\,dm(x)=\int_{[0,1]}1\,dm=1,\qquad
   \int_Ym(\Delta^y)\,d\#(y)=\int0\,d\#=0 .
@@ -373,13 +373,13 @@ $[-n,n]^{d+e}$ have finite measure and exhaust $\R^{d+e}$. By
 The second statement is \cref{measure-spaces:cor:lebesgue-completion}.
 \end{proof}
 
-The product $\sigma$-algebra $\mathcal L(\R)\otimes\mathcal L(\R)$ does
-not contain all of $\mathcal L(\R^2)$: a non-measurable subset $V$ of $\R$
-(\cref{measurable-sets:thm:vitali}) times a single point is a subset of a
-line, hence null and Lebesgue measurable in $\R^2$ (Lebesgue measure is
-complete), but it is not in the product $\sigma$-algebra, since its
-section $V$ is not measurable (\cref{products:lem:sections}). Fubini--Tonelli still holds for Lebesgue
-measurable functions, with ``every'' weakened to ``almost every'':
+The product $\sigma$-algebra $\mathcal L(\R)\otimes\mathcal L(\R)$ does not
+contain all of $\mathcal L(\R^2)$: a non-measurable subset $V$ of $\R$
+(\cref{measurable-sets:thm:vitali}) times a single point is a subset of a line,
+hence null and Lebesgue measurable in $\R^2$ (Lebesgue measure is complete), but
+it is not in the product $\sigma$-algebra, since its section $V$ is not
+measurable (\cref{products:lem:sections}). Fubini--Tonelli still holds for
+Lebesgue measurable functions, with ``every'' weakened to ``almost every'':
 
 \begin{lemma}[Borel versions]
 \label{products:lem:borel-version}
@@ -648,14 +648,14 @@ Step~4 to $S$ and the Borel set $T([0,1)^n)$ gives
 $c(ST)=m(S(T([0,1)^n)))=c(S)\,c(T)$.
 
 \emph{Step 6: elementary matrices.} Consider the three kinds of elementary
-matrices (\emph{Linear Algebra}, Definition~3.37), whose determinants
-are $-1$, $\lambda$ and $1$ (\emph{Linear Algebra}, Corollary~5.14(4),
-applied to $I_n$). Exchanging two coordinates maps $[0,1)^n$ onto itself,
-so $c=1=|\det|$. Multiplying
-coordinate $i$ by $\lambda\ne0$ maps $[0,1)^n$ onto a box whose $i$-th
-side has length $|\lambda|$ and whose other sides have length $1$, so
-$c=|\lambda|=|\det|$ (\cref{outer-measure:thm:elementary}). Adding
-$\lambda$ times coordinate $j$ to coordinate $i\ne j$ maps $[0,1)^n$ onto
+matrices (\emph{Linear and Multilinear Algebra}, Definition~3.37), whose
+determinants are $-1$, $\lambda$ and $1$ (\emph{Linear and Multilinear Algebra},
+Corollary~5.14(4), applied to $I_n$). Exchanging two coordinates maps $[0,1)^n$
+onto itself, so $c=1=|\det|$. Multiplying coordinate $i$ by $\lambda\ne0$ maps
+$[0,1)^n$ onto a box whose $i$-th side has length $|\lambda|$ and whose other
+sides have length $1$, so $c=|\lambda|=|\det|$
+(\cref{outer-measure:thm:elementary}). Adding $\lambda$ times coordinate $j$ to
+coordinate $i\ne j$ maps $[0,1)^n$ onto
 \[
   A=\{y:\ y_k\in[0,1)\text{ for }k\ne i,\ \ \lambda y_j\le y_i<\lambda
   y_j+1\},
@@ -668,10 +668,10 @@ section in $y_i$, which is the interval $[\lambda y_j,\lambda y_j+1)$ of
 length $1$. So $c=1=|\det|$.
 
 \emph{Step 7: all invertible maps.} $T$ is a product $E_1\cdots E_r$ of
-elementary matrices (\emph{Linear Algebra}, Corollary~3.42), and the
-determinant is multiplicative (\emph{Linear Algebra}, Corollary~5.14). By
-Steps~5 and~6, $c(T)=\prod_kc(E_k)=\prod_k|\det E_k|=|\det T|$. This proves
-(i).
+elementary matrices (\emph{Linear and Multilinear Algebra}, Corollary~3.42), and
+the determinant is multiplicative (\emph{Linear and Multilinear Algebra},
+Corollary~5.14(1)). By Steps~5 and~6,
+$c(T)=\prod_kc(E_k)=\prod_k|\det E_k|=|\det T|$. This proves (i).
 
 \emph{Step 8: integrals.} Let $T$ be invertible. For Lebesgue measurable
 $A$, $\ind_A\circ T=\ind_{T^{-1}(A)}$, which is Lebesgue measurable by
