@@ -38,7 +38,8 @@ $\sup_{A\in\mathcal A}|\nu(A)|<\infty$ (\bk{signed-rn:lem:basic}).
 For every signed measure $\nu$ on a measurable space $(X,\mathcal A)$ there is
 $P\in\mathcal A$ such that $P$ is positive and $N=X\setminus P$ is negative
 for $\nu$ (\bk{signed-rn:def:signed}). Two such decompositions differ by a
-$|\nu|$-null set (\exr{signed-rn:exr:hahn-unique}).
+$|\nu|$-null set, with $|\nu|$ the total variation of $\nu$
+(\bk{signed-rn:def:jordan}; \exr{signed-rn:exr:hahn-unique}).
 \inwords{$P$ is a set on which $\nu$ is as large as possible, built from
 sets $A_k$ with $\nu(A_k)\ge\sup\nu-2^{-k}$.}
 \end{essthm}
@@ -94,8 +95,9 @@ w\,d\mu<\infty$, which has the same null sets.
 \end{essproof}
 
 \begin{essthm}[3]{Radon--Nikodym theorem}{signed-rn:cor:rn}
-Let $\mu$ be a $\sigma$-finite measure on a measurable space $(X,\mathcal A)$,
-and $\nu\ll\mu$ absolute continuity (\bk{signed-rn:def:ac}).
+Let $\mu$ be a $\sigma$-finite measure on a measurable space
+$(X,\mathcal A)$; for a (signed) measure $\nu$ on $\mathcal A$, $\nu\ll\mu$
+means that $\nu(A)=0$ whenever $\mu(A)=0$ (\bk{signed-rn:def:ac}).
 \begin{tight}
   \item If $\nu$ is a signed measure on $\mathcal A$ with $\nu\ll\mu$, there
         is $h\in\mathcal L^1(\mu)$, unique up to $\mu$-null sets, with
@@ -162,7 +164,9 @@ unique (\exr{signed-rn:exr:three-parts}).
         has no density with respect to counting measure: it would vanish at
         every point (\bk{signed-rn:ex:counting}).
   \item $\nu\ll\mu$ is a statement about null sets, not about small
-        sets, unless $\nu$ is finite (see the $\eps$-$\delta$ form).
+        sets, unless $\nu$ is finite: on $(0,1]$, $\nu(A)=\int_A\frac{dx}x$
+        satisfies $\nu\ll m$, but $\nu((0,\delta))=\infty$ for every
+        $\delta>0$.
   \item Having no atoms does not mean having a density: the Cantor
         distribution is continuous but singular to $m$.
 \end{tight}

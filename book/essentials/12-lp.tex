@@ -29,8 +29,8 @@ counting measure on $\N$, $L^p$ is the sequence space $\ell^p$
 
 \begin{essthm}[3]{Young's inequality}{lp:lem:young}
 Let $1<p<\infty$ and $q$ the dual exponent of $p$, defined by
-$\frac1p+\frac1q=1$. For $a,b\ge0$, $ab\le\frac{a^p}p+\frac{b^q}q$ (concavity
-of the logarithm).
+$\frac1p+\frac1q=1$. For $a,b\ge0$, $ab\le\frac{a^p}p+\frac{b^q}q$ (convexity
+of the exponential).
 \end{essthm}
 
 \begin{essthm}[3]{Hölder's inequality}{lp:thm:holder}
@@ -60,8 +60,9 @@ Let $f,g\in L^p(\mu)$ on a measure space $(X,\mathcal A,\mu)$, with
 $1<p<\infty$ and dual exponent $q$ ($\frac1p+\frac1q=1$). Then
 $|f+g|^p\le|f|\,|f+g|^{p-1}+|g|\,|f+g|^{p-1}$. By Hölder, since $(p-1)q=p$,
 each term integrates to at most $\|f\|_p\|f+g\|_p^{p-1}$ (respectively
-$\|g\|_p\|f+g\|_p^{p-1}$). Divide by $\|f+g\|_p^{p-1}$ (finite, since
-$|f+g|^p\le2^{p-1}(|f|^p+|g|^p)$).
+$\|g\|_p\|f+g\|_p^{p-1}$). If $\|f+g\|_p=0$ there is nothing to prove;
+otherwise divide by $\|f+g\|_p^{p-1}$ (finite, since
+$|f+g|^p\le2^p(|f|^p+|g|^p)$).
 \end{essproof}
 
 \begin{essthm}[3]{Inclusions on a finite measure space}{lp:cor:inclusions}
@@ -76,8 +77,7 @@ $L^q(\mu)\subset L^p(\mu)$. On a probability space, $\|f\|_p\le\|f\|_q$.
 \begin{steps}
   \item Write the integrand as a product, with one factor for each norm
         you can control.
-  \item Choose the exponents $p,q\in[1,\infty]$ so that $\frac1p+\frac1q=1$
-        (or $\frac1r=\frac1p+\frac1q$ to bound $\|fg\|_r$).
+  \item Choose the exponents $p,q\in[1,\infty]$ so that $\frac1p+\frac1q=1$.
   \item Typical uses: inclusions (take one factor equal to $1$);
         interpolation $\|f\|_r\le\|f\|_p^\theta\|f\|_q^{1-\theta}$ for
         $1\le p<r<q<\infty$, $\theta\in(0,1)$ and $\frac1r=\frac\theta
@@ -114,7 +114,8 @@ Let $(X,\mathcal A,\mu)$ be a measure space and $1\le p<\infty$. The simple
 functions $\varphi$ with $\mu(\{\varphi\ne0\})<\infty$ are dense in
 $L^p(\mu)$, and the continuous functions with bounded support are dense in
 $L^p(\R^d)$ (for Lebesgue measure). Neither statement holds for $p=\infty$ in
-general (\exr{lp:exr:infinity}).
+general: in $L^\infty(\R)$ the constant $1$ is at distance at least $1$ from
+both families (\bk{lp:prop:dense}; see also \exr{lp:exr:infinity}).
 \end{essthm}
 
 \esssection{Hilbert space and duality}
@@ -173,12 +174,20 @@ L^q(\mu)$.
         the other way: $\ell^p\subset \ell^q$ for $p<q$
         (\exr{lp:exr:inclusions}).
   \item Elements of $L^p$ are classes of functions: the value at a single
-        point has no meaning.
-  \item The dual of $L^\infty$ is not $L^1$, and continuous functions are
-        not dense in $L^\infty(\R)$: $\|\ind_{[0,\infty)}-g\|_\infty\ge
+        point has no meaning. For instance $\|\ind_\Q\|_\infty=0$ on $\R$,
+        so $\ind_\Q=0$ in every $L^p(\R)$.
+  \item The dual of $L^\infty$ is not $L^1$: on $\ell^\infty$, a ``limit''
+        functional extending $x\mapsto\lim_nx_n$ (Hahn--Banach) vanishes
+        on the sequences with finitely many non-zero terms but not on
+        $(1,1,\dots)$, so it is not $x\mapsto\sum_nx_ng_n$ for any
+        $g\in\ell^1$ (\bk{lp:thm:duality}). And continuous functions
+        are not dense in $L^\infty(\R)$: $\|\ind_{[0,\infty)}-g\|_\infty\ge
         \frac12$ for every continuous $g$.
   \item $L^p$ convergence gives a.e.\ convergence only along a
-        subsequence (the typewriter of \bk{convergence:ex:bumps}).
+        subsequence: the typewriter, the indicators of the dyadic intervals
+        $[j2^{-k},(j+1)2^{-k}]$ of $[0,1]$ listed level by level, tends to
+        $0$ in every $L^p$, $p<\infty$, but converges at no point
+        (\bk{convergence:ex:bumps}).
 \end{tight}
 \end{esspitfall}
 
@@ -194,8 +203,8 @@ L^q(\mu)$.
         L^q\subset L^r$ (\stars{2}).
   \item \exr{lp:exr:limit}: on a finite measure space, for $f\in L^\infty$,
         $\|f\|_p\to\|f\|_\infty$ as $p\to\infty$ (\stars{2}).
-  \item \exr{lp:exr:powers}: for $1\le p<q\le\infty$, find $f\in
-        L^p(\R)\setminus L^q(\R)$ and $g\in L^q(\R)\setminus L^p(\R)$
-        (\stars{2}).
+  \item \exr{lp:exr:powers}: for $1\le p<q\le\infty$ there are $f\in
+        L^p(\R)\setminus L^q(\R)$ and $g\in L^q(\R)\setminus L^p(\R)$, so
+        there is no inclusion between $L^p(\R)$ and $L^q(\R)$ (\stars{2}).
 \end{tight}
 \end{essexercises}

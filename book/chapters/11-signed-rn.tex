@@ -382,7 +382,8 @@ $\int w\,d\mu\le1$, and $\mu'=w\mu$ is a finite measure with the same null
 sets as $\mu$ ($\int_Aw\,d\mu=0$ iff $\mu(A)=0$, as $w>0$). Step 1 gives
 $\nu=h'\mu'+\lambda$ with $\lambda\perp\mu'$, that is $\lambda\perp\mu$.
 By \cref{signed-rn:prop:chain}, $\int_Ah'\,d\mu'=\int_Ah'w\,d\mu$, so
-$h=h'w$ works.
+$h=h'w$ works; it is $\mu$-integrable, since $\int h\,d\mu=\int h'\,d\mu'
+<\infty$ (take $A=X$).
 
 \emph{Uniqueness.} Suppose $h\mu+\lambda=h'\mu+\lambda'$, with $S,S'$ the
 $\mu$-null sets carrying $\lambda,\lambda'$, and $Z=S\cup S'$. For
@@ -488,7 +489,8 @@ $[a,b]$ and $h=F'$ almost everywhere.
 \end{proof}
 
 So the distribution function of a probability measure $\mu$ on $\R$ is
-absolutely continuous exactly when $\mu$ has a density, and the density
+absolutely continuous on every bounded interval exactly when $\mu$ has a
+density, and the density
 is $F'$. The Cantor distribution (\cref{measure-spaces:ex:cantor-measure})
 has a continuous distribution function, the Cantor function, which is not
 absolutely continuous (\cref{differentiation:sec:ac}), so the Cantor distribution has no density; in
@@ -571,12 +573,15 @@ rather than divergences, as in Wasserstein GANs.
   \draw[->] (0,0) -- (0,0.68);
   \foreach \x in {-3,-2,-1,1,2,3,4} \node[below,font=\scriptsize] at (\x,0) {$\x$};
   \node[below left,font=\scriptsize] at (0,0) {$0$};
-  \node[font=\scriptsize,bookaccent,anchor=east] at (-1,0.3) {$q$: $Q=N(0,1)$};
-  \node[font=\scriptsize,bookpitfall,anchor=west] at (2,0.3) {$p$: $P=N(1,1)$};
+  \node[font=\scriptsize,bookaccent,anchor=east] at (-1,0.3) {$q$: $Q=\mathcal N(0,1)$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (2,0.3) {$p$: $P=\mathcal N(1,1)$};
   \node[font=\scriptsize,bookexample,anchor=west] at (3.2,0.62) {$\frac1{10}L$};
 \end{tikzpicture}
 \caption{The likelihood ratio $L=\frac{dP}{dQ}=\frac pq=e^{x-1/2}$ for
-$P=N(1,1)$ and $Q=N(0,1)$ (orange, scaled by $\frac1{10}$). Samples from
+the normal laws $P=\mathcal N(1,1)$ and $Q=\mathcal N(0,1)$, with
+densities $p(x)=\frac1{\sqrt{2\pi}}e^{-(x-1)^2/2}$ and
+$q(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}$ (orange, $L$ scaled by
+$\frac1{10}$). Samples from
 $Q$ to the right of $\frac12$ get weight $L>1$ in importance sampling,
 those to the left get weight $L<1$ (for instance $L(0)\approx0.607$,
 $L(2)\approx4.48$), and on average the weight is $\E_Q[L]=1$. Here

@@ -105,6 +105,11 @@ and $\|f\|_\infty=0$ means, by (i), $|f|\le0$ almost everywhere.
 
 (iv) The two functions agree outside the union of the null sets
 $\{f\ne f'\}$ and $\{g\ne g'\}$.
+
+(v) $fg=f'g'$ outside the same null set. Then $(fg)^\pm=(f'g')^\pm$
+almost everywhere, so $\int(fg)^\pm=\int(f'g')^\pm$ by
+\cref{integral:cor:mct}(iv); hence $\int fg$ is defined exactly when
+$\int f'g'$ is, and they are equal.
 \end{proof}
 
 By (iv), sums and scalar multiples of classes are well defined, so $L^p$
@@ -404,8 +409,8 @@ $\mu(\{|f_n-f|\ge\eps\})\le\eps^{-p}\|f_n-f\|_p^p$. Riesz's theorem
 \begin{keyidea}[The holes are filled]
 \Cref{why-measure:sec:failures} found Cauchy sequences of step functions,
 for the distance $d_1(f,g)=\int|f-g|$, with no Riemann integrable limit.
-In $L^1$ every such sequence has a limit, and every element of $L^1$ is a
-limit of step functions (\cref{riemann-lebesgue:thm:density}). So $L^1$ is
+In $L^1$ every such sequence has a limit, and every element of $L^1(\R)$ is
+a limit of step functions (\cref{riemann-lebesgue:thm:density}). So $L^1$ is
 \emph{the completion} of the step functions: nothing is missing, and
 nothing superfluous was added. The subsequence in the theorem cannot be
 avoided: the typewriter (\cref{convergence:ex:bumps}) converges to $0$ in
@@ -573,7 +578,7 @@ $|c_n-c_m|=\|c_n-c_m\|_2$ shows that $(c_n)$ is Cauchy in $\R$, so
 $c_n\to c$ and $f=c$. For $X\in L^2$, $X-c\perp V$ means
 $\E[X-c]=0$, so $PX=\E[X]$: the mean is the best constant approximation
 of $X$ in mean square, and the minimal squared distance is
-$\|X-\E X\|_2^2=\operatorname{Var}(X)$. Replacing the constants by the
+$\|X-\E X\|_2^2$, the variance of $X$ (\cref{ch:expectation}). Replacing the constants by the
 functions measurable with respect to a smaller $\sigma$-algebra gives the
 conditional expectation (\cref{ch:conditional-expectation}).
 \end{example}
@@ -692,10 +697,12 @@ $\varphi(f)=\int fg$.
 \begin{pitfall}[The dual of $L^\infty$ is not $L^1$]
 The theorem stops at $p<\infty$. Every $g\in L^1$ gives a functional on
 $L^\infty$, but there are others: on $\ell^\infty$, a ``limit'' functional
-extending $x\mapsto\lim_nx_n$ from convergent sequences (it exists by the
-Hahn--Banach theorem) vanishes on every sequence with finitely many
-non-zero terms, so it is not $x\mapsto\sum_nx_ng_n$ for any
-$g\in\ell^1$. In the proof, the step that fails is the countable
+$\varphi$ extending $x\mapsto\lim_nx_n$ from convergent sequences, with the
+same norm $1$ (it exists by the Hahn--Banach theorem: \emph{Functional
+Analysis}, Corollary~3.10), vanishes on every sequence with finitely many
+non-zero terms. If it were $x\mapsto\sum_nx_ng_n$ with $g\in\ell^1$, then
+$g_n=\varphi(e_n)=0$ for every $n$ ($e_n$ the $n$-th unit sequence), so
+$\varphi=0$, while $\varphi(1,1,\dots)=1$. In the proof, the step that fails is the countable
 additivity of $\nu$, which used $p<\infty$.
 \end{pitfall}
 
@@ -783,7 +790,8 @@ $g\colon\R\to\R$, so continuous functions are not dense in $L^\infty(\R)$.
 
 \begin{exercise}[Simple regression]
 \label{lp:exr:regression}
-Let $X,Y\in L^2$ on a probability space, with $\operatorname{Var}(X)>0$.
+Let $X,Y\in L^2$ on a probability space, with $\operatorname{Var}(X)=
+\E[(X-\E X)^2]>0$, and let $\operatorname{Cov}(X,Y)=\E[XY]-\E X\,\E Y$.
 Find $a,b\in\R$ minimizing $\E[(Y-a-bX)^2]$, by projecting $Y$ onto the
 span of $1$ and $X$, and show that $b=\operatorname{Cov}(X,Y)/
 \operatorname{Var}(X)$ and $a=\E Y-b\E X$.
