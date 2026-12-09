@@ -153,6 +153,7 @@ integrals, and absolute continuity is that of \bk{differentiation:def:ac}):
   \item $F(x)=F(a)+\int_a^xf$ for some $f\in\mathcal L^1([a,b])$ and
         every $x\in[a,b]$.
 \end{tight}
+In (c), $f=F'$ almost everywhere.
 \end{essthm}
 
 \begin{essproof}[2]{absolutely continuous implies an integral}
@@ -181,8 +182,11 @@ $G=G(a)=F(a)$.
 \begin{esspitfall}
 \begin{tight}
   \item A continuous increasing function $F$ on $[0,1]$ with $F'=0$ almost
-        everywhere need not be constant: the Cantor function, which is not
-        absolutely continuous (\exr{differentiation:exr:cantor-ac}).
+        everywhere need not be constant: the Cantor function (continuous,
+        increasing from $0$ to $1$, constant on each interval removed in
+        the construction of the Cantor set, which have total length $1$),
+        which is not absolutely continuous
+        (\exr{differentiation:exr:cantor-ac}).
   \item A function differentiable at every point need not have an
         integrable derivative: $G(x)=x^2\sin\frac1{x^2}$, $G(0)=0$, on
         $[0,1]$ (\exr{differentiation:exr:not-bv}).

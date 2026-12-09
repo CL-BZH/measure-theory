@@ -143,7 +143,7 @@ is the centre of a ball $B_x$ with $\int_{B_x}|f|>t\,m(B_x)$; finitely
 many of these balls cover $K$. By the covering lemma there are disjoint
 balls $B'_1,\dots,B'_k$ among them with
 \[
-  m(K)\le3^d\sum_jm(B'_j)<\frac{3^d}t\sum_j\int_{B'_j}|f|
+  m(K)\le3^d\sum_jm(B'_j)\le\frac{3^d}t\sum_j\int_{B'_j}|f|
   \le\frac{3^d}t\int|f| .
 \]
 If $U\ne\R^d$, $U$ is the increasing union of the sets
@@ -227,7 +227,10 @@ $B$ within any $\eta>0$; doing this for each box in $\varphi$ with
 $\eta$ small enough gives $g$ with $\int|\varphi-g|<\eps/3$, and then
 $\int|f-g|<\eps$. A box differs from the closed box
 $\bar B=\prod_{i=1}^{d}[\alpha_i,\beta_i]$ with the same end points by a
-subset of its boundary, which is null, so we may take $B=\bar B$. Let
+null set, as in the proof of \cref{measurable-sets:cor:borel}, so we may
+take $B=\bar B$. A box with some $\alpha_i=\beta_i$ is null, and its
+indicator vanishes almost everywhere: discard it. So $\alpha_i<\beta_i$
+for every $i$. Let
 $g_\delta(x)=\prod_ig_{\delta,i}(x_i)$, where $g_{\delta,i}$ is the
 trapezoid of \cref{riemann-lebesgue:thm:density} for $[\alpha_i,\beta_i]$.
 It is continuous, $0\le g_\delta\le1$, $g_\delta=1$ on $B$ and
@@ -475,7 +478,13 @@ equal: $F'(x)$ exists in $[0,\infty]$ for almost every $x$.
 \emph{Step 3: integrability.} Extend $F$ by $F(x)=F(b)$ for $x>b$, and let
 $g_n(x)=n\bigl(F(x+\frac1n)-F(x)\bigr)\ge0$. These are measurable
 (\cref{measurable-functions:lem:monotone}) and $g_n\to F'$ almost
-everywhere on $[a,b]$. By Fatou's lemma and translation invariance
+everywhere on $[a,b]$. Set $F'=\liminf_ng_n$ on $[a,b]$: a measurable
+function with values in $[0,\infty]$
+(\cref{measurable-functions:thm:limits}) that equals the derivative
+wherever $F$ is differentiable, hence almost everywhere by Step~2.
+(Changing a function on a null set changes no integral, so the choice of
+values on the null set is irrelevant; the same convention is used below
+for every derivative that exists only almost everywhere.) By Fatou's lemma and translation invariance
 (\cref{integral:lem:translation} and the remark after
 \cref{integral:def:integrable}, applied to $F\ind_{[a+1/n,b+1/n]}$),
 $\int_a^bF(x+\frac1n)\,dx=\int_{a+1/n}^{b+1/n}F$, so

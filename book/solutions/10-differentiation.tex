@@ -69,16 +69,22 @@ So $V_0^1(F)=\infty$.
 (ii) For $x>0$, $G'(x)=2x\sin\frac1{x^2}-\frac2x\cos\frac1{x^2}$, and at
 $0$, $\frac{G(h)-G(0)}h=h\sin\frac1{h^2}\to0$, so $G'(0)=0$: $G$ is
 differentiable at every point of $[0,1]$. The first term of $G'$ is
-bounded. For the second, substitute $u=\frac1{x^2}$ on $[a,1]$, a
-classical change of variable for continuous functions on a compact
-interval: $\frac2x\,dx$ becomes $-\frac{du}u$, so
+bounded by $2$ on $(0,1]$, so $|G'(x)|\ge\frac2x|\cos\frac1{x^2}|-2$. For
+the second term, on $[a,1]$ with $0<a<1$ the integrand is continuous, so
+its Lebesgue and Riemann integrals agree
+(Proposition~\ref*{book-integral:prop:riemann}), and the substitution
+$u=\frac1{x^2}$ (Remark~\ref*{book-why-measure:rem:calculus}(iii), with
+$\varphi(x)=x^{-2}$, $\varphi'(x)=-2x^{-3}$ and $f(u)=\frac{|\cos u|}u$)
+gives
 \[
   \int_a^1\frac2x\Bigl|\cos\frac1{x^2}\Bigr|\,dx
   =\int_1^{1/a^2}\frac{|\cos u|}u\,du .
 \]
 On $[k\pi,(k+1)\pi]$, $\int|\cos u|\,du=2$ and $\frac1u\ge\frac1{(k+1)\pi}$,
 so the right side tends to $\infty$ as $a\to0$ (harmonic series). By
-monotone convergence $\int_{(0,1]}|G'|=\infty$. If $G$ were absolutely
+monotone convergence $\int_{(0,1]}\frac2x|\cos\frac1{x^2}|\,dx=\infty$,
+and as $\int_{(0,1]}|G'|\ge\int_{(0,1]}\frac2x|\cos\frac1{x^2}|\,dx-2$,
+$\int_{(0,1]}|G'|=\infty$. If $G$ were absolutely
 continuous, or even of bounded variation, $G'$ would be integrable
 (Theorem~\ref*{book-differentiation:thm:jordan}). So $G$ is neither:
 differentiability at every point does not make the fundamental theorem
@@ -139,4 +145,5 @@ theorem (Theorem~\ref*{book-differentiation:thm:ftc1}) on $[-n,n]$,
 $F'=p$ almost everywhere on $[-n,n]$, for every $n$, hence almost
 everywhere on $\R$. In that case $\int_\R F'=1$. The Cantor function
 (extended by $0$ and $1$) is the distribution function of a probability
-measure with $\int F'=0$: that measure has no density.
+measure (Theorem~\ref*{book-measure-spaces:thm:stieltjes}) with
+$\int F'=0$: that measure has no density.

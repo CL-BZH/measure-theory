@@ -14,8 +14,9 @@ horizontal infinity, to width infinity, to vertical infinity, and a
 hold, which need finite measure, and which hold along a subsequence. The
 last part answers the question left open in \cref{ch:integral}: when does
 convergence of the functions give convergence of the integrals? Domination
-is sufficient but not necessary; the exact condition, on a finite measure
-space, is uniform integrability (Vitali's theorem).
+is sufficient but not necessary. On a finite measure space, the exact
+condition for convergence in $L^1$, which gives convergence of the
+integrals, is uniform integrability (Vitali's theorem).
 
 You will learn:
 \begin{itemize}
@@ -266,7 +267,9 @@ $X\setminus N$ gives, for each $\eps$, a set $E\subset X\setminus N$ with
 $\mu((X\setminus N)\setminus E)<\eps$, hence $\mu(X\setminus E)<\eps$, on
 which the convergence is uniform. Then use (ii).
 
-(v) $\int|f_n-f|\,d\mu\le\mu(X)\sup|f_n-f|\to0$.
+(v) A bounded measurable function $g$ on a finite measure space is
+integrable, as $\int|g|\le\mu(X)\sup|g|$; so the $f_n$ and $f$ are
+integrable, and $\int|f_n-f|\,d\mu\le\mu(X)\sup|f_n-f|\to0$.
 
 \emph{No other implication.} \Cref{convergence:tab:bumps} gives
 counterexamples to all the others: (b) is uniform but not $L^1$, so none
@@ -509,14 +512,16 @@ measure on a finite measure space, and $|\int f_n-\int f|\le\int|f_n-f|$.
 On $\R$, the bumps $\ind_{[n,n+1]}$ are uniformly integrable in the sense
 of \cref{convergence:def:ui} (the integral over $\{|f_n|\ge M\}$ is $0$
 for $M>1$) and converge to $0$ everywhere, yet $\int f_n=1$. On spaces of
-infinite measure, Vitali's theorem needs an extra condition that stops mass
-escaping to horizontal or width infinity (\emph{tightness}: for every
-$\eps$ a set $F$ of finite measure with $\int_{X\setminus F}|f_n|\le\eps$
-for all $n$).
+infinite measure, an analogue of Vitali's theorem needs an extra condition
+that stops mass escaping to horizontal or width infinity, such as
+\emph{tightness} (for every $\eps$ a set $F$ of finite measure with
+$\int_{X\setminus F}|f_n|\le\eps$ for all $n$); we do not treat it.
 \end{pitfall}
 
-Uniform integrability is weaker than domination
-(\cref{convergence:exr:ui-not-dominated}), so Vitali's theorem extends the
+Domination implies uniform integrability (\cref{convergence:prop:ui}(iii)),
+but not conversely (\cref{convergence:exr:ui-not-dominated}); and a.e.\
+convergence implies convergence in measure on a finite measure space
+(\cref{convergence:thm:implications}(iv)). So Vitali's theorem extends the
 dominated convergence theorem on finite measure spaces. When the functions
 are non-negative and the limit of the integrals is already known, there
 is a simpler criterion, valid on every measure space:

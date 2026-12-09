@@ -449,6 +449,11 @@ since $f=g$ almost everywhere.
 \label{products:sec:applications}
 % =====================================================================
 
+From now on, for $-\infty\le a<b\le\infty$ and a measurable $g\ge0$ or
+integrable $g$ on $(a,b)$, $\int_a^bg(t)\,dt$ denotes the Lebesgue integral
+$\int_{(a,b)}g\,dm$; for continuous $g$ on a compact $[a,b]$ it is the
+Riemann integral (\cref{integral:prop:riemann}).
+
 \begin{theorem}[The integral is the area under the graph]
 \label{products:thm:area}
 Let $(X,\mathcal A,\mu)$ be $\sigma$-finite and $f\colon X\to[0,\infty]$
@@ -650,7 +655,7 @@ $c(ST)=m(S(T([0,1)^n)))=c(S)\,c(T)$.
 \emph{Step 6: elementary matrices.} Consider the three kinds of elementary
 matrices (\emph{Linear and Multilinear Algebra}, Definition~3.37), whose
 determinants are $-1$, $\lambda$ and $1$ (\emph{Linear and Multilinear Algebra},
-Corollary~5.14(4), applied to $I_n$). Exchanging two coordinates maps $[0,1)^n$
+Corollary~5.14(iv), applied to $I_n$). Exchanging two coordinates maps $[0,1)^n$
 onto itself, so $c=1=|\det|$. Multiplying coordinate $i$ by $\lambda\ne0$ maps
 $[0,1)^n$ onto a box whose $i$-th side has length $|\lambda|$ and whose other
 sides have length $1$, so $c=|\lambda|=|\det|$
@@ -670,7 +675,7 @@ length $1$. So $c=1=|\det|$.
 \emph{Step 7: all invertible maps.} $T$ is a product $E_1\cdots E_r$ of
 elementary matrices (\emph{Linear and Multilinear Algebra}, Corollary~3.42), and
 the determinant is multiplicative (\emph{Linear and Multilinear Algebra},
-Corollary~5.14(1)). By Steps~5 and~6,
+Corollary~5.14(i)). By Steps~5 and~6,
 $c(T)=\prod_kc(E_k)=\prod_k|\det E_k|=|\det T|$. This proves (i).
 
 \emph{Step 8: integrals.} Let $T$ be invertible. For Lebesgue measurable
@@ -768,10 +773,28 @@ $\int_{\R^2}f=2\pi\int_0^\infty h(r)\,r\,dr$.
 \begin{proof}
 \emph{Step 1: the map.} Let $U=(0,\infty)\times(0,2\pi)$, $V=\R^2$ minus
 the half-line $L=\{(x,0):x\ge0\}$, and $\varphi(r,\theta)=(r\cos\theta,
-r\sin\theta)$. Every point of $V$ has a unique polar angle in $(0,2\pi)$
-and a unique positive modulus, and $\varphi(U)\subset V$ since
-$\sin\theta=0$ only at $\theta=\pi$ in $(0,2\pi)$, where $\cos\theta<0$;
-so $\varphi\colon U\to V$ is a bijection. It is of class $C^1$, with
+r\sin\theta)$. Both $U$ and $V$ are open ($L$ is closed). We use from
+\emph{Real Analysis} (Theorems~10.13 and~10.14) that $\sin^2+\cos^2=1$,
+that $\frac\pi2$ is the smallest positive zero of the even function
+$\cos$, so $\cos>0$ on $(-\frac\pi2,\frac\pi2)$, and that
+$\sin(x+\frac\pi2)=\cos x$, $\cos(x+\frac\pi2)=-\sin x$. Hence $\sin x=
+\cos(x-\frac\pi2)>0$ on $(0,\pi)$; applying the shift twice,
+$\sin(x+\pi)=-\sin x$ and $\cos(x+\pi)=-\cos x$, so $\sin<0$ on
+$(\pi,2\pi)$; and $\cos'=-\sin<0$ on $(0,\pi)$, so $\cos$ decreases
+strictly from $1$ to $-1$ on $[0,\pi]$ and increases strictly from $-1$ to
+$1$ on $[\pi,2\pi]$. So $\sin\theta=0$ only at $\theta=\pi$ in
+$(0,2\pi)$, where $\cos\theta=-1$, and $\varphi(U)\subset V$.
+
+$\varphi$ is a bijection onto $V$. Let $(x,y)\in V$. Since
+$|\varphi(r,\theta)|=r$, the only possible $r$ is $\sqrt{x^2+y^2}>0$, and
+we need a unique $\theta\in(0,2\pi)$ with $(\cos\theta,\sin\theta)=(u,v)$,
+$u=\frac xr$, $v=\frac yr$, a point of the unit circle other than
+$(1,0)$. If $v>0$, then $|u|<1$; $\theta$ must lie in $(0,\pi)$, where
+there is exactly one $\theta$ with $\cos\theta=u$ (strict monotonicity
+and the intermediate value theorem), and then $\sin\theta=\sqrt{1-u^2}=
+v$. If $v<0$, the same holds in $(\pi,2\pi)$, with $\sin\theta=-\sqrt{1-
+u^2}$. If $v=0$, then $u=-1$, and $\theta=\pi$ is the only zero of $\sin$
+in $(0,2\pi)$. It is of class $C^1$, with
 \[
   \det D\varphi(r,\theta)=\det\begin{pmatrix}\cos\theta&-r\sin\theta\\
   \sin\theta&r\cos\theta\end{pmatrix}=r>0 ,
@@ -782,7 +805,8 @@ Learning}, Corollary~10.5).
 \emph{Step 2: the formula.} $L$ lies in the line $\{y=0\}$, so it is
 null (\cref{outer-measure:ex:hyperplane}), and $\int_{\R^2}f=\int_Vf$.
 \Cref{products:thm:change} gives $\int_Vf=\int_Uf(\varphi(r,\theta))\,r\,
-d(r,\theta)$, and \cref{products:cor:lebesgue} (Tonelli, or Fubini for
+d(r,\theta)$, the integrand being Lebesgue measurable on $U$ (as part of
+that theorem), and \cref{products:cor:lebesgue} (Tonelli, or Fubini for
 integrable $f$) writes this as the iterated integral. For a radial
 function, $f$ is the composition of the Borel function $h$ with the
 continuous function $z\mapsto|z|$, hence Borel measurable
