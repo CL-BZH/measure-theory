@@ -25,12 +25,13 @@ $\frac{(2k)!}{2^kk!}=\frac{(2k)(2k-1)\cdots1}{(2k)(2k-2)\cdots2}=
 \solution{expectation:exr:jensen}
 (i) If $\E|X|^q=\infty$ there is nothing to prove. Otherwise
 $Y=|X|^p$ is integrable, since $|X|^p\le1+|X|^q$. The function
-$\varphi(y)=\max(y,0)^{q/p}$ is convex on $\R$ because $q/p\ge1$. By
+$\varphi(y)=\max(y,0)^{q/p}$ is convex on $\R$ because $q/p\ge1$
+(Remark~\ref*{book-expectation:rem:convex}; for $q=p$ it is $\max(y,0)$). By
 Jensen, $(\E|X|^p)^{q/p}=\varphi(\E Y)\le\E\varphi(Y)=\E|X|^q$; taking
 $q$-th roots, $\|X\|_p\le\|X\|_q$.
 
 (ii) $-\log$ is convex on $(0,\infty)$ (its second derivative is
-$1/x^2>0$, and a function with increasing derivative is convex). Jensen
+$1/x^2>0$; Remark~\ref*{book-expectation:rem:convex}). Jensen
 gives $-\log\E[X]\le\E[-\log X]$, with $\E[\log X]$ defined in
 $[-\infty,\infty)$.
 
@@ -155,8 +156,9 @@ independent of $(X_1,\dots,X_n)$
 (Proposition~\ref*{book-probability-spaces:prop:grouping}),
 so $s^{S_n}$ and $\ind_{\{N=n\}}$ are independent and bounded, and
 $\E[s^{S_n}\ind_{\{N=n\}}]=\E[s^{S_n}]\,\Prob(N=n)$. By
-Proposition~\ref*{book-expectation:prop:gf}(iii) and induction,
-$\E[s^{S_n}]=G_{X_1}(s)^n$. Hence, as $G_{X_1}(s)\in[-1,1]$,
+Proposition~\ref*{book-expectation:prop:gf}(iii) and induction on $n$
+(with $S_{n-1}$ and $X_n$ independent, by grouping, and $G_{X_n}=G_{X_1}$
+since the $X_k$ have the same law), $\E[s^{S_n}]=G_{X_1}(s)^n$. Hence, as $G_{X_1}(s)\in[-1,1]$,
 \[
   G_S(s)=\sum_n\Prob(N=n)\,G_{X_1}(s)^n=G_N\bigl(G_{X_1}(s)\bigr).
 \]

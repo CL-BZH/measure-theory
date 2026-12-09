@@ -92,7 +92,11 @@ taking out what is known and independence,
   \E[X^2\mid Y]=\rho^2Y^2+2\rho\sqrt{1-\rho^2}\,Y\,\E[W]
   +(1-\rho^2)\E[W^2]=\rho^2Y^2+1-\rho^2 .
 \]
-Hence $\operatorname{Var}(X\mid\sigma(Y))=\E[X^2\mid Y]-(\E[X\mid Y])^2
+For $X\in L^2$ and $Z=\E[X\mid\mathcal G]\in L^2$, expanding
+$(X-Z)^2=X^2-2XZ+Z^2$ and using linearity and taking out the known $Z$
+gives $\operatorname{Var}(X\mid\mathcal G)=\E[X^2\mid\mathcal G]-2Z^2+Z^2
+=\E[X^2\mid\mathcal G]-Z^2$. Hence
+$\operatorname{Var}(X\mid\sigma(Y))=\E[X^2\mid Y]-(\E[X\mid Y])^2
 =\rho^2Y^2+1-\rho^2-\rho^2Y^2=1-\rho^2$. Directly: $X-\E[X\mid Y]=
 X-\rho Y=\sqrt{1-\rho^2}\,W$, so $\E[(X-\E[X\mid Y])^2\mid Y]=
 (1-\rho^2)\E[W^2\mid Y]=(1-\rho^2)\E[W^2]=1-\rho^2$ ($W$ is independent

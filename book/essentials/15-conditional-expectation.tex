@@ -85,7 +85,8 @@ almost surely.
   \item Check $\E[Y\ind_G]=\E[X\ind_G]$ for $G$ in a $\pi$-system that
         generates $\mathcal G$ and contains $\Omega$; the sets $G$ where
         the identity holds form a $\lambda$-system, so Dynkin's theorem
-        extends it to all of $\mathcal G$.
+        extends it to all of $\mathcal G$
+        (\bk{conditional-expectation:lem:pi}).
   \item Or compute with the rules: split $X$ into a $\mathcal
         G$-measurable part and a part independent of $\mathcal G$ (as in
         the Gaussian example \bk{conditional-expectation:ex:gaussian}).
@@ -109,8 +110,9 @@ On a probability space $(\Omega,\mathcal F,\Prob)$, let $Y$ be a random
 variable (or random vector in $\R^n$), with law $\Prob_Y$, and $Z$ a
 $\sigma(Y)$-measurable real random variable. There is a Borel function $h$
 with $Z=h(Y)$, unique up to $\Prob_Y$-null sets. So, for an integrable random
-variable $X$, $\E[X\mid Y]=\E[X\mid\sigma(Y)]=h(Y)$ for a Borel $h$, and the
-notation $\E[X\mid Y=y]$ means $h(y)$, which is defined only for
+variable $X$, $\E[X\mid Y]=\E[X\mid\sigma(Y)]=h(Y)$ for a Borel $h$, determined
+$\Prob_Y$-almost everywhere (two versions of $\E[X\mid Y]$ differ on a null
+set), and the notation $\E[X\mid Y=y]$ means $h(y)$, which is defined only for
 $\Prob_Y$-almost every $y$.
 \end{essthm}
 
@@ -133,7 +135,8 @@ space, $\rho\in[-1,1]$, and $X=\rho Y+\sqrt{1-\rho^2}\,W$. Then $X$ is
 standard normal and $\operatorname{Cov}(X,Y)=\rho$. Without any integral:
 $\E[X\mid Y]=\rho Y+\sqrt{1-\rho^2}\,\E[W\mid Y]=\rho Y$, by linearity,
 ``known variables'' and independence (\bk{conditional-expectation:thm:rules}).
-The conditional variance is $1-\rho^2$, whatever $Y$
+The conditional variance $\operatorname{Var}(X\mid\sigma(Y))=
+\E[(X-\E[X\mid Y])^2\mid Y]$ is $1-\rho^2$, whatever $Y$
 (\exr{conditional-expectation:exr:gaussian}).
 \end{essex}
 
@@ -159,11 +162,16 @@ expectation $\E X=\sum_j\E[X\mid A_j]\Prob(A_j)$
         almost surely.
   \item $\E[X\mid Y=y]$ for one value $y$ of probability $0$ has no
         meaning by itself: different ways of approaching the null event
-        give different answers (the Borel--Kolmogorov paradox).
+        give different answers (the Borel--Kolmogorov paradox: a uniform
+        point on the sphere, conditioned to lie on a great circle, is
+        uniform on it or not depending on the family of great circles in
+        which it is seen).
   \item In the tower rule for $\sigma$-algebras $\mathcal H\subset\mathcal G$,
         the smaller $\sigma$-algebra $\mathcal H$ wins, in either order.
   \item The independence rule needs $\sigma(X)$ independent of the whole
-        of $\mathcal G$, not just $X$ uncorrelated with some variables.
+        of $\mathcal G$, not just $X$ uncorrelated with some variables: if
+        $X$ is uniform on $\{-1,0,1\}$ and $Y=X^2$, then
+        $\operatorname{Cov}(X,Y)=0$, but $\E[Y\mid\sigma(X)]=Y\ne\E Y$.
 \end{tight}
 \end{esspitfall}
 

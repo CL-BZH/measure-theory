@@ -79,8 +79,6 @@ $q(y)=p(g^{-1}(y))\,|(g^{-1})'(y)|$ for $y\in J$, and $q=0$ outside $J$.
         pieces where $g$ is monotone, then differentiate. Example: $Z^2$
         has density $\frac1{\sqrt{2\pi y}}e^{-y/2}$ on $(0,\infty)$
         (\exr{expectation:exr:chi-square}).
-  \item Or compute $\E[h(Y)]=\int h(g(x))p(x)\,dx$ for every bounded Borel
-        $h$, and change variables to read off the density.
   \item For a sum of independent variables, use convolution or
         characteristic functions (\bk{expectation:thm:independent},
         \bk{expectation:prop:cf}).
@@ -164,7 +162,9 @@ parameters $\lambda,\mu$ is Poisson with parameter $\lambda+\mu$.
         functions; for a sum $S$ of a random number $N$ of independent terms
         with the law of $X$, with $N$ independent of the terms, compose:
         $G_S=G_N\circ G_X$ (\exr{expectation:exr:random-sum}).
-  \item Read the moments from the derivatives at $1$, and identify the law
+  \item Read the moments from the limits $G_X^{(j)}(1^-)$ of the
+        derivatives as $s\to1^-$ (\bk{expectation:prop:gf}), and identify
+        the law
         by comparing with a known generating function.
 \end{steps}
 \end{essmethod}
@@ -197,7 +197,8 @@ functions $\varphi_X(t)=\E[e^{itX}]$ and $\varphi_Y$.
 If $Z$ is a standard normal random variable, its characteristic function is
 $\varphi_Z(t)=\E[e^{itZ}]=e^{-t^2/2}$, so $\mathcal N(\mu,\sigma^2)$ has
 characteristic function $e^{i\mu t-\sigma^2t^2/2}$. A fair sign $\pm1$ gives
-$\cos t$; the uniform law on $[-1,1]$ gives $\frac{\sin t}t$; the exponential
+$\cos t$; the uniform law on $[-1,1]$ gives $\frac{\sin t}t$ for $t\ne0$
+(and $1$ at $t=0$); the exponential
 law with rate $1$ gives $\frac1{1-it}$ (\bk{expectation:ex:cf}).
 \end{essthm}
 
@@ -225,8 +226,9 @@ $\varphi(t)=e^{\lambda(e^{it}-1)}$ (\exr{expectation:exr:poisson}).
 \begin{esspitfall}
 \begin{tight}
   \item Uncorrelated does not mean independent: if $X$ is uniform on
-        $\{-1,0,1\}$ and $Y=X^2$, then $\operatorname{Cov}(X,Y)=0$, but
-        $Y$ is a function of $X$ (\exr{expectation:exr:uncorrelated}).
+        $\{-1,0,1\}$ and $Y=X^2$, then $\operatorname{Cov}(X,Y)=\E[X^3]-
+        \E X\,\E[X^2]=0$, but $\Prob(X=0,Y=0)=\frac13\ne\frac19=
+        \Prob(X=0)\Prob(Y=0)$ (\exr{expectation:exr:uncorrelated}).
   \item For $X,Y\in L^2$, the additivity of variances only needs
         $\operatorname{Cov}(X,Y)=0$; but $\E[XY]=\E X\,\E Y$ does not imply
         independence.

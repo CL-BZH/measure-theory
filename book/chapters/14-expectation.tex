@@ -99,7 +99,9 @@ countable set $S$, then $\E[g(X)]=\sum_{s\in S}g(s)\Prob(X=s)$.
 \end{proposition}
 
 \begin{proof}
-The first statements are \cref{integral:thm:pushforward} with $T=X$. With
+The first statements are \cref{integral:thm:pushforward} with $T=X$;
+applied to $|g|\ge0$, it gives $\E|g(X)|=\int|g|\,d\Prob_X$, so $g(X)$ is
+integrable exactly when $g\in\mathcal L^1(\Prob_X)$. With
 a density, \cref{signed-rn:prop:chain} (with $\mu=m$ and $h=p$) gives
 $\int g\,d\Prob_X=\int gp\,dm$. In the discrete case $\Prob(X\notin S)=0$,
 and $\Omega$ is, up to this null set, the countable disjoint union of the
@@ -126,8 +128,11 @@ $k$, $|z|^ke^{-z^2/2}\le C_ke^{-|z|}$ with
 $C_k=\sup_{r\ge0}r^ke^{r-r^2/2}<\infty$ (the exponent tends to $-\infty$),
 and $e^{-|z|}$ is integrable, so $z^k\gamma(z)$ is integrable: all
 moments exist; the odd ones vanish because $z^{2k+1}\gamma(z)$
-is odd. Integrating by parts on $[-R,R]$ with $u=z$ and
-$dv=z\gamma(z)\,dz=-d\gamma$,
+is odd. Integrating by parts on $[-R,R]$
+(\cref{why-measure:rem:calculus}(iii), for these continuous functions,
+whose Riemann and Lebesgue integrals agree by
+\cref{integral:prop:riemann}) with $u(z)=z$ and $v=-\gamma$, so that
+$v'(z)=z\gamma(z)$,
 \[
   \int_{-R}^{R}z^2\gamma(z)\,dz=\bigl[-z\gamma(z)\bigr]_{-R}^{R}
   +\int_{-R}^{R}\gamma(z)\,dz\xrightarrow[R\to\infty]{}0+1 ,
@@ -136,7 +141,8 @@ so $\E[Z^2]=1$ by dominated convergence: $\E[Z]=0$ and
 $\operatorname{Var}(Z)=1$. For $\mu\in\R$ and $\sigma>0$, the variable
 $X=\mu+\sigma Z$ has mean $\mu$, variance $\sigma^2$, and the density
 $\frac1\sigma\gamma\bigl(\frac{x-\mu}\sigma\bigr)$
-(\cref{expectation:thm:transformation}): this is the normal law
+(by \cref{expectation:thm:transformation}, proved below, which does not
+use this example): this is the normal law
 $\mathcal N(\mu,\sigma^2)$.
 \end{example}
 
@@ -161,6 +167,22 @@ $(X-\E X)^2$ and $t^2$, and use $\E[(X-\E X)^2]=\operatorname{Var}(X)$.
 A function $\varphi\colon I\to\R$ on an interval is \emph{convex} if
 $\varphi((1-\lambda)x+\lambda y)\le(1-\lambda)\varphi(x)+\lambda\varphi(y)$
 for $x,y\in I$ and $\lambda\in[0,1]$: the graph lies below its chords.
+
+\begin{remark}[Recognizing convex functions]
+\label{expectation:rem:convex}
+A twice differentiable $\varphi$ on an open interval with $\varphi''\ge0$
+is convex (\emph{Real Analysis}, Theorem~7.22(iii)): for instance $x^2$
+and $e^x$ on $\R$, $-\log x$ on $(0,\infty)$, and $t^r$ on $(0,\infty)$
+for $r\ge1$ (second derivative $r(r-1)t^{r-2}\ge0$). Letting points tend
+to $0$ in the convexity inequality, $t^r$ is also convex on
+$[0,\infty)$, where it is increasing. Hence $|x|^r$ is convex on $\R$ for
+$r\ge1$: by the triangle inequality and then the monotonicity and the
+convexity of $t^r$,
+$|(1-\lambda)x+\lambda y|^r\le((1-\lambda)|x|+\lambda|y|)^r\le
+(1-\lambda)|x|^r+\lambda|y|^r$. In the same way
+$y\mapsto\max(y,0)^r$ is convex on $\R$, since $\max(\cdot,0)$ satisfies
+$\max((1-\lambda)x+\lambda y,0)\le(1-\lambda)\max(x,0)+\lambda\max(y,0)$.
+\end{remark}
 
 \begin{lemma}[Supporting lines]
 \label{expectation:lem:support}
@@ -277,12 +299,19 @@ continuously differentiable with $h'>0$. For Borel $f\colon I\to[0,\infty]$,
 \end{lemma}
 
 \begin{proof}
-Both sides are measures in $f=\ind_A$: $\nu_1(A)=m(A)$ and
-$\nu_2(A)=\int_J\ind_A(h(s))h'(s)\,ds$, for Borel $A\subset I$. For a
-compact interval $A=[\alpha,\beta]\subset I$, the set
-$\{s:h(s)\in A\}$ is $[h^{-1}(\alpha),h^{-1}(\beta)]$, and by the
-fundamental theorem of calculus for the continuous function $h'$,
-$\nu_2(A)=h(h^{-1}(\beta))-h(h^{-1}(\alpha))=\beta-\alpha=\nu_1(A)$.
+For Borel $A\subset I$, let $\nu_1(A)=m(A)$ and
+$\nu_2(A)=\int_J\ind_A(h(s))h'(s)\,ds$; the integrand is measurable, as
+$\ind_A\circ h=\ind_{h^{-1}(A)}$ with $h$ continuous. Both are measures:
+for $\nu_2$, if the $A_k$ are disjoint, $\ind_{\bigcup_kA_k}\circ h=
+\sum_k\ind_{A_k}\circ h$, and the series form of monotone convergence
+(\cref{integral:cor:mct}(iii)) gives countable additivity. As $h'>0$, $h$ is
+strictly increasing (mean value theorem). For a compact interval
+$A=[\alpha,\beta]\subset I$, the set $\{s:h(s)\in A\}$ is therefore
+$[a',b']$ with $a'=h^{-1}(\alpha)$, $b'=h^{-1}(\beta)$, and since $h'$ is
+continuous, its Lebesgue and Riemann integrals on $[a',b']$ agree
+(\cref{integral:prop:riemann}), and the fundamental theorem of calculus
+(\cref{why-measure:rem:calculus}(i)) gives
+$\nu_2(A)=h(b')-h(a')=\beta-\alpha=\nu_1(A)$.
 These intervals, with $\varnothing$, form a $\pi$-system generating the
 Borel sets of $I$ (an open interval $(a,b)\subset I$ is the countable
 union of the $[a+\frac1k,b-\frac1k]$, and open subsets of $I$ are
@@ -356,7 +385,9 @@ rate $\lambda$, in agreement with \cref{measurable-functions:ex:exponential}.
 \end{tikzpicture}
 \caption{The log-normal density of \cref{expectation:ex:lognormal} (red)
 and a histogram of $5000$ simulated values of $e^Z$, $Z$ standard normal
-(bins of width $0.25$, scaled to have area $1$). The density peaks at
+(bins of width $0.25$; the height of a bin is the fraction of the values
+that fall in it divided by $0.25$, so that all the bins together, including
+those beyond the picture, have area $1$). The density peaks at
 $e^{-1}\approx0.368$, the median is $e^0=1$, and the long right tail pulls
 the mean up to $e^{1/2}\approx1.649$ (sample mean $1.647$); a fraction
 $\Prob(Z>\log5)\approx0.054$ of the mass lies beyond $5$, outside the
@@ -366,10 +397,16 @@ picture. Data from \texttt{tools/review\_figures.py}.}
 
 The formula in $\R^n$ involves the Jacobian determinant,
 $q(y)=p(g^{-1}(y))\,|\det Dg^{-1}(y)|$ for a $C^1$ diffeomorphism $g$
-between open subsets of $\R^n$ with $\Prob(X\in U)=1$ for its domain $U$;
-it follows from the change of variables theorem
-(\cref{products:thm:change}) as \cref{expectation:thm:transformation}
-follows from \cref{expectation:lem:substitution}.
+between open subsets of $\R^n$, $g\colon U\to V$, with $\Prob(X\in U)=1$,
+and $q=0$ outside $V$. Indeed, for Borel $B$, the set $g^{-1}(B\cap V)$ is
+Borel ($g$ is continuous), and the change of variables theorem
+(\cref{products:thm:change}) for $\varphi=g^{-1}\colon V\to U$, applied to
+$f=\ind_{g^{-1}(B\cap V)}\,p$ on $U$, for which $f(g^{-1}(y))=\ind_B(y)\,
+p(g^{-1}(y))$, gives
+\[
+  \Prob(Y\in B)=\Prob\bigl(X\in g^{-1}(B\cap V)\bigr)=\int_Uf(u)\,du
+  =\int_V\ind_B(y)\,p\bigl(g^{-1}(y)\bigr)\,|\det Dg^{-1}(y)|\,dy .
+\]
 
 % =====================================================================
 \section{Joint laws, independence and sums}
@@ -572,8 +609,11 @@ independent variables $X$ and $Y$, so they are independent
 \begin{itemize}
   \item A Bernoulli variable with $\Prob(X=1)=p$, $\Prob(X=0)=1-p$ has
         $G(s)=1-p+ps$.
-  \item Let $S$ be a sum of $n$ independent Bernoulli variables with
-        parameter $p$. By (iii), $G_S(s)=(1-p+ps)^n=\sum_k\binom nk
+  \item Let $S=X_1+\dots+X_n$ be a sum of $n$ independent Bernoulli
+        variables with parameter $p$. For each $k$, $X_1+\dots+X_{k-1}$
+        and $X_k$ are independent (grouping,
+        \cref{probability-spaces:prop:grouping}), so (iii) and induction
+        on $k$ give $G_S(s)=(1-p+ps)^n=\sum_k\binom nk
         p^k(1-p)^{n-k}s^k$, so by (i) $\Prob(S=k)=\binom nkp^k
         (1-p)^{n-k}$: $S$ is binomial. Then $G_S'(1)=np$ and
         $G_S''(1)=n(n-1)p^2$, so
@@ -599,12 +639,16 @@ $e^{it}$ of the unit circle.
 \label{expectation:sec:characteristic}
 % =====================================================================
 
-For a complex-valued $f=u+iv$ with $u,v$ integrable we set
-$\int f=\int u+i\int v$. This is linear over $\C$, the convergence
-theorems hold for real and imaginary parts, and $|\int f|\le\int|f|$:
-writing $\int f=re^{i\theta}$ with $r\ge0$,
-$|\int f|=e^{-i\theta}\int f=\int\operatorname{Re}(e^{-i\theta}f)
-\le\int|f|$.
+For a complex-valued $f=u+iv$ with $u,v$ measurable, $|u|,|v|\le|f|\le
+|u|+|v|$, so $u$ and $v$ are integrable exactly when $|f|$ is; we then
+set $\int f=\int u+i\int v$. This is linear over $\C$: for $c=a+ib$,
+$cf=(au-bv)+i(av+bu)$, and linearity of the real integral gives $\int
+cf=c\int f$. Dominated convergence holds: if $f_n\to f$ almost everywhere
+and $|f_n|\le g$ with $g$ integrable, apply \cref{integral:thm:dct} to
+the real and imaginary parts, bounded by $|f_n|\le g$. And $|\int
+f|\le\int|f|$: writing $\int f=re^{i\theta}$ with $r\ge0$,
+$|\int f|=e^{-i\theta}\int f=\int e^{-i\theta}f$, a real number, so it
+equals $\int\operatorname{Re}(e^{-i\theta}f)\le\int|f|$.
 
 \begin{definition}[Characteristic function]
 \label{expectation:def:cf}
@@ -689,7 +733,9 @@ The imaginary part $\int\sin(tz)\gamma(z)\,dz$ vanishes ($\gamma$ is even),
 so $\varphi(t)=\int\cos(tz)\gamma(z)\,dz$. The $t$-derivative of the
 integrand is bounded by $|z|\gamma(z)$, integrable, so
 $\varphi'(t)=-\int z\sin(tz)\gamma(z)\,dz$. Integrating by parts on
-$[-R,R]$ with $z\gamma(z)\,dz=-d\gamma(z)$,
+$[-R,R]$ (\cref{why-measure:rem:calculus}(iii), the integrands being
+continuous, \cref{integral:prop:riemann}) with $u(z)=\sin(tz)$ and
+$v=-\gamma$, $v'(z)=z\gamma(z)$,
 \[
   \int_{-R}^{R}z\sin(tz)\gamma(z)\,dz
   =\bigl[-\sin(tz)\gamma(z)\bigr]_{-R}^{R}

@@ -46,7 +46,11 @@ and the \emph{conditional expectation} of $X$ given $A$ is
   \E[X\mid A]=\frac{\E[X\ind_A]}{\Prob(A)},
 \]
 the average of $X$ over $A$: the expectation of $X$ under the probability
-$\Prob(\cdot\mid A)$.
+$\Prob(\cdot\mid A)$. Indeed $\Prob(\cdot\mid A)$ is the measure with
+density $\ind_A/\Prob(A)$ with respect to $\Prob$
+(\cref{integral:cor:mct}(v)), of total mass $1$, and by
+\cref{signed-rn:prop:chain}, $\int X\,d\Prob(\cdot\mid A)=\int
+X\ind_A/\Prob(A)\,d\Prob$.
 
 Now let $A_1,A_2,\ldots$ be a finite or countable partition of $\Omega$
 into events of positive probability, and $\mathcal G$ the $\sigma$-algebra
@@ -164,6 +168,32 @@ linearity, hence for $\mathcal G$-measurable functions $\ge0$ by monotone
 convergence, and then for integrable ones by taking positive and negative
 parts. So $Y$ is $\Prob$-integrable and $\E[Y\ind_G]=\E[X\ind_G]$ for
 $G\in\mathcal G$. This is (ii), and (i) holds by construction.
+\end{proof}
+
+In particular, for a countable partition, the random variable
+\eqref{conditional-expectation:eq:partition} is a version of
+$\E[X\mid\mathcal G]$: it has properties (i) and (ii), as checked in
+\cref{conditional-expectation:sec:partition}.
+
+\begin{lemma}[Checking on a $\pi$-system]
+\label{conditional-expectation:lem:pi}
+Let $X$ be integrable, $Y$ a $\mathcal G$-measurable integrable random
+variable, and $\mathcal P$ a $\pi$-system with $\Omega\in\mathcal P$ and
+$\sigma(\mathcal P)=\mathcal G$. If $\E[Y\ind_G]=\E[X\ind_G]$ for every
+$G\in\mathcal P$, then $Y=\E[X\mid\mathcal G]$ almost surely.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal L$ be the set of $G\in\mathcal G$ with $\E[Y\ind_G]=
+\E[X\ind_G]$. It contains $\Omega$. If $A\subset B$ are in $\mathcal L$,
+then $\ind_{B\setminus A}=\ind_B-\ind_A$, and linearity gives
+$B\setminus A\in\mathcal L$. If $G_n\uparrow G$ with $G_n\in\mathcal L$,
+then $Y\ind_{G_n}\to Y\ind_G$ and $X\ind_{G_n}\to X\ind_G$, dominated by
+$|Y|$ and $|X|$, so $G\in\mathcal L$ by dominated convergence. So
+$\mathcal L$ is a $\lambda$-system containing $\mathcal P$, and by
+Dynkin's theorem (\cref{measure-spaces:thm:pi-lambda}) it contains
+$\sigma(\mathcal P)=\mathcal G$: $Y$ satisfies (i) and (ii), and
+\cref{conditional-expectation:thm:existence} gives the conclusion.
 \end{proof}
 
 The subtle point is that $Y$ must be measurable for the smaller
@@ -318,7 +348,11 @@ making the finer one: you can only lose information
 says that, given $\mathcal G$, a $\mathcal G$-measurable factor behaves
 like a constant. Independence says that information unrelated to $X$
 does not change its prediction. With these three rules most conditional
-expectations are computed without any integral.
+expectations are computed without any integral. The independence rule
+needs independence, not only zero correlation: if $X$ is uniform on
+$\{-1,0,1\}$ and $Y=X^2$, then $\operatorname{Cov}(X,Y)=\E[X^3]-\E X\,
+\E[X^2]=0$, but $\E[Y\mid\sigma(X)]=Y$ (known variables), which is not the
+constant $\E Y=\frac23$.
 \end{keyidea}
 
 \begin{lemma}[Convex functions]
@@ -357,9 +391,8 @@ $\E[b_n\mid\mathcal G]=b_n$ (rule (iv)) give
 $\E[\varphi(X)\mid\mathcal G]\ge\E[\ell_n(X)\mid\mathcal G]=
 \ell_n(\E[X\mid\mathcal G])$ outside a null set $N_n$. Outside the null
 set $\bigcup_nN_n$, take the supremum over $n$. For the second statement
-apply this to $\varphi(x)=|x|^p$ (convex: $t\mapsto t^p$ is convex and
-increasing on $[0,\infty)$, having an increasing derivative, and $|\cdot|$
-is convex) and take expectations:
+apply this to $\varphi(x)=|x|^p$, convex on $\R$ for $p\ge1$
+(\cref{expectation:rem:convex}), and take expectations:
 $\E\bigl[|\E[X\mid\mathcal G]|^p\bigr]\le\E\bigl[\E[|X|^p\mid\mathcal G]
 \bigr]=\E[|X|^p]$, by positivity of $\E$ and rule (iii); take $p$-th
 roots.
@@ -412,8 +445,6 @@ $\E[g(X)\mid Y]=h(Y)$, where
   \text{ and }\int|g(x)|r(x,y)\,dx<\infty,
 \]
 and $h(y)=0$ otherwise.
-That is, given $Y=y$, $X$ has the \emph{conditional density}
-$r(x\mid y)=r(x,y)/q(y)$.
 \end{proposition}
 
 \begin{proof}
@@ -438,13 +469,24 @@ formula and Fubini
 \]
 \end{proof}
 
+\begin{definition}[Conditional density]
+\label{conditional-expectation:def:conditional-density}
+In the setting of \cref{conditional-expectation:prop:density}, for $y$
+with $0<q(y)<\infty$, the \emph{conditional density} of $X$ given $Y=y$ is
+$r(x\mid y)=r(x,y)/q(y)$. By the proposition, $\E[g(X)\mid Y=y]=\int
+g(x)r(x\mid y)\,dx$ for $\Prob_Y$-almost every $y$.
+\end{definition}
+
 \begin{example}[Correlated Gaussians]
 \label{conditional-expectation:ex:gaussian}
 Let $Y,W$ be independent standard normal, $\rho\in[-1,1]$, and
-$X=\rho Y+\sqrt{1-\rho^2}\,W$. Then $X$ is standard normal (by
-\cref{expectation:ex:normal-sum} if $\rho\ne0,\pm1$; the cases
-$\rho=0,\pm1$ are immediate), $\operatorname{Cov}(X,Y)=\rho$, and
-without any integral,
+$X=\rho Y+\sqrt{1-\rho^2}\,W$. Then $X$ is standard normal: by
+\cref{expectation:prop:cf}(ii) and (iii) and
+\cref{expectation:prop:gaussian-cf}, $\varphi_X(t)=e^{-\rho^2t^2/2}
+e^{-(1-\rho^2)t^2/2}=e^{-t^2/2}$, and the characteristic function
+determines the law (\cref{expectation:thm:uniqueness}). Also
+$\operatorname{Cov}(X,Y)=\E[XY]=\rho\E[Y^2]+\sqrt{1-\rho^2}\,\E[W]\E[Y]
+=\rho$, and without any integral,
 \[
   \E[X\mid Y]=\rho Y+\sqrt{1-\rho^2}\,\E[W\mid Y]=\rho Y+\sqrt{1-\rho^2}
   \,\E[W]=\rho Y,
@@ -479,8 +521,11 @@ $\frac12$, which estimate $\E[X\mid Y]$ (red). Left:
 \cref{conditional-expectation:ex:gaussian} with $\rho=0.7$; the
 regression function is the line $x=0.7y$ (sample slope $0.699$). Right: a
 non-Gaussian pair, $X=Y^2+0.5W$; now $\E[X\mid Y]=Y^2$ is not linear, and
-the best linear predictor is the constant $\E X=1$ (green dashed), since
-$\operatorname{Cov}(X,Y)=\E[Y^3]=0$: it misses the dependence entirely.
+the best linear predictor $a+bY$ (\cref{lp:exr:regression}:
+$b=\operatorname{Cov}(X,Y)/\operatorname{Var}(Y)$, $a=\E X-b\E Y$) is the
+constant $\E X=\E[Y^2]+0.5\E W=1$ (green dashed), since
+$\operatorname{Cov}(X,Y)=\E[XY]-\E X\,\E Y=\E[Y^3]+0.5\E[W]\E[Y]=0$: it
+misses the dependence entirely.
 Data from \texttt{tools/review\_figures.py}.}
 \label{conditional-expectation:fig:regression}
 \end{figure}
@@ -492,7 +537,8 @@ joint density that is continuous in $y$. Different ways of approaching a
 null event can give different answers (the Borel--Kolmogorov paradox):
 conditioning a uniform point on the sphere to lie on a great circle gives
 a uniform distribution on it or not, depending on which family of
-$\sigma$-algebras the great circle is seen as an event of.
+$\sigma$-algebras the great circle is seen as an event of (R.~Durrett,
+\emph{Probability: Theory and Examples}, 5th ed., Example~4.1.8).
 \end{pitfall}
 
 \begin{mlthread}[Regression functions and Rao--Blackwell]
@@ -596,7 +642,8 @@ $Y$.
 \begin{exercise}[Conditioning on one event]
 \label{conditional-expectation:exr:one-event}
 Let $A$ be an event with $0<\Prob(A)<1$ and $\mathcal G=\{\varnothing,A,
-A^c,\Omega\}$. Write $\E[X\mid\mathcal G]$, and check the tower rule
-$\E\bigl[\E[X\mid\mathcal G]\bigr]=\E[X]$ directly; this is the law of
+A^c,\Omega\}$. Write $\E[X\mid\mathcal G]$, and check rule (iii) of
+\cref{conditional-expectation:thm:rules},
+$\E\bigl[\E[X\mid\mathcal G]\bigr]=\E[X]$, directly; this is the law of
 total expectation $\E X=\E[X\mid A]\Prob(A)+\E[X\mid A^c]\Prob(A^c)$.
 \end{exercise}
