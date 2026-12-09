@@ -306,9 +306,8 @@ Every continuous function $f\colon[a,b]\to\R$ is Riemann integrable.
 
 \begin{proof}
 \emph{Step 1: a mesh from uniform continuity.} A continuous function on a
-closed bounded interval is bounded and uniformly continuous (standard
-results of real analysis, proved in the companion book \emph{Real
-Analysis}). Let $\eps>0$. By
+closed bounded interval is bounded and uniformly continuous (\emph{Real
+Analysis}, Theorems~6.15 and~6.18). Let $\eps>0$. By
 uniform continuity there is $\delta>0$ such that
 \[
   |f(s)-f(t)|<\frac{\eps}{2(b-a)}\quad\text{whenever }s,t\in[a,b],\
@@ -333,6 +332,30 @@ cell, and $M_j-\eta\le m_j$. Hence $M_j-m_j\le\eta$ for every $j$.
 and \cref{why-measure:prop:criterion} applies.
 \end{proof}
 
+\begin{remark}[Calculus tools]
+\label{why-measure:rem:calculus}
+The Riemann integral of \cref{why-measure:def:riemann} is the one of the
+companion book \emph{Real Analysis} (Definitions~8.1 and~8.3), and we use
+three of its results for it, with $a<b$.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Fundamental theorem of calculus, first form} (Theorem~8.16):
+        if $F$ is continuous on $[a,b]$ and differentiable on $(a,b)$, with
+        $F'=f$ on $(a,b)$ for a Riemann integrable $f$ on $[a,b]$, then
+        $\int_a^bf=F(b)-F(a)$, written $[F]_a^b$.
+  \item \emph{Second form} (Theorem~8.17): if $f$ is Riemann integrable on
+        $[a,b]$, then $F(x)=\int_a^xf$ is Lipschitz on $[a,b]$, and
+        differentiable with $F'(c)=f(c)$ at every point $c$ where $f$ is
+        continuous.
+  \item \emph{Integration by parts and substitution} (Corollary~8.18): if
+        $u,v$ are differentiable on $[a,b]$ with continuous derivatives,
+        $\int_a^buv'=u(b)v(b)-u(a)v(a)-\int_a^bu'v$; if $\varphi$ is
+        differentiable on $[a,b]$ with continuous derivative and $f$ is
+        continuous on an interval containing $\varphi([a,b])$, then
+        $\int_a^bf(\varphi(t))\varphi'(t)\,dt=\int_{\varphi(a)}^{\varphi(b)}
+        f(x)\,dx$.
+\end{enumerate}
+\end{remark}
+
 Continuity is not needed everywhere: a jump costs only the width of the
 cells around it.
 
@@ -353,8 +376,10 @@ On each side of the jump $f$ is increasing, so on a cell not containing
 $1$ the infimum is the value at the left end and the supremum the value at
 the right end, as in \cref{why-measure:ex:x2}, and the differences
 $M_j-m_j$ telescope. A cell containing $1$ has infimum $f(1)=\frac14$, for
-\emph{every} $n$, since the other values of $f$ near $1$ are close to $1$
-or to $\frac12$.
+\emph{every} $n$: its points lie within $h\le\frac12$ of $1$, so a point
+$x<1$ of the cell has $x\ge\frac12$ and $f(x)=x^2\ge\frac14$, and a point
+$x>1$ has $f(x)=x^2-\frac12>\frac12$; the value $\frac14$ is attained
+at $1$.
 \begin{itemize}
   \item \emph{$n$ odd, $n\ge5$.} One cell, $[1-\frac h2,1+\frac h2]$, contains
         $1$, with $m=\frac14$ and $M=1$ (not attained; on the right of $1$
@@ -385,7 +410,7 @@ $f$ is Riemann integrable by \cref{why-measure:prop:criterion}.
 Both sums tend to $\frac13+\frac{11}6=\frac{13}6\approx2.1667$, which is
 therefore $\int_0^2f$. Here $\int_0^1x^2\,dx=\frac13$
 (\cref{why-measure:ex:x2-integral}) and, by the fundamental theorem of
-calculus as in \cref{why-measure:ex:sqrt},
+calculus (\cref{why-measure:rem:calculus}(i)),
 $\int_1^2(x^2-\frac12)\,dx=\bigl[\frac{x^3}3-\frac x2\bigr]_1^2
 =\frac73-\frac12=\frac{11}6$. Indeed, adding the point $1$ to $P_n$
 changes each sum by at most $4h$ (only the cell around $1$ is split, and
@@ -667,7 +692,8 @@ Let $f(x)=1/\sqrt x$ for $0<x\le1$ and $f(0)=0$. For any partition of
 $[0,1]$, $f$ is unbounded on the first cell $[0,x_1]$, so
 $M_1=+\infty$ and no upper sum is a real number. Yet the area under the
 graph is finite in any reasonable sense: for $0<a<1$, $f$ is continuous on
-$[a,1]$ and, by the fundamental theorem of calculus,
+$[a,1]$ and, by the fundamental theorem of calculus
+(\cref{why-measure:rem:calculus}(i)),
 \[
   \int_a^1\frac{dx}{\sqrt x}=\Bigl[2\sqrt x\Bigr]_a^1=2-2\sqrt a
   \;\xrightarrow[a\to0]{}\;2 .
@@ -893,12 +919,15 @@ $f$ and to $|f|$,
 \[
   |F(c')-F(c)|=\Bigl|\int_c^{c'}f\Bigr|\le\int_c^{c'}|f|=G(c')-G(c).
 \]
-By hypothesis $G(c)$ has a finite limit as $c\to b^-$, so it satisfies the
-Cauchy criterion: for every $\eps>0$ there is $c_0<b$ with
-$|G(c')-G(c)|<\eps$ for all $c,c'\in(c_0,b)$. By the inequality, the same
-$c_0$ works for $F$, so $F(c)$ has a finite limit as $c\to b^-$ (Cauchy
-criterion for limits of functions): the improper integral of $f$
-converges. For the bound, $|F(c)|\le G(c)$ by
+By hypothesis $G(c)$ has a finite limit $\ell$ as $c\to b^-$. Let
+$\eps>0$, and $c_0\in(a,b)$ with $|G(c)-\ell|<\frac\eps2$ for $c\in(c_0,b)$;
+then $|G(c')-G(c)|<\eps$ for all $c,c'\in(c_0,b)$, and by the inequality
+$|F(c')-F(c)|<\eps$ as well. Take $c_n\in(a,b)$ with $c_n\to b$. For $n,m$
+large, $c_n,c_m\in(c_0,b)$, so $(F(c_n))$ is a Cauchy sequence, and it
+converges to some $L\in\R$ (\emph{Real Analysis}, Theorem~3.30). For
+$c\in(c_0,b)$ and $n$ large, $|F(c)-L|\le|F(c)-F(c_n)|+|F(c_n)-L|<\eps+
+|F(c_n)-L|$; letting $n\to\infty$ gives $|F(c)-L|\le\eps$. So
+$F(c)\to L$ as $c\to b^-$: the improper integral of $f$ converges. For the bound, $|F(c)|\le G(c)$ by
 \cref{why-measure:lem:properties}(i), and $G$ is increasing (its
 increments $\int_c^{c'}|f|$ are $\ge0$), so $G(c)\le\int_a^b|f|$. Letting
 $c\to b^-$ gives $\bigl|\int_a^bf\bigr|\le\int_a^b|f|$.
@@ -986,8 +1015,9 @@ continuous on $[0,\infty)$.
         $\int_0^cf=\int_0^1f+\int_1^cf$
         (\cref{why-measure:lem:properties}(ii)), and $\int_0^1f$ is a fixed
         number; so it suffices to show that $\int_1^cf$ has a limit as
-        $c\to\infty$. On $[1,c]$, integrating by parts with $u=1/x$ and
-        $dv=\sin x\,dx$,
+        $c\to\infty$. On $[1,c]$, integrating by parts
+        (\cref{why-measure:rem:calculus}(iii)) with $u=1/x$ and
+        $v=-\cos x$,
         \[
           \int_1^c\frac{\sin x}{x}\,dx
           =\cos1-\frac{\cos c}{c}-\int_1^c\frac{\cos x}{x^2}\,dx .
@@ -1045,7 +1075,7 @@ Riemann's rearrangement theorem for series, with humps instead of terms.
 positive hump.
 
 \emph{Step 1: the integral up to $2n\pi$ is $\ge0$.} For $k\ge0$, the
-substitution $x=y+\pi$ and $\sin(y+\pi)=-\sin y$ give
+substitution $x=y+\pi$ (\cref{why-measure:rem:calculus}(iii)) and $\sin(y+\pi)=-\sin y$ give
 $\int_{(2k+1)\pi}^{(2k+2)\pi}f=-\int_{H_k}\frac{\sin y}{y+\pi}\,dy$, so
 \[
   \int_{2k\pi}^{(2k+2)\pi}f
@@ -1481,8 +1511,10 @@ Here is the probabilistic version of the argument, which is how Capi\'nski
 \& Kopp introduce the subject. ``Choose a number $X$ uniformly at random in
 $[0,1]$'' should mean that the probability that $X$ falls in an interval
 $I\subset[0,1]$ is its length: $\Prob(X\in I)=b-a$ for $I$ with end points
-$a\le b$. Then every single point has probability $0$, since
-$\{x\}\subset[x,x+\eps]$ gives $\Prob(X=x)\le\eps$ for every $\eps>0$.
+$a\le b$. Then every single point $x\in[0,1]$ has probability $0$: for
+$0<\eps\le\frac12$, one of the intervals $[x,x+\eps]$ and $[x-\eps,x]$ lies
+in $[0,1]$ (the first if $x\le\frac12$, the second otherwise) and contains
+$x$, so $\Prob(X=x)\le\eps$.
 Finite additivity gives probability $0$ to every finite set, but it says
 nothing about $\Q\cap[0,1]$. Countable additivity settles it: listing the
 rationals as $r_1,r_2,\dots$,
@@ -1527,7 +1559,8 @@ products of lengths are equal.
 \begin{proof}
 A non-empty box $I_1\times\dots\times I_d$ determines its factors: $I_k$ is
 its projection onto the $k$-th axis. So two ways of writing it have the
-same factors, of the same lengths. An empty box has at least one empty
+same factors, and a non-empty interval determines its end points (they
+are the infimum and the supremum of its points), hence its length. An empty box has at least one empty
 factor in each way of writing it, of length $0$ (an empty interval
 $(a,a)$, $[a,a)$ or $(a,a]$ has length $a-a=0$ whatever $a$), so both
 products are $0$.
@@ -2036,7 +2069,8 @@ $64$ & $12596$ & $13104$ & $3.0752$ & $3.1992$ & $0.1240$\\
 \bottomrule
 \end{tabular}
 \end{center}
-So $3.0752\le\Jin(D)\le\Jout(D)\le3.1992$. The gap is roughly halved each
+The table rounds to four decimals: $12596/4096=3.07519\ldots$ and
+$13104/4096=3.19921\ldots$, so $3.0751\le\Jin(D)\le\Jout(D)\le3.1993$. The gap is roughly halved each
 time $n$ doubles: it is made of the squares that meet the boundary circle,
 about $8n$ of them, of area $1/n^2$ each. This strongly suggests that $D$ is
 Jordan measurable with $\Jm(D)=\pi$; \cref{why-measure:ex:disk-proof}
@@ -2543,7 +2577,10 @@ measurable, for the same reason as $\Q\cap[0,1]$.
 Let $D$ be the closed unit disk and $f(x)=\sqrt{1-x^2}$ on $[-1,1]$. The
 upper half $D^+=\{(x,t)\in D: t\ge0\}$ is $\Omega_f$, and $f$ is
 continuous, so by \cref{why-measure:thm:continuous} and
-\cref{why-measure:thm:jordan-riemann} $D^+$ is Jordan measurable with
+\cref{why-measure:thm:jordan-riemann} $D^+$ is Jordan measurable; with
+$F(x)=\frac12(x\sqrt{1-x^2}+\arcsin x)$, continuous on $[-1,1]$ and
+differentiable on $(-1,1)$ with $F'(x)=\sqrt{1-x^2}$, the fundamental
+theorem (\cref{why-measure:rem:calculus}(i)) gives
 \[
   \Jm(D^+)=\int_{-1}^{1}\sqrt{1-x^2}\,dx
   =\Bigl[\tfrac12\bigl(x\sqrt{1-x^2}+\arcsin x\bigr)\Bigr]_{-1}^{1}
@@ -2565,7 +2602,7 @@ S$,
   \Jm(D)=\Jm(D^+)+\Jm(D^-\setminus S)=\Jm(D^+)+\Jm(D^-)-\Jm(S)
   =\tfrac\pi2+\tfrac\pi2-0=\pi,
 \]
-which agrees with the bounds $3.0752\le\Jm(D)\le3.1992$ of
+which agrees with the bounds $3.0751\le\Jm(D)\le3.1993$ of
 \cref{why-measure:ex:disk}.
 \end{example}
 

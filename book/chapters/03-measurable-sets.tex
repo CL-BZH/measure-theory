@@ -287,9 +287,14 @@ measurable sets are measurable.
 \begin{proof}
 $\mathcal L(\R^d)$ is a $\sigma$-algebra containing the open sets, and
 $\mathcal B(\R^d)$ is the smallest one, so it is contained in
-$\mathcal L(\R^d)$. A box $B$ differs from its interior, which is open, by
-a subset of its boundary; the boundary is a finite union of boxes with a
-side of length $0$, hence null. So $B$ is the union of an open set and a
+$\mathcal L(\R^d)$. A box $B=\prod_iI_i$, with $I_i$ of end points
+$a_i\le b_i$, differs from its interior, which is open, by a subset of
+$\bar B\setminus\interior B$, where $\bar B=\prod_i[a_i,b_i]$ and
+$\interior B=\prod_i(a_i,b_i)$. A point of $\bar B$ outside $\interior B$
+has some coordinate $x_i\in\{a_i,b_i\}$, so it lies in one of the $2d$
+boxes obtained from $\bar B$ by replacing $[a_i,b_i]$ by $\{a_i\}$ or by
+$\{b_i\}$. These boxes have a side of length $0$, hence volume $0$, and
+are null; so $B\setminus\interior B$ is null. So $B$ is the union of an open set and a
 null set, and is measurable; elementary sets are finite unions of boxes.
 If $E$ is Jordan measurable, choose by \cref{why-measure:prop:squeeze}
 elementary sets $A_n\subset E\subset B_n$ with $\mel(B_n\setminus
@@ -492,15 +497,21 @@ dropped.
         one, the answer \cref{ch:why-measure} was asking for.
   \item The Cantor set is closed, hence measurable, and
         $m([0,1]\setminus C)=1-0=1$. Directly: the removed open intervals
-        are pairwise disjoint, $2^{n-1}$ of length $3^{-n}$ at step $n$, so
-        by countable additivity
+        are pairwise disjoint with union $[0,1]\setminus C$
+        (\cref{outer-measure:lem:removed}), $2^{n-1}$ of length $3^{-n}$
+        at step $n$, so by countable additivity
         $m([0,1]\setminus C)=\sum_{n\ge1}2^{n-1}3^{-n}
         =\frac13\cdot\frac{1}{1-2/3}=1$.
   \item Let $r_1,r_2,\dots$ list $\Q\cap(0,1)$ and
         $U=(0,1)\cap\bigcup_k(r_k-4^{-k},r_k+4^{-k})$. It is open, hence
         Lebesgue measurable, with
         $m(U)\le\sum_k2\cdot4^{-k}=\frac23$ by subadditivity; but it is
-        not Jordan measurable (\cref{outer-measure:exr:open-not-jordan}).
+        not Jordan measurable: $\Jin(U)\le\mout(U)\le\frac23$
+        (\cref{outer-measure:cor:jordan}), while $U\supset\Q\cap(0,1)$,
+        and as in \cref{why-measure:ex:rationals-jordan} every elementary
+        set containing $\Q\cap(0,1)$ has elementary measure at least $1$,
+        so $\Jout(U)\ge1$ (see also
+        \cref{outer-measure:exr:open-not-jordan}).
 \end{enumerate}
 \end{example}
 
@@ -561,8 +572,10 @@ set contained in $E$. Then $N=E\setminus H\subset E\setminus F_n$ for every
 $n$, so $N$ is null, and $E=H\cup N$. An $F_\sigma$ set is Borel, which
 gives the Borel form with $B=H$.
 
-(iv)$\Rightarrow$(i). If $B\subset E$ is Borel and $E\setminus B$ is null,
-then $E=B\cup(E\setminus B)$ is a union of two measurable sets
+(iv)$\Rightarrow$(i). If $E=H\cup N$ with $H$ an $F_\sigma$ set and $N$
+null, then $B=H$ is Borel, $B\subset E$ and $E\setminus B\subset N$ is
+null; so it suffices to treat the Borel form. If $B\subset E$ is Borel and
+$E\setminus B$ is null, then $E=B\cup(E\setminus B)$ is a union of two measurable sets
 (\cref{measurable-sets:cor:borel,measurable-sets:ex:first}).
 
 (i)$\Rightarrow$(iii). Choose open $U_n\supset E$ with
@@ -629,7 +642,8 @@ sets.
 % =====================================================================
 
 The construction uses the axiom of choice, and cannot avoid it: Solovay
-showed in 1970 that, assuming the consistency of an inaccessible
+showed (R.~M. Solovay, ``A model of set-theory in which every set of reals
+is Lebesgue measurable'', \emph{Ann.\ of Math.}\ 92, 1970) that, assuming the consistency of an inaccessible
 cardinal, it is consistent with the other axioms of set theory
 (including the axiom of dependent choice, enough for analysis) that every
 subset of $\R$ is Lebesgue measurable.
@@ -833,8 +847,10 @@ $m_*(V)=0$. If $\mout(V)$ were $0$, $V$ would be null, hence measurable
 \end{proof}
 
 \begin{remark}
-Compact sets give the same inner measure as closed sets, by the argument
-of \cref{measurable-sets:exr:inner}. The criterion (ii) is not used as the
+Compact sets give the same inner measure as closed sets: compact sets are
+closed, and if $F\subset E$ is closed, the compact sets
+$F\cap[-n,n]^d$ increase to $F$, so $m(F\cap[-n,n]^d)\to m(F)$ by
+continuity from below (\cref{measurable-sets:cor:rules}). The criterion (ii) is not used as the
 definition of measurability for two reasons. It fails without the
 hypothesis $\mout(E)<\infty$ (\cref{measurable-sets:exr:inner-measure}).
 And it needs closed sets, so it does not carry over to abstract measure
@@ -990,17 +1006,18 @@ Let $\psi(x)=x+F(x)$ on $[0,1]$, with $F$ the Cantor function.
 \begin{proof}
 (i) $\psi$ is continuous, strictly increasing as the sum of a strictly
 increasing and an increasing function, with $\psi(0)=0$ and $\psi(1)=2$.
-By the intermediate value theorem it is onto $[0,2]$, so it is a bijection.
-A strictly increasing continuous bijection between intervals has a
-continuous inverse (a standard result of real analysis: the inverse is
-increasing and its image is an interval, so it has no jumps).
+By the intermediate value theorem it is onto $[0,2]$, so it is a bijection,
+and its inverse is continuous (\emph{Real Analysis}, Theorem~6.26: a
+continuous strictly increasing function on an interval has a continuous
+inverse).
 
 (ii) $\psi(C)$ is the continuous image of a compact set, hence compact,
 and measurable. On an open interval $(a,b)$ removed from $[0,1]$ in the
 construction of $C$, $F$ is constant, say equal to $c$, so $\psi$ maps
-$(a,b)$ onto $(a+c,b+c)$, an interval of the same length. These images are
-pairwise disjoint ($\psi$ is injective), and their union is
-$\psi([0,1]\setminus C)$. By countable additivity and
+$(a,b)$ onto $(a+c,b+c)$, an interval of the same length. The removed
+intervals are pairwise disjoint with union $[0,1]\setminus C$
+(\cref{outer-measure:lem:removed}); so their images are pairwise disjoint
+($\psi$ is injective), and their union is $\psi([0,1]\setminus C)$. By countable additivity and
 \cref{measurable-sets:ex:compute}(b),
 $m\bigl(\psi([0,1]\setminus C)\bigr)=m([0,1]\setminus C)=1$. Since
 $\psi(C)$ and $\psi([0,1]\setminus C)$ partition $[0,2]$,
@@ -1075,7 +1092,8 @@ See the reading guide, Chapter~2.
         sets; a set of finite outer measure is measurable iff
         $m_*(E)=\mout(E)$. A Vitali set has inner measure $0$.
   \item The Cantor function is continuous, increasing from $0$ to $1$ and
-        constant off the Cantor set; $x\mapsto x+F(x)$ maps the null set
+        constant on each interval removed in the construction of the
+        Cantor set; $x\mapsto x+F(x)$ maps the null set
         $C$ onto a set of measure $1$, which yields a measurable set that
         is not Borel.
 \end{itemize}

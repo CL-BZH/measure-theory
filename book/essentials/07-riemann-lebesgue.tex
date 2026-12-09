@@ -108,9 +108,11 @@ $n\to\infty$ for every $f\in\mathcal L^1(\R)$
 \end{essmethod}
 
 \begin{essthm}[1]{The Riemann integrable functions are not complete}
-  {riemann-lebesgue:prop:holes} Let $K$ be a fat Cantor set in $[0,1]$
-(positive measure, no interior), $U=[0,1]\setminus K$, and $U_n$ the
-complement of the $n$-th stage of its construction. The indicators
+  {riemann-lebesgue:prop:holes} Let $K_0=[0,1]$, let $K_n$ be obtained from
+$K_{n-1}$ by removing an open interval of length $4^{-n}$ from the middle
+of each of its $2^{n-1}$ intervals, and $K=\bigcap_nK_n$, a closed set with
+$m(K)=\frac12$ and no interior (a fat Cantor set). Let $U=[0,1]\setminus
+K$ and $U_n=[0,1]\setminus K_n$. The indicators
 $\ind_{U_n}$ are Riemann integrable and form a Cauchy sequence for
 $\int|f-g|$, but their limit $\ind_U$ is not equal almost everywhere to any
 Riemann integrable function.

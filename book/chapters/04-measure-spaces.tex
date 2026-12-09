@@ -70,17 +70,31 @@ $\sigma$-algebra $\mathcal A$ on $X$. The elements of $\mathcal A$ are the
         $\{\varnothing,\{1,3,5\},\{2,4,6\},X\}$: the information ``is the
         result odd?''. Every finite $\sigma$-algebra is of this form
         (\cref{measure-spaces:exr:finite}).
-  \item \emph{Trace.} If $(X,\mathcal A)$ is a measurable space and
-        $Y\subset X$, then $\{A\cap Y:A\in\mathcal A\}$ is a
-        $\sigma$-algebra on $Y$, the \emph{trace} of $\mathcal A$ on $Y$:
-        it contains $\varnothing\cap Y$, and
-        $Y\setminus(A\cap Y)=(X\setminus A)\cap Y$ and
-        $\bigcup_n(A_n\cap Y)=(\bigcup_nA_n)\cap Y$. If $Y\in\mathcal A$,
-        the trace consists of the sets of $\mathcal A$ contained in $Y$.
-        We define $\mathcal B([0,1])$ as the trace of $\mathcal B(\R)$ on
-        $[0,1]$, and similarly $\mathcal L(E)$ for $E\subset\R^d$.
 \end{enumerate}
 \end{example}
+
+\begin{lemma}[Trace of a $\sigma$-algebra]
+\label{measure-spaces:lem:trace}
+Let $(X,\mathcal A)$ be a measurable space and $Y\subset X$. Then
+$\mathcal A_Y=\{A\cap Y:A\in\mathcal A\}$ is a $\sigma$-algebra on $Y$. If
+$Y\in\mathcal A$, then $\mathcal A_Y=\{A\in\mathcal A:A\subset Y\}$.
+\end{lemma}
+
+\begin{proof}
+$\mathcal A_Y$ contains $\varnothing=\varnothing\cap Y$; for $A\in\mathcal
+A$, $Y\setminus(A\cap Y)=(X\setminus A)\cap Y$; and
+$\bigcup_n(A_n\cap Y)=(\bigcup_nA_n)\cap Y$. If $Y\in\mathcal A$, each
+$A\cap Y$ is in $\mathcal A$ and contained in $Y$; conversely a set
+$A\in\mathcal A$ with $A\subset Y$ is $A\cap Y$.
+\end{proof}
+
+\begin{definition}[Trace $\sigma$-algebra]
+\label{measure-spaces:def:trace}
+The $\sigma$-algebra $\mathcal A_Y$ of \cref{measure-spaces:lem:trace} is
+the \emph{trace} of $\mathcal A$ on $Y$. For $Y\subset\R^d$, $\mathcal
+B(Y)$ and $\mathcal L(Y)$ are the traces of $\mathcal B(\R^d)$ and
+$\mathcal L(\R^d)$ on $Y$; for instance $\mathcal B([0,1])$.
+\end{definition}
 
 In probability, a $\sigma$-algebra describes \emph{information}: the
 events whose occurrence can be decided. Example (c) is the simplest case:
@@ -100,8 +114,8 @@ Each of the following families generates $\mathcal B(\R)$:
   \item the half-open intervals $(a,b]$;
   \item the half-lines $(-\infty,b]$;
 \end{enumerate}
-with $a<b$ real; in (ii) and (iii) the end points can moreover be taken
-rational.
+with $a<b$ real in (i) and (ii), and $b$ real in (iii); in (ii) and (iii)
+the end points can moreover be taken rational.
 \end{proposition}
 
 \begin{proof}
@@ -162,7 +176,10 @@ $X_n\in\mathcal A$ and $\mu(X_n)<\infty$.
         finitely many $E_n$ are non-empty and all are finite; if it is
         infinite, either some $E_n$ is infinite or infinitely many $E_n$ are
         non-empty, and in both cases the sum is $+\infty$. On $\N$ it is
-        $\sigma$-finite; on $\R$ it is not.
+        $\sigma$-finite ($\N$ is the union of the finite sets
+        $\{1,\dots,n\}$); on $\R$ it is not, since a countable union of
+        sets of finite counting measure, that is of finite sets, is
+        countable, while $\R$ is not (\cref{outer-measure:cor:uncountable}).
   \item \emph{Point mass.} For $x\in X$, the \emph{Dirac measure} on
         $\Pow(X)$ is $\delta_x(E)=1$ if $x\in E$ and $0$ otherwise.
   \item \emph{Weighted points.} If $x_1,x_2,\dots\in X$ and
@@ -727,8 +744,13 @@ of non-empty intervals. Each $(a_i,b_i]$ is the disjoint union of the
 non-empty intervals $(a_i,b_i]\cap(c_j,d_j]$, which, ordered from left to
 right, are consecutive: if the right end $t$ of one were smaller than the
 left end $s$ of the next, the points of $(t,s]$ would lie in
-$(a_i,b_i]$ but in none of the pieces. Their sum of
-$F(\text{right end})-F(\text{left end})$ telescopes to $F(b_i)-F(a_i)$:
+$(a_i,b_i]$ but in none of the pieces. In the same way the leftmost
+piece starts at $a_i$ (otherwise the points of $(a_i,s]$, with $s$ its
+left end, would lie in no piece), and the rightmost piece ends at $b_i$
+(its right end is at most $b_i$, and $b_i$ lies in some piece, whose
+right end is then $b_i$). Their sum of
+$F(\text{right end})-F(\text{left end})$ therefore telescopes to
+$F(b_i)-F(a_i)$:
 all the intermediate end points are real, so the cancelling values of $F$
 are finite. Hence the first sum equals the sum over all non-empty
 intersections $(a_i,b_i]\cap(c_j,d_j]$, and by symmetry so does the
@@ -834,15 +856,16 @@ jumps.
 \begin{proposition}[Atoms and jumps]
 \label{measure-spaces:prop:atoms}
 For every $x\in\R$, $\mu_F(\{x\})=F(x)-F(x^-)$, where
-$F(x^-)=\lim_{t\uparrow x}F(t)$. Consequently $\mu_F([a,b])=F(b)-F(a^-)$,
-$\mu_F((a,b))=F(b^-)-F(a)$, and $\mu_F$ gives positive mass to a point
-exactly when $F$ jumps there.
+$F(x^-)=\lim_{t\uparrow x}F(t)$. Consequently $\mu_F([a,b])=F(b)-F(a^-)$
+for real $a\le b$, $\mu_F((a,b))=F(b^-)-F(a)$ for real $a<b$, and $\mu_F$
+gives positive mass to a point exactly when $F$ jumps there.
 \end{proposition}
 
 \begin{proof}
 $(x-\frac1n,x]\downarrow\{x\}$ and $\mu_F((x-1,x])<\infty$, so by
 continuity from above $\mu_F(\{x\})=\lim_n(F(x)-F(x-\frac1n))=F(x)-F(x^-)$.
-Adding or removing an end point,
+Adding the end point $a\notin(a,b]$, and removing the end point $b$,
+which lies in $(a,b]$ when $a<b$,
 \[
   \mu_F([a,b])=\mu_F(\{a\})+\mu_F((a,b])=F(a)-F(a^-)+F(b)-F(a)
   =F(b)-F(a^-),
@@ -939,13 +962,16 @@ Extend the Cantor function $F$ of
 $1$ on $(1,\infty)$. It is continuous and increasing, so $\mu_F$ is a
 probability measure with no atoms. On each open interval $(a,b)$ removed
 in the construction of the Cantor set $C$, $F$ is constant, so
-$\mu_F((a,b))=F(b^-)-F(a)=0$. Adding over the countably many removed
-intervals, $\mu_F([0,1]\setminus C)=0$, and $\mu_F(\R\setminus[0,1])=0$; so
+$\mu_F((a,b))=F(b^-)-F(a)=0$. The removed intervals are countably many,
+pairwise disjoint, with union $[0,1]\setminus C$
+(\cref{outer-measure:lem:removed}); adding over them,
+$\mu_F([0,1]\setminus C)=0$, and $\mu_F(\R\setminus[0,1])=0$; so
 $\mu_F(C)=1$ although $m(C)=0$. For instance
 $\mu_F([0,\frac13])=F(\frac13)-F(0)=\frac12$ and
 $\mu_F([\frac29,\frac13])=\frac12-\frac14=\frac14$. The Cantor
 distribution is the law of $\sum_{k\ge1}2\xi_k3^{-k}$ with independent fair
-coin tosses $\xi_k\in\{0,1\}$ (\cref{ch:probability-spaces}); it has
+coin tosses $\xi_k\in\{0,1\}$ (\cref{probability-spaces:ex:cantor-law}); it
+has
 neither atoms nor a density (\cref{ch:signed-rn}), a third kind of
 behaviour beside the two of \cref{measure-spaces:ex:mixed}.
 \end{example}

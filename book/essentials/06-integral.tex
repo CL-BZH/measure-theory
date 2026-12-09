@@ -145,12 +145,13 @@ measure space).
         Fatou's lemma.
   \item Otherwise: find one integrable $g$, independent of $n$, with
         $|f_n|\le g$, and apply dominated convergence. Usual dominating
-        functions: a constant on a finite measure space; $e^{-x}$ for
-        $(1-\frac xn)^n\ind_{[0,n]}$; a bound from a Taylor expansion or the
-        mean value theorem.
+        functions: a constant on a finite measure space (the constant $1$
+        for $(1-\frac xn)^n$ on $[0,1]$, \exr{integral:exr:dct}); a bound
+        from a Taylor expansion or the mean value theorem.
   \item For a series $\sum_nf_n$: monotone convergence if $f_n\ge0$;
-        dominated convergence with $g=\sum_n|f_n|$ if $\sum_n\int|f_n|<
-        \infty$.
+        if $\sum_n\int|f_n|<\infty$, dominated convergence with
+        $g=\sum_n|f_n|$ gives $\int\sum_nf_n=\sum_n\int f_n$
+        (\bk{integral:cor:series}).
 \end{steps}
 \end{essmethod}
 
@@ -176,7 +177,7 @@ difference quotients of $f(x,\cdot)$ are values of $\partial_tf$, hence
 bounded by $g$; apply dominated convergence along any sequence $h_n\to0$.}
 \end{essthm}
 
-\begin{essex}[3]{The Gamma function is infinitely differentiable}
+\begin{essex}[2]{The Gamma function is infinitely differentiable}
   {integral:ex:gamma} For $x>0$,
 $\Gamma(x)=\int_{(0,\infty)}t^{x-1}e^{-t}\,dt$ (a Lebesgue integral). No
 single function dominates the integrand for all $x>0$, but on each $(a,b)$
@@ -204,7 +205,8 @@ Y\to[0,\infty]$ measurable. Then $\int_Yg\,d(T_*\mu)=\int_Xg\circ T\,d\mu$.
 The same holds for $g\in\mathcal L^1(T_*\mu)$, and then $g\circ T\in \mathcal
 L^1(\mu)$. In probability this is the transfer formula $\E[g(Z)]=\int_\R
 g\,d\Prob_Z$ for a random variable $Z$ with law $\Prob_Z$ and Borel
-$g\colon\R\to\R$ (\bk{expectation:prop:transfer}).
+$g\colon\R\to\R$ that is non-negative or $\Prob_Z$-integrable
+(\bk{expectation:prop:transfer}).
 \end{essthm}
 
 \begin{essthm}[2]{Translations and restrictions}{integral:lem:translation}
@@ -213,6 +215,16 @@ $\int h(x+y)\,dx=\int h(x)\,dx$. For a measure space $(X,\mathcal A,\mu)$, a
 set $A\in\mathcal A$, the restriction $\mu_A(E)=\mu(E\cap A)$ and measurable
 $g\colon X\to[0,\infty]$, $\int g\,d\mu_A=\int_Ag\,d\mu$
 (\bk{integral:lem:restriction}).
+\end{essthm}
+
+\begin{essthm}[2]{Sums are integrals for counting measure}{integral:rem:families}
+For counting measure $\#$ on $\N$ (every subset measurable) and
+$f\colon\N\to[0,\infty]$, $\int f\,d\#=\sum_{n\ge1}f(n)$. A function
+$f\colon\N\to\R$ is integrable for $\#$ if and only if
+$\sum_n|f(n)|<\infty$, and then $\int f\,d\#=\sum_nf(n)$. For a countable
+index set $I$, the integral of $a\ge0$ for counting measure is
+$\sup\{\sum_{i\in J}a_i:J\subset I\text{ finite}\}$, independent of any
+ordering of $I$.
 \end{essthm}
 
 \begin{esspitfall}
@@ -225,10 +237,15 @@ $g\colon X\to[0,\infty]$, $\int g\,d\mu_A=\int_Ag\,d\mu$
         $\ind_{[n,n+1]}$ on $\R$ (\bk{integral:ex:fatou-strict}). It also
         needs $f_n\ge0$: for $f_n=-n\ind_{(0,1/n)}$ on $[0,1]$ with Lebesgue
         measure the inequality fails (\exr{integral:exr:fatou-sign}).
-  \item Dominated convergence needs a single $g$ that works for all $n$.
+  \item Dominated convergence needs a single $g$ that works for all $n$:
+        the tents of \bk{why-measure:ex:spike} tend to $0$ with integrals
+        $1$, and $\sup_nf_n\ge\frac1{4x}$ on $(0,\frac12]$ is not
+        integrable.
   \item Integrability requires $f$ to be measurable, not only
-        $\int|f|<\infty$. And $\int f$ is not defined when $\int f^+=\int
-        f^-=\infty$.
+        $\int|f|<\infty$: $f=\ind_V-\ind_{[0,1]\setminus V}$, $V$ a Vitali
+        set, has $|f|=\ind_{[0,1]}$ but is not measurable. And $\int f$ is
+        not defined when $\int f^+=\int f^-=\infty$, as for $\frac{\sin
+        x}x$ on $[0,\infty)$.
   \item $f<\infty$ almost everywhere does not give $\int f<\infty$: for
         $f=\sum_n\ind_{[0,1/n]}$ on $[0,1]$, $f$ is finite on $(0,1]$ but
         $\int f=\sum_n\frac1n=\infty$ (\exr{integral:exr:series}).

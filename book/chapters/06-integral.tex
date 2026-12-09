@@ -447,8 +447,21 @@ $\int|f|\,d\mu<\infty$, and then its integral is
   \int f\,d\mu=\int f^+\,d\mu-\int f^-\,d\mu\in\R ,
 \]
 a difference of two finite numbers by \cref{integral:lem:parts}. We write
-$\mathcal L^1(\mu)$ for the set of integrable functions, and
-$\int_Ef\,d\mu=\int f\ind_E\,d\mu$.
+$\mathcal L^1(\mu)$ for the set of integrable functions, and, for
+$E\in\mathcal A$, $\int_Ef\,d\mu=\int f\ind_E\,d\mu$: the function
+$f\ind_E$ is measurable, with $(f\ind_E)^\pm=f^\pm\ind_E$
+(\cref{measurable-functions:lem:extended-operations}(i)), and integrable
+since $|f\ind_E|\le|f|$.
+
+For a function $h\colon E\to[-\infty,\infty]$ defined only on a set
+$E\in\mathcal A$, measurable for the trace $\sigma$-algebra
+(\cref{measure-spaces:def:trace}), let $\tilde h$ be its extension by $0$,
+measurable on $X$ by
+\cref{measurable-functions:lem:extended-operations}(iii). Then $h$ is
+\emph{integrable on $E$} if $\tilde h$ is integrable, and $\int_Eh\,d\mu=
+\int\tilde h\,d\mu$, when $\tilde h$ is integrable or $h\ge0$. If $h$ is
+the restriction to $E$ of a measurable $f$ on $X$, then $\tilde h=
+f\ind_E$, so this is the integral $\int_Ef\,d\mu$ defined above.
 \end{definition}
 
 For instance, translation invariance (\cref{integral:lem:translation})
@@ -457,9 +470,14 @@ $h(\cdot+y)$ are $h^+(\cdot+y)$ and $h^-(\cdot+y)$, whose integrals are
 those of $h^+$ and $h^-$, so $\int h(x+y)\,dx=\int h(x)\,dx$.
 
 An integrable function is finite almost everywhere
-(\cref{integral:prop:first}(v)); changing it on a null set changes neither
-integrability nor the integral (\cref{integral:cor:mct}(iv)), so we may and
-do assume integrable functions real-valued when adding them.
+(\cref{integral:prop:first}(v)); changing it on a null set, in a way that
+keeps it measurable, changes neither integrability nor the integral
+(\cref{integral:cor:mct}(iv), applied to $f^\pm$). For instance setting it
+to $0$ on the measurable null set $\{|f|=\infty\}$, that is replacing $f$
+by $f\ind_{\{|f|<\infty\}}$, is such a change; so we may and do assume
+integrable functions real-valued when adding them. (Without
+measurability the statement fails in a space that is not complete:
+\cref{measurable-functions:exr:ae-limit}.)
 
 \begin{theorem}[Linearity and monotonicity]
 \label{integral:thm:linearity}
@@ -522,9 +540,11 @@ $n$. Then $f$ is integrable,
 Each of the countably many exceptional sets (where $f_n\not\to f$, or
 $|f_n|>g$ for some $n$, or $g=\infty$) lies in a measurable null set; let
 $N$ be the union of these null sets, a null set. Replacing all functions by
-$0$ on $N$ keeps them measurable and changes no integral
-(\cref{integral:cor:mct}(iv), applied to positive and negative parts), so we may assume that everything holds
-everywhere and $g$ is real-valued. Then $|f|\le g$, so $f$ is integrable.
+$0$ on $N$, that is multiplying them by $\ind_{X\setminus N}$, keeps them
+measurable (\cref{measurable-functions:lem:extended-operations}(i)) and
+changes no integral (\cref{integral:cor:mct}(iv), applied to positive and
+negative parts), so we may assume that everything holds everywhere and $g$
+is real-valued. Then $|f|\le g$, so $f$ is integrable.
 The functions $2g-|f_n-f|$ are non-negative (as $|f_n-f|\le2g$) and
 converge to $2g$. By Fatou's lemma and linearity,
 \[
@@ -532,6 +552,27 @@ converge to $2g$. By Fatou's lemma and linearity,
 \]
 Since $\int2g<\infty$, it can be subtracted: $\limsup_n\int|f_n-f|\le0$.
 Finally $|\int f_n-\int f|\le\int|f_n-f|\to0$.
+\end{proof}
+
+\begin{corollary}[Integrating a series term by term]
+\label{integral:cor:series}
+Let $f_1,f_2,\dots$ be integrable with $\sum_n\int|f_n|\,d\mu<\infty$. Then
+$\sum_nf_n(x)$ converges absolutely for almost every $x$; its sum $f$, set
+to $0$ where the series does not converge absolutely, is integrable, and
+$\int f\,d\mu=\sum_n\int f_n\,d\mu$.
+\end{corollary}
+
+\begin{proof}
+Let $g=\sum_n|f_n|$, measurable with values in $[0,\infty]$. By the series
+form of monotone convergence (\cref{integral:cor:mct}(iii)),
+$\int g=\sum_n\int|f_n|<\infty$, so $g$ is integrable and the set
+$A=\{g<\infty\}$, where the series converges absolutely, has a null
+complement (\cref{integral:prop:first}(v)). The partial sums
+$S_N=\sum_{n\le N}f_n\ind_A$ are measurable, converge to $f=(\sum_n
+f_n)\ind_A$ everywhere (so $f$ is measurable), and $|S_N|\le g$. By
+dominated convergence $f$ is integrable and $\int f=\lim_N\int S_N=
+\lim_N\sum_{n\le N}\int f_n\ind_A=\sum_n\int f_n$, using linearity and
+$\int f_n\ind_A=\int f_n$ ($f_n=f_n\ind_A$ almost everywhere).
 \end{proof}
 
 \begin{keyidea}[Three convergence theorems]
@@ -758,9 +799,11 @@ convergence (\cref{integral:cor:mct}(iii)) it suffices that
 $\int c\ind_{\{n\}}\,d\#=c$ for $c\in[0,\infty]$. For finite $c$ this is
 the integral of a simple function, $c\,\#(\{n\})=c$; for $c=\infty$, the
 simple functions $k\ind_{\{n\}}\le\infty\ind_{\{n\}}$ give
-$\int\infty\ind_{\{n\}}\,d\#\ge k$ for every $k$. A function is integrable for counting measure exactly when
-$\sum_n|f(n)|<\infty$, and then its integral is the sum of the absolutely
-convergent series. So the theory of absolutely convergent series is a
+$\int\infty\ind_{\{n\}}\,d\#\ge k$ for every $k$. Applied to $|f|$, this
+shows that a function $f\colon\N\to\R$ is integrable for counting measure
+exactly when $\sum_n|f(n)|<\infty$; and then, applied to $f^+$ and $f^-$,
+$\int f\,d\#=\sum_nf^+(n)-\sum_nf^-(n)=\sum_nf(n)$, the difference of two
+convergent series being the sum of the absolutely convergent series. So the theory of absolutely convergent series is a
 special case of integration, and the convergence theorems become theorems
 about series.
 
@@ -819,13 +862,15 @@ $\int_0^\infty\frac{\sin x}{x}\,dx$ (the pitfall on conditional
 convergence in \cref{why-measure:pitfall:sinc}): it
 has a value, but only as a limit in a stated order, and it is not a
 summable family. Riemann's rearrangement theorem (the terms of such a
-series can be reordered to give any sum in $[-\infty,+\infty]$) is the
+series can be reordered to give any real sum: \emph{Real Analysis},
+Theorem~4.22) is the
 counterpart of the fact that such an integral depends on how $[0,\infty)$
 is exhausted. In particular, a real series whose sum is the same in every
 order converges absolutely: for real families, ``independent of the
 order'' and ``absolutely summable'' mean the same. In
-infinite-dimensional Banach spaces they do not (Dvoretzky--Rogers
-theorem), which is one of the difficulties of integrating vector-valued
+infinite-dimensional Banach spaces they do not (A.~Dvoretzky and
+C.~A. Rogers, ``Absolute and unconditional convergence in normed linear
+spaces'', \emph{Proc.\ Nat.\ Acad.\ Sci.\ USA} 36, 1950), which is one of the difficulties of integrating vector-valued
 functions.
 
 The companion book \emph{Real Analysis} develops the left column without

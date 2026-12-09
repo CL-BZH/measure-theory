@@ -111,7 +111,7 @@ For $f\colon X\to[0,\infty]$ measurable on $(X,\mathcal A)$, let
 $\varphi_n(x)=\lfloor2^nf(x)\rfloor/2^n$ if $f(x)<n$ and $\varphi_n(x)=n$ if
 $f(x)\ge n$: round $f$ down on a grid of mesh $2^{-n}$, and cap it at $n$.
 Each $\varphi_n$ is simple and measurable (its level sets are of the form
-$\{k2^{-n}\le f<(k+1)2^{-n}\}$). The grid of step $2^{-(n+1)}$ refines that of
+$\{k2^{-n}\le f<(k+1)2^{-n}\}$, or $\{f\ge n\}$). The grid of step $2^{-(n+1)}$ refines that of
 step $2^{-n}$, so $\varphi_n\le\varphi_{n+1}$. Where $f(x)<n$, $0\le
 f(x)-\varphi_n(x)<2^{-n}$; where $f(x)=\infty$, $\varphi_n(x)=n\to\infty$.
 \end{essproof}
@@ -180,7 +180,9 @@ continuous.
 \begin{tight}
   \item The target carries Borel sets, not Lebesgue sets. If we asked
         preimages of Lebesgue measurable sets to be Lebesgue measurable,
-        even some continuous functions would fail.
+        even some continuous functions would fail: for the homeomorphism
+        $\psi$ of the next item, $(\psi^{-1})^{-1}(M)=\psi(M)$ is not
+        Lebesgue measurable, although $M$ is.
   \item The order of composition matters. If $f$ is Lebesgue measurable and
         $g$ is Borel, $g\circ f$ is Lebesgue measurable. But $f\circ g$ can
         fail to be measurable even when $g$ is continuous: with the

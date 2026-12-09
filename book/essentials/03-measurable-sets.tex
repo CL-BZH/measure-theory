@@ -160,8 +160,13 @@ are preserved by the homeomorphism $\psi$.
         $[n,\infty)$ decrease to $\varnothing$, but each has measure
         $\infty$ (\bk{measurable-sets:ex:above}).
   \item A continuous function can map a null set onto a set of positive
-        measure ($\psi$ above), and the preimage of a Lebesgue measurable
-        set by a continuous function need not be Lebesgue measurable.
+        measure: $\psi(x)=x+F(x)$, with $F$ the Cantor function, maps the
+        null Cantor set onto a set of measure $1$
+        (\bk{measurable-sets:thm:not-borel}). And the preimage of a
+        Lebesgue measurable set by a continuous function need not be
+        Lebesgue measurable: for the non-measurable $W\subset\psi(C)$, the
+        null set $M=\psi^{-1}(W)$ has preimage $W$ under the continuous
+        map $\psi^{-1}$.
         Preimages of Borel sets by continuous functions are always Borel.
 \end{tight}
 \end{esspitfall}

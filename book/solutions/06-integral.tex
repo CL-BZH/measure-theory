@@ -138,16 +138,17 @@ $F'(t)=\frac{t\cos t-\sin t}{t^2}$, and $F'(\pi)=\frac{\pi\cdot(-1)-0}{\pi^2}
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:expectation}
-\emph{$\E[U^2]$.} Take $\Omega=[0,1]$ with Lebesgue measure and $U(\omega)=
-\omega$; then $\Prob_U=m$ on $[0,1]$. By
-Theorem~\ref*{book-integral:thm:pushforward} with $g(x)=x^2$, and
-Proposition~\ref*{book-integral:prop:riemann},
+\emph{$\E[U^2]$.} Take $\Omega=[0,1)$ with Lebesgue measure and
+$U(\omega)=\omega$; then $\Prob_U(B)=m(B\cap[0,1))$ for Borel $B$, that is
+$\Prob_U=m_{[0,1)}$. By Theorem~\ref*{book-integral:thm:pushforward} with
+$g(x)=x^2$, Lemma~\ref*{book-integral:lem:restriction} and
+Proposition~\ref*{book-integral:prop:riemann} (the point $1$ is null),
 \[
-  \E[U^2]=\int_\Omega U^2\,d\Prob=\int_\R x^2\,d\Prob_U(x)=\int_0^1x^2\,dx
-  =\frac13 .
+  \E[U^2]=\int_\Omega U^2\,d\Prob=\int_\R x^2\,d\Prob_U(x)
+  =\int_{[0,1)}x^2\,dm(x)=\int_0^1x^2\,dx=\frac13 .
 \]
-\emph{$\E[X]$.} $X=-\ln(1-U)$ is non-negative, finite except at $\omega=1$
-(a null set), and $\E[X]=\int_{[0,1)}-\ln(1-u)\,dm(u)$. The functions
+\emph{$\E[X]$.} $X=-\ln(1-U)$ is non-negative and finite on $[0,1)$,
+and $\E[X]=\int_{[0,1)}-\ln(1-u)\,dm(u)$. The functions
 $h_n=-\ln(1-u)\,\ind_{[0,1-1/n]}(u)$ increase to $-\ln(1-u)$ on $[0,1)$.
 Each is continuous on $[0,1-\frac1n]$, where
 $\frac{d}{du}\bigl[(1-u)\ln(1-u)-(1-u)\bigr]=-\ln(1-u)$, so

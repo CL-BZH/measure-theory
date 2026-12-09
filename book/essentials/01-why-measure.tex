@@ -59,10 +59,11 @@ integrable:
 \end{essmethod}
 
 \begin{essdef}[1]{Improper integral}{why-measure:def:improper}
-Let $f\colon[a,b)\to\R$, with $b\le+\infty$, be Riemann integrable on
-every $[a,c]$ with $a<c<b$. The improper integral is
-$\int_a^bf=\lim_{c\to b^-}\int_a^cf$ when this limit exists. If the
-improper integral of $|f|$ exists, so does that of $f$
+Let $a<b\le+\infty$ and $f\colon[a,b)\to\R$ be Riemann integrable on
+every $[a,c]$ with $a<c<b$. The improper integral \emph{converges} if
+$\lim_{c\to b^-}\int_a^cf$ exists and is finite, and then
+$\int_a^bf$ is this limit. If the improper integral of $|f|$ converges, so
+does that of $f$, and $\bigl|\int_a^bf\bigr|\le\int_a^b|f|$
 (\bk{why-measure:prop:abs-conv}).
 \end{essdef}
 
@@ -96,9 +97,9 @@ in the limit it becomes a point mass (a Dirac mass,
   {why-measure:ex:incomplete} Let $g_n$ on $[0,1]$ be $0$ on $[0,\frac12]$,
 $1$ on $[\frac12+\frac1n,1]$, and linear in between. For the distance
 $d_1(f,g)=\int_0^1|f-g|$ the sequence is Cauchy, but no continuous function is
-its limit (the limit would have to be $\ind_{(1/2,1]}$). Continuous functions,
-and Riemann integrable ones, are not complete for $d_1$; the space $L^1$ will
-be.
+its limit (the limit would have to be $\ind_{(1/2,1]}$). Continuous functions
+are not complete for $d_1$; nor are Riemann integrable ones
+(\bk{riemann-lebesgue:prop:holes}); the space $L^1$ will be.
 \end{essex}
 
 \begin{essex}[1]{An unbounded function}{why-measure:ex:sqrt}
@@ -131,7 +132,8 @@ finitely additive, monotone, finitely subadditive and translation invariant
 For a bounded $E\subset\R^d$, the Jordan inner measure is
 $\Jin(E)=\sup\{\mel(A):A\subset E\text{ elementary}\}$ and the Jordan
 outer measure is $\Jout(E)=\inf\{\mel(B):B\supset E\text{
-elementary}\}$. The set $E$ is Jordan measurable if they are equal. This
+elementary}\}$. The set $E$ is Jordan measurable if they are equal, and
+then its Jordan measure $\Jm(E)$ is the common value. This
 holds if and only if for every $\eps>0$ there are elementary sets
 $A\subset E\subset B$ with $\mel(B\setminus A)\le\eps$
 (\bk{why-measure:prop:squeeze}).
@@ -140,7 +142,7 @@ $A\subset E\subset B$ with $\mel(B\setminus A)\le\eps$
 \begin{essthm}[2]{Where Jordan measure stops}{why-measure:prop:jordan-stops}
 List $\Q\cap[0,1]$ as $r_1,r_2,\dots$. Every single point $\{r_k\}$ has Jordan
 measure $0$, but $\Q\cap[0,1]$ is not Jordan measurable: $\Jin=0$ (it contains
-no interval) and $\Jout=1$ (a finite union of intervals containing it must
+no interval of positive length) and $\Jout=1$ (a finite union of intervals containing it must
 cover $[0,1]$ up to finitely many points). So Jordan measurable sets are not
 closed under countable unions. \inwords{finitely many pieces cannot leave gaps
 between the rationals.}
@@ -160,9 +162,13 @@ $\Omega_f$ is Jordan measurable, and then $\int_a^bf=\Jm(\Omega_f)$.
         converges, but $\int_0^\infty\bigl|\frac{\sin x}x\bigr|\,dx=
         \infty$. The Lebesgue integral will not include such conditionally
         convergent improper integrals.
-  \item The two failures are different. Dirichlet's function falls
-        outside the theory. The spikes stay inside it, but the integrals
-        of the $f_n$ do not converge to the integral of their limit.
+  \item The two failures of limits are different. The increasing
+        Riemann integrable $f_k$ of \bk{why-measure:ex:increasing} converge
+        to Dirichlet's function $\ind_\Q$, which is not Riemann
+        integrable: the limit leaves the class. The spikes $f_n$ of
+        \bk{why-measure:ex:spike} converge to $0$, which is integrable,
+        but $\int_0^1f_n=1\not\to0$: the limit stays in the class, and
+        the integrals do not follow it.
 \end{tight}
 \end{esspitfall}
 
@@ -175,9 +181,11 @@ $\Omega_f$ is Jordan measurable, and then $\int_a^bf=\Jm(\Omega_f)$.
         $\frac pq$ in lowest terms, $0$ at irrationals) is continuous
         exactly at the irrationals and Riemann integrable with integral
         $0$.
-  \item \exr{why-measure:exr:dominate}: no function integrable on
-        $(0,1]$ dominates all the spikes $f_n$ of \bk{why-measure:ex:spike},
-        since their supremum is at least $\frac1{4x}$ for $0<x\le\frac12$.
+  \item \exr{why-measure:exr:dominate}: the supremum of the spikes $f_n$
+        of \bk{why-measure:ex:spike} is at least $\frac1{4x}$ for
+        $0<x\le\frac12$; so if $g\ge f_n$ for every $n$ and $g$ is Riemann
+        integrable on every $[a,1]$, $0<a<1$, then $\int_a^1g\to+\infty$ as
+        $a\to0$.
   \item \exr{why-measure:exr:null}: a bounded set $E\subset\R$ is Jordan null,
         that is, $\Jout(E)=0$, if and only if for every $\eps>0$ it can be
         covered by finitely many intervals of total length less than $\eps$.

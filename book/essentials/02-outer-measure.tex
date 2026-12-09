@@ -54,7 +54,9 @@ and every countable set is null (\bk{outer-measure:ex:countable}).
 
 \begin{essthm}[3]{Outer measure of elementary sets}{outer-measure:thm:elementary}
 For every elementary set $E\subset\R^d$ (a finite union of boxes),
-$\mout(E)$ equals its elementary measure. In particular $\mout(B)=|B|$
+$\mout(E)$ equals its elementary measure (the total volume of a
+decomposition of $E$ into finitely many disjoint boxes,
+\bk{why-measure:def:elementary-measure}). In particular $\mout(B)=|B|$
 for every box $B$.
 \end{essthm}
 
@@ -69,7 +71,9 @@ $|B|-\eps\le\sum_k|B_k|+\eps$; let $\eps\to0$.
 \end{essproof}
 
 \begin{essthm}[1]{Comparison with Jordan measure}{outer-measure:cor:jordan}
-For every bounded $E\subset\R^d$, $\Jin(E)\le\mout(E)\le\Jout(E)$; so if
+For every bounded $E\subset\R^d$, $\Jin(E)\le\mout(E)\le\Jout(E)$, where
+$\Jin$ and $\Jout$ are the Jordan inner and outer measures
+(\bk{why-measure:def:jordan-inner-outer}); so if
 $E$ is Jordan measurable, $\mout(E)$ is its Jordan measure. Also, every
 interval $[a,b]$ with $a<b$ is uncountable, since it has positive outer
 measure (\bk{outer-measure:cor:uncountable}).
@@ -79,8 +83,9 @@ measure (\bk{outer-measure:cor:uncountable}).
 Let $C_0=[0,1]$ and let $C_n$ be obtained from $C_{n-1}$ by removing the
 open middle third of each of its intervals; $C_n$ consists of $2^n$
 intervals of length $3^{-n}$. The Cantor set $C=\bigcap_nC_n$ is closed,
-null ($\mout(C)\le(2/3)^n$ for every $n$) and uncountable (it consists of
-the numbers with a ternary expansion using only the digits $0$ and $2$).
+null ($\mout(C)\le(2/3)^n$ for every $n$) and uncountable: every number
+$\sum_{k\ge1}a_k3^{-k}$ with digits $a_k\in\{0,2\}$ lies in $C$, and
+different digit sequences give different numbers.
 \end{essex}
 
 \begin{essex}[1]{Lower-dimensional sets}{outer-measure:ex:hyperplane}
@@ -118,8 +123,10 @@ $\mout(G)=\mout(E)$ (\exr{outer-measure:exr:gdelta}).
 \begin{esspitfall}
 \begin{tight}
   \item Outer measure is subadditive, not additive: there are disjoint
-        sets $E,F$ with $\mout(E\cup F)<\mout(E)+\mout(F)$. Such sets are
-        not measurable (Vitali's construction, next chapter).
+        sets $E,F$ with $\mout(E\cup F)<\mout(E)+\mout(F)$: for a Vitali
+        set $V\subset[0,1]$ (next chapter) and a $G_\delta$ set $G$ with
+        $V\subset G\subset[0,1]$ and $m(G)=\mout(V)$, take $E=V$ and
+        $F=G\setminus V$ (\bk{measurable-sets:cor:not-additive}).
   \item Null does not mean small in every sense. A null set can be
         uncountable (the Cantor set), dense ($\Q$) or unbounded (a line in
         $\R^2$). But a null set has empty interior

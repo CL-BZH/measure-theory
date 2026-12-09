@@ -82,8 +82,12 @@ $f=s$ almost everywhere.
 
 \emph{Step 4: conclusion.} Lebesgue measure is complete, so $f$ is
 measurable (\cref{measurable-functions:lem:ae}); it is bounded on
-a set of finite measure, hence integrable, and
-$\int f\,dm=\int s\,dm=\lim_kL(f,P_k)=\int_a^bf$.
+a set of finite measure, hence integrable. Since $f=s$ almost everywhere,
+$\int f\,dm=\int s\,dm$ (\cref{integral:cor:mct}(iv), applied to $f^\pm$
+and $s^\pm$). By dominated convergence, with the bound $|s_k|\le M$ on
+$[a,b]$, $\int s\,dm=\lim_k\int s_k\,dm=\lim_kL(f,P_k)$. Finally
+$L(f,P_k)\le\int_a^bf\le U(f,P_k)<L(f,P_k)+\frac1k$, so this limit is
+$\int_a^bf$.
 \end{proof}
 
 \begin{corollary}[Bounded convergence for Riemann integrals (Arzel\`a)]
@@ -255,8 +259,15 @@ and $f$ is Riemann integrable by Riemann's criterion.
 \begin{example}[Applying the criterion]
 \label{riemann-lebesgue:ex:criterion}
 \begin{enumerate}[label=(\alph*)]
-  \item Thomae's function is discontinuous exactly on $\Q\cap[0,1]$, a
-        null set: Riemann integrable.
+  \item Thomae's function ($f(\frac pq)=\frac1q$ for $\frac pq$ in lowest
+        terms, $f=0$ at irrationals) is discontinuous exactly on
+        $\Q\cap[0,1]$, a null set: Riemann integrable. Indeed, for
+        $\eps>0$ only finitely many $x\in[0,1]$ have $f(x)\ge\eps$ (those
+        $\frac pq$ with $q\le\frac1\eps$); an irrational $x$ has a
+        neighbourhood avoiding them, on which $|f-f(x)|=f<\eps$, so $f$ is
+        continuous at $x$; at $\frac pq$, $f=\frac1q>0$ while irrationals
+        arbitrarily close have $f=0$ (see also
+        \cref{why-measure:exr:thomae}).
   \item Dirichlet's function $\ind_\Q$ is discontinuous at every point of
         $[0,1]$: not Riemann integrable.
   \item For a set $E\subset[a,b]$, $\ind_E$ is discontinuous exactly on
@@ -264,9 +275,9 @@ and $f$ is Riemann integrable by Riemann's criterion.
         a point of the interior of $E$ or of its complement $\ind_E$ is
         constant, and every neighbourhood of a point of $\partial E$
         contains points of $E$ and of its complement. So $\ind_E$ is
-        Riemann integrable iff $\partial E$ is null, which by \cref{measurable-sets:exr:boundary}
-        and \cref{why-measure:exr:indicator} is again Jordan
-        measurability.
+        Riemann integrable iff $\partial E$ is null (the two points $a$, $b$
+        do not matter). That this is again Jordan measurability of $E$ is
+        \cref{measurable-sets:exr:boundary}; it is not used below.
   \item The indicator of the Cantor set is Riemann integrable (its
         boundary is $C$, null), with integral $0$; the indicator of the fat
         Cantor set $K$ of \cref{outer-measure:exr:fat-cantor} is not
@@ -304,10 +315,14 @@ every $[a,c]$, $a<c<b$.
 \end{theorem}
 
 \begin{proof}
-Take $c_n\uparrow b$ with $c_n>a$. On each $[a,c_n]$, $f$ is measurable and
-$\int_{[a,c_n]}f\,dm=\int_a^{c_n}f$ (\cref{riemann-lebesgue:thm:agree}); so
-$f$ is measurable on $[a,b)$, as the pointwise limit of
-$f\ind_{[a,c_n]}$.
+Take $c_n\uparrow b$ with $c_n>a$, and extend $f$ by $0$ outside $[a,b)$,
+as in \cref{integral:def:integrable}. By
+\cref{riemann-lebesgue:thm:agree}, applied to the restriction of $f$ to
+$[a,c_n]$, this restriction is measurable and $\int_{[a,c_n]}f\,dm=
+\int_a^{c_n}f$; with the convention of \cref{integral:def:integrable},
+this says that $f\ind_{[a,c_n]}$ is measurable on $\R$, with integral
+$\int_a^{c_n}f$. So $f\ind_{[a,b)}$ is measurable, as the pointwise limit
+of the $f\ind_{[a,c_n]}$.
 
 (i) $f\ind_{[a,c_n]}\uparrow f\ind_{[a,b)}$, so by monotone convergence
 $\int_{[a,b)}f\,dm=\lim_n\int_a^{c_n}f$, and the limit does not depend on
@@ -517,11 +532,14 @@ $\sum_{k=n+1}^N2^{k-1-n}4^{-k}$, and by continuity from above
   m(K\cap J)=L_n-\sum_{k>n}2^{k-1-n}4^{-k}=L_n-2^{-n-1}\sum_{k>n}2^{-k}
   =L_n-2^{-2n-1}=2^{-n-1}>0 .
 \]
-In particular $m(K)\ge m(K\cap J)>0$. And $J$ contains the open
+In particular $m(K)\ge m(K\cap J)>0$; for $n=0$, $J=[0,1]$, the formula
+gives $m(K)=\frac12$. And $J$ contains the open
 interval removed from it at step $n+1$, so $m(U\cap J)>0$. Since
 $h=\ind_U$ a.e., $h$ takes the value $1$ at points
 of $U\cap J$ and the value $0$ at points of $K\cap J$, in every
 neighbourhood of $x$. So $\omega_h(x)\ge1$: $h$ is discontinuous at $x$.
+The same argument shows that every neighbourhood of a point of $K$ meets
+$U$; so the closed set $K$ has empty interior, and its boundary is $K$.
 \end{proof}
 
 \begin{figure}[ht]

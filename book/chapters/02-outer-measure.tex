@@ -445,21 +445,48 @@ intervals obtained from different intervals of $A$ lie in disjoint sets.
 
 \begin{definition}[Cantor set]
 \label{outer-measure:def:cantor}
-Let $C_0=[0,1]$, and let $C_{n+1}$ be obtained from $C_n$ by removing the
-open middle third of each of its intervals; by
-\cref{outer-measure:lem:middle-thirds} and induction, $C_n$ is the union
-of $2^n$ disjoint closed intervals of length $3^{-n}$
-(\cref{outer-measure:fig:cantor}). The \emph{Cantor set} is
-$C=\bigcap_{n=0}^{\infty}C_n$.
+Let $\mathcal J_0=\{[0,1]\}$, and let $\mathcal J_{n+1}$ consist of the two
+closed intervals left by removing the open middle third of each interval
+of $\mathcal J_n$; by \cref{outer-measure:lem:middle-thirds} and induction,
+$\mathcal J_n$ consists of $2^n$ disjoint closed intervals of length
+$3^{-n}$. Let $C_n$ be their union (\cref{outer-measure:fig:cantor}), and
+call the $2^{n-1}$ open middle thirds removed from the intervals of
+$\mathcal J_{n-1}$ the intervals \emph{removed at step $n$}. The
+\emph{Cantor set} is $C=\bigcap_{n=0}^{\infty}C_n$.
 \end{definition}
+
+\begin{lemma}[The removed intervals]
+\label{outer-measure:lem:removed}
+The intervals removed at the steps $n\ge1$ are pairwise disjoint, and their
+union is $[0,1]\setminus C$.
+\end{lemma}
+
+\begin{proof}
+By construction, $C_n$ is $C_{n-1}$ minus the intervals removed at step
+$n$, each of which lies in an interval of $\mathcal J_{n-1}$, hence in
+$C_{n-1}$. So $C_{n-1}\setminus C_n$ is the union of the intervals removed
+at step $n$, and $C_0\supset C_1\supset\cdots$.
+
+\emph{Disjoint.} Two intervals removed at the same step $n$ lie in
+different intervals of $\mathcal J_{n-1}$, which are disjoint. An interval
+removed at step $n$ lies in $C_{n-1}$, and an interval removed at an
+earlier step $k<n$ is disjoint from $C_k\supset C_{n-1}$; so the two are
+disjoint.
+
+\emph{Union.} An interval removed at step $n$ lies in $C_{n-1}\setminus
+C_n\subset[0,1]\setminus C$. Conversely, let $x\in[0,1]\setminus C$. Since
+$x\in C_0$ and $x\notin C$, there is a least $n\ge1$ with $x\notin C_n$;
+then $x\in C_{n-1}\setminus C_n$, so $x$ lies in an interval removed at
+step $n$.
+\end{proof}
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[x=8cm,y=1cm]
   \input{figures/cantor-steps}
 \end{tikzpicture}
-\caption{The first five steps of the construction of the Cantor set:
-$C_{n+1}$ is obtained from $C_n$ by removing the open middle third of each
+\caption{The sets $C_0,\dots,C_4$ of the construction of the Cantor set
+(the first four steps): $C_{n+1}$ is obtained from $C_n$ by removing the open middle third of each
 of its intervals. $C_n$ consists of $2^n$ closed intervals of length
 $3^{-n}$, of total length $(\frac23)^n$, which tends to $0$. The Cantor set
 is what remains after all the steps.}
@@ -481,7 +508,8 @@ with $\mel(C_n)=2^n\cdot3^{-n}=(\frac23)^n$. By monotonicity and
 $n$, so $\mout(C)=0$. For instance $n=12$ gives
 $\mout(C)\le(\frac23)^{12}\approx0.0077$.
 
-\emph{Uncountable.} By induction on $n$, the intervals of $C_n$ are
+\emph{Uncountable.} By induction on $n$, the intervals of $\mathcal J_n$
+are
 \[
   J_{a_1\dots a_n}=\Bigl[\,\sum_{k=1}^{n}\frac{a_k}{3^k},\
   \sum_{k=1}^{n}\frac{a_k}{3^k}+\frac1{3^n}\Bigr],
@@ -500,9 +528,12 @@ first index where they differ, say $a_k=2$ and $a'_k=0$, then
   \phi(a)-\phi(a')\ge\frac{2}{3^k}-\sum_{j>k}\frac{2}{3^j}
   =\frac{2}{3^k}-\frac{1}{3^k}>0 .
 \]
-The set of sequences with values in $\{0,2\}$ is uncountable (Cantor's
-diagonal argument), and $\phi$ maps it injectively into $C$, so $C$ is
-uncountable.
+The set $S$ of sequences with values in $\{0,2\}$ is uncountable, by
+Cantor's diagonal argument: for any sequence $a^{(1)},a^{(2)},\dots$ in
+$S$, the sequence $b$ with $b_n=2-a^{(n)}_n$ is in $S$ and differs from
+each $a^{(n)}$ at the index $n$, so no sequence lists all of $S$. As
+$\phi$ maps $S$ injectively into $C$, $C$ is uncountable (a subset of a
+countable set is countable).
 \end{proof}
 
 \begin{intuition}
@@ -590,8 +621,10 @@ meet $F$ cover $F$, and no box is in both families. Hence
 \[
   \mout(E)+\mout(F)\le\sum_{B'_j\cap E\neq\varnothing}\vol{B'_j}
   +\sum_{B'_j\cap F\neq\varnothing}\vol{B'_j}
-  \le\sum_j\vol{B'_j}\le\mout(E\cup F)+\eps .\qedhere
+  \le\sum_j\vol{B'_j}\le\mout(E\cup F)+\eps .
 \]
+This holds for every $\eps>0$, so $\mout(E)+\mout(F)\le\mout(E\cup F)$,
+and the reverse inequality is subadditivity.
 \end{proof}
 
 \subsection{Almost disjoint boxes}
@@ -604,7 +637,11 @@ pairwise disjoint.
 
 For instance $[0,1]^2$ and $[1,2]\times[0,1]$ are almost disjoint: they
 share an edge, which is null. The interior of a box $\prod_iI_i$ is the
-open box $\prod_i\interior{I_i}$, with the same volume.
+open box $\prod_i\interior{I_i}$: if $x_i\in\interior{I_i}$ for every $i$,
+a small open cube around $x$ lies in the box; if some $x_i$ is an end point
+of $I_i$, every open cube around $x$ contains points whose $i$-th
+coordinate is outside $I_i$. Each $\interior{I_i}$ has the same end
+points as $I_i$, so the open box has the same volume.
 
 \begin{lemma}[Countable unions of almost disjoint boxes]
 \label{outer-measure:lem:almost-disjoint}
@@ -739,7 +776,8 @@ There is no maximal square of generation $0$: no unit square lies in the
 disk. The squares of generation $\le n$ are exactly the closed squares of
 side $2^{-n}$ inside the open disk $D^\circ$, regrouped: the partial sums
 are inner approximations, as in \cref{why-measure:ex:disk}, now organised
-as a single series (and the counts in the table agree with those of
+as a single series (the cumulative areas in the last column coincide
+with the inner approximations $2.0000,\dots,3.0752$ of
 \cref{why-measure:ex:disk}, computed for the closed disk). By \cref{outer-measure:lem:open-dyadic} the whole series
 sums to $\mout(D^\circ)$. Since the closed disk $D$ differs from $D^\circ$
 by the circle, a null set (it is the union of the graphs of the continuous
