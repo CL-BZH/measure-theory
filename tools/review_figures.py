@@ -13,7 +13,10 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
+from figvals import num, values
+
 FIG = Path(__file__).resolve().parent.parent / "book" / "figures"
+SCRIPT = "review_figures.py"
 GEN = {}
 
 
@@ -53,6 +56,8 @@ def level_set():
             lines.append(f"\\draw[bookexample!70,dotted] ({e:.4f},0) -- ({e:.4f},{t});")
     write("level-set", lines)
     print("level-set: {f > 0.7} =", [(round(lo, 4), round(hi, 4)) for lo, hi in ivs])
+    values("level-set", {"a": num(ivs[0][0], 3), "b": num(ivs[0][1], 3),
+                         "c": num(ivs[1][0], 3), "d": num(ivs[1][1], 3)}, SCRIPT)
 
 
 @figure("darboux-sixths")
@@ -108,6 +113,7 @@ def eps_trick():
                      f"\\node[font=\\scriptsize,anchor=east] at (-0.55,{-0.26*k:.2f}) {{${r.numerator}$}};")
     write("eps-trick", lines)
     print("eps-trick: total length of the first", n, "intervals", round(total, 6))
+    values("eps-trick", {"total": num(total, 3)}, SCRIPT)
 
 
 # ---------------------------------------------------------------- Chapter 3
@@ -140,6 +146,8 @@ def littlewood():
     # A lies inside [-1,1]^2, so the grid covers both sets
     print("littlewood: squares", len(sq), "m(A) =", len(sq) * h * h,
           "m(E) =", round(math.pi, 4), "m(E sym diff A) ~", round(diff * cell * cell, 3))
+    values("littlewood", {"squares": len(sq), "mA": f"{len(sq) * h * h:g}",
+                          "diff": num(diff * cell * cell, 2)}, SCRIPT)
 
 # ---------------------------------------------------------------- Chapter 5
 def F_example(x):
@@ -193,6 +201,8 @@ def inverse_transform():
           ["\\draw[thick,bookpitfall] plot coordinates {" + coords(c) + "};" for c in pieces])
     for u in (0.15, 0.4, 0.5, 0.75):
         print(f"inverse-transform: G({u}) = {G_example(u):.4f}")
+    values("inverse-transform", {"G04": f"{G_example(0.4):g}",
+                                 "G075": f"{G_example(0.75):g}"}, SCRIPT)
 
 
 @figure("egorov")
@@ -210,6 +220,7 @@ def egorov():
     N = next(n for n in range(1, 1000) if (1 - d) ** n < 0.05)
     print("egorov: sup over [0,0.9] of x^n is 0.9^n, below 0.05 from n =", N,
           "; 0.9^32 =", round(0.9 ** 32, 4))
+    values("egorov", {"N": N}, SCRIPT)
 
 # ---------------------------------------------------------------- Chapter 6
 @figure("mct-truncation")
@@ -225,10 +236,14 @@ def mct_truncation():
     lines.append("\\draw[bookpitfall,thick,dashed] plot coordinates {" + coords(top) + "};")
     write("mct-truncation", lines)
     # midpoint sums with the kink 1/n^2 as a grid point
+    mct = {}
     for n in (1, 2, 3, 4, 10):
         a, k = 1 / n ** 2, 200000
         val = n * a + sum(f(a + (i + 0.5) * (1 - a) / k) for i in range(k)) * (1 - a) / k
         print(f"mct-truncation: int min(f,{n}) = {val:.5f} (exact {2 - 1 / n:.5f})")
+        mct[n] = val
+    values("mct-truncation", {f"int{n}": f"{round(mct[n], 3):g}" for n in (1, 2, 3, 4)},
+           SCRIPT)
 
 
 def tent(n, x):
@@ -253,6 +268,8 @@ def tent_envelope():
     assert all(y >= 1 / (4 * x) - 1e-9 for x, y in env if x <= 0.5)
     for a in (0.1, 0.01, 0.001):
         print(f"tent-envelope: int_a^(1/2) 1/(4x) for a={a}: {math.log(1 / (2 * a)) / 4:.3f}")
+    values("tent-envelope", {f"a{k}": num(math.log(10 ** k / 2) / 4, 3) for k in (1, 2, 3)},
+           SCRIPT)
 
 # ---------------------------------------------------------------- Chapter 7
 @figure("step-approx")
@@ -272,6 +289,7 @@ def step_approx():
     write("step-approx", lines)
     lower = sum(f(i / k) for i in range(1, k + 1)) / k
     print(f"step-approx: int phi = {lower:.4f}, int |f-phi| = {2 - lower:.4f}")
+    values("step-approx", {"int": num(lower, 3), "gap": num(2 - lower, 3)}, SCRIPT)
 
 
 @figure("fat-cantor")
@@ -342,6 +360,8 @@ def layer_cake():
     print("layer-cake: {f > 0.6} =", [(round(a, 3), round(b, 3)) for a, b in runs],
           "measure", round(sum(b - a for a, b in runs), 3), "; f(0.8) =", round(bimodal(x0), 3),
           "; int_0^4.2 f =", round(total, 4))
+    values("layer-cake", {"level": num(sum(b - a for a, b in runs), 3),
+                          "area": num(total, 3)}, SCRIPT)
 
 # ---------------------------------------------------------------- Chapter 9
 @figure("ui-tails")
@@ -371,6 +391,8 @@ def ui_tails():
     for M in (2, 5, 10):
         print(f"ui-tails: M={M}: tall bumps {tail(lambda n: n, lambda n: 1/n, M):.4f}, "
               f"sqrt bumps {tail(lambda n: math.sqrt(n), lambda n: 1/n, M):.4f}")
+    values("ui-tails", {f"M{M}": f"{round(tail(lambda n: math.sqrt(n), lambda n: 1/n, M), 4):g}"
+                        for M in (2, 5, 10)}, SCRIPT)
 
 # ---------------------------------------------------------------- Chapter 10
 @figure("maximal")
@@ -395,6 +417,8 @@ def maximal():
         print(f"maximal: Mf({x}) = {M(x):.4f}, formula {1/(2*max(x, 1-x)):.4f}")
     t = 0.2
     print("maximal: {Mf > 0.2} =", (1 - 1 / (2 * t), 1 / (2 * t)), "measure", 1 / t - 1, "bound", 3 / t)
+    values("maximal", {"lo": f"{1 - 1 / (2 * t):g}", "hi": f"{1 / (2 * t):g}",
+                       "measure": f"{1 / t - 1:g}", "bound": f"{3 / t:g}"}, SCRIPT)
 
 
 @figure("jordan")
@@ -412,6 +436,7 @@ def jordan():
         "\\draw[bookpitfall,thick] plot coordinates {" + coords([(xs[i], V[i]) for i in pick]) + "};",
         "\\draw[bookexample,thick] plot coordinates {" + coords([(xs[i], V[i] - F(xs[i])) for i in pick]) + "};"])
     print(f"jordan: V(1) = {V[-1]:.4f}, V(1)-F(1) = {V[-1]-F(1):.4f}, max F = {max(F(x) for x in xs):.4f}")
+    values("jordan", {"V1": num(V[-1], 3)}, SCRIPT)
 
 # ---------------------------------------------------------------- Chapter 11
 def cantor(x, depth=30):
@@ -466,6 +491,8 @@ def three_parts():
     write("three-parts", lines)
     print("three-parts: F(0.5) =", round(F(0.5), 4), "F(0.25-) =", round(F(0.25 - 1e-9), 4),
           "F(0.25) =", round(F(0.25), 4), "cantor(1/3) =", cantor(1 / 3), "cantor(0.25) =", round(cantor(0.25), 4))
+    values("three-parts", {"left": f"{round(F(0.25 - 1e-12), 4):g}",
+                           "at": f"{round(F(0.25), 4):g}"}, SCRIPT)
 
 
 @figure("likelihood")
@@ -484,6 +511,7 @@ def likelihood():
     EQL = sum(L(x) * phi(x, 0) for x in grid) * h
     KL = sum(math.log(L(x)) * phi(x, 1) for x in grid) * h
     print(f"likelihood: E_Q[L] = {EQL:.5f}, KL(P||Q) = {KL:.5f}, L(0) = {L(0):.4f}, L(2) = {L(2):.4f}")
+    values("likelihood", {"L0": num(L(0), 3), "L2": num(L(2), 2)}, SCRIPT)
 
 # ---------------------------------------------------------------- Chapter 12
 @figure("lp-powers")
@@ -510,6 +538,8 @@ def lp_powers():
     for p in (1.5, 1.9):
         print(f"lp-powers: p={p}: int f^p = {num_f(p):.4f} (exact {f_exact(p):.4f}), "
               f"int g^p = {num_g(p):.4f} (exact {g_exact(p):.4f})")
+    values("lp-powers", {"f": f"{round(num_f(1.5), 3):g}", "g": f"{round(num_g(1.5), 3):g}"},
+           SCRIPT)
 
 
 @figure("young")
@@ -530,6 +560,8 @@ def young():
         "\\draw[thick] plot coordinates {" + coords(curve) + "};"])
     A, B = a ** p / p, b ** q / q
     print(f"young: a^p/p = {A:.4f}, b^q/q = {B:.4f}, sum = {A + B:.4f}, ab = {a * b:.4f}")
+    values("young", {"A": num(A, 3), "B": num(B, 3), "sum": num(A + B, 3),
+                     "ab": f"{a * b:g}"}, SCRIPT)
 
 # ---------------------------------------------------------------- Chapter 13
 def Phi(x):
@@ -568,6 +600,8 @@ def product_law():
               f"sample frequency {inside}/{N}")
     write("product-law", lines)
     print(f"product-law: (1-Phi({a}))^2 = {(1 - Phi(a)) ** 2:.4f}")
+    values("product-law", {"indep": num((1 - Phi(a)) ** 2, 3),
+                           "dep": num(gauss_quadrant(0.8, a), 3)}, SCRIPT)
 
 # ---------------------------------------------------------------- Chapter 14
 @figure("jensen")
@@ -591,6 +625,8 @@ def jensen():
         f"\\node[left,font=\\scriptsize,bookpitfall] at ({m - 0.04:.4f},{e + 0.12:.4f}) {{$\\E\\varphi(X)={e:.2f}$}};",
         f"\\node[right,font=\\scriptsize,bookaccent] at ({m + 0.05:.4f},{phi(m) - 0.2:.4f}) {{$\\varphi(\\E X)={phi(m):.2f}$}};"])
     print(f"jensen: E X = {m:.4f}, E phi(X) = {e:.4f}, phi(E X) = {phi(m):.4f}, slope c = {c:.4f}")
+    values("jensen", {"EX": f"{round(m, 4):g}", "Ephi": f"{round(e, 4):g}",
+                      "phiEX": num(phi(m), 2), "c": f"{round(c, 4):g}"}, SCRIPT)
 
 
 @figure("lognormal")
@@ -612,6 +648,8 @@ def lognormal():
     print(f"lognormal: mode e^-1 = {math.exp(-1):.4f}, q(mode) = {q(math.exp(-1)):.4f}, median 1, "
           f"mean e^(1/2) = {math.exp(0.5):.4f}; sample mean {sum(ys)/N:.4f}; P(Y>=5) = {1-Phi(math.log(5)):.4f}, "
           f"sample {beyond:.4f}")
+    values("lognormal", {"mean": num(sum(ys) / N, 3),
+                         "beyond": num(1 - Phi(math.log(5)), 3)}, SCRIPT)
 
 # ---------------------------------------------------------------- Chapter 15
 @figure("regression")
@@ -620,7 +658,7 @@ def regression():
     Points (Y, X), the regression function E[X|Y], and binned sample means."""
     rng = random.Random(15)
     N, rho = 1500, 0.7
-    lines = []
+    lines, slopes = [], []
     panels = [
         (0.0, lambda y, w: rho * y + math.sqrt(1 - rho * rho) * w, lambda y: rho * y),
         (7.5, lambda y, w: y * y + 0.5 * w, lambda y: y * y),
@@ -645,9 +683,11 @@ def regression():
         xbar = sum(x for _, x in pts) / N
         cov = sum((y - ybar) * (x - xbar) for y, x in pts) / N
         var = sum((y - ybar) ** 2 for y, _ in pts) / N
+        slopes.append(cov / var)
         print(f"regression: shift {shift}: sample slope of the best line {cov / var:.3f}, "
               f"binned means {[(round(y, 2), round(x, 2)) for y, x in means]}")
     write("regression", lines)
+    values("regression", {"slope": num(slopes[0], 3)}, SCRIPT)
 
 # ---------------------------------------------------------------- Chapter 16
 def upcross_times(xs, a, b):
@@ -699,15 +739,120 @@ def cf_clt():
     phi = lambda u: 1.0 if u == 0 else math.sin(r3 * u) / (r3 * u)
     ts = [-6 + i / 50 for i in range(0, 601)]
     cols = {1: "bookpitfall", 2: "bookexample", 4: "bookdef", 16: "bookaccent"}
-    lines = []
+    lines, errs = [], {}
     for n, col in cols.items():
         pts = [(t, phi(t / math.sqrt(n)) ** n) for t in ts]
         lines.append(f"\\draw[{col},thick] plot coordinates {{" + coords(pts) + "};")
         err = max(abs(phi(t / math.sqrt(n)) ** n - math.exp(-t * t / 2)) for t in ts)
         print(f"cf-clt: n={n}: max |phi_Tn - e^(-t^2/2)| on [-6,6] = {err:.4f}")
+        errs[n] = err
     lines.append("\\draw[black,dashed,thick] plot coordinates {"
                  + coords([(t, math.exp(-t * t / 2)) for t in ts]) + "};")
     write("cf-clt", lines)
+    values("cf-clt", {f"d{n}": num(errs[n], 3) for n in cols}, SCRIPT)
+
+
+# ------------------------------------------- figures drawn by hand before
+@figure("mixed")
+def mixed():
+    """Chapter 4: F = 0 on (-inf,0), 0.3 + 0.5x on [0,1), 1 on [1,inf).
+    Jumps (masses of the atoms) and slope are computed from F."""
+    Fr = Fraction
+    def F(x):
+        return Fr(0) if x < 0 else (Fr(3, 10) + Fr(1, 2) * x if x < 1 else Fr(1))
+    eps = Fr(1, 10 ** 9)
+    jump0, jump1 = F(0) - F(-eps), F(1) - F(1 - eps) - Fr(1, 2) * eps
+    slope = (F(Fr(1, 2)) - F(Fr(1, 4))) / Fr(1, 4)
+    assert (jump0, jump1, slope) == (Fr(3, 10), Fr(1, 5), Fr(1, 2))
+    f = lambda q: f"{float(q):g}"
+    lines = [
+        f"\\draw[very thick,bookaccent] (-0.6,0) -- (0,0);",
+        f"\\draw[very thick,bookaccent] (0,{f(F(0))}) -- (1,{f(F(1) - jump1)});",
+        f"\\draw[very thick,bookaccent] (1,{f(F(1))}) -- (1.6,{f(F(1))});",
+        f"\\fill[bookaccent] (0,{f(F(0))}) circle (1.2pt);",
+        f"\\draw[bookaccent,fill=white] (0,0) circle (1.2pt);",
+        f"\\fill[bookaccent] (1,{f(F(1))}) circle (1.2pt);",
+        f"\\draw[bookaccent,fill=white] (1,{f(F(1) - jump1)}) circle (1.2pt);",
+        f"\\draw[bookpitfall,<->] (-0.08,0) -- (-0.08,{f(jump0)}) node[midway,left] {{${f(jump0)}$}};",
+        f"\\draw[bookpitfall,<->] (1.08,{f(F(1) - jump1)}) -- (1.08,{f(F(1))})"
+        f" node[midway,right] {{${f(jump1)}$}};",
+        f"\\draw[dashed,black!40] (0,1) -- (1,1);",
+        f"\\draw[dashed,black!40] (1,0) -- (1,{f(F(1) - jump1)});",
+        f"\\node[bookaccent,above] at (0.45,0.6) {{slope ${f(slope)}$}};"]
+    write("mixed", lines)
+    values("mixed", {"jump0": f(jump0), "jump1": f(jump1), "slope": f(slope)}, SCRIPT)
+
+
+@figure("hahn")
+def hahn():
+    """Chapter 11: h(x) = 1.2 sin(3 pi x) + 0.4 on [0,1], drawn 8 units wide;
+    P = {h >= 0}, N = {h < 0}, with the zeros of h computed."""
+    h = lambda x: 1.2 * math.sin(3 * math.pi * x) + 0.4
+    s = math.asin(1 / 3)
+    z1, z2 = (math.pi + s) / (3 * math.pi), (2 * math.pi - s) / (3 * math.pi)
+    assert abs(h(z1)) < 1e-12 and abs(h(z2)) < 1e-12
+    xs = [i / 400 for i in range(401)]
+    assert all((h(x) < 0) == (z1 < x < z2) for x in xs if min(abs(x - z1), abs(x - z2)) > 1e-9)
+    pos = [(8 * x, max(h(x), 0)) for x in xs]
+    neg = [(8 * x, min(h(x), 0)) for x in xs]
+    lines = [
+        "\\fill[bookdef!30] (0,0) -- plot coordinates {" + coords(pos) + "} -- (8,0) -- cycle;",
+        "\\fill[bookpitfall!30] (0,0) -- plot coordinates {" + coords(neg) + "} -- (8,0) -- cycle;",
+        "\\draw[thick,bookaccent] plot coordinates {" + coords([(8 * x, h(x)) for x in xs]) + "};",
+        f"\\draw[bookdef,line width=3pt] (0,-1.45) -- ({8 * z1:.3f},-1.45);",
+        f"\\draw[bookdef,line width=3pt] ({8 * z2:.3f},-1.45) -- (8,-1.45);",
+        f"\\draw[bookpitfall,line width=3pt] ({8 * z1:.3f},-1.45) -- ({8 * z2:.3f},-1.45);",
+        f"\\node[bookdef,below] at ({4 * z1:.2f},-1.55) {{$P$}};",
+        f"\\node[bookdef,below] at ({4 * (1 + z2):.2f},-1.55) {{$P$}};",
+        f"\\node[bookpitfall,below] at ({4 * (z1 + z2):.2f},-1.55) {{$N$}};"]
+    write("hahn", lines)
+    values("hahn", {"z1": num(z1, 3), "z2": num(z2, 3)}, SCRIPT)
+    print(f"hahn: N = ({z1:.4f}, {z2:.4f})")
+
+
+@figure("bumps")
+def bumps():
+    """Chapter 9: the four moving bumps, from their definitions.  Panels are
+    4.6 units wide; (c) and (d) use 4 units for [0,1], (c) half heights."""
+    def rect(a, b, y, o):
+        return f"\\fill[bookaccent,opacity={o}] ({a:g},0) rectangle ({b:g},{y:g});"
+    op = [0.25, 0.45, 0.7]
+    a = [rect(n, n + 1, 1, o) for n, o in zip((1, 2, 3), op)]          # 1_[n,n+1]
+    b = [rect(0, n, 1 / n, o) for n, o in zip((1, 2, 4), op)]          # (1/n) 1_[0,n]
+    c = [rect(round(4 / n, 3), round(8 / n, 3), n / 2, o)              # n 1_[1/n,2/n]
+         for n, o in zip((2, 3, 4), op)]
+    d = []
+    for n in range(1, 8):                                              # typewriter
+        k = n.bit_length() - 1
+        j = n - 2 ** k
+        lo, hi = 4 * j / 2 ** k, 4 * (j + 1) / 2 ** k
+        d.append(f"\\draw[bookaccent,line width=2.2pt] ({lo:g},{0.3 * n:g}) -- ({hi:g},{0.3 * n:g});")
+    write("bumps-a", a)
+    write("bumps-b", b)
+    write("bumps-c", c)
+    write("bumps-d", d)
+
+
+@figure("partition")
+def partition():
+    """Chapter 15: X(w) = w^2 on [0,1); its averages on the quarters and on
+    the halves (exact fractions), and the tower rule between them."""
+    Fr = Fraction
+    def avg(a, b):          # average of w^2 on [a, b]
+        return (b ** 3 - a ** 3) / (3 * (b - a))
+    q = [avg(Fr(i, 4), Fr(i + 1, 4)) for i in range(4)]
+    h = [avg(Fr(i, 2), Fr(i + 1, 2)) for i in range(2)]
+    assert h == [(q[0] + q[1]) / 2, (q[2] + q[3]) / 2]
+    lines = [f"\\draw[bookpitfall,very thick] ({i / 2:g},{float(v):.4f}) -- ({(i + 1) / 2:g},{float(v):.4f});"
+             for i, v in enumerate(h)]
+    lines += [f"\\draw[bookaccent,very thick,dashed] ({i / 4:g},{float(v):.4f}) -- ({(i + 1) / 4:g},{float(v):.4f});"
+              for i, v in enumerate(q)]
+    lines += [f"\\node[bookpitfall,font=\\small,right] at (1.01,{float(h[1]):.4f}) {{$\\E[X\\mid\\mathcal G_1]$}};",
+              f"\\node[bookaccent,font=\\small,right] at (1.01,{float(q[3]):.4f}) {{$\\E[X\\mid\\mathcal G_2]$}};"]
+    write("partition", lines)
+    frac = lambda v: f"\\frac{{{v.numerator}}}{{{v.denominator}}}"
+    values("partition", {**{f"q{i}": frac(v) for i, v in enumerate(q)},
+                         **{f"h{i}": frac(v) for i, v in enumerate(h)}}, SCRIPT)
 
 
 def main():

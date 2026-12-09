@@ -151,7 +151,12 @@ The data of the quantitative figures are computed by scripts in `tools/`
 python3 tools/disk_grid.py        # grid approximations of the disk (Ch. 1)
 python3 tools/cantor_function.py  # graph of the Cantor function (guide)
 python3 tools/review_figures.py   # the figures added in December 2026 (Ch. 2-17)
+python3 tools/check_figures.py    # rerun all scripts; report stale files
 ```
+
+The numbers that captions, tables and text quote from these computations
+are written by the same scripts to `book/figures/<name>-values.tex` and
+quoted as `\figval{name}{key}`, so they cannot drift from the data.
 
 ## Conventions
 

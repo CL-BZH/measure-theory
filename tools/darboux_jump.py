@@ -11,6 +11,8 @@ Run from the repository root:  python3 tools/darboux_jump.py
 from fractions import Fraction
 from pathlib import Path
 
+from figvals import values
+
 HALF, QUARTER, ONE = Fraction(1, 2), Fraction(1, 4), Fraction(1)
 
 
@@ -74,6 +76,11 @@ def main() -> None:
         print(f"{n:3d}  {float(lower):9.4f}  {float(upper):9.4f}  "
               f"{float(upper - lower):7.4f}  {float(formula):7.4f}")
     print("integral 13/6 =", float(Fraction(13, 6)))
+    vals = {}
+    for n in (5, 9, 17, 33, 65, 129):
+        _, _, lower, upper = sums(n)
+        vals[f"L{n}"], vals[f"U{n}"] = f"{float(lower):.4f}", f"{float(upper):.4f}"
+    values("darboux-jump", vals, "darboux_jump.py")
 
 
 if __name__ == "__main__":

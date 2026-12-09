@@ -1,6 +1,8 @@
 % Chapter 17: Limit Theorems
 \chapter{Limit Theorems}
 \label{ch:limit-theorems}
+\input{figures/cf-clt-values}\input{figures/lln-values}%
+\input{figures/clt-values}%
 \chaptersubtitle{Laws of large numbers and the central limit theorem}
 
 \begin{chapterintro}
@@ -235,8 +237,8 @@ outside are cut off). Every run converges to $1$ (strong
 law); the dashed curves $1\pm\frac2{\sqrt n}$, two standard deviations
 $\frac{2\sigma}{\sqrt n}$ with $\sigma=1$, show the size of the
 fluctuations predicted by the central limit theorem. At $n=10\,000$ the five
-averages lie between $0.999$ and
-$1.012$.}
+averages lie between $\figval{lln}{min}$ and
+$\figval{lln}{max}$.}
 \label{limit-theorems:fig:lln}
 \end{figure}
 
@@ -422,8 +424,11 @@ uniform on $[-\sqrt3,\sqrt3]$ (mean $0$, variance $1$),
 $\varphi(u)=\frac{\sin\sqrt3u}{\sqrt3u}$, and the characteristic function
 $\varphi(t/\sqrt n)^n$ of $S_n/\sqrt n$ is shown for $n=1,2,4,16$. It
 converges to $e^{-t^2/2}$ (dashed), the characteristic function of
-$\mathcal N(0,1)$; the largest distance on $[-6,6]$ is $0.261$, $0.067$,
-$0.030$ and $0.007$. Lévy's theorem turns this into convergence of the
+$\mathcal N(0,1)$; the largest distance on $[-6,6]$ is $\figval{cf-clt}{d1}$,
+$\figval{cf-clt}{d2}$,
+$\figval{cf-clt}{d4}$ and $\figval{cf-clt}{d16}$.
+Lévy's theorem turns this into
+convergence of the
 laws. Data from \texttt{tools/review\_figures.py}.}
 \label{limit-theorems:fig:cf}
 \end{figure}
@@ -453,7 +458,8 @@ laws. Data from \texttt{tools/review\_figures.py}.}
 \caption{The distribution function of the standardized binomial
 $(S_n-np)/\sqrt{np(1-p)}$, $p=0.3$, for $n=4,16,64$, against $\Phi$
 (computed exactly, \texttt{tools/chapter17\_figures.py}). The largest
-vertical distance is $0.238$, $0.119$ and $0.062$: it is halved each time
+vertical distance is $\figval{clt}{d4}$, $\figval{clt}{d16}$ and
+$\figval{clt}{d64}$: it is halved each time
 $n$ is multiplied by $4$, a rate $\frac1{\sqrt n}$ (the Berry--Esseen
 theorem, not proved here, guarantees this rate when $\E|X_1|^3<\infty$:
 Durrett, \emph{Probability: Theory and Examples}, 5th ed.,
@@ -476,9 +482,10 @@ the limit; every other feature of the law of $X_1$ is washed out.
 Toss $1000$ fair coins and let $S$ be the number of heads, with mean $500$
 and variance $250$. By the central limit theorem,
 $\Prob(S\ge530)\approx1-\Phi\bigl(\frac{30}{\sqrt{250}}\bigr)=
-1-\Phi(1.897)\approx0.029$; the exact value is $0.0310$, and with the
+1-\Phi(\figval{clt}{z})\approx\figval{clt}{clt}$; the exact value is
+$\figval{clt}{exact}$, and with the
 \emph{continuity correction} (using $529.5$ in place of $530$, since $S$
-takes integer values) the approximation gives $0.0310$ as well.
+takes integer values) the approximation gives $\figval{clt}{corrected}$.
 \end{example}
 
 \begin{mlthread}[Generalization, Monte Carlo and minibatches]

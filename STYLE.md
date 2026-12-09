@@ -134,7 +134,10 @@ A\rvert$ for outer measure). The guides point out such differences.
 - Each figure and caption stands on its own: what is needed is redrawn,
   and the caption says which earlier figure or example it relates to.
 - Data of figures that are read quantitatively are computed by a script in
-  `tools/`, not sketched by hand.
+  `tools/`, not sketched by hand. So are the numbers that a caption, a
+  table or the text quotes from such a computation: the script writes them
+  to `book/figures/<name>-values.tex` (`tools/figvals.py`), the chapter
+  inputs that file at its start, and the text writes `\figval{name}{key}`.
   `python3 tools/check_figures.py` reruns every script and reports any
   generated file that is out of date.
 - Prose over bullet lists; lists only for genuinely parallel items.

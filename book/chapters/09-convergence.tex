@@ -1,6 +1,7 @@
 % Chapter 9: Modes of Convergence
 \chapter{Modes of Convergence}
 \label{ch:convergence}
+\input{figures/ui-tails-values}%
 \chaptersubtitle{Pointwise, almost everywhere, in measure, in $L^1$}
 
 \begin{chapterintro}
@@ -109,10 +110,9 @@ The following four sequences on $\R$ or $[0,1]$, with Lebesgue measure, all
   \begin{scope}
     \draw[->] (-0.2,0) -- (4.6,0) node[right] {$x$};
     \draw[->] (0,-0.2) -- (0,2.3);
-    \foreach \n/\o in {1/0.25,2/0.45,3/0.7} {
-      \fill[bookaccent,opacity=\o] (\n,0) rectangle (\n+1,1);
+    \input{figures/bumps-a}
+    \foreach \n in {1,2,3}
       \node[font=\scriptsize,above] at (\n+0.5,1) {$f_{\n}$};
-    }
     \node[left,font=\scriptsize] at (0,1) {$1$};
     \node[font=\small] at (2.2,-0.65) {(a) horizontal infinity};
   \end{scope}
@@ -120,9 +120,7 @@ The following four sequences on $\R$ or $[0,1]$, with Lebesgue measure, all
   \begin{scope}[xshift=6cm]
     \draw[->] (-0.2,0) -- (4.6,0) node[right] {$x$};
     \draw[->] (0,-0.2) -- (0,2.3);
-    \fill[bookaccent,opacity=0.25] (0,0) rectangle (1,1);
-    \fill[bookaccent,opacity=0.45] (0,0) rectangle (2,0.5);
-    \fill[bookaccent,opacity=0.7] (0,0) rectangle (4,0.25);
+    \input{figures/bumps-b}
     \node[font=\scriptsize,right] at (1,1) {$f_1$};
     \node[font=\scriptsize,right] at (2,0.6) {$f_2$};
     \node[font=\scriptsize,above] at (3.5,0.25) {$f_4$};
@@ -133,10 +131,7 @@ The following four sequences on $\R$ or $[0,1]$, with Lebesgue measure, all
   \begin{scope}[yshift=-3.6cm]
     \draw[->] (-0.2,0) -- (4.6,0) node[right] {$x$};
     \draw[->] (0,-0.2) -- (0,2.5);
-    % x-scale: 1 unit = 4 tick; heights scaled by 0.5
-    \fill[bookaccent,opacity=0.25] (2,0) rectangle (4,1.0);
-    \fill[bookaccent,opacity=0.45] (1.333,0) rectangle (2.667,1.5);
-    \fill[bookaccent,opacity=0.7] (1,0) rectangle (2,2.0);
+    \input{figures/bumps-c}
     \node[font=\scriptsize,above] at (3.3,1.0) {$f_2$};
     \node[font=\scriptsize,above] at (2.35,1.5) {$f_3$};
     \node[font=\scriptsize,above] at (1.5,2.0) {$f_4$};
@@ -147,9 +142,7 @@ The following four sequences on $\R$ or $[0,1]$, with Lebesgue measure, all
   \begin{scope}[xshift=6cm,yshift=-3.6cm]
     \draw[->] (-0.2,0) -- (4.6,0) node[right] {$x$};
     \draw[->] (0,-0.2) -- (0,2.5) node[above,font=\scriptsize] {$n$};
-    \foreach \a/\b/\n in {0/4/1, 0/2/2, 2/4/3, 0/1/4, 1/2/5, 2/3/6, 3/4/7}{
-      \draw[bookaccent,line width=2.2pt] (\a,0.3*\n) -- (\b,0.3*\n);
-    }
+    \input{figures/bumps-d}
     \foreach \n in {1,...,7}{
       \node[left,font=\tiny] at (0,0.3*\n) {$\n$};
     }
@@ -162,7 +155,8 @@ the graphs of three terms are drawn, darker for larger $n$ (in (c) the
 heights are drawn at half scale). In (d) each horizontal bar is the
 support of $f_n$, the interval where $f_n=1$, for $n=1,\dots,7$: every
 point of $[0,1]$ is covered at every level, so $f_n(x)=1$ for
-infinitely many $n$, although the bars shrink.}
+infinitely many $n$, although the bars shrink. Supports and heights are
+computed from the definitions by \texttt{tools/review\_figures.py}.}
 \label{convergence:fig:bumps}
 \end{figure}
 
@@ -415,7 +409,8 @@ sequences of bumps that both converge to $0$ in measure. For the tall
 bumps it is $1$ for every $M$ (the bump with $n\ge M$ carries all its mass
 above $M$). For $\sqrt n\,\ind_{[0,1/n]}$, the bumps that reach $M$ are
 those with $n\ge M^2$, of mass $1/\sqrt n\le1/M$: the curve is a
-staircase, at most $1/M$ ($0.5$, $0.2$, $0.1$ at $M=2,5,10$), and tends to
+staircase, at most $1/M$ ($\figval{ui-tails}{M2}$, $\figval{ui-tails}{M5}$,
+$\figval{ui-tails}{M10}$ at $M=2,5,10$), and tends to
 $0$, as \cref{convergence:prop:ui}(iv) with $p=2$ predicts
 ($\int f_n^2=1$). Data from \texttt{tools/review\_figures.py}.}
 \label{convergence:fig:ui}

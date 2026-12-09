@@ -6,8 +6,10 @@ the disk (outer), and prints the table of areas used in Chapter 1.
 Run from the repository root:  python3 tools/disk_grid.py
 """
 from fractions import Fraction
-from math import pi
+from math import ceil, floor, pi
 from pathlib import Path
+
+from figvals import values
 
 
 def cells(n: int):
@@ -57,6 +59,20 @@ def main() -> None:
         print(f"{n:3d} {len(inner):11d} {len(outer):12d} {a:11.4f} "
               f"{b:11.4f} {b - a:7.4f}")
     print(f"pi = {pi:.4f}")
+    vals = {}
+    for n in (4, 8, 16, 32, 64):
+        inner, outer = cells(n)
+        a, b = Fraction(len(inner), n * n), Fraction(len(outer), n * n)
+        vals.update({f"in{n}": len(inner), f"out{n}": len(outer),
+                     f"A{n}": f"{float(a):.4f}", f"B{n}": f"{float(b):.4f}",
+                     f"gap{n}": f"{float(b - a):.4f}",
+                     f"Ag{n}": f"{float(a):g}", f"Bg{n}": f"{float(b):g}"})
+    # the n = 64 bounds, rounded outwards, and their first five decimals
+    vals["lo"] = f"{floor(a * 10**4) / 10**4:.4f}"
+    vals["hi"] = f"{ceil(b * 10**4) / 10**4:.4f}"
+    vals["Atrunc"] = f"{floor(a * 10**5) / 10**5:.5f}"
+    vals["Btrunc"] = f"{floor(b * 10**5) / 10**5:.5f}"
+    values("disk-grid", vals, "disk_grid.py")
 
 
 if __name__ == "__main__":

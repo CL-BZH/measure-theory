@@ -1,6 +1,7 @@
 % Chapter 3: Lebesgue Measurable Sets
 \chapter{Lebesgue Measurable Sets}
 \label{ch:measurable-sets}
+\input{figures/littlewood-values}%
 \chaptersubtitle{The sets on which outer measure is countably additive}
 
 \begin{chapterintro}
@@ -428,10 +429,13 @@ $m(E\symdiff A)\le m(U\setminus E)+\sum_{k>N}\vol{Q_k}\le2\eps$.
 \end{tikzpicture}
 \caption{Littlewood's first principle (\cref{measurable-sets:lem:littlewood})
 for the unit disc $E$ (red circle), with $m(E)=\pi\approx3.1416$. The
-elementary set $A$ (shaded) is the union of the $52$ squares of side
-$\frac14$ of the grid whose centres lie in $E$, so $m(A)=3.25$. The symmetric
+elementary set $A$ (shaded) is the union of the $\figval{littlewood}{squares}$
+squares of side
+$\frac14$ of the grid whose centres lie in $E$, so
+$m(A)=\figval{littlewood}{mA}$. The symmetric
 difference consists of the bits of squares outside the circle and the bits of
-the disc outside the squares; its measure is about $0.27$. Smaller squares
+the disc outside the squares; its measure is about $\figval{littlewood}{diff}$.
+Smaller squares
 make it as small as we like.}
 \label{measurable-sets:fig:littlewood}
 \end{figure}

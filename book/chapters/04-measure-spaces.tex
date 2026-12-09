@@ -912,28 +912,16 @@ half-lines $(-\infty,x]$, which generates $\mathcal B(\R)$, so $\mu=\nu$ by
 \begin{tikzpicture}[x=3.4cm,y=3.4cm]
   \draw[->] (-0.6,0) -- (1.6,0) node[right] {$x$};
   \draw[->] (0,-0.05) -- (0,1.12) node[above] {$F(x)$};
-  \draw[very thick,bookaccent] (-0.6,0) -- (0,0);
-  \draw[very thick,bookaccent] (0,0.3) -- (1,0.8);
-  \draw[very thick,bookaccent] (1,1) -- (1.6,1);
-  \fill[bookaccent] (0,0.3) circle (1.2pt);
-  \draw[bookaccent,fill=white] (0,0) circle (1.2pt);
-  \fill[bookaccent] (1,1) circle (1.2pt);
-  \draw[bookaccent,fill=white] (1,0.8) circle (1.2pt);
-  \draw[bookpitfall,<->] (-0.08,0) -- (-0.08,0.3)
-    node[midway,left] {$0.3$};
-  \draw[bookpitfall,<->] (1.08,0.8) -- (1.08,1)
-    node[midway,right] {$0.2$};
-  \draw[dashed,black!40] (0,1) -- (1,1);
-  \draw[dashed,black!40] (1,0) -- (1,0.8);
+  \input{figures/mixed}
   \node[left] at (0,1) {$1$};
   \node[below] at (1,0) {$1$};
   \node[below left] at (0,0) {$0$};
-  \node[bookaccent,above] at (0.45,0.6) {slope $0.5$};
 \end{tikzpicture}
 \caption{The distribution function of \cref{measure-spaces:ex:mixed}: a
 mass $0.3$ at $0$ (jump of $F$ at $0$), mass $0.5$ spread uniformly on
 $(0,1)$ (slope $0.5$), and a mass $0.2$ at $1$ (jump at $1$). Filled dots
-are the values of $F$, which is right-continuous. The size of each jump is
+are the values of $F$, which is right-continuous. Jumps and slope are
+computed from $F$ by \texttt{tools/review\_figures.py}. The size of each jump is
 the mass of the point (\cref{measure-spaces:prop:atoms}).}
 \label{measure-spaces:fig:mixed}
 \end{figure}

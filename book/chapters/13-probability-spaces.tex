@@ -1,6 +1,7 @@
 % Chapter 13: Probability Spaces and Independence
 \chapter{Probability Spaces and Independence}
 \label{ch:probability-spaces}
+\input{figures/product-law-values}\input{figures/exp-ratio-values}%
 \chaptersubtitle{Events, $\sigma$-algebras and independence}
 
 \begin{chapterintro}
@@ -356,11 +357,12 @@ the other (\cref{ch:conditional-expectation} makes this precise).
 and $Y(x,y)=y$ on $\R^2$ and 300 sample points of each law. Left: the
 product $\mathcal N(0,1)\otimes\mathcal N(0,1)$; the quadrant
 $\{X>0.5,Y>0.5\}$ (shaded, drawn up to $3$) has probability
-$\Prob(Z>0.5)^2\approx0.095$ ($Z$ standard normal), the
+$\Prob(Z>0.5)^2\approx\figval{product-law}{indep}$ ($Z$ standard normal), the
 product of the two marginal probabilities, and $X,Y$ are independent.
 Right: the Gaussian law with the same $\mathcal N(0,1)$ marginals and
 correlation $0.8$; the same quadrant
-has probability $\approx0.219$, so $X,Y$ are not independent. Points and
+has probability $\approx\figval{product-law}{dep}$, so $X,Y$ are not
+independent. Points and
 probabilities from \texttt{tools/review\_figures.py}.}
 \label{probability-spaces:fig:product-law}
 \end{figure}
@@ -424,9 +426,10 @@ events,
 \]
 \Cref{probability-spaces:fig:exponential} shows a simulation. The expected
 number of $n\in[100,3000]$ with $X_n>1.2\log n$ is
-$\sum_{n=100}^{3000}n^{-1.2}\approx0.98$, and the simulation has none;
-with $0.9\log n$ instead, the expected number is about $6.4$, and the
-simulation has $6$.
+$\sum_{n=100}^{3000}n^{-1.2}\approx\figval{exp-ratio}{e12}$, and the
+simulation has $\figval{exp-ratio}{n12}$; with $0.9\log n$ instead, the
+expected number is about $\figval{exp-ratio}{e09}$, and the simulation has
+$\figval{exp-ratio}{n09}$.
 \end{example}
 
 \begin{figure}[ht]

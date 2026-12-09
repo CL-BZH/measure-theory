@@ -15,6 +15,8 @@ Run from the repository root:  python3 tools/chapter6_figures.py
 from math import floor, pi, sin
 from pathlib import Path
 
+from figvals import values
+
 N = 2_000_000
 COLOURS = {0: "black!45", 1: "bookexample", 2: "bookdef", 3: "bookaccent"}
 
@@ -47,6 +49,7 @@ def main() -> None:
     out = Path(__file__).resolve().parent.parent / "book" / "figures"
     (out / "level-sets.tex").write_text("\n".join(lines) + "\n")
 
+    vals = {}
     for n in (2, 3, 6, 10):
         counts = {}
         for k in range(N):
@@ -55,9 +58,12 @@ def main() -> None:
         lengths = {j / 2 ** n: c / N for j, c in sorted(counts.items())}
         integral = sum(c * ln for c, ln in lengths.items())
         if n == 2:
-            for c, ln in lengths.items():
+            for j, (c, ln) in enumerate(lengths.items()):
                 print(f"  m(phi_2 = {c:.2f}) = {ln:.4f}")
+                vals[f"len{j}"] = f"{ln:.4f}"
         print(f"n = {n:2d}: integral of phi_n = {integral:.4f}")
+        vals[f"int{n}"] = f"{integral:.4f}"
+    values("level-sets", vals, "chapter6_figures.py")
 
 
 if __name__ == "__main__":

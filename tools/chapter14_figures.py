@@ -9,8 +9,10 @@ normal density with the same mean n/2 and variance n/12 for n = 4) and
 prints the values quoted in the text.
 Run from the repository root:  python3 tools/chapter14_figures.py
 """
-from math import comb, exp, factorial, floor, pi, sqrt
+from math import ceil, comb, exp, factorial, floor, pi, sqrt
 from pathlib import Path
+
+from figvals import values
 
 XS = 2.0   # cm per unit on the x-axis
 YS = 3.0   # cm per unit of density
@@ -49,6 +51,10 @@ def main() -> None:
     err = max(abs(f(4, i / 1000) - normal(i / 1000, 2.0, 1 / 3))
               for i in range(0, 4001))
     print(f"max |f_4 - normal| on [0, 4] = {err:.4f}")
+    # the largest gap is at the centre x = 2
+    assert abs(err - abs(f(4, 2.0) - normal(2.0, 2.0, 1 / 3))) < 1e-12
+    values("irwin-hall", {"gap": f"{err:.4f}", "bound": f"{ceil(err * 1000) / 1000:.3f}"},
+           "chapter14_figures.py")
 
 
 if __name__ == "__main__":

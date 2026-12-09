@@ -1,6 +1,7 @@
 % Chapter 8: Product Measures and Fubini-Tonelli
 \chapter{Product Measures and Fubini--Tonelli}
 \label{ch:products}
+\input{figures/layer-cake-values}%
 \chaptersubtitle{Measures on products and iterated integrals}
 
 \begin{chapterintro}
@@ -511,9 +512,10 @@ $f(x)=1.6e^{-(x-1.1)^2/0.35}+e^{-(x-3)^2/0.45}$ on $[0,4.2]$. The region
 $G_f$ under the graph is measured by vertical sections (orange: the section
 at $x$ is $[0,f(x))$, of length $f(x)$) or by horizontal ones (red: the
 section at height $t$ is $\{f>t\}$, here two intervals of total length
-$2.146$ for $t=0.6$). Integrating the first over $x$ gives $\int f\,dm$;
+$\figval{layer-cake}{level}$ for $t=0.6$). Integrating the first over $x$ gives
+$\int f\,dm$;
 integrating the second over $t$ gives $\int_0^\infty m(\{f>t\})\,dt$; both
-equal $(m\otimes m)(G_f)\approx2.853$. Data from
+equal $(m\otimes m)(G_f)\approx\figval{layer-cake}{area}$. Data from
 \texttt{tools/review\_figures.py}.}
 \label{products:fig:layer-cake}
 \end{figure}

@@ -1,6 +1,8 @@
 % Chapter 5: Measurable Functions
 \chapter{Measurable Functions}
 \label{ch:measurable-functions}
+\input{figures/simple-approx-values}\input{figures/egorov-values}%
+\input{figures/inverse-transform-values}%
 \chaptersubtitle{Functions compatible with the $\sigma$-algebras}
 
 \begin{chapterintro}
@@ -479,11 +481,15 @@ advance. The steps are computed by \texttt{tools/chapter5\_figures.py}.}
 \begin{example}[One point]
 \label{measurable-functions:ex:one-point}
 For the function of \cref{measurable-functions:fig:simple},
-$f(0.3)=0.5+0.35\sin(0.6\pi)+0.1\cdot0.3\approx0.8629$. Then
-$\varphi_1(0.3)=\lfloor2\cdot0.8629\rfloor/2=\lfloor1.7257\rfloor/2=0.5$,
-$\varphi_2(0.3)=\lfloor3.4515\rfloor/4=0.75$,
-$\varphi_3(0.3)=\lfloor6.9030\rfloor/8=0.75$,
-$\varphi_4(0.3)=\lfloor13.806\rfloor/16=0.8125$. The errors are below
+$f(0.3)=0.5+0.35\sin(0.6\pi)+0.1\cdot0.3\approx\figval{simple-approx}{f}$. Then
+$\varphi_1(0.3)=\lfloor2f(0.3)\rfloor/2=
+\lfloor\figval{simple-approx}{s1}\rfloor/2=\figval{simple-approx}{phi1}$,
+$\varphi_2(0.3)=\lfloor\figval{simple-approx}{s2}\rfloor/4=
+\figval{simple-approx}{phi2}$,
+$\varphi_3(0.3)=\lfloor\figval{simple-approx}{s3}\rfloor/8=
+\figval{simple-approx}{phi3}$,
+$\varphi_4(0.3)=\lfloor\figval{simple-approx}{s4}\rfloor/16=
+\figval{simple-approx}{phi4}$. The errors are below
 $\frac12,\frac14,\frac18,\frac1{16}$, as the proof guarantees.
 \end{example}
 
@@ -630,8 +636,10 @@ distribution function $F$ (left) with an atom of mass $0.2$ at $1$ and no
 mass on $(1,2)$, and its generalised inverse $G$ (right). The jump of $F$
 becomes the flat stretch $G=1$ on $(0.3,0.5]$, so
 $\Prob(G(U)=1)=0.2$; the flat stretch of $F$ becomes the jump of $G$ at
-$u=0.5$, so $G(U)$ never takes a value in $(1,2)$. Dashed: $G(0.4)=1$ and
-$G(0.75)=2.5$, read off $F$ by going right from $u$ until $F$ reaches
+$u=0.5$, so $G(U)$ never takes a value in $(1,2)$. Dashed:
+$G(0.4)=\figval{inverse-transform}{G04}$ and
+$G(0.75)=\figval{inverse-transform}{G075}$, read off $F$ by going right from $u$
+until $F$ reaches
 it. Data from \texttt{tools/review\_figures.py}.}
 \label{measurable-functions:fig:inverse-transform}
 \end{figure}
@@ -720,7 +728,8 @@ $n$.
 \end{tikzpicture}
 \caption{Egorov's theorem for $f_n(x)=x^n$ on $[0,1)$, $n=1,2,4,8,16,32$
 (steeper as $n$ grows). On $E=[0,0.9]$ the largest value of $x^n$ is
-$0.9^n$, which tends to $0$ (it is below $0.05$ from $n=29$ on), so the
+$0.9^n$, which tends to $0$ (it is below $0.05$ from $n=\figval{egorov}{N}$ on),
+so the
 convergence is uniform on $E$. Near $1$ every $x^n$ is close to $1$, so a
 set of positive measure (shaded) has to be discarded, though it can be
 made as small as we like. Data from \texttt{tools/review\_figures.py}.}

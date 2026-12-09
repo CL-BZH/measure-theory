@@ -16,6 +16,8 @@ from math import log10
 from pathlib import Path
 import random
 
+from figvals import values
+
 A, B = 4, 6
 SEED = 7
 PATH_COLOURS = ["bookaccent", "bookpitfall", "bookdef", "bookexample",
@@ -59,6 +61,8 @@ def main() -> None:
         total_t += len(p) - 1
     print(f"P(exit at b) ~ {hits_b / n_runs:.4f} (theory {A / (A + B):.4f})")
     print(f"E[tau] ~ {total_t / n_runs:.3f} (theory {A * B})")
+    values("gamblers-ruin", {"pb": f"{hits_b / n_runs:.3f}",
+                             "tau": f"{total_t / n_runs:.1f}"}, "chapter16_figures.py")
     print("lengths of drawn paths:", [len(p) - 1 for p in paths],
           "ends:", [p[-1] for p in paths])
 
@@ -80,6 +84,8 @@ def main() -> None:
         lines.append(rf"\draw[{c},thick] {coords};")
     Path("book/figures/polya.tex").write_text("\n".join(lines) + "\n")
     print("Polya final proportions:", [f"{f:.3f}" for f in finals])
+    values("polya", {"min": f"{min(finals):.2f}", "max": f"{max(finals):.2f}"},
+           "chapter16_figures.py")
 
 
 if __name__ == "__main__":

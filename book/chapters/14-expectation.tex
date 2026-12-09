@@ -1,6 +1,8 @@
 % Chapter 14: Expectation and Distributions
 \chapter{Expectation and Distributions}
 \label{ch:expectation}
+\input{figures/jensen-values}\input{figures/lognormal-values}%
+\input{figures/irwin-hall-values}%
 \chaptersubtitle{Integrals with respect to a probability measure}
 
 \begin{chapterintro}
@@ -270,10 +272,13 @@ in variational inference (see the ML box below).
 \end{tikzpicture}
 \caption{Jensen's inequality for $\varphi(x)=x^2$ and $X$ equal to $0.2$
 with probability $0.6$ and to $1.8$ with probability $0.4$. The point
-$(\E X,\E\varphi(X))=(0.84,1.32)$ (red) is the weighted average of the two
+$(\E X,\E\varphi(X))=(\figval{jensen}{EX},\figval{jensen}{Ephi})$ (red) is the
+weighted average of the two
 points of the graph, so it lies on the chord between them, above the
-graph, where $\varphi(\E X)\approx0.71$ (blue). The proof uses the
-supporting line at $\E X$, of slope $c=1.68$ (green): $\varphi(X)$ lies
+graph, where $\varphi(\E X)\approx\figval{jensen}{phiEX}$ (blue). The proof uses
+the
+supporting line at $\E X$, of slope $c=\figval{jensen}{c}$ (green): $\varphi(X)$
+lies
 above it, and so does its average. Data from
 \texttt{tools/review\_figures.py}.}
 \label{expectation:fig:jensen}
@@ -397,8 +402,10 @@ and a histogram of $5000$ simulated values of $e^Z$, $Z$ standard normal
 that fall in it divided by $0.25$, so that all the bins together, including
 those beyond the picture, have area $1$). The density peaks at
 $e^{-1}\approx0.368$, the median is $e^0=1$, and the long right tail pulls
-the mean up to $e^{1/2}\approx1.649$ (sample mean $1.647$); a fraction
-$\Prob(Z>\log5)\approx0.054$ of the mass lies beyond $5$, outside the
+the mean up to $e^{1/2}\approx1.649$ (sample mean $\figval{lognormal}{mean}$); a
+fraction
+$\Prob(Z>\log5)\approx\figval{lognormal}{beyond}$ of the mass lies beyond $5$,
+outside the
 picture. Data from \texttt{tools/review\_figures.py}.}
 \label{expectation:fig:lognormal}
 \end{figure}
@@ -504,7 +511,8 @@ $U_i$ on $[0,1]$, computed as repeated convolutions
 (\texttt{tools/chapter14\_figures.py}): the box, then a triangle,
 then piecewise quadratic and cubic bells. Dashed: the normal density with
 the same mean $2$ and variance $\frac4{12}$ as $S_4$. Already for $n=4$
-the two differ by less than $0.025$ (the largest gap, $0.0243$, is
+the two differ by less than $\figval{irwin-hall}{bound}$ (the largest gap,
+$\figval{irwin-hall}{gap}$, is
 at the centre); the central limit theorem
 (\cref{ch:limit-theorems}) explains why.}
 \label{expectation:fig:irwin-hall}

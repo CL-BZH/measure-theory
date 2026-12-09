@@ -1,6 +1,8 @@
 % Chapter 11: Signed Measures and the Radon--Nikodym Theorem
 \chapter{Signed Measures and the Radon--Nikodym Theorem}
 \label{ch:signed-rn}
+\input{figures/hahn-values}\input{figures/three-parts-values}%
+\input{figures/likelihood-values}%
 \chaptersubtitle{Densities and the decomposition of measures}
 
 \begin{chapterintro}
@@ -179,32 +181,17 @@ $\nu(P\cup C)=\alpha+\nu(C)>\alpha$, again a contradiction.
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm]
-  \def\f#1{1.2*sin(540*(#1))+0.4}
-  \begin{scope}
-    \clip (0,0) rectangle (8,2);
-    \fill[bookdef!30] (0,0) -- plot[domain=0:1,samples=120]
-      (8*\x,{\f{\x}}) -- (8,0) -- cycle;
-  \end{scope}
-  \begin{scope}
-    \clip (0,-1.2) rectangle (8,0);
-    \fill[bookpitfall!30] (0,0) -- plot[domain=0:1,samples=120]
-      (8*\x,{\f{\x}}) -- (8,0) -- cycle;
-  \end{scope}
+  \input{figures/hahn}
   \draw[->] (-0.2,0) -- (8.5,0) node[right] {$x$};
   \draw[->] (0,-1.2) -- (0,2.0);
-  \draw[thick,bookaccent] plot[domain=0:1,samples=120] (8*\x,{\f{\x}});
   \node[bookaccent,right] at (1.2,1.75) {$h$};
-  \draw[bookdef,line width=3pt] (0,-1.45) -- (2.955,-1.45);
-  \draw[bookdef,line width=3pt] (5.045,-1.45) -- (8,-1.45);
-  \draw[bookpitfall,line width=3pt] (2.955,-1.45) -- (5.045,-1.45);
-  \node[bookdef,below] at (1.48,-1.55) {$P$};
-  \node[bookdef,below] at (6.52,-1.55) {$P$};
-  \node[bookpitfall,below] at (4,-1.55) {$N$};
   \node[below,font=\scriptsize] at (8,-0.05) {$1$};
 \end{tikzpicture}
 \caption{The signed measure $\nu(A)=\int_Ah\,dm$ on $[0,1]$, with
 $h(x)=1.2\sin(3\pi x)+0.4$. A Hahn decomposition is $P=\{h\ge0\}$ (green)
-and $N=\{h<0\}$ (red): every subset of $P$ has $\nu\ge0$, every subset of
+and $N=\{h<0\}=(\figval{hahn}{z1},\figval{hahn}{z2})$ (red; zeros of $h$
+computed in \texttt{tools/review\_figures.py}): every subset of $P$ has
+$\nu\ge0$, every subset of
 $N$ has $\nu\le0$. The Jordan decomposition is $\nu^+=h^+m$ (green area)
 and $\nu^-=h^-m$ (red area).}
 \label{signed-rn:fig:hahn}
@@ -551,7 +538,8 @@ $\lambda(\{x\})\le\mu_c(\{x\})=0$, $\mu_{sc}$ has no atoms.
 equal to $0.3$ times the Cantor function (dashed red, carried by the
 Cantor set). $F$ jumps at the atoms, has slope $0.4$ almost everywhere,
 and the rest of its growth, $0.3$, happens on a null set. For instance
-$F(0.25^-)=0.1+0.3\cdot\frac13=0.2$ and $F(0.25)=0.4$. Data from
+$F(0.25^-)=0.1+0.3\cdot\frac13=\figval{three-parts}{left}$ and
+$F(0.25)=\figval{three-parts}{at}$. Data from
 \texttt{tools/review\_figures.py}.}
 \label{signed-rn:fig:three-parts}
 \end{figure}
@@ -592,8 +580,9 @@ densities $p(x)=\frac1{\sqrt{2\pi}}e^{-(x-1)^2/2}$ and
 $q(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}$ (orange, $L$ scaled by
 $\frac1{10}$). Samples from
 $Q$ to the right of $\frac12$ get weight $L>1$ in importance sampling,
-those to the left get weight $L<1$ (for instance $L(0)\approx0.607$,
-$L(2)\approx4.48$), and on average the weight is $\E_Q[L]=1$. Here
+those to the left get weight $L<1$ (for instance
+$L(0)\approx\figval{likelihood}{L0}$, $L(2)\approx\figval{likelihood}{L2}$), and
+on average the weight is $\E_Q[L]=1$. Here
 $\mathrm{KL}(P\Vert Q)=\E_P[X-\frac12]=\frac12$. Both values are checked
 by numerical integration in \texttt{tools/review\_figures.py}.}
 \label{signed-rn:fig:likelihood}

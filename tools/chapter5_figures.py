@@ -11,6 +11,8 @@ written as horizontal segments; the breakpoints are located on a grid of
 from math import floor, pi, sin
 from pathlib import Path
 
+from figvals import values
+
 N_GRID = 20000
 
 
@@ -41,8 +43,14 @@ def main() -> None:
         (fig / f"simple-approx-{n}.tex").write_text("\n".join(lines) + "\n")
     x0 = 0.3
     print(f"f({x0}) = {f(x0):.4f}")
+    vals = {"f": f"{f(x0):.4f}"}
     for n in (1, 2, 3, 4):
         print(n, floor(2 ** n * f(x0)) / 2 ** n)
+        scaled = 2 ** n * f(x0)
+        vals[f"s{n}"] = f"{scaled:.4f}" if scaled < 10 else f"{scaled:.3f}"
+        vals[f"phi{n}"] = f"{floor(scaled) / 2 ** n:g}"
+        vals[f"floor{n}"] = floor(scaled)
+    values("simple-approx", vals, "chapter5_figures.py")
 
 
 if __name__ == "__main__":

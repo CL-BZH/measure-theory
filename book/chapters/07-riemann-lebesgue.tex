@@ -1,6 +1,7 @@
 % Chapter 7: Riemann and Lebesgue
 \chapter{Riemann and Lebesgue}
 \label{ch:riemann-lebesgue}
+\input{figures/step-approx-values}%
 \chaptersubtitle{What the new integral keeps and what it adds}
 
 \begin{chapterintro}
@@ -473,7 +474,8 @@ is the limits themselves.
 integrable function $f(x)=1/\sqrt x$ on $(0,1]$ and the step function
 $\varphi$ equal to $f(i/16)$ on $\bigl(\frac{i-1}{16},\frac i{16}\bigr]$,
 $i=1,\dots,16$; then $\varphi\le f$ and
-$\int|f-\varphi|\,dm=2-\int\varphi\,dm\approx2-1.666=0.334$, and more
+$\int|f-\varphi|\,dm=2-\int\varphi\,dm\approx2-\figval{step-approx}{int}=
+\figval{step-approx}{gap}$, and more
 steps make this as small as we like. Right: Step~3 of the proof, the
 trapezoid $g_\delta$ (dashed) next to $\ind_{[\alpha,\beta]}$; they differ
 on the two shaded triangles, of total area $\delta\le2\delta$. Data from

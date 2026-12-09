@@ -1,6 +1,8 @@
 % Chapter 1: Why Measure Theory?
 \chapter{Why Measure Theory?}
 \label{ch:why-measure}
+\input{figures/darboux-jump-values}\input{figures/disk-grid-values}%
+\input{figures/level-set-values}\input{figures/sinc-humps-values}
 \chaptersubtitle{What the Riemann integral and Jordan measure cannot do}
 
 \begin{chapterintro}
@@ -430,10 +432,14 @@ $\eps$ of $\int g$. For odd $n$:
 \toprule
 $n$ & $5$ & $9$ & $17$ & $33$ & $65$ & $129$\\
 \midrule
-$L(f,P_n)$ & $1.3640$ & $1.6742$ & $1.8906$ & $2.0200$ & $2.0910$ &
-  $2.1282$\\
-$U(f,P_n)$ & $2.9440$ & $2.6310$ & $2.4217$ & $2.3005$ & $2.2353$ &
-  $2.2014$\\
+$L(f,P_n)$ & $\figval{darboux-jump}{L5}$ & $\figval{darboux-jump}{L9}$ &
+$\figval{darboux-jump}{L17}$
+  & $\figval{darboux-jump}{L33}$ & $\figval{darboux-jump}{L65}$ &
+  $\figval{darboux-jump}{L129}$\\
+$U(f,P_n)$ & $\figval{darboux-jump}{U5}$ & $\figval{darboux-jump}{U9}$ &
+$\figval{darboux-jump}{U17}$
+  & $\figval{darboux-jump}{U33}$ & $\figval{darboux-jump}{U65}$ &
+  $\figval{darboux-jump}{U129}$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -445,8 +451,7 @@ is speed: the gap is about $10/n$, against $1/n$ for $x^2$ on $[0,1]$.
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[x=1.9cm,y=0.9cm]
-  \foreach \n/\shift/\low/\up in {5/0/1.3640/2.9440,9/5.3/1.6742/2.6310,
-      17/10.6/1.8906/2.4217} {
+  \foreach \n/\shift in {5/0,9/5.3,17/10.6} {
     \begin{scope}[xshift=\shift cm]
       \input{figures/darboux-jump-\n}
       \draw[->] (0,0) -- (2.15,0) node[right] {$x$};
@@ -464,7 +469,8 @@ is speed: the gap is about $10/n$, against $1/n$ for $x^2$ on $[0,1]$.
         \node[left,font=\small] at (0,\t) {$\t$};
       }
       \node[align=center,font=\small] at (1,-1.05)
-        {$n=\n$\\$L=\low$, $U=\up$};
+        {$n=\n$\\$L=\figval{darboux-jump}{L\n}$,
+         $U=\figval{darboux-jump}{U\n}$};
     \end{scope}
   }
 \end{tikzpicture}
@@ -1004,7 +1010,8 @@ $f(x)=\frac{\sin x}{x}$ do not tend to $\frac\pi2$. The shaded set is
 $E_1$: all of $[0,2\pi]$, and the positive humps $H_1,H_2,H_3$ further
 out; the negative humps between them (white) are included only at later
 stages. The picture is schematic: with the bounds $h_k$ of the proof,
-the construction takes $N_1=24$, that is, the humps $H_1,\dots,H_{23}$.}
+the construction takes $N_1=\figval{sinc-humps}{N1}$, that is, the humps
+$H_1,\dots,H_{\figval{sinc-humps}{last}}$.}
 \label{why-measure:fig:humps}
 \end{figure}
 
@@ -1471,7 +1478,9 @@ $f(x)=0.55+0.35\sin(3\pi x)$ (red). Left: cut the $x$-axis into intervals
 and add up rectangles, as in the Riemann integral. Right: cut the $t$-axis
 into thin bands $[t,t+h]$. The part of the area in a band is about $h$
 times the length of the set $\{x: f(x)>t\}$, drawn thick on the $x$-axis
-(here $t=0.70$ and the set is $(0.047,0.286)\cup(0.714,0.953)$, computed
+(here $t=0.70$ and the set is
+$(\figval{level-set}{a},\figval{level-set}{b})\cup(\figval{level-set}{c},
+\figval{level-set}{d})$, computed
 in \texttt{tools/review\_figures.py}). The
 second way needs the length of sets $\{f>t\}$, which for a general $f$ can
 be far from a finite union of intervals.}
@@ -2036,22 +2045,27 @@ measurable.
     \input{figures/disk-grid-4}
     \draw[black!30,step=0.25] (-1,-1) grid (1,1);
     \draw[thick,bookpitfall] (0,0) circle (1);
-    \node[below] at (0,-1.1) {side $\frac14$: $2.000\le\pi\le3.750$};
+    \node[below] at (0,-1.1) {side $\frac14$:
+      $\figval{disk-grid}{A4}\le\pi\le\figval{disk-grid}{B4}$};
   \end{scope}
   \begin{scope}[xshift=2.7cm]
     \input{figures/disk-grid-8}
     \draw[black!30,step=0.125] (-1,-1) grid (1,1);
     \draw[thick,bookpitfall] (0,0) circle (1);
-    \node[below] at (0,-1.1) {side $\frac18$: $2.5625\le\pi\le3.500$};
+    \node[below] at (0,-1.1) {side $\frac18$:
+      $\figval{disk-grid}{A8}\le\pi\le\figval{disk-grid}{B8}$};
   \end{scope}
 \end{tikzpicture}
 \caption{The closed unit disk (red circle) squeezed between elementary
 sets made of grid squares. Dark squares lie inside the disk; their union
 $A$ is an elementary subset of the disk. Dark and light squares together
 are the squares that meet the disk; their union $B$ contains the disk.
-Left, squares of side $\frac14$: $\mel(A)=32\cdot\frac1{16}=2$ and
-$\mel(B)=60\cdot\frac1{16}=3.75$. Right, side $\frac18$:
-$\mel(A)=164\cdot\frac1{64}=2.5625$ and $\mel(B)=224\cdot\frac1{64}=3.5$.
+Left, squares of side $\frac14$:
+$\mel(A)=\figval{disk-grid}{in4}\cdot\frac1{16}=\figval{disk-grid}{Ag4}$ and
+$\mel(B)=\figval{disk-grid}{out4}\cdot\frac1{16}=\figval{disk-grid}{Bg4}$.
+Right, side $\frac18$:
+$\mel(A)=\figval{disk-grid}{in8}\cdot\frac1{64}=\figval{disk-grid}{Ag8}$ and
+$\mel(B)=\figval{disk-grid}{out8}\cdot\frac1{64}=\figval{disk-grid}{Bg8}$.
 The area $\pi$ lies in between (\cref{why-measure:ex:disk}).}
 \label{why-measure:fig:disk}
 \end{figure}
@@ -2074,16 +2088,28 @@ repository) gives:
 $n$ & squares in $D$ & squares meeting $D$ & $\mel(A_n)$ & $\mel(B_n)$ &
 gap\\
 \midrule
-$4$ & $32$ & $60$ & $2.0000$ & $3.7500$ & $1.7500$\\
-$8$ & $164$ & $224$ & $2.5625$ & $3.5000$ & $0.9375$\\
-$16$ & $732$ & $856$ & $2.8594$ & $3.3438$ & $0.4844$\\
-$32$ & $3080$ & $3332$ & $3.0078$ & $3.2539$ & $0.2461$\\
-$64$ & $12596$ & $13104$ & $3.0752$ & $3.1992$ & $0.1240$\\
+$4$ & $\figval{disk-grid}{in4}$ & $\figval{disk-grid}{out4}$
+  & $\figval{disk-grid}{A4}$ & $\figval{disk-grid}{B4}$
+  & $\figval{disk-grid}{gap4}$\\
+$8$ & $\figval{disk-grid}{in8}$ & $\figval{disk-grid}{out8}$
+  & $\figval{disk-grid}{A8}$ & $\figval{disk-grid}{B8}$
+  & $\figval{disk-grid}{gap8}$\\
+$16$ & $\figval{disk-grid}{in16}$ & $\figval{disk-grid}{out16}$
+  & $\figval{disk-grid}{A16}$ & $\figval{disk-grid}{B16}$
+  & $\figval{disk-grid}{gap16}$\\
+$32$ & $\figval{disk-grid}{in32}$ & $\figval{disk-grid}{out32}$
+  & $\figval{disk-grid}{A32}$ & $\figval{disk-grid}{B32}$
+  & $\figval{disk-grid}{gap32}$\\
+$64$ & $\figval{disk-grid}{in64}$ & $\figval{disk-grid}{out64}$
+  & $\figval{disk-grid}{A64}$ & $\figval{disk-grid}{B64}$
+  & $\figval{disk-grid}{gap64}$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The table rounds to four decimals: $12596/4096=3.07519\ldots$ and
-$13104/4096=3.19921\ldots$, so $3.0751\le\Jin(D)\le\Jout(D)\le3.1993$. The gap
+The table rounds to four decimals:
+$\figval{disk-grid}{in64}/4096=\figval{disk-grid}{Atrunc}\ldots$ and
+$\figval{disk-grid}{out64}/4096=\figval{disk-grid}{Btrunc}\ldots$, so
+$\figval{disk-grid}{lo}\le\Jin(D)\le\Jout(D)\le\figval{disk-grid}{hi}$. The gap
 is roughly halved each
 time $n$ doubles: it is made of the squares that meet the boundary circle,
 about $8n$ of them, of area $1/n^2$ each. This strongly suggests that $D$ is
@@ -2617,7 +2643,8 @@ S$,
   \Jm(D)=\Jm(D^+)+\Jm(D^-\setminus S)=\Jm(D^+)+\Jm(D^-)-\Jm(S)
   =\tfrac\pi2+\tfrac\pi2-0=\pi,
 \]
-which agrees with the bounds $3.0751\le\Jm(D)\le3.1993$ of
+which agrees with the bounds
+$\figval{disk-grid}{lo}\le\Jm(D)\le\figval{disk-grid}{hi}$ of
 \cref{why-measure:ex:disk}.
 \end{example}
 

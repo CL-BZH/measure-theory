@@ -1,6 +1,8 @@
 % Chapter 6: The Lebesgue Integral
 \chapter{The Lebesgue Integral}
 \label{ch:integral}
+\input{figures/level-sets-values}\input{figures/mct-truncation-values}%
+\input{figures/tent-envelope-values}%
 \chaptersubtitle{From simple functions to integrable functions}
 
 \begin{chapterintro}
@@ -277,7 +279,9 @@ $f_n$ to catch up with $\varphi$ on a set that grows to all of $X$.
 truncations $f_n=\min(f,n)$, which increase to $f$. The truncation is at
 $x=1/n^2$, and
 $\int_0^1f_n\,dm=n\cdot\frac1{n^2}+\int_{1/n^2}^1x^{-1/2}\,dx=2-\frac1n$:
-$1$, $1.5$, $1.667$, $1.75$ for $n=1,\dots,4$, increasing to
+$\figval{mct-truncation}{int1}$, $\figval{mct-truncation}{int2}$,
+$\figval{mct-truncation}{int3}$, $\figval{mct-truncation}{int4}$ for
+$n=1,\dots,4$, increasing to
 $\int_0^1f\,dm=2$, although $f$ is unbounded. Data and integrals from
 \texttt{tools/review\_figures.py}.}
 \label{integral:fig:mct}
@@ -351,14 +355,17 @@ h(\cdot+y)$, and apply monotone convergence on both sides.
 Let $f(x)=0.5+0.35\sin(2\pi x)+0.1x$ on $[0,1]$ and $\varphi_n=\lfloor
 2^nf\rfloor/2^n$ as in \cref{measurable-functions:thm:approximation}. The
 level sets of $\varphi_2$ (\cref{integral:fig:level-sets}) have lengths,
-computed numerically to four decimals, $0.1220$, $0.3101$, $0.2896$ and
-$0.2784$ for the values $0,\frac14,\frac12,\frac34$. So
+computed numerically to four decimals, $\figval{level-sets}{len0}$,
+$\figval{level-sets}{len1}$, $\figval{level-sets}{len2}$ and
+$\figval{level-sets}{len3}$ for the values $0,\frac14,\frac12,\frac34$. So
 \[
-  \int\varphi_2\,dm=0\cdot0.1220+\tfrac14\cdot0.3101+\tfrac12\cdot0.2896
-  +\tfrac34\cdot0.2784\approx0.4311 .
+  \int\varphi_2\,dm=0\cdot\figval{level-sets}{len0}+
+\tfrac14\cdot\figval{level-sets}{len1}+\tfrac12\cdot\figval{level-sets}{len2}
+  +\tfrac34\cdot\figval{level-sets}{len3}\approx\figval{level-sets}{int2} .
 \]
-The same computation gives $\int\varphi_3\approx0.4800$,
-$\int\varphi_6\approx0.5421$ and $\int\varphi_{10}\approx0.5495$. By
+The same computation gives $\int\varphi_3\approx\figval{level-sets}{int3}$,
+$\int\varphi_6\approx\figval{level-sets}{int6}$ and
+$\int\varphi_{10}\approx\figval{level-sets}{int10}$. By
 monotone convergence these increase to $\int f\,dm$, which by
 \cref{integral:prop:riemann} below is the Riemann integral
 $\int_0^1f=0.5+0+0.1\cdot\frac12=0.55$. Each $\int\varphi_n$ is within
@@ -618,7 +625,8 @@ $n=\lfloor\frac1{2x}\rfloor\ge1$; then $x\le\frac1{2n}$, so
 $f_n(x)=4n^2x$, and $n\ge\frac1{4x}$ (if $x\le\frac14$,
 $n>\frac1{2x}-1\ge\frac1{4x}$; if $x>\frac14$, $n=1>\frac1{4x}$), so
 $f_n(x)\ge\frac1{4x}$. And $\int_a^{1/2}\frac{dx}{4x}=\frac14\ln\frac1{2a}$
-($0.402$, $0.978$, $1.554$ for $a=10^{-1},10^{-2},10^{-3}$) tends to
+($\figval{tent-envelope}{a1}$, $\figval{tent-envelope}{a2}$,
+$\figval{tent-envelope}{a3}$ for $a=10^{-1},10^{-2},10^{-3}$) tends to
 $+\infty$: no integrable function dominates the tents, and dominated
 convergence does not apply. Data from \texttt{tools/review\_figures.py}.}
 \label{integral:fig:envelope}

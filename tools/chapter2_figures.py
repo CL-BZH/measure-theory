@@ -13,6 +13,8 @@ from fractions import Fraction as Fr
 from math import pi, sin
 from pathlib import Path
 
+from figvals import values
+
 FIG = Path(__file__).resolve().parent.parent / "book" / "figures"
 
 
@@ -84,10 +86,12 @@ def write_dyadic(found) -> None:
                          f"+({h:.5f},{h:.5f});")
     (FIG / "dyadic-disk.tex").write_text("\n".join(lines) + "\n")
     print(" gen  squares  area of squares of gen<=n")
-    total = Fr(0)
+    total, vals = Fr(0), {}
     for g, corners in found.items():
         total += len(corners) * Fr(1, 4 ** g)
         print(f"{g:4d} {len(corners):8d} {float(total):10.4f}")
+        vals[f"count{g}"], vals[f"total{g}"] = len(corners), f"{float(total):.4f}"
+    values("dyadic-disk", vals, "chapter2_figures.py")
     print(f"pi = {pi:.4f}")
 
 
@@ -102,6 +106,8 @@ def graph_boxes(n: int = 8) -> None:
         lo, hi = min(vals), max(vals)
         lines.append(f"\\filldraw[fill=bookexample!30,draw=bookexample] "
                      f"({a:.4f},{lo:.4f}) rectangle ({b:.4f},{hi:.4f});")
+    curve = " ".join(f"({k / 120:.4f},{f(k / 120):.4f})" for k in range(121))
+    lines.append("\\draw[thick,bookpitfall] plot coordinates {" + curve + "};")
     (FIG / "graph-boxes.tex").write_text("\n".join(lines) + "\n")
 
 

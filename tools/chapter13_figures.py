@@ -10,6 +10,8 @@ Run from the repository root:  python3 tools/chapter13_figures.py
 """
 from math import log, log10
 from pathlib import Path
+
+from figvals import values
 import random
 
 N = 3000
@@ -51,8 +53,11 @@ def main() -> None:
     print(f"running max / log N at N = {N}: {run_max / log(N):.4f}")
     print(f"#n in [100, {N}] with X_n > 1.2 log n: {len(big)}")
     print(f"#n in [100, {N}] with X_n > 0.9 log n: {len(ones)}")
-    print(f"expected counts: {sum(n ** -1.2 for n in range(100, N + 1)):.2f}",
-          f"and {sum(n ** -0.9 for n in range(100, N + 1)):.2f}")
+    e12 = sum(n ** -1.2 for n in range(100, N + 1))
+    e09 = sum(n ** -0.9 for n in range(100, N + 1))
+    print(f"expected counts: {e12:.2f} and {e09:.2f}")
+    values("exp-ratio", {"e12": f"{e12:.2f}", "e09": f"{e09:.1f}",
+                         "n12": len(big), "n09": len(ones)}, "chapter13_figures.py")
 
 
 if __name__ == "__main__":

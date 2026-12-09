@@ -13,6 +13,8 @@ Run from the repository root:  python3 tools/sinc_humps.py
 import math
 from pathlib import Path
 
+from figvals import values
+
 PI = math.pi
 SAMPLES = 60  # per hump
 
@@ -55,6 +57,7 @@ def main() -> None:
         k += 1
         total += 2 / ((2 * k + 1) * PI)
     print(f"smallest N_1 with sum_(1<=k<N_1) 2/((2k+1)pi) >= 1: {k + 1}")
+    values("sinc-humps", {"N1": k + 1, "last": k}, "sinc_humps.py")
 
 
 if __name__ == "__main__":

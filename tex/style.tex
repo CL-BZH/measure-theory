@@ -122,6 +122,13 @@
 \newcommand{\Prob}{\mathbb{P}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\ind}{\mathbf{1}}                 % indicator function
+% Numbers computed by the figure scripts (tools/figvals.py): a chapter reads
+% figures/<name>-values.tex and quotes \figval{name}{key}.
+\newcommand{\setfigval}[3]{\expandafter\gdef\csname figval@#1@#2\endcsname{#3}}
+\newcommand{\figval}[2]{\ifcsname figval@#1@#2\endcsname
+  \csname figval@#1@#2\endcsname\else
+  \PackageError{figval}{No value #2 for figure #1}{Run the figure scripts in
+  tools/ and input figures/#1-values.}\fi}
 \newcommand{\abs}[1]{\left|#1\right|}
 \newcommand{\vol}[1]{\left|#1\right|}          % volume of a box
 \newcommand{\mel}{m_0}                         % elementary measure

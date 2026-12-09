@@ -1,6 +1,8 @@
 % Chapter 2: Lebesgue Outer Measure
 \chapter{Lebesgue Outer Measure}
 \label{ch:outer-measure}
+\input{figures/dyadic-disk-values}\input{figures/disk-grid-values}%
+\input{figures/eps-trick-values}
 \chaptersubtitle{Covering a set by countably many boxes}
 
 \begin{chapterintro}
@@ -130,7 +132,8 @@ $\eps=1$, for the first $10$ rationals of $[0,1]$ (red), listed by
 increasing denominator. The $k$-th one is covered by an interval of length
 $2^{-k}$, drawn on the $k$-th row; from the sixth row on the intervals are
 barely wider than the dots. The rationals are dense in $[0,1]$, yet the
-intervals for all of them have total length at most $1$ (here $0.999$ for
+intervals for all of them have total length at most $1$ (here
+$\figval{eps-trick}{total}$ for
 the first ten), and with $\eps$ in place of $1$ the total is at most $\eps$,
 as small as we like.}
 \label{outer-measure:fig:eps-trick}
@@ -409,10 +412,8 @@ So $\mout(\Gamma)\le(b-a)\eps$ for every $\eps>0$: the graph is null.
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[x=9cm,y=4.5cm,
-  declare function={f(\x)=0.5+0.3*sin(360*\x)+0.1*\x;}]
+\begin{tikzpicture}[x=9cm,y=4.5cm]
   \input{figures/graph-boxes}
-  \draw[thick,bookpitfall,domain=0:1,samples=120] plot (\x,{f(\x)});
   \draw[->] (0,0) -- (1.06,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,1.05);
   \foreach \j in {0,...,8} \draw ({\j/8},0) -- ({\j/8},-0.02);
@@ -766,12 +767,18 @@ For the open unit disk $D^\circ$, the maximal dyadic squares of
 generation $n$ & side & maximal squares & total area of generations
 $\le n$\\
 \midrule
-$1$ & $\frac12$ & $4$ & $4\cdot\frac14=1.0000$\\
-$2$ & $\frac14$ & $16$ & $1+16\cdot\frac1{16}=2.0000$\\
-$3$ & $\frac18$ & $36$ & $2.5625$\\
-$4$ & $\frac1{16}$ & $76$ & $2.8594$\\
-$5$ & $\frac1{32}$ & $152$ & $3.0078$\\
-$6$ & $\frac1{64}$ & $276$ & $3.0752$\\
+$1$ & $\frac12$ & $\figval{dyadic-disk}{count1}$ &
+  $\figval{dyadic-disk}{total1}$\\
+$2$ & $\frac14$ & $\figval{dyadic-disk}{count2}$ &
+  $\figval{dyadic-disk}{total2}$\\
+$3$ & $\frac18$ & $\figval{dyadic-disk}{count3}$ &
+  $\figval{dyadic-disk}{total3}$\\
+$4$ & $\frac1{16}$ & $\figval{dyadic-disk}{count4}$ &
+  $\figval{dyadic-disk}{total4}$\\
+$5$ & $\frac1{32}$ & $\figval{dyadic-disk}{count5}$ &
+  $\figval{dyadic-disk}{total5}$\\
+$6$ & $\frac1{64}$ & $\figval{dyadic-disk}{count6}$ &
+  $\figval{dyadic-disk}{total6}$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -780,7 +787,8 @@ disk. The squares of generation $\le n$ are exactly the closed squares of
 side $2^{-n}$ inside the open disk $D^\circ$, regrouped: the partial sums
 are inner approximations, as in \cref{why-measure:ex:disk}, now organised
 as a single series (the cumulative areas in the last column coincide
-with the inner approximations $2.0000,\dots,3.0752$ of
+with the inner approximations
+$\figval{disk-grid}{A4},\dots,\figval{disk-grid}{A64}$ of
 \cref{why-measure:ex:disk}, computed for the closed disk). By
 \cref{outer-measure:lem:open-dyadic} the whole series
 sums to $\mout(D^\circ)$. Since the closed disk $D$ differs from $D^\circ$

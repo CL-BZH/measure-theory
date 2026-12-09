@@ -1,6 +1,7 @@
 % Chapter 12: L^p Spaces
 \chapter{\texorpdfstring{$L^p$}{Lp} Spaces}
 \label{ch:lp}
+\input{figures/lp-powers-values}\input{figures/young-values}%
 \chaptersubtitle{Integrable functions as vectors}
 
 \begin{chapterintro}
@@ -209,7 +210,8 @@ at infinity favours large $p$.
 $f(x)=x^{-1/2}$ on $(0,1]$ (blue) is finite exactly for $p<2$, and
 $\|g\|_p^p$ for $g(x)=\frac1x$ on $[1,\infty)$ (red) exactly for $p>1$.
 On $\R$, $f$ is in $L^1$ but not in $L^2$, and $g$ is in $L^2$ but not in
-$L^1$. For instance, at $p=1.5$ the values are $4$ and $2$, checked by
+$L^1$. For instance, at $p=1.5$ the values are $\figval{lp-powers}{f}$ and
+$\figval{lp-powers}{g}$, checked by
 numerical integration in \texttt{tools/review\_figures.py}.}
 \label{lp:fig:powers}
 \end{figure}
@@ -250,11 +252,13 @@ convex (its second derivative is positive) and $\frac1p+\frac1q=1$,
   \node[font=\scriptsize,anchor=west] at (1.22,1.5) {$y=x^{p-1}$, $x=y^{q-1}$};
 \end{tikzpicture}
 \caption{Young's inequality for $p=3$, $q=\frac32$, $a=1.2$, $b=1$. The
-area under the curve $y=x^{p-1}$ from $0$ to $a$ is $\frac{a^p}p=0.576$
+area under the curve $y=x^{p-1}$ from $0$ to $a$ is
+$\frac{a^p}p=\figval{young}{A}$
 (blue); the area to the left of the same curve, $x=y^{q-1}$, from $0$ to
-$b$ is $\frac{b^q}q\approx0.667$ (orange). Together they cover the
-rectangle $[0,a]\times[0,b]$ (red) of area $ab=1.2$, with some to spare:
-$1.243\ge1.2$. Equality holds when the corner $(a,b)$ is on the curve,
+$b$ is $\frac{b^q}q\approx\figval{young}{B}$ (orange). Together they cover the
+rectangle $[0,a]\times[0,b]$ (red) of area $ab=\figval{young}{ab}$, with some to
+spare: $\figval{young}{sum}\ge\figval{young}{ab}$. Equality holds when the
+corner $(a,b)$ is on the curve,
 $b=a^{p-1}$. Data from \texttt{tools/review\_figures.py}.}
 \label{lp:fig:young}
 \end{figure}

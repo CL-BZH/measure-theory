@@ -1,6 +1,7 @@
 % Chapter 10: Differentiation
 \chapter{Differentiation}
 \label{ch:differentiation}
+\input{figures/maximal-values}\input{figures/jordan-values}%
 \chaptersubtitle{The fundamental theorem of calculus for the Lebesgue integral}
 
 \begin{chapterintro}
@@ -193,8 +194,9 @@ $Mf(x)=\frac1{2x}$ for $x\ge1$
 (\cref{differentiation:exr:maximal-indicator}) and, by the symmetry
 $x\mapsto1-x$, $\frac1{2(1-x)}$ for $x\le0$; on $(0,1)$ small balls lie
 inside $[0,1]$, so $Mf=1$. The set $\{Mf>t\}$ for
-$t=0.2$ is $(-1.5,2.5)$ (shaded), of measure $4$, within the bound
-$\frac3t\int f=15$ of \cref{differentiation:thm:maximal}. The tails
+$t=0.2$ is $(\figval{maximal}{lo},\figval{maximal}{hi})$ (shaded), of measure
+$\figval{maximal}{measure}$, within the bound $\frac3t\int
+f=\figval{maximal}{bound}$ of \cref{differentiation:thm:maximal}. The tails
 $\frac1{2|x|}$ make $\int Mf=\infty$. Data from
 \texttt{tools/review\_figures.py}.}
 \label{differentiation:fig:maximal}
@@ -590,7 +592,8 @@ partition of $[0,y]$ splits it into a partition of $[0,x]$, of sum at most
 $V(x)$, and one of $[x,y]$, of sum $|F(y)-F(x)|$ by monotonicity. So $V$ grows
 like $F$ where $F$ increases, and
 against it where $F$ decreases, so $V-F$ is constant on the first kind of
-interval and increases on the second. Here $V(1)\approx4.051$, computed
+interval and increases on the second. Here $V(1)\approx\figval{jordan}{V1}$,
+computed
 with partition sums in \texttt{tools/review\_figures.py}.}
 \label{differentiation:fig:jordan}
 \end{figure}

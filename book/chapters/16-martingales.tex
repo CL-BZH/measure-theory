@@ -1,6 +1,7 @@
 % Chapter 16: Martingales
 \chapter{Martingales}
 \label{ch:martingales}
+\input{figures/gamblers-ruin-values}\input{figures/polya-values}%
 \chaptersubtitle{Fair games in discrete time}
 
 \begin{chapterintro}
@@ -300,7 +301,8 @@ For $a=4$, $b=6$ this is $0.4$. Applied to the martingale $S_n^2-n$, the
 same reasoning gives $\E[\tau]=ab=24$ (proved in
 \cref{martingales:exr:ruin-time}; not used below). A simulation of $100\,000$
 walks
-(\texttt{tools/chapter16\_figures.py}) gives $0.403$ and $24.0$.
+(\texttt{tools/chapter16\_figures.py}) gives $\figval{gamblers-ruin}{pb}$ and
+$\figval{gamblers-ruin}{tau}$.
 \end{example}
 
 \begin{figure}[ht]
@@ -597,8 +599,10 @@ $-X_n$, hence $X_n$, converges almost surely.
 $1000$ draws, on a logarithmic time axis
 (\texttt{tools/chapter16\_figures.py}). The proportion $M_n$ of red balls
 is a martingale with values in $[0,1]$; each run converges, but to its own
-random limit (the values after $1000$ draws lie between $0.11$ and
-$0.97$). The limit is uniform on $[0,1]$, as shown in the exercise.}
+random limit (the values after $1000$ draws lie between $\figval{polya}{min}$
+and
+$\figval{polya}{max}$). The limit is uniform on $[0,1]$, as shown in the
+exercise.}
 \label{martingales:fig:polya}
 \end{figure}
 
