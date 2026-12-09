@@ -85,18 +85,27 @@ $\sqrt n(F_n(x)-F(x))/\sqrt{F(x)(1-F(x))}\Rightarrow Z$. Multiplying by the
 constant $c=\sqrt{F(x)(1-F(x))}$ preserves convergence in distribution
 ($x\mapsto f(cx)$ is bounded continuous when $f$ is), and $cZ\sim
 \mathcal N(0,c^2)$. (The Glivenko--Cantelli theorem upgrades the first
-statement to $\sup_x|F_n(x)-F(x)|\to0$ a.s.)
+statement to $\sup_x|F_n(x)-F(x)|\to0$ a.s.: R.~Durrett,
+\emph{Probability: Theory and Examples}, 5th ed., Theorem~2.4.9.)
 
 % ---------------------------------------------------------------------
 \solution{limit-theorems:exr:cauchy}
 $\E|X|=\int\frac{|x|}{\pi(1+x^2)}\,dx\ge\int_1^\infty\frac{x}{\pi\cdot2x^2}
 \,dx=\infty$, since $1+x^2\le2x^2$ for $x\ge1$: there is no mean. For
-i.i.d.\ Cauchy variables, by independence and
-Proposition~\ref*{book-expectation:prop:cf}(ii),
-$\varphi_{S_n/n}(t)=\varphi(t/n)^n=e^{-n|t|/n}=e^{-|t|}$, so by uniqueness
+i.i.d.\ Cauchy variables, $S_{k-1}$ and $X_k$ are independent (grouping),
+so by Proposition~\ref*{book-expectation:prop:cf}(ii) (with $a=\frac1n$,
+$b=0$) and (iii), applied $n-1$ times,
+$\varphi_{S_n/n}(t)=\varphi_{S_n}(t/n)=\varphi(t/n)^n=e^{-n|t|/n}=
+e^{-|t|}$, so by uniqueness
 (Theorem~\ref*{book-expectation:thm:uniqueness}) $S_n/n$ is standard Cauchy
-for every $n$. It does not converge in probability to a constant (its law
-does not concentrate), so no law of large numbers holds. With the
+for every $n$. It does not converge in probability to a constant $c$: if
+it did, it would converge in distribution to $c$
+(Exercise~\ref*{book-limit-theorems:exr:modes}(i)), so the constant sequence of laws
+would give $\E f(Z)=f(c)$ for every bounded continuous $f$ and a standard
+Cauchy $Z$; but for $f(x)=\min(1,|x-c|)$ the left side is positive ($f>0$
+outside $\{c\}$, a null set for a law with a density) and the right side
+is $0$. So no law of large numbers holds. With the
 normalization of the central limit theorem,
 $\varphi_{S_n/\sqrt n}(t)=e^{-\sqrt n|t|}\to\ind_{\{0\}}(t)$, which is not a
-characteristic function: the mass escapes to infinity.
+characteristic function (it is not continuous at $0$, while
+characteristic functions are, Proposition~\ref*{book-expectation:prop:cf}(i)): the mass escapes to infinity.

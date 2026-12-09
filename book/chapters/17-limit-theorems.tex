@@ -54,10 +54,16 @@ $\E[f(X_n)]\to\E[f(X)]$ for every bounded continuous $f\colon\R\to\R$.
 \end{definition}
 
 Convergence in distribution depends only on the laws $\Prob_{X_n}$ and
-$\Prob_X$ (it is also called \emph{weak convergence} of these laws). It is
+$\Prob_X$, since $\E[f(X_n)]=\int_\R f\,d\Prob_{X_n}$ for bounded Borel $f$
+by the transfer formula (\cref{expectation:prop:transfer}); it is also
+called \emph{weak convergence} of these laws. It is
 implied by convergence in probability (proved in
 \cref{limit-theorems:exr:modes}; not used below), hence by the other
-modes. Testing only with continuous $f$ is essential:
+modes. The converse fails: if $X$ is a fair sign, $\Prob(X=1)=
+\Prob(X=-1)=\frac12$, and $X_n=-X$ for every $n$, then $X_n$ has the
+same law as $X$, so $X_n\Rightarrow X$; but $|X_n-X|=2|X|=2$, so
+$\Prob(|X_n-X|\ge1)=1$ for every $n$ and $X_n$ does not converge to $X$ in
+probability. Testing only with continuous $f$ is essential:
 $X_n=\frac1n$ converges to $0$ in every sense, but
 $\Prob(X_n\le0)=0\not\to1=\Prob(0\le0)$. The next proposition says that
 this is the only kind of exception for distribution functions.
@@ -238,7 +244,8 @@ The strong law says more than the weak law: not only is $S_n/n$ likely to
 be close to $\mu$ for each large $n$, but along almost every sample path
 it actually converges. Integrability is exactly the right hypothesis: if
 $\E|X_1|=\infty$, then $|X_n|>n$ infinitely often, almost surely, and
-$S_n/n$ diverges (proved in \cref{limit-theorems:exr:converse}).
+$S_n/n$ has no finite limit (proved in
+\cref{limit-theorems:exr:converse}).
 \end{intuition}
 
 % =====================================================================
@@ -303,7 +310,8 @@ functions need not be one: for $X_n$ normal with variance $n$,
 $\varphi_{X_n}(t)=e^{-nt^2/2}$ tends to $\ind_{\{0\}}(t)$, which is not
 continuous, and the mass of $X_n$ escapes to infinity. (Lévy's theorem
 in its full form says that a pointwise limit that is continuous at $0$ is
-always a characteristic function; we do not need it.)
+always a characteristic function, see R.~Durrett, \emph{Probability:
+Theory and Examples}, 5th ed., Theorem~3.3.17; we do not need it.)
 
 % =====================================================================
 \section{The central limit theorem}
@@ -375,7 +383,11 @@ For fixed $t$ and $n\ge t^2/2$, $|1-\frac{t^2}{2n}|\le1$, so
   \Bigr)^n\Bigr|\le n\Bigl|\varphi\Bigl(\frac t{\sqrt n}\Bigr)-1+
   \frac{t^2}{2n}\Bigr|\le t^2\eps\Bigl(\frac t{\sqrt n}\Bigr)\to0 .
 \]
-Since $(1-\frac{t^2}{2n})^n\to e^{-t^2/2}$, $\varphi_{T_n}(t)\to
+Since $(1-\frac{t^2}{2n})^n\to e^{-t^2/2}$ (for $t\ne0$ and
+$n>t^2/2$, $n\log(1-\frac{t^2}{2n})=-\frac{t^2}2\cdot
+\frac{\log(1+h_n)}{h_n}$ with $h_n=-\frac{t^2}{2n}\to0$, and
+$\frac{\log(1+h)}h\to\log'(1)=1$; then apply the continuous $\exp$),
+$\varphi_{T_n}(t)\to
 e^{-t^2/2}=\varphi_Z(t)$ (\cref{expectation:prop:gaussian-cf}). By Lévy's
 theorem $T_n\Rightarrow Z$, and since $\Phi$ is continuous,
 \cref{limit-theorems:prop:cdf} gives the convergence of distribution
@@ -401,7 +413,7 @@ uniform on $[-\sqrt3,\sqrt3]$ (mean $0$, variance $1$),
 $\varphi(u)=\frac{\sin\sqrt3u}{\sqrt3u}$, and the characteristic function
 $\varphi(t/\sqrt n)^n$ of $S_n/\sqrt n$ is shown for $n=1,2,4,16$. It
 converges to $e^{-t^2/2}$ (dashed), the characteristic function of
-$\mathcal N(0,1)$; the largest distance on $[-6,6]$ is $0.261$, $0.068$,
+$\mathcal N(0,1)$; the largest distance on $[-6,6]$ is $0.261$, $0.067$,
 $0.030$ and $0.007$. Lévy's theorem turns this into convergence of the
 laws. Data from \texttt{tools/review\_figures.py}.}
 \label{limit-theorems:fig:cf}
@@ -434,7 +446,9 @@ $(S_n-np)/\sqrt{np(1-p)}$, $p=0.3$, for $n=4,16,64$, against $\Phi$
 (computed exactly, \texttt{tools/chapter17\_figures.py}). The largest
 vertical distance is $0.238$, $0.119$ and $0.062$: it is halved each time
 $n$ is multiplied by $4$, a rate $\frac1{\sqrt n}$ (the Berry--Esseen
-theorem, not proved here, guarantees this rate when $\E|X_1|^3<\infty$).}
+theorem, not proved here, guarantees this rate when $\E|X_1|^3<\infty$:
+Durrett, \emph{Probability: Theory and Examples}, 5th ed.,
+Theorem~3.4.17).}
 \label{limit-theorems:fig:clt}
 \end{figure}
 
@@ -559,8 +573,9 @@ surely for each $x$, and that $\sqrt n(F_n(x)-F(x))\Rightarrow
 
 \begin{exercise}[Without a variance]
 \label{limit-theorems:exr:cauchy}
-The standard Cauchy law has density $\frac1{\pi(1+x^2)}$ and, as we admit,
-characteristic function $e^{-|t|}$. Show that it has no mean, and that if
+The standard Cauchy law has density $\frac1{\pi(1+x^2)}$ and, as we admit
+(Durrett, \emph{Probability: Theory and Examples}, 5th ed.,
+Example~3.3.16), characteristic function $e^{-|t|}$. Show that it has no mean, and that if
 $X_1,X_2,\ldots$ are i.i.d.\ Cauchy, $S_n/n$ is again standard Cauchy for
 every $n$: averaging does not help, and neither the law of large numbers
 nor the central limit theorem applies.

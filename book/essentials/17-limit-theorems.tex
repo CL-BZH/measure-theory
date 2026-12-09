@@ -148,10 +148,15 @@ $\mu$ and $\sigma$ survive in the limit.
         function $e^{-|t|}$), then $S_n/n$, with $S_n=X_1+\dots+X_n$, is
         standard Cauchy for every $n$ (\exr{limit-theorems:exr:cauchy}).
   \item The central limit theorem is a statement about the laws of the
-        normalised sums, not about the sums themselves.
+        normalised sums, not about the sums themselves: convergence in
+        distribution does not give convergence in probability. If $X$ is a
+        fair sign $\pm1$ and $X_n=-X$, then $X_n\Rightarrow X$ (same law),
+        but $|X_n-X|=2$ for every $n$.
   \item Convergence of distribution functions is only required at
         continuity points of the limit: $X_n=\frac1n$ converges in
-        distribution to $0$, but $F_{X_n}(0)=0\not\to1=F_0(0)$.
+        distribution to $0$, but $F_{X_n}(0)=0\not\to1=F(0)$, where
+        $F=\ind_{[0,\infty)}$ is the distribution function of the constant
+        $0$.
 \end{tight}
 \end{esspitfall}
 
@@ -164,11 +169,11 @@ $\mu$ and $\sigma$ survive in the limit.
   \item \exr{limit-theorems:exr:empirical}: for i.i.d.\ $X_k$ with
         distribution function $F$, the empirical distribution functions
         $F_n(x)=\frac1n\#\{k\le n:X_k\le x\}$ converge to $F(x)$ almost surely
-        for each $x$, with Gaussian fluctuations of variance $F(x)(1-F(x))/n$
-        (\stars{2}).
+        for each $x$, and $\sqrt n(F_n(x)-F(x))\Rightarrow
+        \mathcal N(0,F(x)(1-F(x)))$ when $0<F(x)<1$ (\stars{2}).
   \item \exr{limit-theorems:exr:converse}: if $X_1,X_2,\dots$ are i.i.d.\ with
         $\E|X_1|=\infty$ and $S_n=X_1+\dots+X_n$, then $|X_n|>n$ infinitely
-        often, and $S_n/n$ diverges almost surely.
+        often, and $S_n/n$ has a finite limit with probability $0$.
   \item \exr{limit-theorems:exr:modes}: convergence in probability implies
         convergence in distribution; the converse holds when the limit is a
         constant, and fails in general.

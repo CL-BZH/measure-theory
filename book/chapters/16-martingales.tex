@@ -120,8 +120,12 @@ martingale, apply this to the submartingales $X$ and $-X$.
         M_n\E[\eta_{n+1}]=M_n$. Likelihood ratios are of this form
         (\cref{martingales:exr:ville}).
   \item \emph{Information about a fixed variable.} For integrable $X$ and
-        any filtration, $X_n=\E[X\mid\mathcal F_n]$ is a martingale, by the
-        tower rule: the successive best predictions of $X$ as information
+        any filtration, $X_n=\E[X\mid\mathcal F_n]$ is a martingale: it is
+        $\mathcal F_n$-measurable and integrable, as a conditional
+        expectation, and since $\mathcal F_n\subset\mathcal F_{n+1}$ the
+        tower rule gives $\E[X_{n+1}\mid\mathcal F_n]=\E\bigl[\E[X\mid
+        \mathcal F_{n+1}]\bigm|\mathcal F_n\bigr]=X_n$ a.s. These are the
+        successive best predictions of $X$ as information
         accumulates (\emph{Doob's martingale}).
   \item \emph{Convex functions.} If $X$ is a martingale and $\varphi$ is
         convex with $\varphi(X_n)$ integrable, then $\varphi(X_n)$ is a
@@ -197,8 +201,11 @@ $\E[X_n-X_{n-1}\mid\mathcal F_{n-1}]=\E[X_n\mid\mathcal F_{n-1}]-X_{n-1}
 \ge0$ a.s.\ for every $n$, which is the definition of a submartingale.
 \end{proof}
 
-For the random walk of \cref{martingales:ex:examples}(a), the Doob
-decomposition of $S_n^2$ is $S_n^2=(S_n^2-n\sigma^2)+n\sigma^2$.
+For the random walk of \cref{martingales:ex:examples}(a) with
+$\E\xi_k^2=\sigma^2$, the Doob decomposition of $S_n^2$ is
+$S_n^2=(S_n^2-n\sigma^2)+n\sigma^2$: here $S_0^2=0$, $S_n^2-n\sigma^2$ is a
+martingale by \cref{martingales:ex:examples}(b), and the deterministic
+$n\sigma^2$ is predictable, so this is the decomposition by uniqueness.
 
 \begin{definition}[Stopping time]
 \label{martingales:def:stopping}
@@ -310,7 +317,8 @@ same reasoning gives $\E[\tau]=ab=24$ (proved in
 \end{tikzpicture}
 \caption{Six paths of the simple random walk, each stopped (dot) at the
 first time $\tau$ it hits $-4$ or $6$ (seed $7$,
-\texttt{tools/chapter16\_figures.py}). By optional stopping, a path ends
+\texttt{tools/chapter16\_figures.py}; to keep the picture readable, only
+paths with $\tau\le32$ are drawn). By optional stopping, a path ends
 at $6$ with probability $\frac4{10}$, and $\E[\tau]=24$
 (\cref{martingales:exr:ruin-time}).}
 \label{martingales:fig:ruin}
@@ -320,9 +328,10 @@ at $6$ with probability $\frac4{10}$, and $\E[\tau]=24$
 Letting $a\to\infty$ in the gambler's ruin, the walk reaches $b=1$ with
 probability $\lim_a\frac a{a+1}=1$: the stopping time
 $\sigma=\inf\{n:S_n=1\}$ is finite almost surely and $S_\sigma=1$, so
-$\E[S_\sigma]=1\ne0=\E[S_0]$. Optional stopping fails because
-$(S_{\sigma\wedge n})$ is not uniformly integrable: before reaching $1$,
-the walk can go arbitrarily far down. ``Wait until you are ahead'' wins
+$\E[S_\sigma]=1\ne0=\E[S_0]$. So $(S_{\sigma\wedge n})$ is not uniformly
+integrable: if it were, \cref{martingales:thm:optional}(iii) would give
+$\E[S_\sigma]=\E[S_0]=0$. Before reaching $1$, the walk can go arbitrarily
+far down. ``Wait until you are ahead'' wins
 only with unlimited credit and unlimited time, and the doubling strategy
 of \cref{martingales:exr:doubling} has the same flaw.
 \end{pitfall}
@@ -360,10 +369,15 @@ $X_n\ge0$.
 
 Compared with Markov's inequality for the single variable $X_n$, the
 maximal inequality controls all of $X_0,\dots,X_n$ at the price of
-nothing. Applied to the submartingale $S_n^2$ for sums of independent
-centred square-integrable variables it gives \emph{Kolmogorov's
-inequality} $\Prob(\max_{k\le n}|S_k|\ge\lambda)\le\operatorname{Var}
-(S_n)/\lambda^2$.
+nothing. For sums $S_n=\xi_1+\dots+\xi_n$ of independent centred
+square-integrable variables, $S$ is a martingale
+(\cref{martingales:ex:examples}(a)), so $S_n^2$ is a non-negative
+submartingale (\cref{martingales:ex:examples}, convex functions, with
+$\varphi(x)=x^2$). For $\lambda>0$, $\max_{k\le n}|S_k|\ge\lambda$ exactly
+when $\max_{k\le n}S_k^2\ge\lambda^2$, and $\E[S_n^2]=
+\operatorname{Var}(S_n)$ as $\E S_n=0$; the maximal inequality with
+$\lambda^2$ gives \emph{Kolmogorov's inequality}
+$\Prob(\max_{k\le n}|S_k|\ge\lambda)\le\operatorname{Var}(S_n)/\lambda^2$.
 
 \begin{theorem}[Doob's $L^p$ inequality]
 \label{martingales:thm:lp}
@@ -447,8 +461,10 @@ $s_j$ has $X_i\ge b$. By induction on $j$, each of these sets is in
 $\mathcal F_k$: the sets on the right are in $\mathcal F_i\subset\mathcal
 F_k$, using $\{s_j\le i-1\},\{t_j\le i-1\}\in\mathcal F_{i-1}$. Finally
 $U_n[a,b]=\sum_j\ind_{\{t_j\le n\}}$ is a pointwise limit of
-$\mathcal F_n$-measurable finite sums (at most $\frac{n+1}2$ terms are
-non-zero), with values in $\{0,1,\dots,n\}$.
+$\mathcal F_n$-measurable finite sums, with values in
+$\{0,1,\dots,n\}$: as $s_1\ge0$ and each of $t_1<s_2<t_2<\cdots$ is larger
+than the previous time, $t_j\ge2j-1$, so at most $\frac{n+1}2$ terms are
+non-zero.
 \end{proof}
 
 \begin{lemma}[Upcrossing inequality]
@@ -645,8 +661,13 @@ $X_\infty=\E[Y\mid\mathcal F_\infty]$.
 \begin{theorem}[Martingales bounded in $L^2$]
 \label{martingales:thm:l2}
 Let $X$ be a martingale with $\sup_n\E[X_n^2]<\infty$. Then $X_n$
-converges almost surely and in $L^2$. Moreover
-$\E[X_n^2]=\E[X_0^2]+\sum_{k=1}^{n}\E[(X_k-X_{k-1})^2]$.
+converges almost surely and in $L^2$ to a limit $X_\infty$. Moreover
+$\E[X_n^2]=\E[X_0^2]+\sum_{k=1}^{n}\E[(X_k-X_{k-1})^2]$, and
+\[
+  \E[X_\infty^2]=\E[X_0^2]+\sum_{k\ge1}\E[(X_k-X_{k-1})^2],\qquad
+  \operatorname{Var}(X_\infty)=\operatorname{Var}(X_0)+\sum_{k\ge1}
+  \operatorname{Var}(X_k-X_{k-1}).
+\]
 \end{theorem}
 
 \begin{proof}
@@ -671,6 +692,16 @@ converges almost surely by \cref{martingales:thm:convergence}, and the two
 limits agree almost surely: by \cref{lp:thm:riesz-fischer} a subsequence
 converges a.s.\ to the $L^2$ limit, and it also converges a.s.\ to the
 a.s.\ limit.
+
+\emph{Step 4: the limit.} Since $X_n\to X_\infty$ in $L^2$,
+$|\|X_n\|_2-\|X_\infty\|_2|\le\|X_n-X_\infty\|_2\to0$ (Minkowski), so
+$\E[X_n^2]\to\E[X_\infty^2]$, and letting $n\to\infty$ in the formula of
+Step~1 gives the first identity. Also $|\E X_n-\E X_\infty|\le
+\E|X_n-X_\infty|\le\|X_n-X_\infty\|_2\to0$ (Hölder), and $\E X_n=\E X_0$
+for a martingale, so $\E X_\infty=\E X_0$; similarly
+$\E[X_k-X_{k-1}]=0$, so $\E[(X_k-X_{k-1})^2]=\operatorname{Var}(X_k-
+X_{k-1})$. Subtracting $(\E X_0)^2$ from both sides of the first identity
+gives the second.
 \end{proof}
 
 \begin{example}[Random signs]
@@ -708,8 +739,10 @@ long one keeps watching. This is the basis of the ``anytime-valid''
 sequential tests used in online A/B testing, where peeking at a classical
 $p$-value repeatedly would inflate errors. In stochastic gradient
 methods, the gradient noise forms a sequence of martingale differences,
-and almost sure convergence proofs (Robbins--Siegmund) rest on the
-convergence of non-negative supermartingales.
+and almost sure convergence proofs (H.~Robbins and D.~Siegmund, ``A
+convergence theorem for non negative almost supermartingales and some
+applications'', 1971) rest on the convergence of non-negative
+supermartingales.
 \end{mlthread}
 
 \begin{sources}
@@ -784,8 +817,10 @@ $\Prob(\sup_nX_n\ge c)\le\frac1c$ for $c>0$. Let $x_1,x_2,\ldots$ be
 independent with density $q$ under $Q$, and $p$ another density with
 $p=0$ where $q=0$; show that $L_n=\prod_{k\le n}p(x_k)/q(x_k)$ is a
 non-negative martingale with mean $1$ under $Q$.
-\hint{let $\tau$ be the first time with $X_n\ge c$, and apply optional
-stopping to the supermartingale $X$ at the bounded times $\tau\wedge n$.}
+\hint{for $0<c'<c$, let $\tau$ be the first time with $X_n\ge c'$; apply
+optional stopping to the supermartingale $X$ at the bounded times
+$\tau\wedge n$ to get $c'\Prob(\tau\le n)\le1$, note that $\sup_nX_n\ge c$
+implies $\tau<\infty$, and let $c'\uparrow c$.}
 \end{exercise}
 
 \begin{exercise}[Kolmogorov's zero--one law again]
