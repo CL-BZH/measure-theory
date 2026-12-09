@@ -121,7 +121,8 @@ throughout the chapter.
 \begin{tikzpicture}[x=8.2cm,y=1cm]
   \draw[gray] (-0.5,0) -- (1.15,0);
   \draw[very thick] (0,0) -- (1,0);
-  \foreach \t in {0,1} {\draw (\t,0.08) -- (\t,-0.08) node[above=4pt,font=\small] {$\t$};}
+  \foreach \t in {0,1} {\draw (\t,0.08) -- (\t,-0.08)
+  node[above=4pt,font=\small] {$\t$};}
   \input{figures/eps-trick}
 \end{tikzpicture}
 \caption{The $\eps/2^k$ trick of \cref{outer-measure:ex:countable} with
@@ -486,7 +487,8 @@ step $n$.
   \input{figures/cantor-steps}
 \end{tikzpicture}
 \caption{The sets $C_0,\dots,C_4$ of the construction of the Cantor set
-(the first four steps): $C_{n+1}$ is obtained from $C_n$ by removing the open middle third of each
+(the first four steps): $C_{n+1}$ is obtained from $C_n$ by removing the open
+middle third of each
 of its intervals. $C_n$ consists of $2^n$ closed intervals of length
 $3^{-n}$, of total length $(\frac23)^n$, which tends to $0$. The Cantor set
 is what remains after all the steps.}
@@ -606,7 +608,8 @@ $\mout(E\cup F)=\mout(E)+\mout(F)$.
 Subadditivity gives $\le$. For $\ge$ we may assume
 $\mout(E\cup F)<\infty$.
 
-\emph{Step 1: a cover by small boxes.} Let $r=\operatorname{dist}(E,F)>0$ and $\eps>0$,
+\emph{Step 1: a cover by small boxes.} Let $r=\operatorname{dist}(E,F)>0$ and
+$\eps>0$,
 and let $(B_k)$ be a cover of $E\cup F$ by boxes with
 $\sum_k\vol{B_k}\le\mout(E\cup F)+\eps$. By \cref{outer-measure:lem:cut},
 replace each $B_k$ by finitely many boxes of diameter less than $r$ and the
@@ -778,7 +781,8 @@ side $2^{-n}$ inside the open disk $D^\circ$, regrouped: the partial sums
 are inner approximations, as in \cref{why-measure:ex:disk}, now organised
 as a single series (the cumulative areas in the last column coincide
 with the inner approximations $2.0000,\dots,3.0752$ of
-\cref{why-measure:ex:disk}, computed for the closed disk). By \cref{outer-measure:lem:open-dyadic} the whole series
+\cref{why-measure:ex:disk}, computed for the closed disk). By
+\cref{outer-measure:lem:open-dyadic} the whole series
 sums to $\mout(D^\circ)$. Since the closed disk $D$ differs from $D^\circ$
 by the circle, a null set (it is the union of the graphs of the continuous
 functions $\pm\sqrt{1-x^2}$ on $[-1,1]$, null by

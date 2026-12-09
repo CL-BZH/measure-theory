@@ -336,7 +336,8 @@ $\E[X\ind_G]=\E[X]\Prob(G)=\E\bigl[\E[X]\ind_G\bigr]$
 (viii) By rule (ii) the $Y_n=\E[X_n\mid\mathcal G]$ increase a.s., and
 $0\le Y_n\le\E[X\mid\mathcal G]$ a.s., so $\lim_nY_n$ exists and is finite
 a.s. Let $Y=\limsup_nY_n$ where this is finite and $Y=0$ elsewhere; it is
-$\mathcal G$-measurable and equals $\lim_nY_n$ a.s. For $G\in\mathcal G$, monotone convergence twice gives
+$\mathcal G$-measurable and equals $\lim_nY_n$ a.s. For $G\in\mathcal G$,
+monotone convergence twice gives
 $\E[Y\ind_G]=\lim_n\E[Y_n\ind_G]=\lim_n\E[X_n\ind_G]=\E[X\ind_G]$, and
 $Y$ is integrable by $G=\Omega$. So $Y=\E[X\mid\mathcal G]$.
 \end{proof}
@@ -431,7 +432,8 @@ $\Prob_Y(\{h\ne h'\})=\Prob(h(Y)\ne h'(Y))=0$.
 
 So $\E[X\mid Y]=h(Y)$ for a Borel $h$, unique $\Prob_Y$-almost everywhere
 (\cref{conditional-expectation:lem:doob-dynkin}; a version of
-$\E[X\mid Y]$ is changed only on a null set), and one writes $\E[X\mid Y=y]=h(y)$. This is meaningful even
+$\E[X\mid Y]$ is changed only on a null set), and one writes $\E[X\mid
+Y=y]=h(y)$. This is meaningful even
 when $\Prob(Y=y)=0$ for every $y$, as a function defined up to a
 $\Prob_Y$-null set.
 
@@ -503,13 +505,17 @@ $Y$, with variance $1-\rho^2$ (\cref{conditional-expectation:exr:gaussian}).
   \foreach \s in {0,7.5} {
     \draw[->] (\s-3,0) -- (\s+3.2,0) node[right] {$y$};
     \draw[->] (\s,-3) -- (\s,5.7) node[above] {$x$};
-    \foreach \v in {-2,2} \draw (\s+\v,0.1) -- (\s+\v,-0.1) node[below,font=\scriptsize] {$\v$};
-    \foreach \v in {1,4} \draw (\s+0.1,\v) -- (\s-0.1,\v) node[left,font=\scriptsize] {$\v$};
+    \foreach \v in {-2,2} \draw (\s+\v,0.1) -- (\s+\v,-0.1)
+    node[below,font=\scriptsize] {$\v$};
+    \foreach \v in {1,4} \draw (\s+0.1,\v) -- (\s-0.1,\v)
+    node[left,font=\scriptsize] {$\v$};
   }
   \draw[bookdef,thick,dashed] (7.5-2.9,1) -- (7.5+2.9,1);
   \input{figures/regression}
-  \node[font=\scriptsize,bookpitfall,anchor=west] at (1.6,2.6) {$\E[X\mid Y]=0.7\,Y$};
-  \node[font=\scriptsize,bookpitfall,anchor=west] at (9.3,5.4) {$\E[X\mid Y]=Y^2$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (1.6,2.6) {$\E[X\mid
+  Y]=0.7\,Y$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (9.3,5.4) {$\E[X\mid
+  Y]=Y^2$};
   \node[font=\scriptsize,bookdef,anchor=west] at (10.45,1) {best line};
   \node[font=\small] at (0,-3.7) {$X=0.7\,Y+\sqrt{0.51}\,W$};
   \node[font=\small] at (7.5,-3.7) {$X=Y^2+0.5\,W$};

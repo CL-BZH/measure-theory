@@ -119,7 +119,8 @@ is part of \cref{lp:thm:minkowski}.
 So $\|f\|_\infty$ is the supremum of $|f|$ after discarding null sets. For
 instance $\|\ind_\Q\|_\infty=0$ on $\R$, while $\sup\ind_\Q=1$. By
 \cref{lp:lem:classes}, $\|\cdot\|_p$ is well defined on $L^p$, and it will
-be a norm there (\cref{lp:thm:minkowski}). As is customary, we write $f\in L^p$ for a
+be a norm there (\cref{lp:thm:minkowski}). As is customary, we write $f\in L^p$
+for a
 function and mean its class, and we say ``$f=g$ in $L^p$'' for
 $f=g$ almost everywhere.
 
@@ -178,7 +179,8 @@ $s\ge1$; as $R\to\infty$ the second tends to $\frac1{s-1}$ if $s>1$ and
 to $\infty$ if $s\le1$. By monotone convergence (the integrands
 $x^{-s}\ind_{[\eps,1]}$ and $x^{-s}\ind_{[1,R]}$ increase) and
 \cref{integral:prop:riemann} on each $[\eps,1]$ and $[1,R]$, these
-limits are $\int_{(0,1]}x^{-s}\,dm$ and $\int_{[1,\infty)}x^{-s}\,dm$. So $x^{-1/2}$ is in
+limits are $\int_{(0,1]}x^{-s}\,dm$ and $\int_{[1,\infty)}x^{-s}\,dm$. So
+$x^{-1/2}$ is in
 $L^1((0,1])$ but not in $L^2((0,1])$, while $x^{-1}$ restricted to
 $[1,\infty)$ is in $L^2$ but not in $L^1$. So on $\R$ neither of $L^1$
 and $L^2$ contains the other, and the same functions with other exponents
@@ -194,10 +196,14 @@ at infinity favours large $p$.
   \draw[->] (1,0) -- (3.1,0) node[right] {$p$};
   \draw[->] (1,0) -- (1,9);
   \draw[dashed,bookaccent] (2,0) -- (2,8.8);
-  \foreach \x in {1,1.5,2,2.5,3} {\draw (\x,0.12) -- (\x,-0.12); \node[below,font=\scriptsize] at (\x,0) {$\x$};}
-  \foreach \y in {2,4,6,8} {\draw (1.015,\y) -- (0.985,\y); \node[left,font=\scriptsize] at (1,\y) {$\y$};}
-  \node[font=\scriptsize,bookaccent,anchor=west] at (2.05,7.6) {$\int_{(0,1]}x^{-p/2}\,dm=\frac{1}{1-p/2}$};
-  \node[font=\scriptsize,bookpitfall,anchor=west] at (2.05,2.6) {$\int_{[1,\infty)}x^{-p}\,dm=\frac1{p-1}$};
+  \foreach \x in {1,1.5,2,2.5,3} {\draw (\x,0.12) -- (\x,-0.12);
+  \node[below,font=\scriptsize] at (\x,0) {$\x$};}
+  \foreach \y in {2,4,6,8} {\draw (1.015,\y) -- (0.985,\y);
+  \node[left,font=\scriptsize] at (1,\y) {$\y$};}
+  \node[font=\scriptsize,bookaccent,anchor=west] at (2.05,7.6)
+  {$\int_{(0,1]}x^{-p/2}\,dm=\frac{1}{1-p/2}$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (2.05,2.6)
+  {$\int_{[1,\infty)}x^{-p}\,dm=\frac1{p-1}$};
 \end{tikzpicture}
 \caption{The two functions of \cref{lp:ex:powers}: $\|f\|_p^p$ for
 $f(x)=x^{-1/2}$ on $(0,1]$ (blue) is finite exactly for $p<2$, and
@@ -578,7 +584,8 @@ $|c_n-c_m|=\|c_n-c_m\|_2$ shows that $(c_n)$ is Cauchy in $\R$, so
 $c_n\to c$ and $f=c$. For $X\in L^2$, $X-c\perp V$ means
 $\E[X-c]=0$, so $PX=\E[X]$: the mean is the best constant approximation
 of $X$ in mean square, and the minimal squared distance is
-$\|X-\E X\|_2^2$, the variance of $X$ (\cref{ch:expectation}). Replacing the constants by the
+$\|X-\E X\|_2^2$, the variance of $X$ (\cref{ch:expectation}). Replacing the
+constants by the
 functions measurable with respect to a smaller $\sigma$-algebra gives the
 conditional expectation (\cref{ch:conditional-expectation}).
 \end{example}
@@ -668,7 +675,8 @@ $I_n=\varphi(f)\le\|\varphi\|I_n^{1/p}$. If $I_n>0$, dividing by
 $I_n^{1/p}$ gives $I_n^{1/q}\le\|\varphi\|$, since $1-\frac1p=\frac1q$;
 if $I_n=0$ this is clear. As $E_n\uparrow X$ up to the null set
 $\{|g|=\infty\}$ ($g$ is integrable, \cref{integral:prop:first}(v)),
-monotone convergence gives $\|g\|_q\le\|\varphi\|$. Finally $\varphi$ and $\varphi_g$ are continuous
+monotone convergence gives $\|g\|_q\le\|\varphi\|$. Finally $\varphi$ and
+$\varphi_g$ are continuous
 on $L^p$ ($\varphi_g$ by Hölder) and agree on the simple functions,
 which are dense (\cref{lp:prop:dense}, all of them having support of
 finite measure here); so $\varphi=\varphi_g$.
@@ -702,7 +710,8 @@ same norm $1$ (it exists by the Hahn--Banach theorem: \emph{Functional
 Analysis}, Corollary~3.10), vanishes on every sequence with finitely many
 non-zero terms. If it were $x\mapsto\sum_nx_ng_n$ with $g\in\ell^1$, then
 $g_n=\varphi(e_n)=0$ for every $n$ ($e_n$ the $n$-th unit sequence), so
-$\varphi=0$, while $\varphi(1,1,\dots)=1$. In the proof, the step that fails is the countable
+$\varphi=0$, while $\varphi(1,1,\dots)=1$. In the proof, the step that fails is
+the countable
 additivity of $\nu$, which used $p<\infty$.
 \end{pitfall}
 

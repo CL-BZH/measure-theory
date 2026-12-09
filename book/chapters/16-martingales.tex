@@ -298,7 +298,8 @@ by $\max(a,b)$, so by optional stopping $\E[S_\tau]=0$:
 \]
 For $a=4$, $b=6$ this is $0.4$. Applied to the martingale $S_n^2-n$, the
 same reasoning gives $\E[\tau]=ab=24$ (proved in
-\cref{martingales:exr:ruin-time}; not used below). A simulation of $100\,000$ walks
+\cref{martingales:exr:ruin-time}; not used below). A simulation of $100\,000$
+walks
 (\texttt{tools/chapter16\_figures.py}) gives $0.403$ and $24.0$.
 \end{example}
 
@@ -387,14 +388,16 @@ $M$, $\E[\max_{k\le n}M_k^2]\le4\E[M_n^2]$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: integrability.} We may assume $\|X_n\|_p<\infty$; then $X_n^*\le X_0+\dots+X_n$ (the
+\emph{Step 1: integrability.} We may assume $\|X_n\|_p<\infty$; then $X_n^*\le
+X_0+\dots+X_n$ (the
 $X_k$ are $\ge0$) is in $L^p$. Indeed each $X_k^p$ is integrable: as
 $0\le X_k\le\E[X_n\mid\mathcal F_k]$ (\cref{martingales:lem:steps}) and
 $x\mapsto x^p$ is increasing on
 $[0,\infty)$, $X_k^p\le\E[X_n\mid\mathcal F_k]^p\le\E[X_n^p\mid
 \mathcal F_k]$ by conditional Jensen, whose expectation is $\E[X_n^p]$.
 
-\emph{Step 2: the layer-cake formula and the maximal inequality.} Pointwise, $(X_n^*)^p=\int_0^{X_n^*}p\lambda^{p-1}\,d\lambda=
+\emph{Step 2: the layer-cake formula and the maximal inequality.} Pointwise,
+$(X_n^*)^p=\int_0^{X_n^*}p\lambda^{p-1}\,d\lambda=
 \int_0^\infty p\lambda^{p-1}\ind_{\{X_n^*\ge\lambda\}}\,d\lambda$, and the
 set $\{(\omega,\lambda):X_n^*(\omega)\ge\lambda\ge0\}$ is measurable for
 $\mathcal F\otimes\mathcal B$: it is
@@ -476,7 +479,8 @@ If $X$ is a submartingale, $(b-a)\E\bigl[U_n[a,b]\bigr]\le
 \begin{proof}
 \emph{Step 1: reduction to $[0,b-a]$.} $Y_k=(X_k-a)^+$ is a non-negative
 submartingale (\cref{martingales:ex:examples}(e): $x\mapsto(x-a)^+$ is
-convex and increasing, and $(X_k-a)^+\le|X_k|+|a|$ is integrable), and the upcrossings of $[a,b]$ by $X$
+convex and increasing, and $(X_k-a)^+\le|X_k|+|a|$ is integrable), and the
+upcrossings of $[a,b]$ by $X$
 are the upcrossings of $[0,b-a]$ by $Y$.
 
 \emph{Step 2: the strategy that buys at the bottom.} Let $H_k=1$ if time $k$
@@ -494,7 +498,8 @@ $(H\cdot Y)_n$ (as $Y_{s_j}=0$ and $Y_{t_j}\ge b-a$), and an incomplete
 last one contributes $Y_n-Y_{s_j}=Y_n\ge0$; hence
 $(H\cdot Y)_n\ge(b-a)U_n[a,b]$.
 
-\emph{Step 4: the complementary strategy.} On the other hand $((1-H)\cdot Y)$ is a
+\emph{Step 4: the complementary strategy.} On the other hand $((1-H)\cdot Y)$ is
+a
 submartingale by \cref{martingales:prop:transform}, with value $0$ at time
 $0$, so $\E[((1-H)\cdot Y)_n]\ge0$. As $(H\cdot Y)_n+((1-H)\cdot Y)_n=
 Y_n-Y_0$ and $Y_0\ge0$,
@@ -628,7 +633,8 @@ $\E[X_m\ind_A]=\E[\E[X_m\mid\mathcal F_n]\ind_A]=\E[X_n\ind_A]$
 (\cref{martingales:lem:steps}), and
 $|\E[X_m\ind_A]-\E[X_\infty\ind_A]|\le\E|X_m-X_\infty|\to0$. So
 $\E[X_\infty\ind_A]=\E[X_n\ind_A]$, and $X_n$ is
-$\mathcal F_n$-measurable and integrable. So $X_n=\E[X_\infty\mid\mathcal F_n]$: take
+$\mathcal F_n$-measurable and integrable. So $X_n=\E[X_\infty\mid\mathcal F_n]$:
+take
 $Y=X_\infty$.
 
 (c)$\Rightarrow$(a). Let $Z=\E[Y\mid\mathcal G]$ for some
@@ -687,7 +693,8 @@ orthogonality gives $\E[(X_m-X_n)^2]=\E[(\sum_{k=n+1}^mD_k)^2]=
 \sum_{k=n+1}^{m}\E[D_k^2]$, which tends to $0$ as $n\to\infty$: the
 sequence is Cauchy in $L^2$, hence converges in $L^2$ (Riesz--Fischer).
 
-\emph{Step 3: almost sure convergence.} It is bounded in $L^1$, as $\E|X_n|\le(\E[X_n^2])^{1/2}$ (Hölder), so it
+\emph{Step 3: almost sure convergence.} It is bounded in $L^1$, as
+$\E|X_n|\le(\E[X_n^2])^{1/2}$ (Hölder), so it
 converges almost surely by \cref{martingales:thm:convergence}, and the two
 limits agree almost surely: by \cref{lp:thm:riesz-fischer} a subsequence
 converges a.s.\ to the $L^2$ limit, and it also converges a.s.\ to the
@@ -731,7 +738,8 @@ converges almost surely, although $\sum_k\frac1k$ diverges.
 Under a null hypothesis $Q$, the likelihood ratio $L_n=\prod_{k\le n}
 \frac{p(x_k)}{q(x_k)}$ of independent observations against an alternative
 $p$ is a non-negative martingale with mean $1$ (when $p=0$ where $q=0$;
-otherwise it is a supermartingale, and what follows still holds). Doob's maximal inequality
+otherwise it is a supermartingale, and what follows still holds). Doob's maximal
+inequality
 gives \emph{Ville's inequality} $Q(\sup_nL_n\ge\frac1\alpha)\le\alpha$
 (\cref{martingales:exr:ville}): rejecting the null hypothesis as soon as
 $L_n\ge\frac1\alpha$ keeps the error probability at most $\alpha$ however

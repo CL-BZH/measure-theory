@@ -152,7 +152,8 @@ $K_n=\{x\in U:|x|\le n,\ \operatorname{dist}(x,\R^d\setminus U)\ge
 $x\mapsto\operatorname{dist}(x,\R^d\setminus U)$ is continuous and
 positive only on $U$, hence compact; they increase with $n$; and every
 $x\in U$ has positive distance to the closed set $\R^d\setminus U$, so it
-is in $K_n$ for $n$ large. If $U=\R^d$, take $K_n=\{|x|\le n\}$. So by continuity from below $m(U)=\lim_nm(K_n)$ satisfies the
+is in $K_n$ for $n$ large. If $U=\R^d$, take $K_n=\{|x|\le n\}$. So by
+continuity from below $m(U)=\lim_nm(K_n)$ satisfies the
 same bound.
 \end{proof}
 
@@ -176,11 +177,14 @@ not integrable (\cref{differentiation:exr:maximal-indicator}).
   \draw[->] (0,0) -- (0,1.2);
   \draw[black!40,dashed] (-4.2,0.2) -- (5.1,0.2);
   \node[left,font=\scriptsize] at (-4.2,0.2) {$t=0.2$};
-  \foreach \x in {-3,-1.5,1,2.5,4} \node[below,font=\scriptsize] at (\x,0) {$\x$};
+  \foreach \x in {-3,-1.5,1,2.5,4} \node[below,font=\scriptsize] at (\x,0)
+  {$\x$};
   \node[below left,font=\scriptsize] at (0,0) {$0$};
   \foreach \y in {0.5,1} \node[left,font=\scriptsize] at (0,\y) {$\y$};
-  \node[font=\scriptsize,bookpitfall,anchor=west] at (2.2,0.38) {$Mf(x)=\frac1{2x}$};
-  \node[font=\scriptsize,bookaccent,anchor=north] at (0.5,-0.12) {$f=\ind_{[0,1]}$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (2.2,0.38)
+  {$Mf(x)=\frac1{2x}$};
+  \node[font=\scriptsize,bookaccent,anchor=north] at (0.5,-0.12)
+  {$f=\ind_{[0,1]}$};
   \node[font=\scriptsize,bookexample] at (-0.75,0.1) {$\{Mf>0.2\}$};
 \end{tikzpicture}
 \caption{The maximal function of $f=\ind_{[0,1]}$ on $\R$ (red), computed
@@ -484,7 +488,8 @@ function with values in $[0,\infty]$
 wherever $F$ is differentiable, hence almost everywhere by Step~2.
 (Changing a function on a null set changes no integral, so the choice of
 values on the null set is irrelevant; the same convention is used below
-for every derivative that exists only almost everywhere.) By Fatou's lemma and translation invariance
+for every derivative that exists only almost everywhere.) By Fatou's lemma and
+translation invariance
 (\cref{integral:lem:translation} and the remark after
 \cref{integral:def:integrable}, applied to $F\ind_{[a+1/n,b+1/n]}$),
 $\int_a^bF(x+\frac1n)\,dx=\int_{a+1/n}^{b+1/n}F$, so
@@ -567,7 +572,8 @@ from \cref{differentiation:thm:monotone}.
 \begin{tikzpicture}[x=7cm,y=1.1cm]
   \draw[->] (0,0) -- (1.08,0) node[right] {$x$};
   \draw[->] (0,-0.9) -- (0,4.4);
-  \foreach \y in {-0.5,1,2,3,4} {\draw (0.006,\y) -- (-0.006,\y); \node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \foreach \y in {-0.5,1,2,3,4} {\draw (0.006,\y) -- (-0.006,\y);
+  \node[left,font=\scriptsize] at (0,\y) {$\y$};}
   \node[below,font=\scriptsize] at (1,0) {$1$};
   \input{figures/jordan}
   \node[font=\scriptsize,bookaccent,anchor=west] at (1.01,1) {$F$};
@@ -581,7 +587,8 @@ $V(x)=V_0^x(F)$ increases by $|\Delta F|$: on such an interval $[x,y]$,
 $V(y)\ge V(x)+|F(y)-F(x)|$ by the proof of
 \cref{differentiation:thm:jordan}; conversely, adding the point $x$ to a
 partition of $[0,y]$ splits it into a partition of $[0,x]$, of sum at most
-$V(x)$, and one of $[x,y]$, of sum $|F(y)-F(x)|$ by monotonicity. So $V$ grows like $F$ where $F$ increases, and
+$V(x)$, and one of $[x,y]$, of sum $|F(y)-F(x)|$ by monotonicity. So $V$ grows
+like $F$ where $F$ increases, and
 against it where $F$ decreases, so $V-F$ is constant on the first kind of
 interval and increases on the second. Here $V(1)\approx4.051$, computed
 with partition sums in \texttt{tools/review\_figures.py}.}
@@ -638,7 +645,8 @@ does not decrease its sum).
 (iii) The single function $f$ is uniformly integrable, hence uniformly
 absolutely continuous (\cref{convergence:prop:ui}(i),(ii)): there is
 $\delta$ with
-$\int_E|f|\le\frac\eps2<\eps$ when $m(E)<\delta$. For disjoint intervals $(x_k,y_k)$
+$\int_E|f|\le\frac\eps2<\eps$ when $m(E)<\delta$. For disjoint intervals
+$(x_k,y_k)$
 of total length less than $\delta$, with $E$ their union,
 $\sum_k|F(y_k)-F(x_k)|\le\sum_k\int_{x_k}^{y_k}|f|=\int_E|f|<\eps$.
 \end{proof}
@@ -660,7 +668,8 @@ Their complement in $[a,c]$ consists of $N+1$ intervals
 $[a,x_1]$, $[x_1+h_1,x_2]$, \dots, $[x_N+h_N,c]$, of total length
 $(c-a)-\sum_kh_k=m\bigl((a,c)\setminus\bigcup_k[x_k,x_k+h_k]\bigr)$. Since
 $(a,c)\setminus E$ is null, this equals
-$m\bigl(E\setminus\bigcup_k[x_k,x_k+h_k]\bigr)<\delta$. Hence, writing $F(c)-F(a)$ as the sum of the
+$m\bigl(E\setminus\bigcup_k[x_k,x_k+h_k]\bigr)<\delta$. Hence, writing
+$F(c)-F(a)$ as the sum of the
 increases of $F$ over all these intervals,
 \[
   |F(c)-F(a)|\le\sum_{\text{gaps}}|\Delta F|+\sum_{k=1}^{N}

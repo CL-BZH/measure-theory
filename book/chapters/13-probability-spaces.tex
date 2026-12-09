@@ -185,7 +185,8 @@ independent.
 
 \begin{proof}
 \emph{Step 1: reductions.} Independence involves finitely many indices at
-a time, so let $I=\{1,\dots,n\}$. Adding $\Omega$ to each $\mathcal P_i$ keeps them
+a time, so let $I=\{1,\dots,n\}$. Adding $\Omega$ to each $\mathcal P_i$ keeps
+them
 $\pi$-systems and independent (an equation with $\Omega$ in it is an
 equation for fewer indices), so assume $\Omega\in\mathcal P_i$; then it is
 enough to prove
@@ -258,7 +259,8 @@ $\pi$-system generating $\sigma(X_i)$. Indeed they lie in $\sigma(X_i)$;
 conversely, the Borel sets $B$ with $\{X_i\in B\}$ in the $\sigma$-algebra
 they generate form a $\sigma$-algebra (preimages commute with complements
 and countable unions) containing the half-lines $(-\infty,x]$, hence all
-of $\mathcal B(\R)$ (\cref{measure-spaces:prop:borel-generators}). Next, letting some of the $x_j$ tend to $\infty$ in (b)
+of $\mathcal B(\R)$ (\cref{measure-spaces:prop:borel-generators}). Next, letting
+some of the $x_j$ tend to $\infty$ in (b)
 gives the equations for sub-families (continuity from below, as
 $\{X_j\le x_j\}\uparrow\Omega$); apply \cref{probability-spaces:prop:pi}.
 (a)$\Leftrightarrow$(c): both measures in (c) give the box
@@ -291,7 +293,8 @@ into one, as $\mathcal F_k$ is closed under intersections. It contains
 every $\mathcal F_k$, $k\in K_j$, and is contained in $\mathcal G_j$, so
 it generates $\mathcal G_j$.
 
-\emph{Step 2: they are independent.} The $\mathcal P_j$ are independent: the probability of an
+\emph{Step 2: they are independent.} The $\mathcal P_j$ are independent: the
+probability of an
 intersection of elements of different $\mathcal P_j$ is the product of
 the probabilities of all the $A_i$ involved, because these come from
 distinct $\mathcal F_k$, and grouping the factors by $j$ gives the
@@ -352,9 +355,11 @@ the other (\cref{ch:conditional-expectation} makes this precise).
 \caption{The intuition above, with two coordinate functions $X(x,y)=x$
 and $Y(x,y)=y$ on $\R^2$ and 300 sample points of each law. Left: the
 product $\mathcal N(0,1)\otimes\mathcal N(0,1)$; the quadrant
-$\{X>0.5,Y>0.5\}$ (shaded, drawn up to $3$) has probability $\Prob(Z>0.5)^2\approx0.095$ ($Z$ standard normal), the
+$\{X>0.5,Y>0.5\}$ (shaded, drawn up to $3$) has probability
+$\Prob(Z>0.5)^2\approx0.095$ ($Z$ standard normal), the
 product of the two marginal probabilities, and $X,Y$ are independent.
-Right: the Gaussian law with the same $\mathcal N(0,1)$ marginals and correlation $0.8$; the same quadrant
+Right: the Gaussian law with the same $\mathcal N(0,1)$ marginals and
+correlation $0.8$; the same quadrant
 has probability $\approx0.219$, so $X,Y$ are not independent. Points and
 probabilities from \texttt{tools/review\_figures.py}.}
 \label{probability-spaces:fig:product-law}
@@ -777,7 +782,8 @@ $\mu_0$ is a premeasure.
 \emph{Extension and uniqueness.} The cylinders generate $\mathcal B^\N$
 (each $\pi_i$ is measurable for $\sigma(\mathcal C_0)$, and every cylinder
 is in $\mathcal B^\N$, since $\pi_{[n]}=(\pi_1,\dots,\pi_n)$ is
-$\mathcal B^\N$-measurable by \cref{probability-spaces:lem:vector}). By Carath\'eodory's extension theorem
+$\mathcal B^\N$-measurable by \cref{probability-spaces:lem:vector}). By
+Carath\'eodory's extension theorem
 (\cref{measure-spaces:thm:extension}), $\mu_0$ extends to a measure $\mu$
 on $\mathcal B^\N$, a probability since $\mu(\R^\N)=\mu_1(\R)=1$. Two such
 measures agree on the $\pi$-system $\mathcal C_0$ and are finite, so they

@@ -192,7 +192,8 @@ Moreover $\varphi$ is continuous on $I$.
 \end{lemma}
 
 \begin{proof}
-\emph{Step 1: slopes of chords increase.} For $x<y$ in $I$ let $s(x,y)=\frac{\varphi(y)-\varphi(x)}{y-x}$, the slope
+\emph{Step 1: slopes of chords increase.} For $x<y$ in $I$ let
+$s(x,y)=\frac{\varphi(y)-\varphi(x)}{y-x}$, the slope
 of the chord. Let $x<y<z$ in $I$, and write $y=\lambda x+(1-\lambda)z$
 with $\lambda=\frac{z-y}{z-x}\in(0,1)$, so that $1-\lambda=
 \frac{y-x}{z-x}$. Convexity gives $\varphi(y)\le\lambda\varphi(x)+
@@ -237,7 +238,8 @@ If $I=(a,b)$ with $a$ finite, then $X-a>0$ a.s., so $\E[X]-a=\E[X-a]
 (\cref{integral:prop:first}(iv)), which is excluded; so $\E[X]>a$.
 Likewise $\E[X]<b$ if $b$ is finite. So $x_0=\E[X]\in I$. As $\varphi$ is
 continuous (\cref{expectation:lem:support}), $\varphi(X)$, defined
-outside the null set $\{X\notin I\}$, is a random variable. With $c$ from \cref{expectation:lem:support},
+outside the null set $\{X\notin I\}$, is a random variable. With $c$ from
+\cref{expectation:lem:support},
 $\varphi(X)\ge\varphi(x_0)+c(X-x_0)$, an integrable lower bound; so
 $\varphi(X)^-$ is integrable, $\E[\varphi(X)]$ is defined, and taking
 expectations gives $\E[\varphi(X)]\ge\varphi(x_0)+c\cdot0$.
@@ -262,7 +264,8 @@ in variational inference (see the ML box below).
     \input{figures/jensen}
   \end{scope}
   \foreach \x in {0.2,1.8} \node[below,font=\scriptsize] at (\x,0) {$\x$};
-  \node[font=\scriptsize,bookaccent,anchor=west] at (2.0,4.0) {$\varphi(x)=x^2$};
+  \node[font=\scriptsize,bookaccent,anchor=west] at (2.0,4.0)
+  {$\varphi(x)=x^2$};
   \node[font=\scriptsize,bookdef,anchor=west] at (1.85,2.6) {supporting line};
 \end{tikzpicture}
 \caption{Jensen's inequality for $\varphi(x)=x^2$ and $X$ equal to $0.2$
@@ -315,7 +318,8 @@ $\nu_2(A)=h(b')-h(a')=\beta-\alpha=\nu_1(A)$.
 These intervals, with $\varnothing$, form a $\pi$-system generating the
 Borel sets of $I$ (an open interval $(a,b)\subset I$ is the countable
 union of the $[a+\frac1k,b-\frac1k]$, and open subsets of $I$ are
-countable unions of open intervals), and $I$ is an increasing union of such intervals, of
+countable unions of open intervals), and $I$ is an increasing union of such
+intervals, of
 finite measure for both. By \cref{measure-spaces:thm:uniqueness},
 $\nu_1=\nu_2$. The formula then holds for simple $f$ by linearity, and
 for all $f\ge0$ by monotone convergence.
@@ -338,7 +342,8 @@ sign (intermediate value theorem).
 
 \emph{Step 1: increasing $g$.} Suppose first $g'>0$. By the inverse
 function theorem of one-variable calculus, $h=g^{-1}\colon J\to I$ is
-differentiable with $h'=1/(g'\circ h)>0$, which is continuous. For Borel $B\subset\R$, the set
+differentiable with $h'=1/(g'\circ h)>0$, which is continuous. For Borel
+$B\subset\R$, the set
 $h(B\cap J)=g^{-1}(B\cap J)$ is Borel ($g$ is continuous), and, as
 $X\in I$ a.s.,
 \[
@@ -348,7 +353,8 @@ $X\in I$ a.s.,
 by \cref{expectation:lem:substitution}, since
 $\ind_{h(B\cap J)}(h(s))=\ind_B(s)$ for $s\in J$ ($h$ is injective).
 
-\emph{Step 2: decreasing $g$.} If $g'<0$, then $\tilde g=-g$ is a bijection of $I$ onto $-J$ with
+\emph{Step 2: decreasing $g$.} If $g'<0$, then $\tilde g=-g$ is a bijection of
+$I$ onto $-J$ with
 $\tilde g'>0$, so $\tilde Y=-Y$ has density $\tilde q(y)=
 p(\tilde g^{-1}(y))(\tilde g^{-1})'(y)$ on $-J$. A variable $W$ with
 density $q_W$ has $\Prob(-W\in B)=\int\ind_{-B}q_W\,dm=
@@ -378,10 +384,12 @@ rate $\lambda$, in agreement with \cref{measurable-functions:ex:exponential}.
   \draw[->] (0,0) -- (5.2,0) node[right] {$y$};
   \draw[->] (0,0) -- (0,0.8);
   \foreach \x in {1,2,3,4,5} \node[below,font=\scriptsize] at (\x,0) {$\x$};
-  \foreach \y in {0.2,0.4,0.6} {\draw (0.04,\y) -- (-0.04,\y); \node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \foreach \y in {0.2,0.4,0.6} {\draw (0.04,\y) -- (-0.04,\y);
+  \node[left,font=\scriptsize] at (0,\y) {$\y$};}
   \draw[dashed,black!50] (1.6487,0) -- (1.6487,0.5);
   \node[font=\scriptsize,anchor=south] at (1.6487,0.5) {mean $e^{1/2}$};
-  \node[font=\scriptsize,bookpitfall,anchor=west] at (2.2,0.33) {$q(y)=\frac{\gamma(\log y)}{y}$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (2.2,0.33)
+  {$q(y)=\frac{\gamma(\log y)}{y}$};
 \end{tikzpicture}
 \caption{The log-normal density of \cref{expectation:ex:lognormal} (red)
 and a histogram of $5000$ simulated values of $e^Z$, $Z$ standard normal

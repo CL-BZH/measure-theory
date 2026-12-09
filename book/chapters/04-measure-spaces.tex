@@ -195,7 +195,8 @@ $X_n\in\mathcal A$ and $\mu(X_n)<\infty$.
         $\mathcal A$: $\mu_A(\varnothing)=0$, and if the $E_n$ are pairwise
         disjoint, so are the $E_n\cap A$, with union
         $\bigl(\bigcup_nE_n\bigr)\cap A$, so countable additivity of $\mu$
-        gives that of $\mu_A$. For example $m_{[0,1]}$ is the uniform distribution
+        gives that of $\mu_A$. For example $m_{[0,1]}$ is the uniform
+        distribution
         on $[0,1]$.
 \end{enumerate}
 \end{example}
@@ -251,7 +252,8 @@ $\mu(E_1)-\mu(E)=\mu(E_1\setminus E)=\lim_n\mu(E_1\setminus E_n)
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=1.05]
-  \foreach \r/\c in {2.0/12,1.55/24,1.1/38,0.65/55} {\fill[bookaccent!\c] (0,0) circle (\r);}
+  \foreach \r/\c in {2.0/12,1.55/24,1.1/38,0.65/55} {\fill[bookaccent!\c] (0,0)
+  circle (\r);}
   \foreach \r in {2.0,1.55,1.1,0.65} {\draw[bookaccent] (0,0) circle (\r);}
   \node[font=\small] at (0,0) {$D_1=E_1$};
   \node[font=\small] at (0,0.88) {$D_2$};
@@ -260,7 +262,8 @@ $\mu(E_1)-\mu(E)=\mu(E_1\setminus E)=\lim_n\mu(E_1\setminus E_n)
   \draw[bookaccent,dashed] (0,0) circle (2.35);
   \node[bookaccent,font=\small,anchor=west] at (1.75,1.75) {$E=\bigcup_nE_n$};
   \draw[->,bookaccent] (2.3,-1.6) -- (1.29,-0.88);
-  \node[font=\small,anchor=north west] at (2.2,-1.55) {$E_3$: inside this circle};
+  \node[font=\small,anchor=north west] at (2.2,-1.55) {$E_3$: inside this
+  circle};
 \end{tikzpicture}
 \caption{Continuity from below (\cref{measure-spaces:prop:rules}~(iii)): the
 increasing sets $E_1\subset E_2\subset\cdots$ (discs) are cut into the
@@ -468,7 +471,8 @@ outer measure is countably additive on them, with no topology involved.
   \draw[thick] (-0.2,0) .. controls (0.2,1.6) and (2.6,1.9) .. (3.2,0.8)
       .. controls (3.6,-0.4) and (0.6,-1.2) .. (-0.2,0) -- cycle;
   \draw[thick,bookdef] (1.6,-1.4) -- (1.6,2.0);
-  \node[bookdef,font=\small,anchor=south west] at (1.6,1.95) {$E$ (to the right)};
+  \node[bookdef,font=\small,anchor=south west] at (1.6,1.95) {$E$ (to the
+  right)};
   \node[font=\small] at (0.6,0.35) {$A\setminus E$};
   \node[font=\small] at (2.45,0.35) {$A\cap E$};
   \node[font=\small] at (-0.45,0.6) {$A$};

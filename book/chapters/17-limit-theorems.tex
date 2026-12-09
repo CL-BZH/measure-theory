@@ -234,7 +234,8 @@ exponential variables with mean $1$, on a logarithmic $n$-axis (seed $5$,
 outside are cut off). Every run converges to $1$ (strong
 law); the dashed curves $1\pm\frac2{\sqrt n}$, two standard deviations
 $\frac{2\sigma}{\sqrt n}$ with $\sigma=1$, show the size of the
-fluctuations predicted by the central limit theorem. At $n=10\,000$ the five averages lie between $0.999$ and
+fluctuations predicted by the central limit theorem. At $n=10\,000$ the five
+averages lie between $0.999$ and
 $1.012$.}
 \label{limit-theorems:fig:lln}
 \end{figure}
@@ -266,7 +267,8 @@ functions of $x$.
 ($\Leftarrow$) \emph{Step 1: continuous $f$ with bounded support.} As in
 the proof of \cref{expectation:thm:uniqueness}, let $Z$ be standard normal
 and independent of $X_n$ (and of $X$): on each of the probability spaces
-of the $X_n$ and of $X$, enlarged as in that proof. For $\sigma>0$, $X_n+\sigma Z$ has
+of the $X_n$ and of $X$, enlarged as in that proof. For $\sigma>0$, $X_n+\sigma
+Z$ has
 the density
 \[
   p_{n,\sigma}(z)=\frac1{2\pi}\int e^{-itz}\varphi_{X_n}(t)
@@ -399,14 +401,21 @@ functions at every $x$.
 \begin{tikzpicture}[x=0.85cm,y=2.6cm]
   \draw[->] (-6.3,0) -- (6.5,0) node[right] {$t$};
   \draw[->] (0,-0.35) -- (0,1.2);
-  \foreach \x in {-6,-4,-2,2,4,6} {\draw (\x,0.03) -- (\x,-0.03); \node[below,font=\scriptsize] at (\x,-0.23) {$\x$};}
-  \foreach \y in {0.5,1} {\draw (0.08,\y) -- (-0.08,\y); \node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \foreach \x in {-6,-4,-2,2,4,6} {\draw (\x,0.03) -- (\x,-0.03);
+  \node[below,font=\scriptsize] at (\x,-0.23) {$\x$};}
+  \foreach \y in {0.5,1} {\draw (0.08,\y) -- (-0.08,\y);
+  \node[left,font=\scriptsize] at (0,\y) {$\y$};}
   \input{figures/cf-clt}
-  \draw[bookpitfall,thick] (3.4,1.1) -- (3.9,1.1) node[right,text=black,font=\scriptsize] {$n=1$};
-  \draw[bookexample,thick] (3.4,0.95) -- (3.9,0.95) node[right,text=black,font=\scriptsize] {$n=2$};
-  \draw[bookdef,thick] (3.4,0.8) -- (3.9,0.8) node[right,text=black,font=\scriptsize] {$n=4$};
-  \draw[bookaccent,thick] (3.4,0.65) -- (3.9,0.65) node[right,text=black,font=\scriptsize] {$n=16$};
-  \draw[black,dashed,thick] (3.4,0.5) -- (3.9,0.5) node[right,text=black,font=\scriptsize] {$e^{-t^2/2}$};
+  \draw[bookpitfall,thick] (3.4,1.1) -- (3.9,1.1)
+  node[right,text=black,font=\scriptsize] {$n=1$};
+  \draw[bookexample,thick] (3.4,0.95) -- (3.9,0.95)
+  node[right,text=black,font=\scriptsize] {$n=2$};
+  \draw[bookdef,thick] (3.4,0.8) -- (3.9,0.8)
+  node[right,text=black,font=\scriptsize] {$n=4$};
+  \draw[bookaccent,thick] (3.4,0.65) -- (3.9,0.65)
+  node[right,text=black,font=\scriptsize] {$n=16$};
+  \draw[black,dashed,thick] (3.4,0.5) -- (3.9,0.5)
+  node[right,text=black,font=\scriptsize] {$e^{-t^2/2}$};
 \end{tikzpicture}
 \caption{The proof of the central limit theorem in pictures: for $X_k$
 uniform on $[-\sqrt3,\sqrt3]$ (mean $0$, variance $1$),
@@ -575,7 +584,8 @@ surely for each $x$, and that $\sqrt n(F_n(x)-F(x))\Rightarrow
 \label{limit-theorems:exr:cauchy}
 The standard Cauchy law has density $\frac1{\pi(1+x^2)}$ and, as we admit
 (Durrett, \emph{Probability: Theory and Examples}, 5th ed.,
-Example~3.3.16), characteristic function $e^{-|t|}$. Show that it has no mean, and that if
+Example~3.3.16), characteristic function $e^{-|t|}$. Show that it has no mean,
+and that if
 $X_1,X_2,\ldots$ are i.i.d.\ Cauchy, $S_n/n$ is again standard Cauchy for
 every $n$: averaging does not help, and neither the law of large numbers
 nor the central limit theorem applies.

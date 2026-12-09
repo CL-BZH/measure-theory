@@ -264,11 +264,14 @@ $f_n$ to catch up with $\varphi$ on a set that grows to all of $X$.
   \end{scope}
   \draw[->] (0,0) -- (1.08,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,5.4);
-  \foreach \y in {1,2,3,4} {\draw (0.006,\y) -- (-0.006,\y); \node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \foreach \y in {1,2,3,4} {\draw (0.006,\y) -- (-0.006,\y);
+  \node[left,font=\scriptsize] at (0,\y) {$\y$};}
   \node[below,font=\scriptsize] at (1,0) {$1$};
   \node[below,font=\scriptsize] at (0,0) {$0$};
-  \node[font=\scriptsize,bookpitfall,anchor=west] at (0.09,4.6) {$f(x)=1/\sqrt x$};
-  \node[font=\scriptsize,bookaccent,anchor=south] at (0.62,2.4) {$f_n=\min(f,n)$, $n=1,2,3,4$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (0.09,4.6) {$f(x)=1/\sqrt
+  x$};
+  \node[font=\scriptsize,bookaccent,anchor=south] at (0.62,2.4)
+  {$f_n=\min(f,n)$, $n=1,2,3,4$};
 \end{tikzpicture}
 \caption{Monotone convergence for $f(x)=1/\sqrt x$ on $(0,1]$ and the
 truncations $f_n=\min(f,n)$, which increase to $f$. The truncation is at
@@ -599,8 +602,10 @@ not follow their limit.
   \end{scope}
   \draw[->] (0,0) -- (1.06,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,9.8);
-  \foreach \y in {2,4,6,8} {\draw (0.004,\y) -- (-0.004,\y); \node[left,font=\scriptsize] at (0,\y) {$\y$};}
-  \foreach \x/\l in {0.25/\frac14,0.5/\frac12,1/1} \node[below,font=\scriptsize] at (\x,0) {$\l$};
+  \foreach \y in {2,4,6,8} {\draw (0.004,\y) -- (-0.004,\y);
+  \node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \foreach \x/\l in {0.25/\frac14,0.5/\frac12,1/1} \node[below,font=\scriptsize]
+  at (\x,0) {$\l$};
   \node[font=\scriptsize,bookpitfall,anchor=west] at (0.3,3.4) {$F=\sup_nf_n$};
   \node[font=\scriptsize,bookaccent,anchor=west] at (0.13,8.4) {$f_4$};
   \node[font=\scriptsize,bookaccent,anchor=west] at (0.52,2.1) {$f_1$};
@@ -803,7 +808,8 @@ $\int\infty\ind_{\{n\}}\,d\#\ge k$ for every $k$. Applied to $|f|$, this
 shows that a function $f\colon\N\to\R$ is integrable for counting measure
 exactly when $\sum_n|f(n)|<\infty$; and then, applied to $f^+$ and $f^-$,
 $\int f\,d\#=\sum_nf^+(n)-\sum_nf^-(n)=\sum_nf(n)$, the difference of two
-convergent series being the sum of the absolutely convergent series. So the theory of absolutely convergent series is a
+convergent series being the sum of the absolutely convergent series. So the
+theory of absolutely convergent series is a
 special case of integration, and the convergence theorems become theorems
 about series.
 
@@ -870,7 +876,8 @@ order converges absolutely: for real families, ``independent of the
 order'' and ``absolutely summable'' mean the same. In
 infinite-dimensional Banach spaces they do not (A.~Dvoretzky and
 C.~A. Rogers, ``Absolute and unconditional convergence in normed linear
-spaces'', \emph{Proc.\ Nat.\ Acad.\ Sci.\ USA} 36, 1950), which is one of the difficulties of integrating vector-valued
+spaces'', \emph{Proc.\ Nat.\ Acad.\ Sci.\ USA} 36, 1950), which is one of the
+difficulties of integrating vector-valued
 functions.
 
 The companion book \emph{Real Analysis} develops the left column without

@@ -131,7 +131,8 @@ least one of $B$ and $E\setminus B$ is unbounded: if $|\nu|$ were bounded
 by $s$ on subsets of $B$ and by $s'$ on subsets of $E\setminus B$, it
 would be bounded by $s+s'$ on subsets of $E$. Call the unbounded one $E'$
 and the other one $C$; both $|\nu(B)|$ and $|\nu(E\setminus B)|$ are
-$\ge1$, so $|\nu(C)|\ge1$ in either case. So an unbounded $E$ contains a disjoint unbounded $E'$ and
+$\ge1$, so $|\nu(C)|\ge1$ in either case. So an unbounded $E$ contains a
+disjoint unbounded $E'$ and
 $C$ with $|\nu(C)|\ge1$. If $X$ were unbounded, repeating this would give
 disjoint $C_1,C_2,\dots$ with $|\nu(C_k)|\ge1$. But
 $\sum_k\nu(C_k)=\nu\bigl(\bigcup_kC_k\bigr)$ converges, so its terms tend
@@ -213,7 +214,8 @@ A Hahn decomposition is unique up to sets on which $\nu$ vanishes
 identically: if $(P',N')$ is another one, every measurable subset of
 $P\setminus P'\subset P\cap N'$ has $\nu\ge0$ and $\nu\le0$, so $\nu=0$
 on it, and likewise for $P'\setminus P$
-(\cref{signed-rn:exr:hahn-unique} draws the consequence for $|\nu|$). For $\nu=hm$ as in
+(\cref{signed-rn:exr:hahn-unique} draws the consequence for $|\nu|$). For
+$\nu=hm$ as in
 \cref{signed-rn:fig:hahn}, one is $P=\{h\ge0\}$; the points where $h=0$
 can go to either side.
 
@@ -477,10 +479,12 @@ on $\mathcal B(\R)$ agree on every interval $(x,y]$, $x\le y$ real, whose
 intersection with $(a,b]$ is again such an interval or empty. These
 intervals with $\varnothing$ form a $\pi$-system generating $\mathcal
 B(\R)$ and containing $(-n,n]\uparrow\R$; by
-\cref{measure-spaces:thm:uniqueness} the two measures are equal. Letting $a\to-\infty$ and $b\to\infty$ (continuity from below),
+\cref{measure-spaces:thm:uniqueness} the two measures are equal. Letting
+$a\to-\infty$ and $b\to\infty$ (continuity from below),
 $\mu_F(A)=\int_AF'\,dm$ for every Borel $A$, so $\mu_F=F'm\ll m$.
 
-\emph{Step 2: ($\Rightarrow$).} Fix $a<b$. The restrictions of $\mu_F$ and $m$ to the
+\emph{Step 2: ($\Rightarrow$).} Fix $a<b$. The restrictions of $\mu_F$ and $m$
+to the
 Borel subsets of $(a,b]$ are finite, and $\mu_F\ll m$ there. By the
 Radon--Nikodym theorem there is an integrable $h\ge0$ on $(a,b]$ with
 $F(x)-F(a)=\mu_F((a,x])=\int_a^xh$ for $x\in[a,b]$. By
@@ -493,7 +497,8 @@ absolutely continuous on every bounded interval exactly when $\mu$ has a
 density, and the density
 is $F'$. The Cantor distribution (\cref{measure-spaces:ex:cantor-measure})
 has a continuous distribution function, the Cantor function, which is not
-absolutely continuous (\cref{differentiation:sec:ac}), so the Cantor distribution has no density; in
+absolutely continuous (\cref{differentiation:sec:ac}), so the Cantor
+distribution has no density; in
 fact it is singular with respect to $m$, being carried by the $m$-null
 Cantor set $C$ (\cref{measure-spaces:ex:cantor-measure}).
 Combining the Lebesgue decomposition with the atoms of $\mu$ gives the
@@ -530,7 +535,8 @@ $\lambda(\{x\})\le\mu_c(\{x\})=0$, $\mu_{sc}$ has no atoms.
 \begin{tikzpicture}[x=7.5cm,y=5cm]
   \draw[->] (-0.1,0) -- (1.12,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,1.1);
-  \foreach \y in {0.2,0.4,0.6,0.8,1} {\draw (0.006,\y) -- (-0.006,\y); \node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \foreach \y in {0.2,0.4,0.6,0.8,1} {\draw (0.006,\y) -- (-0.006,\y);
+  \node[left,font=\scriptsize] at (0,\y) {$\y$};}
   \foreach \x in {0.25,0.7,1} \node[below,font=\scriptsize] at (\x,0) {$\x$};
   \input{figures/three-parts}
   \node[font=\scriptsize,bookaccent,anchor=south] at (1.05,1.01) {$F$};
@@ -571,10 +577,13 @@ rather than divergences, as in Wasserstein GANs.
   \input{figures/likelihood}
   \draw[->] (-3.6,0) -- (4.7,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,0.68);
-  \foreach \x in {-3,-2,-1,1,2,3,4} \node[below,font=\scriptsize] at (\x,0) {$\x$};
+  \foreach \x in {-3,-2,-1,1,2,3,4} \node[below,font=\scriptsize] at (\x,0)
+  {$\x$};
   \node[below left,font=\scriptsize] at (0,0) {$0$};
-  \node[font=\scriptsize,bookaccent,anchor=east] at (-1,0.3) {$q$: $Q=\mathcal N(0,1)$};
-  \node[font=\scriptsize,bookpitfall,anchor=west] at (2,0.3) {$p$: $P=\mathcal N(1,1)$};
+  \node[font=\scriptsize,bookaccent,anchor=east] at (-1,0.3) {$q$: $Q=\mathcal
+  N(0,1)$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (2,0.3) {$p$: $P=\mathcal
+  N(1,1)$};
   \node[font=\scriptsize,bookexample,anchor=west] at (3.2,0.62) {$\frac1{10}L$};
 \end{tikzpicture}
 \caption{The likelihood ratio $L=\frac{dP}{dQ}=\frac pq=e^{x-1/2}$ for

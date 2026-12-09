@@ -92,7 +92,8 @@ $(a,\infty)$ is open. Conversely, the half-lines $(a,\infty)$ generate
 $\mathcal B(\R)$: their complements $(-\infty,a]$ do
 (\cref{measure-spaces:prop:borel-generators}), and a $\sigma$-algebra
 containing a set contains its complement. So
-\cref{measurable-functions:lem:generators} applies. The four families determine each other:
+\cref{measurable-functions:lem:generators} applies. The four families determine
+each other:
 $\{f\ge a\}=\bigcap_n\{f>a-\frac1n\}$, $\{f<a\}=X\setminus\{f\ge a\}$,
 $\{f\le a\}=X\setminus\{f>a\}$, and $\{f>a\}=\bigcup_n\{f\ge a+\frac1n\}$.
 For rationals, $\{f>a\}=\bigcup_{q\in\Q,\,q>a}\{f>q\}=\bigcup_{q\in\Q,\,
@@ -127,7 +128,8 @@ measurable.
 Let $f$ be increasing, $a\in\R$ and
 $J=\{f>a\}$. (For decreasing $f$, the same argument with the roles of left
 and right exchanged shows that $J$ is $I\cap(-\infty,c)$ or
-$I\cap(-\infty,c]$ with $c=\sup J$.) If $x\in J$ and $y\in I$ with $y>x$, then $f(y)\ge f(x)>a$,
+$I\cap(-\infty,c]$ with $c=\sup J$.) If $x\in J$ and $y\in I$ with $y>x$, then
+$f(y)\ge f(x)>a$,
 so $y\in J$. If $J$ is not empty, let $c=\inf J\in[-\infty,\infty)$.
 Every $y\in I$ with $y>c$ lies to the right of some point of $J$ (by
 definition of the infimum), so $y\in J$; and no $y<c$ is in $J$. Hence
@@ -596,7 +598,8 @@ $\Prob(G(U)\le x)=\Prob(U\le F(x))=F(x)$.
   \draw[->] (-0.6,0) -- (3.6,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,1.12);
   \foreach \y in {0.3,0.4,0.5,0.75,1} \draw (0.04,\y) -- (-0.04,\y);
-  \foreach \y/\l in {0.3/0.3,0.5/0.5,1/1} \node[left,font=\scriptsize] at (0,\y) {$\l$};
+  \foreach \y/\l in {0.3/0.3,0.5/0.5,1/1} \node[left,font=\scriptsize] at (0,\y)
+  {$\l$};
   \node[left,font=\scriptsize,bookexample] at (-0.1,0.4) {$u=0.4$};
   \node[left,font=\scriptsize,bookexample] at (0,0.75) {$u=0.75$};
   \foreach \x in {1,2,3} \node[below,font=\scriptsize] at (\x,0) {$\x$};

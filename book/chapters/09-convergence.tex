@@ -400,10 +400,14 @@ $f_n$ lies where $f_n\ge M$.
   \input{figures/ui-tails}
   \draw[->] (1,0) -- (10.5,0) node[right] {$M$};
   \draw[->] (1,0) -- (1,1.2);
-  \foreach \x in {1,2,5,10} {\draw (\x,0.03) -- (\x,-0.03); \node[below,font=\scriptsize] at (\x,0) {$\x$};}
-  \foreach \y in {0.5,1} {\draw (1.08,\y) -- (0.92,\y); \node[left,font=\scriptsize] at (1,\y) {$\y$};}
-  \node[font=\scriptsize,bookpitfall,anchor=south] at (6.5,1.02) {$f_n=n\ind_{[1/n,2/n]}$: not uniformly integrable};
-  \node[font=\scriptsize,bookaccent,anchor=west] at (3.2,0.42) {$f_n=\sqrt n\,\ind_{[0,1/n]}$: uniformly integrable};
+  \foreach \x in {1,2,5,10} {\draw (\x,0.03) -- (\x,-0.03);
+  \node[below,font=\scriptsize] at (\x,0) {$\x$};}
+  \foreach \y in {0.5,1} {\draw (1.08,\y) -- (0.92,\y);
+  \node[left,font=\scriptsize] at (1,\y) {$\y$};}
+  \node[font=\scriptsize,bookpitfall,anchor=south] at (6.5,1.02)
+  {$f_n=n\ind_{[1/n,2/n]}$: not uniformly integrable};
+  \node[font=\scriptsize,bookaccent,anchor=west] at (3.2,0.42) {$f_n=\sqrt
+  n\,\ind_{[0,1/n]}$: uniformly integrable};
 \end{tikzpicture}
 \caption{The quantity $\sup_n\int_{\{f_n\ge M\}}f_n$ of
 \cref{convergence:def:ui} on $[0,1]$, as a function of $M$, for two
@@ -548,7 +552,8 @@ $\E[\hat\theta_n]-\theta$ or the mean squared error goes to $0$: that is
 convergence of expectations, which follows from uniform integrability (of
 $\hat\theta_n$ for the bias, of $(\hat\theta_n-\theta)^2$ for the mean
 squared error), typically from a bound on $\E[|\hat\theta_n|^p]$ with
-$p>1$, respectively $p>2$ (\cref{convergence:prop:ui}(iv)). Scheff\'e's lemma is the reason density
+$p>1$, respectively $p>2$ (\cref{convergence:prop:ui}(iv)). Scheff\'e's lemma is
+the reason density
 estimates that converge pointwise also converge in total variation: if the
 densities $p_n\to p$ a.e., then $\sup_A|P_n(A)-P(A)|\le\int|p_n-p|\to0$
 (\cref{convergence:exr:scheffe}).

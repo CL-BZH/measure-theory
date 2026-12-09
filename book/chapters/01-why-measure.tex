@@ -32,7 +32,8 @@ You will learn:
 \end{itemize}
 \prerequisites{a first course in real analysis: suprema and infima,
 uniform continuity of a continuous function on a closed bounded interval,
-countable sets, and the density of $\Q$ and of $\R\setminus\Q$ in $\R$; the companion book
+countable sets, and the density of $\Q$ and of $\R\setminus\Q$ in $\R$; the
+companion book
 \emph{Real Analysis} covers all of these.}
 \end{chapterintro}
 
@@ -176,7 +177,8 @@ refines $P$. Then
 \emph{Step 1: the middle inequality} holds because $m_j\le M_j$ on every cell.
 
 \emph{Step 2: reduction to one added point.} For the
-outer inequalities, $P'$ is obtained from $P$ by adding finitely many points one at
+outer inequalities, $P'$ is obtained from $P$ by adding finitely many points one
+at
 a time, so it is enough to treat the case where $P'$ has exactly one more
 point $y$ than $P=(x_0,\dots,x_n)$, say $x_{k-1}<y<x_k$. Only the $k$-th
 cell changes: it is split into $[x_{k-1},y]$ and $[y,x_k]$.
@@ -193,7 +195,8 @@ the lower sum changes from $m_k\,\Delta x_k$ to
 \]
 and all other terms are unchanged; so $L(f,P)\le L(f,P')$.
 
-\emph{Step 4: the upper sum.} In the same way the two suprema on the halves are at most $M_k$, so $U(f,P')\le U(f,P)$.
+\emph{Step 4: the upper sum.} In the same way the two suprema on the halves are
+at most $M_k$, so $U(f,P')\le U(f,P)$.
 \end{proof}
 
 \begin{lemma}[Lower sums never exceed upper sums]
@@ -551,7 +554,8 @@ there is a partition $Q_l$ of $K_l$ whose upper and lower sums for the
 restriction of $f$ differ by less than $\eps/(2p)$.
 
 \emph{Step 3: gluing the partitions.} Let $P$ be the partition of $[a,b]$
-made of the points of all the $Q_l$ and the end points of all the $J_i$. Its cells are the cells of the $Q_l$ and
+made of the points of all the $Q_l$ and the end points of all the $J_i$. Its
+cells are the cells of the $Q_l$ and
 the intervals $J_i$. The cells of $Q_l$ contribute to $U(f,P)-L(f,P)$
 exactly as in $U(f|_{K_l},Q_l)-L(f|_{K_l},Q_l)$, less than $\eps/(2p)$ for
 each $l$. On $J_i$, $M-m\le2B$, and $J_i$ has length at most $2r$, so the
@@ -849,7 +853,8 @@ $\lim_{c\to b^-}\int_a^cf$ exists and is a real number, the
 \[
   \int_a^bf=\lim_{c\to b^-}\int_a^cf
 \]
-for its value. It \emph{converges absolutely} if the improper integral of $|f|$ converges, and
+for its value. It \emph{converges absolutely} if the improper integral of $|f|$
+converges, and
 \emph{conditionally} if it converges but not absolutely. Improper integrals
 at the left end point, $\lim_{c\to a^+}\int_c^bf$, are defined in the same
 way; an integral that is improper at both ends, or at an interior point,
@@ -927,7 +932,8 @@ large, $c_n,c_m\in(c_0,b)$, so $(F(c_n))$ is a Cauchy sequence, and it
 converges to some $L\in\R$ (\emph{Real Analysis}, Theorem~3.30). For
 $c\in(c_0,b)$ and $n$ large, $|F(c)-L|\le|F(c)-F(c_n)|+|F(c_n)-L|<\eps+
 |F(c_n)-L|$; letting $n\to\infty$ gives $|F(c)-L|\le\eps$. So
-$F(c)\to L$ as $c\to b^-$: the improper integral of $f$ converges. For the bound, $|F(c)|\le G(c)$ by
+$F(c)\to L$ as $c\to b^-$: the improper integral of $f$ converges. For the
+bound, $|F(c)|\le G(c)$ by
 \cref{why-measure:lem:properties}(i), and $G$ is increasing (its
 increments $\int_c^{c'}|f|$ are $\ge0$), so $G(c)\le\int_a^b|f|$. Letting
 $c\to b^-$ gives $\bigl|\int_a^bf\bigr|\le\int_a^b|f|$.
@@ -1075,7 +1081,8 @@ Riemann's rearrangement theorem for series, with humps instead of terms.
 positive hump.
 
 \emph{Step 1: the integral up to $2n\pi$ is $\ge0$.} For $k\ge0$, the
-substitution $x=y+\pi$ (\cref{why-measure:rem:calculus}(iii)) and $\sin(y+\pi)=-\sin y$ give
+substitution $x=y+\pi$ (\cref{why-measure:rem:calculus}(iii)) and
+$\sin(y+\pi)=-\sin y$ give
 $\int_{(2k+1)\pi}^{(2k+2)\pi}f=-\int_{H_k}\frac{\sin y}{y+\pi}\,dy$, so
 \[
   \int_{2k\pi}^{(2k+2)\pi}f
@@ -1164,7 +1171,8 @@ as expected; in particular $f$ is finite almost everywhere.
   \foreach \t in {1,2,3,4}
     \draw (0,\t) -- (-0.008,\t) node[left,font=\scriptsize] {$\t$};
 \end{tikzpicture}
-\caption{The first terms $2^{-k}g_k$ of \cref{why-measure:ex:everywhere-singular}
+\caption{The first terms $2^{-k}g_k$ of
+\cref{why-measure:ex:everywhere-singular}
 (thin) and their sum $\sum_{k\le6}2^{-k}g_k$ (thick), for the rationals
 listed as $0,\frac12,\frac13,\frac23,\frac14,\frac34,\dots$; the graphs
 are cut at height $4$. Each term adds a singularity just to the right of
@@ -1560,7 +1568,8 @@ products of lengths are equal.
 A non-empty box $I_1\times\dots\times I_d$ determines its factors: $I_k$ is
 its projection onto the $k$-th axis. So two ways of writing it have the
 same factors, and a non-empty interval determines its end points (they
-are the infimum and the supremum of its points), hence its length. An empty box has at least one empty
+are the infimum and the supremum of its points), hence its length. An empty box
+has at least one empty
 factor in each way of writing it, of length $0$ (an empty interval
 $(a,a)$, $[a,a)$ or $(a,a]$ has length $a-a=0$ whatever $a$), so both
 products are $0$.
@@ -1651,7 +1660,8 @@ Let $B_1,\dots,B_k$ be boxes in $\R^d$, with
 $B_i=I_{i,1}\times\dots\times I_{i,d}$. For each coordinate
 $r=1,\dots,d$, the \emph{grid values} in coordinate $r$ are the end points
 $c_{r,1}<c_{r,2}<\dots<c_{r,p_r}$ of the intervals
-$I_{1,r},\dots,I_{k,r}$ as they are written, each counted once. The \emph{one-dimensional
+$I_{1,r},\dots,I_{k,r}$ as they are written, each counted once. The
+\emph{one-dimensional
 cells} in coordinate $r$ are the $p_r$ singletons $\{c_{r,q}\}$ and the
 $p_r-1$ open intervals $(c_{r,q},c_{r,q+1})$ between consecutive grid
 values. A \emph{cell} of the grid of $B_1,\dots,B_k$ is a product
@@ -1761,7 +1771,8 @@ $\mathcal C_r$ be the set of one-dimensional cells in coordinate $r$:
 these are the cells of the grid of the intervals $I_{1,r},\dots,I_{k,r}$
 in $\R$, so the one-dimensional case applies to them. The cells of
 $\mathcal C$ are the products $C=C_1\times\dots\times C_d$ with
-$C_r\in\mathcal C_r$. They are non-empty, and two different products differ in some coordinate, where
+$C_r\in\mathcal C_r$. They are non-empty, and two different products differ in
+some coordinate, where
 their factors are disjoint, so they are disjoint. For each $r$, $I_{i,r}$
 is the union of the cells of $\mathcal C_r$ it contains, so, expanding the
 product,
@@ -1816,7 +1827,8 @@ entirely. A cell inside $E$ meets one of $B_1,B_2$, since they cover $E$,
 so it lies inside it, and it cannot lie inside both, since they are
 disjoint: it lies in exactly one $B_i$. In the same way it lies in exactly
 one $B'_j$. So a cell inside $E$ lies in two of the four boxes, one from
-each decomposition: $Q_1$, for example, lies in $B_1$ and in $B'_1$. For instance, the segment $\{1\}\times(0,1)$ lies in $B_2$, not in
+each decomposition: $Q_1$, for example, lies in $B_1$ and in $B'_1$. For
+instance, the segment $\{1\}\times(0,1)$ lies in $B_2$, not in
 $B_1$, because $1\notin[0,1)$. For the cells of positive area,
 $B_1\supset Q_1,Q_3$ and $B_2\supset Q_2,Q_4$, while $B'_1\supset Q_1,Q_2$
 and $B'_2\supset Q_3,Q_4$. So both sums are the sum of the areas of the
@@ -1878,7 +1890,8 @@ $\sum_{i=1}^{k}\vol{B_i}=\sum_{j=1}^{l}\vol{B'_j}$.
 \end{lemma}
 
 \begin{proof}
-\emph{Step 1: a common grid.} Consider the grid of all $k+l$ boxes $B_1,\dots,B_k,B'_1,\dots,B'_l$
+\emph{Step 1: a common grid.} Consider the grid of all $k+l$ boxes
+$B_1,\dots,B_k,B'_1,\dots,B'_l$
 together (\cref{why-measure:def:grid}), so that the same cells serve both
 decompositions, and let $\mathcal C_E$ be the set of its cells contained in
 $E$. \Cref{why-measure:lem:grid} applies to this grid, with the $k+l$
@@ -2070,7 +2083,8 @@ $64$ & $12596$ & $13104$ & $3.0752$ & $3.1992$ & $0.1240$\\
 \end{tabular}
 \end{center}
 The table rounds to four decimals: $12596/4096=3.07519\ldots$ and
-$13104/4096=3.19921\ldots$, so $3.0751\le\Jin(D)\le\Jout(D)\le3.1993$. The gap is roughly halved each
+$13104/4096=3.19921\ldots$, so $3.0751\le\Jin(D)\le\Jout(D)\le3.1993$. The gap
+is roughly halved each
 time $n$ doubles: it is made of the squares that meet the boundary circle,
 about $8n$ of them, of area $1/n^2$ each. This strongly suggests that $D$ is
 Jordan measurable with $\Jm(D)=\pi$; \cref{why-measure:ex:disk-proof}
@@ -2526,7 +2540,8 @@ boxes above $x$:
         =f(x)$.
   \item \emph{The lower integral of $g$.} $g$ is the sum of the $k$
         plateaus equal to $\abs{J_i}$ on $I_i$ and $0$ elsewhere, of lower
-        integrals $\abs{J_i}\,\abs{I_i}$ by \cref{why-measure:lem:staircase}(iii).
+        integrals $\abs{J_i}\,\abs{I_i}$ by
+        \cref{why-measure:lem:staircase}(iii).
         By \cref{why-measure:lem:staircase}(ii), applied $k-1$ times,
         $\lowint_a^bg\ge\sum_i\abs{I_i}\,\abs{J_i}=\mel(A)$.
 \end{itemize}
@@ -2619,7 +2634,8 @@ intervals that contains every rational of $[0,1]$ has length at least $1$,
 although $\Q\cap[0,1]$ is a countable union of points of measure $0$. So
 the Jordan measurable sets are not closed under countable unions, and
 Jordan outer measure is not countably additive: $\Jout(\Q\cap[0,1])=1$,
-whereas $\Jout(\{r\})=0$ for every rational $r$. The next chapters build a measure without this weakness.
+whereas $\Jout(\{r\})=0$ for every rational $r$. The next chapters build a
+measure without this weakness.
 \begin{itemize}
   \item \Cref{ch:outer-measure} replaces finite covers by countable ones:
         the \emph{Lebesgue outer measure} $\mout(E)$ is the infimum of
