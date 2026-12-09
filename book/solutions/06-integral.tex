@@ -218,3 +218,25 @@ sequence $t_n\to\infty$, $L(t)\to0$ as $t\to\infty$.
 $L(t)=\int_0^1e^{-tx}\,dx=\frac{1-e^{-t}}t$. As $t\to0^+$,
 $\frac{1-e^{-t}}t\to1=L(0)$ (the derivative of $-e^{-t}$ at $0$), and
 $0\le L(t)\le\frac1t\to0$ as $t\to\infty$.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:exp-dominated}
+\emph{The bound.} Let $g(u)=-u-\log(1-u)$ on $[0,1)$: $g(0)=0$ and
+$g'(u)=-1+\frac1{1-u}\ge0$, so $g\ge0$, that is $\log(1-u)\le-u$. For
+$0\le x<n$, $0<1-\frac xn\le1$ and $(1-\frac xn)^n=e^{n\log(1-x/n)}\le
+e^{-x}$; at $x=n$ the left side is $0$, and for $x>n$ the indicator
+vanishes.
+
+\emph{The limit.} Let $f_n(x)=(1-\frac xn)^n\ind_{[0,n]}(x)$ on
+$[0,\infty)$. For fixed $x>0$ and $n>x$, $n\log(1-\frac xn)=-x\cdot
+\frac{\log(1+h_n)}{h_n}$ with $h_n=-\frac xn\to0$, and
+$\frac{\log(1+h)}h\to\log'(1)=1$; so $f_n(x)\to e^{-x}$, also for $x=0$.
+The function $e^{-x}$ is integrable on $[0,\infty)$: by
+Proposition~\ref*{book-integral:prop:riemann} and the fundamental theorem
+of calculus, $\int_{[0,c]}e^{-x}\,dm=1-e^{-c}$, and monotone convergence
+gives $\int_{[0,\infty)}e^{-x}\,dm=1$. By dominated convergence,
+$\int_{[0,n]}(1-\frac xn)^n\,dm=\int f_n\,dm\to1$.
+
+\emph{Check.} $(1-\frac xn)^n$ is the derivative of
+$-\frac n{n+1}(1-\frac xn)^{n+1}$, so the integral is $\frac n{n+1}$,
+which tends to $1$.

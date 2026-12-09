@@ -82,3 +82,16 @@ since $\operatorname{Var}(X)>0$. These $a,b$ solve the normal equations,
 so $a+bX$ minimizes $\E[(Y-a-bX)^2]$. The coefficients are unique: if
 $a+bX=a'+b'X$ a.s.\ with $b\neq b'$, then $X$ would be a.s.\ constant,
 contradicting $\operatorname{Var}(X)>0$.
+
+% ---------------------------------------------------------------------
+\solution{lp:exr:holder-r}
+The exponents $p'=\frac pr$ and $q'=\frac qr$ are in $(1,\infty)$ and
+$\frac1{p'}+\frac1{q'}=\frac rp+\frac rq=r\cdot\frac1r=1$: they are dual.
+By Hölder's inequality (Theorem~\ref*{book-lp:thm:holder}) for the
+non-negative measurable functions $|f|^r$ and $|g|^r$,
+\[
+  \int|fg|^r=\int|f|^r|g|^r\le\Bigl(\int|f|^{rp'}\Bigr)^{1/p'}
+  \Bigl(\int|g|^{rq'}\Bigr)^{1/q'}=\|f\|_p^r\,\|g\|_q^r ,
+\]
+since $rp'=p$, $rq'=q$, $\frac1{p'}=\frac rp$ and $\frac1{q'}=\frac rq$.
+Taking $r$-th roots gives $\|fg\|_r\le\|f\|_p\|g\|_q$.

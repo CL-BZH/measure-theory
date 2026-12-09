@@ -146,8 +146,10 @@ measure space).
   \item Otherwise: find one integrable $g$, independent of $n$, with
         $|f_n|\le g$, and apply dominated convergence. Usual dominating
         functions: a constant on a finite measure space (the constant $1$
-        for $(1-\frac xn)^n$ on $[0,1]$, \exr{integral:exr:dct}); a bound
-        from a Taylor expansion or the mean value theorem.
+        for $(1-\frac xn)^n$ on $[0,1]$, \exr{integral:exr:dct}); $e^{-x}$
+        for $(1-\frac xn)^n\ind_{[0,n]}$ on $[0,\infty)$
+        (\exr{integral:exr:exp-dominated}); a bound from a Taylor
+        expansion or the mean value theorem.
   \item For a series $\sum_nf_n$: monotone convergence if $f_n\ge0$;
         if $\sum_n\int|f_n|<\infty$, dominated convergence with
         $g=\sum_n|f_n|$ gives $\int\sum_nf_n=\sum_n\int f_n$
