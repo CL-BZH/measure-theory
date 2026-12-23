@@ -5,17 +5,17 @@
 \solution{conditional-expectation:exr:variance}
 Let $Y=\E[X\mid\mathcal G]$, which is in $L^2$ by the conditional Jensen
 inequality, with $\E[Y]=\E[X]$. Write
-$X-\E X=(X-Y)+(Y-\E X)$. The cross term vanishes: $(X-Y)(Y-\E X)$ is integrable,
+$X-\E[X]=(X-Y)+(Y-\E[X])$. The cross term vanishes: $(X-Y)(Y-\E[X])$ is integrable,
 as a product of two $L^2$ variables (Cauchy--Schwarz), so by taking out
-what is known ($Y-\E X$ is $\mathcal G$-measurable) and the expectation
+what is known ($Y-\E[X]$ is $\mathcal G$-measurable) and the expectation
 rule,
 \[
-  \E[(X-Y)(Y-\E X)]=\E\bigl[(Y-\E X)\,\E[X-Y\mid\mathcal G]\bigr]=0,
+  \E[(X-Y)(Y-\E[X])]=\E\bigl[(Y-\E[X])\,\E[X-Y\mid\mathcal G]\bigr]=0,
 \]
 since $\E[X-Y\mid\mathcal G]=Y-Y=0$. (Equivalently, $X-Y\perp
 L^2(\mathcal G)$.) Hence
 \begin{align*}
-  \operatorname{Var}(X)&=\E[(X-Y)^2]+\E[(Y-\E X)^2]\\
+  \operatorname{Var}(X)&=\E[(X-Y)^2]+\E[(Y-\E[X])^2]\\
   &=\E\bigl[\E[(X-Y)^2\mid\mathcal G]\bigr]+\operatorname{Var}(Y)
   =\E[\operatorname{Var}(X\mid\mathcal G)]+\operatorname{Var}(Y).
 \end{align*}

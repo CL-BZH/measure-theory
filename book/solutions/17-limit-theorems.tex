@@ -4,16 +4,16 @@
 % ---------------------------------------------------------------------
 \solution{limit-theorems:exr:modes}
 (i) Let $X_n\to X$ in probability and $f$ be bounded and continuous.
-Suppose $\E f(X_n)\not\to\E f(X)$: there are $\eta>0$ and a subsequence
-with $|\E f(X_{n_j})-\E f(X)|\ge\eta$. That subsequence still converges in
+Suppose $\E[f(X_n)]\not\to\E[f(X)]$: there are $\eta>0$ and a subsequence
+with $|\E[f(X_{n_j})]-\E[f(X)]|\ge\eta$. That subsequence still converges in
 probability, so a further subsequence converges almost surely
 (Theorem~\ref*{book-convergence:thm:riesz}); along it $f(X_{n_{j_i}})\to
 f(X)$ a.s., by continuity, and dominated convergence ($|f|\le\|f\|_\infty$)
-gives $\E f(X_{n_{j_i}})\to\E f(X)$, a contradiction.
+gives $\E[f(X_{n_{j_i}})]\to\E[f(X)]$, a contradiction.
 
 (ii) Let $\eps>0$ and $g(x)=\min(1,|x-c|/\eps)$, bounded and continuous,
 with $g(c)=0$ and $g=1$ outside $(c-\eps,c+\eps)$. Then
-$\Prob(|X_n-c|\ge\eps)\le\E g(X_n)\to g(c)=0$.
+$\Prob(|X_n-c|\ge\eps)\le\E[g(X_n)]\to g(c)=0$.
 
 (iii) Let $X$ take the values $\pm1$ with probability $\frac12$ and
 $X_n=-X$ for all $n$. Then $X_n$ has the law of $X$, so $X_n\Rightarrow X$
@@ -34,14 +34,14 @@ $\R\setminus D$ with $|f(x)-f(c_j)|\le\eps$ for $x\in[c_{j-1},c_j]$, and
 let $g=\sum_jf(c_j)\ind_{(c_{j-1},c_j]}$. Then $|f-g|\le\eps$ on $(a,b]$,
 and
 \[
-  \E g(X_n)=\sum_jf(c_j)\bigl(F_{X_n}(c_j)-F_{X_n}(c_{j-1})\bigr)
-  \to\sum_jf(c_j)\bigl(F(c_j)-F(c_{j-1})\bigr)=\E g(X).
+  \E[g(X_n)]=\sum_jf(c_j)\bigl(F_{X_n}(c_j)-F_{X_n}(c_{j-1})\bigr)
+  \to\sum_jf(c_j)\bigl(F(c_j)-F(c_{j-1})\bigr)=\E[g(X)].
 \]
 Outside $(a,b]$, $|f-g|=|f|\le\|f\|_\infty$, so
-$|\E f(X_n)-\E g(X_n)|\le\eps+\|f\|_\infty\Prob(X_n\notin(a,b])\le
+$|\E[f(X_n)]-\E[g(X_n)]|\le\eps+\|f\|_\infty\Prob(X_n\notin(a,b])\le
 \eps+4\eps\|f\|_\infty$ for $n$ large, and
-$|\E f(X)-\E g(X)|\le\eps+2\eps\|f\|_\infty$. Hence
-$\limsup_n|\E f(X_n)-\E f(X)|\le2\eps+6\eps\|f\|_\infty$, for every
+$|\E[f(X)]-\E[g(X)]|\le\eps+2\eps\|f\|_\infty$. Hence
+$\limsup_n|\E[f(X_n)]-\E[f(X)]|\le2\eps+6\eps\|f\|_\infty$, for every
 $\eps>0$.
 
 % ---------------------------------------------------------------------
@@ -52,7 +52,7 @@ $M=\|f\|_\infty$ and $\eps>0$; by uniform continuity there is $\delta>0$
 with $|f(x)-f(p)|\le\eps$ for $|x-p|<\delta$. Then, by the weak law with
 $\operatorname{Var}(S_n/n)=\frac{p(1-p)}n\le\frac1{4n}$,
 \[
-  |B_n(p)-f(p)|\le\E|f(S_n/n)-f(p)|\le\eps+2M\,\Prob\Bigl(\Bigl|
+  |B_n(p)-f(p)|\le\E[|f(S_n/n)-f(p)|]\le\eps+2M\,\Prob\Bigl(\Bigl|
   \frac{S_n}n-p\Bigr|\ge\delta\Bigr)\le\eps+\frac{2M}{4n\delta^2},
 \]
 which is at most $2\eps$ for $n$ large, uniformly in $p\in[0,1]$. Since
@@ -64,7 +64,7 @@ uniform limit of polynomials.
 For $t\in[n,n+1]$, $\Prob(|X_1|>t)\le\Prob(|X_1|>n)$, so
 \[
   \sum_{n\ge1}\Prob(|X_n|>n)=\sum_{n\ge1}\Prob(|X_1|>n)\ge
-  \int_1^\infty\Prob(|X_1|>t)\,dt\ge\E|X_1|-1=\infty
+  \int_1^\infty\Prob(|X_1|>t)\,dt\ge\E[|X_1|]-1=\infty
 \]
 by the layer-cake formula. The events $\{|X_n|>n\}$ are independent, so
 by the second Borel--Cantelli lemma $|X_n|>n$ infinitely often, almost
@@ -90,7 +90,7 @@ statement to $\sup_x|F_n(x)-F(x)|\to0$ a.s.: R.~Durrett,
 
 % ---------------------------------------------------------------------
 \solution{limit-theorems:exr:cauchy}
-$\E|X|=\int\frac{|x|}{\pi(1+x^2)}\,dx\ge\int_1^\infty\frac{x}{\pi\cdot2x^2}
+$\E[|X|]=\int\frac{|x|}{\pi(1+x^2)}\,dx\ge\int_1^\infty\frac{x}{\pi\cdot2x^2}
 \,dx=\infty$, since $1+x^2\le2x^2$ for $x\ge1$: there is no mean. For
 i.i.d.\ Cauchy variables, $S_{k-1}$ and $X_k$ are independent (grouping),
 so by Proposition~\ref*{book-expectation:prop:cf}(ii) (with $a=\frac1n$,
@@ -102,7 +102,7 @@ for every $n$. It does not converge in probability to a constant $c$: if
 it did, it would converge in distribution to $c$
 (Exercise~\ref*{book-limit-theorems:exr:modes}(i)), so the constant sequence of
 laws
-would give $\E f(Z)=f(c)$ for every bounded continuous $f$ and a standard
+would give $\E[f(Z)]=f(c)$ for every bounded continuous $f$ and a standard
 Cauchy $Z$; but for $f(x)=\min(1,|x-c|)$ the left side is positive ($f>0$
 outside $\{c\}$, a null set for a law with a density) and the right side
 is $0$. So no law of large numbers holds. With the

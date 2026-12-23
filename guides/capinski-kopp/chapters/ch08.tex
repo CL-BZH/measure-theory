@@ -29,7 +29,7 @@ Capi\'nski \& Kopp & The book \\
   Exercise~\bookref{limit-theorems:exr:bernstein},
   Theorem~\bookref{products:thm:area} \\
 8.2.3 Borel--Cantelli (Theorems~8.14, 8.16), a.s.\ convergent
-  subsequence (Theorem~8.15), the case $E|X_1|=\infty$
+  subsequence (Theorem~8.15), the case $E(|X_1|)=\infty$
   (Theorem~8.17) &
   Theorem~\bookref{probability-spaces:thm:borel-cantelli},
   Theorem~\bookref{convergence:thm:riesz},
@@ -61,7 +61,7 @@ Capi\'nski \& Kopp & The book \\
 \paragraph{Weak convergence through distribution functions.}
 Definition~8.4 defines weak convergence by convergence of distribution
 functions at continuity points. The book defines convergence in
-distribution by $E f(X_n)\to E f(X)$ for bounded continuous $f$
+distribution by $E(f(X_n))\to E(f(X))$ for bounded continuous $f$
 (Definition~\bookref{limit-theorems:def:distribution}) and proves the
 equivalence (Proposition~\bookref{limit-theorems:prop:cdf}). Capi\'nski
 \& Kopp pass between the two with the Skorokhod representation
@@ -95,7 +95,7 @@ $S_k^2$.
 
 \paragraph{A weak law without a first moment.} Theorem~8.10 gives
 $\frac{S_n}n-m_n\to0$ in probability under $aP(|X_1|>a)\to0$, which can
-hold with $E|X_1|=\infty$. The book's weak law
+hold with $E(|X_1|)=\infty$. The book's weak law
 (Theorem~\bookref{limit-theorems:thm:weak}) is the $L^2$ one, for
 uncorrelated variables.
 
@@ -116,13 +116,13 @@ future increments from its past (solution below).
 Theorem~8.32 states that for a triangular array the convergence of the
 mean and variance of $\lambda_n=\sum_i\xi_n(i)$ gives a Gaussian limit.
 That is false in general: if $\xi_n(1),\dots,\xi_n(n)$ are independent
-Bernoulli with parameter $\frac1n$, then $E\lambda_n=1$ and
+Bernoulli with parameter $\frac1n$, then $E(\lambda_n)=1$ and
 $\operatorname{Var}\lambda_n=1-\frac1n\to1$, but $\lambda_n$ converges to
 a Poisson law. A Lindeberg condition for the array is needed. In the
 application it holds trivially, because
-$|\xi_n(i)-E\xi_n(i)|=\sigma\sqrt{T/n}$ is uniformly small. Also, passing
-from weak convergence of $\ln S_n(T)$ to $E g(\ln S_n(T))\to
-E g(\ln S(T))$ for bounded continuous $g$ is not covered by
+$|\xi_n(i)-E(\xi_n(i))|=\sigma\sqrt{T/n}$ is uniformly small. Also, passing
+from weak convergence of $\log S_n(T)$ to $E\bigl(g(\log S_n(T))\bigr)\to
+E\bigl(g(\log S(T))\bigr)$ for bounded continuous $g$ is not covered by
 Definition~8.4. It follows from Skorokhod's theorem and dominated
 convergence, as in the proof of Theorem~8.24.
 \end{pitfall}
@@ -141,7 +141,7 @@ before Theorem~8.24 can be applied to it.
 \begin{pitfall}[Hypotheses missing or too strong]
 \begin{itemize}
   \item Theorem~8.21 assumes ``$E(X_1)=m<\infty$''; the hypothesis is
-        $E|X_1|<\infty$, and the proof uses it.
+        $E(|X_1|)<\infty$, and the proof uses it.
   \item Example~8.5 applies the weak law of Theorem~8.8, which needs
         finite variances, to $f(X_k)$ with $f$ only integrable. The
         conclusion is right, by Theorem~8.12.
@@ -233,7 +233,7 @@ Find a lower bound for the probability that the proportion of heads in
 100 tosses differs from $\frac12$ by less than $0.1$.
 \end{ckexercise}
 \solutionhead
-With $X_k\in\{0,1\}$ the indicators of heads, $E\frac{S_{100}}{100}=
+With $X_k\in\{0,1\}$ the indicators of heads, $E\bigl(\frac{S_{100}}{100}\bigr)=
 \frac12$ and $\operatorname{Var}\frac{S_{100}}{100}=\frac{1}{100}\cdot
 \frac14=\frac1{400}$. By Chebyshev,
 $P\bigl(|\frac{S_{100}}{100}-\frac12|\ge0.1\bigr)\le
@@ -353,20 +353,20 @@ approximation.
 \begin{ckexercise}{8.10}{The drift of the binomial approximation}
 With $D_n=e^{rT/n}\frac2{1+e^{2\sigma\sqrt{T/n}}}$ and
 $U_n=D_ne^{2\sigma\sqrt{T/n}}$, show that
-$a_n=\frac n2(\ln U_n+\ln D_n)\to(r-\frac12\sigma^2)T$.
+$a_n=\frac n2(\log U_n+\log D_n)\to(r-\frac12\sigma^2)T$.
 \end{ckexercise}
 \solutionhead
 Let $s=\sigma\sqrt{T/n}$, so $ns^2=\sigma^2T$. Then
-$\frac12(\ln U_n+\ln D_n)=\ln D_n+s$ and
+$\frac12(\log U_n+\log D_n)=\log D_n+s$ and
 \[
-  \ln(1+e^{2s})=\ln\bigl(e^s(e^{-s}+e^s)\bigr)=s+\ln2+\ln\cosh s
-  =s+\ln2+\tfrac12s^2+O(s^4),
+  \log(1+e^{2s})=\log\bigl(e^s(e^{-s}+e^s)\bigr)=s+\log2+\log\cosh s
+  =s+\log2+\tfrac12s^2+O(s^4),
 \]
-since $\cosh s=1+\frac12s^2+O(s^4)$ and $\ln(1+x)=x+O(x^2)$. Hence
-\[
-  a_n=n(\ln D_n+s)=n\Bigl(\frac{rT}n+\ln2-\ln(1+e^{2s})+s\Bigr)
-  =rT-\tfrac12ns^2+O(ns^4)=\bigl(r-\tfrac12\sigma^2\bigr)T+O\bigl(\tfrac1n
+since $\cosh s=1+\frac12s^2+O(s^4)$ and $\log(1+x)=x+O(x^2)$. Hence
+\begin{align*}
+  a_n=n(\log D_n+s)&=n\Bigl(\frac{rT}n+\log2-\log(1+e^{2s})+s\Bigr)\\
+  &=rT-\tfrac12ns^2+O(ns^4)=\bigl(r-\tfrac12\sigma^2\bigr)T+O\bigl(\tfrac1n
   \bigr).
-\]
+\end{align*}
 (With the same notation the variance is exactly right:
-$n\operatorname{Var}(\ln\eta_n(1))=n\cdot\frac14(2s)^2=\sigma^2T$.)
+$n\operatorname{Var}(\log\eta_n(1))=n\cdot\frac14(2s)^2=\sigma^2T$.)

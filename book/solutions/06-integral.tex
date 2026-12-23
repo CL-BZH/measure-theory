@@ -47,7 +47,7 @@ For $k=1,2,4$ the bounds are
 $\frac{0.5}{0.9}\approx0.5556$, $\frac{1/3}{0.81}\approx0.4115$ and
 $\frac{0.2}{0.6561}\approx0.3048$. Higher powers help at first, because
 they weigh large values more. But $(k+1)0.9^k$ is largest when
-$\frac{1}{k+1}=-\ln0.9\approx0.1054$, that is $k\approx8.5$: for $k=8$ and
+$\frac{1}{k+1}=-\log0.9\approx0.1054$, that is $k\approx8.5$: for $k=8$ and
 $k=9$ the bound is $\frac{1}{9\cdot0.9^8}\approx\frac{1}{10\cdot0.9^9}
 \approx0.2581$, and for larger $k$ it grows again (to $+\infty$). The best
 of these bounds, about $0.26$, is still far from $0.1$: Markov's inequality
@@ -147,16 +147,16 @@ Proposition~\ref*{book-integral:prop:riemann} (the point $1$ is null),
   \E[U^2]=\int_\Omega U^2\,d\Prob=\int_\R x^2\,d\Prob_U(x)
   =\int_{[0,1)}x^2\,dm(x)=\int_0^1x^2\,dx=\frac13 .
 \]
-\emph{$\E[X]$.} $X=-\ln(1-U)$ is non-negative and finite on $[0,1)$,
-and $\E[X]=\int_{[0,1)}-\ln(1-u)\,dm(u)$. The functions
-$h_n=-\ln(1-u)\,\ind_{[0,1-1/n]}(u)$ increase to $-\ln(1-u)$ on $[0,1)$.
+\emph{$\E[X]$.} $X=-\log(1-U)$ is non-negative and finite on $[0,1)$,
+and $\E[X]=\int_{[0,1)}-\log(1-u)\,dm(u)$. The functions
+$h_n=-\log(1-u)\,\ind_{[0,1-1/n]}(u)$ increase to $-\log(1-u)$ on $[0,1)$.
 Each is continuous on $[0,1-\frac1n]$, where
-$\frac{d}{du}\bigl[(1-u)\ln(1-u)-(1-u)\bigr]=-\ln(1-u)$, so
+$\frac{d}{du}\bigl[(1-u)\log(1-u)-(1-u)\bigr]=-\log(1-u)$, so
 \[
-  \int h_n\,dm=\Bigl[(1-u)\ln(1-u)-(1-u)\Bigr]_0^{1-1/n}
-  =\frac1n\ln\frac1n-\frac1n+1=1-\frac{1+\ln n}{n}.
+  \int h_n\,dm=\Bigl[(1-u)\log(1-u)-(1-u)\Bigr]_0^{1-1/n}
+  =\frac1n\log\frac1n-\frac1n+1=1-\frac{1+\log n}{n}.
 \]
-By monotone convergence $\E[X]=\lim_n\bigl(1-\frac{1+\ln n}{n}\bigr)=1$:
+By monotone convergence $\E[X]=\lim_n\bigl(1-\frac{1+\log n}{n}\bigr)=1$:
 the exponential distribution with parameter $1$ has mean $1$.
 
 % ---------------------------------------------------------------------

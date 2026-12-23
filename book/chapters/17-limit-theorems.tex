@@ -44,7 +44,7 @@ For random variables, the modes of \cref{ch:convergence} read:
 \emph{almost sure} convergence ($X_n\to X$ outside a null set),
 \emph{convergence in probability} ($\Prob(|X_n-X|\ge\eps)\to0$ for every
 $\eps>0$, that is, convergence in measure) and \emph{convergence in $L^p$}
-($\E|X_n-X|^p\to0$). All three need the $X_n$ and $X$ to live on the same
+($\E[|X_n-X|^p]\to0$). All three need the $X_n$ and $X$ to live on the same
 probability space. The central limit theorem is a statement about laws
 only, and needs a weaker mode (\cref{limit-theorems:fig:modes} places it
 among the others).
@@ -162,13 +162,13 @@ above and below the black one where they coincide with it.}
 \end{herefigure}
 
 \noindent Taking expectations of these inequalities at $X_n$ gives
-$\E h(X_n)\le F_{X_n}(x)\le\E g(X_n)$, and at $X$ gives
-$F_X(x-\delta)\le\E h(X)$ and $\E g(X)\le F_X(x+\delta)$. Since $h$ and
-$g$ are bounded and continuous, $\E h(X_n)\to\E h(X)$ and
-$\E g(X_n)\to\E g(X)$. Hence
+$\E[h(X_n)]\le F_{X_n}(x)\le\E[g(X_n)]$, and at $X$ gives
+$F_X(x-\delta)\le\E[h(X)]$ and $\E[g(X)]\le F_X(x+\delta)$. Since $h$ and
+$g$ are bounded and continuous, $\E[h(X_n)]\to\E[h(X)]$ and
+$\E[g(X_n)]\to\E[g(X)]$. Hence
 \begin{align*}
-  F_X(x-\delta)&\le\E h(X)=\lim_n\E h(X_n)\le\liminf_nF_{X_n}(x)\\
-  &\le\limsup_nF_{X_n}(x)\le\lim_n\E g(X_n)=\E g(X)\le F_X(x+\delta).
+  F_X(x-\delta)&\le\E[h(X)]=\lim_n\E[h(X_n)]\le\liminf_nF_{X_n}(x)\\
+  &\le\limsup_nF_{X_n}(x)\le\lim_n\E[g(X_n)]=\E[g(X)]\le F_X(x+\delta).
 \end{align*}
 This holds for every $\delta>0$. If $F_X$ is continuous at $x$, both
 $F_X(x-\delta)$ and $F_X(x+\delta)$ tend to $F_X(x)$ as $\delta\to0$;
@@ -200,7 +200,7 @@ probability; more precisely
 \end{theorem}
 
 \begin{proof}
-By linearity $\E[S_n/n]=\frac1n\sum_{k\le n}\E X_k=\mu$, so the left side
+By linearity $\E[S_n/n]=\frac1n\sum_{k\le n}\E[X_k]=\mu$, so the left side
 of the first bound is the variance of $S_n/n$, and
 $\operatorname{Var}(S_n/n)=\operatorname{Var}(S_n)/n^2$
 (\cref{expectation:sec:expectation}). Expanding the square of
@@ -284,17 +284,17 @@ formula (\cref{products:thm:area}),
 and since $\Prob(|X_1|>k)\le\Prob(|X_1|>t)$ for $t\in[k-1,k]$,
 \[
   \sum_{k\ge1}\Prob(X_k\ne Y_k)=\sum_{k\ge1}\Prob(|X_1|>k)
-  \le\sum_{k\ge1}\int_{k-1}^k\Prob(|X_1|>t)\,dt=\E|X_1|<\infty ,
+  \le\sum_{k\ge1}\int_{k-1}^k\Prob(|X_1|>t)\,dt=\E[|X_1|]<\infty ,
 \]
 so by the first Borel--Cantelli lemma, almost surely $X_k=Y_k$ for all
 $k\ge K(\omega)$. Then $\frac1n\sum_{k\le n}(X_k-Y_k)=\frac1n
 \sum_{k<K(\omega)}(X_k-Y_k)\to0$, and it suffices to show
 $\frac1n\sum_{k\le n}Y_k\to\mu$ a.s. Since $X_k$ has the law of $X_1$,
-$\E Y_k=\E[X_1\ind_{\{|X_1|\le k\}}]$, which tends to $\mu$ by dominated
-convergence (with bound $|X_1|$); so also $\frac1n\sum_{k\le n}\E Y_k\to
+$\E[Y_k]=\E[X_1\ind_{\{|X_1|\le k\}}]$, which tends to $\mu$ by dominated
+convergence (with bound $|X_1|$); so also $\frac1n\sum_{k\le n}\E[Y_k]\to
 \mu$ (averages of a convergent sequence, as in the proof of
 \cref{limit-theorems:lem:kronecker}). It remains to show that
-$\frac1n\sum_{k\le n}(Y_k-\E Y_k)\to0$ a.s.
+$\frac1n\sum_{k\le n}(Y_k-\E[Y_k])\to0$ a.s.
 
 \emph{Variances.} For $m\ge1$, $\sum_{k\ge m}\frac1{k^2}\le\frac1{m^2}+
 \int_m^\infty\frac{dx}{x^2}\le\frac2m$. With $m(x)$ the smallest integer
@@ -303,14 +303,14 @@ $\ge\max(|x|,1)$, this gives $x^2\sum_{k\ge m(x)}\frac1{k^2}\le
 \[
   \sum_{k\ge1}\frac{\operatorname{Var}(Y_k)}{k^2}
   \le\sum_{k\ge1}\frac{\E[X_1^2\ind_{\{|X_1|\le k\}}]}{k^2}
-  =\E\Bigl[X_1^2\sum_{k\ge m(X_1)}\frac1{k^2}\Bigr]\le2\E|X_1|<\infty .
+  =\E\Bigl[X_1^2\sum_{k\ge m(X_1)}\frac1{k^2}\Bigr]\le2\E[|X_1|]<\infty .
 \]
 
 The first inequality uses $\operatorname{Var}(Y_k)\le\E[Y_k^2]=
 \E[X_1^2\ind_{\{|X_1|\le k\}}]$; the equality is Tonelli, as $k\ge1$ and
 $k\ge|x|$ together mean $k\ge m(x)$.
 
-\emph{A martingale.} The variables $Z_k=(Y_k-\E Y_k)/k$ are independent
+\emph{A martingale.} The variables $Z_k=(Y_k-\E[Y_k])/k$ are independent
 (functions of the independent $X_k$), bounded and centred, so
 $M_n=\sum_{k\le n}Z_k$ is a martingale (\cref{martingales:ex:examples}(a))
 with $\E[M_n^2]=\sum_{k\le n}\operatorname{Var}(Y_k)/k^2$: expanding the
@@ -318,11 +318,11 @@ square, each cross term $\E[Z_jZ_k]$, $j\ne k$, equals
 $\E[Z_j]\E[Z_k]=0$ by \cref{expectation:thm:independent}(i) applied to the
 pair $Z_j,Z_k$. This is bounded by the variance bound. By
 \cref{martingales:thm:l2} it converges almost surely, that is,
-$\sum_kx_k/k$ converges for $x_k=Y_k-\E Y_k$; Kronecker's lemma gives
-$\frac1n\sum_{k\le n}(Y_k-\E Y_k)\to0$ a.s.
+$\sum_kx_k/k$ converges for $x_k=Y_k-\E[Y_k]$; Kronecker's lemma gives
+$\frac1n\sum_{k\le n}(Y_k-\E[Y_k])\to0$ a.s.
 
 \emph{$L^1$.} The family $\{S_n/n\}$ is uniformly integrable: it is
-bounded in $L^1$ by $\E|X_1|$, and for every event $A$ and $M>0$,
+bounded in $L^1$ by $\E[|X_1|]$, and for every event $A$ and $M>0$,
 $\E[|S_n/n|\ind_A]\le\frac1n\sum_{k\le n}\E[|X_k|\ind_A]$, and splitting
 $A$ according to $|X_k|\le M$ or $|X_k|>M$,
 $\E[|X_k|\ind_A]\le M\Prob(A)+\E[|X_k|\ind_{\{|X_k|>M\}}]=M\Prob(A)+
@@ -366,7 +366,7 @@ $\figval{lln}{max}$.}
 The strong law says more than the weak law: not only is $S_n/n$ likely to
 be close to $\mu$ for each large $n$, but along almost every sample path
 it actually converges. Integrability is exactly the right hypothesis: if
-$\E|X_1|=\infty$, then $|X_n|>n$ infinitely often, almost surely, and
+$\E[|X_1|]=\infty$, then $|X_n|>n$ infinitely often, almost surely, and
 $S_n/n$ has no finite limit (proved in
 \cref{limit-theorems:exr:converse}).
 \end{intuition}
@@ -407,30 +407,30 @@ $|\varphi_{X_n}|\le1$. All these densities are
 bounded by $c_\sigma=\frac1{2\pi}\int e^{-\sigma^2t^2/2}\,dt$. Since $f$ is
 bounded with bounded support, $|fp_{n,\sigma}|\le c_\sigma|f|$ is
 dominated by an integrable function, and
-$\E f(X_n+\sigma Z)=\int fp_{n,\sigma}\to\int fp_\sigma=\E f(X+\sigma Z)$.
+$\E[f(X_n+\sigma Z)]=\int fp_{n,\sigma}\to\int fp_\sigma=\E[f(X+\sigma Z)]$.
 Now $f$ is uniformly continuous: given $\eps>0$, take $\delta$ with
 $|f(x)-f(y)|\le\eps$ for $|x-y|\le\delta$, and then $\sigma$ so small that
 $2\|f\|_\infty\Prob(\sigma|Z|>\delta)\le\eps$. For every random variable
 $W$, splitting according to $\sigma|Z|\le\delta$ or $\sigma|Z|>\delta$,
 \[
-  |\E f(W+\sigma Z)-\E f(W)|\le\E|f(W+\sigma Z)-f(W)|
+  |\E[f(W+\sigma Z)]-\E[f(W)]|\le\E[|f(W+\sigma Z)-f(W)|]
   \le\eps+2\|f\|_\infty\Prob(\sigma|Z|>\delta)\le2\eps .
 \]
 Applying this to $W=X_n$ and $W=X$,
-$|\E f(X_n)-\E f(X)|\le4\eps+|\E f(X_n+\sigma Z)-\E f(X+\sigma Z)|$, and
-the last term tends to $0$; so $\limsup_n|\E f(X_n)-\E f(X)|\le4\eps$. As
-$\eps$ is arbitrary, $\E f(X_n)\to\E f(X)$.
+$|\E[f(X_n)]-\E[f(X)]|\le4\eps+|\E[f(X_n+\sigma Z)]-\E[f(X+\sigma Z)]|$, and
+the last term tends to $0$; so $\limsup_n|\E[f(X_n)]-\E[f(X)]|\le4\eps$. As
+$\eps$ is arbitrary, $\E[f(X_n)]\to\E[f(X)]$.
 
 \emph{Step 2: bounded continuous $f$.} Given $\eps$, take $K$ with
 $\Prob(|X|>K)<\eps$ and a continuous $h$ with $0\le h\le1$, $h=1$ on
 $[-K,K]$ and $h=0$ outside $[-K-1,K+1]$. By Step 1,
-$\E h(X_n)\to\E h(X)\ge1-\eps$, so $\E[1-h(X_n)]\le2\eps$ for $n$ large:
+$\E[h(X_n)]\to\E[h(X)]\ge1-\eps$, so $\E[1-h(X_n)]\le2\eps$ for $n$ large:
 no mass escapes to infinity. By Step 1 applied to $fh$,
 $\E[(fh)(X_n)]\to\E[(fh)(X)]$, and
-$|\E f(X_n)-\E[(fh)(X_n)]|\le\|f\|_\infty\E[1-h(X_n)]\le2\eps\|f\|_\infty$,
-and similarly $|\E f(X)-\E[(fh)(X)]|\le\|f\|_\infty\E[1-h(X)]\le
+$|\E[f(X_n)]-\E[(fh)(X_n)]|\le\|f\|_\infty\E[1-h(X_n)]\le2\eps\|f\|_\infty$,
+and similarly $|\E[f(X)]-\E[(fh)(X)]|\le\|f\|_\infty\E[1-h(X)]\le
 \eps\|f\|_\infty$. Hence
-$\limsup_n|\E f(X_n)-\E f(X)|\le3\eps\|f\|_\infty$, and $\eps$ is
+$\limsup_n|\E[f(X_n)]-\E[f(X)]|\le3\eps\|f\|_\infty$, and $\eps$ is
 arbitrary.
 \end{proof}
 
@@ -489,7 +489,7 @@ $\bigl|e^{ix}-1-ix+\frac{x^2}2\bigr|\le\frac{x^2}2+\frac{x^2}2=x^2$.
 
 The cubic bound is the better one for small $|x|$, the quadratic one for
 large $|x|$; the proof of the central limit theorem needs both, because
-only $\E[X_1^2]$ is assumed finite, not $\E|X_1|^3$.
+only $\E[X_1^2]$ is assumed finite, not $\E[|X_1|^3]$.
 
 \begin{theorem}[Central limit theorem]
 \label{limit-theorems:thm:clt}
@@ -513,7 +513,7 @@ $n-1$ times (with \cref{probability-spaces:prop:grouping}), and since the
 $X_k$ have the same law, $\varphi_{S_n}=\varphi^n$; so
 $\varphi_{T_n}(t)=\varphi(t/\sqrt n)^n$.
 
-\emph{Expansion of $\varphi$.} Since $\E X_1=0$ and $\E X_1^2=1$,
+\emph{Expansion of $\varphi$.} Since $\E[X_1]=0$ and $\E[X_1^2]=1$,
 \[
   \varphi(u)-1+\frac{u^2}2
   =\E\Bigl[e^{iuX_1}-1-iuX_1+\frac{u^2X_1^2}2\Bigr].
@@ -617,7 +617,7 @@ $(S_n-np)/\sqrt{np(1-p)}$, $p=0.3$, for $n=4,16,64$, against $\Phi$
 vertical distance is $\figval{clt}{d4}$, $\figval{clt}{d16}$ and
 $\figval{clt}{d64}$: it is halved each time
 $n$ is multiplied by $4$, a rate $\frac1{\sqrt n}$ (the Berry--Esseen
-theorem, not proved here, guarantees this rate when $\E|X_1|^3<\infty$:
+theorem, not proved here, guarantees this rate when $\E[|X_1|^3]<\infty$:
 Durrett, \emph{Probability: Theory and Examples}, 5th ed.,
 Theorem~3.4.17).}
 \label{limit-theorems:fig:clt}
@@ -700,7 +700,7 @@ price of assuming that the limit is a characteristic function.
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item $X_n\Rightarrow X$: $\E f(X_n)\to\E f(X)$ for bounded continuous
+  \item $X_n\Rightarrow X$: $\E[f(X_n)]\to\E[f(X)]$ for bounded continuous
         $f$; then distribution functions converge at continuity points of
         the limit (and conversely,
         \cref{limit-theorems:exr:cdf-converse}).
@@ -748,7 +748,7 @@ $[0,1]$. (This proves the Weierstrass approximation theorem.)
 
 \begin{exercise}[Integrability is necessary]
 \label{limit-theorems:exr:converse}
-Let $X_1,X_2,\ldots$ be i.i.d.\ with $\E|X_1|=\infty$. Show that
+Let $X_1,X_2,\ldots$ be i.i.d.\ with $\E[|X_1|]=\infty$. Show that
 $\Prob(|X_n|>n\text{ i.o.})=1$, and deduce that $S_n/n$ converges with
 probability $0$.
 \end{exercise}

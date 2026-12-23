@@ -619,13 +619,13 @@ Proposition~\bookref{probability-spaces:prop:pi}). For $s<t$,
   Y(t)=Y(s)\exp\Bigl\{\sigma\bigl(w(t)-w(s)\bigr)-\tfrac12\sigma^2(t-s)
   \Bigr\}.
 \]
-$Y(t)$ is integrable, since $E\,e^{\sigma w(t)}=e^{\sigma^2t/2}$ (the
-Gaussian moment generating function $E\,e^{aZ}=e^{a^2/2}$ for
+$Y(t)$ is integrable, since $E(e^{\sigma w(t)})=e^{\sigma^2t/2}$ (the
+Gaussian moment generating function $E(e^{aZ})=e^{a^2/2}$ for
 $Z\sim\mathcal N(0,1)$). Taking out the known factor $Y(s)$ and using
 independence,
 \[
   E(Y(t)\mid\mathcal F_s)=Y(s)\,e^{-\sigma^2(t-s)/2}\,
-  E\,e^{\sigma(w(t)-w(s))}=Y(s)\,e^{-\sigma^2(t-s)/2}\,
+  E\bigl(e^{\sigma(w(t)-w(s))}\bigr)=Y(s)\,e^{-\sigma^2(t-s)/2}\,
   e^{\sigma^2(t-s)/2}=Y(s),
 \]
 because $w(t)-w(s)\sim\mathcal N(0,t-s)$.

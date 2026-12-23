@@ -108,10 +108,15 @@ take the stars and the label of the book result they restate:
 | $L(f,P)$, $U(f,P)$ | | lower and upper Darboux sums |
 | $\mathbf 1_E$ | `\ind_E` | indicator function |
 | $E\,\triangle\,F$ | `\symdiff` | symmetric difference |
+| $\mathbb E[X]$ | `\E[X]` | expectation, always with brackets: `\E[X]`, `\E[|X|^p]`, `\E[f(X_n)]`, `\E\bigl[\E[X\mid\mathcal G]\bigr]`; never `\E X` or `\E|X|` (the bare `\E` only names the operator) |
+| $\log$ | `\log` | natural logarithm; `\ln` is not used (the book says so at the first use, Example 5.19) |
 
 The textbooks use other symbols for some of these (Tao writes $m(E)$ for
 elementary, Jordan and Lebesgue measure alike; Axler writes $\lvert
 A\rvert$ for outer measure). The guides point out such differences.
+Where a guide restates a textbook's probability, it keeps that textbook's
+letters $E$ and $P$, with the argument of an expectation always in
+parentheses: $E(X)$, $E(|X|^k)$, never $EX$ or $E|X|$.
 
 ## Writing
 

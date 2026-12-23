@@ -61,7 +61,7 @@ almost surely.
   \item Positivity: if $X\ge0$, then $\E[X\mid\mathcal G]\ge0$; hence
         $X\le \tilde X$ gives $\E[X\mid\mathcal G]\le\E[\tilde X\mid\mathcal G]$, and
         $|\E[X\mid\mathcal G]|\le\E[|X|\mid\mathcal G]$.
-  \item Expectation: $\E\bigl[\E[X\mid\mathcal G]\bigr]=\E X$.
+  \item Expectation: $\E\bigl[\E[X\mid\mathcal G]\bigr]=\E[X]$.
   \item Known variables: if $X$ is $\mathcal G$-measurable, $\E[X\mid
         \mathcal G]=X$.
   \item Taking out what is known: if $Z$ is $\mathcal G$-measurable and
@@ -70,7 +70,7 @@ almost surely.
         \E[X\mid\mathcal H]=\E\bigl[\E[X\mid\mathcal H]\bigm|\mathcal
         G\bigr]$; the smaller $\sigma$-algebra wins.
   \item Independence: if $\sigma(X)$ and $\mathcal G$ are independent,
-        $\E[X\mid\mathcal G]=\E X$.
+        $\E[X\mid\mathcal G]=\E[X]$.
   \item Monotone convergence: if $0\le X_n\uparrow X$ with $X$
         integrable, then $\E[X_n\mid\mathcal G]\uparrow\E[X\mid\mathcal
         G]$.
@@ -154,7 +154,7 @@ equal on each block $A_j$ to the average of $X$ over $A_j$; this is formula
 (p.~\pageref*{book-conditional-expectation:eq:partition}), which also covers
 countable partitions. With $\E[X\mid
 A]=\E[X\ind_A]/\Prob(A)$, taking expectations gives the law of total
-expectation $\E X=\sum_j\E[X\mid A_j]\Prob(A_j)$
+expectation $\E[X]=\sum_j\E[X\mid A_j]\Prob(A_j)$
 (\exr{conditional-expectation:exr:one-event} for $\{A,A^c\}$).
 \end{essex}
 
@@ -175,7 +175,7 @@ expectation $\E X=\sum_j\E[X\mid A_j]\Prob(A_j)$
   \item The independence rule needs $\sigma(X)$ independent of the whole
         of $\mathcal G$, not just $X$ uncorrelated with some variables: if
         $X$ is uniform on $\{-1,0,1\}$ and $Y=X^2$, then
-        $\operatorname{Cov}(X,Y)=0$, but $\E[Y\mid\sigma(X)]=Y\ne\E Y$.
+        $\operatorname{Cov}(X,Y)=0$, but $\E[Y\mid\sigma(X)]=Y\ne\E[Y]$.
 \end{tight}
 \end{esspitfall}
 

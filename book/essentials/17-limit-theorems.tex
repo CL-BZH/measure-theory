@@ -68,7 +68,7 @@ $\frac1n\sum_{k\le n}x_k\to0$.
 Let $X_1,X_2,\dots$ be independent, identically distributed (i.i.d.) random
 variables on a probability space $(\Omega,\mathcal F,\Prob)$, integrable, with
 mean $\mu$, and let $S_n=X_1+\dots+X_n$. Then $\frac{S_n}n\to\mu$ almost
-surely and in $L^1$. Integrability is necessary: if $\E|X_1|=\infty$, $S_n/n$
+surely and in $L^1$. Integrability is necessary: if $\E[|X_1|]=\infty$, $S_n/n$
 converges to a finite limit with probability $0$ (\exr{limit-theorems:exr:converse}).
 \end{essthm}
 
@@ -76,12 +76,12 @@ converges to a finite limit with probability $0$ (\exr{limit-theorems:exr:conver
 Let $X_1,X_2,\dots$ be i.i.d.\ and integrable, with mean $\mu$, and
 $S_n=X_1+\dots+X_n$. Truncate: $Y_k=X_k\ind_{\{|X_k|\le k\}}$; the layer cake
 formula and Borel--Cantelli show that $Y_k=X_k$ for all large $k$, almost
-surely. The partial sums of the independent centred variables $(Y_k-\E Y_k)/k$
+surely. The partial sums of the independent centred variables $(Y_k-\E[Y_k])/k$
 form a martingale bounded in $L^2$, since
 $\sum_k\operatorname{Var}(Y_k)/k^2<\infty$; so their series converges almost
 surely (\bk{martingales:thm:l2}), and Kronecker's lemma
-(\bk{limit-theorems:lem:kronecker}) gives $\frac1n\sum_{k\le n}(Y_k-\E
-Y_k)\to0$. Finally $\E Y_k\to\mu$ by dominated convergence. Convergence in
+(\bk{limit-theorems:lem:kronecker}) gives $\frac1n\sum_{k\le n}(Y_k-
+\E[Y_k])\to0$. Finally $\E[Y_k]\to\mu$ by dominated convergence. Convergence in
 $L^1$ follows from uniform integrability of $\{S_n/n\}$.
 \end{essproof}
 
@@ -175,7 +175,7 @@ $\mu$ and $\sigma$ survive in the limit.
         for each $x$, and $\sqrt n(F_n(x)-F(x))\Rightarrow
         \mathcal N(0,F(x)(1-F(x)))$ when $0<F(x)<1$ (\stars{2}).
   \item \exr{limit-theorems:exr:converse}: if $X_1,X_2,\dots$ are i.i.d.\ with
-        $\E|X_1|=\infty$ and $S_n=X_1+\dots+X_n$, then $|X_n|>n$ infinitely
+        $\E[|X_1|]=\infty$ and $S_n=X_1+\dots+X_n$, then $|X_n|>n$ infinitely
         often, and $S_n/n$ has a finite limit with probability $0$.
   \item \exr{limit-theorems:exr:modes}: convergence in probability implies
         convergence in distribution; the converse holds when the limit is a

@@ -147,7 +147,7 @@ gives $\langle f-Pf,v\rangle=0$ for every $v\in V$.
 \begin{essex}[2]{Projection onto the constants}{lp:ex:constants}
 On a probability space $(\Omega,\mathcal F,\Prob)$, the constants form a
 closed subspace of $L^2(\Prob)$. For a random variable $X\in L^2$, the
-condition $X-c\perp1$ means $\E[X-c]=0$, so the closest constant is $\E X$,
+condition $X-c\perp1$ means $\E[X-c]=0$, so the closest constant is $\E[X]$,
 and the squared distance is $\operatorname{Var}(X)$. Projecting $Y\in L^2$
 onto the span of $1$ and $X$ gives linear regression
 (\exr{lp:exr:regression}).
@@ -200,7 +200,7 @@ L^q(\mu)$.
 \begin{tight}
   \item \exr{lp:exr:regression}: for $X,Y\in L^2$ on a probability space, with
         $\operatorname{Var}(X)>0$, the $a,b\in\R$ minimizing $\E[(Y-a-bX)^2]$
-        are $b=\operatorname{Cov}(X,Y)/ \operatorname{Var}(X)$, $a=\E Y-b\E X$
+        are $b=\operatorname{Cov}(X,Y)/ \operatorname{Var}(X)$, $a=\E[Y]-b\E[X]$
         (\stars{3}).
   \item \exr{lp:exr:interpolation}: for $1\le p<r<q<\infty$ and
         $\frac1r=\frac\theta p+\frac{1-\theta}q$ with $\theta\in(0,1)$,

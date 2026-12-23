@@ -55,7 +55,7 @@ def riesz_typewriter():
 @figure("ui-split")
 def ui_split():
     """|g|(x) = 0.4 + 2.2 exp(-(x-2.2)^2/0.25) on [0,4.3], E = [1,3.6],
-    level M = 1.4.  |g| >= M on [2.2-r, 2.2+r], r = 0.5 sqrt(ln 2.2)."""
+    level M = 1.4.  |g| >= M on [2.2-r, 2.2+r], r = 0.5 sqrt(log 2.2)."""
     g = lambda x: 0.4 + 2.2 * math.exp(-(x - 2.2) ** 2 / 0.25)
     M, a, b = 1.4, 1.0, 3.6
     r = 0.5 * math.sqrt(math.log(2.2))

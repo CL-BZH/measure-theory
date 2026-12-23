@@ -76,9 +76,9 @@ Chapter~7) at the price of the truncation argument; both are worth knowing.
 
 \begin{pitfall}[Remark 5.4 is false for odd orders]
 Remark~5.4 states, without proof, that if $\varphi_X$ is $k$ times
-continuously differentiable then $E|X|^k<\infty$ and
+continuously differentiable then $E(|X|^k)<\infty$ and
 $E(X^k)=i^{-k}\varphi_X^{(k)}(0)$. This holds for even $k$, but not for odd
-$k$: there are random variables with $E|X|=\infty$ whose characteristic
+$k$: there are random variables with $E(|X|)=\infty$ whose characteristic
 function is continuously differentiable (a classical example has
 $P(|X|=n)$ proportional to $\frac1{n^2\log n}$ for $n\ge2$, with random
 sign). The direction that always holds is the converse: a finite $k$-th
@@ -126,7 +126,7 @@ the singularity). Below we point this out and solve the intended version.
   \item Definition~5.6 writes $\|f\|_\infty=\operatorname{ess\,sup}f$; it
         must be $\operatorname{ess\,sup}|f|$.
   \item Proposition~5.13 should be stated with absolute moments
-        $E|X|^n$: $E(X^n)$ may be undefined for odd $n$ (e.g.\ for the
+        $E(|X|^n)$: $E(X^n)$ may be undefined for odd $n$ (e.g.\ for the
         Cauchy law, Example~5.6).
   \item Section~5.4.3 applies Theorem~5.11, stated for subsets of $\R$
         with Lebesgue measure, to $L^2(\Omega,\mathcal F,P)$; the proof is
@@ -244,7 +244,7 @@ $Y=X-2$ has $E(Y)=0$ and $E(Y^2)=\infty$ (since $X^2\le2Y^2+8$).
 Find $\operatorname{Var}(aX)$.
 \end{ckexercise}
 \solutionhead
-$\operatorname{Var}(aX)=E(aX-aE X)^2=a^2E(X-EX)^2=a^2\operatorname{Var}(X)$.
+$\operatorname{Var}(aX)=E\bigl((aX-aE(X))^2\bigr)=a^2E\bigl((X-E(X))^2\bigr)=a^2\operatorname{Var}(X)$.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{5.11}{Uniform variance}

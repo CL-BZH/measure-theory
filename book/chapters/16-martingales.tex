@@ -112,7 +112,7 @@ martingale, apply this to the submartingales $X$ and $-X$.
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item \emph{Sums.} Let $\xi_1,\xi_2,\ldots$ be independent and integrable
-        with $\E\xi_k=0$, $S_0=0$, $S_n=\xi_1+\dots+\xi_n$, and
+        with $\E[\xi_k]=0$, $S_0=0$, $S_n=\xi_1+\dots+\xi_n$, and
         $\mathcal F_n=\sigma(\xi_1,\dots,\xi_n)$. Then $S_n$ is
         $\mathcal F_n$-measurable and integrable, $\sigma(\xi_{n+1})$ is
         independent of $\mathcal F_n$ (grouping,
@@ -121,7 +121,7 @@ martingale, apply this to the submartingales $X$ and $-X$.
         S_n+\E[\xi_{n+1}]=S_n$ (known variables, independence): $S$ is a
         martingale. With fair $\pm1$ steps it is the \emph{simple random
         walk}.
-  \item \emph{Squares.} If moreover $\E\xi_k^2=\sigma^2<\infty$, then
+  \item \emph{Squares.} If moreover $\E[\xi_k^2]=\sigma^2<\infty$, then
         $S_n^2-n\sigma^2$ is a martingale. Expand
         $S_{n+1}^2=S_n^2+2S_n\xi_{n+1}+\xi_{n+1}^2$; all terms are
         integrable ($S_n\xi_{n+1}$ as a product of two $L^2$ variables).
@@ -130,7 +130,7 @@ martingale, apply this to the submartingales $X$ and $-X$.
         $\E[S_{n+1}^2\mid\mathcal F_n]=
         S_n^2+2S_n\E[\xi_{n+1}]+\E[\xi_{n+1}^2]=S_n^2+\sigma^2$.
   \item \emph{Products.} If $\eta_k\ge0$ are independent with
-        $\E\eta_k=1$, then $M_0=1$, $M_n=\eta_1\cdots\eta_n$ is a
+        $\E[\eta_k]=1$, then $M_0=1$, $M_n=\eta_1\cdots\eta_n$ is a
         martingale for $\mathcal F_n=\sigma(\eta_1,\dots,\eta_n)$. By
         induction, $M_n$ is integrable with $\E[M_n]=1$, since $M_n$ and
         $\eta_{n+1}$ are independent (grouping) and
@@ -282,7 +282,7 @@ $\E[X_n-X_{n-1}\mid\mathcal F_{n-1}]=\E[X_n\mid\mathcal F_{n-1}]-X_{n-1}
 \end{proof}
 
 For the random walk of \cref{martingales:ex:examples}(a) with
-$\E\xi_k^2=\sigma^2$, the Doob decomposition of $S_n^2$ is
+$\E[\xi_k^2]=\sigma^2$, the Doob decomposition of $S_n^2$ is
 $S_n^2=(S_n^2-n\sigma^2)+n\sigma^2$: here $S_0^2=0$, $S_n^2-n\sigma^2$ is a
 martingale by \cref{martingales:ex:examples}(b), and the deterministic
 $n\sigma^2$ is predictable, so this is the decomposition by uniqueness.
@@ -472,7 +472,7 @@ square-integrable variables, $S$ is a martingale
 submartingale (\cref{martingales:ex:examples}, convex functions, with
 $\varphi(x)=x^2$). For $\lambda>0$, $\max_{k\le n}|S_k|\ge\lambda$ exactly
 when $\max_{k\le n}S_k^2\ge\lambda^2$, and $\E[S_n^2]=
-\operatorname{Var}(S_n)$ as $\E S_n=0$; the maximal inequality with
+\operatorname{Var}(S_n)$ as $\E[S_n]=0$; the maximal inequality with
 $\lambda^2$ gives \emph{Kolmogorov's inequality}
 $\Prob(\max_{k\le n}|S_k|\ge\lambda)\le\operatorname{Var}(S_n)/\lambda^2$.
 
@@ -670,9 +670,9 @@ null.
 So $X_\infty=\lim X_n$ exists in $[-\infty,\infty]$ almost surely.
 
 \emph{Step 3: the limit is integrable.} Since
-$\E[X_n]\ge\E[X_0]$, $\E|X_n|=2\E[X_n^+]-\E[X_n]\le2\sup_k\E[X_k^+]-
+$\E[X_n]\ge\E[X_0]$, $\E[|X_n|]=2\E[X_n^+]-\E[X_n]\le2\sup_k\E[X_k^+]-
 \E[X_0]$ (as $|x|=2x^+-x$), and by Fatou, since $|X_n|\to|X_\infty|$
-a.s., $\E|X_\infty|\le\liminf\E|X_n|<\infty$; in
+a.s., $\E[|X_\infty|]\le\liminf\E[|X_n|]<\infty$; in
 particular $X_\infty$ is finite almost surely. Setting $X_\infty=0$ on the
 null set where $X_n$ does not converge to a finite limit, $X_\infty=
 \limsup_nX_n$ outside a null set is a real-valued random variable.
@@ -731,7 +731,7 @@ limit.
 Convergence almost surely does not imply convergence of expectations.
 Take the product martingale $M_n=\prod_{k\le n}\eta_k$ of
 \cref{martingales:ex:examples}(c) with independent $\eta_k\in\{0,2\}$,
-each value with probability $\frac12$, so that $\E\eta_k=1$ and
+each value with probability $\frac12$, so that $\E[\eta_k]=1$ and
 $\E[M_n]=1$ for every $n$. The value of $M_n$ is $2^n$ if
 $\eta_1=\dots=\eta_n=2$, an event of probability $2^{-n}$, and $0$
 otherwise; once $M_n=0$, it stays $0$. Hence
@@ -768,7 +768,7 @@ Vitali's theorem.
 (b)$\Rightarrow$(c). For $A\in\mathcal F_n$ and $m\ge n$,
 $\E[X_m\ind_A]=\E[\E[X_m\mid\mathcal F_n]\ind_A]=\E[X_n\ind_A]$
 (\cref{martingales:lem:steps}), and
-$|\E[X_m\ind_A]-\E[X_\infty\ind_A]|\le\E|X_m-X_\infty|\to0$. So
+$|\E[X_m\ind_A]-\E[X_\infty\ind_A]|\le\E[|X_m-X_\infty|]\to0$. So
 $\E[X_\infty\ind_A]=\E[X_n\ind_A]$, and $X_n$ is
 $\mathcal F_n$-measurable and integrable. So $X_n=\E[X_\infty\mid\mathcal F_n]$:
 take
@@ -784,14 +784,14 @@ defining property of $\E[|Y|\mid\mathcal G]$ on $G\in\mathcal G$,
 \[
   \E[|Z|\ind_G]\le\E\bigl[\E[|Y|\mid\mathcal G]\ind_G\bigr]=\E[|Y|\ind_G].
 \]
-The same bound with $\Omega$ in place of $G$ gives $\E|Z|\le\E|Y|$, so by
+The same bound with $\Omega$ in place of $G$ gives $\E[|Z|]\le\E[|Y|]$, so by
 Markov's inequality
 \[
-  \Prob(G)=\Prob(|Z|\ge M)\le\frac{\E|Z|}M\le\frac{\E|Y|}M .
+  \Prob(G)=\Prob(|Z|\ge M)\le\frac{\E[|Z|]}M\le\frac{\E[|Y|]}M .
 \]
 Now let $\eps>0$. The single integrable variable $Y$ has a $\delta>0$ with
 $\E[|Y|\ind_A]\le\eps$ whenever $\Prob(A)<\delta$
-(\cref{convergence:prop:ui}(i) and (ii), for the family $\{Y\}$). Choose $M>\E|Y|/\delta$. Then
+(\cref{convergence:prop:ui}(i) and (ii), for the family $\{Y\}$). Choose $M>\E[|Y|]/\delta$. Then
 $\Prob(G)<\delta$, and therefore
 \[
   \E\bigl[|Z|\ind_{\{|Z|\ge M\}}\bigr]\le\E[|Y|\ind_G]\le\eps ,
@@ -844,7 +844,7 @@ orthogonality gives $\E[(X_m-X_n)^2]=\E[(\sum_{k=n+1}^mD_k)^2]=
 sequence is Cauchy in $L^2$, hence converges in $L^2$ (Riesz--Fischer).
 
 \emph{Step 3: almost sure convergence.} It is bounded in $L^1$, as
-$\E|X_n|\le(\E[X_n^2])^{1/2}$ (Hölder), so it
+$\E[|X_n|]\le(\E[X_n^2])^{1/2}$ (Hölder), so it
 converges almost surely by \cref{martingales:thm:convergence}, and the two
 limits agree almost surely: by \cref{lp:thm:riesz-fischer} a subsequence
 converges a.s.\ to the $L^2$ limit, and it also converges a.s.\ to the
@@ -853,11 +853,11 @@ a.s.\ limit.
 \emph{Step 4: the limit.} Since $X_n\to X_\infty$ in $L^2$,
 $|\|X_n\|_2-\|X_\infty\|_2|\le\|X_n-X_\infty\|_2\to0$ (Minkowski), so
 $\E[X_n^2]\to\E[X_\infty^2]$, and letting $n\to\infty$ in the formula of
-Step~1 gives the first identity. Also $|\E X_n-\E X_\infty|\le
-\E|X_n-X_\infty|\le\|X_n-X_\infty\|_2\to0$ (Hölder), and $\E X_n=\E X_0$
-for a martingale, so $\E X_\infty=\E X_0$; similarly
+Step~1 gives the first identity. Also $|\E[X_n]-\E[X_\infty]|\le
+\E[|X_n-X_\infty|]\le\|X_n-X_\infty\|_2\to0$ (Hölder), and $\E[X_n]=\E[X_0]$
+for a martingale, so $\E[X_\infty]=\E[X_0]$; similarly
 $\E[X_k-X_{k-1}]=0$, so $\E[(X_k-X_{k-1})^2]=\operatorname{Var}(X_k-
-X_{k-1})$. Subtracting $(\E X_0)^2$ from both sides of the first identity
+X_{k-1})$. Subtracting $(\E[X_0])^2$ from both sides of the first identity
 gives the second.
 \end{proof}
 

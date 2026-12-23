@@ -621,10 +621,10 @@ def jensen():
         f"\\fill ({x1},{phi(x1):.4f}) circle (1.5pt) ({x2},{phi(x2):.4f}) circle (1.5pt);",
         f"\\fill[bookpitfall] ({m:.4f},{e:.4f}) circle (1.8pt);",
         f"\\fill[bookaccent] ({m:.4f},{phi(m):.4f}) circle (1.8pt);",
-        f"\\node[below,font=\\scriptsize] at ({m:.4f},0) {{$\\E X={m:.2f}$}};",
-        f"\\node[left,font=\\scriptsize,bookpitfall] at ({m - 0.04:.4f},{e + 0.12:.4f}) {{$\\E\\varphi(X)={e:.2f}$}};",
-        f"\\node[right,font=\\scriptsize,bookaccent] at ({m + 0.05:.4f},{phi(m) - 0.2:.4f}) {{$\\varphi(\\E X)={phi(m):.2f}$}};"])
-    print(f"jensen: E X = {m:.4f}, E phi(X) = {e:.4f}, phi(E X) = {phi(m):.4f}, slope c = {c:.4f}")
+        f"\\node[below,font=\\scriptsize] at ({m:.4f},0) {{$\\E[X]={m:.2f}$}};",
+        f"\\node[left,font=\\scriptsize,bookpitfall] at ({m - 0.04:.4f},{e + 0.12:.4f}) {{$\\E[\\varphi(X)]={e:.2f}$}};",
+        f"\\node[right,font=\\scriptsize,bookaccent] at ({m + 0.05:.4f},{phi(m) - 0.2:.4f}) {{$\\varphi(\\E[X])={phi(m):.2f}$}};"])
+    print(f"jensen: E[X] = {m:.4f}, E[phi(X)] = {e:.4f}, phi(E[X]) = {phi(m):.4f}, slope c = {c:.4f}")
     values("jensen", {"EX": f"{round(m, 4):g}", "Ephi": f"{round(e, 4):g}",
                       "phiEX": num(phi(m), 2), "c": f"{round(c, 4):g}"}, SCRIPT)
 

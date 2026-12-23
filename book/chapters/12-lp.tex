@@ -198,7 +198,7 @@ integrals are
   \int_\eps^1x^{-s}\,dx=\frac{1-\eps^{1-s}}{1-s},\qquad
   \int_1^Rx^{-s}\,dx=\frac{R^{1-s}-1}{1-s}\qquad(s\ne1),
 \]
-and $\ln\frac1\eps$ and $\ln R$ if $s=1$. As $\eps\to0$, the first tends
+and $\log\frac1\eps$ and $\log R$ if $s=1$. As $\eps\to0$, the first tends
 to $\frac1{1-s}$ if $s<1$ and to $\infty$ if $s\ge1$. As $R\to\infty$, the
 second tends to $\frac1{s-1}$ if $s>1$ and to $\infty$ if $s\le1$. By
 \cref{integral:prop:riemann} these Riemann integrals are the Lebesgue
@@ -365,7 +365,7 @@ degrees. With $g=1$ on a finite measure space it gives
 $\|f\|_1\le\mu(X)^{1/q}\|f\|_p$, so $L^p\subset L^1$ when $\mu(X)<\infty$;
 more generally, on a finite measure space the $L^p$ spaces decrease as
 $p$ increases (\cref{lp:cor:inclusions}). On a probability space,
-$\E|X|\le(\E X^2)^{1/2}$.
+$\E[|X|]\le(\E[X^2])^{1/2}$.
 \end{intuition}
 
 \begin{corollary}[Inclusions on a finite measure space]
@@ -911,7 +911,7 @@ $|c_n-c_m|=\|c_n-c_m\|_2$ shows that $(c_n)$ is Cauchy in $\R$, so
 $c_n\to c$ and $f=c$. For $X\in L^2$, $X-c\perp V$ means
 $\E[X-c]=0$, so $PX=\E[X]$: the mean is the best constant approximation
 of $X$ in mean square, and the minimal squared distance is
-$\|X-\E X\|_2^2$, the variance of $X$ (\cref{ch:expectation}). Replacing the
+$\|X-\E[X]\|_2^2$, the variance of $X$ (\cref{ch:expectation}). Replacing the
 constants by the
 functions measurable with respect to a smaller $\sigma$-algebra gives the
 conditional expectation (\cref{ch:conditional-expectation}).
@@ -1242,10 +1242,10 @@ $g\colon\R\to\R$, so continuous functions are not dense in $L^\infty(\R)$.
 \begin{exercise}[Simple regression]
 \label{lp:exr:regression}
 Let $X,Y\in L^2$ on a probability space, with $\operatorname{Var}(X)=
-\E[(X-\E X)^2]>0$, and let $\operatorname{Cov}(X,Y)=\E[XY]-\E X\,\E Y$.
+\E[(X-\E[X])^2]>0$, and let $\operatorname{Cov}(X,Y)=\E[XY]-\E[X]\,\E[Y]$.
 Find $a,b\in\R$ minimizing $\E[(Y-a-bX)^2]$, by projecting $Y$ onto the
 span of $1$ and $X$, and show that $b=\operatorname{Cov}(X,Y)/
-\operatorname{Var}(X)$ and $a=\E Y-b\E X$.
+\operatorname{Var}(X)$ and $a=\E[Y]-b\E[X]$.
 \end{exercise}
 
 \begin{exercise}[Hölder with three exponents]

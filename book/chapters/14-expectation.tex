@@ -48,8 +48,8 @@ For a random variable $X\ge0$, or $X$ integrable, the \emph{expectation}
 of $X$ is $\E[X]=\int_\Omega X\,d\Prob$. We write $X\in L^p$ if
 $\E[|X|^p]<\infty$; then, for integers $1\le k\le p$, $\E[X^k]$ is the
 \emph{$k$-th moment} of $X$. For $X\in L^2$, the \emph{variance} is
-$\operatorname{Var}(X)=\E[(X-\E X)^2]$, and for $X,Y\in L^2$ the
-\emph{covariance} is $\operatorname{Cov}(X,Y)=\E[(X-\E X)(Y-\E Y)]$. These
+$\operatorname{Var}(X)=\E[(X-\E[X])^2]$, and for $X,Y\in L^2$ the
+\emph{covariance} is $\operatorname{Cov}(X,Y)=\E[(X-\E[X])(Y-\E[Y])]$. These
 quantities are finite by \cref{expectation:lem:moments}.
 \end{definition}
 
@@ -58,10 +58,10 @@ quantities are finite by \cref{expectation:lem:moments}.
 \leavevmode
 \begin{enumerate}[label=(\roman*)]
   \item If $X\in L^p$ and $1\le k\le p$, then $X^k$ is integrable.
-  \item If $X,Y\in L^2$, then $X$, $Y$, $XY$, $(X-\E X)^2$ and
-        $(X-\E X)(Y-\E Y)$ are integrable, and
+  \item If $X,Y\in L^2$, then $X$, $Y$, $XY$, $(X-\E[X])^2$ and
+        $(X-\E[X])(Y-\E[Y])$ are integrable, and
         \[
-          \operatorname{Var}(X)=\E[X^2]-(\E X)^2,\qquad
+          \operatorname{Var}(X)=\E[X^2]-(\E[X])^2,\qquad
           \operatorname{Cov}(X,Y)=\E[XY]-\E[X]\,\E[Y].
         \]
 \end{enumerate}
@@ -69,15 +69,15 @@ quantities are finite by \cref{expectation:lem:moments}.
 
 \begin{proof}
 (i) For real $x$, $|x|^k\le1+|x|^p$ (if $|x|\le1$ the left side is at most
-$1$; otherwise $|x|^k\le|x|^p$). So $\E|X^k|\le1+\E|X|^p<\infty$.
+$1$; otherwise $|x|^k\le|x|^p$). So $\E[|X^k|]\le1+\E[|X|^p]<\infty$.
 
 (ii) By (i) with $k=1$, $X$ and $Y$ are integrable. For real $a,b$,
 $|ab|\le\frac12(a^2+b^2)$, since $(|a|-|b|)^2\ge0$; so
-$\E|XY|\le\frac12(\E X^2+\E Y^2)<\infty$. Write $c=\E X$ and $d=\E Y$. Then
+$\E[|XY|]\le\frac12(\E[X^2]+\E[Y^2])<\infty$. Write $c=\E[X]$ and $d=\E[Y]$. Then
 $(X-c)(Y-d)=XY-dX-cY+cd$ is a combination of integrable variables, hence
 integrable, and by linearity and $\E[1]=1$,
 \[
-  \E[(X-c)(Y-d)]=\E[XY]-d\,\E X-c\,\E Y+cd=\E[XY]-cd .
+  \E[(X-c)(Y-d)]=\E[XY]-d\,\E[X]-c\,\E[Y]+cd=\E[XY]-cd .
 \]
 With $Y=X$ this is the formula for the variance.
 \end{proof}
@@ -90,26 +90,26 @@ a variable with a finite $p$-th moment has all lower moments.
 The variance measures the spread of $X$ around its mean, in squared units.
 Three facts about it are used constantly. Let $X\in L^2$ and $a,b\in\R$.
 \begin{itemize}
-  \item \emph{Scaling and shifting.} By linearity $\E[aX+b]=a\E X+b$, so
-        $(aX+b)-\E[aX+b]=a(X-\E X)$ and
+  \item \emph{Scaling and shifting.} By linearity $\E[aX+b]=a\E[X]+b$, so
+        $(aX+b)-\E[aX+b]=a(X-\E[X])$ and
         \[
-          \operatorname{Var}(aX+b)=\E\bigl[a^2(X-\E X)^2\bigr]
+          \operatorname{Var}(aX+b)=\E\bigl[a^2(X-\E[X])^2\bigr]
           =a^2\operatorname{Var}(X):
         \]
         a shift does not change the variance, and a factor $a$ multiplies it
         by $a^2$.
   \item \emph{Zero variance.} $\operatorname{Var}(X)=0$ means
-        $\E[(X-\E X)^2]=0$ with $(X-\E X)^2\ge0$; by
+        $\E[(X-\E[X])^2]=0$ with $(X-\E[X])^2\ge0$; by
         \cref{integral:prop:first}(iv) this holds if and only if
-        $X=\E X$ almost surely. Only constants have variance $0$.
+        $X=\E[X]$ almost surely. Only constants have variance $0$.
   \item \emph{Variance of a sum.} For $X,Y\in L^2$, expanding
-        $\bigl((X-\E X)+(Y-\E Y)\bigr)^2$ and using linearity,
+        $\bigl((X-\E[X])+(Y-\E[Y])\bigr)^2$ and using linearity,
         \[
           \operatorname{Var}(X+Y)=\operatorname{Var}(X)
           +2\operatorname{Cov}(X,Y)+\operatorname{Var}(Y).
         \]
 \end{itemize}
-The \emph{standard deviation} $\sqrt{\operatorname{Var}(X)}=\|X-\E X\|_2$
+The \emph{standard deviation} $\sqrt{\operatorname{Var}(X)}=\|X-\E[X]\|_2$
 has the units of $X$.
 
 \begin{proposition}[Transfer formula]
@@ -127,7 +127,7 @@ countable set $S$, then $\E[g(X)]=\sum_{s\in S}g(s)\Prob(X=s)$.
 
 \begin{proof}
 The first statements are \cref{integral:thm:pushforward} with $T=X$;
-applied to $|g|\ge0$, it gives $\E|g(X)|=\int|g|\,d\Prob_X$, so $g(X)$ is
+applied to $|g|\ge0$, it gives $\E[|g(X)|]=\int|g|\,d\Prob_X$, so $g(X)$ is
 integrable exactly when $g\in\mathcal L^1(\Prob_X)$. With
 a density, \cref{signed-rn:prop:chain} (with $\mu=m$ and $h=p$) gives
 $\int g\,d\Prob_X=\int gp\,dm$. In the discrete case $\Prob(X\notin S)=0$,
@@ -151,7 +151,7 @@ $g(s)=s$ and then $g(s)=s^2$, gives
   \E[X]=\frac{1+2+3+4+5+6}6=\frac{21}6=\frac72,\qquad
   \E[X^2]=\frac{1+4+9+16+25+36}6=\frac{91}6,
 \]
-so $\operatorname{Var}(X)=\E[X^2]-(\E X)^2=\frac{91}6-\frac{49}4=
+so $\operatorname{Var}(X)=\E[X^2]-(\E[X])^2=\frac{91}6-\frac{49}4=
 \frac{182-147}{12}=\frac{35}{12}$, whatever the probability space on which
 the die is modelled.
 
@@ -164,11 +164,11 @@ of calculus,
 $\int_\R p=\lim_R\frac1\pi\bigl[\arctan x\bigr]_{-R}^R=\frac1\pi\cdot\pi=1$.
 But if $X$ has this density,
 \[
-  \E|X|=\int_\R\frac{|x|}{\pi(1+x^2)}\,dx
+  \E[|X|]=\int_\R\frac{|x|}{\pi(1+x^2)}\,dx
   =\lim_{R\to\infty}\frac2\pi\int_0^R\frac{x}{1+x^2}\,dx
   =\lim_{R\to\infty}\frac1\pi\log(1+R^2)=\infty ,
 \]
-and both $\E[X^+]$ and $\E[X^-]$ equal $\frac12\E|X|=\infty$ by symmetry:
+and both $\E[X^+]$ and $\E[X^-]$ equal $\frac12\E[|X|]=\infty$ by symmetry:
 $\E[X]$ is not defined. The density is symmetric about $0$, but $0$ is not
 ``the mean'', and the law of large numbers of \cref{ch:limit-theorems},
 which assumes integrability, does not apply to this law.
@@ -212,19 +212,19 @@ $\mathcal N(\mu,\sigma^2)$.
 \label{expectation:prop:chebyshev}
 For a random variable $X$ and $t>0$:
 $\Prob(|X|\ge t)\le\E[|X|]/t$, and, if $X\in L^2$,
-$\Prob(|X-\E X|\ge t)\le\operatorname{Var}(X)/t^2$.
+$\Prob(|X-\E[X]|\ge t)\le\operatorname{Var}(X)/t^2$.
 \end{proposition}
 
 \begin{proof}
 The first inequality is Markov's inequality
 (\cref{integral:prop:first}(iii)) for the function $|X|\ge0$ and the
-measure $\Prob$. For the second, the events $\{|X-\E X|\ge t\}$ and
-$\{(X-\E X)^2\ge t^2\}$ are equal, since $s\mapsto s^2$ is increasing on
+measure $\Prob$. For the second, the events $\{|X-\E[X]|\ge t\}$ and
+$\{(X-\E[X])^2\ge t^2\}$ are equal, since $s\mapsto s^2$ is increasing on
 $[0,\infty)$. The first inequality, applied to the random variable
-$(X-\E X)^2$ and the level $t^2$, gives
+$(X-\E[X])^2$ and the level $t^2$, gives
 \[
-  \Prob(|X-\E X|\ge t)=\Prob\bigl((X-\E X)^2\ge t^2\bigr)
-  \le\frac{\E[(X-\E X)^2]}{t^2}=\frac{\operatorname{Var}(X)}{t^2}.
+  \Prob(|X-\E[X]|\ge t)=\Prob\bigl((X-\E[X])^2\ge t^2\bigr)
+  \le\frac{\E[(X-\E[X])^2]}{t^2}=\frac{\operatorname{Var}(X)}{t^2}.
 \]
 \end{proof}
 
@@ -234,10 +234,10 @@ probability that $X$ is at least $k$ standard deviations away from its mean
 is at most $\frac{\sigma^2}{k^2\sigma^2}=\frac1{k^2}$, for \emph{every} law
 with a finite variance: at most $\frac14$ for $k=2$, at most $\frac19$ for
 $k=3$. For a particular law the truth can be much smaller: for a normal
-variable, $\Prob(|X-\E X|\ge2\sigma)\approx0.046$. But the inequality
+variable, $\Prob(|X-\E[X]|\ge2\sigma)\approx0.046$. But the inequality
 cannot be improved in general. Fix $k\ge1$ and let $X$ take the values
 $-k$, $0$, $k$ with probabilities $\frac1{2k^2}$, $1-\frac1{k^2}$,
-$\frac1{2k^2}$. Then $\E X=0$ and
+$\frac1{2k^2}$. Then $\E[X]=0$ and
 $\operatorname{Var}(X)=\E[X^2]=k^2\cdot\frac1{2k^2}+k^2\cdot\frac1{2k^2}=1$,
 so $\sigma=1$, and $\Prob(|X|\ge k\sigma)=\frac1{k^2}$: equality.
 \end{intuition}
@@ -364,7 +364,7 @@ because $x_0=\E[X]$.
 \begin{intuition}
 For a convex $\varphi$, averaging and then applying $\varphi$ gives less
 than applying $\varphi$ and then averaging: the chord lies above the
-graph. With $\varphi(x)=x^2$ it is $(\E X)^2\le\E[X^2]$, that is
+graph. With $\varphi(x)=x^2$ it is $(\E[X])^2\le\E[X^2]$, that is
 $\operatorname{Var}(X)\ge0$; with $\varphi=-\log$ on $(0,\infty)$ it is
 $\E[\log X]\le\log\E[X]$, the inequality behind the evidence lower bound
 in variational inference (see the box \emph{Machine learning: Sampling,
@@ -374,9 +374,9 @@ reversed, $\E[\psi(X)]\le\psi(\E[X])$: apply the theorem to $-\psi$. A
 way to remember the direction is the case $\varphi(x)=x^2$, where the
 inequality says that a variance is non-negative. Without convexity there
 is no inequality in either direction: for $X=\pm1$ with probability
-$\frac12$ each, $\E X=0$, and $\varphi(x)=x^2$ gives
-$\varphi(\E X)=0<1=\E\varphi(X)$, while the concave $\psi(x)=-x^2$ gives
-$\psi(\E X)=0>-1=\E\psi(X)$.
+$\frac12$ each, $\E[X]=0$, and $\varphi(x)=x^2$ gives
+$\varphi(\E[X])=0<1=\E[\varphi(X)]$, while the concave $\psi(x)=-x^2$ gives
+$\psi(\E[X])=0>-1=\E[\psi(X)]$.
 \end{intuition}
 
 \Cref{expectation:fig:jensen} shows Jensen's inequality, and the
@@ -397,12 +397,12 @@ supporting line used in its proof, for a random variable with two values.\withne
 \end{tikzpicture}
 \caption{Jensen's inequality for $\varphi(x)=x^2$ and $X$ equal to $0.2$
 with probability $0.6$ and to $1.8$ with probability $0.4$. The point
-$(\E X,\E\varphi(X))=(\figval{jensen}{EX},\figval{jensen}{Ephi})$ (red) is the
+$(\E[X],\E[\varphi(X)])=(\figval{jensen}{EX},\figval{jensen}{Ephi})$ (red) is the
 weighted average of the two
 points of the graph, so it lies on the chord between them, above the
-graph, where $\varphi(\E X)\approx\figval{jensen}{phiEX}$ (blue). The proof uses
+graph, where $\varphi(\E[X])\approx\figval{jensen}{phiEX}$ (blue). The proof uses
 the
-supporting line at $\E X$, of slope $c=\figval{jensen}{c}$ (green): $\varphi(X)$
+supporting line at $\E[X]$, of slope $c=\figval{jensen}{c}$ (green): $\varphi(X)$
 lies
 above it, and so does its average. Data from
 \texttt{tools/review\_figures.py}.}
@@ -721,7 +721,7 @@ theorem for the product measure, give
 \[
   \E[|XY|]=\int_{\R^2}|x|\,|y|\,d(\Prob_X\otimes\Prob_Y)(x,y)
   =\int_\R\Bigl(\int_\R|x|\,d\Prob_X(x)\Bigr)|y|\,d\Prob_Y(y)
-  =\E|X|\,\E|Y|<\infty .
+  =\E[|X|]\,\E[|Y|]<\infty .
 \]
 So $XY$ is integrable, that is, $(x,y)\mapsto xy$ is integrable for
 $\Prob_X\otimes\Prob_Y$, and the same computation without absolute values
@@ -770,8 +770,8 @@ If $\Prob_Y=q\,m$, then $\int p(z-y)\,d\Prob_Y(y)=\int p(z-y)q(y)\,dy$ by
 \pagelabel{expectation:box:without-independence}
 \emph{The product need not be integrable.} Let $X\ge0$ be integrable with
 $\E[X^2]=\infty$ (for instance with density $2x^{-3}$ on $(1,\infty)$:
-$\E X=\int_1^\infty2x^{-2}\,dx=2$ and
-$\E X^2=\int_1^\infty2x^{-1}\,dx=\infty$), and $Y=X$. Then $X$ and $Y$ are
+$\E[X]=\int_1^\infty2x^{-2}\,dx=2$ and
+$\E[X^2]=\int_1^\infty2x^{-1}\,dx=\infty$), and $Y=X$. Then $X$ and $Y$ are
 integrable, but $XY=X^2$ is not.
 
 \emph{Variances need not add.} For $Y=X\in L^2$,
@@ -779,7 +779,7 @@ $\operatorname{Var}(X+Y)=\operatorname{Var}(2X)=4\operatorname{Var}(X)$,
 not $2\operatorname{Var}(X)$; for $Y=-X$, $\operatorname{Var}(X+Y)=0$.
 
 \emph{Zero covariance is weaker than independence.} Let $X$ be uniform on
-$\{-1,0,1\}$ and $Y=X^2$. Then $\E X=0$ and $\E[XY]=\E[X^3]=\E[X]=0$, so
+$\{-1,0,1\}$ and $Y=X^2$. Then $\E[X]=0$ and $\E[XY]=\E[X^3]=\E[X]=0$, so
 $\operatorname{Cov}(X,Y)=0$. But
 $\Prob(X=0,Y=0)=\Prob(X=0)=\frac13\ne\frac13\cdot\frac13=
 \Prob(X=0)\Prob(Y=0)$: the variables are not independent
@@ -904,7 +904,7 @@ Let $X$ and $Y$ be random variables with values in $\N_0$.
         and $Y$ have the same law.
   \item For every integer $j\ge1$, $G_X^{(j)}(s)$ increases to
         $\E[X(X-1)\cdots(X-j+1)]\in[0,\infty]$ as $s\to1^-$. In particular
-        $\E X=\lim_{s\to1^-}G_X'(s)$, and if $\E X^2<\infty$, then
+        $\E[X]=\lim_{s\to1^-}G_X'(s)$, and if $\E[X^2]<\infty$, then
         $\operatorname{Var}X=G_X''(1^-)+G_X'(1^-)-G_X'(1^-)^2$, where
         $G^{(j)}(1^-)$ denotes the limit as $s\to1^-$.
   \item If $X$ and $Y$ are independent, then $G_{X+Y}=G_XG_Y$.
@@ -941,8 +941,8 @@ $G_X^{(j)}(s_n)\to\sum_kk(k-1)\cdots(k-j+1)p_k$; hence $G_X^{(j)}(s)$
 increases to this sum as $s\to1^-$. This is $\E[X(X-1)\cdots(X-j+1)]$, by
 monotone convergence applied
 to $X(X-1)\cdots(X-j+1)=\sum_kk(k-1)\cdots(k-j+1)\ind_{\{X=k\}}$
-(\cref{integral:cor:mct}). For the variance, $\E X^2=\E[X(X-1)]+\E X$ and
-$\operatorname{Var}X=\E X^2-(\E X)^2$.
+(\cref{integral:cor:mct}). For the variance, $\E[X^2]=\E[X(X-1)]+\E[X]$ and
+$\operatorname{Var}X=\E[X^2]-(\E[X])^2$.
 
 \emph{Step 4: sums.} $s^X$ and $s^Y$ are bounded Borel functions of the
 independent variables $X$ and $Y$, so they are independent
@@ -964,10 +964,10 @@ independent variables $X$ and $Y$, so they are independent
         p^k(1-p)^{n-k}s^k$, so by (i) $\Prob(S=k)=\binom nkp^k
         (1-p)^{n-k}$: $S$ is binomial. Then $G_S'(1)=np$ and
         $G_S''(1)=n(n-1)p^2$, so
-        $\E S=np$ and $\operatorname{Var}S=n(n-1)p^2+np-n^2p^2=np(1-p)$.
+        $\E[S]=np$ and $\operatorname{Var}S=n(n-1)p^2+np-n^2p^2=np(1-p)$.
   \item A Poisson variable with parameter $\lambda>0$,
         $\Prob(X=k)=e^{-\lambda}\lambda^k/k!$, has $G_X(s)=\sum_ke^{-\lambda}
-        \frac{(\lambda s)^k}{k!}=e^{\lambda(s-1)}$, so $\E X=\lambda$,
+        \frac{(\lambda s)^k}{k!}=e^{\lambda(s-1)}$, so $\E[X]=\lambda$,
         $G_X''(1)=\lambda^2$ and $\operatorname{Var}X=\lambda$. If $X$ and
         $Y$ are independent Poisson variables with parameters $\lambda$ and
         $\mu$, then $G_{X+Y}(s)=e^{(\lambda+\mu)(s-1)}$, so by (i) $X+Y$ is
@@ -1046,7 +1046,7 @@ of $\Prob_X$.
 \end{proposition}
 
 \begin{proof}
-(i) $\varphi_X(0)=\E[1]=1$; $|\varphi_X(t)|\le\E|e^{itX}|=1$; and
+(i) $\varphi_X(0)=\E[1]=1$; $|\varphi_X(t)|\le\E[|e^{itX}|]=1$; and
 $e^{-itX}=\overline{e^{itX}}$, so $\varphi_X(-t)=\E[\cos(tX)]-
 i\E[\sin(tX)]=\overline{\varphi_X(t)}$. For uniform continuity,
 $|\varphi_X(t+h)-\varphi_X(t)|=\bigl|\E[e^{itX}(e^{ihX}-1)]\bigr|\le
@@ -1232,7 +1232,7 @@ and moments become derivatives at $0$. For a sum
 $S_n=X_1+\dots+X_n$ of independent identically distributed variables,
 $\varphi_{S_n}=\varphi_{X_1}^n$, and a Taylor expansion of
 $\varphi_{X_1}$ near $0$ shows that $\varphi_{S_n/\sqrt n}$ approaches
-$e^{-t^2/2}$ when $\E X_1=0$, $\E X_1^2=1$. Turning that into a statement
+$e^{-t^2/2}$ when $\E[X_1]=0$, $\E[X_1^2]=1$. Turning that into a statement
 about laws is the central limit theorem (\cref{ch:limit-theorems}).
 \end{keyidea}
 
@@ -1276,16 +1276,16 @@ functions), which gives uniqueness.
 \begin{itemize}
   \item $\E[g(X)]=\int g\,d\Prob_X=\int g\,p$ with a density; expectations
         depend only on laws.
-  \item Markov, Chebyshev; Jensen: $\varphi(\E X)\le\E\varphi(X)$ for
+  \item Markov, Chebyshev; Jensen: $\varphi(\E[X])\le\E[\varphi(X)]$ for
         convex $\varphi$.
   \item One-dimensional change of variables; densities of $g(X)$ for
         monotone $C^1$ maps $g$.
-  \item Independence: joint density $p(x)q(y)$; $\E[XY]=\E X\,\E Y$;
+  \item Independence: joint density $p(x)q(y)$; $\E[XY]=\E[X]\,\E[Y]$;
         variances add; the law of a sum is a convolution.
-  \item For $X$ with values in $\N_0$, $G_X(s)=\E s^X$ determines the
+  \item For $X$ with values in $\N_0$, $G_X(s)=\E[s^X]$ determines the
         law, gives the factorial moments as limits of derivatives at
         $1^-$, and $G_{X+Y}=G_XG_Y$ for independent $X,Y$.
-  \item $\varphi_X(t)=\E e^{itX}$: products for independent sums,
+  \item $\varphi_X(t)=\E[e^{itX}]$: products for independent sums,
         moments as derivatives, $e^{-t^2/2}$ for the standard normal, and
         $\varphi_X$ determines the law of $X$.
 \end{itemize}
@@ -1351,7 +1351,7 @@ density $p(z)=\frac1{2\pi}\int e^{-itz}\varphi_X(t)\,dt$.
 \label{expectation:exr:geometric}
 Let $0<p\le1$ and $X$ with $\Prob(X=k)=(1-p)^{k-1}p$ for $k\ge1$ (the
 number of trials up to the first success). Compute $G_X$, and deduce
-$\E X=\frac1p$ and $\operatorname{Var}X=\frac{1-p}{p^2}$.
+$\E[X]=\frac1p$ and $\operatorname{Var}X=\frac{1-p}{p^2}$.
 \end{exercise}
 
 \begin{exercise}[Random sums]
@@ -1359,7 +1359,7 @@ $\E X=\frac1p$ and $\operatorname{Var}X=\frac{1-p}{p^2}$.
 Let $N,X_1,X_2,\dots$ be independent random variables with values in
 $\N_0$, the $X_k$ with the same law, and $S=X_1+\dots+X_N$ ($S=0$ if
 $N=0$). Show that $G_S=G_N\circ G_{X_1}$. Deduce that if $N$ and $X_1$ are
-integrable, then $\E S=\E N\,\E X_1$. \hint{$\E[s^S]=\sum_n\E[s^{X_1+\dots+
+integrable, then $\E[S]=\E[N]\,\E[X_1]$. \hint{$\E[s^S]=\sum_n\E[s^{X_1+\dots+
 X_n}\ind_{\{N=n\}}]$.}
 \end{exercise}
 

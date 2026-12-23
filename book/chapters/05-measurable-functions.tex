@@ -965,16 +965,17 @@ different spaces.
 \label{measurable-functions:ex:exponential}
 On the probability space $([0,1),\mathcal B([0,1)),m)$, let
 $U(\omega)=\omega$. The random variable $U$ is \emph{uniform}:
-$\Prob(U\le t)=m([0,t])=t$ for $0\le t<1$. Let $X=-\ln(1-U)$, which is
+$\Prob(U\le t)=m([0,t])=t$ for $0\le t<1$. Let $X=-\log(1-U)$, where $\log$
+is the natural logarithm, here and throughout the book; $X$ is
 real-valued (as $1-U\in(0,1]$), non-negative, and measurable as a
 continuous function of $U$ (\cref{measurable-functions:prop:composition}).
 For $x\ge0$, since the exponential function is increasing,
 \[
-  -\ln(1-U)\le x\iff\ln(1-U)\ge-x\iff1-U\ge e^{-x}\iff U\le1-e^{-x},
+  -\log(1-U)\le x\iff\log(1-U)\ge-x\iff1-U\ge e^{-x}\iff U\le1-e^{-x},
 \]
 and $1-e^{-x}\in[0,1)$; so
 \[
-  F_X(x)=\Prob(-\ln(1-U)\le x)=\Prob(U\le1-e^{-x})=1-e^{-x}.
+  F_X(x)=\Prob(-\log(1-U)\le x)=\Prob(U\le1-e^{-x})=1-e^{-x}.
 \]
 For $x<0$, $F_X(x)=\Prob(X\le x)=0$ because $X\ge0$. This is the
 exponential distribution with parameter $1$. For instance
@@ -992,7 +993,7 @@ The set is non-empty (since $F(x)\to1>u$ as $x\to+\infty$) and bounded
 below (since $F(x)\to0<u$ as $x\to-\infty$, and $F$ is increasing), so
 $G(u)$ is a real number. When $F$ is continuous and strictly increasing,
 $G$ is the inverse function of $F$; for $F(x)=1-e^{-x}$ ($x\ge0$), solving
-$1-e^{-x}=u$ gives $G(u)=-\ln(1-u)$, the function of
+$1-e^{-x}=u$ gives $G(u)=-\log(1-u)$, the function of
 \cref{measurable-functions:ex:exponential}. The definition with an
 infimum also covers jumps and flat stretches of $F$
 (\cref{measurable-functions:fig:inverse-transform}). A random variable $U$

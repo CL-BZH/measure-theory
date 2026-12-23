@@ -35,11 +35,11 @@ $\frac{(2k)!}{2^kk!}=\frac{(2k)(2k-1)\cdots1}{(2k)(2k-2)\cdots2}=
 
 % ---------------------------------------------------------------------
 \solution{expectation:exr:jensen}
-(i) If $\E|X|^q=\infty$ there is nothing to prove. Otherwise
+(i) If $\E[|X|^q]=\infty$ there is nothing to prove. Otherwise
 $Y=|X|^p$ is integrable, since $|X|^p\le1+|X|^q$. The function
 $\varphi(y)=\max(y,0)^{q/p}$ is convex on $\R$ because $q/p\ge1$
 (Remark~\ref*{book-expectation:rem:convex}; for $q=p$ it is $\max(y,0)$). By
-Jensen, $(\E|X|^p)^{q/p}=\varphi(\E Y)\le\E\varphi(Y)=\E|X|^q$; taking
+Jensen, $(\E[|X|^p])^{q/p}=\varphi(\E[Y])\le\E[\varphi(Y)]=\E[|X|^q]$; taking
 $q$-th roots, $\|X\|_p\le\|X\|_q$.
 
 (ii) $-\log$ is convex on $(0,\infty)$ (its second derivative is
@@ -152,8 +152,8 @@ Proposition~\ref*{book-expectation:prop:gf}(ii) are the values at $1$:
   G_X'(s)=\frac{p(1-qs)+pqs}{(1-qs)^2}=\frac p{(1-qs)^2},\qquad
   G_X''(s)=\frac{2pq}{(1-qs)^3}.
 \]
-At $s=1$, $1-q=p$, so $\E X=G_X'(1)=\frac1p$ and $\E[X(X-1)]=G_X''(1)=
-\frac{2q}{p^2}<\infty$; so $\E X^2<\infty$ and
+At $s=1$, $1-q=p$, so $\E[X]=G_X'(1)=\frac1p$ and $\E[X(X-1)]=G_X''(1)=
+\frac{2q}{p^2}<\infty$; so $\E[X^2]<\infty$ and
 \[
   \operatorname{Var}X=\frac{2q}{p^2}+\frac1p-\frac1{p^2}
   =\frac{2q+p-1}{p^2}=\frac{q}{p^2}=\frac{1-p}{p^2}.
@@ -184,12 +184,12 @@ $G_{X_1}(s)\in[-1,1]$,
 \]
 
 \emph{Step 2: the mean.} If $\Prob(X_1=0)=1$, then $S=0$ almost surely
-and $\E S=0=
-\E N\,\E X_1$. Otherwise $0\le G_{X_1}(s)<1$ for $0<s<1$, since
+and $\E[S]=0=
+\E[N]\,\E[X_1]$. Otherwise $0\le G_{X_1}(s)<1$ for $0<s<1$, since
 $G_{X_1}(s)=\sum_kp_ks^k<\sum_kp_k=1$. By the chain rule,
 $G_S'(s)=G_N'\bigl(G_{X_1}(s)\bigr)\,G_{X_1}'(s)$ for $0<s<1$. As
 $s\uparrow1$, $G_{X_1}(s)$ increases to $1$ (continuity), $G_N'$ is
 increasing on $[0,1)$ (its coefficients are non-negative), so
-$G_N'(G_{X_1}(s))\to\E N$, and $G_{X_1}'(s)\to\E X_1$, by
-Proposition~\ref*{book-expectation:prop:gf}(ii). Hence $\E S=\lim_{s\to1^-}
-G_S'(s)=\E N\,\E X_1$ (Wald's identity).
+$G_N'(G_{X_1}(s))\to\E[N]$, and $G_{X_1}'(s)\to\E[X_1]$, by
+Proposition~\ref*{book-expectation:prop:gf}(ii). Hence $\E[S]=\lim_{s\to1^-}
+G_S'(s)=\E[N]\,\E[X_1]$ (Wald's identity).

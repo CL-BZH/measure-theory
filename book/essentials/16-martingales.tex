@@ -22,8 +22,8 @@ $\E[X_{n+1}\mid\mathcal F_n]\le X_n$.
 Let $(\mathcal F_n)_{n\ge0}$ be a filtration on a probability space
 $(\Omega,\mathcal F,\Prob)$. If $X=(X_n)_{n\ge0}$ is a martingale for it
 (\bk{martingales:def:martingale}), then $\E[X_m\mid\mathcal F_n]=X_n$ almost
-surely for all $m\ge n$, and $\E X_n=\E X_0$ for all $n$. For a submartingale,
-$\E[X_m\mid\mathcal F_n]\ge X_n$ and $\E X_n$ increases with $n$. (Tower rule,
+surely for all $m\ge n$, and $\E[X_n]=\E[X_0]$ for all $n$. For a submartingale,
+$\E[X_m\mid\mathcal F_n]\ge X_n$ and $\E[X_n]$ increases with $n$. (Tower rule,
 by induction on $m$.)
 \end{essthm}
 
@@ -32,12 +32,12 @@ All random variables are defined on one probability space $(\Omega,\mathcal
 F,\Prob)$, and martingales are those of \bk{martingales:def:martingale}.
 \begin{tight}
   \item Sums: if $\xi_1,\xi_2,\dots$ are independent, integrable, with
-        $\E\xi_k=0$, then $S_n=\xi_1+\dots+\xi_n$ ($S_0=0$) is a martingale
+        $\E[\xi_k]=0$, then $S_n=\xi_1+\dots+\xi_n$ ($S_0=0$) is a martingale
         for $\mathcal F_n=\sigma(\xi_1,\dots,\xi_n)$. With fair $\pm1$
         steps, $S$ is the simple random walk.
-  \item Squares: if moreover $\E\xi_k^2=\sigma^2<\infty$ for all $k$, then
+  \item Squares: if moreover $\E[\xi_k^2]=\sigma^2<\infty$ for all $k$, then
         $S_n^2-n\sigma^2$ is a martingale for the same filtration.
-  \item Products: if $\eta_k\ge0$ are independent with $\E\eta_k=1$, then
+  \item Products: if $\eta_k\ge0$ are independent with $\E[\eta_k]=1$, then
         $M_n=\eta_1\cdots\eta_n$ ($M_0=1$) is a martingale for $\mathcal
         F_n=\sigma(\eta_1,\dots,\eta_n)$; likelihood ratios are of this form.
   \item Doob's martingale: for integrable $X$ and any filtration $(\mathcal
@@ -107,12 +107,12 @@ stopping time for this filtration (\bk{martingales:def:martingale},
 \bk{martingales:def:stopping}).
 \begin{tight}
   \item The stopped process $X^\tau$ is a martingale; in particular
-        $\E[X_{\tau\wedge n}]=\E X_0$ for every $n$.
-  \item If $\tau$ is bounded, then $\E[X_\tau]=\E X_0$.
+        $\E[X_{\tau\wedge n}]=\E[X_0]$ for every $n$.
+  \item If $\tau$ is bounded, then $\E[X_\tau]=\E[X_0]$.
   \item If $\tau<\infty$ almost surely and the family
         $(X_{\tau\wedge n})_n$ is uniformly integrable (for instance
         $|X_{\tau\wedge n}|\le C$ for all $n$), then $X_\tau$ is
-        integrable and $\E[X_\tau]=\E X_0$.
+        integrable and $\E[X_\tau]=\E[X_0]$.
 \end{tight}
 For submartingales the same holds with $\ge$, for supermartingales with
 $\le$.
@@ -141,7 +141,7 @@ $b\,\Prob(S_\tau=b)-a\,(1-\Prob(S_\tau=b))=0$:
   \Prob(S_\tau=b)=\frac a{a+b}.
 \]
 Applied to the martingale $S_n^2-n$, the same method gives
-$\E\tau=ab$ (\exr{martingales:exr:ruin-time}).
+$\E[\tau]=ab$ (\exr{martingales:exr:ruin-time}).
 \end{essex}
 
 \begin{essmethod}[3]{compute with optional stopping}
@@ -154,7 +154,7 @@ $\E\tau=ab$ (\exr{martingales:exr:ruin-time}).
         surely and that the stopped process is bounded or uniformly
         integrable; or apply the theorem at $\tau\wedge n$ and let
         $n\to\infty$ with monotone or dominated convergence.
-  \item Write $\E[X_\tau]=\E X_0$ and solve for the unknown.
+  \item Write $\E[X_\tau]=\E[X_0]$ and solve for the unknown.
 \end{steps}
 \end{essmethod}
 
@@ -165,7 +165,7 @@ Let $(\mathcal F_n)_{n\ge0}$ be a filtration on a probability space
 $(\Omega,\mathcal F,\Prob)$, $X=(X_n)_{n\ge0}$ a non-negative submartingale for
 it, $X_n^*=\max_{k\le n}X_k$, and $\lambda>0$. Then
 $\lambda\,\Prob(X_n^*\ge\lambda)\le\E\bigl[X_n
-\ind_{\{X_n^*\ge\lambda\}}\bigr]\le\E X_n$. \inwords{Markov's inequality for
+\ind_{\{X_n^*\ge\lambda\}}\bigr]\le\E[X_n]$. \inwords{Markov's inequality for
 the running maximum, at the cost of the last value only. Stop at the first
 time $X_k\ge\lambda$.}
 \end{essthm}
@@ -207,8 +207,8 @@ and monotone convergence give $\E[U_\infty[a,b]]<\infty$, so $X$ crosses
 $[a,b]$ finitely often, almost surely. If $X_n$ did not converge in
 $[-\infty,\infty]$, there would be rationals with $\liminf X_n<a<b<\limsup
 X_n$, hence infinitely many upcrossings: a countable union of null events.
-Since $|x|=2x^+-x$ and $\E X_n\ge\E X_0$, $\E|X_n|\le2\sup_k\E[X_k^+]-\E
-X_0$, and Fatou's lemma gives $\E|X_\infty|\le\liminf\E|X_n|<\infty$, so the
+Since $|x|=2x^+-x$ and $\E[X_n]\ge\E[X_0]$, $\E[|X_n|]\le2\sup_k\E[X_k^+]-
+\E[X_0]$, and Fatou's lemma gives $\E[|X_\infty|]\le\liminf\E[|X_n|]<\infty$, so the
 limit is finite and integrable.
 \end{essproof}
 
@@ -253,7 +253,7 @@ surely, although $\sum_k\frac1k$ diverges.
   \item Optional stopping needs its hypotheses. For the simple random
         walk $S$ (independent fair $\pm1$ steps, $S_0=0$) and
         $T_1=\inf\{n:S_n=1\}$, $T_1<\infty$ almost surely and
-        $S_{T_1}=1$, so $\E S_{T_1}=1\ne0=\E S_0$: the stopped walk is not
+        $S_{T_1}=1$, so $\E[S_{T_1}]=1\ne0=\E[S_0]$: the stopped walk is not
         uniformly integrable (it can go very low before reaching $1$).
   \item The doubling strategy on the simple random walk (stake $2^{k-1}$ in
         round $k$ until the first win) wins $1$ almost surely, but needs
@@ -262,14 +262,14 @@ surely, although $\sum_k\frac1k$ diverges.
   \item A martingale bounded in $L^1$ converges almost surely, but not
         necessarily in $L^1$: the product martingale of independent
         factors $\eta_k\in\{0,2\}$ with probability $\frac12$ each,
-        $M_n=\eta_1\cdots\eta_n$, tends to $0$ almost surely, while $\E
-        M_n=1$.
+        $M_n=\eta_1\cdots\eta_n$, tends to $0$ almost surely, while
+        $\E[M_n]=1$.
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{martingales:exr:ruin-time}: expected duration $\E\tau=ab$ in
+  \item \exr{martingales:exr:ruin-time}: expected duration $\E[\tau]=ab$ in
         the gambler's ruin (\bk{martingales:ex:ruin}), with the martingale
         $S_n^2-n$ (\stars{3}).
   \item \exr{martingales:exr:polya}: in Pólya's urn (start with one red and

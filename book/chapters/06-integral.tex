@@ -1112,7 +1112,7 @@ The function $\frac1{4x}$ is not integrable on $(0,\frac12]$: by
 monotonicity and \cref{integral:prop:riemann}, for $0<a<\frac12$,
 \[
   \int_{(0,1/2]}\frac{dm(x)}{4x}\ge\int_a^{1/2}\frac{dx}{4x}
-  =\frac14\ln\frac1{2a}\longrightarrow+\infty\quad\text{as }a\to0 .
+  =\frac14\log\frac1{2a}\longrightarrow+\infty\quad\text{as }a\to0 .
 \]
 So $\int g\,dm=\infty$ for every $g$ that dominates all the tents
 (\cref{integral:fig:envelope}), and dominated convergence does not apply
@@ -1138,7 +1138,7 @@ to them.
 and their upper envelope $F=\sup_nf_n$ (red, cut off at height $9.5$).
 Every function that dominates all the tents lies above $F$, hence above
 $\frac1{4x}$ on $(0,\frac12]$ (dashed), whose integral over
-$[a,\frac12]$ is $\frac14\ln\frac1{2a}$: $\figval{tent-envelope}{a1}$,
+$[a,\frac12]$ is $\frac14\log\frac1{2a}$: $\figval{tent-envelope}{a1}$,
 $\figval{tent-envelope}{a2}$, $\figval{tent-envelope}{a3}$ for
 $a=10^{-1},10^{-2},10^{-3}$, without bound as $a\to0$. Data from
 \texttt{tools/review\_figures.py}.}
@@ -1640,10 +1640,10 @@ closed form $F(t)=\frac{\sin t}{t}$ ($t\neq0$).
 
 \begin{exercise}[Expectations through the law]
 \label{integral:exr:expectation}
-Let $U$ be uniform on $[0,1)$ and $X=-\ln(1-U)$
+Let $U$ be uniform on $[0,1)$ and $X=-\log(1-U)$
 (\cref{measurable-functions:ex:exponential}). Compute $\E[U^2]=\int U^2\,
 d\Prob$ using \cref{integral:thm:pushforward}, and compute $\E[X]$ as
-$\int_{[0,1)}-\ln(1-u)\,du$, justifying each step.
+$\int_{[0,1)}-\log(1-u)\,du$, justifying each step.
 \end{exercise}
 
 \begin{exercise}[A logarithm as a parameter integral]
