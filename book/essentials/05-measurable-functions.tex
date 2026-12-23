@@ -1,7 +1,7 @@
 % Essentials of Chapter 5: Measurable Functions
 \esschapter{ch:measurable-functions}{Measurable Functions}{Measurability
 is checked on generators, survives every algebraic operation and every
-pointwise limit, and every nonnegative measurable function is an
+pointwise limit, and every non-negative measurable function is an
 increasing limit of simple functions.}
 
 \esssection{Definition and criteria}
@@ -122,7 +122,7 @@ standard machine)}
 \begin{steps}
   \item Prove it for indicators $\ind_E$, $E\in\mathcal A$; often a
         ``good sets'' argument.
-  \item Extend it to nonnegative simple functions by linearity.
+  \item Extend it to non-negative simple functions by linearity.
   \item Extend it to measurable $f\ge0$ through the staircase
         $\varphi_n\uparrow f$ and an increasing limit (monotone
         convergence, Chapter~\bk{ch:integral}).
@@ -179,18 +179,20 @@ continuous.
 
 \begin{esspitfall}
 \begin{tight}
-  \item The target carries Borel sets, not Lebesgue sets. If we asked
-        preimages of Lebesgue measurable sets to be Lebesgue measurable,
-        even some continuous functions would fail: for the homeomorphism
-        $\psi$ of the next item, $(\psi^{-1})^{-1}(M)=\psi(M)$ is not
-        Lebesgue measurable, although $M$ is.
   \item The order of composition matters. If $f$ is Lebesgue measurable and
         $g$ is Borel, $g\circ f$ is Lebesgue measurable. But $f\circ g$ can
         fail to be measurable even when $g$ is continuous: with the
         homeomorphism $\psi(x)=x+F(x)$ of $[0,1]$ onto $[0,2]$ ($F$ the Cantor
-        function) and the measurable non-Borel subset $M$ of the Cantor set
-        (Chapter~\bk{ch:measurable-sets}), $\ind_M\circ\psi^{-1}$ is not
-        measurable (\exr{measurable-functions:exr:composition}).
+        function) and the Lebesgue measurable, non-Borel subset $M$ of the
+        Cantor set (\bk{measurable-sets:thm:not-borel}),
+        $\ind_M\circ\psi^{-1}$ is not Lebesgue measurable
+        (\exr{measurable-functions:exr:composition}).
+  \item The target carries Borel sets, not Lebesgue sets. If we asked
+        preimages of Lebesgue measurable sets to be Lebesgue measurable,
+        even some continuous functions would fail: for the homeomorphism
+        $\psi$ and the set $M$ of the previous item,
+        $(\psi^{-1})^{-1}(M)=\psi(M)$ is not Lebesgue measurable, although
+        $M$ is.
   \item $|f|$ measurable does not make $f$ measurable: take
         $f=\ind_V-\ind_{[0,1]\setminus V}$ on $[0,1]$ with $V$ a Vitali set
         (\exr{measurable-functions:exr:abs}).
@@ -209,7 +211,7 @@ continuous.
         x\le1$, so $\Prob(X^2\le\frac14)=\frac12$ (\stars{2}).
   \item \exr{measurable-functions:exr:sampling}: for $F(x)=1-e^{-\lambda
         x}$ ($x\ge0$, $\lambda>0$), the generalised inverse is
-        $G(u)=-\frac1\lambda\log(1-u)$; compute samples (\stars{2}).
+        $G(u)=-\frac1\lambda\ln(1-u)$; compute samples (\stars{2}).
   \item \exr{measurable-functions:exr:ae-limit}: on $(\R,\mathcal
         B,m)$, which is not complete, an a.e.\ limit of Borel functions
         need not be Borel ($0\to\ind_M$ a.e., $M$ the non-Borel null set of

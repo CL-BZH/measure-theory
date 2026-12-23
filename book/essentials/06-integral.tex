@@ -1,12 +1,12 @@
 % Essentials of Chapter 6: The Lebesgue Integral
 \esschapter{ch:integral}{The Lebesgue Integral}{The integral is defined on
-simple functions, then as a supremum for nonnegative functions, then by
+simple functions, then as a supremum for non-negative functions, then by
 $f=f^+-f^-$. Three convergence theorems (monotone convergence, Fatou,
 dominated convergence) say when a limit passes under the integral.}
 
 \esssection{Construction}
 
-\begin{essdef}[3]{Integral of a nonnegative simple function}{integral:def:simple}
+\begin{essdef}[3]{Integral of a non-negative simple function}{integral:def:simple}
 Let $(X,\mathcal A,\mu)$ be a measure space. For a simple function
 $\varphi=\sum_ia_i\ind_{B_i}$ with $a_i\ge0$ and $B_i\in\mathcal A$,
 $\int\varphi\,d\mu=\sum_ia_i\mu(B_i)\in[0,\infty]$, with the convention
@@ -15,7 +15,7 @@ $0\cdot\infty=0$. The value does not depend on the representation of $\varphi$
 $\int_E\varphi\,d\mu=\int\varphi\ind_E\,d\mu$.
 \end{essdef}
 
-\begin{essdef}[3]{Integral of a nonnegative measurable function}
+\begin{essdef}[3]{Integral of a non-negative measurable function}
   {integral:def:nonnegative} Let $(X,\mathcal A,\mu)$ be a measure space. For
 measurable $f\colon X\to[0,\infty]$,
 \[
@@ -124,7 +124,7 @@ and $\int f_n\,d\mu\to\int f\,d\mu$.
 \begin{essproof}[3]{dominated convergence}{integral:thm:dct}
 In the setting of \bk{integral:thm:dct}, discard a null set so that everything
 holds everywhere and $g$ is finite. Then $|f|\le g$, so $f$ is integrable. The
-functions $2g-|f_n-f|$ are nonnegative and tend to $2g$. Fatou's lemma gives
+functions $2g-|f_n-f|$ are non-negative and tend to $2g$. Fatou's lemma gives
 $\int2g\le\liminf_n\int (2g-|f_n-f|)=\int2g-\limsup_n\int|f_n-f|$. Since
 $\int2g$ is finite, it can be cancelled: $\limsup_n\int|f_n-f|\le0$.
 \end{essproof}
@@ -139,9 +139,9 @@ measure space).
 
 \begin{essmethod}[3]{pass a limit under the integral}
 \begin{steps}
-  \item If the $f_n$ are nonnegative and increasing: monotone
+  \item If the $f_n$ are non-negative and increasing: monotone
         convergence; nothing else to check.
-  \item If the $f_n$ are nonnegative and an inequality is enough:
+  \item If the $f_n$ are non-negative and an inequality is enough:
         Fatou's lemma.
   \item Otherwise: find one integrable $g$, independent of $n$, with
         $|f_n|\le g$, and apply dominated convergence. Usual dominating
@@ -270,7 +270,7 @@ ordering of $I$.
         $\Prob(U\ge0.9)$ with Markov's bound applied to $U$, $U^2$, $U^4$
         (\stars{2}).
   \item \exr{integral:exr:expectation}: for $U$ uniform on $[0,1)$, compute
-        $\E[U^2]$ and $\E[-\log(1-U)]$ through the law.
+        $\E[U^2]$ and $\E[-\ln(1-U)]$ through the law.
   \item \exr{integral:exr:simple}: integrate a simple function from two
         different representations.
 \end{tight}

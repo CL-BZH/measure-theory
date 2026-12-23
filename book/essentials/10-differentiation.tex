@@ -22,12 +22,14 @@ repeat.}
 $B(x,r)$ for the open ball of centre $x$ and radius $r>0$. A Lebesgue
 measurable $f\colon\R^d\to\R$ is locally integrable, $f\in
 L^1_{\mathrm{loc}}(\R^d)$, if $\int_K|f|\,dm<\infty$ for every bounded
-measurable $K\subset\R^d$. Its Hardy--Littlewood maximal function is
+measurable $K\subset\R^d$. The Hardy--Littlewood maximal function of a
+locally integrable $f$ is
 \[
   Mf(x)=\sup_{r>0}\frac1{m(B(x,r))}\int_{B(x,r)}|f|\,dm ,
 \]
 the largest average of $|f|$ over balls centred at $x$, with values in
-$[0,\infty]$. For every $t\ge0$ the set $\{Mf>t\}$ is open, so $Mf$ is
+$[0,\infty]$. For every $f\in L^1_{\mathrm{loc}}(\R^d)$ and every $t\ge0$, the set
+$\{Mf>t\}$ is open; consequently $Mf\colon\R^d\to[0,\infty]$ is Borel
 measurable (\bk{differentiation:lem:open}).
 \end{essdef}
 

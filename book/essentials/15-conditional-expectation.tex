@@ -31,7 +31,7 @@ Let $X$ be integrable on $(\Omega,\mathcal F,\Prob)$ and $\mathcal
 G\subset\mathcal F$ a $\sigma$-algebra. Uniqueness: if $Y,\tilde Y$ are both
 conditional expectations of $X$ given $\mathcal G$, the event $G=\{Y>\tilde Y\}$ is
 in $\mathcal G$, and $\E[(Y-\tilde Y)\ind_G]=\E[X\ind_G]-\E[X\ind_G]=0$ with a
-nonnegative integrand, so $\Prob(Y>\tilde Y)=0$; symmetrically $\Prob(\tilde Y>Y)=0$.
+non-negative integrand, so $\Prob(Y>\tilde Y)=0$; symmetrically $\Prob(\tilde Y>Y)=0$.
 Existence: $\nu(G)=\E[X\ind_G]$ is a signed measure on $(\Omega,\mathcal G)$,
 absolutely continuous with respect to the restriction of $\Prob$ to $\mathcal
 G$. Its Radon--Nikodym derivative (\bk{signed-rn:cor:rn}) is $\mathcal
@@ -140,7 +140,8 @@ The conditional variance $\operatorname{Var}(X\mid\sigma(Y))=
 (\exr{conditional-expectation:exr:gaussian}).
 \end{essex}
 
-\begin{essex}[3]{Finite partitions}{conditional-expectation:sec:partition}
+\begin{essex}[3]{Finite partitions
+  (Section~\bk{conditional-expectation:sec:partition})}{}
 Let $X$ be an integrable random variable on a probability space
 $(\Omega,\mathcal F,\Prob)$. If the $\sigma$-algebra $\mathcal G$ is generated
 by a partition of $\Omega$ into events $A_1,\dots,A_n$ of positive
@@ -148,7 +149,10 @@ probability, then
 \[
   \E[X\mid\mathcal G]=\sum_j\frac{\E[X\ind_{A_j}]}{\Prob(A_j)}\ind_{A_j},
 \]
-the average of $X$ on the block containing $\omega$. With $\E[X\mid
+equal on each block $A_j$ to the average of $X$ over $A_j$; this is formula
+(\bk{conditional-expectation:eq:partition}) of the book
+(p.~\pageref*{book-conditional-expectation:eq:partition}), which also covers
+countable partitions. With $\E[X\mid
 A]=\E[X\ind_A]/\Prob(A)$, taking expectations gives the law of total
 expectation $\E X=\sum_j\E[X\mid A_j]\Prob(A_j)$
 (\exr{conditional-expectation:exr:one-event} for $\{A,A^c\}$).

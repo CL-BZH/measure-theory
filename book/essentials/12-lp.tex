@@ -9,7 +9,9 @@ for $p<\infty$ the dual of $L^p$ is $L^q$.}
 \begin{essdef}[3]{$p$-norms and $L^p$}{lp:def:lp}
 Let $(X,\mathcal A,\mu)$ be a measure space. For measurable $f\colon X\to\R$
 and $1\le p<\infty$, $\|f\|_p=\bigl(\int|f|^p\,d\mu\bigr)^{1/p}\in[0,\infty]$.
-The essential supremum is $\|f\|_\infty=\inf\{M\ge0:\mu(\{|f|>M\})=0\}$. For
+The essential supremum of $|f|$ is
+$\|f\|_\infty=\inf\{M\ge0:\mu(\{|f|>M\})=0\}\in[0,\infty]$, with
+$\inf\varnothing=\infty$. For
 $1\le p\le\infty$, $\mathcal L^p(\mu)$ is the set of measurable $f\colon
 X\to\R$ with $\|f\|_p<\infty$, and $L^p(\mu)$ is the set of classes of such
 functions for equality almost everywhere. The dual exponent of $p$ is the
@@ -78,8 +80,9 @@ $L^q(\mu)\subset L^p(\mu)$. On a probability space, $\|f\|_p\le\|f\|_q$.
   \item Write the integrand as a product, with one factor for each norm
         you can control.
   \item Choose the exponents $p,q\in[1,\infty]$ so that $\frac1p+\frac1q=1$.
-  \item Variant: $\|fg\|_r\le\|f\|_p\|g\|_q$ when
-        $\frac1r=\frac1p+\frac1q$ (\exr{lp:exr:holder-r}).
+  \item Variant: $\|fg\|_r\le\|f\|_p\|g\|_q$ for $1\le r<\infty$ and
+        $p,q\in(r,\infty)$ with $\frac1r=\frac1p+\frac1q$
+        (\exr{lp:exr:holder-r}).
   \item Typical uses: inclusions (take one factor equal to $1$);
         interpolation $\|f\|_r\le\|f\|_p^\theta\|f\|_q^{1-\theta}$ for
         $1\le p<r<q<\infty$, $\theta\in(0,1)$ and $\frac1r=\frac\theta

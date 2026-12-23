@@ -69,7 +69,7 @@ Let $X_1,X_2,\dots$ be independent, identically distributed (i.i.d.) random
 variables on a probability space $(\Omega,\mathcal F,\Prob)$, integrable, with
 mean $\mu$, and let $S_n=X_1+\dots+X_n$. Then $\frac{S_n}n\to\mu$ almost
 surely and in $L^1$. Integrability is necessary: if $\E|X_1|=\infty$, $S_n/n$
-converges with probability $0$ (\exr{limit-theorems:exr:converse}).
+converges to a finite limit with probability $0$ (\exr{limit-theorems:exr:converse}).
 \end{essthm}
 
 \begin{essproof}[2]{strong law, the plan}{limit-theorems:thm:strong}
@@ -129,7 +129,9 @@ theorem}
 \end{steps}
 Example: for the number $S$ of heads in $1000$ tosses of a fair coin
 ($n\mu=500$, $\sigma^2n=250$), $\Prob(S\ge530)\approx1-\Phi\bigl(
-\frac{29.5}{\sqrt{250}}\bigr)\approx0.031$, the exact value
+\frac{29.5}{\sqrt{250}}\bigr)\approx0.0310$, which agrees with the exact value
+$0.0310$ to four decimals; without the correction the approximation is
+$1-\Phi\bigl(\frac{30}{\sqrt{250}}\bigr)\approx0.029$
 (\bk{limit-theorems:ex:coins}).
 \end{essmethod}
 
