@@ -101,6 +101,27 @@ the inner band $E\setminus F$ can then be made small too
 \label{measurable-sets:fig:squeeze}
 \end{figure}
 
+\begin{remark}[Two ways of being close]
+\label{measurable-sets:rem:two-ways}
+For an open $U\supset E$, subadditivity applied to
+$U=E\cup(U\setminus E)$ gives
+\[
+  \mout(U)\le\mout(E)+\mout(U\setminus E),
+  \quad\text{that is,}\quad
+  \mout(U)-\mout(E)\le\mout(U\setminus E)\ \text{ when }\mout(E)<\infty .
+\]
+So if the difference set $U\setminus E$ is small, the two numbers
+$\mout(U)$ and $\mout(E)$ are close. The converse is what can fail: the
+numbers can be close while the difference set is not small. A Vitali
+set $V\subset[0,1]$ is not measurable (\cref{measurable-sets:thm:vitali});
+by negation of \cref{measurable-sets:def:measurable}, this means that
+there is a $\delta>0$ such that \emph{every} open $U\supset V$ has
+$\mout(U\setminus V)>\delta$. Yet outer regularity provides open
+sets $U\supset V$ with $\mout(U)\le\mout(V)+\eps$ for every $\eps>0$.
+\Cref{measurable-sets:def:measurable} asks for the stronger of the two
+properties.
+\end{remark}
+
 \begin{example}[First measurable sets]
 \label{measurable-sets:ex:first}
 \begin{enumerate}[label=(\alph*)]
@@ -191,14 +212,18 @@ countably many almost disjoint closed cubes $Q_1,Q_2,\dots$, and
 $\mout(U\setminus K)=\sum_n\vol{Q_n}$. Fix $N$. The set
 $Q_1\cup\dots\cup Q_N$ is compact and disjoint from $K$, so by
 \cref{measurable-sets:lem:compact-distance} it is at positive distance from
-$K$ (if $K$ is empty, $K$ is trivially measurable). By additivity for
-separated sets (\cref{outer-measure:lem:separated}) and for almost disjoint
-boxes (\cref{outer-measure:lem:almost-disjoint}),
-\[
-  \mout(K)+\sum_{n=1}^{N}\vol{Q_n}
-  =\mout\Bigl(K\cup\bigcup_{n=1}^{N}Q_n\Bigr)\le\mout(U)
+$K$ (we may assume $K\neq\varnothing$, the empty set being open, hence
+measurable). By additivity for separated sets
+(\cref{outer-measure:lem:separated}), then for almost disjoint boxes
+(\cref{outer-measure:lem:almost-disjoint}), and by monotonicity, as
+$K\cup Q_1\cup\dots\cup Q_N\subset U$,
+\begin{align*}
+  \mout\Bigl(K\cup\bigcup_{n=1}^{N}Q_n\Bigr)
+  &=\mout(K)+\mout\Bigl(\bigcup_{n=1}^{N}Q_n\Bigr)
+  =\mout(K)+\sum_{n=1}^{N}\vol{Q_n},\\
+  \mout\Bigl(K\cup\bigcup_{n=1}^{N}Q_n\Bigr)&\le\mout(U)
   \le\mout(K)+\eps .
-\]
+\end{align*}
 Since $\mout(K)$ is finite, $\sum_{n\le N}\vol{Q_n}\le\eps$ for every $N$,
 hence $\mout(U\setminus K)=\sum_n\vol{Q_n}\le\eps$.
 \end{proof}
@@ -301,8 +326,10 @@ null set, and is measurable; elementary sets are finite unions of boxes.
 If $E$ is Jordan measurable, choose by \cref{why-measure:prop:squeeze}
 elementary sets $A_n\subset E\subset B_n$ with $\mel(B_n\setminus
 A_n)\le\frac1n$. Then $A=\bigcup_nA_n$ is measurable, $A\subset E$, and
-$E\setminus A\subset B_n\setminus A_n$ for every $n$, so $E\setminus A$ is
-null by \cref{outer-measure:thm:elementary}. Hence
+$E\setminus A\subset B_n\setminus A_n$ for every $n$. By monotonicity and
+\cref{outer-measure:thm:elementary},
+$\mout(E\setminus A)\le\mout(B_n\setminus A_n)=\mel(B_n\setminus A_n)
+\le\frac1n$ for every $n$; therefore $E\setminus A$ is null. Hence
 $E=A\cup(E\setminus A)$ is measurable.
 \end{proof}
 
@@ -332,8 +359,10 @@ compact.
 \begin{proof}
 $E^c$ is measurable (\cref{measurable-sets:lem:complement}), so there is an
 open $U\supset E^c$ with $\mout(U\setminus E^c)\le\eps$. Then $F=U^c$ is
-closed, $F\subset E$, and $E\setminus F=E\cap U=U\setminus E^c$. If $E$ is
-bounded, $F$ is closed and bounded, hence compact.
+closed, $F\subset E$ (a point outside $U$ is outside $E^c$), and
+$E\setminus F=E\cap U=U\setminus E^c$; therefore
+$\mout(E\setminus F)=\mout(U\setminus E^c)\le\eps$. If $E$ is bounded,
+$F\subset E$ is closed and bounded, hence compact.
 \end{proof}
 
 \begin{theorem}[Countable additivity]
@@ -349,12 +378,18 @@ Countable subadditivity gives $\le$; we prove $\ge$, in three steps of
 increasing generality.
 
 \emph{Step 1: compact sets.} If $K_1,\dots,K_N$ are pairwise disjoint
-compact sets, then $m(K_1\cup\dots\cup K_N)=\sum_{n\le N}m(K_n)$. Indeed,
-by induction, $K_1\cup\dots\cup K_{N-1}$ is compact and disjoint from the
-closed set $K_N$, hence at positive distance from it
-(\cref{measurable-sets:lem:compact-distance}), and additivity for separated
-sets (\cref{outer-measure:lem:separated}) applies (if one of the two sets
-is empty, there is nothing to prove).
+compact sets, then $m(K_1\cup\dots\cup K_N)=\sum_{n\le N}m(K_n)$. We
+argue by induction on $N$; for $N=1$ there is nothing to prove. For
+$N\ge2$, the set $K'=K_1\cup\dots\cup K_{N-1}$ is compact and disjoint
+from the closed set $K_N$. If $K_N$ is empty, the formula for $N$ is the
+induction hypothesis; if $K'$ is empty, both sides equal $m(K_N)$.
+Otherwise $\operatorname{dist}(K',K_N)>0$ by
+\cref{measurable-sets:lem:compact-distance}; therefore, by additivity for
+separated sets (\cref{outer-measure:lem:separated}) and the induction
+hypothesis,
+\[
+  m(K'\cup K_N)=m(K')+m(K_N)=\sum_{n=1}^{N-1}m(K_n)+m(K_N).
+\]
 
 \emph{Step 2: bounded sets.} Suppose each $E_n$ is bounded, and let
 $\eps>0$. By \cref{measurable-sets:lem:inner-closed} choose compact sets
@@ -371,12 +406,17 @@ Letting $N\to\infty$ and then $\eps\to0$ gives $\ge$.
 ``shells'' $A_1=[-1,1]^d$ and $A_k=[-k,k]^d\setminus[-(k-1),k-1]^d$ for
 $k\ge2$, which are pairwise disjoint with union $\R^d$. The sets
 $E_n\cap A_k$, $(n,k)\in\N^2$, are bounded, measurable and pairwise
-disjoint, and $E_n=\bigcup_k(E_n\cap A_k)$. By Step~2 (with $\le$ from
-subadditivity) applied first to the family $(E_n\cap A_k)_k$ for a fixed
-$n$, then to the whole family $(E_n\cap A_k)_{n,k}$, and by
-\eqref{outer-measure:eq:tonelli-series},
+disjoint, and $E_n=\bigcup_k(E_n\cap A_k)$. Step~2, together with
+subadditivity for the inequality $\le$, says that countable additivity
+holds for pairwise disjoint \emph{bounded} measurable sets. We use this
+twice. For a fixed $n$, applied to the sets $E_n\cap A_k$, $k\ge1$, it
+gives $m(E_n)=\sum_km(E_n\cap A_k)$. Applied to the whole countable family
+$(E_n\cap A_k)_{(n,k)\in\N^2}$, whose union is $\bigcup_nE_n$, it gives
+the first equality below; the second is
+\eqref{outer-measure:eq:tonelli-series}:
 \[
-  m\Bigl(\bigcup_nE_n\Bigr)=m\Bigl(\bigcup_{n,k}E_n\cap A_k\Bigr)
+  m\Bigl(\bigcup_nE_n\Bigr)
+  =\sum_{(n,k)\in\N^2}m(E_n\cap A_k)
   =\sum_{n}\sum_{k}m(E_n\cap A_k)=\sum_nm(E_n). \qedhere
 \]
 \end{proof}
@@ -469,22 +509,68 @@ Let $E,F,E_1,E_2,\dots$ be measurable.
 
 \begin{proof}
 (i) $F$ is the disjoint union of $E$ and $F\setminus E$, so
-$m(F)=m(E)+m(F\setminus E)$, and $m(E)$ can be subtracted.
+$m(F)=m(E)+m(F\setminus E)$, and $m(E)$, being finite, can be subtracted
+from both sides. (Without $m(E)<\infty$ the formula has no meaning: for
+$E=[0,\infty)\subset F=\R$ it would read $m((-\infty,0))=\infty-\infty$.)
 
-(ii) Put $D_1=E_1$ and $D_n=E_n\setminus E_{n-1}$ for $n\ge2$: these are
+(ii) Put $D_1=E_1$ and $D_n=E_n\setminus E_{n-1}$ for $n\ge2$
+(\cref{measurable-sets:fig:rings}, left): these are
 measurable, pairwise disjoint, $E_N=D_1\cup\dots\cup D_N$ and
-$\bigcup_nE_n=\bigcup_nD_n$. By countable additivity,
+$\bigcup_nE_n=\bigcup_nD_n$. By countable additivity for the first
+equality, and additivity for the finitely many sets $D_1,\dots,D_N$ (take
+$D_n=\varnothing$ for $n>N$ in \cref{measurable-sets:thm:additivity}) for
+the last,
 \[
   m\Bigl(\bigcup_nE_n\Bigr)=\sum_{n=1}^{\infty}m(D_n)
   =\lim_{N\to\infty}\sum_{n=1}^{N}m(D_n)=\lim_{N\to\infty}m(E_N).
 \]
 (iii) The sets $E_1\setminus E_n$ increase, with union
-$E_1\setminus\bigcap_nE_n$. By (ii) and (i), all measures being finite,
+$E_1\setminus\bigcap_nE_n$ (\cref{measurable-sets:fig:rings}, right). By
+(i) for the first and the last equality, applied to
+$\bigcap_nE_n\subset E_1$ and to $E_n\subset E_1$, all measures being
+finite, and by (ii) for the middle one,
 \[
   m(E_1)-m\Bigl(\bigcap_nE_n\Bigr)=m\Bigl(E_1\setminus\bigcap_nE_n\Bigr)
   =\lim_nm(E_1\setminus E_n)=m(E_1)-\lim_nm(E_n). \qedhere
 \]
 \end{proof}
+
+\begin{figure}[ht]
+\noindent
+\begin{tikzpicture}[scale=0.82]
+  \fill[bookexample!30] (0,0) ellipse (3.5 and 1.5);
+  \fill[bookdef!30] (-0.75,0) ellipse (2.45 and 1.08);
+  \fill[bookaccent!35] (-1.75,0) ellipse (1.15 and 0.62);
+  \draw[bookexample!80!black] (0,0) ellipse (3.5 and 1.5);
+  \draw[bookdef!80!black] (-0.75,0) ellipse (2.45 and 1.08);
+  \draw[bookaccent!80!black] (-1.75,0) ellipse (1.15 and 0.62);
+  \node at (-1.75,0) {$D_1=E_1$};
+  \node at (0.55,0) {$D_2$};
+  \node at (2.6,0) {$D_3$};
+  \node[below] at (0,-1.6) {$E_1\subset E_2\subset E_3$: disjoint rings};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.82]
+  \fill[bookexample!30] (0,0) ellipse (3.5 and 1.5);
+  \fill[bookdef!30] (-0.75,0) ellipse (2.45 and 1.08);
+  \fill[bookaccent!35] (-1.75,0) ellipse (1.15 and 0.62);
+  \draw[bookexample!80!black] (0,0) ellipse (3.5 and 1.5);
+  \draw[bookdef!80!black] (-0.75,0) ellipse (2.45 and 1.08);
+  \draw[bookaccent!80!black] (-1.75,0) ellipse (1.15 and 0.62);
+  \node at (-1.75,0) {$E_3$};
+  \node at (0.55,0) {$E_2\setminus E_3$};
+  \node at (2.6,0) {$E_1\setminus E_2$};
+  \node[below] at (0,-1.6) {$E_1\supset E_2\supset E_3$: pass to $E_1\setminus E_n$};
+\end{tikzpicture}
+\caption{The proof of \cref{measurable-sets:cor:rules}, for three sets.
+Left: the increasing sets $E_1$ (blue), $E_2$ (blue and green), $E_3$ (all
+three colours) are cut into the disjoint pieces $D_1=E_1$,
+$D_2=E_2\setminus E_1$ (green ring), $D_3=E_3\setminus E_2$ (orange ring).
+Right: for the decreasing sets $E_1$ (all three colours), $E_2$ (blue and
+green), $E_3$ (blue), the sets $E_1\setminus E_2$ (orange ring) and
+$E_1\setminus E_3$ (orange and green rings) increase.}
+\label{measurable-sets:fig:rings}
+\end{figure}
 
 \begin{example}[Continuity from above needs a finite measure]
 \label{measurable-sets:ex:above}
@@ -720,11 +806,19 @@ its length.
 \end{corollary}
 
 \begin{proof}
-The proof above used only these three properties of $m$ (on the sets
-involved), and monotonicity, which follows from additivity: if $E\subset
-F$, then $\mu(F)=\mu(E)+\mu(F\setminus E)\ge\mu(E)$. Applied to such a
-$\mu$, it gives a contradiction, since now $V$ would have a value
-$\mu(V)$.
+Suppose such a $\mu$ exists. It is monotone: if $E\subset F$, then
+additivity for the disjoint sets $E$ and $F\setminus E$ (and empty sets)
+gives $\mu(F)=\mu(E)+\mu(F\setminus E)\ge\mu(E)$. Let $V$ be a Vitali set
+and $q_1,q_2,\dots$ a list of $\Q\cap[-1,1]$. The three facts about the
+translates $V+q_k$ in the proof of \cref{measurable-sets:thm:vitali} are
+about sets only, not about $m$. Now $\mu(V)$ is defined, since $\mu$ is
+defined on all subsets, and $\mu(V+q_k)=\mu(V)$ by translation invariance;
+so, by monotonicity and countable additivity,
+\[
+  1=\mu([0,1])\le\mu\Bigl(\bigcup_k(V+q_k)\Bigr)=\sum_{k=1}^{\infty}\mu(V)
+  \le\mu([-1,2])=3 ,
+\]
+which is impossible, as in that proof: the series is $0$ or $+\infty$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -772,8 +866,16 @@ disjoint subsets of $[0,1]$ with $E\cup F=G$. If we had
 $\mout(G)=\mout(V)+\mout(G\setminus V)$, then, $\mout(G)=\mout(V)$ being
 finite, $G\setminus V$ would be null and $V=G\setminus(G\setminus V)$
 measurable, contradicting \cref{measurable-sets:thm:vitali}. Hence
-$\mout(E\cup F)<\mout(E)+\mout(F)$.
+$\mout(G)\neq\mout(V)+\mout(G\setminus V)$, and since subadditivity gives
+$\le$, we get $\mout(E\cup F)<\mout(E)+\mout(F)$.
 \end{proof}
+
+In the language of Carath\'eodory's criterion
+(\cref{measurable-sets:thm:equivalent}(v)): the non-measurable set $E=V$
+does not split the set $A=G$ additively, since
+$\mout(G)<\mout(G\cap V)+\mout(G\setminus V)$. This is the situation announced in
+\cref{measurable-sets:rem:two-ways}: the hull $G$ has the same outer
+measure as $V$, and still the difference $G\setminus V$ is not null.
 
 The same idea shows that non-measurable sets are everywhere.
 
@@ -935,8 +1037,10 @@ construction of the Cantor set.
 \begin{proof}
 \emph{Uniform convergence.} Let $\delta_n=\sup_{[0,1]}|F_{n+1}-F_n|$. On
 $[0,\frac13]$, $|F_{n+1}(x)-F_n(x)|=\frac12|F_n(3x)-F_{n-1}(3x)|\le
-\frac12\delta_{n-1}$; on $[\frac13,\frac23]$ both equal $\frac12$; on
-$[\frac23,1]$ the same bound holds. So $\delta_n\le\frac12\delta_{n-1}$.
+\frac12\delta_{n-1}$ (for $n\ge1$); on $[\frac13,\frac23]$ both equal
+$\frac12$; on $[\frac23,1]$,
+$|F_{n+1}(x)-F_n(x)|=\frac12|F_n(3x-2)-F_{n-1}(3x-2)|\le
+\frac12\delta_{n-1}$. So $\delta_n\le\frac12\delta_{n-1}$ for $n\ge1$.
 Since $F_1(x)-x$ vanishes at $0$ and $1$, is linear on each third, and
 equals $\frac12-\frac13=\frac16$ at $\frac13$ and $\frac12-\frac23=
 -\frac16$ at $\frac23$, we get $\delta_0=\frac16$ and
@@ -974,8 +1078,13 @@ satisfies $F(x)=\frac12F(3x)$ on $[0,\frac13]$ and
 $F(x)=\frac12+\frac12F(3x-2)$ on $[\frac23,1]$. Hence
 $F=\frac12$ on $[\frac13,\frac23]$, $F=\frac14$ on $[\frac19,\frac29]$
 (as $F(x)=\frac12F(3x)$ with $3x\in[\frac13,\frac23]$), $F=\frac34$ on
-$[\frac79,\frac89]$, and so on. All the increase of $F$, from $0$ to $1$,
-takes place on the Cantor set, which has measure $0$.
+$[\frac79,\frac89]$, and so on. On each removed open interval $F$ is
+constant, so $F$ is differentiable there with derivative $0$; the removed
+intervals fill $[0,1]\setminus C$, a set of measure $1$
+(\cref{measurable-sets:ex:compute}(b)). Hence $F'=0$ at every point
+outside the Cantor set, that is, almost everywhere, and yet $F$ is not
+constant: all the increase of $F$, from $0$ to $1$, takes place on the
+Cantor set, which has measure $0$.
 \end{example}
 
 To transport the Cantor set onto a set of positive measure, add the
@@ -999,6 +1108,53 @@ hence Borel). It contains the open sets: if $O$ is open, $g^{-1}(O\cap J)
 $O'$ open, hence Borel. So $\mathcal D$ contains $\mathcal B(\R)$.
 \end{proof}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=6cm,y=1cm]
+  % the two segments
+  \draw[line width=2.4pt,black!75] (0,2.4) -- (1,2.4);
+  \draw[line width=2.4pt,black!75] (0,0) -- (2,0);
+  % removed intervals (a,b), value c of F, colour by step
+  \foreach \na/\nb/\den/\nc/\dc/\col in {
+      1/2/3/1/2/bookaccent,
+      1/2/9/1/4/bookexample, 7/8/9/3/4/bookexample,
+      1/2/27/1/8/bookdef, 7/8/27/3/8/bookdef,
+      19/20/27/5/8/bookdef, 25/26/27/7/8/bookdef} {
+    \pgfmathsetmacro\a{\na/\den}
+    \pgfmathsetmacro\b{\nb/\den}
+    \pgfmathsetmacro\c{\nc/\dc}
+    \draw[black!35,thin] ({(\a+\b)/2},2.32) -- ({(\a+\b)/2+\c},0.08);
+    \draw[line width=3pt,\col] (\a,2.4) -- (\b,2.4);
+    \draw[line width=3pt,\col] ({\a+\c},0) -- ({\b+\c},0);
+  }
+  \foreach \t in {0,1} {
+    \draw (\t,2.52) -- (\t,2.66);
+    \node[above,font=\small] at (\t,2.66) {$\t$};
+  }
+  \foreach \t in {0,1,2} {
+    \draw (\t,-0.12) -- (\t,-0.26);
+    \node[below,font=\small] at (\t,-0.26) {$\t$};
+  }
+  \node[anchor=west,font=\small] at (1.06,2.4) {$[0,1]$: $C$ is in the
+    dark part};
+  \node[anchor=west,font=\small] at (0.02,-0.95) {$[0,2]$: $\psi(C)$ is
+    in the dark part};
+  \node[black!60,font=\small,anchor=west] at (1.5,1.35)
+    {$\psi(x)=x+F(x)$};
+\end{tikzpicture}
+\caption{The map $\psi$ of \cref{measurable-sets:thm:not-borel} on the
+seven intervals removed in the first three steps of the construction of
+$C$: step~1 in blue, step~2 in orange, step~3 in green. On a removed
+interval $(a,b)$ the Cantor function is a constant $c$, so $\psi$
+translates $(a,b)$ by $c$ (grey lines) without changing its length; for
+instance $(\frac13,\frac23)$, where $c=\frac12$, goes to
+$(\frac56,\frac76)$. Over all steps the coloured images have total length
+$1$, the same as upstairs, but they now sit in an interval of length $2$:
+the dark remainder, which shrinks to the null set $C$ upstairs, shrinks to
+a set $\psi(C)$ of measure $2-1=1$ downstairs.}
+\label{measurable-sets:fig:psi}
+\end{figure}
+
 \begin{theorem}[A measurable set that is not Borel]
 \label{measurable-sets:thm:not-borel}
 Let $\psi(x)=x+F(x)$ on $[0,1]$, with $F$ the Cantor function.
@@ -1019,8 +1175,8 @@ and its inverse is continuous (\emph{Real Analysis}, Theorem~6.28: a
 continuous strictly increasing function on an interval has a continuous
 inverse).
 
-(ii) $\psi(C)$ is the continuous image of a compact set, hence compact,
-and measurable. On an open interval $(a,b)$ removed from $[0,1]$ in the
+(ii) (See \cref{measurable-sets:fig:psi}.) $\psi(C)$ is the continuous
+image of a compact set, hence compact, and measurable. On an open interval $(a,b)$ removed from $[0,1]$ in the
 construction of $C$, $F$ is constant, say equal to $c$, so $\psi$ maps
 $(a,b)$ onto $(a+c,b+c)$, an interval of the same length. The removed
 intervals are pairwise disjoint with union $[0,1]\setminus C$

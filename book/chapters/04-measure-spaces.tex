@@ -201,6 +201,24 @@ $X_n\in\mathcal A$ and $\mu(X_n)<\infty$.
 \end{enumerate}
 \end{example}
 
+\begin{remark}[Why countable: not less, not more]
+\label{measure-spaces:rem:countable}
+\emph{Finite additivity is strictly weaker.} On $\Pow(\N)$ let
+$\nu(E)=0$ if $E$ is finite and $\nu(E)=+\infty$ if $E$ is infinite. If
+$E$ and $F$ are disjoint, $E\cup F$ is finite exactly when both are, so
+$\nu(E\cup F)=\nu(E)+\nu(F)$: $\nu$ is finitely additive. But $\N$ is the
+disjoint union of the singletons $\{n\}$, and
+$\nu(\N)=+\infty\neq0=\sum_n\nu(\{n\})$: $\nu$ is not a measure. It also
+violates continuity from below: $\{1,\dots,n\}\uparrow\N$ while
+$\nu(\{1,\dots,n\})=0$ does not tend to $\nu(\N)$.
+
+\emph{Additivity over uncountable families would be too much.} The
+interval $[0,1]$ is the disjoint union of its points, and
+$m(\{x\})=0$ for each of them; additivity over this uncountable family
+would give $m([0,1])=0$. Countable additivity is the strongest form of
+additivity that Lebesgue measure can have.
+\end{remark}
+
 \begin{mlthread}[Empirical measures]
 A data set $x_1,\dots,x_n$ is the probability measure
 $\hat\mu_n=\frac1n\sum_{i=1}^{n}\delta_{x_i}$, the \emph{empirical
@@ -215,39 +233,6 @@ density, is what the abstract theory makes possible.
 The rules proved for Lebesgue measure in \cref{measurable-sets:cor:rules}
 used only countable additivity, so they hold in every measure space. We
 state them once more, with proofs written for a general $\mu$.
-
-\begin{proposition}[Rules in a measure space]
-\label{measure-spaces:prop:rules}
-Let $(X,\mathcal A,\mu)$ be a measure space and $E,F,E_1,E_2,\dots\in
-\mathcal A$.
-\begin{enumerate}[label=(\roman*)]
-  \item \emph{Monotonicity:} if $E\subset F$ then $\mu(E)\le\mu(F)$, and
-        $\mu(F\setminus E)=\mu(F)-\mu(E)$ if $\mu(E)<\infty$.
-  \item \emph{Countable subadditivity:}
-        $\mu(\bigcup_nE_n)\le\sum_n\mu(E_n)$.
-  \item \emph{Continuity from below:} if $E_n\uparrow E$ (that is,
-        $E_1\subset E_2\subset\dots$ and $E=\bigcup_nE_n$), then
-        $\mu(E_n)\to\mu(E)$.
-  \item \emph{Continuity from above:} if $E_n\downarrow E$ and
-        $\mu(E_1)<\infty$, then $\mu(E_n)\to\mu(E)$.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-(i) $F$ is the disjoint union of $E$ and $F\setminus E$, so
-$\mu(F)=\mu(E)+\mu(F\setminus E)$. (ii) The sets
-$D_n=E_n\setminus(E_1\cup\dots\cup E_{n-1})$ are in $\mathcal A$, pairwise
-disjoint, $D_n\subset E_n$, and $\bigcup_nD_n=\bigcup_nE_n$; so
-$\mu(\bigcup_nE_n)=\sum_n\mu(D_n)\le\sum_n\mu(E_n)$, the inequality by
-(i). (iii) Put $D_1=E_1$ and $D_n=E_n\setminus E_{n-1}$ for $n\ge2$. They
-are in $\mathcal A$, pairwise disjoint, $E_N=D_1\cup\dots\cup D_N$ and
-$E=\bigcup_nD_n$, so by countable additivity
-$\mu(E)=\sum_n\mu(D_n)=\lim_N\sum_{n\le N}\mu(D_n)=\lim_N\mu(E_N)$.
-(iv) The sets $E_1\setminus E_n$ increase to $E_1\setminus E$. By (iii)
-and (i), all the measures involved being at most $\mu(E_1)<\infty$,
-$\mu(E_1)-\mu(E)=\mu(E_1\setminus E)=\lim_n\mu(E_1\setminus E_n)
-=\mu(E_1)-\lim_n\mu(E_n)$, and $\mu(E_1)$ can be subtracted.
-\end{proof}
 
 \begin{figure}[ht]
 \centering
@@ -272,6 +257,47 @@ $E_N=D_1\cup\dots\cup D_N$ and $E=\bigcup_nD_n$, and countable additivity
 turns $\mu(E)=\sum_n\mu(D_n)$ into $\mu(E)=\lim_N\mu(E_N)$.}
 \label{measure-spaces:fig:below}
 \end{figure}
+
+\begin{proposition}[Rules in a measure space]
+\label{measure-spaces:prop:rules}
+Let $(X,\mathcal A,\mu)$ be a measure space and $E,F,E_1,E_2,\dots\in
+\mathcal A$.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Monotonicity:} if $E\subset F$ then $\mu(E)\le\mu(F)$, and
+        $\mu(F\setminus E)=\mu(F)-\mu(E)$ if $\mu(E)<\infty$.
+  \item \emph{Countable subadditivity:}
+        $\mu(\bigcup_nE_n)\le\sum_n\mu(E_n)$.
+  \item \emph{Continuity from below:} if $E_n\uparrow E$ (that is,
+        $E_1\subset E_2\subset\dots$ and $E=\bigcup_nE_n$), then
+        $\mu(E_n)\to\mu(E)$.
+  \item \emph{Continuity from above:} if $E_n\downarrow E$ and
+        $\mu(E_1)<\infty$, then $\mu(E_n)\to\mu(E)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $F$ is the disjoint union of $E$ and $F\setminus E$, so
+$\mu(F)=\mu(E)+\mu(F\setminus E)\ge\mu(E)$; if $\mu(E)<\infty$,
+subtracting $\mu(E)$ from both sides gives
+$\mu(F\setminus E)=\mu(F)-\mu(E)$.
+
+(ii) The sets
+$D_n=E_n\setminus(E_1\cup\dots\cup E_{n-1})$ are in $\mathcal A$, pairwise
+disjoint, $D_n\subset E_n$, and $\bigcup_nD_n=\bigcup_nE_n$; so
+$\mu(\bigcup_nE_n)=\sum_n\mu(D_n)\le\sum_n\mu(E_n)$, the inequality by
+(i).
+
+(iii) Put $D_1=E_1$ and $D_n=E_n\setminus E_{n-1}$ for $n\ge2$. They
+are in $\mathcal A$, pairwise disjoint, $E_N=D_1\cup\dots\cup D_N$ and
+$E=\bigcup_nD_n$, so by countable additivity
+$\mu(E)=\sum_n\mu(D_n)=\lim_N\sum_{n\le N}\mu(D_n)=\lim_N\mu(E_N)$
+(\cref{measure-spaces:fig:below}).
+
+(iv) The sets $E_1\setminus E_n$ increase to $E_1\setminus E$. By (iii)
+and (i), all the measures involved being at most $\mu(E_1)<\infty$,
+$\mu(E_1)-\mu(E)=\mu(E_1\setminus E)=\lim_n\mu(E_1\setminus E_n)
+=\mu(E_1)-\lim_n\mu(E_n)$, and $\mu(E_1)$ can be subtracted.
+\end{proof}
 
 % =====================================================================
 \section{Null sets and completion}
@@ -319,7 +345,9 @@ where the first set is in $\mathcal A$ and the second is a subset of $N$.
 
 \emph{Well defined.} If $E\cup Z=E'\cup Z'$ with $Z\subset N$ and
 $Z'\subset N'$, then $E\subset E'\cup N'$, so
-$\mu(E)\le\mu(E')+\mu(N')=\mu(E')$; by symmetry $\mu(E)=\mu(E')$.
+$\mu(E)\le\mu(E')+\mu(N')=\mu(E')$. Exchanging the roles of the two
+decompositions, $E'\subset E\cup N$, so $\mu(E')\le\mu(E)+\mu(N)=\mu(E)$.
+Therefore $\mu(E)=\mu(E')$.
 
 \emph{Measure.} $\bar\mu(\varnothing)=\mu(\varnothing)=0$. If the sets
 $E_n\cup Z_n$ are pairwise disjoint, so are the $E_n$. Their union is
@@ -382,6 +410,32 @@ inequality $\le$ in \eqref{measure-spaces:eq:caratheodory} always holds,
 and only $\ge$ needs checking; and it needs checking only when
 $\mu^*(A)<\infty$.
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \begin{scope}
+    \clip (-0.2,0) .. controls (0.2,1.6) and (2.6,1.9) .. (3.2,0.8)
+      .. controls (3.6,-0.4) and (0.6,-1.2) .. (-0.2,0) -- cycle;
+    \fill[bookdef!30] (1.6,-1.6) rectangle (4,2.2);
+    \fill[bookexample!25] (-0.5,-1.6) rectangle (1.6,2.2);
+  \end{scope}
+  \draw[thick] (-0.2,0) .. controls (0.2,1.6) and (2.6,1.9) .. (3.2,0.8)
+      .. controls (3.6,-0.4) and (0.6,-1.2) .. (-0.2,0) -- cycle;
+  \draw[thick,bookdef] (1.6,-1.4) -- (1.6,2.0);
+  \node[bookdef,font=\small,anchor=south west] at (1.6,1.95) {$E$ (to the
+  right)};
+  \node[font=\small] at (0.6,0.35) {$A\setminus E$};
+  \node[font=\small] at (2.45,0.35) {$A\cap E$};
+  \node[font=\small] at (-0.45,0.6) {$A$};
+\end{tikzpicture}
+\caption{Carath\'eodory's criterion \eqref{measure-spaces:eq:caratheodory}: a
+set $E$ (here the half-plane to the right of the green line) is measurable
+when it cuts every test set $A$ into two pieces whose outer measures add up:
+$\mu^*(A)=\mu^*(A\cap E)+\mu^*(A\setminus E)$. Only $\ge$ needs checking, as
+subadditivity gives $\le$.}
+\label{measure-spaces:fig:caratheodory}
+\end{figure}
+
 \begin{theorem}[Carath\'eodory]
 \label{measure-spaces:thm:caratheodory}
 Let $\mu^*$ be an outer measure on $X$ and $\mathcal M$ the collection of
@@ -420,10 +474,17 @@ unions, intersections and differences.
 \label{measure-spaces:eq:split}
   \mu^*\Bigl(A\cap\bigcup_{i=1}^{n}E_i\Bigr)=\sum_{i=1}^{n}\mu^*(A\cap E_i).
 \end{equation}
-By induction on $n$: apply \eqref{measure-spaces:eq:caratheodory} for $E_n$
-with test set $A\cap(E_1\cup\dots\cup E_n)$, whose part in $E_n$ is
-$A\cap E_n$ and whose part outside $E_n$ is $A\cap(E_1\cup\dots\cup
-E_{n-1})$, by disjointness.
+We argue by induction on $n$; for $n=1$ there is nothing to prove. For
+$n\ge2$, apply \eqref{measure-spaces:eq:caratheodory} for the measurable
+set $E_n$ with the test set $A'=A\cap(E_1\cup\dots\cup E_n)$. By
+disjointness, the part of $A'$ in $E_n$ is $A'\cap E_n=A\cap E_n$ and the
+part outside $E_n$ is $A'\setminus E_n=A\cap(E_1\cup\dots\cup E_{n-1})$;
+therefore, with the induction hypothesis for the last term,
+\[
+  \mu^*\Bigl(A\cap\bigcup_{i=1}^{n}E_i\Bigr)
+  =\mu^*(A\cap E_n)+\mu^*\Bigl(A\cap\bigcup_{i=1}^{n-1}E_i\Bigr)
+  =\mu^*(A\cap E_n)+\sum_{i=1}^{n-1}\mu^*(A\cap E_i).
+\]
 
 \emph{Step 4: countable unions.} Let $E_1,E_2,\dots\in\mathcal M$. By
 Step~2 the sets $D_n=E_n\setminus(E_1\cup\dots\cup E_{n-1})$ are in
@@ -436,7 +497,8 @@ and $A\subset X$. Since $A\setminus S_n\supset A\setminus E$, by
   \mu^*(A)=\mu^*(A\cap S_n)+\mu^*(A\setminus S_n)
   \ge\sum_{i=1}^{n}\mu^*(A\cap E_i)+\mu^*(A\setminus E).
 \]
-Letting $n\to\infty$ and using countable subadditivity,
+Letting $n\to\infty$ in the right-hand side, and then using countable
+subadditivity for $A\cap E=\bigcup_i(A\cap E_i)$,
 \begin{equation}
 \label{measure-spaces:eq:countable}
   \mu^*(A)\ge\sum_{i=1}^{\infty}\mu^*(A\cap E_i)+\mu^*(A\setminus E)
@@ -458,32 +520,6 @@ this (\cref{measurable-sets:cor:not-additive}). The theorem says that the
 sets that cut cleanly are closed under all countable operations and that
 outer measure is countably additive on them, with no topology involved.
 \end{intuition}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=1.1]
-  \begin{scope}
-    \clip (-0.2,0) .. controls (0.2,1.6) and (2.6,1.9) .. (3.2,0.8)
-      .. controls (3.6,-0.4) and (0.6,-1.2) .. (-0.2,0) -- cycle;
-    \fill[bookdef!30] (1.6,-1.6) rectangle (4,2.2);
-    \fill[bookexample!25] (-0.5,-1.6) rectangle (1.6,2.2);
-  \end{scope}
-  \draw[thick] (-0.2,0) .. controls (0.2,1.6) and (2.6,1.9) .. (3.2,0.8)
-      .. controls (3.6,-0.4) and (0.6,-1.2) .. (-0.2,0) -- cycle;
-  \draw[thick,bookdef] (1.6,-1.4) -- (1.6,2.0);
-  \node[bookdef,font=\small,anchor=south west] at (1.6,1.95) {$E$ (to the
-  right)};
-  \node[font=\small] at (0.6,0.35) {$A\setminus E$};
-  \node[font=\small] at (2.45,0.35) {$A\cap E$};
-  \node[font=\small] at (-0.45,0.6) {$A$};
-\end{tikzpicture}
-\caption{Carath\'eodory's criterion \eqref{measure-spaces:eq:caratheodory}: a
-set $E$ (here the half-plane to the right of the green line) is measurable
-when it cuts every test set $A$ into two pieces whose outer measures add up:
-$\mu^*(A)=\mu^*(A\cap E)+\mu^*(A\setminus E)$. Only $\ge$ needs checking, as
-subadditivity gives $\le$.}
-\label{measure-spaces:fig:caratheodory}
-\end{figure}
 
 % =====================================================================
 \section{Extending a measure from an algebra}
@@ -554,11 +590,19 @@ $\mu_0$ is used; it is the analogue of
 $E\subset X$ with $\mu^*(E)<\infty$, and $\eps>0$. Choose a cover of $E$ by
 sets $A_k\in\mathcal A_0$ with $\sum_k\mu_0(A_k)\le\mu^*(E)+\eps$. The sets
 $A_k\cap A$ cover $E\cap A$, the sets $A_k\setminus A$ cover $E\setminus A$,
-and they are all in $\mathcal A_0$. By finite additivity,
+and they are all in $\mathcal A_0$. By the definition of $\mu^*$ for the
+inequality, and finite additivity of $\mu_0$
+($\mu_0(A_k)=\mu_0(A_k\cap A)+\mu_0(A_k\setminus A)$) for the equality,
 \[
   \mu^*(E\cap A)+\mu^*(E\setminus A)\le\sum_k\mu_0(A_k\cap A)
   +\sum_k\mu_0(A_k\setminus A)=\sum_k\mu_0(A_k)\le\mu^*(E)+\eps .
 \]
+As $\eps>0$ is arbitrary, $\mu^*(E\cap A)+\mu^*(E\setminus A)\le\mu^*(E)$;
+this inequality is trivial when $\mu^*(E)=\infty$, and the reverse
+inequality is subadditivity. Therefore $A$ satisfies
+\eqref{measure-spaces:eq:caratheodory} for every test set $E$.
+
+
 \emph{Conclusion.} By \cref{measure-spaces:thm:caratheodory} the
 $\mu^*$-measurable sets form a $\sigma$-algebra on which $\mu^*$ is a
 measure; it contains $\mathcal A_0$, hence $\sigma(\mathcal A_0)$.
@@ -608,6 +652,28 @@ family contains $X$ (if the total masses agree), is closed under proper
 differences (subtract), and under increasing unions (continuity from
 below), but not obviously under intersections.
 
+\begin{example}[A $\lambda$-system that is not a $\sigma$-algebra]
+\label{measure-spaces:ex:lambda-not-sigma}
+On $X=\{1,2,3,4\}$ let $\mathcal D$ be the collection of subsets with an
+even number of elements: $\varnothing$, the six pairs, and $X$. It is a
+$\lambda$-system: $X\in\mathcal D$; if $A\subset B$ have $|A|$ and $|B|$
+even, then $|B\setminus A|=|B|-|A|$ is even; and an increasing sequence of
+subsets of a finite set is eventually constant, so its union is one of its
+terms. But $\mathcal D$ is not closed under intersections, nor under
+unions:
+\[
+  \{1,2\}\cap\{2,3\}=\{2\}\notin\mathcal D,\qquad
+  \{1,2\}\cup\{2,3\}=\{1,2,3\}\notin\mathcal D .
+\]
+So a $\lambda$-system need not be a $\sigma$-algebra, and the hypothesis
+that $\mathcal P$ is a $\pi$-system cannot be dropped from the theorem
+below: the family $\mathcal C=\{\{1,2\},\{2,3\}\}$ lies in the
+$\lambda$-system $\mathcal D$, while $\sigma(\mathcal C)=\Pow(X)$ is not
+contained in $\mathcal D$ (\cref{measure-spaces:exr:not-unique} computes
+$\sigma(\mathcal C)$ and gives two measures that agree on $\mathcal C$
+but are different).
+\end{example}
+
 \begin{theorem}[Dynkin's $\pi$-$\lambda$ theorem]
 \label{measure-spaces:thm:pi-lambda}
 If $\mathcal P$ is a $\pi$-system, $\mathcal L_\lambda$ a $\lambda$-system,
@@ -637,16 +703,29 @@ $\mathcal L_A=\{B\subset X:\ A\cap B\in\ell(\mathcal P)\}$. If
 $A\in\ell(\mathcal P)$, then $\mathcal L_A$ is a $\lambda$-system:
 $A\cap X=A\in\ell(\mathcal P)$; if $B\subset B'$ are in $\mathcal L_A$,
 then $A\cap(B'\setminus B)=(A\cap B')\setminus(A\cap B)$ is a proper
-difference of sets of $\ell(\mathcal P)$; and increasing unions pass
-through $A\cap\cdot$. Now:
+difference of sets of $\ell(\mathcal P)$, hence in $\ell(\mathcal P)$;
+and if $B_1\subset B_2\subset\dots$ are in $\mathcal L_A$, then
+$A\cap\bigcup_nB_n=\bigcup_n(A\cap B_n)$ is an increasing union of sets
+of $\ell(\mathcal P)$, hence in $\ell(\mathcal P)$. The goal is
+$A\cap B\in\ell(\mathcal P)$ for all $A,B\in\ell(\mathcal P)$. We reach
+it in two rounds, first with one of the two sets in $\mathcal P$, then in
+general.
 \begin{itemize}
-  \item if $A\in\mathcal P$, then $\mathcal P\subset\mathcal L_A$ (as
-        $\mathcal P$ is a $\pi$-system), so $\ell(\mathcal P)\subset
-        \mathcal L_A$: $A\cap B\in\ell(\mathcal P)$ for all
-        $A\in\mathcal P$, $B\in\ell(\mathcal P)$;
-  \item hence, for $B\in\ell(\mathcal P)$, $\mathcal P\subset\mathcal L_B$,
-        so $\ell(\mathcal P)\subset\mathcal L_B$: $A\cap B\in
-        \ell(\mathcal P)$ for all $A,B\in\ell(\mathcal P)$.
+  \item \emph{First round: $A\in\mathcal P$.} For every $B\in\mathcal P$,
+        $A\cap B\in\mathcal P\subset\ell(\mathcal P)$, as $\mathcal P$ is
+        a $\pi$-system; that is, $\mathcal P\subset\mathcal L_A$. Since
+        $\mathcal L_A$ is a $\lambda$-system containing $\mathcal P$, and
+        $\ell(\mathcal P)$ is the smallest one,
+        $\ell(\mathcal P)\subset\mathcal L_A$. In other words:
+        $A\cap B\in\ell(\mathcal P)$ for all $A\in\mathcal P$ and
+        $B\in\ell(\mathcal P)$.
+  \item \emph{Second round: $B\in\ell(\mathcal P)$.} The first round, read
+        with $B$ fixed and $A$ varying in $\mathcal P$, says that
+        $B\cap A\in\ell(\mathcal P)$ for every $A\in\mathcal P$; that is,
+        $\mathcal P\subset\mathcal L_B$. Since $\mathcal L_B$ is a
+        $\lambda$-system containing $\mathcal P$,
+        $\ell(\mathcal P)\subset\mathcal L_B$. In other words:
+        $A\cap B\in\ell(\mathcal P)$ for all $A,B\in\ell(\mathcal P)$.
 \end{itemize}
 By Step~1, $\ell(\mathcal P)$ is a $\sigma$-algebra.
 \end{proof}
@@ -669,11 +748,34 @@ $\mathcal L_n$, then, all values being at most $\mu(X_n)=\nu(X_n)<\infty$,
   \mu((B\setminus A)\cap X_n)=\mu(B\cap X_n)-\mu(A\cap X_n)
   =\nu(B\cap X_n)-\nu(A\cap X_n)=\nu((B\setminus A)\cap X_n);
 \]
-and increasing unions are handled by continuity from below. By the
-$\pi$-$\lambda$ theorem, $\mathcal L_n=\sigma(\mathcal P)$. Finally, for
+and if $A_1\subset A_2\subset\dots$ are in $\mathcal L_n$ with union $A$,
+then $A_k\cap X_n\uparrow A\cap X_n$, so by continuity from below
+(\cref{measure-spaces:prop:rules}(iii))
+\[
+  \mu(A\cap X_n)=\lim_k\mu(A_k\cap X_n)=\lim_k\nu(A_k\cap X_n)
+  =\nu(A\cap X_n).
+\]
+By the $\pi$-$\lambda$ theorem, $\sigma(\mathcal P)\subset\mathcal L_n$,
+that is, $\mathcal L_n=\sigma(\mathcal P)$. Finally, for
 $A\in\sigma(\mathcal P)$, $A\cap X_n\uparrow A$, and continuity from below
 gives $\mu(A)=\lim_n\mu(A\cap X_n)=\lim_n\nu(A\cap X_n)=\nu(A)$.
 \end{proof}
+
+\begin{remark}[The two hypotheses]
+\label{measure-spaces:rem:uniqueness-hyp}
+\emph{The $\pi$-system.} Without closure under intersections the
+conclusion fails already on a set with four points
+(\cref{measure-spaces:ex:lambda-not-sigma,measure-spaces:exr:not-unique}).
+
+\emph{The sets $X_n$ of finite measure.} On $\mathcal B(\R)$ let $\mu$ be
+counting measure and $\nu=2\mu$. Every non-empty interval $(a,b]$ is
+infinite, so $\mu((a,b])=\nu((a,b])=+\infty$, and
+$\mu(\varnothing)=\nu(\varnothing)=0$: the two measures agree on the
+$\pi$-system of the intervals $(a,b]$, which generates $\mathcal B(\R)$.
+But $\mu(\{0\})=1\neq2=\nu(\{0\})$. Here no set of the $\pi$-system except
+$\varnothing$ has finite measure, and the subtraction in the proof, which
+needs finite values, is not available.
+\end{remark}
 
 \begin{corollary}[Lebesgue measure is determined by lengths]
 \label{measure-spaces:cor:lebesgue-unique}
@@ -774,9 +876,12 @@ $\alpha_k<\beta_k$ real, then $F(d)-F(c)\le\sum_{k=1}^{N}
 
 \begin{proof}
 By induction on $N$. Some interval contains $d$, say
-$\alpha_N<d<\beta_N$. If $\alpha_N<c$, then
-$F(d)-F(c)\le F(\beta_N)-F(\alpha_N)$ since $F$ is increasing. Otherwise
-$c\le\alpha_N$; the points of $[c,\alpha_N]$ are not in
+$\alpha_N<d<\beta_N$ (renumber the intervals). If $\alpha_N<c$, then
+$\alpha_N<c<d<\beta_N$ and
+$F(d)-F(c)\le F(\beta_N)-F(\alpha_N)$ since $F$ is increasing; for $N=1$
+this is the only possible case, because the single interval must also
+contain $c$. Otherwise
+$c\le\alpha_N$ and $N\ge2$; the points of $[c,\alpha_N]$ are not in
 $(\alpha_N,\beta_N)$, so they are covered by the other $N-1$ intervals.
 If $c<\alpha_N$, the induction hypothesis gives
 $F(\alpha_N)-F(c)\le\sum_{k<N}(F(\beta_k)-F(\alpha_k))$; if
@@ -820,7 +925,12 @@ $k$, $b'_k>b_k$ with $F(b'_k)\le F(b_k)+\eps2^{-k}$ (if $b_k=+\infty$
 there is nothing to do since then $b=+\infty$; if $a_k=b_k$ the interval
 is empty and may be dropped). The compact interval $[a',b]$ is covered by
 the open intervals $(a_k,b'_k)$, since $(a_k,b_k]\subset(a_k,b'_k)$; take a
-finite subcover and apply \cref{measure-spaces:lem:finite-cover}:
+finite subcover and apply \cref{measure-spaces:lem:finite-cover} to it
+(the terms left out of the finite sum are $\ge0$). This is the
+compactness argument of \cref{outer-measure:thm:elementary}
+(\cref{outer-measure:fig:compactness}): shrink the interval to a compact
+one, enlarge the pieces to open ones; right-continuity of $F$ is what
+makes both changes cost at most $\eps$.
 \[
   F(b)-F(a)\le\eps+F(b)-F(a')\le\eps+\sum_k\bigl(F(b'_k)-F(a_k)\bigr)
   \le2\eps+\sum_k\bigl(F(b_k)-F(a_k)\bigr).
@@ -830,15 +940,27 @@ union of the intervals $(a_k,b_k]\cap(-M,M]$, and let $M\to\infty$:
 $F(\min(b,M))-F(\max(a,-M))\le\sum_k\mu_0((a_k,b_k])$, and the left side
 tends to $F(b)-F(a)$.
 
-\emph{Premeasure.} If $A\in\mathcal A_0$ is a countable disjoint union of
-sets $A_n\in\mathcal A_0$, write $A$ and each $A_n$ as finite disjoint
-unions of intervals, and intersect: each interval of $A$ is the countable
-disjoint union of its intersections with the intervals of the $A_n$, and
-the previous step applies to each interval of $A$; summing (non-negative
-terms, in any order), and using that each $\mu_0(A_n)$ is the sum over its
-intersections with the intervals of $A$
-(\cref{measure-spaces:lem:stieltjes-algebra}(ii)), gives
-$\mu_0(A)=\sum_n\mu_0(A_n)$.
+\emph{Premeasure.} Let $A\in\mathcal A_0$ be a countable disjoint union
+of sets $A_n\in\mathcal A_0$. Write $A$ and each $A_n$ as finite disjoint
+unions of intervals of the form $(a,b]$:
+\[
+  A=\bigcup_{i=1}^{p}I_i,\qquad A_n=\bigcup_{j=1}^{q_n}J_{n,j}.
+\]
+Each $I_i$ is the disjoint union of the countably many intervals
+$I_i\cap J_{n,j}$ (over all $n$ and $j$), so by the previous step
+$\mu_0(I_i)=\sum_{n,j}\mu_0(I_i\cap J_{n,j})$. Each $J_{n,j}$, being
+contained in $A$, is the disjoint union of the finitely many intervals
+$I_i\cap J_{n,j}$, $i=1,\dots,p$, so by finite additivity
+(\cref{measure-spaces:lem:stieltjes-algebra}(iii))
+$\mu_0(J_{n,j})=\sum_i\mu_0(I_i\cap J_{n,j})$. The terms are non-negative,
+so the sums can be taken in any order
+\eqref{outer-measure:eq:tonelli-series}:
+\[
+  \mu_0(A)=\sum_{i}\mu_0(I_i)
+  =\sum_{i}\sum_{n,j}\mu_0(I_i\cap J_{n,j})
+  =\sum_{n}\sum_{j}\sum_{i}\mu_0(I_i\cap J_{n,j})
+  =\sum_{n}\sum_{j}\mu_0(J_{n,j})=\sum_n\mu_0(A_n).
+\]
 
 \emph{Existence and uniqueness.} By \cref{measure-spaces:thm:extension},
 $\mu_0$ extends to a measure $\mu_F$ on $\sigma(\mathcal A_0)$, which
@@ -852,6 +974,24 @@ $\varnothing$), which generates $\mathcal B(\R)$ and contains the sets
 $(-n,n]\uparrow\R$ of finite measure $F(n)-F(-n)$; they are equal by
 \cref{measure-spaces:thm:uniqueness}.
 \end{proof}
+
+\begin{remark}[Why right-continuous]
+\label{measure-spaces:rem:right-continuous}
+Right-continuity is forced by the choice of the intervals $(a,b]$, closed
+on the right. If $\mu$ is a measure with $\mu((a,b])=F(b)-F(a)$ finite,
+then $(a,a+\frac1n]\downarrow\varnothing$, and continuity from above
+gives $F(a+\frac1n)-F(a)=\mu((a,a+\frac1n])\to0$. So for an increasing
+$F$ that is \emph{not} right-continuous at some $a$, for instance
+$F=\ind_{(0,\infty)}$ at $a=0$, where $F(\frac1n)-F(0)=1$ for every $n$,
+no measure satisfies the formula of the theorem. For this $F$ the
+function $\mu_0$ is still finitely additive on $\mathcal A_0$
+(\cref{measure-spaces:lem:stieltjes-algebra} does not use
+right-continuity), but it is not a premeasure: $(0,1]$ is the disjoint
+union of the intervals $(\frac1{n+1},\frac1n]$, $n\ge1$, each of which has
+$\mu_0=1-1=0$, while $\mu_0((0,1])=1-0=1$. This also shows that finite
+additivity on the algebra is not enough in
+\cref{measure-spaces:thm:extension}.
+\end{remark}
 
 For $F(x)=x$ this is again Lebesgue measure on $\mathcal B(\R)$. In
 general $\mu_F$ puts mass where $F$ increases, and point masses where $F$
