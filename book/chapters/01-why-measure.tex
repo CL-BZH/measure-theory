@@ -197,8 +197,17 @@ the lower sum changes from $m_k\,\Delta x_k$ to
 \]
 and all other terms are unchanged; so $L(f,P)\le L(f,P')$.
 
-\emph{Step 4: the upper sum.} In the same way the two suprema on the halves are
-at most $M_k$, so $U(f,P')\le U(f,P)$.
+\emph{Step 4: the upper sum.} Let
+\[
+  M'=\sup_{[x_{k-1},y]}f,\qquad M''=\sup_{[y,x_k]}f .
+\]
+A supremum over a subset is at most the supremum over the whole set, so
+$M'\le M_k$ and $M''\le M_k$. The contribution of the $k$-th cell to the
+upper sum changes from $M_k\,\Delta x_k$ to
+\[
+  M'(y-x_{k-1})+M''(x_k-y)\;\le\;M_k(y-x_{k-1})+M_k(x_k-y)=M_k\,\Delta x_k,
+\]
+and all other terms are unchanged; so $U(f,P')\le U(f,P)$.
 \end{proof}
 
 \begin{lemma}[Lower sums never exceed upper sums]
@@ -364,90 +373,6 @@ three of its results for it, with $a<b$.
 Continuity is not needed everywhere: a jump costs only the width of the
 cells around it.
 
-\begin{example}[Darboux sums across a jump]
-\label{why-measure:ex:jump}
-Let $f\colon[0,2]\to\R$ be
-\[
-  f(x)=x^2\ \ (0\le x<1),\qquad f(1)=\tfrac14,\qquad
-  f(x)=x^2-\tfrac12\ \ (1<x\le2).
-\]
-At $x=1$ it jumps: the limit from the left is $1$, from the right
-$\frac12$, and the value $f(1)=\frac14$ is below both. Let $P_n$ be the
-partition of $[0,2]$ into $n\ge4$ equal cells of length $h=2/n\le\frac12$.
-It is not adapted to the jump: for odd $n$, the point $1$ is the midpoint
-of a cell (\cref{why-measure:fig:jump}).
-
-On each side of the jump $f$ is increasing, so on a cell not containing
-$1$ the infimum is the value at the left end and the supremum the value at
-the right end, as in \cref{why-measure:ex:x2}, and the differences
-$M_j-m_j$ telescope. A cell containing $1$ has infimum $f(1)=\frac14$, for
-\emph{every} $n$: its points lie within $h\le\frac12$ of $1$, so a point
-$x<1$ of the cell has $x\ge\frac12$ and $f(x)=x^2\ge\frac14$, and a point
-$x>1$ has $f(x)=x^2-\frac12>\frac12$; the value $\frac14$ is attained
-at $1$.
-\begin{itemize}
-  \item \emph{$n$ odd, $n\ge5$.} One cell, $[1-\frac h2,1+\frac h2]$, contains
-        $1$, with $m=\frac14$ and $M=1$ (not attained; on the right of $1$
-        the values stay below $(1+\frac h2)^2-\frac12\le1$). Then
-        \[
-          U(f,P_n)-L(f,P_n)
-          =\underbrace{h\bigl(1-\tfrac h2\bigr)^2}_{[0,\,1-h/2]}
-           +\underbrace{\tfrac34h}_{\text{the cell at }1}
-           +\underbrace{\bigl(4-(1+\tfrac h2)^2\bigr)h}_{[1+h/2,\,2]}
-          =h\bigl(\tfrac{19}4-2h\bigr).
-        \]
-  \item \emph{$n$ even.} The point $1$ is shared by the cells $[1-h,1]$,
-        with $m=\frac14$ and $M=1$, and $[1,1+h]$, with $m=\frac14$ and
-        $M=(1+h)^2-\frac12$. The same bookkeeping gives
-        \begin{align*}
-          U(f,P_n)-L(f,P_n)
-          &=\underbrace{h(1-h)^2}_{[0,\,1-h]}
-           +\underbrace{\tfrac34h}_{[1-h,\,1]}
-           +\underbrace{\bigl((1+h)^2-\tfrac34\bigr)h}_{[1,\,1+h]}
-           +\underbrace{\bigl(4-(1+h)^2\bigr)h}_{[1+h,\,2]}\\
-          &=h\bigl((1-h)^2+4\bigr).
-        \end{align*}
-\end{itemize}
-In both cases the gap is at most $5h$. The trap does not close in height
-at the jump, but the cells there get thinner, and the gap tends to $0$:
-$f$ is Riemann integrable by \cref{why-measure:prop:criterion}.
-
-Both sums tend to $\frac13+\frac{11}6=\frac{13}6\approx2.1667$, which is
-therefore $\int_0^2f$. Here $\int_0^1x^2\,dx=\frac13$
-(\cref{why-measure:ex:x2-integral}) and, by the fundamental theorem of
-calculus (\cref{why-measure:rem:calculus}(i)),
-$\int_1^2(x^2-\frac12)\,dx=\bigl[\frac{x^3}3-\frac x2\bigr]_1^2
-=\frac73-\frac12=\frac{11}6$. Indeed, adding the point $1$ to $P_n$
-changes each sum by at most $4h$ (only the cell around $1$ is split, and
-$0\le f\le4$). After that, the sums of $f$ differ from those of the
-continuous functions $x^2$ on $[0,1]$ and $x^2-\frac12$ on $[1,2]$ only on
-the two cells at $1$, by at most $h$ each. And the sums of a continuous
-$g$ tend to its integral as the cells shrink: given $\eps>0$, Steps~1--3
-of the proof of \cref{why-measure:thm:continuous} give $U(g,P)-L(g,P)<\eps$
-for every partition $P$ with cells shorter than $\delta$ (equal or not),
-and $\int g$ lies between $L(g,P)$ and $U(g,P)$, so both sums are within
-$\eps$ of $\int g$. For odd $n$:
-\begin{center}
-\begin{tabular}{@{}rcccccc@{}}
-\toprule
-$n$ & $5$ & $9$ & $17$ & $33$ & $65$ & $129$\\
-\midrule
-$L(f,P_n)$ & $\figval{darboux-jump}{L5}$ & $\figval{darboux-jump}{L9}$ &
-$\figval{darboux-jump}{L17}$
-  & $\figval{darboux-jump}{L33}$ & $\figval{darboux-jump}{L65}$ &
-  $\figval{darboux-jump}{L129}$\\
-$U(f,P_n)$ & $\figval{darboux-jump}{U5}$ & $\figval{darboux-jump}{U9}$ &
-$\figval{darboux-jump}{U17}$
-  & $\figval{darboux-jump}{U33}$ & $\figval{darboux-jump}{U65}$ &
-  $\figval{darboux-jump}{U129}$\\
-\bottomrule
-\end{tabular}
-\end{center}
-The value $f(1)$ plays no role in the limit: changing it only changes the
-cells at the jump, whose total width tends to $0$. The price of the jump
-is speed: the gap is about $10/n$, against $1/n$ for $x^2$ on $[0,1]$.
-\end{example}
-
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[x=1.9cm,y=0.9cm]
@@ -483,6 +408,126 @@ containing $x=1$ always has infimum $f(1)=\frac14$ and supremum $1$, but it
 gets thinner, and the gap $h(\frac{19}4-2h)$, $h=2/n$, tends to $0$.}
 \label{why-measure:fig:jump}
 \end{figure}
+
+\begin{example}[Darboux sums across a jump]
+\label{why-measure:ex:jump}
+Let $f\colon[0,2]\to\R$ be
+\[
+  f(x)=x^2\ \ (0\le x<1),\qquad f(1)=\tfrac14,\qquad
+  f(x)=x^2-\tfrac12\ \ (1<x\le2).
+\]
+At $x=1$ it jumps: the limit from the left is $1$, from the right
+$\frac12$, and the value $f(1)=\frac14$ is below both. Let $P_n$ be the
+partition of $[0,2]$ into $n\ge4$ equal cells of length $h=2/n\le\frac12$.
+It is not adapted to the jump: for odd $n$, the point $1$ is the midpoint
+of a cell (\cref{why-measure:fig:jump}).
+
+On each side of the jump $f$ is increasing, so on a cell not containing
+$1$ the infimum is the value at the left end and the supremum the value at
+the right end, as in \cref{why-measure:ex:x2}. Consequently, over
+consecutive cells $[t_{i-1},t_i]$, $i=1,\dots,q$, of length $h$ that fill
+an interval $[t_0,t_q]$ not containing $1$, the differences $M_i-m_i
+=f(t_i)-f(t_{i-1})$ telescope:
+\[
+  \sum_{i=1}^{q}(M_i-m_i)\,h
+  =h\sum_{i=1}^{q}\bigl(f(t_i)-f(t_{i-1})\bigr)
+  =h\bigl(f(t_q)-f(t_0)\bigr).
+\]
+A cell containing $1$ has infimum $f(1)=\frac14$, for
+\emph{every} $n$: its points lie within $h\le\frac12$ of $1$, so a point
+$x<1$ of the cell has $x\ge\frac12$ and $f(x)=x^2\ge\frac14$, and a point
+$x>1$ has $f(x)=x^2-\frac12>\frac12$; the value $\frac14$ is attained
+at $1$.
+\begin{itemize}
+  \item \emph{$n$ odd, $n\ge5$.} One cell, $[1-\frac h2,1+\frac h2]$, contains
+        $1$, with $m=\frac14$ and $M=1$ (not attained; on the right of $1$
+        the values stay below $(1+\frac h2)^2-\frac12\le1$). Then
+        \[
+          U(f,P_n)-L(f,P_n)
+          =\underbrace{h\bigl(1-\tfrac h2\bigr)^2}_{[0,\,1-h/2]}
+           +\underbrace{\tfrac34h}_{\text{the cell at }1}
+           +\underbrace{\bigl(4-(1+\tfrac h2)^2\bigr)h}_{[1+h/2,\,2]}
+          =h\bigl(\tfrac{19}4-2h\bigr).
+        \]
+        The first term is the telescoped sum
+        $h\bigl(f(1-\frac h2)-f(0)\bigr)$, the second is $(M-m)h
+        =(1-\frac14)h$, and the third is $h\bigl(f(2)-f(1+\frac h2)\bigr)$
+        with $f(2)=4-\frac12$. For the total,
+        $(1-\frac h2)^2-(1+\frac h2)^2=-2h$, so the bracket is
+        $-2h+\frac34+4=\frac{19}4-2h$.
+  \item \emph{$n$ even.} The point $1$ is shared by the cells $[1-h,1]$,
+        with $m=\frac14$ and $M=1$, and $[1,1+h]$, with $m=\frac14$ and
+        $M=(1+h)^2-\frac12$. The same bookkeeping gives
+        \begin{align*}
+          U(f,P_n)-L(f,P_n)
+          &=\underbrace{h(1-h)^2}_{[0,\,1-h]}
+           +\underbrace{\tfrac34h}_{[1-h,\,1]}
+           +\underbrace{\bigl((1+h)^2-\tfrac34\bigr)h}_{[1,\,1+h]}
+           +\underbrace{\bigl(4-(1+h)^2\bigr)h}_{[1+h,\,2]}\\
+          &=h\bigl((1-h)^2+4\bigr).
+        \end{align*}
+\end{itemize}
+In both cases the gap is at most $5h$ (because $\frac{19}4-2h\le5$ and
+$(1-h)^2\le1$). The trap does not close in height
+at the jump, but the cells there get thinner, and the gap tends to $0$:
+$f$ is Riemann integrable by \cref{why-measure:prop:criterion}.
+
+Both sums tend to $\frac13+\frac{11}6=\frac{13}6\approx2.1667$, which is
+therefore $\int_0^2f$. Here $\int_0^1x^2\,dx=\frac13$
+(\cref{why-measure:ex:x2-integral}) and, by the fundamental theorem of
+calculus (\cref{why-measure:rem:calculus}(i)),
+$\int_1^2(x^2-\frac12)\,dx=\bigl[\frac{x^3}3-\frac x2\bigr]_1^2
+=\frac73-\frac12=\frac{11}6$. The reason why the sums of $f$ tend to
+the sum of these two integrals has three parts.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Adding the point $1$ to $P_n$ changes each sum by at most
+        $4h$.} If $n$ is even, $1$ is already a point of $P_n$. If $n$ is
+        odd, only the cell around $1$ is split in two; its contribution to
+        a sum is (infimum or supremum) $\times$ (length), a number between
+        $0$ and $4h$ before the split and after the split, because
+        $0\le f\le f(2)<4$ and the lengths add up to $h$.
+  \item \emph{Once $1$ is a partition point, the sums of $f$ are close to
+        sums of two continuous functions.} Let $g_1(x)=x^2$ on $[0,1]$ and
+        $g_2(x)=x^2-\frac12$ on $[1,2]$. On every cell except the two
+        cells that have $1$ as an end point, $f$ equals $g_1$ or $g_2$, so
+        the infimum and the supremum are the same. On each of the two cells
+        at $1$, of length at most $h$, the infimum and the supremum of $f$
+        and those of $g_1$ (or $g_2$) all lie in $[0,2]$, because both
+        functions take values in $[0,2]$ on $[\frac12,\frac32]$; so the
+        two contributions differ by at most $2h$. Hence each sum of $f$
+        differs from the corresponding sum of $g_1$ plus the corresponding
+        sum of $g_2$ by at most $4h$.
+  \item \emph{The sums of a continuous function $g$ tend to
+        $\int g$ as the cells shrink.} Given $\eps>0$, Steps~1--3 of the
+        proof of \cref{why-measure:thm:continuous} give
+        $U(g,P)-L(g,P)<\eps$ for \emph{every} partition $P$ whose cells
+        are shorter than $\delta$ (equal or not). Since
+        $L(g,P)\le\int g\le U(g,P)$, both sums are then within $\eps$ of
+        $\int g$.
+\end{enumerate}
+Together: for $h<\delta$, each of $L(f,P_n)$ and $U(f,P_n)$ is within
+$4h+4h+2\eps$ of $\int_0^1g_1+\int_1^2g_2=\frac{13}6$. For odd $n$:
+\begin{center}
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+$n$ & $5$ & $9$ & $17$ & $33$ & $65$ & $129$\\
+\midrule
+$L(f,P_n)$ & $\figval{darboux-jump}{L5}$ & $\figval{darboux-jump}{L9}$ &
+$\figval{darboux-jump}{L17}$
+  & $\figval{darboux-jump}{L33}$ & $\figval{darboux-jump}{L65}$ &
+  $\figval{darboux-jump}{L129}$\\
+$U(f,P_n)$ & $\figval{darboux-jump}{U5}$ & $\figval{darboux-jump}{U9}$ &
+$\figval{darboux-jump}{U17}$
+  & $\figval{darboux-jump}{U33}$ & $\figval{darboux-jump}{U65}$ &
+  $\figval{darboux-jump}{U129}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The value $f(1)$ plays no role in the limit: changing it only changes the
+cells at the jump, whose total width tends to $0$. The price of the jump
+is speed: the gap is about $10/n$, against $1/n$ for $x^2$ on $[0,1]$.
+\end{example}
+
 
 What made \cref{why-measure:ex:jump} work is that the trouble was confined
 to cells of small total length, on which a \emph{bounded} function cannot
@@ -599,7 +644,11 @@ converge. Finitely many is not the end of the story either: in
 \cref{ch:riemann-lebesgue} we shall see that a bounded function is Riemann
 integrable exactly when its set of discontinuities is ``negligible'', which
 allows infinitely many discontinuities
-(\cref{riemann-lebesgue:thm:criterion}).
+(\cref{riemann-lebesgue:thm:criterion}). \Cref{why-measure:exr:thomae}
+gives a first example by hand: a function that is discontinuous at every
+rational point of $[0,1]$ and still Riemann integrable. By contrast,
+Dirichlet's function (\cref{why-measure:ex:dirichlet} below) is
+discontinuous at \emph{every} point, and is not.
 
 The Riemann integral also commutes with limits when the convergence is
 uniform. This is a sufficient condition, not a necessary one (see the
@@ -636,8 +685,10 @@ two inequalities of \eqref{why-measure:eq:uniform},
 \emph{Limit of the integrals.} For every $k$ and every partition $P$,
 \eqref{why-measure:eq:uniform} gives $\int_a^b f\le U(f,P)\le
 U(f_k,P)+\eta_k(b-a)$; taking the infimum over $P$,
-$\int_a^b f\le\int_a^b f_k+\eta_k(b-a)$. The lower sums give
-$\int_a^b f\ge\int_a^b f_k-\eta_k(b-a)$ in the same way. Hence
+$\int_a^b f\le\int_a^b f_k+\eta_k(b-a)$. For the lower sums,
+\eqref{why-measure:eq:uniform} gives $\int_a^b f\ge L(f,P)\ge
+L(f_k,P)-\eta_k(b-a)$; taking the supremum over $P$,
+$\int_a^b f\ge\int_a^b f_k-\eta_k(b-a)$. Hence
 $\bigl|\int_a^b f-\int_a^b f_k\bigr|\le\eta_k(b-a)\to0$.
 \end{proof}
 
@@ -906,7 +957,10 @@ Let $|f|\le M$. For $a<c<b$, by \cref{why-measure:lem:properties}(ii),
 $f$ is integrable on $[a,c]$ and on $[c,b]$, with
 $\int_a^bf-\int_a^cf=\int_c^bf$, and by (i) and \cref{why-measure:lem:abs},
 $\bigl|\int_c^bf\bigr|\le\int_c^b|f|\le\int_c^bM=M(b-c)$, which tends to
-$0$ as $c\to b^-$. The left end point is handled in the same way.
+$0$ as $c\to b^-$; therefore $\int_a^cf\to\int_a^bf$. At the left end
+point, $\int_a^bf-\int_c^bf=\int_a^cf$ and
+$\bigl|\int_a^cf\bigr|\le\int_a^c|f|\le M(c-a)$, which tends to $0$ as
+$c\to a^+$; therefore $\int_c^bf\to\int_a^bf$.
 \end{proof}
 
 \begin{proposition}[Absolute convergence implies convergence]
@@ -2112,7 +2166,12 @@ $\figval{disk-grid}{out64}/4096=\figval{disk-grid}{Btrunc}\ldots$, so
 $\figval{disk-grid}{lo}\le\Jin(D)\le\Jout(D)\le\figval{disk-grid}{hi}$. The gap
 is roughly halved each
 time $n$ doubles: it is made of the squares that meet the boundary circle,
-about $8n$ of them, of area $1/n^2$ each. This strongly suggests that $D$ is
+of area $1/n^2$ each. There are about $8n$ of them: going once around,
+the circle crosses each of the $2n-1$ vertical grid lines strictly
+between $x=-1$ and $x=1$ twice, and likewise each horizontal one, about
+$8n$ crossings in all, and it enters a new square at each crossing. So
+the gap is about $8n\cdot\frac1{n^2}=\frac8n$, which matches the table
+(for $n=64$, $\frac8{64}=0.125$ against $\figval{disk-grid}{gap64}$). This strongly suggests that $D$ is
 Jordan measurable with $\Jm(D)=\pi$; \cref{why-measure:ex:disk-proof}
 proves it.
 \end{example}

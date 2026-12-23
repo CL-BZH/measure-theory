@@ -228,8 +228,11 @@ Hence $\mout(\bigcup_nE_n)\le\sum_n\mout(E_n)+\eps$ for every $\eps>0$.
 For two sets take $E_1=E$, $E_2=F$ and $E_n=\varnothing$ for $n\ge3$.
 
 (iv) If $(B_k)$ covers $E$, then $(B_k+x)$ covers $E+x$, and translating a
-box does not change its volume; so $\mout(E+x)\le\mout(E)$. Applying this
-to $E+x$ and $-x$ gives the reverse inequality.
+box does not change its volume; so every cost of a cover of $E$ is the
+cost of a cover of $E+x$, and $\mout(E+x)\le\mout(E)$. This inequality
+holds for every set and every vector; applied to the set $E+x$ and the
+vector $-x$, it reads $\mout(E)=\mout\bigl((E+x)+(-x)\bigr)\le\mout(E+x)$.
+Hence $\mout(E+x)=\mout(E)$.
 
 (v) If $B=\prod_iI_i$ is a box, then $\lambda B=\prod_i\lambda I_i$ is a
 box whose sides are $\lambda$ times longer, so
@@ -288,16 +291,21 @@ $\mout(E)\le\mel(E)$.
 but we must show it can never be cheaper than $\mel(E)$. We reduce to a
 \emph{finite} cover, where \cref{why-measure:prop:elementary} applies, by
 compactness: shrink $E$ slightly to a compact set $K$, enlarge the boxes of
-the cover slightly to open boxes, and extract a finite subcover of $K$.
+the cover slightly to open boxes, and extract a finite subcover of $K$
+(\cref{outer-measure:fig:compactness}).
 
 \emph{Step 1: a compact set inside $E$.} Write $E$ as a disjoint union of
 boxes $B_1,\dots,B_n$, and let $\eps>0$. For each $i$ there is a closed box
 $K_i\subset B_i$ with $\vol{K_i}\ge\vol{B_i}-\eps/n$. Indeed, if $B_i$ has
 a side of length $0$, take $K_i=\varnothing$. Otherwise its sides have end
 points $a_j<b_j$, and
-$K_i=\prod_{j=1}^{d}[a_j+\delta,b_j-\delta]$ is a closed box in $B_i$ for
-small $\delta>0$, with volume $\prod_j(b_j-a_j-2\delta)\to\vol{B_i}$ as
-$\delta\to0$. The $K_i$ are disjoint, since the $B_i$ are, so
+$K_i=\prod_{j=1}^{d}[a_j+\delta,b_j-\delta]$ is a closed box in $B_i$ as
+soon as $0<\delta<\frac12\min_j(b_j-a_j)$ (each factor
+$[a_j+\delta,b_j-\delta]$ then lies in the open interval $(a_j,b_j)$,
+which is contained in the $j$-th side of $B_i$ whether or not that side
+contains its end points). Its volume $\prod_j(b_j-a_j-2\delta)$ tends to
+$\prod_j(b_j-a_j)=\vol{B_i}$ as $\delta\to0$, so it is at least
+$\vol{B_i}-\eps/n$ for $\delta$ small enough. The $K_i$ are disjoint, since the $B_i$ are, so
 $K=K_1\cup\dots\cup K_n$ is an elementary set with
 \[
   \mel(K)=\sum_{i=1}^{n}\vol{K_i}\ge\sum_{i=1}^{n}\vol{B_i}-\eps
@@ -321,6 +329,41 @@ subadditivity of elementary measure (\cref{why-measure:prop:elementary}),
 So every cover of $E$ costs at least $\mel(E)-2\eps$. As $\eps$ is
 arbitrary, $\mout(E)\ge\mel(E)$.
 \end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % E and K
+  \filldraw[fill=bookaccent!12,draw=bookaccent,thick,densely dashed]
+    (0,0) rectangle (7,3);
+  \filldraw[fill=bookaccent!35,draw=bookaccent!80!black,thick]
+    (0.25,0.25) rectangle (6.75,2.75);
+  % cover boxes B'_k (solid, red) and their enlargements U_k (dotted)
+  \foreach \a/\b/\c/\d in {-0.45/-0.4/2.9/3.4, 2.5/-0.6/5.1/3.6,
+                           4.7/-0.4/7.45/3.4} {
+    \draw[bookpitfall,thick] (\a,\b) rectangle (\c,\d);
+    \draw[bookexample!80!black,densely dotted,thick]
+      (\a-0.13,\b-0.13) rectangle (\c+0.13,\d+0.13);
+  }
+  \node[bookaccent!60!black] at (3.8,1.5) {$K$};
+  \node[bookaccent!80!black,anchor=east] at (-1.1,1.5) {$E$};
+  \draw[bookaccent!80!black,->] (-1.1,1.5) -- (-0.03,1.5);
+  \node[bookpitfall] at (1.2,-0.95) {$B'_1$};
+  \node[bookpitfall] at (3.8,-1.15) {$B'_2$};
+  \node[bookpitfall] at (6.1,-0.95) {$B'_3$};
+  \node[bookexample!70!black,anchor=west] at (8.1,2.6) {$U_3$};
+  \draw[bookexample!70!black,->] (8.1,2.6) -- (7.62,2.6);
+\end{tikzpicture}
+\caption{The proof of \cref{outer-measure:thm:elementary}, drawn for a
+single box $E$ (light blue, dashed border). Step~1 shrinks $E$ to a closed
+box $K$ (dark blue), which is compact and has almost the same volume.
+Step~2 enlarges each box $B'_k$ of a cover of $E$ (red) to an open box
+$U_k$ (dotted, orange) of almost the same volume. The $U_k$ are open and
+cover the compact set $K$, so finitely many of them cover $K$ (three in the
+picture), and for finitely many boxes elementary measure gives
+$\mel(K)\le\vol{U_1}+\dots+\vol{U_N}$.}
+\label{outer-measure:fig:compactness}
+\end{figure}
 
 \begin{intuition}
 Compactness is what forbids cheating. If $[0,1]$ could be covered by
@@ -370,7 +413,18 @@ Riemann integral, by \cref{why-measure:thm:jordan-riemann}) are still
 valid: the unit disk has outer measure $\pi$
 (\cref{why-measure:ex:disk-proof}). The difference is on sets that are not
 Jordan measurable, where $\mout(E)$ is a single number between $\Jin(E)$
-and $\Jout(E)$; for $\Q\cap[0,1]$ it is $0$, the inner value.
+and $\Jout(E)$. That number can be either end. For $E=\Q\cap[0,1]$, with
+$\Jin(E)=0$ and $\Jout(E)=1$, it is $\mout(E)=0$, the inner value
+(\cref{outer-measure:ex:countable}). For the irrationals
+$F=[0,1]\setminus\Q$, which also have $\Jin(F)=0$ and $\Jout(F)=1$
+(\cref{why-measure:exr:irrationals}), it is the outer value: by
+subadditivity and \cref{outer-measure:thm:elementary},
+\[
+  1=\mout([0,1])\le\mout(E)+\mout(F)=0+\mout(F),
+\]
+and $\mout(F)\le\mout([0,1])=1$ by monotonicity; therefore $\mout(F)=1$.
+Jordan measure cannot tell the rationals from the irrationals; outer
+measure can.
 
 % =====================================================================
 \section{Null sets}
@@ -631,6 +685,66 @@ This holds for every $\eps>0$, so $\mout(E)+\mout(F)\le\mout(E\cup F)$,
 and the reverse inequality is subadditivity.
 \end{proof}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.6cm,y=1.6cm]
+  \def\h{0.5}
+  \foreach \i in {0,...,11} {
+    \foreach \j in {0,...,5} {
+      \pgfmathsetmacro\xc{(\i+0.5)*\h}
+      \pgfmathsetmacro\yc{(\j+0.5)*\h}
+      \pgfmathsetmacro\dE{max(abs(\xc-1.55)-\h/2,0)^2
+                          +max(abs(\yc-1.5)-\h/2,0)^2}
+      \pgfmathsetmacro\dF{max(abs(\xc-4.35)-\h/2,0)^2
+                          +max(abs(\yc-1.5)-\h/2,0)^2}
+      \pgfmathparse{\dE<1.0 ? 1 : (\dF<1.0 ? 2 : 0)}
+      \ifcase\pgfmathresult\relax
+        \draw[black!35] (\i*\h,\j*\h) rectangle ++(\h,\h);
+      \or
+        \filldraw[fill=bookaccent!22,draw=black!35]
+          (\i*\h,\j*\h) rectangle ++(\h,\h);
+      \or
+        \filldraw[fill=bookexample!28,draw=black!35]
+          (\i*\h,\j*\h) rectangle ++(\h,\h);
+      \fi
+    }
+  }
+  \draw[thick] (0,0) rectangle (6,3);
+  \draw[thick,bookaccent!80!black] (1.55,1.5) circle (1.0);
+  \draw[thick,bookexample!80!black] (4.35,1.5) circle (1.0);
+  \node[bookaccent!60!black] at (1.55,1.5) {$E$};
+  \node[bookexample!60!black] at (4.35,1.5) {$F$};
+  \draw[<->,bookpitfall,thick] (2.55,1.5) -- (3.35,1.5);
+  \node[bookpitfall,fill=white,inner sep=1.5pt] at (2.95,1.72) {$r$};
+  \node[anchor=west] at (6.1,2.75) {$B_k$};
+\end{tikzpicture}
+\caption{Step~2 of the proof of \cref{outer-measure:lem:separated}. Two
+sets $E$ and $F$ (the two disks) at distance $r>0$ (red arrow), and one
+box $B_k$ of a cover (thick black rectangle), cut into small boxes of
+diameter less than $r$. A small box cannot reach from $E$ to $F$, so it
+meets $E$ (blue), or $F$ (orange), or neither (white), never both. The
+blue boxes alone cover $E\cap B_k$ and the orange ones alone cover
+$F\cap B_k$: the cost of the cover splits into a cost for $E$ and a cost
+for $F$.}
+\label{outer-measure:fig:separated}
+\end{figure}
+
+\begin{remark}[Disjoint is not enough]
+\label{outer-measure:rem:separated}
+The proof uses $\operatorname{dist}(E,F)>0$, not only
+$E\cap F=\varnothing$. Two disjoint sets can be at distance $0$: for
+$E=\Q\cap[0,1]$ and $F=[0,1]\setminus\Q$, every interval of positive length
+contained in $[0,1]$ meets both $E$ and $F$, however short the interval
+is, so the cover never splits and Step~2 has
+nothing to say. (For this particular pair additivity happens to hold,
+$\mout(E)+\mout(F)=0+1=\mout([0,1])$, by the computation after
+\cref{outer-measure:cor:jordan}.) For some disjoint pairs at distance $0$
+additivity really fails (\cref{measurable-sets:cor:not-additive}).
+Compact sets are the good case: two disjoint non-empty compact sets are
+always at positive distance (\cref{measurable-sets:lem:compact-distance}),
+and this is how \cref{ch:measurable-sets} will use the lemma.
+\end{remark}
+
 \subsection{Almost disjoint boxes}
 
 \begin{definition}[Almost disjoint boxes]
@@ -694,13 +808,28 @@ other.
 In dimension one, let $I=[j2^{-n},(j+1)2^{-n}]$ and
 $I'=[j'2^{-m},(j'+1)2^{-m}]$ with $m\ge n$. The points $k2^{-m}$,
 $k\in\Z$, include all the points $k2^{-n}$ (take $k$ a multiple of
-$2^{m-n}$), so the open interval $\interior{I'}$, which contains no point
-$k2^{-m}$, contains no end point of $I$: it lies either inside $I$ or
-outside it. Hence $I'\subset I$ or $\interior I\cap\interior{I'}=
-\varnothing$. In dimension $d$, let $Q$ and $Q'$ have generations $n\le m$.
+$2^{m-n}$). Write $I=[a,b]$ and $I'=[u,v]$. The open interval
+$\interior{I'}=(u,v)$ lies between two consecutive points $k2^{-m}$, so it
+contains no point $k2^{-m}$, and in particular neither $a$ nor $b$. From
+$a\notin(u,v)$ we get $a\le u$ or $a\ge v$, and from $b\notin(u,v)$ we get
+$b\le u$ or $b\ge v$. Three cases cover all possibilities:
+\begin{itemize}
+  \item if $a\ge v$, then $(u,v)$ lies to the left of $(a,b)$, so
+        $\interior I\cap\interior{I'}=\varnothing$;
+  \item if $b\le u$, then $(u,v)$ lies to the right of $(a,b)$, so again
+        $\interior I\cap\interior{I'}=\varnothing$;
+  \item otherwise $a<v$ and $b>u$, and the two alternatives above leave
+        only $a\le u$ and $b\ge v$; therefore $I'=[u,v]\subset[a,b]=I$.
+\end{itemize}
+Hence $I'\subset I$ or $\interior I\cap\interior{I'}=\varnothing$. In dimension $d$, let $Q$ and $Q'$ have generations $n\le m$.
 If for every coordinate the factor of $Q'$ is contained in that of $Q$,
-then $Q'\subset Q$. Otherwise, for some coordinate the two factors have
-disjoint interiors, and then so do $Q$ and $Q'$.
+then $Q'\subset Q$. Otherwise, by the one-dimensional case, for some
+coordinate $i$ the two factors have disjoint interiors. The interior of a
+box is the product of the interiors of its sides (see the paragraph after
+\cref{outer-measure:def:almost-disjoint}), so a point of
+$\interior Q\cap\interior{Q'}$ would have its $i$-th coordinate in both
+interiors, which is impossible; therefore $Q$ and $Q'$ are almost
+disjoint.
 \end{proof}
 
 \begin{lemma}[Open sets are unions of dyadic cubes]
@@ -717,10 +846,15 @@ admissible dyadic cube. We show that the maximal cubes do the job.
 
 \emph{Every admissible cube is contained in a maximal one.} The dyadic
 cubes that contain a given cube $Q$ of generation $m$ have generations
-$0,1,\dots,m$, and by \cref{outer-measure:lem:nesting} there is at most
-one of each generation (two of the same generation containing $Q$ would
-not be almost disjoint, hence equal). So there are finitely many, and the
-largest admissible one among them is maximal.
+$0,1,\dots,m$ (a cube of generation $n>m$ has side $2^{-n}<2^{-m}$ and
+cannot contain $Q$). There is at most one of each generation: two cubes of
+the same generation that both contain $Q$ share the interior points of
+$Q$, so they are not almost disjoint; by \cref{outer-measure:lem:nesting}
+one contains the other, and having the same side they are equal. So
+finitely many dyadic cubes contain $Q$, at least one of them is admissible
+($Q$ itself), and the admissible one of smallest generation, that is, the
+largest, is maximal: a different admissible cube containing it would also
+contain $Q$ and have a smaller generation.
 
 \emph{The maximal cubes cover $U$.} Let $x\in U$. Since $U$ is open, it
 contains a ball $\{y:|y-x|<r\}$. For each $n$, $x$ lies in some dyadic cube
@@ -817,6 +951,21 @@ $E$ by open boxes $U_k$ with $\sum_k\vol{U_k}\le\mout(E)+\eps$. The set
 $U=\bigcup_kU_k$ is open, contains $E$, and by subadditivity
 $\mout(U)\le\sum_k\vol{U_k}\le\mout(E)+\eps$.
 \end{proof}
+
+\begin{remark}[The infimum need not be attained]
+\label{outer-measure:rem:not-attained}
+Outer regularity gives open sets $U\supset E$ with $\mout(U)$ as close to
+$\mout(E)$ as we like, not an open set with $\mout(U)=\mout(E)$. For
+$E=\Q\cap[0,1]$ there is none: a non-empty open set $U$ contains an open
+interval $(a,b)$ with $a<b$, so $\mout(U)\ge\mout((a,b))=b-a>0$
+(monotonicity and \cref{outer-measure:thm:elementary}), while
+$\mout(E)=0$. The open sets
+$U_\eps=\bigcup_k(r_k-\eps2^{-k-1},r_k+\eps2^{-k-1})$ of the $\eps/2^k$
+trick (\cref{outer-measure:ex:countable}), with $\mout(U_\eps)\le\eps$,
+are the best one can do. The infimum is attained by a countable
+intersection of open sets, which in general is no longer open
+(\cref{outer-measure:exr:gdelta}).
+\end{remark}
 
 \begin{keyidea}[What we know, and what is missing]
 Lebesgue outer measure is defined for every set, agrees with volume on

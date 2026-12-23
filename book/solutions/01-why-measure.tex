@@ -134,7 +134,8 @@ integral. This is why the dominated convergence theorem
 \solution{why-measure:exr:abel}
 \emph{(a)} Fix $c\ge a$ and put $G(x)=\int_c^xg$ for $x\ge c$; by
 hypothesis $|G(x)|\le M$, and $G'=g$ by the fundamental theorem of
-calculus. For $d\ge c$, $(fG)'=f'G+fg$, so integrating over $[c,d]$ and
+calculus (Remark~\ref*{book-why-measure:rem:calculus}(ii), $g$ being
+continuous). For $d\ge c$, $(fG)'=f'G+fg$, so integrating over $[c,d]$ and
 using $G(c)=0$,
 \[
   \int_c^dfg=f(d)G(d)+\int_c^d(-f')G .
@@ -150,9 +151,13 @@ Put $F(x)=\int_a^xfg$. For $a\le c\le d$, $F(d)-F(c)=\int_c^dfg$
 (Lemma~\ref*{book-why-measure:lem:properties}(ii)), so $|F(d)-F(c)|\le Mf(c)$.
 Given
 $\eps>0$, choose $c_0$ with $Mf(c_0)<\eps$; as $f$ is decreasing,
-$|F(d)-F(c)|<\eps$ for all $d\ge c\ge c_0$. By the Cauchy criterion for
-limits of functions, $F(x)$ has a finite limit as $x\to\infty$: the
-improper integral converges. Letting $d\to\infty$ in
+$|F(d)-F(c)|<\eps$ for all $d\ge c\ge c_0$. From here the argument is the
+one in the proof of Proposition~\ref*{book-why-measure:prop:abs-conv}: for
+a sequence $c_n\to\infty$, $(F(c_n))$ is a Cauchy sequence, so it converges
+to some $L\in\R$; and for $c\ge c_0$ and $n$ large,
+$|F(c)-L|\le|F(c)-F(c_n)|+|F(c_n)-L|<\eps+|F(c_n)-L|$, which gives
+$|F(c)-L|\le\eps$ on letting $n\to\infty$. So $F(x)\to L$ as $x\to\infty$:
+the improper integral converges. Letting $d\to\infty$ in
 $\bigl|\int_c^dfg\bigr|\le Mf(c)$ gives
 $\bigl|\int_c^\infty fg\bigr|\le Mf(c)$.
 
@@ -306,14 +311,18 @@ $m_j=1$ exactly when the cell $[x_{j-1},x_j]$ is contained in $E$;
 $M_j\in\{0,1\}$ and $M_j=1$ exactly when the cell meets $E$.
 
 \emph{Lower sums.} Let $A$ be the union of the cells contained in $E$. It
-is an elementary subset of $E$. The closed cells overlap only at their end
-points; replacing each cell $[x_{j-1},x_j]$ in $A$ by $[x_{j-1},x_j)$, and
-keeping the last one closed if it is in $A$, writes $A$ minus finitely many
-points as a disjoint union, so (points having measure $0$)
+is an elementary subset of $E$. The closed cells overlap at their end
+points, so we bound $\mel(A)$ from both sides
+(Proposition~\ref*{book-why-measure:prop:elementary}). By subadditivity,
+$\mel(A)\le\sum_{j:\,m_j=1}\Delta x_j$. Conversely, $A$ contains the open
+intervals $(x_{j-1},x_j)$ with $m_j=1$, which are pairwise disjoint and of
+lengths $\Delta x_j$; so, by monotonicity and finite additivity,
+$\mel(A)\ge\sum_{j:\,m_j=1}\Delta x_j$. Therefore
 \[
   \mel(A)=\sum_{j:\,m_j=1}\Delta x_j=\sum_{j=1}^{n}m_j\,\Delta x_j=L(\ind_E,P).
 \]
-Hence $L(\ind_E,P)\le\Jin(E)$.
+Since $A$ is an elementary subset of $E$, $\mel(A)\le\Jin(E)$; hence
+$L(\ind_E,P)\le\Jin(E)$.
 
 \emph{Upper sums.} Let $B$ be the union of the cells that meet $E$. Every
 point of $E$ lies in some cell, which then meets $E$, so $E\subset B$. By
