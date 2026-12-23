@@ -174,7 +174,9 @@ sets $\{f<a\}$, $a\in\R$, are in $\mathcal A$, and $f$ is measurable by
 the previous step.
 \end{proof}
 
-\begin{figure}[ht]
+\Cref{measurable-functions:fig:criterion} shows one set $\{f>a\}$ for a
+function on an interval of $\R$.\withnextfigure
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1.15cm,y=1.5cm]
   \draw[->] (-0.3,0) -- (10,0) node[right] {$x$};
@@ -295,8 +297,9 @@ f$, $f^2$ and $|f|$, without any computation of level sets.
 \begin{pitfall}[Why the target carries Borel sets]
 One might want to call $f\colon\R\to\R$ measurable when preimages of
 \emph{Lebesgue} measurable sets are Lebesgue measurable. Very few
-functions would qualify: by the pitfall after
-\cref{measurable-sets:thm:not-borel}, even the continuous function
+functions would qualify: by the pitfall \emph{Continuous images
+of measurable sets} (p.~\pageref{measurable-sets:box:continuous-images}),
+even the continuous function
 $\psi^{-1}\colon[0,2]\to[0,1]$ fails, since the preimage of the Lebesgue
 measurable set $M$ is the non-measurable set $\psi(M)$. With Borel sets in
 the target, continuous functions are measurable, and so are compositions
@@ -677,9 +680,7 @@ contain the point). The sets $B_j$ may overlap, and the same simple
 function has many such expressions; the canonical form is the one with
 distinct values on disjoint sets that cover $X$.
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \noindent
 \begin{tikzpicture}[x=1.4cm,y=0.42cm]
   \draw[->] (-0.9,0) -- (3.9,0) node[right] {$x$};
@@ -715,7 +716,7 @@ distinct values on disjoint sets that cover $X$.
   \node[bookpitfall,font=\scriptsize,above] at (2.5,3) {$(2,3]$};
   \node[font=\small] at (1.5,6.6) {the sum $\varphi$};
 \end{tikzpicture}
-\captionof{figure}{Two expressions of one simple function. Left: the two terms
+\caption{Two expressions of one simple function. Left: the two terms
 $2\,\ind_{[0,2]}$ (blue) and $3\,\ind_{[1,3]}$ (orange), whose sets overlap
 on $[1,2]$. Right: their sum $\varphi$ (red), which takes the four distinct
 values $0$, $2$, $5$, $3$ on the four disjoint sets $\R\setminus[0,3]$,
@@ -723,8 +724,7 @@ $[0,1)$, $[1,2]$, $(2,3]$ of its canonical form; the last three sets are
 written above the matching pieces of the graph (full dots: value taken at
 the end point; white dots: value not taken).}
 \label{measurable-functions:fig:canonical}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
 For example, on $X=\R$ the function
 $\varphi=2\,\ind_{[0,2]}+3\,\ind_{[1,3]}$ takes the value $2+3=5$ on
@@ -751,9 +751,9 @@ $0\le\varphi_1\le\varphi_2\le\dots$ with $\varphi_n(x)\to f(x)$ for every
 $x\in X$. The convergence is uniform on every set on which $f$ is bounded.
 \end{theorem}
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\Cref{measurable-functions:fig:simple} shows the first three functions
+$\varphi_n$ that the proof constructs, for one function $f$.\withnextfigure
+\begin{herefigure}
 \begin{tikzpicture}[x=4.6cm,y=3.4cm,
   declare function={f(\x)=0.5+0.35*sin(360*\x)+0.1*\x;}]
   \foreach \n/\shift/\lab in {1/0/\frac12,2/5.2/\frac14,3/10.4/\frac18} {
@@ -771,7 +771,7 @@ $x\in X$. The convergence is uniform on every set on which $f$ is bounded.
   \foreach \y/\l in {0.25/\frac14,0.5/\frac12,0.75/\frac34,1/1}
     \node[left] at (0,\y) {$\l$};
 \end{tikzpicture}
-\captionof{figure}{A function $f$ (red) and, from left to right, the simple
+\caption{A function $f$ (red) and, from left to right, the simple
 functions $\varphi_1$, $\varphi_2$, $\varphi_3$ (blue) of
 \cref{measurable-functions:thm:approximation}. Each $\varphi_n$ rounds $f$
 down to a multiple of $2^{-n}$ (grid lines at multiples of $\frac14$), so
@@ -780,8 +780,7 @@ $2^{-n}$ of it. The sets on which $\varphi_n$ is constant are cut out by
 the \emph{values} of $f$, not by a partition of the $x$-axis given in
 advance. The steps are computed by \texttt{tools/chapter5\_figures.py}.}
 \label{measurable-functions:fig:simple}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
 \begin{proof}
 \emph{Construction.} For $n\ge1$ define
@@ -1001,9 +1000,7 @@ is \emph{uniform on $(0,1)$} if it takes its values in $(0,1)$ and
 $\Prob(U\le t)=t$ for $0\le t\le1$; for instance $U(\omega)=\omega$ on
 $((0,1),\mathcal B((0,1)),m)$.
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=1.15cm,y=3cm]
   \draw[->] (-0.6,0) -- (3.6,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,1.12);
@@ -1035,7 +1032,7 @@ $((0,1),\mathcal B((0,1)),m)$.
     \node[bookpitfall] at (0.9,3.3) {$G$};
   \end{scope}
 \end{tikzpicture}
-\captionof{figure}{\Cref{measurable-functions:prop:inverse-transform} for a
+\caption{\Cref{measurable-functions:prop:inverse-transform} for a
 distribution function $F$ (left) with an atom of mass $0.2$ at $1$ and no
 mass on $(1,2)$, and its generalised inverse $G$ (right). The jump of $F$
 becomes the flat stretch $G=1$ on $(0.3,0.5]$, so
@@ -1046,8 +1043,7 @@ $G(0.75)=\figval{inverse-transform}{G075}$, read off $F$ by going right from $u$
 until $F$ reaches
 it. Data from \texttt{tools/review\_figures.py}.}
 \label{measurable-functions:fig:inverse-transform}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
 \begin{proposition}[Inverse transform sampling]
 \label{measurable-functions:prop:inverse-transform}
@@ -1168,9 +1164,7 @@ As $k$ is arbitrary, $\sup_E|f_n-f|\to0$: the convergence is uniform on
 $E$.
 \end{proof}
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=6cm,y=3.6cm]
   \fill[bookpitfall!12] (0.9,0) rectangle (1,1.05);
   \draw[->] (0,0) -- (1.08,0) node[right] {$x$};
@@ -1185,7 +1179,7 @@ $E$.
   \node[font=\scriptsize,bookpitfall,align=center] at (0.95,1.16) {discarded};
   \node[font=\scriptsize,bookexample] at (0.45,0.92) {$E=[0,0.9]$};
 \end{tikzpicture}
-\captionof{figure}{Egorov's theorem for $f_n(x)=x^n$ on $[0,1)$, $n=1,2,4,8,16,32$
+\caption{Egorov's theorem for $f_n(x)=x^n$ on $[0,1)$, $n=1,2,4,8,16,32$
 (steeper as $n$ grows). On $E=[0,0.9]$ the largest value of $x^n$ is
 $0.9^n$, which tends to $0$ (it is below $0.05$ from $n=\figval{egorov}{N}$ on),
 so the
@@ -1193,8 +1187,7 @@ convergence is uniform on $E$. Near $1$ every $x^n$ is close to $1$, so a
 set of positive measure (shaded) has to be discarded, though it can be
 made as small as we like. Data from \texttt{tools/review\_figures.py}.}
 \label{measurable-functions:fig:egorov}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
 \paragraph{The exceptional set cannot be null.} Egorov's theorem cannot
 give $\mu(X\setminus E)=0$ either. The functions $x^n$ on $[0,1)$ converge
@@ -1257,9 +1250,7 @@ $F_i$, where $\varphi=c_i$; thus $\varphi(y)=\varphi(x)$. So
 $\varphi|_F$ is constant near $x$, hence continuous at $x$
 (\cref{measurable-functions:fig:luzin}).
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=10cm,y=0.75cm]
   \draw[->] (-0.03,0) -- (1.06,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,3.6);
@@ -1286,7 +1277,7 @@ $\varphi|_F$ is constant near $x$, hence continuous at $x$
   \node[bookpitfall,font=\scriptsize] at (0.5,3.75) {removed: the two shaded
     strips};
 \end{tikzpicture}
-\captionof{figure}{Step~1 of the proof of \cref{measurable-functions:thm:luzin} for
+\caption{Step~1 of the proof of \cref{measurable-functions:thm:luzin} for
 the simple function $\varphi=\ind_{[0,0.3)}+3\,\ind_{[0.3,0.7]}
 +2\,\ind_{(0.7,1]}$ on $E=[0,1]$ (grey graph, with jumps at $0.3$ and
 $0.7$). The closed sets $F_1=[0,0.27]$, $F_2=[0.33,0.67]$, $F_3=[0.73,1]$
@@ -1297,8 +1288,7 @@ $\varphi|_F$ is continuous, although $\varphi$ is not continuous on $E$.
 The removed set (red strips) has measure $0.12$, and can be made as small
 as we like.}
 \label{measurable-functions:fig:luzin}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
 \emph{Step 2: reduction to $f\ge0$.} Suppose the theorem holds for
 non-negative functions, and write $f=f^+-f^-$. Apply the theorem to $f^+$
@@ -1418,8 +1408,7 @@ On $(\R,\mathcal B(\R),m)$, let $f_n=0$ for all $n$ and $f=\ind_M$, with
 $M$ the non-Borel subset of the Cantor set of
 \cref{measurable-sets:thm:not-borel}. Show that $f_n\to f$ almost
 everywhere but that $f$ is not Borel measurable. Why does this not
-contradict the discussion of almost everywhere limits in
-\cref{measurable-functions:sec:operations}?
+contradict \cref{measurable-functions:lem:ae}(ii)?
 \end{exercise}
 
 \begin{exercise}[The square of a uniform variable]

@@ -233,7 +233,10 @@ everywhere for integrable functions''. Note that $Mf$ itself is usually
 not integrable (\cref{differentiation:exr:maximal-indicator}).
 \end{intuition}
 
-\begin{figure}[ht]
+\Cref{differentiation:fig:maximal} shows the maximal function of the
+indicator function $\ind_{[0,1]}$ and, for one level $t$, the set
+$\{Mf>t\}$ whose measure the maximal inequality bounds.\withnextfigure
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1.15cm,y=2.6cm]
   \fill[bookexample!15] (-1.5,0) rectangle (2.5,0.2);
@@ -462,9 +465,7 @@ for instance, a set that meets every interval in exactly half its length
 (\cref{differentiation:exr:half}).
 \end{intuition}
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\noindent
+\begin{herefigure}
 \begin{tikzpicture}[x=1.45cm,y=1.6cm]
   % left panel: a Lebesgue point
   \fill[bookaccent!30] plot[domain=1.1:2.1,samples=40]
@@ -502,7 +503,7 @@ for instance, a set that meets every interval in exactly half its length
   \node[font=\small] at (1.45,1.2) {$f$};
   \node[font=\small] at (0,-0.75) {not a Lebesgue point};
 \end{tikzpicture}
-\captionof{figure}{Lebesgue points
+\caption{Lebesgue points
 (\cref{differentiation:def:lebesgue-point}). Left:
 near a point $x$ where $f$ is continuous, the area between the graph of
 $f$ and the level $f(x)$ over $(x-r,x+r)$ (blue) is small compared with
@@ -512,8 +513,7 @@ $x=0$, with the value $c=\frac12$ given to $f(0)$. The area between the
 graph and the level $c$ over $(-r,r)$ (red) is $\frac12\cdot2r$, so the
 average of $|f-c|$ is $\frac12$ for every $r$.}
 \label{differentiation:fig:lebesgue-point}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
 \begin{example}[Averages can converge at a point that is not a Lebesgue
 point]
@@ -662,9 +662,7 @@ The intervals $I_n$ are disjoint and contained in $U$, so
 $\sum_n|I_n|\le m(U)<\infty$; in particular $|I_n|\to0$. Choose $N$ with
 $\sum_{n>N}|I_n|<\frac\eps5$.
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=1.5cm,y=1cm]
   \draw[->] (-0.3,0) -- (8.3,0);
   % 5 I_n
@@ -687,15 +685,14 @@ $\sum_{n>N}|I_n|<\frac\eps5$.
   \draw[dotted] (3.4,0) -- (3.4,-0.9);
   \draw[dotted] (3.7,0) -- (3.7,-0.9);
 \end{tikzpicture}
-\captionof{figure}{Step~4 of the proof of \cref{differentiation:lem:vitali}. The
+\caption{Step~4 of the proof of \cref{differentiation:lem:vitali}. The
 interval $I$ (red, drawn below the axis) contains the point $x$ and meets
 the chosen interval $I_n$ (blue, centre $c_n$) at a point $z$. Since
 $|I|<2|I_n|$, the point $x$ is at distance less than
 $2|I_n|+\frac12|I_n|$ from $c_n$, so $x$ lies in $5I_n$ (dashed), the
 interval with the same centre and five times the length.}
 \label{differentiation:fig:vitali-five}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
 \emph{Step 4: the rest of $E$ lies in the enlarged intervals}
 (\cref{differentiation:fig:vitali-five}). Let
@@ -794,9 +791,7 @@ $\eps>0$. By outer regularity
 with $m(U)<s+\eps$. \Cref{differentiation:fig:two-covers} shows the two
 families of intervals constructed below.
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=1.45cm,y=1cm]
   \draw[->] (-0.2,0) -- (9.2,0);
   % U
@@ -823,7 +818,7 @@ families of intervals constructed below.
   \node[bookpitfall,font=\scriptsize,anchor=west] at (9.3,-0.5)
     {rise $>u\,|J_i|$};
 \end{tikzpicture}
-\captionof{figure}{The two families of intervals in Step~1 of the proof of
+\caption{The two families of intervals in Step~1 of the proof of
 \cref{differentiation:thm:monotone} (here $N=3$ and $M=5$). The disjoint
 intervals $I_k$ (blue, above the axis) lie in $U$, cover $E$ up to outer
 measure $\eps$, and $F$ rises by less than $v|I_k|$ over each. The
@@ -834,8 +829,7 @@ least the sum of the rises over the $J_i$ it contains; so
 $u(s-2\eps)<v(s+\eps)$, which is impossible for small $\eps$ when $u>v$
 and $s>0$.}
 \label{differentiation:fig:two-covers}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
 \emph{(1a) Intervals on which $F$ rises slowly.} Let $x\in E$. Since
 $D_-F(x)<v$, there are arbitrarily small $h>0$ with
@@ -936,8 +930,8 @@ almost everywhere.)
 
 Let $n>\frac1{b-a}$. The function $F$ is bounded and measurable, hence
 integrable on bounded intervals. By translation invariance
-(\cref{integral:lem:translation} and the remark after
-\cref{integral:def:integrable}, applied to $F\ind_{[a+1/n,b+1/n]}$),
+(\cref{integral:lem:translation}, extended to integrable functions on
+p.~\pageref{integral:par:translation-integrable}, applied to $F\ind_{[a+1/n,b+1/n]}$),
 $\int_a^bF(x+\frac1n)\,dx=\int_{a+1/n}^{b+1/n}F$. The intervals
 $[a+\frac1n,b+\frac1n]$ and $[a,b]$ share $[a+\frac1n,b]$, whose
 contribution cancels:
@@ -1063,11 +1057,9 @@ function.
 
 The decomposition is not unique: if $F=G-H$ with $G,H$ increasing, then
 also $F=(G+K)-(H+K)$ for every increasing $K$. The pair $(V,V-F)$ of the
-proof is the one built from $F$ alone.
-
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+proof is the one built from $F$ alone
+(\cref{differentiation:fig:jordan}).\withnextfigure
+\begin{herefigure}
 \begin{tikzpicture}[x=7cm,y=0.78cm]
   \draw[->] (0,0) -- (1.08,0) node[right] {$x$};
   \draw[->] (0,-0.9) -- (0,4.4);
@@ -1079,7 +1071,7 @@ proof is the one built from $F$ alone.
   \node[font=\scriptsize,bookpitfall,anchor=west] at (1.01,4.05) {$V$};
   \node[font=\scriptsize,bookexample,anchor=west] at (1.01,3.05) {$V-F$};
 \end{tikzpicture}
-\captionof{figure}{The Jordan decomposition $F=V-(V-F)$ of
+\caption{The Jordan decomposition $F=V-(V-F)$ of
 \cref{differentiation:thm:jordan} for $F(x)=\sin(2\pi x)+x$ on $[0,1]$:
 $F$ (blue), its variation function $V(x)=V_0^x(F)$ (red) and $V-F$
 (orange). Where $F$ increases, $V$ rises with $F$ and $V-F$ is constant;
@@ -1087,8 +1079,7 @@ where $F$ decreases, $V$ rises as fast as $F$ falls, and $V-F$ increases.
 Here $V(1)\approx\figval{jordan}{V1}$, computed with partition sums in
 \texttt{tools/review\_figures.py}.}
 \label{differentiation:fig:jordan}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
 In \cref{differentiation:fig:jordan}, $F$ is monotone on each of three
 intervals, and on such an interval $[x,y]$ the variation function
@@ -1229,18 +1220,8 @@ themselves and the $N+1$ gaps
 \[
   (a,x_1),\ (x_1+h_1,x_2),\ \dots,\ (x_{N-1}+h_{N-1},x_N),\ (x_N+h_N,c)
 \]
-(\cref{differentiation:fig:zero}). The union of the gaps is
-$(a,c)\setminus\bigcup_k[x_k,x_k+h_k]$, which differs from
-$E\setminus\bigcup_k[x_k,x_k+h_k]$ by a subset of the null set
-$(a,c)\setminus E$. So the total length of the gaps is
-\[
-  m\Bigl((a,c)\setminus\bigcup_k[x_k,x_k+h_k]\Bigr)
-  =\mout\Bigl(E\setminus\bigcup_k[x_k,x_k+h_k]\Bigr)<\delta .
-\]
-
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+(the red intervals of \cref{differentiation:fig:zero}).\withnextfigure
+\begin{herefigure}
 \begin{tikzpicture}[x=1.45cm,y=1cm]
   \draw[thick] (0,0) -- (9,0);
   \draw (0,0.12) -- (0,-0.12) node[below,font=\small] {$a$};
@@ -1258,7 +1239,7 @@ $(a,c)\setminus E$. So the total length of the gaps is
   \node[bookpitfall,font=\scriptsize] at (4.2,-1.25)
     {gaps: total length $<\delta$, so $\sum|\Delta F|<\eps$};
 \end{tikzpicture}
-\captionof{figure}{The proof of \cref{differentiation:lem:zero}, here with
+\caption{The proof of \cref{differentiation:lem:zero}, here with
 $N=3$.
 The interval $[a,c]$ is cut into the chosen intervals $[x_k,x_k+h_k]$
 (blue), on which $F$ is almost flat because $F'=0$ at their left end
@@ -1266,8 +1247,16 @@ points, and the $N+1=4$ gaps between them (red), whose total length is
 less than $\delta$, so that absolute continuity makes the total increment
 of $F$ over the gaps less than $\eps$.}
 \label{differentiation:fig:zero}
-\end{minipage}
-\end{center}
+\end{herefigure}
+
+The union of the gaps is
+$(a,c)\setminus\bigcup_k[x_k,x_k+h_k]$, which differs from
+$E\setminus\bigcup_k[x_k,x_k+h_k]$ by a subset of the null set
+$(a,c)\setminus E$. So the total length of the gaps is
+\[
+  m\Bigl((a,c)\setminus\bigcup_k[x_k,x_k+h_k]\Bigr)
+  =\mout\Bigl(E\setminus\bigcup_k[x_k,x_k+h_k]\Bigr)<\delta .
+\]
 
 \emph{Step 3: adding up.} The gaps are disjoint open intervals of total
 length less than $\delta$, so by absolute continuity the increments of $F$

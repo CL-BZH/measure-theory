@@ -59,9 +59,7 @@ measurable; their limits are measurable; and Riemann integrability forces
 the lower and the upper limit to be equal almost everywhere, so that $f$,
 caught between them, equals a measurable function almost everywhere.
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=7cm,y=4.2cm]
   \foreach \j in {1,2,3,4} {
     \fill[bookpitfall!18] ({(\j-1)/4},{((\j-1)/4)^2}) rectangle
@@ -84,7 +82,7 @@ caught between them, equals a measurable function almost everywhere.
   \node[bookexample,font=\scriptsize,anchor=east] at (0.74,1) {$S$};
   \node[bookaccent,font=\scriptsize,anchor=west] at (1.01,0.5625) {$s$};
 \end{tikzpicture}
-\captionof{figure}{Step~1 of the proof of \cref{riemann-lebesgue:thm:agree}
+\caption{Step~1 of the proof of \cref{riemann-lebesgue:thm:agree}
 for $f(x)=x^2$ on $[0,1]$ (black) and the partition
 $P=\{0,\frac14,\frac12,\frac34,1\}$. On each cell the lower step function
 $s$ (blue) is the infimum of $f$ and the upper step function $S$ (orange)
@@ -94,8 +92,7 @@ $U(f,P)=\frac14\cdot\frac{1+4+9+16}{16}=\frac{30}{64}$; the shaded
 rectangles between $s$ and $S$ have total area $U(f,P)-L(f,P)=\frac14$,
 which tends to $0$ as the partition is refined.}
 \label{riemann-lebesgue:fig:squeeze}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
 \emph{Step 1: step functions from partitions.} A Riemann integrable
 function is bounded; let $|f|\le M$. By Riemann's criterion choose
@@ -209,23 +206,8 @@ The number $\omega_f(x,\delta)$ is the height of the smallest horizontal
 band that contains the graph of $f$ above the window
 $(x-\delta,x+\delta)$. For example, let $f(x)=x$ for $0\le x<\frac12$ and
 $f(x)=x+1$ for $\frac12\le x\le1$, a function with a jump of size $1$ at
-$\frac12$ (\cref{riemann-lebesgue:fig:oscillation}).
-\begin{itemize}
-  \item At $x=\frac12$ and for $0<\delta\le\frac12$: on the window
-        $(\frac12-\delta,\frac12+\delta)$ the supremum of $f$ is
-        $\frac12+\delta+1$ and the infimum is $\frac12-\delta$, so
-        $\omega_f(\frac12,\delta)=1+2\delta$, and
-        $\omega_f(\frac12)=\lim_{\delta\to0}(1+2\delta)=1$: the size of the
-        jump.
-  \item At $x=\frac15$ and for $0<\delta\le\frac15$: the window does not
-        reach the jump, the supremum is $\frac15+\delta$ and the infimum
-        is $\frac15-\delta$, so $\omega_f(\frac15,\delta)=2\delta$ and
-        $\omega_f(\frac15)=0$.
-\end{itemize}
-
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+$\frac12$ (\cref{riemann-lebesgue:fig:oscillation}).\withnextfigure
+\begin{herefigure}
 \begin{tikzpicture}[x=8cm,y=1.9cm]
   \fill[bookexample!22] (0.1,0.1) rectangle (0.3,0.3);
   \fill[bookpitfall!15] (0.4,0.4) rectangle (0.6,1.6);
@@ -249,7 +231,7 @@ $\frac12$ (\cref{riemann-lebesgue:fig:oscillation}).
     {$\omega_f(\frac15,\delta)=2\delta$};
   \node[bookaccent,font=\scriptsize,anchor=south east] at (0.85,1.87) {$f$};
 \end{tikzpicture}
-\captionof{figure}{The oscillation of
+\caption{The oscillation of
 \cref{riemann-lebesgue:def:oscillation} for the function $f$ (blue) with
 a jump of size $1$ at $\frac12$, with $\delta=\frac1{10}$. Above the window
 $(\frac25,\frac35)$ around $\frac12$, the graph fills a band of height
@@ -258,8 +240,20 @@ $1$. Above the window $(\frac1{10},\frac3{10})$ around $\frac15$, the band
 has height $2\delta=0.2$ (orange), which shrinks to $0$ with $\delta$: the
 oscillation at $\frac15$ is $0$, and $f$ is continuous there.}
 \label{riemann-lebesgue:fig:oscillation}
-\end{minipage}
-\end{center}
+\end{herefigure}
+
+\begin{itemize}
+  \item At $x=\frac12$ and for $0<\delta\le\frac12$: on the window
+        $(\frac12-\delta,\frac12+\delta)$ the supremum of $f$ is
+        $\frac12+\delta+1$ and the infimum is $\frac12-\delta$, so
+        $\omega_f(\frac12,\delta)=1+2\delta$, and
+        $\omega_f(\frac12)=\lim_{\delta\to0}(1+2\delta)=1$: the size of the
+        jump.
+  \item At $x=\frac15$ and for $0<\delta\le\frac15$: the window does not
+        reach the jump, the supremum is $\frac15+\delta$ and the infimum
+        is $\frac15-\delta$, so $\omega_f(\frac15,\delta)=2\delta$ and
+        $\omega_f(\frac15)=0$.
+\end{itemize}
 
 \begin{lemma}
 \label{riemann-lebesgue:lem:oscillation}
@@ -377,9 +371,7 @@ $I_x=(x-\frac{\delta_x}2,x+\frac{\delta_x}2)$; its closure lies in
 $(x-\delta_x,x+\delta_x)$. The open intervals $I_x$, $x\in K$, cover $K$;
 by compactness finitely many, $I_{x_1},\dots,I_{x_p}$, cover $K$.
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=11cm,y=1cm]
   \draw[thick] (0,0) -- (1,0);
   \node[below] at (0,-0.1) {$a$};
@@ -402,7 +394,7 @@ by compactness finitely many, $I_{x_1},\dots,I_{x_p}$, cover $K$.
     {points of $D_\eps$ (dots), covered by open intervals of total length
      $<\eps$ (shaded)};
 \end{tikzpicture}
-\captionof{figure}{The partition in the proof of Lebesgue's criterion
+\caption{The partition in the proof of Lebesgue's criterion
 (\cref{riemann-lebesgue:thm:criterion}), sufficiency. The points where the
 oscillation of $f$ is at least $\eps$ (red dots) form a compact null set,
 covered by finitely many short open intervals (shaded). Every other cell
@@ -410,8 +402,7 @@ covered by finitely many short open intervals (shaded). Every other cell
 $\eps$. The cells of the first kind have small total length, those of the
 second kind have small oscillation, so $U(f,P)-L(f,P)$ is small.}
 \label{riemann-lebesgue:fig:criterion}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
 \emph{Step 3: the partition.} Let $P$ be the partition of $[a,b]$ made of
 $a$, $b$ and all end points of the intervals $J_i$ and $I_{x_l}$ that lie
@@ -575,8 +566,8 @@ int\'egral}, \S3.6, makes the same remark).
         integral could only reach by limits are Lebesgue integrable.
   \item $\frac{\sin x}{x}$ on $[0,\infty)$ is case (iii): its improper
         integral converges to $\frac\pi2$, but
-        $\int_{[0,\infty)}|\frac{\sin x}{x}|\,dm=\infty$ (pitfall in
-        \cref{why-measure:sec:unbounded}).
+        $\int_{[0,\infty)}|\frac{\sin x}{x}|\,dm=\infty$ (the pitfall \emph{Conditional convergence},
+        p.~\pageref{why-measure:pitfall:sinc}).
   \item $e^{-x^2}$ on $[0,\infty)$ is Lebesgue integrable, since it is
         at most $1$ on $[0,1]$ and at most $e^{-x}$ on $[1,\infty)$
         (for $x\ge1$, $x^2\ge x$), so that
@@ -678,9 +669,7 @@ Finally $\int|f-g|\le\int|f-\varphi|+\int|\varphi-g|<\frac23\eps+\frac\eps3
 =\eps$.
 \end{proof}
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=5.5cm,y=0.75cm]
   \begin{scope}
     \clip (0,0) rectangle (1.05,5.3);
@@ -713,7 +702,7 @@ Finally $\int|f-g|\le\int|f-\varphi|+\int|\varphi-g|<\frac23\eps+\frac\eps3
     \node[font=\scriptsize,bookpitfall,anchor=west] at (0.8,0.6) {$g_\delta$};
   \end{scope}
 \end{tikzpicture}
-\captionof{figure}{\Cref{riemann-lebesgue:thm:density}. Left: the unbounded
+\caption{\Cref{riemann-lebesgue:thm:density}. Left: the unbounded
 integrable function $f(x)=1/\sqrt x$ on $(0,1]$ and the step function
 $\varphi$ equal to $f(i/16)$ on $\bigl(\frac{i-1}{16},\frac i{16}\bigr]$,
 $i=1,\dots,16$; then $\varphi\le f$ and
@@ -724,8 +713,7 @@ trapezoid $g_\delta$ (dashed) next to $\ind_{[\alpha,\beta]}$; they differ
 on the two shaded triangles, of total area $\delta\le2\delta$. Data from
 \texttt{tools/review\_figures.py}.}
 \label{riemann-lebesgue:fig:density}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
 \begin{intuition}
 Every integrable function, however wild (unbounded on every interval,
@@ -760,13 +748,11 @@ intervals removed in the first $n$ steps. Then:
 \end{enumerate}
 \end{proposition}
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=8cm,y=1cm]
   \input{figures/fat-cantor}
 \end{tikzpicture}
-\captionof{figure}{The first steps of the fat Cantor set of
+\caption{The first steps of the fat Cantor set of
 \cref{riemann-lebesgue:prop:holes}: $K_n$ (blue) and, in red on the row
 of $K_{n+1}$, the $2^n$ open intervals of length $4^{-(n+1)}$ removed
 from it. The step functions $\varphi_n=\ind_{U_n}$, $U_n=[0,1]\setminus
@@ -776,11 +762,11 @@ $\frac12$ but contains no interval, so $\ind_U$ jumps in every
 neighbourhood of every point of $K$. Data from
 \texttt{tools/review\_figures.py}.}
 \label{riemann-lebesgue:fig:fat-cantor}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
 \begin{proof}
-\emph{The construction.} By induction on $n$, $K_n$ is the union of $2^n$
+\emph{The construction} (\cref{riemann-lebesgue:fig:fat-cantor})\emph{.}
+By induction on $n$, $K_n$ is the union of $2^n$
 disjoint closed intervals of the same length $L_n=2^{-n-1}+2^{-2n-1}$. For
 $n=0$, $L_0=\frac12+\frac12=1$. If it holds for $n-1$, then
 $L_{n-1}=2^{-n}+2^{-2n+1}>4^{-n}$, so the open middle interval of length

@@ -70,8 +70,7 @@ because the left side is a Riemann sum of the continuous function $f$ on
 $[0,1]$. So $X_n\Rightarrow U$: a sequence of discrete laws converges to a
 law with a density, and no common probability space is needed.
 
-\medskip\noindent\begin{minipage}{\linewidth}
-{\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=1cm,y=1cm,
     mode/.style={draw,rounded corners=2pt,inner sep=5pt,font=\small,
       align=center}]
@@ -86,23 +85,23 @@ law with a density, and no common probability space is needed.
     {same probability space needed};
   \node[font=\scriptsize,align=center] at (10,-1.0)
     {only the laws matter};
-\end{tikzpicture}\par}
-\captionof{figure}{Modes of convergence of random variables. An arrow is
+\end{tikzpicture}
+\caption{Modes of convergence of random variables. An arrow is
 an implication: almost sure convergence and convergence in $L^p$ each
 imply convergence in probability (\cref{convergence:thm:implications}, on
 a probability space, where $\|\cdot\|_1\le\|\cdot\|_p$), which implies convergence in distribution
 (\cref{limit-theorems:exr:modes}). No arrow can be reversed in general;
 the typewriter of \cref{convergence:ex:bumps} converges in probability
-and in $L^p$ but not almost surely, and the fair sign in the text below
-converges in distribution but not in probability.}
+and in $L^p$ but not almost surely, and for a fair sign $X$ the constant
+sequence $X_n=-X$ converges to $X$ in distribution but not in
+probability.}
 \label{limit-theorems:fig:modes}
-\end{minipage}
-\medskip
+\end{herefigure}
 
 Convergence in distribution is
 implied by convergence in probability (proved in
 \cref{limit-theorems:exr:modes}; not used below), hence by the other
-modes. The converse fails: if $X$ is a fair sign, $\Prob(X=1)=
+modes (\cref{limit-theorems:fig:modes}). The converse fails: if $X$ is a fair sign, $\Prob(X=1)=
 \Prob(X=-1)=\frac12$, and $X_n=-X$ for every $n$, then $X_n$ has the
 same law as $X$, so $X_n\Rightarrow X$; but $|X_n-X|=2|X|=2$, so
 $\Prob(|X_n-X|\ge1)=1$ for every $n$ and $X_n$ does not converge to $X$ in
@@ -130,9 +129,9 @@ $[x,\infty)$. Then
   \ind_{(-\infty,x-\delta]}\le h\le\ind_{(-\infty,x]}\le g
   \le\ind_{(-\infty,x+\delta]} .
 \]
-
-\medskip\noindent\begin{minipage}{\linewidth}
-{\centering
+\Cref{limit-theorems:fig:ramps} shows the three functions $h$,
+$\ind_{(-\infty,x]}$ and $g$.\withnextfigure
+\begin{herefigure}
 \begin{tikzpicture}[x=1.5cm,y=1.6cm]
   \draw[->] (-3.2,0) -- (3.4,0) node[right] {$y$};
   \draw[->] (-3.2,0) -- (-3.2,1.35);
@@ -152,16 +151,15 @@ $[x,\infty)$. Then
   \node[bookpitfall,font=\small] at (0.95,0.62) {$g$};
   \node[bookaccent,font=\small] at (-0.95,0.42) {$h$};
   \node[font=\small] at (-2.2,1.22) {$\ind_{(-\infty,x]}$};
-\end{tikzpicture}\par}
-\captionof{figure}{The proof of \cref{limit-theorems:prop:cdf}. The
+\end{tikzpicture}
+\caption{The proof of \cref{limit-theorems:prop:cdf}. The
 indicator $\ind_{(-\infty,x]}$ (black; it jumps from $1$ to $0$ at $x$)
 lies between the continuous functions $h$ (blue), which goes down
 linearly from $1$ to $0$ on $[x-\delta,x]$, and $g$ (red), which goes down
 linearly on $[x,x+\delta]$. The two coloured graphs are drawn slightly
 above and below the black one where they coincide with it.}
 \label{limit-theorems:fig:ramps}
-\end{minipage}
-\medskip
+\end{herefigure}
 
 \noindent Taking expectations of these inequalities at $X_n$ gives
 $\E h(X_n)\le F_{X_n}(x)\le\E g(X_n)$, and at $X$ gives
@@ -334,7 +332,9 @@ is small uniformly in $n$ when $M$ is large and $\Prob(A)$ small
 convergence to $L^1$.
 \end{proof}
 
-\begin{figure}[ht]
+\Cref{limit-theorems:fig:lln} shows the running averages of five simulated
+sequences of independent exponential variables.\withnextfigure
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
   \begin{scope}
@@ -550,7 +550,11 @@ theorem $T_n\Rightarrow Z$, and since $\Phi$ is continuous,
 functions at every $x$.
 \end{proof}
 
-\begin{figure}[ht]
+\Cref{limit-theorems:fig:cf} shows the convergence of characteristic
+functions on which the proof rests, for uniform variables, and
+\cref{limit-theorems:fig:clt} shows the convergence of distribution
+functions that the theorem states, for binomial variables.\withnextfigure
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=0.85cm,y=2.6cm]
   \draw[->] (-6.3,0) -- (6.5,0) node[right] {$t$};
@@ -585,7 +589,7 @@ laws. Data from \texttt{tools/review\_figures.py}.}
 \label{limit-theorems:fig:cf}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
   \input{figures/clt}

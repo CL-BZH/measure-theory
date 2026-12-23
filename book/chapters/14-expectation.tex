@@ -367,7 +367,8 @@ than applying $\varphi$ and then averaging: the chord lies above the
 graph. With $\varphi(x)=x^2$ it is $(\E X)^2\le\E[X^2]$, that is
 $\operatorname{Var}(X)\ge0$; with $\varphi=-\log$ on $(0,\infty)$ it is
 $\E[\log X]\le\log\E[X]$, the inequality behind the evidence lower bound
-in variational inference (see the ML box below). For a \emph{concave}
+in variational inference (see the box \emph{Machine learning: Sampling,
+reparametrization and the ELBO}, p.~\pageref{expectation:box:elbo}). For a \emph{concave}
 function $\psi$ (one for which $-\psi$ is convex) the inequality is
 reversed, $\E[\psi(X)]\le\psi(\E[X])$: apply the theorem to $-\psi$. A
 way to remember the direction is the case $\varphi(x)=x^2$, where the
@@ -378,7 +379,9 @@ $\varphi(\E X)=0<1=\E\varphi(X)$, while the concave $\psi(x)=-x^2$ gives
 $\psi(\E X)=0>-1=\E\psi(X)$.
 \end{intuition}
 
-\begin{figure}[ht]
+\Cref{expectation:fig:jensen} shows Jensen's inequality, and the
+supporting line used in its proof, for a random variable with two values.\withnextfigure
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=3.2cm,y=1.2cm]
   \draw[->] (-0.35,0) -- (2.2,0) node[right] {$x$};
@@ -537,8 +540,7 @@ where $g$ is steep, the probability carried by a short interval around $x$
 is spread over a longer interval around $y$, and the density is divided by
 the stretching factor $|g'(x)|$ (\cref{expectation:fig:transformation}).
 
-\medskip\noindent\begin{minipage}{\linewidth}
-{\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=5.2cm,y=5.2cm]
   % strips for [0.2,0.3] -> [0.04,0.09] and [0.8,0.9] -> [0.64,0.81]
   \fill[bookaccent!30] (0.2,0) -- (0.2,0.04) -- (0,0.04) -- (0,0.09)
@@ -564,8 +566,8 @@ the stretching factor $|g'(x)|$ (\cref{expectation:fig:transformation}).
   \draw[decorate,decoration={brace,amplitude=2pt}] (-0.14,0.04) --
     (-0.14,0.09) node[midway,left=4pt,font=\scriptsize,align=right]
     {length $0.05$\\probability $0.1$};
-\end{tikzpicture}\par}
-\captionof{figure}{How a density transforms, for $U$ uniform on $(0,1)$
+\end{tikzpicture}
+\caption{How a density transforms, for $U$ uniform on $(0,1)$
 (density $p=1$) and $Y=g(U)=U^2$. The two intervals $[0.2,0.3]$ and
 $[0.8,0.9]$ of the $x$-axis have the same length $0.1$, hence the same
 probability $0.1$ for $U$. The map $g$ sends the first (blue) onto
@@ -576,8 +578,7 @@ $\frac{0.1}{0.05}=2$ on the first and about $\frac{0.1}{0.17}\approx0.59$
 on the second, in agreement with $q(y)=\frac1{2\sqrt y}$
 (\cref{expectation:ex:lognormal}).}
 \label{expectation:fig:transformation}
-\end{minipage}
-\medskip
+\end{herefigure}
 
 \begin{pitfall}[The map must be one-to-one]
 The formula is for a bijection $g$. If $g$ is not injective, several
@@ -766,6 +767,7 @@ If $\Prob_Y=q\,m$, then $\int p(z-y)\,d\Prob_Y(y)=\int p(z-y)q(y)\,dy$ by
 \end{proof}
 
 \begin{pitfall}[What fails without independence]
+\pagelabel{expectation:box:without-independence}
 \emph{The product need not be integrable.} Let $X\ge0$ be integrable with
 $\E[X^2]=\infty$ (for instance with density $2x^{-3}$ on $(1,\infty)$:
 $\E X=\int_1^\infty2x^{-2}\,dx=2$ and
@@ -850,8 +852,9 @@ variances of independent variables add) has the value
 $\frac1{\sqrt{2\pi/3}}\approx0.691$ at $2$.
 \end{example}
 
-Uncorrelated variables need not be independent, as the pitfall above
-shows: the product rule for the two functions $x$ and $y$ is not enough.
+Uncorrelated variables need not be independent, as the pitfall \emph{What
+fails without independence}
+(p.~\pageref{expectation:box:without-independence}) shows: the product rule for the two functions $x$ and $y$ is not enough.
 For independence, the product rule must hold for all bounded functions:
 $X,Y$ are independent if and only if
 \[
@@ -1234,6 +1237,7 @@ about laws is the central limit theorem (\cref{ch:limit-theorems}).
 \end{keyidea}
 
 \begin{mlthread}[Sampling, reparametrization and the ELBO]
+\pagelabel{expectation:box:elbo}
 The transfer formula is why Monte Carlo works: $\E[g(X)]$ is an integral
 against $\Prob_X$, estimated by averaging $g$ over samples of $X$. Writing
 $X=\mu+\sigma Z$ with $Z$ standard normal (the \emph{reparametrization

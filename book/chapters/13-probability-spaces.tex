@@ -163,7 +163,8 @@ observing $X_1,\dots,X_n$: its events are those for which the values
 $X_1(\omega),\dots,X_n(\omega)$ are enough to decide whether $\omega$ is in
 the event.
 
-\begin{intuition}[Two generated $\sigma$-algebras, written out]
+\begin{example*}[Two generated $\sigma$-algebras, written out]
+\pagelabel{probability-spaces:box:generated}
 \emph{An indicator.} Let $A\in\mathcal F$ and $X=\ind_A$. For a Borel set
 $B$, the event $\{X\in B\}$ depends only on which of $0$ and $1$ are in
 $B$: it is $\varnothing$ (neither), $A$ (only $1$), $A^c$ (only $0$) or
@@ -178,7 +179,7 @@ says nothing about the second. But $\sigma(X_1,X_2)$ contains
 $\{X_1=1\}\cap\{X_2=1\}=\{HH\}$ and likewise the three other one-point
 sets, so $\sigma(X_1,X_2)$ is the set of all $16$ subsets of $\Omega$:
 the two coins together determine the outcome.
-\end{intuition}
+\end{example*}
 
 \begin{lemma}[Random vectors]
 \label{probability-spaces:lem:vector}
@@ -275,6 +276,7 @@ finite sub-family: for three events $A,B,C$, the four equations
 
 \begin{pitfall}[Pairwise independent is not independent; disjoint is not
 independent]
+\pagelabel{probability-spaces:box:pairwise}
 \emph{Pairwise is not enough.} Toss two fair coins, so that each of the
 four outcomes $HH,HT,TH,TT$ has probability $\frac14$, and let
 $A=\{HH,HT\}$ (first coin heads), $B=\{HH,TH\}$ (second coin heads),
@@ -375,7 +377,8 @@ $\sigma(\mathcal P_1),\dots,\sigma(\mathcal P_n)$ are independent.
 \end{proof}
 
 The $\pi$-system hypothesis cannot be dropped. In the two-coin space of the
-pitfall above, the collection $\{A,B\}$ (which is not a $\pi$-system:
+pitfall \emph{Pairwise independent is not independent}
+(p.~\pageref{probability-spaces:box:pairwise}), the collection $\{A,B\}$ (which is not a $\pi$-system:
 $A\cap B=\{HH\}$ is missing) and the collection $\{C\}$ are independent,
 because $A,C$ are and $B,C$ are. But $\sigma(\{A,B\})$ contains
 $A\cap B=\{HH\}$, and $\Prob(\{HH\}\cap C)=\frac14\ne\frac14\cdot\frac12$:
@@ -559,12 +562,12 @@ more work (\cref{probability-spaces:sec:construction}).
 Independence is a property of the measure, not of the variables alone:
 the same two coordinate functions on $\R^2$ are independent under a
 product measure and dependent under, say, a Gaussian measure with
-correlated coordinates. It says that learning which events of one
+correlated coordinates (\cref{probability-spaces:fig:product-law}). It says that learning which events of one
 $\sigma$-algebra occurred does not change the probabilities of events of
 the other (\cref{ch:conditional-expectation} makes this precise).
 \end{intuition}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.72]
   \foreach \s/\t in {0/{$\rho=0$: independent},7/{$\rho=0.8$: dependent}} {
@@ -580,8 +583,9 @@ the other (\cref{ch:conditional-expectation} makes this precise).
   }
   \input{figures/product-law}
 \end{tikzpicture}
-\caption{The intuition above, with two coordinate functions $X(x,y)=x$
-and $Y(x,y)=y$ on $\R^2$ and 300 sample points of each law. Left: the
+\caption{Independence is a property of the measure: the two coordinate functions $X(x,y)=x$
+and $Y(x,y)=y$ on $\R^2$ under two laws, with 300 sample points of each
+law. Left: the
 product $\mathcal N(0,1)\otimes\mathcal N(0,1)$; the quadrant
 $\{X>0.5,Y>0.5\}$ (shaded, drawn up to $3$) has probability
 $\Prob(Z>0.5)^2\approx\figval{product-law}{indep}$ ($Z$ standard normal), the
@@ -686,8 +690,7 @@ Both events have probability $1$, hence so has their intersection:
 \[
   \limsup_{n\to\infty}\frac{X_n}{\log n}=1\qquad\text{almost surely}.
 \]
-\medskip\noindent\begin{minipage}{\linewidth}
-{\centering
+\begin{herefigure}
 \begin{tikzpicture}
   \begin{scope}
     \clip (0.6,-0.05) rectangle (8.5,4.3);
@@ -704,8 +707,8 @@ Both events have probability $1$, hence so has their intersection:
       {$\y$};
   }
   \draw[dashed,black!70] (0.6,1.4) -- (8.5,1.4);
-\end{tikzpicture}\par}
-\captionof{figure}{A simulation of independent exponential variables $X_2,\dots,
+\end{tikzpicture}
+\caption{A simulation of independent exponential variables $X_2,\dots,
 X_{3000}$ (seed $2026$; \texttt{tools/chapter13\_figures.py}). Dots:
 $X_n/\log n$, on a logarithmic $n$-axis (values above $3$ cut off). Red
 line: $\max_{k\le n}X_k/\log n$. The dashed level $1$ is the almost sure
@@ -713,8 +716,7 @@ $\limsup$ of $X_n/\log n$ (\cref{probability-spaces:ex:exponential}):
 dots above $1+\eps$ become rarer and rarer, dots above $1-\eps$ keep
 appearing.}
 \label{probability-spaces:fig:exponential}
-\end{minipage}
-\medskip
+\end{herefigure}
 
 
 \noindent Note what this does \emph{not} say: $X_n/\log n$ does not converge. Since
@@ -852,10 +854,8 @@ tools.
 All of the above is empty unless independent sequences exist. We build
 them on $([0,1),\mathcal B,m)$, the mathematical model of a random number
 generator. The starting point is the binary expansion of
-$\omega\in[0,1)$ (\cref{probability-spaces:fig:dyadic}).
-
-\medskip\noindent\begin{minipage}{\linewidth}
-{\centering
+$\omega\in[0,1)$ (\cref{probability-spaces:fig:dyadic}).\withnextfigure
+\begin{herefigure}
 \begin{tikzpicture}[x=10cm,y=1cm]
   \foreach \k/\y in {1/2.4,2/1.2,3/0} {
     \pgfmathtruncatemacro{\m}{2^\k}
@@ -876,8 +876,8 @@ $\omega\in[0,1)$ (\cref{probability-spaces:fig:dyadic}).
   \draw[bookpitfall,thick] (0.8125,-0.12) -- (0.8125,3.05);
   \node[bookpitfall,font=\small,above] at (0.8125,3.02)
     {$\omega=\frac{13}{16}$};
-\end{tikzpicture}\par}
-\captionof{figure}{The first three binary digits as functions on $[0,1)$. In row
+\end{tikzpicture}
+\caption{The first three binary digits as functions on $[0,1)$. In row
 $d_k$ the interval $[0,1)$ is cut into $2^k$ intervals of length $2^{-k}$,
 and $d_k=1$ on the shaded ones, $d_k=0$ on the white ones. Each row is
 shaded on total length $\frac12$, and fixing $d_1,d_2,d_3$ selects one of
@@ -885,8 +885,7 @@ the $8$ intervals of length $\frac18$ of the bottom row. The red vertical
 line is $\omega=\frac{13}{16}$: it crosses a shaded interval in rows $d_1$
 and $d_2$ and a white one in row $d_3$, so $d_1=1$, $d_2=1$, $d_3=0$.}
 \label{probability-spaces:fig:dyadic}
-\end{minipage}
-\medskip
+\end{herefigure}
 
 
 \noindent For example, for $\omega=\frac{13}{16}=\frac12+\frac14+

@@ -83,6 +83,7 @@ take the stars and the label of the book result they restate:
 | `theorem`, `proposition`, `lemma`, `corollary` | results that are proved | blue left bar |
 | `definition` | definitions | green left bar |
 | `example` | worked examples with numbers | orange left bar |
+| `example*` | unnumbered worked example with a title, for examples added without renumbering; cited by title and page | orange left bar |
 | `remark` | side comments | unboxed |
 | `intuition` | what a definition or result says, in words | blue box "In words" |
 | `keyidea` | the one thing to remember from a section | purple box |
@@ -91,6 +92,7 @@ take the stars and the label of the book result they restate:
 | `sources` | matching sections of the three textbooks | brown box |
 | `chapterintro`, `chaptersummary`, `chapterplan` | chapter frame | shaded / grey |
 | `exercise` (+ `\hint`) | exercises of the book, numbered per chapter | plain |
+| `figure` with `[H]`, `herefigure` | a figure set exactly where it is written; `herefigure` (same `\caption` and `\label`) also works inside a box or a proof | |
 
 ## Notation
 
@@ -133,6 +135,29 @@ A\rvert$ for outer measure). The guides point out such differences.
   solutions restate the values they use.
 - Each figure and caption stands on its own: what is needed is redrawn,
   and the caption says which earlier figure or example it relates to.
+- Every figure and table is cited in the text (`\cref`), and sits on the
+  page of the text that cites it. Figures are not floated: use
+  `\begin{figure}[H]` (package `float`) between paragraphs, and
+  `herefigure` inside a box, a proof or a list. Write `\withnextfigure`
+  right after the last word of the paragraph that cites the figure (no
+  blank line before the figure): that paragraph and the figure then stay
+  on one page. Keep that paragraph short (start a new paragraph for the
+  citing sentence if needed), so that little space is lost at the bottom
+  of the previous page. Where a figure has to stay with text that is not
+  the paragraph just before it, put `\Needspace{<n>\baselineskip}`
+  (package `needspace`; the hard `\Needspace`, not `\needspace`) before
+  that text, outside any box. No chapter-local layout macros or raw TeX
+  (`\vskip`, `\penalty`, minipages around text) for this purpose. After
+  a change that moves text, check the pages again: figure and citing text
+  on the same page, no page more than about a third empty.
+- An unnumbered box, example or titled paragraph that later text cites
+  gets a title and `\pagelabel{slug:box:name}` (or `slug:par:name` for a
+  paragraph); it is cited as "the pitfall *title*
+  (p.~`\pageref{...}`)", never by its position ("the box after Theorem
+  ..."). The solutions, the Essentials and the guides use
+  `\pageref*{book-...}`.
+- New counterexamples, contrasts and warnings go in unnumbered boxes
+  (`pitfall`, `example*`), so that existing results keep their numbers.
 - Data of figures that are read quantitatively are computed by a script in
   `tools/`, not sketched by hand. So are the numbers that a caption, a
   table or the text quotes from such a computation: the script writes them

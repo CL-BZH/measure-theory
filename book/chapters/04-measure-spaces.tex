@@ -233,30 +233,6 @@ The rules proved for Lebesgue measure in \cref{measurable-sets:cor:rules}
 used only countable additivity, so they hold in every measure space. We
 state them once more, with proofs written for a general $\mu$.
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=1.05]
-  \foreach \r/\c in {2.0/12,1.55/24,1.1/38,0.65/55} {\fill[bookaccent!\c] (0,0)
-  circle (\r);}
-  \foreach \r in {2.0,1.55,1.1,0.65} {\draw[bookaccent] (0,0) circle (\r);}
-  \node[font=\small] at (0,0) {$D_1=E_1$};
-  \node[font=\small] at (0,0.88) {$D_2$};
-  \node[font=\small] at (0,1.33) {$D_3$};
-  \node[font=\small] at (0,1.78) {$D_4$};
-  \draw[bookaccent,dashed] (0,0) circle (2.35);
-  \node[bookaccent,font=\small,anchor=west] at (1.75,1.75) {$E=\bigcup_nE_n$};
-  \draw[->,bookaccent] (2.3,-1.6) -- (1.29,-0.88);
-  \node[font=\small,anchor=north west] at (2.2,-1.55) {$E_3$: inside this
-  circle};
-\end{tikzpicture}
-\caption{Continuity from below (\cref{measure-spaces:prop:rules}~(iii)): the
-increasing sets $E_1\subset E_2\subset\cdots$ (discs) are cut into the
-disjoint rings $D_1=E_1$ and $D_n=E_n\setminus E_{n-1}$. Then
-$E_N=D_1\cup\dots\cup D_N$ and $E=\bigcup_nD_n$, and countable additivity
-turns $\mu(E)=\sum_n\mu(D_n)$ into $\mu(E)=\lim_N\mu(E_N)$.}
-\label{measure-spaces:fig:below}
-\end{figure}
-
 \begin{proposition}[Rules in a measure space]
 \label{measure-spaces:prop:rules}
 Let $(X,\mathcal A,\mu)$ be a measure space and $E,F,E_1,E_2,\dots\in
@@ -290,7 +266,30 @@ $\mu(\bigcup_nE_n)=\sum_n\mu(D_n)\le\sum_n\mu(E_n)$, the inequality by
 are in $\mathcal A$, pairwise disjoint, $E_N=D_1\cup\dots\cup D_N$ and
 $E=\bigcup_nD_n$, so by countable additivity
 $\mu(E)=\sum_n\mu(D_n)=\lim_N\sum_{n\le N}\mu(D_n)=\lim_N\mu(E_N)$
-(\cref{measure-spaces:fig:below}).
+(\cref{measure-spaces:fig:below}).\withnextfigure
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \foreach \r/\c in {2.0/12,1.55/24,1.1/38,0.65/55} {\fill[bookaccent!\c] (0,0)
+  circle (\r);}
+  \foreach \r in {2.0,1.55,1.1,0.65} {\draw[bookaccent] (0,0) circle (\r);}
+  \node[font=\small] at (0,0) {$D_1=E_1$};
+  \node[font=\small] at (0,0.88) {$D_2$};
+  \node[font=\small] at (0,1.33) {$D_3$};
+  \node[font=\small] at (0,1.78) {$D_4$};
+  \draw[bookaccent,dashed] (0,0) circle (2.35);
+  \node[bookaccent,font=\small,anchor=west] at (1.75,1.75) {$E=\bigcup_nE_n$};
+  \draw[->,bookaccent] (2.3,-1.6) -- (1.29,-0.88);
+  \node[font=\small,anchor=north west] at (2.2,-1.55) {$E_3$: inside this
+  circle};
+\end{tikzpicture}
+\caption{Continuity from below (\cref{measure-spaces:prop:rules}~(iii)): the
+increasing sets $E_1\subset E_2\subset\cdots$ (discs) are cut into the
+disjoint rings $D_1=E_1$ and $D_n=E_n\setminus E_{n-1}$. Then
+$E_N=D_1\cup\dots\cup D_N$ and $E=\bigcup_nD_n$, and countable additivity
+turns $\mu(E)=\sum_n\mu(D_n)$ into $\mu(E)=\lim_N\mu(E_N)$.}
+\label{measure-spaces:fig:below}
+\end{figure}
 
 (iv) The sets $E_1\setminus E_n$ increase to $E_1\setminus E$. By (iii)
 and (i), all the measures involved being at most $\mu(E_1)<\infty$,
@@ -407,9 +406,9 @@ Lebesgue outer measure is an outer measure
 are the Lebesgue measurable sets. Since $\mu^*$ is subadditive, the
 inequality $\le$ in \eqref{measure-spaces:eq:caratheodory} always holds,
 and only $\ge$ needs checking; and it needs checking only when
-$\mu^*(A)<\infty$.
+$\mu^*(A)<\infty$ (\cref{measure-spaces:fig:caratheodory}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.1]
   \begin{scope}
@@ -652,6 +651,7 @@ differences (subtract), and under increasing unions (continuity from
 below), but not obviously under intersections.
 
 \begin{pitfall}[A $\lambda$-system need not be a $\sigma$-algebra]
+\pagelabel{measure-spaces:box:lambda-not-sigma}
 On $X=\{1,2,3,4\}$ let $\mathcal D$ be the collection of subsets with an
 even number of elements: $\varnothing$, the six pairs, and $X$. It is a
 $\lambda$-system: $X\in\mathcal D$; if $A\subset B$ have $|A|$ and $|B|$
@@ -762,7 +762,8 @@ gives $\mu(A)=\lim_n\mu(A\cap X_n)=\lim_n\nu(A\cap X_n)=\nu(A)$.
 \begin{pitfall}[The two hypotheses of the uniqueness theorem]
 \emph{The $\pi$-system.} Without closure under intersections the
 conclusion fails already on a set with four points
-(the pitfall before \cref{measure-spaces:thm:pi-lambda}, and
+(the pitfall \emph{A $\lambda$-system need not be a $\sigma$-algebra},
+p.~\pageref{measure-spaces:box:lambda-not-sigma}, and
 \cref{measure-spaces:exr:not-unique}).
 
 \emph{The sets $X_n$ of finite measure.} On $\mathcal B(\R)$ let $\mu$ be
@@ -1044,7 +1045,7 @@ half-lines $(-\infty,x]$, which generates $\mathcal B(\R)$, so $\mu=\nu$ by
 \cref{measure-spaces:thm:uniqueness} (with $X_n=(-\infty,n]$).
 \end{proof}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=3.4cm,y=3.4cm]
   \draw[->] (-0.6,0) -- (1.6,0) node[right] {$x$};

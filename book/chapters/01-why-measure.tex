@@ -651,8 +651,8 @@ Dirichlet's function (\cref{why-measure:ex:dirichlet} below) is
 discontinuous at \emph{every} point, and is not.
 
 The Riemann integral also commutes with limits when the convergence is
-uniform. This is a sufficient condition, not a necessary one (see the
-remark after the proposition).
+uniform. This is a sufficient condition, not a necessary one
+(\cref{why-measure:rem:arzela}).
 
 \begin{proposition}[Uniform limits]
 \label{why-measure:prop:uniform}
@@ -693,6 +693,7 @@ $\bigl|\int_a^b f-\int_a^b f_k\bigr|\le\eta_k(b-a)\to0$.
 \end{proof}
 
 \begin{remark}[Bounded convergence for Riemann integrals]
+\label{why-measure:rem:arzela}
 Uniform convergence can be replaced by a uniform bound. Arzel\`a's theorem
 (1885) states: if $f_k\colon[a,b]\to\R$ are Riemann integrable with
 $|f_k|\le M$ for all $k$, $f_k\to f$ pointwise, and $f$ is Riemann
@@ -999,7 +1000,8 @@ increments $\int_c^{c'}|f|$ are $\ge0$), so $G(c)\le\int_a^b|f|$. Letting
 $c\to b^-$ gives $\bigl|\int_a^bf\bigr|\le\int_a^b|f|$.
 \end{proof}
 
-The converse fails: the pitfall below gives an improper integral that
+The converse fails: the pitfall \emph{Conditional convergence}
+(p.~\pageref{why-measure:pitfall:sinc}) gives an improper integral that
 converges but not absolutely. So, for $f$ Riemann integrable on every
 $[a,c]$,
 \[
@@ -1043,35 +1045,9 @@ formula $\int_{[1,\infty)}f=\lim_{c\to\infty}\int_{[1,c]}f$ then becomes a
 $\int|f|<\infty$ (\cref{ch:riemann-lebesgue}).
 \end{intuition}
 
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[x=1.6cm,y=4.2cm]
-  \input{figures/sinc-humps}
-  \draw[->] (0,0) -- (7.4,0) node[right] {$x$};
-  \draw[->] (0,-0.25) -- (0,1.12);
-  \foreach \t in {1,...,7} \draw (\t,0) -- (\t,-0.02);
-  \foreach \t/\l in {1/\pi,2/2\pi,3/3\pi,4/4\pi,5/5\pi,6/6\pi,7/7\pi}
-    \node[below,font=\scriptsize] at (\t,-0.02) {$\l$};
-  \draw (0,1) -- (-0.1,1) node[left,font=\scriptsize] {$1$};
-  \foreach \k in {1,2,3}
-    \node[font=\scriptsize] at (2*\k+0.5,0.15) {$H_{\k}$};
-  \draw[decorate,decoration={brace,amplitude=4pt,mirror}]
-    (0,-0.27) -- (2,-0.27) node[midway,below=4pt,font=\scriptsize]
-    {$[0,2\pi]$};
-\end{tikzpicture}
-\caption{An exhaustion along which the integrals of
-$f(x)=\frac{\sin x}{x}$ do not tend to $\frac\pi2$. The shaded set is
-$E_1$: all of $[0,2\pi]$, and the positive humps $H_1,H_2,H_3$ further
-out; the negative humps between them (white) are included only at later
-stages. The picture is schematic: with the bounds $h_k$ of the proof,
-the construction takes $N_1=\figval{sinc-humps}{N1}$, that is, the humps
-$H_1,\dots,H_{\figval{sinc-humps}{last}}$.}
-\label{why-measure:fig:humps}
-\end{figure}
-
 \begin{pitfall}[Conditional convergence: the Lebesgue integral is not an
 extension of every improper integral]
-\label{why-measure:pitfall:sinc}
+\pagelabel{why-measure:pitfall:sinc}
 Let $f(x)=\frac{\sin x}{x}$ for $x>0$ and $f(0)=1$, which makes $f$
 continuous on $[0,\infty)$.
 \begin{itemize}
@@ -1137,6 +1113,32 @@ enough positive humps further out to add at least $n$ to the integral
 (\cref{why-measure:fig:humps}). Every point of $[0,\infty)$ is eventually
 included, but the integrals tend to $+\infty$. This is the proof of
 Riemann's rearrangement theorem for series, with humps instead of terms.
+
+\begin{herefigure}
+\centering
+\begin{tikzpicture}[x=1.6cm,y=4.2cm]
+  \input{figures/sinc-humps}
+  \draw[->] (0,0) -- (7.4,0) node[right] {$x$};
+  \draw[->] (0,-0.25) -- (0,1.12);
+  \foreach \t in {1,...,7} \draw (\t,0) -- (\t,-0.02);
+  \foreach \t/\l in {1/\pi,2/2\pi,3/3\pi,4/4\pi,5/5\pi,6/6\pi,7/7\pi}
+    \node[below,font=\scriptsize] at (\t,-0.02) {$\l$};
+  \draw (0,1) -- (-0.1,1) node[left,font=\scriptsize] {$1$};
+  \foreach \k in {1,2,3}
+    \node[font=\scriptsize] at (2*\k+0.5,0.15) {$H_{\k}$};
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror}]
+    (0,-0.27) -- (2,-0.27) node[midway,below=4pt,font=\scriptsize]
+    {$[0,2\pi]$};
+\end{tikzpicture}
+\caption{An exhaustion along which the integrals of
+$f(x)=\frac{\sin x}{x}$ do not tend to $\frac\pi2$. The shaded set is
+$E_1$: all of $[0,2\pi]$, and the positive humps $H_1,H_2,H_3$ further
+out; the negative humps between them (white) are included only at later
+stages. The picture is schematic: with the bounds $h_k$ of the proof,
+the construction takes $N_1=\figval{sinc-humps}{N1}$, that is, the humps
+$H_1,\dots,H_{\figval{sinc-humps}{last}}$.}
+\label{why-measure:fig:humps}
+\end{herefigure}
 
 \emph{The proof.} For $k\ge0$ let $H_k=[2k\pi,(2k+1)\pi]$, the $k$-th
 positive hump.
@@ -1204,21 +1206,8 @@ $\int_0^1f\le\sum_k2^{-k}\cdot2=2$. But $f$ is unbounded on every interval
 $(c,d)\subset[0,1]$ with $c<d$: such an interval contains some $r_k$, and
 for $x\in(r_k,d)$, $f(x)\ge2^{-k}(x-r_k)^{-1/2}$, which tends to $+\infty$
 as $x$ decreases to $r_k$. So $f$ has no Riemann integral on any interval of
-positive length, proper or improper (\cref{why-measure:fig:singular}).
-The Lebesgue integral handles $f$ directly. The $g_k$ are non-negative
-and measurable, so monotone convergence for series
-(\cref{integral:cor:mct}(iii)) gives
-$\int_{[0,1]}f\,dm=\sum_k2^{-k}\int_{[0,1]}g_k\,dm$; and
-$\int_{[0,1]}g_k\,dm=\int_{r_k}^1(x-r_k)^{-1/2}dx=2\sqrt{1-r_k}$, by
-\cref{riemann-lebesgue:thm:improper}(i) at the left end point $r_k$. So
-\[
-  \int_{[0,1]}f\,dm=\sum_k2^{-k}\,2\sqrt{1-r_k}\le2 ,
-\]
-as expected; in particular $f$ is finite almost everywhere.
-\end{example}
-
-\begin{figure}[htbp]
-\centering
+positive length, proper or improper (\cref{why-measure:fig:singular}).\withnextfigure
+\begin{herefigure}
 \begin{tikzpicture}[x=11cm,y=0.75cm]
   \begin{scope}
     \clip (-0.02,0) rectangle (1.02,4.2);
@@ -1240,7 +1229,19 @@ are cut at height $4$. Each term adds a singularity just to the right of
 its rational; in the limit the singularities are dense in $[0,1]$, so
 $f$ is unbounded on every interval.}
 \label{why-measure:fig:singular}
-\end{figure}
+\end{herefigure}
+
+The Lebesgue integral handles $f$ directly. The $g_k$ are non-negative
+and measurable, so monotone convergence for series
+(\cref{integral:cor:mct}(iii)) gives
+$\int_{[0,1]}f\,dm=\sum_k2^{-k}\int_{[0,1]}g_k\,dm$; and
+$\int_{[0,1]}g_k\,dm=\int_{r_k}^1(x-r_k)^{-1/2}dx=2\sqrt{1-r_k}$, by
+\cref{riemann-lebesgue:thm:improper}(i) at the left end point $r_k$. So
+\[
+  \int_{[0,1]}f\,dm=\sum_k2^{-k}\,2\sqrt{1-r_k}\le2 ,
+\]
+as expected; in particular $f$ is finite almost everywhere.
+\end{example}
 
 \subsection{Limits}
 
@@ -1276,26 +1277,8 @@ The limit is Dirichlet's function, which is not Riemann integrable
 \begin{example}[Mass escaping into a spike]
 \label{why-measure:ex:spike}
 For $n\ge1$ let $f_n\colon[0,1]\to\R$ be the ``tent'' with base $[0,1/n]$
-and height $2n$ (\cref{why-measure:fig:spike}):
-\[
-  f_n(x)=
-  \begin{cases}
-    4n^2x & 0\le x\le\frac{1}{2n},\\[2pt]
-    4n-4n^2x & \frac{1}{2n}\le x\le\frac1n,\\[2pt]
-    0 & \frac1n\le x\le1 .
-  \end{cases}
-\]
-Each $f_n$ is continuous, and its integral is the area of a triangle of
-base $\frac1n$ and height $2n$: $\int_0^1f_n=\frac12\cdot\frac1n\cdot2n=1$.
-But $f_n(x)\to0$ for every $x$: $f_n(0)=0$, and for $x>0$, $f_n(x)=0$ as
-soon as $\frac1n\le x$. So
-\[
-  \lim_{n\to\infty}\int_0^1f_n=1\neq0=\int_0^1\lim_{n\to\infty}f_n .
-\]
-\end{example}
-
-\begin{figure}[ht]
-\centering
+and height $2n$ (\cref{why-measure:fig:spike}).\withnextfigure
+\begin{herefigure}
 \begin{tikzpicture}[x=10cm,y=0.42cm]
   \draw[->] (0,0) -- (1.06,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,9) node[above] {$f_n(x)$};
@@ -1315,9 +1298,28 @@ base $[0,1/n]$ and height $2n$, so its area is always $1$. At each fixed
 $x>0$ the tents eventually pass to the left of $x$, and $f_n(x)=0$ from then
 on: the limit is $0$, while the area stays $1$.}
 \label{why-measure:fig:spike}
-\end{figure}
+\end{herefigure}
+
+Explicitly,
+\[
+  f_n(x)=
+  \begin{cases}
+    4n^2x & 0\le x\le\frac{1}{2n},\\[2pt]
+    4n-4n^2x & \frac{1}{2n}\le x\le\frac1n,\\[2pt]
+    0 & \frac1n\le x\le1 .
+  \end{cases}
+\]
+Each $f_n$ is continuous, and its integral is the area of a triangle of
+base $\frac1n$ and height $2n$: $\int_0^1f_n=\frac12\cdot\frac1n\cdot2n=1$.
+But $f_n(x)\to0$ for every $x$: $f_n(0)=0$, and for $x>0$, $f_n(x)=0$ as
+soon as $\frac1n\le x$. So
+\[
+  \lim_{n\to\infty}\int_0^1f_n=1\neq0=\int_0^1\lim_{n\to\infty}f_n .
+\]
+\end{example}
 
 \begin{pitfall}[Two different failures]
+\pagelabel{why-measure:box:two-failures}
 The two examples fail for different reasons. In
 \cref{why-measure:ex:increasing} the integrals behave as they should (they
 are all $0$, the expected answer) but the limit function falls outside the
@@ -1397,7 +1399,33 @@ holes for the usual distance.
 \label{why-measure:ex:incomplete}
 For $n\ge2$ let $g_n\in C([0,1])$ be $0$ on $[0,\frac12]$, $1$ on
 $[\frac12+\frac1n,1]$, and linear in between
-(\cref{why-measure:fig:ramps}).
+(\cref{why-measure:fig:ramps}).\withnextfigure
+\begin{herefigure}
+\begin{tikzpicture}[x=9cm,y=2.6cm]
+  \draw[->] (0,0) -- (1.06,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.3);
+  \node[below] at (0,0) {$0$};
+  \draw (0.5,0) -- (0.5,-0.04) node[below] {$\frac12$};
+  \draw (1,0) -- (1,-0.04) node[below] {$1$};
+  \draw (0,1) -- (-0.01,1) node[left] {$1$};
+  \draw[thick,bookaccent] (0,0) -- (0.5,0) -- (1,1);
+  \draw[thick,bookexample] (0.5,0) -- (0.75,1) -- (1,1);
+  \draw[thick,bookpitfall] (0.5,0) -- (0.625,1) -- (0.75,1);
+  \draw[very thick,black!60,dashed] (0.5,1.12) -- (1,1.12);
+  \draw[very thick,black!60,dashed] (0,0.03) -- (0.5,0.03);
+  \node[bookaccent,right] at (0.86,0.6) {$g_2$};
+  \node[bookexample,left] at (0.7,0.75) {$g_4$};
+  \node[bookpitfall,left] at (0.6,0.6) {$g_8$};
+  \node[black!70,above] at (0.75,1.12) {limit $\ind_{(1/2,1]}$};
+\end{tikzpicture}
+\caption{The continuous ramps $g_2,g_4,g_8$ of
+\cref{why-measure:ex:incomplete}: $g_n$ rises linearly from $0$ at
+$\frac12$ to $1$ at $\frac12+\frac1n$. As $n$ grows, the area between two
+ramps tends to $0$, but the ramps approach the step function
+$\ind_{(1/2,1]}$ (dashed), which is not continuous.}
+\label{why-measure:fig:ramps}
+\end{herefigure}
+
 \begin{itemize}
   \item \emph{The sequence is Cauchy for $d_1$.} Let $m>n\ge2$. Both
         functions vanish on $[0,\frac12]$ and both equal $1$ on
@@ -1422,33 +1450,6 @@ $[\frac12+\frac1n,1]$, and linear in between
 \end{itemize}
 \end{example}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[x=9cm,y=2.6cm]
-  \draw[->] (0,0) -- (1.06,0) node[right] {$x$};
-  \draw[->] (0,0) -- (0,1.3);
-  \node[below] at (0,0) {$0$};
-  \draw (0.5,0) -- (0.5,-0.04) node[below] {$\frac12$};
-  \draw (1,0) -- (1,-0.04) node[below] {$1$};
-  \draw (0,1) -- (-0.01,1) node[left] {$1$};
-  \draw[thick,bookaccent] (0,0) -- (0.5,0) -- (1,1);
-  \draw[thick,bookexample] (0.5,0) -- (0.75,1) -- (1,1);
-  \draw[thick,bookpitfall] (0.5,0) -- (0.625,1) -- (0.75,1);
-  \draw[very thick,black!60,dashed] (0.5,1.12) -- (1,1.12);
-  \draw[very thick,black!60,dashed] (0,0.03) -- (0.5,0.03);
-  \node[bookaccent,right] at (0.86,0.6) {$g_2$};
-  \node[bookexample,left] at (0.7,0.75) {$g_4$};
-  \node[bookpitfall,left] at (0.6,0.6) {$g_8$};
-  \node[black!70,above] at (0.75,1.12) {limit $\ind_{(1/2,1]}$};
-\end{tikzpicture}
-\caption{The continuous ramps $g_2,g_4,g_8$ of
-\cref{why-measure:ex:incomplete}: $g_n$ rises linearly from $0$ at
-$\frac12$ to $1$ at $\frac12+\frac1n$. As $n$ grows, the area between two
-ramps tends to $0$, but the ramps approach the step function
-$\ind_{(1/2,1]}$ (dashed), which is not continuous.}
-\label{why-measure:fig:ramps}
-\end{figure}
-
 \begin{remark}
 \label{why-measure:rem:riemann-incomplete}
 The ramps approach $\ind_{(1/2,1]}$, which is Riemann integrable. So in
@@ -1462,6 +1463,7 @@ integrable functions has no holes: it is complete (\cref{ch:lp}).
 \end{remark}
 
 \begin{keyidea}[Four failures]
+\pagelabel{why-measure:box:four-failures}
 The Riemann integral
 \begin{enumerate}[label=(\arabic*)]
   \item sees only intervals, so it cannot integrate $\ind_{\Q}$;
@@ -1474,8 +1476,8 @@ The Lebesgue integral repairs all four: (1) and (3) in
 \cref{ch:integral,ch:riemann-lebesgue}, (2) in \cref{ch:integral}, (4) in
 \cref{ch:lp}. For (2) there is one caveat: a conditionally convergent
 improper integral, such as $\int_0^\infty\frac{\sin x}{x}\,dx$, is not a
-Lebesgue integral (see the pitfall on conditional convergence in
-\cref{why-measure:sec:unbounded}).
+Lebesgue integral (see the pitfall \emph{Conditional convergence},
+p.~\pageref{why-measure:pitfall:sinc}).
 \end{keyidea}
 
 % =====================================================================
@@ -1492,11 +1494,12 @@ In particular, for a set $E\subset[a,b]$ the region under the graph of
 $\ind_E$ is $E\times[0,1]$ together with the segment $[a,b]\times\{0\}$, so
 the integral of $\ind_E$ should be the length of $E$. The question ``what
 is $\int_0^1\ind_{\Q}$?'' is the question ``what is the length of
-$\Q\cap[0,1]$?''. A theory of integration contains a theory of length (of
-area, of volume), and conversely, as the following picture suggests, a
-theory of length gives a theory of integration.
+$\Q\cap[0,1]$?''.
 
-\begin{figure}[ht]
+A theory of integration contains a theory of length (of
+area, of volume), and conversely, as \cref{why-measure:fig:slicing} suggests, a
+theory of length gives a theory of integration.\withnextfigure
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=6cm,y=3.6cm,
   declare function={f(\x)=0.55+0.35*sin(3*180*\x);}]
@@ -1575,7 +1578,7 @@ properties there. There are two classical answers. \emph{Jordan measure}
 \emph{Lebesgue measure} (\cref{ch:outer-measure,ch:measurable-sets}) keeps
 countable additivity on a very large class.
 
-\paragraph{Why countable additivity.} Finite additivity,
+\paragraph{Why countable additivity.}\pagelabel{why-measure:par:countable} Finite additivity,
 $m(E\cup F)=m(E)+m(F)$ for disjoint $E,F$, is the minimum one expects from a
 notion of volume. Countable additivity asks more, and the reason is limits.
 Here is the probabilistic version of the argument, which is how Capi\'nski
@@ -1680,7 +1683,7 @@ boxes, but the boxes may overlap, and a set can be cut into boxes in many
 ways. The next two lemmas deal with both problems by cutting everything
 along a common grid (\cref{why-measure:fig:grid}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.8]
   \begin{scope}
@@ -1866,7 +1869,43 @@ example.
 \begin{example}[Two decompositions of a rectangle]
 \label{why-measure:ex:two-decompositions}
 Let $E=[0,3]\times[0,2]$, of area $6$, and cut it in two ways
-(\cref{why-measure:fig:two-decompositions}):
+(\cref{why-measure:fig:two-decompositions}).\withnextfigure
+\begin{herefigure}
+\begin{tikzpicture}[scale=0.75]
+  \begin{scope}
+    \filldraw[fill=bookaccent!20,draw=bookaccent,thick] (0,0) rectangle (1,2);
+    \filldraw[fill=bookexample!25,draw=bookexample,thick] (1,0) rectangle (3,2);
+    \node at (0.5,1) {$B_1$};
+    \node at (2,1) {$B_2$};
+    \node[below] at (1.5,-0.2) {vertical cut};
+  \end{scope}
+  \begin{scope}[xshift=4.5cm]
+    \filldraw[fill=bookaccent!20,draw=bookaccent,thick] (0,0) rectangle (3,1);
+    \filldraw[fill=bookexample!25,draw=bookexample,thick] (0,1) rectangle (3,2);
+    \node at (1.5,0.5) {$B'_1$};
+    \node at (1.5,1.5) {$B'_2$};
+    \node[below] at (1.5,-0.2) {horizontal cut};
+  \end{scope}
+  \begin{scope}[xshift=9cm]
+    \foreach \x/\y/\w/\l in {0/0/1/Q_1, 1/0/2/Q_2, 0/1/1/Q_3, 1/1/2/Q_4}
+      \filldraw[fill=bookdef!15,draw=bookdef] (\x,\y) rectangle ++(\w,1)
+        node[midway] {$\l$};
+    \foreach \x in {0,1,3}
+      \draw[black!40,dashed] (\x,-0.15) -- (\x,2.15);
+    \foreach \y in {0,1,2}
+      \draw[black!40,dashed] (-0.15,\y) -- (3.15,\y);
+    \node[below] at (1.5,-0.2) {common grid};
+  \end{scope}
+\end{tikzpicture}
+\caption{The rectangle $[0,3]\times[0,2]$ cut vertically into $B_1,B_2$
+and horizontally into $B'_1,B'_2$. The grid of all four boxes cuts it into
+the cells $Q_1,\dots,Q_4$ of positive area (and segments and points of area
+$0$); each $B_i$ and each $B'_j$ is a union of cells, so both sums of
+volumes equal $\vol{Q_1}+\dots+\vol{Q_4}=6$.}
+\label{why-measure:fig:two-decompositions}
+\end{herefigure}
+
+The two decompositions are
 \begin{align*}
   &\text{vertically:}   & B_1&=[0,1)\times[0,2], & B_2&=[1,3]\times[0,2],
     & \vol{B_1}+\vol{B_2}&=2+4,\\
@@ -1907,42 +1946,6 @@ is neither contained in $B'_1$ nor disjoint from it, so the $B'_j$ are not
 unions of its cells and the sum $\vol{B'_1}+\vol{B'_2}$ cannot be read off
 it.
 \end{example}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=0.75]
-  \begin{scope}
-    \filldraw[fill=bookaccent!20,draw=bookaccent,thick] (0,0) rectangle (1,2);
-    \filldraw[fill=bookexample!25,draw=bookexample,thick] (1,0) rectangle (3,2);
-    \node at (0.5,1) {$B_1$};
-    \node at (2,1) {$B_2$};
-    \node[below] at (1.5,-0.2) {vertical cut};
-  \end{scope}
-  \begin{scope}[xshift=4.5cm]
-    \filldraw[fill=bookaccent!20,draw=bookaccent,thick] (0,0) rectangle (3,1);
-    \filldraw[fill=bookexample!25,draw=bookexample,thick] (0,1) rectangle (3,2);
-    \node at (1.5,0.5) {$B'_1$};
-    \node at (1.5,1.5) {$B'_2$};
-    \node[below] at (1.5,-0.2) {horizontal cut};
-  \end{scope}
-  \begin{scope}[xshift=9cm]
-    \foreach \x/\y/\w/\l in {0/0/1/Q_1, 1/0/2/Q_2, 0/1/1/Q_3, 1/1/2/Q_4}
-      \filldraw[fill=bookdef!15,draw=bookdef] (\x,\y) rectangle ++(\w,1)
-        node[midway] {$\l$};
-    \foreach \x in {0,1,3}
-      \draw[black!40,dashed] (\x,-0.15) -- (\x,2.15);
-    \foreach \y in {0,1,2}
-      \draw[black!40,dashed] (-0.15,\y) -- (3.15,\y);
-    \node[below] at (1.5,-0.2) {common grid};
-  \end{scope}
-\end{tikzpicture}
-\caption{The rectangle $[0,3]\times[0,2]$ cut vertically into $B_1,B_2$
-and horizontally into $B'_1,B'_2$. The grid of all four boxes cuts it into
-the cells $Q_1,\dots,Q_4$ of positive area (and segments and points of area
-$0$); each $B_i$ and each $B'_j$ is a union of cells, so both sums of
-volumes equal $\vol{Q_1}+\dots+\vol{Q_4}=6$.}
-\label{why-measure:fig:two-decompositions}
-\end{figure}
 
 \begin{lemma}[The total volume does not depend on the decomposition]
 \label{why-measure:lem:well-defined}
@@ -2090,7 +2093,7 @@ $\Jm(E)=\Jin(E)=\Jout(E)$. Unbounded sets are not called Jordan
 measurable.
 \end{definition}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=2.0,
   innercell/.style={fill=bookaccent!55},
@@ -2128,7 +2131,8 @@ The area $\pi$ lies in between (\cref{why-measure:ex:disk}).}
 \label{why-measure:ex:disk}
 Let $D=\{(x,y):x^2+y^2\le1\}$. Cut $[-1,1]^2$ into closed squares of side
 $1/n$; let $A_n$ be the union of the squares contained in $D$ and $B_n$ the
-union of the squares that meet $D$. Then $A_n\subset D\subset B_n$, and
+union of the squares that meet $D$ (\cref{why-measure:fig:disk} shows
+these two unions for $n=4$ and $n=8$). Then $A_n\subset D\subset B_n$, and
 $\mel(A_n)$ and $\mel(B_n)$ are the numbers of squares times $1/n^2$: by
 subadditivity (\cref{why-measure:prop:elementary}) each is at most that
 number, and each contains the open squares, which are pairwise disjoint
@@ -2366,13 +2370,14 @@ So Jordan measure cannot even state countable additivity
 no Jordan measure. And the number that finite covers do give to the union,
 $\Jout(\Q\cap[0,1])=1$, is not the one countable additivity asks for. A
 point has size $0$, so, as in the paragraph \emph{Why countable
-additivity}, any notion of size $m$ satisfying \ref{why-measure:M2} must
+additivity} (p.~\pageref{why-measure:par:countable}), any notion of size $m$ satisfying \ref{why-measure:M2} must
 give
 \[
   m(\Q\cap[0,1])=\sum_{k=1}^{\infty}m(\{r_k\})=\sum_{k=1}^{\infty}0=0 .
 \]
 
 \begin{keyidea}[Finite covers overestimate]
+\pagelabel{why-measure:box:finite-covers}
 Why does Jordan measure fail on $\Q\cap[0,1]$? The outer measure
 $\Jout$ only allows covers by \emph{finitely many} intervals, and such a
 cover cannot leave a gap between the rationals.
@@ -2406,8 +2411,11 @@ whose union contains $E$ is the Lebesgue outer measure of $E$
 We can now make precise the claim that integrating and measuring are the
 same problem: for non-negative bounded functions, the Riemann integral is
 the Jordan measure of the region under the graph.
-
-\begin{figure}[ht]
+\Cref{why-measure:fig:region} shows the idea of the proof: a partition of
+$[a,b]$ gives two elementary sets, one inside the region under the graph
+and one containing that region, and their elementary measures are compared
+with the lower and upper Darboux sums of the partition.\withnextfigure
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=9cm,y=4.2cm,
   declare function={f(\x)=0.6+0.3*sin(360*\x);}]
@@ -2761,7 +2769,8 @@ Exercise~1.1.18(4), and \cref{why-measure:thm:jordan-riemann} his
 Exercise~1.1.25. He defines the Riemann integral with tagged partitions
 (Definition~1.1.5) and relates it to Darboux sums in Exercise~1.1.22. The
 opening of Section~1.2 (Exercises~1.2.1--1.2.2 and Example~1.2.1) is
-\cref{why-measure:prop:jordan-stops} and the key idea that follows it.
+\cref{why-measure:prop:jordan-stops} and the key idea \emph{Finite covers
+overestimate} (p.~\pageref{why-measure:box:finite-covers}).
 
 \textbf{Capi\'nski \& Kopp.} Section~1.2 covers
 \cref{why-measure:sec:darboux,why-measure:sec:failures} with upper and

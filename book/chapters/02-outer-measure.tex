@@ -114,12 +114,10 @@ If one prefers boxes of positive volume, fix $\eps>0$ and, for $d=1$,
 cover $x_k$ by the interval $[x_k-\eps2^{-k-1},\,x_k+\eps2^{-k-1}]$ of
 length $\eps2^{-k}$. The cost is $\sum_k\eps2^{-k}=\eps$, and $\eps$ is
 arbitrary. This device, spending $\eps/2^k$ on the $k$-th piece so that
-the total is at most $\eps$, is the \emph{$\eps/2^k$ trick}; it is used
-throughout the chapter.
-\end{example}
-
-\begin{figure}[ht]
-\centering
+the total is at most $\eps$, is the \emph{$\eps/2^k$ trick}
+(\cref{outer-measure:fig:eps-trick}); it is used
+throughout the chapter.\withnextfigure
+\begin{herefigure}
 \begin{tikzpicture}[x=8.2cm,y=1cm]
   \draw[gray] (-0.5,0) -- (1.15,0);
   \draw[very thick] (0,0) -- (1,0);
@@ -137,7 +135,9 @@ $\figval{eps-trick}{total}$ for
 the first ten), and with $\eps$ in place of $1$ the total is at most $\eps$,
 as small as we like.}
 \label{outer-measure:fig:eps-trick}
-\end{figure}
+\end{herefigure}
+
+\end{example}
 
 \begin{definition}[Null set]
 \label{outer-measure:def:null}
@@ -292,7 +292,41 @@ but we must show it can never be cheaper than $\mel(E)$. We reduce to a
 \emph{finite} cover, where \cref{why-measure:prop:elementary} applies, by
 compactness: shrink $E$ slightly to a compact set $K$, enlarge the boxes of
 the cover slightly to open boxes, and extract a finite subcover of $K$
-(\cref{outer-measure:fig:compactness}).
+(\cref{outer-measure:fig:compactness}).\withnextfigure
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % E and K
+  \filldraw[fill=bookaccent!12,draw=bookaccent,thick,densely dashed]
+    (0,0) rectangle (7,3);
+  \filldraw[fill=bookaccent!35,draw=bookaccent!80!black,thick]
+    (0.25,0.25) rectangle (6.75,2.75);
+  % cover boxes B'_k (solid, red) and their enlargements U_k (dotted)
+  \foreach \a/\b/\c/\d in {-0.45/-0.4/2.9/3.4, 2.5/-0.6/5.1/3.6,
+                           4.7/-0.4/7.45/3.4} {
+    \draw[bookpitfall,thick] (\a,\b) rectangle (\c,\d);
+    \draw[bookexample!80!black,densely dotted,thick]
+      (\a-0.13,\b-0.13) rectangle (\c+0.13,\d+0.13);
+  }
+  \node[bookaccent!60!black] at (3.8,1.5) {$K$};
+  \node[bookaccent!80!black,anchor=east] at (-1.1,1.5) {$E$};
+  \draw[bookaccent!80!black,->] (-1.1,1.5) -- (-0.03,1.5);
+  \node[bookpitfall] at (1.2,-0.95) {$B'_1$};
+  \node[bookpitfall] at (3.8,-1.15) {$B'_2$};
+  \node[bookpitfall] at (6.1,-0.95) {$B'_3$};
+  \node[bookexample!70!black,anchor=west] at (8.1,2.6) {$U_3$};
+  \draw[bookexample!70!black,->] (8.1,2.6) -- (7.62,2.6);
+\end{tikzpicture}
+\caption{The proof of \cref{outer-measure:thm:elementary}, drawn for a
+single box $E$ (light blue, dashed border). Step~1 shrinks $E$ to a closed
+box $K$ (dark blue), which is compact and has almost the same volume.
+Step~2 enlarges each box $B'_k$ of a cover of $E$ (red) to an open box
+$U_k$ (dotted, orange) of almost the same volume. The $U_k$ are open and
+cover the compact set $K$, so finitely many of them cover $K$ (three in the
+picture), and for finitely many boxes elementary measure gives
+$\mel(K)\le\vol{U_1}+\dots+\vol{U_N}$.}
+\label{outer-measure:fig:compactness}
+\end{figure}
 
 \emph{Step 1: a compact set inside $E$.} Write $E$ as a disjoint union of
 boxes $B_1,\dots,B_n$, and let $\eps>0$. For each $i$ there is a closed box
@@ -329,41 +363,6 @@ subadditivity of elementary measure (\cref{why-measure:prop:elementary}),
 So every cover of $E$ costs at least $\mel(E)-2\eps$. As $\eps$ is
 arbitrary, $\mout(E)\ge\mel(E)$.
 \end{proof}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm]
-  % E and K
-  \filldraw[fill=bookaccent!12,draw=bookaccent,thick,densely dashed]
-    (0,0) rectangle (7,3);
-  \filldraw[fill=bookaccent!35,draw=bookaccent!80!black,thick]
-    (0.25,0.25) rectangle (6.75,2.75);
-  % cover boxes B'_k (solid, red) and their enlargements U_k (dotted)
-  \foreach \a/\b/\c/\d in {-0.45/-0.4/2.9/3.4, 2.5/-0.6/5.1/3.6,
-                           4.7/-0.4/7.45/3.4} {
-    \draw[bookpitfall,thick] (\a,\b) rectangle (\c,\d);
-    \draw[bookexample!80!black,densely dotted,thick]
-      (\a-0.13,\b-0.13) rectangle (\c+0.13,\d+0.13);
-  }
-  \node[bookaccent!60!black] at (3.8,1.5) {$K$};
-  \node[bookaccent!80!black,anchor=east] at (-1.1,1.5) {$E$};
-  \draw[bookaccent!80!black,->] (-1.1,1.5) -- (-0.03,1.5);
-  \node[bookpitfall] at (1.2,-0.95) {$B'_1$};
-  \node[bookpitfall] at (3.8,-1.15) {$B'_2$};
-  \node[bookpitfall] at (6.1,-0.95) {$B'_3$};
-  \node[bookexample!70!black,anchor=west] at (8.1,2.6) {$U_3$};
-  \draw[bookexample!70!black,->] (8.1,2.6) -- (7.62,2.6);
-\end{tikzpicture}
-\caption{The proof of \cref{outer-measure:thm:elementary}, drawn for a
-single box $E$ (light blue, dashed border). Step~1 shrinks $E$ to a closed
-box $K$ (dark blue), which is compact and has almost the same volume.
-Step~2 enlarges each box $B'_k$ of a cover of $E$ (red) to an open box
-$U_k$ (dotted, orange) of almost the same volume. The $U_k$ are open and
-cover the compact set $K$, so finitely many of them cover $K$ (three in the
-picture), and for finitely many boxes elementary measure gives
-$\mel(K)\le\vol{U_1}+\dots+\vol{U_N}$.}
-\label{outer-measure:fig:compactness}
-\end{figure}
 
 \begin{intuition}
 Compactness is what forbids cheating. If $[0,1]$ could be covered by
@@ -413,7 +412,8 @@ Riemann integral, by \cref{why-measure:thm:jordan-riemann}) are still
 valid: the unit disk has outer measure $\pi$
 (\cref{why-measure:ex:disk-proof}). The difference is on sets that are not
 Jordan measurable, where $\mout(E)$ is a single number between $\Jin(E)$
-and $\Jout(E)$. That number can be either end. For $E=\Q\cap[0,1]$, with
+and $\Jout(E)$.\pagelabel{outer-measure:par:either-end} That number can be
+either end. For $E=\Q\cap[0,1]$, with
 $\Jin(E)=0$ and $\Jout(E)=1$, it is $\mout(E)=0$, the inner value
 (\cref{outer-measure:ex:countable}). For the irrationals
 $F=[0,1]\setminus\Q$, which also have $\Jin(F)=0$ and $\Jout(F)=1$
@@ -511,6 +511,21 @@ $\mathcal J_{n-1}$ the intervals \emph{removed at step $n$}. The
 \emph{Cantor set} is $C=\bigcap_{n=0}^{\infty}C_n$.
 \end{definition}
 
+\Cref{outer-measure:fig:cantor} shows the sets $C_0,\dots,C_4$.\withnextfigure
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=8cm,y=1cm]
+  \input{figures/cantor-steps}
+\end{tikzpicture}
+\caption{The sets $C_0,\dots,C_4$ of the construction of the Cantor set
+(the first four steps): $C_{n+1}$ is obtained from $C_n$ by removing the open
+middle third of each
+of its intervals. $C_n$ consists of $2^n$ closed intervals of length
+$3^{-n}$, of total length $(\frac23)^n$, which tends to $0$. The Cantor set
+is what remains after all the steps.}
+\label{outer-measure:fig:cantor}
+\end{figure}
+
 \begin{lemma}[The removed intervals]
 \label{outer-measure:lem:removed}
 The intervals removed at the steps $n\ge1$ are pairwise disjoint, and their
@@ -535,20 +550,6 @@ $x\in C_0$ and $x\notin C$, there is a least $n\ge1$ with $x\notin C_n$;
 then $x\in C_{n-1}\setminus C_n$, so $x$ lies in an interval removed at
 step $n$.
 \end{proof}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[x=8cm,y=1cm]
-  \input{figures/cantor-steps}
-\end{tikzpicture}
-\caption{The sets $C_0,\dots,C_4$ of the construction of the Cantor set
-(the first four steps): $C_{n+1}$ is obtained from $C_n$ by removing the open
-middle third of each
-of its intervals. $C_n$ consists of $2^n$ closed intervals of length
-$3^{-n}$, of total length $(\frac23)^n$, which tends to $0$. The Cantor set
-is what remains after all the steps.}
-\label{outer-measure:fig:cantor}
-\end{figure}
 
 \begin{proposition}[The Cantor set is null and uncountable]
 \label{outer-measure:prop:cantor}
@@ -671,7 +672,8 @@ replace each $B_k$ by finitely many boxes of diameter less than $r$ and the
 same total volume; this gives a new countable cover $(B'_j)$ of $E\cup F$
 with the same cost.
 
-\emph{Step 2: the cover splits.} A box of diameter less than $r$ cannot meet
+\emph{Step 2: the cover splits} (\cref{outer-measure:fig:separated})\emph{.}
+A box of diameter less than $r$ cannot meet
 both $E$
 and $F$: a point $x\in E$ and a point $y\in F$ in it would satisfy
 $|x-y|<r$. So the boxes $B'_j$ that meet $E$ cover $E$, the boxes that
@@ -685,7 +687,7 @@ This holds for every $\eps>0$, so $\mout(E)+\mout(F)\le\mout(E\cup F)$,
 and the reverse inequality is subadditivity.
 \end{proof}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1.6cm,y=1.6cm]
   \def\h{0.5}
@@ -736,8 +738,8 @@ $E=\Q\cap[0,1]$ and $F=[0,1]\setminus\Q$, every interval of positive length
 contained in $[0,1]$ meets both $E$ and $F$, however short the interval
 is, so the cover never splits and Step~2 has
 nothing to say. (For this particular pair additivity happens to hold,
-$\mout(E)+\mout(F)=0+1=\mout([0,1])$, by the computation after
-\cref{outer-measure:cor:jordan}.) For some disjoint pairs at distance $0$
+$\mout(E)+\mout(F)=0+1=\mout([0,1])$, by the computation of
+$\mout([0,1]\setminus\Q)$ on p.~\pageref{outer-measure:par:either-end}.) For some disjoint pairs at distance $0$
 additivity really fails (\cref{measurable-sets:cor:not-additive}).
 Compact sets are the good case: two disjoint non-empty compact sets are
 always at positive distance (\cref{measurable-sets:lem:compact-distance}),
@@ -753,7 +755,8 @@ pairwise disjoint.
 \end{definition}
 
 For instance $[0,1]^2$ and $[1,2]\times[0,1]$ are almost disjoint: they
-share an edge, which is null. The interior of a box $\prod_iI_i$ is the
+share an edge, which is null.\pagelabel{outer-measure:par:interior-box}
+The interior of a box $\prod_iI_i$ is the
 open box $\prod_i\interior{I_i}$: if $x_i\in\interior{I_i}$ for every $i$,
 a small open cube around $x$ lies in the box; if some $x_i$ is an end point
 of $I_i$, every open cube around $x$ contains points whose $i$-th
@@ -824,8 +827,8 @@ Hence $I'\subset I$ or $\interior I\cap\interior{I'}=\varnothing$. In dimension 
 If for every coordinate the factor of $Q'$ is contained in that of $Q$,
 then $Q'\subset Q$. Otherwise, by the one-dimensional case, for some
 coordinate $i$ the two factors have disjoint interiors. The interior of a
-box is the product of the interiors of its sides (see the paragraph after
-\cref{outer-measure:def:almost-disjoint}), so a point of
+box is the product of the interiors of its sides
+(p.~\pageref{outer-measure:par:interior-box}), so a point of
 $\interior Q\cap\interior{Q'}$ would have its $i$-th coordinate in both
 interiors, which is impossible; therefore $Q$ and $Q'$ are almost
 disjoint.
@@ -871,7 +874,9 @@ cubes. The last statement follows from
 \cref{outer-measure:lem:almost-disjoint}.
 \end{proof}
 
-\begin{figure}[ht]
+\Cref{outer-measure:fig:dyadic} shows the maximal dyadic squares of the
+open unit disk in $\R^2$.\withnextfigure
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=2.6]
   \input{figures/dyadic-disk}

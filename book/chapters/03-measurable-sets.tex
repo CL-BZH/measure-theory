@@ -60,14 +60,15 @@ measurable subsets of $\R^d$.
 
 \begin{intuition}
 A measurable set is \emph{almost open}: it can be enlarged to an open set
-by adding as little as we like, measured by outer measure. Open sets are
+by adding as little as we like, measured by outer measure
+(\cref{measurable-sets:fig:squeeze}). Open sets are
 the sets we can measure without effort (by
 \cref{outer-measure:lem:open-dyadic}, they are countable unions of almost
 disjoint cubes), and measurable sets are those that differ from open sets
 by arbitrarily little.
 \end{intuition}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.1]
   \fill[bookexample!20] plot[smooth cycle,tension=0.8]
@@ -102,6 +103,7 @@ the inner band $E\setminus F$ can then be made small too
 \end{figure}
 
 \begin{pitfall}[Two ways of being close]
+\pagelabel{measurable-sets:box:two-ways}
 For an open $U\supset E$, subadditivity applied to
 $U=E\cup(U\setminus E)$ gives
 \[
@@ -458,7 +460,9 @@ $U\setminus E$. Hence, by subadditivity,
 $m(E\symdiff A)\le m(U\setminus E)+\sum_{k>N}\vol{Q_k}\le2\eps$.
 \end{proof}
 
-\begin{figure}[ht]
+\Cref{measurable-sets:fig:littlewood} shows such an elementary set $A$ for
+the unit disc.\withnextfigure
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.6]
   \input{figures/littlewood}
@@ -512,29 +516,9 @@ $m(F)=m(E)+m(F\setminus E)$, and $m(E)$, being finite, can be subtracted
 from both sides. (Without $m(E)<\infty$ the formula has no meaning: for
 $E=[0,\infty)\subset F=\R$ it would read $m((-\infty,0))=\infty-\infty$.)
 
-(ii) Put $D_1=E_1$ and $D_n=E_n\setminus E_{n-1}$ for $n\ge2$
-(\cref{measurable-sets:fig:rings}, left): these are
-measurable, pairwise disjoint, $E_N=D_1\cup\dots\cup D_N$ and
-$\bigcup_nE_n=\bigcup_nD_n$. By countable additivity for the first
-equality, and additivity for the finitely many sets $D_1,\dots,D_N$ (take
-$D_n=\varnothing$ for $n>N$ in \cref{measurable-sets:thm:additivity}) for
-the last,
-\[
-  m\Bigl(\bigcup_nE_n\Bigr)=\sum_{n=1}^{\infty}m(D_n)
-  =\lim_{N\to\infty}\sum_{n=1}^{N}m(D_n)=\lim_{N\to\infty}m(E_N).
-\]
-(iii) The sets $E_1\setminus E_n$ increase, with union
-$E_1\setminus\bigcap_nE_n$ (\cref{measurable-sets:fig:rings}, right). By
-(i) for the first and the last equality, applied to
-$\bigcap_nE_n\subset E_1$ and to $E_n\subset E_1$, all measures being
-finite, and by (ii) for the middle one,
-\[
-  m(E_1)-m\Bigl(\bigcap_nE_n\Bigr)=m\Bigl(E_1\setminus\bigcap_nE_n\Bigr)
-  =\lim_nm(E_1\setminus E_n)=m(E_1)-\lim_nm(E_n). \qedhere
-\]
-\end{proof}
-
-\begin{figure}[ht]
+\Cref{measurable-sets:fig:rings} shows the sets used in (ii), on the left,
+and in (iii), on the right, for three sets $E_1,E_2,E_3$.\withnextfigure
+\begin{figure}[H]
 \noindent
 \begin{tikzpicture}[scale=0.82]
   \fill[bookexample!30] (0,0) ellipse (3.5 and 1.5);
@@ -570,6 +554,28 @@ green), $E_3$ (blue), the sets $E_1\setminus E_2$ (orange ring) and
 $E_1\setminus E_3$ (orange and green rings) increase.}
 \label{measurable-sets:fig:rings}
 \end{figure}
+
+(ii) Put $D_1=E_1$ and $D_n=E_n\setminus E_{n-1}$ for $n\ge2$
+(\cref{measurable-sets:fig:rings}, left): these are
+measurable, pairwise disjoint, $E_N=D_1\cup\dots\cup D_N$ and
+$\bigcup_nE_n=\bigcup_nD_n$. By countable additivity for the first
+equality, and additivity for the finitely many sets $D_1,\dots,D_N$ (take
+$D_n=\varnothing$ for $n>N$ in \cref{measurable-sets:thm:additivity}) for
+the last,
+\[
+  m\Bigl(\bigcup_nE_n\Bigr)=\sum_{n=1}^{\infty}m(D_n)
+  =\lim_{N\to\infty}\sum_{n=1}^{N}m(D_n)=\lim_{N\to\infty}m(E_N).
+\]
+(iii) The sets $E_1\setminus E_n$ increase, with union
+$E_1\setminus\bigcap_nE_n$ (\cref{measurable-sets:fig:rings}, right). By
+(i) for the first and the last equality, applied to
+$\bigcap_nE_n\subset E_1$ and to $E_n\subset E_1$, all measures being
+finite, and by (ii) for the middle one,
+\[
+  m(E_1)-m\Bigl(\bigcap_nE_n\Bigr)=m\Bigl(E_1\setminus\bigcap_nE_n\Bigr)
+  =\lim_nm(E_1\setminus E_n)=m(E_1)-\lim_nm(E_n). \qedhere
+\]
+\end{proof}
 
 \begin{example}[Continuity from above needs a finite measure]
 \label{measurable-sets:ex:above}
@@ -773,7 +779,36 @@ A Vitali set is not Lebesgue measurable.
 
 \begin{proof}
 Let $q_1,q_2,\dots$ list $\Q\cap[-1,1]$ and consider the translates
-$V+q_k$.
+$V+q_k$ (\cref{measurable-sets:fig:vitali}).\withnextfigure
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=3.2cm,y=1cm]
+  \draw[->] (-1.15,0) -- (2.2,0);
+  \foreach \x in {-1,0,1,2} \draw (\x,0.08) -- (\x,-0.08) node[below]
+    {$\x$};
+  \fill[bookaccent!35] (0,0.3) rectangle (1,0.55);
+  \node[right] at (1.02,0.42) {$V\subset[0,1]$};
+  \fill[bookexample!40] (0.5,0.85) rectangle (1.5,1.1);
+  \node[right] at (1.52,0.97) {$V+\frac12$};
+  \fill[bookdef!40] (-0.25,1.4) rectangle (0.75,1.65);
+  \node[right] at (0.77,1.52) {$V-\frac14$};
+  \node at (0.5,2.05) {$\vdots$};
+  \draw[thick,bookpitfall] (0,-0.75) -- (1,-0.75);
+  \node[bookpitfall,right] at (1.05,-0.75)
+    {$[0,1]\subset\bigcup_k(V+q_k)$};
+  \draw[thick,bookpitfall,dashed] (-1,-1.35) -- (2,-1.35);
+  \node[bookpitfall,below] at (0.5,-1.4)
+    {$\bigcup_k(V+q_k)\subset[-1,2]$};
+\end{tikzpicture}
+\caption{The translates $V+q$ of a Vitali set $V$ by the rationals
+$q\in[-1,1]$ (three are shown as bands; each $V+q$ is in fact a scattered
+set, drawn here only by the interval it lies in). They are pairwise
+disjoint, they cover $[0,1]$, and they stay inside $[-1,2]$. If $V$ had a
+measure, countably many copies of it would have total measure between $1$
+and $3$, which no number $m(V)$ allows.}
+\label{measurable-sets:fig:vitali}
+\end{figure}
+
 \begin{itemize}
   \item \emph{They are pairwise disjoint.} If $x\in(V+q_j)\cap(V+q_k)$,
         then $x-q_j$ and $x-q_k$ are two elements of $V$ whose difference
@@ -820,35 +855,6 @@ so, by monotonicity and countable additivity,
 which is impossible, as in that proof: the series is $0$ or $+\infty$.
 \end{proof}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[x=3.2cm,y=1cm]
-  \draw[->] (-1.15,0) -- (2.2,0);
-  \foreach \x in {-1,0,1,2} \draw (\x,0.08) -- (\x,-0.08) node[below]
-    {$\x$};
-  \fill[bookaccent!35] (0,0.3) rectangle (1,0.55);
-  \node[right] at (1.02,0.42) {$V\subset[0,1]$};
-  \fill[bookexample!40] (0.5,0.85) rectangle (1.5,1.1);
-  \node[right] at (1.52,0.97) {$V+\frac12$};
-  \fill[bookdef!40] (-0.25,1.4) rectangle (0.75,1.65);
-  \node[right] at (0.77,1.52) {$V-\frac14$};
-  \node at (0.5,2.05) {$\vdots$};
-  \draw[thick,bookpitfall] (0,-0.75) -- (1,-0.75);
-  \node[bookpitfall,right] at (1.05,-0.75)
-    {$[0,1]\subset\bigcup_k(V+q_k)$};
-  \draw[thick,bookpitfall,dashed] (-1,-1.35) -- (2,-1.35);
-  \node[bookpitfall,below] at (0.5,-1.4)
-    {$\bigcup_k(V+q_k)\subset[-1,2]$};
-\end{tikzpicture}
-\caption{The translates $V+q$ of a Vitali set $V$ by the rationals
-$q\in[-1,1]$ (three are shown as bands; each $V+q$ is in fact a scattered
-set, drawn here only by the interval it lies in). They are pairwise
-disjoint, they cover $[0,1]$, and they stay inside $[-1,2]$. If $V$ had a
-measure, countably many copies of it would have total measure between $1$
-and $3$, which no number $m(V)$ allows.}
-\label{measurable-sets:fig:vitali}
-\end{figure}
-
 \begin{corollary}[Outer measure is not additive]
 \label{measurable-sets:cor:not-additive}
 There are disjoint sets $E,F\subset[0,1]$ with
@@ -872,8 +878,9 @@ $\le$, we get $\mout(E\cup F)<\mout(E)+\mout(F)$.
 In the language of Carath\'eodory's criterion
 (\cref{measurable-sets:thm:equivalent}(v)): the non-measurable set $E=V$
 does not split the set $A=G$ additively, since
-$\mout(G)<\mout(G\cap V)+\mout(G\setminus V)$. This is the situation announced in the pitfall after
-\cref{measurable-sets:def:measurable}: the hull $G$ has the same outer
+$\mout(G)<\mout(G\cap V)+\mout(G\setminus V)$. This is the
+situation announced in the pitfall \emph{Two ways of being close}
+(p.~\pageref{measurable-sets:box:two-ways}): the hull $G$ has the same outer
 measure as $V$, and still the difference $G\setminus V$ is not null.
 
 The same idea shows that non-measurable sets are everywhere.
@@ -993,9 +1000,8 @@ Define functions $F_n\colon[0,1]\to[0,1]$ by $F_0(x)=x$ and
 By induction each $F_n$ is continuous and increasing with $F_n(0)=0$ and
 $F_n(1)=1$: the three pieces are increasing, and they agree at $\frac13$
 and $\frac23$ because $F_n(1)=1$ and $F_n(0)=0$
-(\cref{measurable-sets:fig:cantor-function}).
-
-\begin{figure}[ht]
+(\cref{measurable-sets:fig:cantor-function}).\withnextfigure
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=9cm,y=6cm]
   \draw[black!20,thin] (0,0) grid[xstep=1/9,ystep=1/4] (1,1);
@@ -1107,7 +1113,42 @@ hence Borel). It contains the open sets: if $O$ is open, $g^{-1}(O\cap J)
 $O'$ open, hence Borel. So $\mathcal D$ contains $\mathcal B(\R)$.
 \end{proof}
 
-\begin{figure}[ht]
+\begin{theorem}[A measurable set that is not Borel]
+\label{measurable-sets:thm:not-borel}
+Let $\psi(x)=x+F(x)$ on $[0,1]$, with $F$ the Cantor function.
+\begin{enumerate}[label=(\roman*)]
+  \item $\psi$ is a continuous strictly increasing bijection of $[0,1]$
+        onto $[0,2]$, with continuous inverse.
+  \item $\psi(C)$ is a compact set of measure $1$.
+  \item There is a set $M\subset C$ that is Lebesgue measurable but not
+        Borel.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $\psi$ is continuous, strictly increasing as the sum of a strictly
+increasing and an increasing function, with $\psi(0)=0$ and $\psi(1)=2$.
+By the intermediate value theorem it is onto $[0,2]$, so it is a bijection,
+and its inverse is continuous (\emph{Real Analysis}, Theorem~6.28: a
+continuous strictly increasing function on an interval has a continuous
+inverse).
+
+(ii) $\psi(C)$ is the continuous
+image of a compact set, hence compact, and measurable. On an open interval $(a,b)$ removed from $[0,1]$ in the
+construction of $C$, $F$ is constant, say equal to $c$, so $\psi$ maps
+$(a,b)$ onto $(a+c,b+c)$, an interval of the same length. The removed
+intervals are pairwise disjoint with union $[0,1]\setminus C$
+(\cref{outer-measure:lem:removed}); so their images are pairwise disjoint
+($\psi$ is injective), and their union is $\psi([0,1]\setminus C)$. By countable
+additivity and
+\cref{measurable-sets:ex:compute}(b),
+$m\bigl(\psi([0,1]\setminus C)\bigr)=m([0,1]\setminus C)=1$. Since
+$\psi(C)$ and $\psi([0,1]\setminus C)$ partition $[0,2]$,
+$m(\psi(C))=2-1=1$.
+
+\Cref{measurable-sets:fig:psi} shows the images under $\psi$ of the
+intervals removed in the first three steps.\withnextfigure
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=6cm,y=1cm]
   % the two segments
@@ -1154,39 +1195,6 @@ a set $\psi(C)$ of measure $2-1=1$ downstairs.}
 \label{measurable-sets:fig:psi}
 \end{figure}
 
-\begin{theorem}[A measurable set that is not Borel]
-\label{measurable-sets:thm:not-borel}
-Let $\psi(x)=x+F(x)$ on $[0,1]$, with $F$ the Cantor function.
-\begin{enumerate}[label=(\roman*)]
-  \item $\psi$ is a continuous strictly increasing bijection of $[0,1]$
-        onto $[0,2]$, with continuous inverse.
-  \item $\psi(C)$ is a compact set of measure $1$.
-  \item There is a set $M\subset C$ that is Lebesgue measurable but not
-        Borel.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-(i) $\psi$ is continuous, strictly increasing as the sum of a strictly
-increasing and an increasing function, with $\psi(0)=0$ and $\psi(1)=2$.
-By the intermediate value theorem it is onto $[0,2]$, so it is a bijection,
-and its inverse is continuous (\emph{Real Analysis}, Theorem~6.28: a
-continuous strictly increasing function on an interval has a continuous
-inverse).
-
-(ii) (See \cref{measurable-sets:fig:psi}.) $\psi(C)$ is the continuous
-image of a compact set, hence compact, and measurable. On an open interval $(a,b)$ removed from $[0,1]$ in the
-construction of $C$, $F$ is constant, say equal to $c$, so $\psi$ maps
-$(a,b)$ onto $(a+c,b+c)$, an interval of the same length. The removed
-intervals are pairwise disjoint with union $[0,1]\setminus C$
-(\cref{outer-measure:lem:removed}); so their images are pairwise disjoint
-($\psi$ is injective), and their union is $\psi([0,1]\setminus C)$. By countable
-additivity and
-\cref{measurable-sets:ex:compute}(b),
-$m\bigl(\psi([0,1]\setminus C)\bigr)=m([0,1]\setminus C)=1$. Since
-$\psi(C)$ and $\psi([0,1]\setminus C)$ partition $[0,2]$,
-$m(\psi(C))=2-1=1$.
-
 (iii) By \cref{measurable-sets:prop:nonmeasurable-subset}, $\psi(C)$
 contains a non-measurable set $W$. Let $M=\psi^{-1}(W)\subset C$. Since $C$
 is null, $M$ is null, hence measurable. If $M$ were Borel, then
@@ -1196,6 +1204,7 @@ $\psi^{-1}\colon[0,2]\to[0,1]$, hence measurable: a contradiction.
 \end{proof}
 
 \begin{pitfall}[Continuous images of measurable sets]
+\pagelabel{measurable-sets:box:continuous-images}
 The proof shows two things that are easy to get wrong. A continuous
 function can map a null set ($C$) onto a set of positive measure
 ($\psi(C)$), so continuous images of measurable sets need not be

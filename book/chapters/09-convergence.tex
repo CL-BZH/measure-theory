@@ -122,10 +122,8 @@ The following four sequences on $\R$ or $[0,1]$, with Lebesgue measure, all
         $0\le j<2^k$, $f_n=\ind_{[j2^{-k},(j+1)2^{-k}]}$. The bump sweeps
         across $[0,1]$ again and again, getting narrower at each pass.
 \end{enumerate}
-\end{example}
-
-\begin{figure}[ht]
-\centering
+\Cref{convergence:fig:bumps} shows the four sequences.\withnextfigure
+\begin{herefigure}
 \begin{tikzpicture}[x=0.9cm,y=0.9cm]
   % (a) horizontal infinity
   \begin{scope}
@@ -179,9 +177,11 @@ point of $[0,1]$ is covered at every level, so $f_n(x)=1$ for
 infinitely many $n$, although the bars shrink. Supports and heights are
 computed from the definitions by \texttt{tools/review\_figures.py}.}
 \label{convergence:fig:bumps}
-\end{figure}
+\end{herefigure}
 
-\begin{table}[ht]
+\end{example}
+
+\begin{table}[H]
 \centering
 \begin{tabular}{@{}lccccc@{}}
 \toprule
@@ -296,7 +296,9 @@ bump keeps coming back to every point.
 No other implication between the five modes holds in general.
 \end{theorem}
 
-\begin{figure}[ht]
+\Cref{convergence:fig:implications} displays the implications of the
+theorem, together with two results proved later in the chapter.\withnextfigure
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[
     mode/.style={draw=bookaccent,rounded corners,thick,fill=bookaccent!6,
@@ -517,6 +519,7 @@ $x=2^{-k_0}$ for $k_0=2$: to its right, no red bar from $f_4$ on).}
 \end{figure}
 
 \begin{keyidea}[What a subsequence buys]
+\pagelabel{convergence:box:subsequence}
 Convergence in measure says the bad sets $\{|f_n-f|\ge\eps\}$ are small;
 a.e.\ convergence needs every point to leave the bad sets eventually. The
 typewriter's bad sets are small but sweep over every point. Passing to a
@@ -554,10 +557,10 @@ integrability asks for the same with one $M$ for the whole family. The
 tall bumps $f_n=n\ind_{[1/n,2/n]}$ fail: for $n\ge M$, the set
 $\{f_n\ge M\}$ is the whole support $[\frac1n,\frac2n]$, so
 $\int_{\{f_n\ge M\}}f_n=n\cdot\frac1n=1$, and the supremum over $n$ is $1$
-for every $M$.
+for every $M$ (upper curve of \cref{convergence:fig:ui}).
 \end{intuition}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=0.75cm,y=3cm]
   \input{figures/ui-tails}
@@ -622,18 +625,11 @@ Throughout the proof, $T(M)=\sup_{u\in\mathcal F}\int_{\{|u|\ge M\}}|u|\,d\mu$
 denotes the supremum of \cref{convergence:def:ui}, so that $\mathcal F$ is
 uniformly integrable exactly when $T(M)\to0$ as $M\to\infty$.
 
-\noindent\begin{minipage}{\linewidth}
 (i) \emph{Uniformly integrable implies bounded in $L^1$ and uniformly
 absolutely continuous.} Let $g\in\mathcal F$, $E\in\mathcal A$ and $M>0$.
 Split $E$ into the part where $|g|<M$ and the part where $|g|\ge M$
-(\cref{convergence:fig:split}):
-\begin{equation}
-\label{convergence:eq:split}
-  \int_E|g|\,d\mu
-  =\int_{E\cap\{|g|<M\}}|g|\,d\mu+\int_{E\cap\{|g|\ge M\}}|g|\,d\mu
-  \le M\mu(E)+T(M) .
-\end{equation}
-{\centering
+(\cref{convergence:fig:split}).\withnextfigure
+\begin{herefigure}
 \begin{tikzpicture}[x=2.1cm,y=1.25cm]
   \input{figures/ui-split}
   \draw[->] (-0.1,0) -- (4.5,0) node[right] {$x$};
@@ -645,8 +641,8 @@ Split $E$ into the part where $|g|<M$ and the part where $|g|\ge M$
   \node[bookaccent,font=\scriptsize] at (1.35,0.25) {$|g|<M$};
   \node[bookaccent,font=\scriptsize] at (3.15,0.25) {$|g|<M$};
   \node[bookpitfall,font=\scriptsize] at (2.2,0.7) {$|g|\ge M$};
-\end{tikzpicture}\par}
-\captionof{figure}{The splitting \eqref{convergence:eq:split} of
+\end{tikzpicture}
+\caption{The splitting \eqref{convergence:eq:split} of
 $\int_E|g|$. The curve is the graph of $|g|$ and $E$ is the interval under
 the brace. On
 the part of $E$ where $|g|<M$ (blue), the area under the graph lies inside
@@ -655,10 +651,16 @@ $\mu(E)$ is small. On the part of $E$ where $|g|\ge M$ (red), the area
 under the graph is at most $T(M)$, the mass that a function of the family
 can carry above the level $M$: small when $M$ is large, uniformly in $g$.}
 \label{convergence:fig:split}
-\end{minipage}
-\medskip
+\end{herefigure}
 
-\noindent The first integral is at most $M\mu(E)$ because the integrand
+The splitting is
+\begin{equation}
+\label{convergence:eq:split}
+  \int_E|g|\,d\mu
+  =\int_{E\cap\{|g|<M\}}|g|\,d\mu+\int_{E\cap\{|g|\ge M\}}|g|\,d\mu
+  \le M\mu(E)+T(M) .
+\end{equation}
+The first integral is at most $M\mu(E)$ because the integrand
 is below $M$ on a subset of $E$; the second is at most
 $\int_{\{|g|\ge M\}}|g|\,d\mu\le T(M)$. Let $\eps>0$ and choose $M>0$ with
 $T(M)\le\frac\eps2$. With $E=X$, \eqref{convergence:eq:split} gives
@@ -834,15 +836,13 @@ For real numbers $a,b$, with $t^+=\max(t,0)$,
 \]
 if $a\ge b$, the right side is $(a-b)+0$; if $a<b$, it is
 $(a-b)+2(b-a)=b-a$. With $a=f_n(x)$ and $b=f(x)$, and since $f_n$, $f$ and
-$(f-f_n)^+\le|f|+|f_n|$ are integrable, integration gives the identity
-illustrated in \cref{convergence:fig:scheffe}:
-
-\noindent\begin{minipage}{\linewidth}
+$(f-f_n)^+\le|f|+|f_n|$ are integrable, integration gives
 \[
   \int|f_n-f|\,d\mu
   =\Bigl(\int f_n\,d\mu-\int f\,d\mu\Bigr)+2\int(f-f_n)^+\,d\mu .
 \]
-{\centering
+\Cref{convergence:fig:scheffe} illustrates this identity.\withnextfigure
+\begin{herefigure}
 \begin{tikzpicture}[x=1.55cm,y=5.2cm]
   \input{figures/scheffe}
   \draw[->] (-3.2,0) -- (3.9,0) node[right] {$x$};
@@ -854,8 +854,8 @@ illustrated in \cref{convergence:fig:scheffe}:
   \node[bookpitfall,font=\scriptsize,align=center] (Rd) at (2.9,0.52)
     {$(f_n-f)^+$:\\not controlled by $f$};
   \draw[bookpitfall,->] (Rd.west) -- (1.15,0.42);
-\end{tikzpicture}\par}
-\captionof{figure}{The proof of Scheff\'e's lemma for two densities, $f$
+\end{tikzpicture}
+\caption{The proof of Scheff\'e's lemma for two densities, $f$
 (solid) and $f_n$ (dashed), both of integral $1$ here. The area between the
 graphs is $\int|f_n-f|$. Its blue part, $\int(f-f_n)^+$, lies below the
 graph of $f$, so dominated convergence applies to it. Its red part,
@@ -864,10 +864,9 @@ $\int f_n-\int f+\int(f-f_n)^+$: when the integrals agree, the red area
 equals the blue area (about $\figval{scheffe}{half}$ each here), and
 $\int|f_n-f|$ is twice the blue area.}
 \label{convergence:fig:scheffe}
-\end{minipage}
-\medskip
+\end{herefigure}
 
-\noindent The bracket tends to $0$ by hypothesis. For the last integral,
+The bracket tends to $0$ by hypothesis. For the last integral,
 $f_n\ge0$ gives $f-f_n\le f$, and $f\ge0$, so $0\le(f-f_n)^+\le f$, which is
 integrable; and $(f-f_n)^+\to0$ almost everywhere, because $f_n\to f$ a.e.
 By the dominated convergence theorem, $\int(f-f_n)^+\,d\mu\to0$.

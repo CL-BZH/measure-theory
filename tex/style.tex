@@ -73,6 +73,12 @@
 \tcolorboxenvironment{corollary}{bookthm=bookaccent}
 \tcolorboxenvironment{definition}{bookthm=bookdef}
 \tcolorboxenvironment{example}{bookthm=bookexample}
+% unnumbered worked example, for examples added without renumbering
+\ifcsname example*\endcsname\else
+  \theoremstyle{definition}
+  \newtheorem*{example*}{Example}
+  \tcolorboxenvironment{example*}{bookthm=bookexample}
+\fi
 
 % ---------- pedagogical boxes ---------------------------------------------
 \newtcolorbox{intuition}[1][In words]{bookbox=bookintuition, title={#1}}
@@ -104,6 +110,27 @@
     {\small(this chapter is not written yet)}\par\smallskip}}
 
 \newcommand{\hint}[1]{\par\noindent{\small\itshape Hint: #1}}
+
+% ---------- page anchors for unnumbered items ------------------------------
+% An unnumbered box, example or titled paragraph that later text cites is
+% given a title and \pagelabel{slug:box:name}; it is then cited as
+% "<title> (p.~\pageref{slug:box:name})", never by its position.
+\newcommand{\pagelabel}[1]{\phantomsection\label{#1}}
+
+% ---------- figures kept with their text (see STYLE.md) --------------------
+% herefigure: a figure set exactly where it is written, also inside a box
+% or a proof (\caption and \label as in a figure environment).
+% \withnextfigure, written right after the last word of a paragraph and
+% right before a figure[H] or a herefigure, keeps that paragraph and the
+% figure on the same page.
+\makeatletter
+\newenvironment{herefigure}
+  {\par\addvspace{8pt plus 2pt minus 2pt}\noindent
+   \begin{minipage}{\linewidth}\captionsetup{type=figure}\centering}
+  {\end{minipage}\par\addvspace{8pt plus 2pt minus 2pt}}
+\newcommand{\withnextfigure}{{\interlinepenalty\@M \clubpenalty\@M
+  \widowpenalty\@M \par}\nobreak}
+\makeatother
 
 % ---------- lists right after a run-in theorem head start on a new line ----
 \makeatletter

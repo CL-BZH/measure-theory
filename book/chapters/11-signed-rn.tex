@@ -328,7 +328,8 @@ Likewise $\nu$ vanishes on every measurable subset of $\tilde P\setminus P$
 (\cref{signed-rn:exr:hahn-unique} draws the consequence for $|\nu|$). For
 $\nu=hm$ as in \cref{signed-rn:fig:hahn}, one Hahn decomposition is
 $P=\{h\ge0\}$, $N=\{h<0\}$; the points where $h=0$ can go to either side.
-The smallest example shows the same thing: on $X=\{1,2,3\}$ with
+\pagelabel{signed-rn:par:three-point}The smallest example shows the same
+thing: on $X=\{1,2,3\}$ with
 $\nu(\{1\})=2$, $\nu(\{2\})=-1$, $\nu(\{3\})=0$, the Hahn decompositions
 are $(P,N)=(\{1\},\{2,3\})$ and $(\{1,3\},\{2\})$, and
 $\alpha=\sup_A\nu(A)=2$ is attained by both sets $P$.
@@ -439,7 +440,9 @@ $\int_Bh\,d\mu\le0$ for $B\subset N$. So
 \]
 that is, $\nu^+=h^+\mu$, $\nu^-=h^-\mu$ and $|\nu|=|h|\mu$: the Jordan
 decomposition of a measure with a density is the decomposition
-$h=h^+-h^-$ of the density. In the three-point example above,
+$h=h^+-h^-$ of the density. For the signed measure on
+$\{1,2,3\}$ of p.~\pageref{signed-rn:par:three-point}, with
+$\nu(\{1\})=2$, $\nu(\{2\})=-1$ and $\nu(\{3\})=0$,
 $\nu^+=2\delta_1$, $\nu^-=\delta_2$ and $|\nu|=2\delta_1+\delta_2$, so
 $|\nu|(X)=3$ while $|\nu(X)|=|2-1+0|=1$: the total variation adds the
 positive and negative masses instead of letting them cancel.
@@ -654,7 +657,9 @@ $\lambda=0$ (third observation after \cref{signed-rn:def:ac}), and
 $\nu=h\mu$.
 \end{proof}
 
-\paragraph{A finite example.} On $X=\{1,2,3\}$ with all subsets, a measure
+\begin{example*}[The Lebesgue decomposition on a three-point space]
+\pagelabel{signed-rn:box:lebesgue-finite}
+On $X=\{1,2,3\}$ with all subsets, a measure
 is given by the masses of the three points. Let $\mu$ have masses
 $(1,2,0)$ and $\nu$ have masses $(3,1,5)$
 (\cref{signed-rn:fig:lebesgue-finite}). The only non-empty $\mu$-null set
@@ -672,9 +677,7 @@ has mass, the value $h(3)$ is arbitrary because $\{3\}$ is $\mu$-null
 (``unique $\mu$-almost everywhere''), and the singular part collects the
 mass of $\nu$ that sits where $\mu$ sees nothing.
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\noindent
+\begin{herefigure}
 \begin{tikzpicture}[x=1.3cm,y=0.55cm]
   \draw[->] (0.3,0) -- (4.2,0);
   \draw[->] (0.3,0) -- (0.3,5.8) node[above,font=\scriptsize] {mass};
@@ -704,15 +707,15 @@ mass of $\nu$ that sits where $\mu$ sees nothing.
   \node[bookpitfall,font=\scriptsize] at (3,5.4) {$\lambda$};
   \node[font=\small] at (2.2,-1.6) {$\nu=h\mu+\lambda$};
 \end{tikzpicture}
-\captionof{figure}{The Lebesgue decomposition on a three-point space. Left:
+\caption{The Lebesgue decomposition on a three-point space. Left:
 the masses of $\mu$ (blue), which are $1,2,0$, and of $\nu$ (orange),
 which are $3,1,5$. Right: $\nu$ split into its part with a density (green
 bars, of heights $h(1)\mu(\{1\})=3\cdot1$ and
 $h(2)\mu(\{2\})=\frac12\cdot2$) and its singular part $\lambda=5\delta_3$
 (red bar), carried by the point $3$, which is $\mu$-null.}
 \label{signed-rn:fig:lebesgue-finite}
-\end{minipage}
-\end{center}
+\end{herefigure}
+\end{example*}
 
 \begin{corollary}[Radon--Nikodym theorem]
 \label{signed-rn:cor:rn}
@@ -905,7 +908,9 @@ $\mu_{ac}\ll m$, and $\mu_{sc}=\lambda$. Since
 $\lambda(\{x\})\le\mu_c(\{x\})=0$ for every $x$, $\mu_{sc}$ has no atoms.
 \end{proof}
 
-\begin{figure}[ht]
+\Cref{signed-rn:fig:three-parts} shows the distribution function of a
+measure on $[0,1]$ with all three parts.\withnextfigure
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=7.5cm,y=5cm]
   \draw[->] (-0.1,0) -- (1.12,0) node[right] {$x$};
@@ -945,10 +950,9 @@ mutually singular, as for distributions concentrated on two disjoint
 low-dimensional surfaces, no likelihood ratio exists. This is one
 motivation for comparing such distributions with Wasserstein distances
 rather than divergences, as in Wasserstein GANs.
-\end{mlthread}
-
-\begin{figure}[ht]
-\centering
+\Cref{signed-rn:fig:likelihood} shows the likelihood ratio of two normal
+laws.\withnextfigure
+\begin{herefigure}
 \begin{tikzpicture}[x=1.2cm,y=6cm]
   \input{figures/likelihood}
   \draw[->] (-3.6,0) -- (4.7,0) node[right] {$x$};
@@ -974,7 +978,9 @@ on average the weight is $\E_Q[L]=1$. Here
 $\mathrm{KL}(P\Vert Q)=\E_P[X-\frac12]=\frac12$. Both values are checked
 by numerical integration in \texttt{tools/review\_figures.py}.}
 \label{signed-rn:fig:likelihood}
-\end{figure}
+\end{herefigure}
+
+\end{mlthread}
 
 \begin{sources}
 \textbf{Axler.} Chapter~9 treats real and complex measures: total

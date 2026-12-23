@@ -208,9 +208,7 @@ as $R\uparrow\infty$) their limits are
 $\int_{(0,1]}x^{-s}\,dm$ and $\int_{[1,\infty)}x^{-s}\,dm$. This proves
 the two equivalences.
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=4cm,y=0.42cm]
   \input{figures/lp-powers}
   \draw[->] (1,0) -- (3.1,0) node[right] {$p$};
@@ -225,7 +223,7 @@ the two equivalences.
   \node[font=\scriptsize,bookpitfall,anchor=west] at (2.05,2.6)
   {$\int_{[1,\infty)}x^{-p}\,dm=\frac1{p-1}$};
 \end{tikzpicture}
-\captionof{figure}{The two functions of \cref{lp:ex:powers}: $\|f\|_p^p$ for
+\caption{The two functions of \cref{lp:ex:powers}: $\|f\|_p^p$ for
 $f(x)=x^{-1/2}$ on $(0,1]$ (blue) is finite exactly for $p<2$, and
 $\|g\|_p^p$ for $g(x)=\frac1x$ on $[1,\infty)$ (red) exactly for $p>1$.
 On $\R$, $f$ is in $L^1$ but not in $L^2$, and $g$ is in $L^2$ but not in
@@ -233,10 +231,9 @@ $L^1$. For instance, at $p=1.5$ the values are $\figval{lp-powers}{f}$ and
 $\figval{lp-powers}{g}$, checked by
 numerical integration in \texttt{tools/review\_figures.py}.}
 \label{lp:fig:powers}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
-For example, $x^{-1/2}$ on $(0,1]$ is in $L^1$ ($ap=\frac12<1$) but not
+For example (\cref{lp:fig:powers}), $x^{-1/2}$ on $(0,1]$ is in $L^1$ ($ap=\frac12<1$) but not
 in $L^2$ ($ap=1$), while $x^{-1}$ on $[1,\infty)$ is in $L^2$ ($ap=2>1$)
 but not in $L^1$ ($ap=1$). So on $\R$ neither of $L^1$ and $L^2$ contains
 the other, and the same functions with other exponents show that there is
@@ -755,9 +752,7 @@ $(v_n)$ converges to some $u\in H$, and $u\in V$ because $V$ is closed. By
 the reverse triangle inequality,
 $\bigl|\|f-v_n\|-\|f-u\|\bigr|\le\|v_n-u\|\to0$, so $\|f-u\|=d$.
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=1.25cm,y=1.25cm]
   \fill[bookaccent!10] (-0.3,-0.35) rectangle (8.3,0.35);
   \draw[bookaccent,thick] (-0.3,0) -- (8.3,0);
@@ -782,7 +777,7 @@ $\bigl|\|f-v_n\|-\|f-u\|\bigr|\le\|v_n-u\|\to0$, so $\|f-u\|=d$.
   \node[bookpitfall,font=\scriptsize,anchor=west] at (4.0,0.9)
     {$\ge d$};
 \end{tikzpicture}
-\captionof{figure}{Step~1 of the proof of \cref{lp:thm:projection}, drawn in
+\caption{Step~1 of the proof of \cref{lp:thm:projection}, drawn in
 a plane containing $f$, $v_n$ and $v_m$; the subspace $V$ is the
 horizontal line and $d$ (dashed) is the distance from $f$ to $V$. The
 midpoint of $v_n$ and $v_m$ (red) lies in $V$, so the red segment has
@@ -790,8 +785,7 @@ length at least $d$. If the two black segments have lengths close to $d$,
 the parallelogram identity leaves no room: $v_n$ and $v_m$ must be close
 to each other.}
 \label{lp:fig:midpoint}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
 \emph{Step 2: a closest point $u$ satisfies $f-u\perp V$.} Let $u\in V$
 with $\|f-u\|=d$, and $v\in V$. For every $t\in\R$, $u+tv\in V$, so by
@@ -817,12 +811,10 @@ point of $V$ is.
 
 \emph{Conclusion.} By Step~1 there is a closest point $u$; by Step~2,
 $f-u\perp V$; by Step~3 applied to $w=u$, $u$ is the only closest point,
-which we call $Pf$. If $v\in V$ satisfies $f-v\perp V$, Step~3 applied to
+which we call $Pf$ (\cref{lp:fig:projection}). If $v\in V$ satisfies $f-v\perp V$, Step~3 applied to
 $w=v$ shows that $v$ is the closest point, so $v=Pf$.
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \begin{tikzpicture}[scale=1.1]
   \fill[bookaccent!10] (-0.5,-0.6) -- (4.6,-0.6) -- (5.6,1.0) --
     (0.5,1.0) -- cycle;
@@ -840,12 +832,11 @@ $w=v$ shows that $v$ is the closest point, so $v=Pf$.
   \draw[->,black!60] (O) -- (W) node[below right] {$v$};
   \draw[black!60,dotted] (W) -- (F);
 \end{tikzpicture}
-\captionof{figure}{Orthogonal projection onto a closed subspace $V$: $Pf$ is the
+\caption{Orthogonal projection onto a closed subspace $V$: $Pf$ is the
 point of $V$ closest to $f$, characterized by $f-Pf\perp V$. Any other
 $v\in V$ is farther from $f$ (dotted), by Pythagoras.}
 \label{lp:fig:projection}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
 \emph{Properties.} \emph{Linearity:} for $f,g\in H$ and $a,b\in\R$, the
 point $aPf+bPg$ is in $V$, and

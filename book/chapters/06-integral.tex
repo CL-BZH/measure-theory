@@ -135,7 +135,9 @@ $\int\ind_\Q\,dm=m(\Q)=0$. The value $+\infty$ occurs: $\int\ind_{[0,\infty)}
 non-negative simple function, so $\int_E\varphi\,d\mu=\sum_ia_i\,\mu(B_i\cap
 E)$.
 
-\paragraph{Value times length of the level set.} Let
+\begin{example*}[Value times length of the level set]
+\pagelabel{integral:box:level-sets}
+Let
 $f(x)=0.5+0.35\sin(2\pi x)+0.1x$ on $[0,1]$, with Lebesgue measure, and
 let $\varphi_2=\lfloor4f\rfloor/4$ be the simple function that rounds $f$
 down to a multiple of $\frac14$
@@ -155,9 +157,7 @@ By \cref{integral:def:simple},
 The integral is organised by the \emph{values} of the function, not by a
 partition of the $x$-axis.
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=10cm,y=5cm,
   declare function={f(\x)=0.5+0.35*sin(360*\x)+0.1*\x;}]
   \foreach \y in {0.25,0.5,0.75,1} \draw[black!12] (0,\y) -- (1,\y);
@@ -175,7 +175,7 @@ partition of the $x$-axis.
   \node[bookexample] at (0.72,0.19) {$\frac14$:
     $\figval{level-sets}{len1}$};
 \end{tikzpicture}
-\captionof{figure}{The simple function $\varphi_2=\lfloor4f\rfloor/4$ of
+\caption{The simple function $\varphi_2=\lfloor4f\rfloor/4$ of
 the function $f$ of \cref{measurable-functions:fig:simple} (pale red),
 drawn with one colour per value: $0$ (grey), $\frac14$ (orange), $\frac12$
 (green), $\frac34$ (blue). The thick bars under the axis mark, in the same
@@ -183,8 +183,8 @@ colours, the level sets $\{\varphi_2=c\}$, each a union of intervals. The
 integral adds ``value times length of the level set''. Lengths computed by
 \texttt{tools/chapter6\_figures.py}.}
 \label{integral:fig:level-sets}
-\end{minipage}
-\end{center}
+\end{herefigure}
+\end{example*}
 
 \begin{proposition}[Properties of the simple integral]
 \label{integral:prop:simple}
@@ -287,9 +287,7 @@ Let $f,g\colon X\to[0,\infty]$ be measurable.
 \end{enumerate}
 \end{proposition}
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=9cm,y=1.15cm]
   \fill[bookaccent!25] (0,0) rectangle (0.5,1);
   \draw[->] (0,0) -- (1.08,0) node[right] {$x$};
@@ -309,7 +307,7 @@ Let $f,g\colon X\to[0,\infty]$ be measurable.
   \node[bookaccent,font=\scriptsize,anchor=west] at (0.52,0.16)
     {$\{f\ge t\}=[0,\frac12]$};
 \end{tikzpicture}
-\captionof{figure}{Markov's inequality (\cref{integral:prop:first}(iii))
+\caption{Markov's inequality (\cref{integral:prop:first}(iii))
 for $f(x)=3(1-x)^2+\frac12(1-x)$ on $[0,1]$ (red) and the level $t=1$
 (dashed). The set $\{f\ge t\}$ is $[0,\frac12]$ (thick blue segment on the
 axis), since $f$ is decreasing and
@@ -320,8 +318,7 @@ so its area $t\,m(\{f\ge t\})=1\cdot\frac12$ is at most $\int
 f\,dm=3\cdot\frac13+\frac12\cdot\frac12=\frac54$ (a Riemann integral, by
 \cref{integral:prop:riemann} below).}
 \label{integral:fig:markov}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
 \begin{proof}
 In each item, ``simple $\varphi$ below $f$'' means a simple function with
@@ -452,9 +449,7 @@ functions must be non-negative for their integrals to be defined at this
 stage; \cref{integral:exr:fatou-sign} shows what goes wrong with negative
 functions.
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=7cm,y=0.85cm]
   \begin{scope}
     \clip (-0.05,-0.3) rectangle (1.1,5.3);
@@ -471,7 +466,7 @@ functions.
   \node[font=\scriptsize,bookaccent,anchor=south] at (0.62,2.4)
   {$f_n=\min(f,n)$, $n=1,2,3,4$};
 \end{tikzpicture}
-\captionof{figure}{Monotone convergence for $f(x)=1/\sqrt x$ on $(0,1]$ and the
+\caption{Monotone convergence for $f(x)=1/\sqrt x$ on $(0,1]$ and the
 truncations $f_n=\min(f,n)$, which increase to $f$. The truncation is at
 $x=1/n^2$, and
 $\int_0^1f_n\,dm=n\cdot\frac1{n^2}+\int_{1/n^2}^1x^{-1/2}\,dx=2-\frac1n$:
@@ -481,8 +476,7 @@ $n=1,\dots,4$, increasing to
 $\int_0^1f\,dm=2$, although $f$ is unbounded. Data and integrals from
 \texttt{tools/review\_figures.py}.}
 \label{integral:fig:mct}
-\end{minipage}
-\end{center}
+\end{herefigure}
 
 In \cref{integral:fig:mct} the limit function $f(x)=1/\sqrt x$ is
 unbounded, and no Riemann sum can handle it directly; monotone convergence
@@ -802,8 +796,8 @@ the restriction to $E$ of a measurable $f$ on $X$, then $\tilde h=
 f\ind_E$, so this is the integral $\int_Ef\,d\mu$ defined above.
 \end{definition}
 
-For instance, translation invariance (\cref{integral:lem:translation})
-extends to integrable $h$ on $\R^d$: the positive and negative parts of
+\pagelabel{integral:par:translation-integrable}For instance, translation
+invariance (\cref{integral:lem:translation}) extends to integrable $h$ on $\R^d$: the positive and negative parts of
 $h(\cdot+y)$ are $h^+(\cdot+y)$ and $h^-(\cdot+y)$, whose integrals are
 those of $h^+$ and $h^-$, so $\int h(x+y)\,dx=\int h(x)\,dx$.
 
@@ -898,8 +892,8 @@ $|f|$ can be measurable when $f$ is not
 not make $f$ integrable: measurability of $f$ is part of the definition.
 And $\int f$ is not defined when $\int f^+=\int f^-=\infty$, even though
 it might be tempting to cancel: $\frac{\sin x}{x}$ on $[0,\infty)$ is such
-a function (pitfall on conditional convergence in
-\cref{why-measure:sec:unbounded}).
+a function (the pitfall \emph{Conditional convergence},
+p.~\pageref{why-measure:pitfall:sinc}).
 \end{pitfall}
 
 % =====================================================================
@@ -1006,7 +1000,9 @@ $f_n=t_n-t_{n-1}$ for $n\ge2$. Then $\sum_{n\le N}f_n=t_N\to0$ at every
 point, while $\int f_1=1$ and $\int f_n=1-1=0$ for $n\ge2$: the series of
 the integrals has sum $1$, and the integral of the sum is $0$.
 
-\paragraph{A worked example.} We compute
+\begin{example*}[A limit computed by dominated convergence]
+\pagelabel{integral:box:dct-example}
+We compute
 \[
   \lim_{n\to\infty}\int_{(0,\infty)}f_n\,dm,\qquad
   f_n(x)=\frac{n\sin(x/n)}{x\,(1+x^2)} .
@@ -1037,9 +1033,7 @@ No antiderivative of $f_n$ was needed: only the limit of the integrands
 and one bound that does not depend on $n$
 (\cref{integral:fig:dct-example}).
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=1.5cm,y=4cm]
   \draw[->] (0,0) -- (8.4,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,1.15);
@@ -1071,7 +1065,7 @@ and one bound that does not depend on $n$
     \node[font=\tiny,anchor=south] at (4.5,0.108) {zoom on $[3,6]$};
   \end{scope}
 \end{tikzpicture}
-\captionof{figure}{The worked example of dominated convergence:
+\caption{The worked example of dominated convergence:
 $f_n(x)=\frac{n\sin(x/n)}{x(1+x^2)}$ for $n=1,2,4$ (blue) and the
 dominating function $g(x)=\frac1{1+x^2}$ (red), which is also the
 pointwise limit. Near $0$ the curves cannot be told apart. The zoom on
@@ -1080,8 +1074,8 @@ $f_1\le f_2\le f_4\le g$ there; $f_1$ becomes negative after $x=\pi$,
 which is why the domination is stated for $|f_n|$. In the zoom each
 label is at the left end of its curve.}
 \label{integral:fig:dct-example}
-\end{minipage}
-\end{center}
+\end{herefigure}
+\end{example*}
 
 \begin{keyidea}[Three convergence theorems]
 \begin{itemize}
@@ -1099,7 +1093,9 @@ not follow their limit.
 \end{keyidea}
 
 
-\paragraph{Why no integrable function dominates the tents.} Recall that
+\begin{example*}[No integrable function dominates the tents]
+\pagelabel{integral:box:envelope}
+Recall that the tents $f_n$ of \cref{why-measure:ex:spike} satisfy
 $f_n(x)=4n^2x$ for $0\le x\le\frac1{2n}$. Let $F=\sup_nf_n$; a function
 $g$ with $f_n\le g$ for every $n$ satisfies $g\ge F$. We show that
 $F(x)\ge\frac1{4x}$ for $0<x\le\frac12$. Fix such an $x$ and let
@@ -1122,9 +1118,7 @@ So $\int g\,dm=\infty$ for every $g$ that dominates all the tents
 (\cref{integral:fig:envelope}), and dominated convergence does not apply
 to them.
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=9cm,y=0.5cm]
   \begin{scope}
     \clip (0,0) rectangle (1.05,9.5);
@@ -1140,7 +1134,7 @@ to them.
   \node[font=\scriptsize,bookaccent,anchor=west] at (0.13,8.4) {$f_4$};
   \node[font=\scriptsize,bookaccent,anchor=west] at (0.52,2.1) {$f_1$};
 \end{tikzpicture}
-\captionof{figure}{The tents $f_1,\dots,f_4$ of \cref{why-measure:ex:spike} (blue)
+\caption{The tents $f_1,\dots,f_4$ of \cref{why-measure:ex:spike} (blue)
 and their upper envelope $F=\sup_nf_n$ (red, cut off at height $9.5$).
 Every function that dominates all the tents lies above $F$, hence above
 $\frac1{4x}$ on $(0,\frac12]$ (dashed), whose integral over
@@ -1149,8 +1143,8 @@ $\figval{tent-envelope}{a2}$, $\figval{tent-envelope}{a3}$ for
 $a=10^{-1},10^{-2},10^{-3}$, without bound as $a\to0$. Data from
 \texttt{tools/review\_figures.py}.}
 \label{integral:fig:envelope}
-\end{minipage}
-\end{center}
+\end{herefigure}
+\end{example*}
 
 \begin{corollary}[Bounded convergence]
 \label{integral:cor:bounded}
@@ -1458,8 +1452,8 @@ Riemann's rearrangement theorem
 A series is not a family: its sum depends on the order of $\N$, and it
 plays the role of the improper integral. A series that converges but not
 absolutely, such as $\sum_n(-1)^{n+1}/n$, is in the position of
-$\int_0^\infty\frac{\sin x}{x}\,dx$ (the pitfall on conditional
-convergence in \cref{why-measure:pitfall:sinc}): it
+$\int_0^\infty\frac{\sin x}{x}\,dx$ (the pitfall \emph{Conditional convergence},
+p.~\pageref{why-measure:pitfall:sinc}): it
 has a value, but only as a limit in a stated order, and it is not a
 summable family. Riemann's rearrangement theorem (the terms of such a
 series can be reordered to give any real sum: \emph{Real Analysis},

@@ -165,8 +165,7 @@ martingale, apply this to the submartingales $X$ and $-X$.
 each conditional expectation is an average over two equally likely
 continuations.
 
-\medskip\noindent\begin{minipage}{\linewidth}
-{\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=2.6cm,y=0.72cm,
     val/.style={draw,fill=white,rounded corners=1pt,inner sep=2pt,
       font=\small}]
@@ -189,8 +188,8 @@ continuations.
     \node[anchor=west,font=\scriptsize] at (3.22,\s) {$S_3=\s$};
   \foreach \n in {0,1,2,3}
     \node[font=\small] at (\n,-4.1) {$n=\n$};
-\end{tikzpicture}\par}
-\captionof{figure}{Doob's martingale $X_n=\E[X\mid\mathcal F_n]$ for
+\end{tikzpicture}
+\caption{Doob's martingale $X_n=\E[X\mid\mathcal F_n]$ for
 $X=\max(S_3,0)$, where $S$ is the simple random walk and
 $\mathcal F_n=\sigma(\xi_1,\dots,\xi_n)$. Time runs to
 the right; a step up is $\xi_k=+1$, a step down $\xi_k=-1$, and the height
@@ -201,8 +200,7 @@ $\frac{2+0.5}2=1.25$ and $\frac{1.25+0.25}2=0.75$. The first box is
 $\E[X]=\frac{3+3\cdot1}8=0.75$ (the values $3,1,0,0$ of $X$ have
 probabilities $\frac18,\frac38,\frac38,\frac18$).}
 \label{martingales:fig:tree}
-\end{minipage}
-\medskip
+\end{herefigure}
 
 % =====================================================================
 \section{Strategies and stopping times}
@@ -393,10 +391,8 @@ same reasoning gives $\E[\tau]=ab=24$ (proved in
 walks
 (\texttt{tools/chapter16\_figures.py}) gives $\figval{gamblers-ruin}{pb}$ and
 $\figval{gamblers-ruin}{tau}$.
-\end{example}
-
-\begin{figure}[ht]
-\centering
+\Cref{martingales:fig:ruin} shows six simulated paths for $a=4$, $b=6$.\withnextfigure
+\begin{herefigure}
 \begin{tikzpicture}
   \draw[->] (0,0) -- (8.0,0) node[right] {$n$};
   \draw[->] (0,-1.6) -- (0,2.3) node[above] {$S_n$};
@@ -415,7 +411,9 @@ paths with $\tau\le32$ are drawn). By optional stopping, a path ends
 at $6$ with probability $\frac4{10}$, and $\E[\tau]=24$
 (\cref{martingales:exr:ruin-time}).}
 \label{martingales:fig:ruin}
-\end{figure}
+\end{herefigure}
+
+\end{example}
 
 \begin{pitfall}[Unbounded strategies]
 Letting $a\to\infty$ in the gambler's ruin, the walk reaches $b=1$ with
@@ -571,8 +569,7 @@ non-zero.
 \Cref{martingales:fig:upcrossings} shows the upcrossings of one path, and the
 strategy used in the proof of the next lemma.
 
-\medskip\noindent\begin{minipage}{\linewidth}
-{\centering
+\begin{herefigure}
 \begin{tikzpicture}[x=0.2cm,y=0.5cm]
   \input{figures/upcrossings}
   \draw[->] (0,0) -- (62,0) node[right] {$k$};
@@ -580,8 +577,8 @@ strategy used in the proof of the next lemma.
   \draw[black!50,dashed] (0,2) -- (60,2) node[right,black] {$b=2$};
   \draw (0,-2.6) -- (0,3.6);
   \foreach \y in {-2,0,2} \node[left,font=\scriptsize] at (0,\y) {$\y$};
-\end{tikzpicture}\par}
-\captionof{figure}{Upcrossings of $[a,b]=[-1,2]$ by a simulated simple random walk
+\end{tikzpicture}
+\caption{Upcrossings of $[a,b]=[-1,2]$ by a simulated simple random walk
 (a martingale) up to time $n=60$. The greedy times $s_j$ (red: first time
 at or below $a$) and $t_j$ (green: first later time at or above $b$) give
 $U_{60}[-1,2]=3$ completed upcrossings and a fourth in progress. The
@@ -590,8 +587,7 @@ Step~2 holds the process; each completed stretch gains at least
 $b-a=3$ for $Y=(X-a)^+$, and the last one, still open at time $60$,
 gains $Y_{60}=(0-a)^+=1\ge0$. Data from \texttt{tools/review\_figures.py}.}
 \label{martingales:fig:upcrossings}
-\end{minipage}
-\medskip
+\end{herefigure}
 
 
 \begin{lemma}[Upcrossing inequality]
@@ -703,8 +699,7 @@ $-X_n$, hence $X_n$, converges almost surely.
 \end{proof}
 
 
-\medskip\noindent\begin{minipage}{\linewidth}
-{\centering
+\begin{herefigure}
 \begin{tikzpicture}
   \draw[->] (0,0) -- (8.3,0) node[right] {$n$};
   \draw[->] (0,0) -- (0,3.3) node[above] {$M_n$};
@@ -716,8 +711,8 @@ $-X_n$, hence $X_n$, converges almost surely.
     \draw (0.05,\y) -- (-0.05,\y) node[left,font=\scriptsize] {$\l$};
   }
   \input{figures/polya}
-\end{tikzpicture}\par}
-\captionof{figure}{Eight runs of P\'olya's urn (\cref{martingales:exr:polya}) over
+\end{tikzpicture}
+\caption{Eight runs of P\'olya's urn (\cref{martingales:exr:polya}) over
 $1000$ draws, on a logarithmic time axis
 (\texttt{tools/chapter16\_figures.py}). The proportion $M_n$ of red balls
 is a martingale with values in $[0,1]$; each run converges, but to its own
@@ -726,8 +721,7 @@ and
 $\figval{polya}{max}$). The limit is uniform on $[0,1]$, as shown in the
 exercise.}
 \label{martingales:fig:polya}
-\end{minipage}
-\medskip
+\end{herefigure}
 
 
 \noindent \Cref{martingales:fig:polya} shows the convergence theorem at work on
