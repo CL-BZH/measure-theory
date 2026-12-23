@@ -9,10 +9,10 @@ continuous.}
 
 \begin{essthm}[2]{Vitali covering lemma, finite version}
   {differentiation:lem:vitali-finite} Let $B_1,\dots,B_n$ be open balls in
-$\R^d$. There are pairwise disjoint balls $B'_1,\dots,B'_k$ among them such
-that $\bigcup_iB_i\subset \bigcup_j3B'_j$, where $3B$ is the ball with the
+$\R^d$. There are pairwise disjoint balls $D_1,\dots,D_k$ among them such
+that $\bigcup_iB_i\subset \bigcup_j3D_j$, where $3B$ is the ball with the
 same centre and three times the radius. Hence, for Lebesgue measure $m$,
-$m\bigl(\bigcup_iB_i\bigr)\le3^d\sum_jm(B'_j)$. \inwords{greedy choice: take
+$m\bigl(\bigcup_iB_i\bigr)\le3^d\sum_jm(D_j)$. \inwords{greedy choice: take
 the largest ball, discard the balls that meet it (they lie in its triple), and
 repeat.}
 \end{essthm}
@@ -43,9 +43,9 @@ Let $f\in\mathcal L^1(\R^d)$, with maximal function $Mf$, and $t>0$. Let $K$
 be a compact subset of the open set $\{Mf>t\}$. Each $x\in K$ is the centre of
 a ball $B_x$ with $\int_{B_x}|f|>t\,m(B_x)$. Finitely many of these balls
 cover $K$; the covering lemma (\bk{differentiation:lem:vitali-finite}) gives
-disjoint ones $B'_1,\dots,B'_k$ with
-$m(K)\le3^d\sum_jm(B'_j)<\frac{3^d}t\sum_j
-\int_{B'_j}|f|\le\frac{3^d}t\int|f|$. An open set is an increasing union of
+disjoint ones $D_1,\dots,D_k$ with
+$m(K)\le3^d\sum_jm(D_j)<\frac{3^d}t\sum_j
+\int_{D_j}|f|\le\frac{3^d}t\int|f|$. An open set is an increasing union of
 compact sets, so the bound passes to $\{Mf>t\}$.
 \end{essproof}
 

@@ -48,33 +48,56 @@ integrable function is finite almost everywhere
 (\cref{integral:prop:first}(v)); in this chapter we replace it by $0$ on
 the null set where it is infinite, which changes no integral, so that
 integrable functions are real-valued.
-$B(x,r)=\{y:|y-x|<r\}$ is the open ball of centre $x$ and radius $r>0$,
-and $cB(x,r)=B(x,cr)$. By \cref{measurable-sets:lem:invariance},
+$B(x,r)=\{y:|y-x|<r\}$ is the open ball of centre $x$ and radius $r>0$.
+For a ball $B=B(x,r)$ and $c>0$, $cB=B(x,cr)$ is the ball with the same
+centre and $c$ times the radius; we write $r(B)=r$ for the radius of $B$.
+By \cref{measurable-sets:lem:invariance},
 $m(B(x,r))=r^dm(B(0,1))$, and $0<m(B(0,1))<\infty$ because $B(0,1)$
 contains a small cube and lies in a large one. In particular
-$m(3B)=3^dm(B)$.
+$m(3B)=3^dm(B)$ for every ball $B$, and $m(B(x,r))$ does not depend on the
+centre $x$.
 
 \begin{lemma}[Vitali covering lemma, finite version]
 \label{differentiation:lem:vitali-finite}
 Let $B_1,\dots,B_n$ be open balls in $\R^d$. There are disjoint balls
-$B'_1,\dots,B'_k$ among them with
+$D_1,\dots,D_k$ among them with
 \[
-  B_1\cup\dots\cup B_n\subset3B'_1\cup\dots\cup3B'_k,
+  B_1\cup\dots\cup B_n\subset3D_1\cup\dots\cup3D_k,
   \qquad\text{hence}\qquad
-  m\Bigl(\bigcup_{i=1}^{n}B_i\Bigr)\le3^d\sum_{j=1}^{k}m(B'_j).
+  m\Bigl(\bigcup_{i=1}^{n}B_i\Bigr)\le3^d\sum_{j=1}^{k}m(D_j).
 \]
 \end{lemma}
 
 \begin{proof}
-Greedy choice: let $B'_1$ be a ball of largest radius among the $B_i$
-(\cref{differentiation:fig:vitali}). Discard every ball that meets
-$B'_1$, let $B'_2$ be a ball of largest radius among the remaining ones,
-discard the balls that meet it, and so on until no ball is left. The
-chosen balls are disjoint. A discarded ball $B$ meets the chosen ball
-$B'_j$ whose choice made it discarded,
-hence has radius at most that of $B'_j$; every point of $B$ is then within
-$2r(B)+r(B'_j)\le3r(B'_j)$ of the centre of $B'_j$, so $B\subset3B'_j$. A
-chosen ball lies in its own triple. Subadditivity gives the inequality.
+\emph{Step 1: greedy choice} (\cref{differentiation:fig:vitali}). Let $D_1$
+be a ball of largest radius among $B_1,\dots,B_n$. Discard $D_1$ and every
+ball that meets $D_1$. If some balls remain, let $D_2$ be a ball of largest
+radius among the remaining ones, discard $D_2$ and every remaining ball
+that meets $D_2$, and so on. Each step discards at least one ball, so the
+process stops after $k\le n$ steps, when no ball is left.
+
+\emph{Step 2: the chosen balls are disjoint.} For $i<j$, the ball $D_j$ was
+still present after step $i$, so it was not discarded at step $i$: $D_j$
+does not meet $D_i$.
+
+\emph{Step 3: every ball lies in the triple of a chosen ball.} Let $B$ be
+one of $B_1,\dots,B_n$. If $B$ is a chosen ball $D_j$, then
+$B\subset3D_j$. Otherwise $B$ was discarded at some step $j$ because it
+meets $D_j$. At the beginning of step $j$ the ball $B$ was still present,
+and $D_j$ has the largest radius among the balls present; hence
+$r(B)\le r(D_j)$. Let $c$ and $c_j$ be the centres of $B$ and $D_j$, and
+let $z\in B\cap D_j$. For every $y\in B$,
+\[
+  |y-c_j|\le|y-c|+|c-z|+|z-c_j|<r(B)+r(B)+r(D_j)\le3r(D_j),
+\]
+so $y\in3D_j$. Thus $B\subset3D_j$.
+
+\emph{Step 4: the inequality.} By Step~3, monotonicity and subadditivity,
+and $m(3D_j)=3^dm(D_j)$,
+\[
+  m\Bigl(\bigcup_{i=1}^{n}B_i\Bigr)\le m\Bigl(\bigcup_{j=1}^{k}3D_j\Bigr)
+  \le\sum_{j=1}^{k}m(3D_j)=3^d\sum_{j=1}^{k}m(D_j). \qedhere
+\]
 \end{proof}
 
 \begin{figure}[ht]
@@ -91,18 +114,24 @@ chosen ball lies in its own triple. Subadditivity gives the inequality.
                         4.0/1.0/0.4, 0.8/-0.9/0.35} {
     \draw[black!60] (\x,\y) circle (\r);
   }
-  \node[bookaccent] at (0,0) {$B'_1$};
-  \node[bookaccent] at (3.3,0.3) {$B'_2$};
-  \node[bookaccent,font=\small] at (-2.6,2.6) {$3B'_1$};
-  \node[bookaccent,font=\small] at (5.6,2.2) {$3B'_2$};
+  \node[bookaccent] at (0,0) {$D_1$};
+  \node[bookaccent] at (3.3,0.3) {$D_2$};
+  \node[bookaccent,font=\small] at (-2.6,2.6) {$3D_1$};
+  \node[bookaccent,font=\small] at (5.6,2.2) {$3D_2$};
 \end{tikzpicture}
 \caption{The greedy choice in the finite Vitali covering lemma. The
-largest ball $B'_1$ is chosen first, every ball meeting it is discarded,
-then the largest remaining ball $B'_2$ is chosen, and so on. A discarded
-ball (thin) meets a chosen ball at least as large as itself, so it lies
-in that ball's triple (dashed).}
+largest ball $D_1$ is chosen first (shaded), every ball meeting $D_1$ is
+discarded, then the largest remaining ball $D_2$ is chosen (shaded), and
+so on. A discarded ball (thin grey circle) meets a chosen ball at least as
+large as itself, so the discarded ball lies in the triple of that chosen
+ball (dashed circles $3D_1$ and $3D_2$).}
 \label{differentiation:fig:vitali}
 \end{figure}
+
+The lemma replaces a family of overlapping balls by a disjoint subfamily,
+at the price of a fixed factor $3^d$ in measure. Disjointness is what the
+proof of the maximal inequality needs: integrals of one function over
+disjoint balls add up to at most its integral over $\R^d$.
 
 \begin{definition}[Hardy--Littlewood maximal function]
 \label{differentiation:def:maximal}
@@ -119,15 +148,31 @@ $[0,\infty]$.
 
 \begin{lemma}[The maximal function is measurable]
 \label{differentiation:lem:open}
-For every $t\ge0$, the set $\{Mf>t\}$ is open.
+Let $f\in L^1_{\mathrm{loc}}(\R^d)$. For every $t\ge0$, the set $\{Mf>t\}$
+is open. Consequently $Mf\colon\R^d\to[0,\infty]$ is Borel measurable.
 \end{lemma}
 
 \begin{proof}
-If $Mf(x)>t$, choose $r$ with $\int_{B(x,r)}|f|>t\,m(B(x,r))$, and
-$\eta>0$ so small that still $\int_{B(x,r)}|f|>t\,m(B(x,r+\eta))$. For
-$|x'-x|<\eta$, the ball $B(x',r+\eta)$ contains $B(x,r)$, so its average
-of $|f|$ is at least $\int_{B(x,r)}|f|/m(B(x',r+\eta))>t$, and
-$Mf(x')>t$.
+Let $t\ge0$ and $x\in\{Mf>t\}$. By the definition of the supremum $Mf(x)$,
+there is $r>0$ with
+\[
+  \frac1{m(B(x,r))}\int_{B(x,r)}|f|\,dm>t,
+  \qquad\text{that is,}\qquad
+  \int_{B(x,r)}|f|\,dm>t\,m(B(x,r))=t\,r^dm(B(0,1)).
+\]
+The right side is a continuous function of $r$, so there is $\eta>0$ with
+\[
+  \int_{B(x,r)}|f|\,dm>t\,(r+\eta)^dm(B(0,1)).
+\]
+Let $z\in B(x,\eta)$. If $|y-x|<r$, then
+$|y-z|\le|y-x|+|x-z|<r+\eta$; so $B(x,r)\subset B(z,r+\eta)$, and
+\[
+  Mf(z)\ge\frac1{m(B(z,r+\eta))}\int_{B(z,r+\eta)}|f|\,dm
+  \ge\frac1{(r+\eta)^dm(B(0,1))}\int_{B(x,r)}|f|\,dm>t .
+\]
+Thus $B(x,\eta)\subset\{Mf>t\}$; therefore $\{Mf>t\}$ is open. For $t<0$,
+$\{Mf>t\}=\R^d$, because $Mf\ge0$. So $\{Mf>t\}$ is a Borel set for every
+$t\in\R$, and $Mf$ is Borel measurable.
 \end{proof}
 
 \begin{theorem}[Hardy--Littlewood maximal inequality]
@@ -139,23 +184,43 @@ For $f\in\mathcal L^1(\R^d)$ and $t>0$,
 \end{theorem}
 
 \begin{proof}
-Let $U=\{Mf>t\}$, an open set. Let $K\subset U$ be compact. Each $x\in K$
-is the centre of a ball $B_x$ with $\int_{B_x}|f|>t\,m(B_x)$; finitely
-many of these balls cover $K$. By the covering lemma there are disjoint
-balls $B'_1,\dots,B'_k$ among them with
+Let $U=\{Mf>t\}$, an open set by \cref{differentiation:lem:open}.
+
+\emph{Step 1: compact subsets of $U$.} Let $K\subset U$ be compact. For
+each $x\in K$ we have $Mf(x)>t$, so there is a radius $r_x>0$ such that
+the ball $B_x=B(x,r_x)$ satisfies
 \[
-  m(K)\le3^d\sum_jm(B'_j)\le\frac{3^d}t\sum_j\int_{B'_j}|f|
-  \le\frac{3^d}t\int|f| .
+  \frac1{m(B_x)}\int_{B_x}|f|\,dm>t,
+  \qquad\text{that is,}\qquad
+  m(B_x)<\frac1t\int_{B_x}|f|\,dm .
 \]
-If $U\ne\R^d$, $U$ is the increasing union of the sets
-$K_n=\{x\in U:|x|\le n,\ \operatorname{dist}(x,\R^d\setminus U)\ge
-\frac1n\}$. They are bounded and closed, since
-$x\mapsto\operatorname{dist}(x,\R^d\setminus U)$ is continuous and
-positive only on $U$, hence compact; they increase with $n$; and every
-$x\in U$ has positive distance to the closed set $\R^d\setminus U$, so it
-is in $K_n$ for $n$ large. If $U=\R^d$, take $K_n=\{|x|\le n\}$. So by
-continuity from below $m(U)=\lim_nm(K_n)$ satisfies the
-same bound.
+The open balls $B_x$, $x\in K$, cover the compact set $K$, so finitely many
+of them cover $K$. By \cref{differentiation:lem:vitali-finite} there are
+disjoint balls $D_1,\dots,D_k$ among these finitely many with
+\[
+  m(K)\le3^d\sum_{j=1}^{k}m(D_j)
+  <\frac{3^d}t\sum_{j=1}^{k}\int_{D_j}|f|\,dm
+  =\frac{3^d}t\int_{D_1\cup\dots\cup D_k}|f|\,dm
+  \le\frac{3^d}t\int|f|\,dm .
+\]
+The equality uses that the balls $D_j$ are disjoint.
+
+\emph{Step 2: from compact sets to $U$.} We write $U$ as an increasing
+union of compact sets $K_1\subset K_2\subset\cdots$. If $U=\R^d$, take
+$K_n=\{x:|x|\le n\}$. If $U\ne\R^d$, let
+$\rho(x)=\operatorname{dist}(x,\R^d\setminus U)$ and
+\[
+  K_n=\bigl\{x\in\R^d:|x|\le n,\ \rho(x)\ge\tfrac1n\bigr\}.
+\]
+The function $\rho$ is continuous, so $K_n$ is closed; $K_n$ is bounded;
+therefore $K_n$ is compact. A point with $\rho(x)>0$ is not in
+$\R^d\setminus U$, so $K_n\subset U$. The sets $K_n$ increase with $n$.
+Finally every $x\in U$ has $\rho(x)>0$, because $\R^d\setminus U$ is
+closed; so $x\in K_n$ as soon as $n\ge|x|$ and $\frac1n\le\rho(x)$. Hence
+$U=\bigcup_nK_n$. By continuity from below and Step~1,
+\[
+  m(U)=\lim_{n\to\infty}m(K_n)\le\frac{3^d}t\int|f|\,dm . \qedhere
+\]
 \end{proof}
 
 \begin{intuition}
@@ -228,22 +293,39 @@ bounded boxes, so $\varphi=\sum_ic_i\ind_{A'_i}$ is a finite linear
 combination of indicators of bounded boxes, and
 $\int|\psi-\varphi|\le\sum_i|c_i|m(A_i\symdiff A'_i)<\eps/3$.
 
-\emph{Boxes.} It remains to approximate the indicator of one bounded box
-$B$ within any $\eta>0$; doing this for each box in $\varphi$ with
-$\eta$ small enough gives $g$ with $\int|\varphi-g|<\eps/3$, and then
-$\int|f-g|<\eps$. A box differs from the closed box
-$\bar B=\prod_{i=1}^{d}[\alpha_i,\beta_i]$ with the same end points by a
-null set, as in the proof of \cref{measurable-sets:cor:borel}, so we may
-take $B=\bar B$. A box with some $\alpha_i=\beta_i$ is null, and its
-indicator vanishes almost everywhere: discard it. So $\alpha_i<\beta_i$
-for every $i$. Let
-$g_\delta(x)=\prod_ig_{\delta,i}(x_i)$, where $g_{\delta,i}$ is the
-trapezoid of \cref{riemann-lebesgue:thm:density} for $[\alpha_i,\beta_i]$.
-It is continuous, $0\le g_\delta\le1$, $g_\delta=1$ on $B$ and
-$g_\delta=0$ outside $B_\delta=\prod_i[\alpha_i-\delta,\beta_i+\delta]$.
-So $|\ind_B-g_\delta|\le\ind_{B_\delta\setminus B}$, and
-$\int|\ind_B-g_\delta|\le\prod_i(\beta_i-\alpha_i+2\delta)-
-\prod_i(\beta_i-\alpha_i)$, which tends to $0$ as $\delta\to0$.
+\emph{Boxes.} Write $\varphi=\sum_{j=1}^{J}b_j\ind_{Q_j}$ with bounded
+boxes $Q_j$ and $b_j\ne0$. Suppose that for each $j$ we have a continuous
+$g_j$ with bounded support and
+$\int|\ind_{Q_j}-g_j|<\eps/(3J|b_j|)$. Then $g=\sum_jb_jg_j$ is continuous
+with bounded support,
+\[
+  \int|\varphi-g|\le\sum_{j=1}^{J}|b_j|\int|\ind_{Q_j}-g_j|
+  <\sum_{j=1}^{J}|b_j|\frac{\eps}{3J|b_j|}=\frac\eps3,
+\]
+and $\int|f-g|\le\int|f-\psi|+\int|\psi-\varphi|+\int|\varphi-g|<\eps$.
+So it remains to approximate the indicator of one bounded box $Q$ within
+any $\eta>0$. The box $Q$ differs from the closed box
+$\bar Q=\prod_{i=1}^{d}[\alpha_i,\beta_i]$ with the same end points by a
+null set, as in the proof of \cref{measurable-sets:cor:borel}, so
+$\ind_Q=\ind_{\bar Q}$ almost everywhere and we may take $Q=\bar Q$. If
+some $\alpha_i=\beta_i$, the box $Q$ is null, $\ind_Q=0$ almost
+everywhere, and $g=0$ works. So let $\alpha_i<\beta_i$ for every $i$. For
+$\delta>0$ let
+$g_\delta(x)=\prod_{i=1}^{d}g_{\delta,i}(x_i)$, where $g_{\delta,i}$ is
+the trapezoid of \cref{riemann-lebesgue:thm:density} for
+$[\alpha_i,\beta_i]$: continuous, equal to $1$ on $[\alpha_i,\beta_i]$,
+equal to $0$ outside $[\alpha_i-\delta,\beta_i+\delta]$, with values in
+$[0,1]$. The function $g_\delta$ is continuous, $0\le g_\delta\le1$,
+$g_\delta=1$ on $Q$ and $g_\delta=0$ outside
+$Q_\delta=\prod_i[\alpha_i-\delta,\beta_i+\delta]$. So
+$|\ind_Q-g_\delta|\le\ind_{Q_\delta\setminus Q}$, and
+\[
+  \int|\ind_Q-g_\delta|\,dm\le m(Q_\delta)-m(Q)
+  =\prod_{i=1}^{d}(\beta_i-\alpha_i+2\delta)-\prod_{i=1}^{d}(\beta_i-\alpha_i),
+\]
+which tends to $0$ as $\delta\to0$, because the first product is a
+polynomial in $\delta$, hence continuous. Choose $\delta$ with the right
+side less than $\eta$.
 \end{proof}
 
 \begin{theorem}[Lebesgue differentiation theorem]
@@ -259,40 +341,90 @@ and hence
 \end{theorem}
 
 \begin{proof}
-\emph{Reduction.} For $|x|<R$ and $r<1$, only the values of $f$ on
-$B(0,R+1)$ matter, and $f\ind_{B(0,R+1)}$ is integrable. If the theorem
-holds for integrable functions, it holds for almost every $x$ in each
-$B(0,R)$, $R=1,2,\dots$, hence almost everywhere. So let $f$ be
-integrable, and let
+\emph{Step 1: reduction to integrable $f$.} Suppose the theorem holds for
+integrable functions. Let $f\in L^1_{\mathrm{loc}}(\R^d)$ and, for
+$R=1,2,\dots$, let $f_R=f\ind_{B(0,R+1)}$, which is integrable. For
+$|x|<R$ and $0<r<1$, the ball $B(x,r)$ lies in $B(0,R+1)$; so
+$f_R=f$ on $B(x,r)$, $f_R(x)=f(x)$, and the averages in the statement are
+the same for $f$ and for $f_R$. The theorem for $f_R$ gives a null set
+$N_R$ such that both limits hold for $f$ at every
+$x\in B(0,R)\setminus N_R$. Hence both limits hold for $f$ outside the
+null set $\bigcup_RN_R$. So let $f$ be integrable, and let
 \[
   \Omega f(x)=\limsup_{r\to0}\frac1{m(B(x,r))}\int_{B(x,r)}|f(y)-f(x)|\,dy
   \in[0,\infty].
 \]
 We must show that $\Omega f=0$ almost everywhere.
 
-\emph{Continuous functions.} If $g$ is continuous and $\eps>0$, then
-$|g(y)-g(x)|<\eps$ for $y\in B(x,r)$ and $r$ small, so $\Omega g(x)=0$
-for every $x$.
+\emph{Step 2: continuous functions.} Let $g$ be continuous, $x\in\R^d$ and
+$\eps>0$. There is $\delta>0$ with $|g(y)-g(x)|<\eps$ for $|y-x|<\delta$.
+For $r<\delta$,
+\[
+  \frac1{m(B(x,r))}\int_{B(x,r)}|g(y)-g(x)|\,dy
+  \le\frac1{m(B(x,r))}\int_{B(x,r)}\eps\,dy=\eps .
+\]
+So $\Omega g(x)\le\eps$ for every $\eps>0$, that is, $\Omega g(x)=0$ for
+every $x$.
 
-\emph{Density argument.} Let $g$ be continuous with $\int|f-g|$ small.
-For $y\in B(x,r)$,
-$|f(y)-f(x)|\le|(f-g)(y)|+|g(y)-g(x)|+|(g-f)(x)|$. Averaging over
-$B(x,r)$ and letting $r\to0$,
+\emph{Step 3: comparison with a continuous function.} Let $g$ be
+continuous and integrable. For $x\in\R^d$ and $y\in B(x,r)$,
+\[
+  |f(y)-f(x)|\le|f(y)-g(y)|+|g(y)-g(x)|+|g(x)-f(x)| .
+\]
+Average over $B(x,r)$. The average of the first term is at most
+$M(f-g)(x)$, by the definition of the maximal function; the third term
+does not depend on $y$:
+\begin{align*}
+  \frac1{m(B(x,r))}\int_{B(x,r)}|f(y)-f(x)|\,dy
+  \le{}&M(f-g)(x)+\frac1{m(B(x,r))}\int_{B(x,r)}|g(y)-g(x)|\,dy\\
+  &+|f(x)-g(x)| .
+\end{align*}
+Taking the $\limsup$ as $r\to0$ and using Step~2,
 \[
   \Omega f(x)\le M(f-g)(x)+\Omega g(x)+|f(x)-g(x)|
   =M(f-g)(x)+|f(x)-g(x)| .
 \]
-So for $t>0$, $\{\Omega f>2t\}\subset\{M(f-g)>t\}\cup\{|f-g|>t\}$, and
-by the maximal inequality and Markov's inequality
+
+\emph{Step 4: the set where $\Omega f$ is large is null.} Let $t>0$. If
+$M(f-g)(x)\le t$ and $|f(x)-g(x)|\le t$, then $\Omega f(x)\le2t$ by
+Step~3. By contraposition,
 \[
-  \mout(\{\Omega f>2t\})\le\frac{3^d}t\int|f-g|+\frac1t\int|f-g| .
+  \{\Omega f>2t\}\subset\{M(f-g)>t\}\cup\{|f-g|>t\}.
 \]
-By \cref{differentiation:lem:dense} the right side can be made as small
-as we like: $\{\Omega f>2t\}$ is null for every $t>0$. Hence
-$\{\Omega f>0\}=\bigcup_k\{\Omega f>\frac2k\}$ is null. The second limit
-follows from
-$\bigl|\frac1{m(B)}\int_Bf-f(x)\bigr|\le\frac1{m(B)}\int_B|f-f(x)|$.
+The maximal inequality (\cref{differentiation:thm:maximal}) bounds the
+measure of the first set, and Markov's inequality
+(\cref{integral:prop:first}(iii)) that of the second:
+\[
+  \mout(\{\Omega f>2t\})\le\frac{3^d}t\int|f-g|\,dm+\frac1t\int|f-g|\,dm
+  =\frac{3^d+1}t\int|f-g|\,dm .
+\]
+(We write $\mout$ because we have not shown that $\Omega f$ is
+measurable.) Let $\eps>0$. By \cref{differentiation:lem:dense} there is a
+continuous $g$ with bounded support, hence integrable, with
+$\int|f-g|\,dm<\eps$; so $\mout(\{\Omega f>2t\})<\frac{3^d+1}t\eps$. The
+left side does not depend on $g$ or $\eps$; therefore
+$\mout(\{\Omega f>2t\})=0$ for every $t>0$. Hence
+$\{\Omega f>0\}=\bigcup_{k\ge1}\{\Omega f>\frac2k\}$ is a countable union
+of null sets, and $\Omega f=0$ almost everywhere. This is the first limit.
+
+\emph{Step 5: the second limit.} Let $x$ be a point where the first limit
+is $0$, and $B=B(x,r)$. Since $f(x)=\frac1{m(B)}\int_Bf(x)\,dy$,
+\[
+  \Bigl|\frac1{m(B)}\int_Bf\,dm-f(x)\Bigr|
+  =\Bigl|\frac1{m(B)}\int_B(f(y)-f(x))\,dy\Bigr|
+  \le\frac1{m(B)}\int_B|f(y)-f(x)|\,dy\longrightarrow0 .\qedhere
+\]
 \end{proof}
+
+\begin{keyidea}[The pattern of the proof]
+The theorem is easy for continuous functions (Step~2), and continuous
+functions are dense in $\mathcal L^1$ (\cref{differentiation:lem:dense}).
+To pass from the dense class to all of $\mathcal L^1$, one needs to
+control the error term $f-g$ \emph{uniformly in the radius $r$}: this is
+what the supremum in $M(f-g)$ and the maximal inequality provide. Without
+the maximal inequality, a small $\int|f-g|$ says nothing about the averages
+of $|f-g|$ over small balls around a given point.
+\end{keyidea}
 
 \begin{definition}[Lebesgue points, density]
 \label{differentiation:def:lebesgue-point}
@@ -309,9 +441,16 @@ point of $E$ and density $0$ at almost every point of $\R^d\setminus E$.
 \end{corollary}
 
 \begin{proof}
-Apply the theorem to $f=\ind_E$: the average of $\ind_E$ over $B(x,r)$ is
-$m(E\cap B(x,r))/m(B(x,r))$, and it tends to $\ind_E(x)$ for almost
-every $x$.
+The function $f=\ind_E$ is locally integrable, since
+$\int_K\ind_E\le m(K)<\infty$ for bounded measurable $K$. Its average over
+$B(x,r)$ is
+\[
+  \frac1{m(B(x,r))}\int_{B(x,r)}\ind_E\,dm=\frac{m(E\cap B(x,r))}{m(B(x,r))}.
+\]
+By \cref{differentiation:thm:ldt} there is a null set $N$ such that, for
+every $x\notin N$, this average tends to $\ind_E(x)$ as $r\to0$. So the
+density of $E$ is $\ind_E(x)=1$ at every $x\in E\setminus N$, and
+$\ind_E(x)=0$ at every $x\in(\R^d\setminus E)\setminus N$.
 \end{proof}
 
 \begin{intuition}
@@ -323,15 +462,77 @@ for instance, a set that meets every interval in exactly half its length
 (\cref{differentiation:exr:half}).
 \end{intuition}
 
+\begin{center}
+\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[x=1.45cm,y=1.6cm]
+  % left panel: a Lebesgue point
+  \fill[bookaccent!30] plot[domain=1.1:2.1,samples=40]
+    (\x,{1+0.9*(\x-1.6)+0.6*(\x-1.6)*(\x-1.6)}) -- (2.1,1) -- (1.1,1) --
+    cycle;
+  \draw[->] (-0.1,0) -- (3.5,0) node[right] {$y$};
+  \draw[->] (0,-0.1) -- (0,2.5);
+  \draw[thick] plot[domain=0.3:2.75,samples=80]
+    (\x,{1+0.9*(\x-1.6)+0.6*(\x-1.6)*(\x-1.6)});
+  \draw[dashed] (0,1) -- (3.2,1);
+  \node[left,font=\scriptsize] at (0,1) {$f(x)$};
+  \fill (1.6,1) circle (1.3pt);
+  \draw (1.6,0.05) -- (1.6,-0.05) node[below,font=\scriptsize] {$x$};
+  \draw (1.1,0.05) -- (1.1,-0.05) node[below,font=\scriptsize] {$x-r$};
+  \draw (2.1,0.05) -- (2.1,-0.05) node[below,font=\scriptsize] {$x+r$};
+  \draw[dotted] (1.1,0) -- (1.1,1);
+  \draw[dotted] (2.1,0) -- (2.1,1.6);
+  \node[font=\small] at (2.95,2.1) {$f$};
+  \node[font=\small] at (1.6,-0.75) {a Lebesgue point};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=1.45cm,y=1.6cm]
+  % right panel: the jump at 0
+  \fill[bookpitfall!25] (-0.6,0) rectangle (0,0.5);
+  \fill[bookpitfall!25] (0,0.5) rectangle (0.6,1);
+  \draw[->] (-1.8,0) -- (1.9,0) node[right] {$y$};
+  \draw[->] (0,-0.1) -- (0,1.6);
+  \draw[thick] (-1.7,0) -- (0,0);
+  \draw[thick] (0,1) -- (1.7,1);
+  \draw[dashed] (-1.7,0.5) -- (1.7,0.5);
+  \node[left,font=\scriptsize] at (-1.7,0.5) {$c=\frac12$};
+  \node[above left,font=\scriptsize] at (0,1) {$1$};
+  \draw (-0.6,0.05) -- (-0.6,-0.05) node[below,font=\scriptsize] {$-r$};
+  \draw (0.6,0.05) -- (0.6,-0.05) node[below,font=\scriptsize] {$r$};
+  \node[below,font=\scriptsize] at (0,-0.05) {$0$};
+  \node[font=\small] at (1.45,1.2) {$f$};
+  \node[font=\small] at (0,-0.75) {not a Lebesgue point};
+\end{tikzpicture}
+\captionof{figure}{Lebesgue points
+(\cref{differentiation:def:lebesgue-point}). Left:
+near a point $x$ where $f$ is continuous, the area between the graph of
+$f$ and the level $f(x)$ over $(x-r,x+r)$ (blue) is small compared with
+the length $2r$ of the window, so the average of $|f-f(x)|$ tends to $0$.
+Right: the jump $f=\ind_{[0,\infty)}$ of \cref{differentiation:ex:jump} at
+$x=0$, with the value $c=\frac12$ given to $f(0)$. The area between the
+graph and the level $c$ over $(-r,r)$ (red) is $\frac12\cdot2r$, so the
+average of $|f-c|$ is $\frac12$ for every $r$.}
+\label{differentiation:fig:lebesgue-point}
+\end{minipage}
+\end{center}
+
 \begin{example}[Averages can converge at a point that is not a Lebesgue
 point]
 \label{differentiation:ex:jump}
 Let $f=\ind_{[0,\infty)}$ on $\R$. At $x=0$, the average of $f$ over
-$(-r,r)$ is $\frac12$ for every $r$, so the averages converge, to
-$\frac12$. But for any value $c$ given to $f(0)$, the average of $|f-c|$
-over $(-r,r)$ is $\frac12(|1-c|+|c|)\ge\frac12$: $0$ is not a Lebesgue
-point. Every $x\neq0$ is one. Changing $f$ on a null set does not change
-the averages, so the theorem can only speak about almost every point.
+$B(0,r)=(-r,r)$ is $\frac1{2r}m([0,r))=\frac12$ for every $r$, so the
+averages converge, to $\frac12$. But for any value $c$ given to $f(0)$, the
+average of $|f-c|$ over $(-r,r)$ is
+\[
+  \frac1{2r}\Bigl(\int_{-r}^0|0-c|\,dy+\int_0^r|1-c|\,dy\Bigr)
+  =\frac12\bigl(|c|+|1-c|\bigr)\ge\frac12\,|c+(1-c)|=\frac12
+\]
+for every $r$, so it does not tend to $0$: the point $0$ is not a Lebesgue
+point of $f$, whatever the value $f(0)$. Every $x\neq0$ is a Lebesgue
+point: for $r<|x|$, $f$ is constant, equal to $f(x)$, on $(x-r,x+r)$, so
+the average of $|f-f(x)|$ is $0$
+(\cref{differentiation:fig:lebesgue-point}). Changing $f$ on a null set
+does not change the averages, so the theorem can only speak about almost
+every point.
 \end{example}
 
 % =====================================================================
@@ -350,19 +551,45 @@ almost every $x\in[a,b]$.
 \end{theorem}
 
 \begin{proof}
-Extend $f$ by $0$ outside $[a,b]$; it is then integrable on $\R$. For
-$x\in(a,b)$ and $0<|h|$ small,
+\emph{Continuity.} The single function $f$ is uniformly integrable, hence
+uniformly absolutely continuous (\cref{convergence:prop:ui}(ii) and (i)):
+for every $\eps>0$ there is $\delta>0$ with $\int_E|f|\,dm\le\eps$
+whenever $m(E)<\delta$. For $x<y$ in $[a,b]$ with $y-x<\delta$,
+\[
+  |F(y)-F(x)|=\Bigl|\int_{(x,y]}f\,dm\Bigr|\le\int_{(x,y]}|f|\,dm\le\eps .
+\]
+So $F$ is (uniformly) continuous on $[a,b]$.
+
+\emph{Derivative.} Extend $f$ by $0$ outside $[a,b]$; the extended function
+is integrable on $\R$. Let $x\in(a,b)$ be a Lebesgue point of $f$, and let
+$h\ne0$ with $|h|$ so small that $x+h\in(a,b)$. With the convention
+$\int_x^{x+h}=-\int_{x+h}^x$ for $h<0$, we have
+$F(x+h)-F(x)=\int_x^{x+h}f(y)\,dy$ and
+$f(x)=\frac1h\int_x^{x+h}f(x)\,dy$, so
 \[
   \Bigl|\frac{F(x+h)-F(x)}h-f(x)\Bigr|
   =\Bigl|\frac1h\int_x^{x+h}(f(y)-f(x))\,dy\Bigr|
-  \le\frac1{|h|}\int_{x-|h|}^{x+|h|}|f(y)-f(x)|\,dy ,
+  \le\frac1{|h|}\int_{x-|h|}^{x+|h|}|f(y)-f(x)|\,dy .
 \]
-with the convention $\int_x^{x+h}=-\int_{x+h}^x$ for $h<0$. The right
-side is twice the average of $|f-f(x)|$ over $B(x,|h|)$, which tends to
-$0$ at a Lebesgue point. Continuity:
-$|F(y)-F(x)|\le\int_{[x,y]}|f|\to0$ as $y\to x$, by dominated
-convergence.
+The interval $(x-|h|,x+|h|)$ is the ball $B(x,|h|)$ of $\R$, of measure
+$2|h|$. So the right side is
+\[
+  2\cdot\frac1{m(B(x,|h|))}\int_{B(x,|h|)}|f(y)-f(x)|\,dy ,
+\]
+twice the average of $|f-f(x)|$ over $B(x,|h|)$, which tends to $0$ as
+$h\to0$ because $x$ is a Lebesgue point. Hence $F'(x)=f(x)$. By
+\cref{differentiation:thm:ldt}, applied to the extended function, almost
+every $x\in(a,b)$ is a Lebesgue point of $f$.
 \end{proof}
+
+\begin{pitfall}[Only almost everywhere, and only for this $f$]
+At a point that is not a Lebesgue point, $F'$ may fail to exist: for
+$f=\ind_{[0,1]}$ on $[-1,1]$, $F(x)=\max(x,0)$ has slope $0$ on the left
+of $0$ and slope $1$ on the right. And $F$ does not see changes of $f$ on
+a null set: $f$ and $f+\ind_{\Q}$ have the same indefinite integral $F$.
+So ``$F'=f$'' can only hold almost everywhere, and the theorem recovers
+$f$ from $F$ only up to a null set.
+\end{pitfall}
 
 % =====================================================================
 \section{Monotone functions}
@@ -382,6 +609,13 @@ A collection $\mathcal V$ of closed intervals of positive length is a
 there is $I\in\mathcal V$ with $x\in I$ and length $|I|<\delta$.
 \end{definition}
 
+So every point of $E$ lies in intervals of $\mathcal V$ of arbitrarily
+small length. For instance, if for each $x\in E$ a number $h_x>0$ is given,
+the intervals $[x,x+h]$ with $x\in E$ and $0<h<h_x$ form a Vitali cover of
+$E$; this is the kind of cover that difference quotients produce. The
+intervals $[n,n+1]$, $n\in\Z$, cover $\R$ but are not a Vitali cover of
+$\R$: none of them has length less than $1$.
+
 \begin{lemma}[Vitali covering lemma]
 \label{differentiation:lem:vitali}
 Let $E\subset\R$ with $\mout(E)<\infty$ and let $\mathcal V$ be a Vitali
@@ -391,37 +625,118 @@ $\mout\bigl(E\setminus\bigcup_{k=1}^{N}I_k\bigr)<\eps$.
 \end{lemma}
 
 \begin{proof}
-\emph{Step 1: an open set of finite measure.} Choose an open $U\supset E$ with
-$m(U)<\infty$ (outer regularity) and keep
-only the intervals of $\mathcal V$ contained in $U$; they still form a
-Vitali cover of $E$, since $U$ is open.
+For a closed interval $I$ of centre $c$, $5I$ denotes the closed interval
+of centre $c$ and length $5|I|$.
 
-\emph{Step 2: greedy choice.} Choose disjoint intervals
-$I_1,I_2,\dots$ greedily: if $I_1,\dots,I_n$ already cover $E$, stop
-(then the lemma holds). Otherwise let $k_n$ be the supremum of the lengths
-of the intervals of $\mathcal V$ disjoint from $I_1\cup\dots\cup I_n$.
-There is such an interval: a point of $E$ outside this closed set has a
-positive distance to it, and is in arbitrarily short intervals of
-$\mathcal V$. So $0<k_n\le m(U)$. Choose $I_{n+1}$ among them with
-$|I_{n+1}|>\frac12k_n$.
+\emph{Step 1: an open set of finite measure.} By outer regularity
+(\cref{outer-measure:prop:outer-regular}) there is an open $U\supset E$
+with $m(U)\le\mout(E)+1<\infty$. Keep only the intervals of $\mathcal V$
+contained in $U$. They still form a Vitali cover of $E$: for $x\in E$
+there is $\rho>0$ with $(x-\rho,x+\rho)\subset U$, and for every
+$\delta>0$ an interval $I\in\mathcal V$ with $x\in I$ and
+$|I|<\min(\delta,\rho)$ lies in $(x-\rho,x+\rho)\subset U$. From now on,
+$\mathcal V$ denotes this smaller collection.
 
-\emph{Step 3: the lengths are summable.} If the process does not stop, the
-$I_n$ are disjoint and in $U$, so
-$\sum_n|I_n|\le m(U)<\infty$, and $|I_n|\to0$. Choose $N$ with
+\emph{Step 2: greedy choice.} We choose disjoint intervals
+$I_1,I_2,\dots\in\mathcal V$ one after the other. Suppose
+$I_1,\dots,I_n$ have been chosen ($n\ge0$). If $E\subset I_1\cup\dots\cup
+I_n$, stop: the lemma holds with $N=n$, the set
+$E\setminus\bigcup_{k\le N}I_k$ being empty. Otherwise there is
+$x\in E\setminus(I_1\cup\dots\cup I_n)$. The set $I_1\cup\dots\cup I_n$ is
+closed, so $x$ is at a positive distance $\rho$ from it, and an interval
+of $\mathcal V$ that contains $x$ and has length less than $\rho$ is
+disjoint from $I_1\cup\dots\cup I_n$. So the number
+\[
+  \lambda_n=\sup\bigl\{|I|:I\in\mathcal V,\ I\cap(I_1\cup\dots\cup I_n)
+  =\varnothing\bigr\}
+\]
+is the supremum of a non-empty set, and $0<\lambda_n\le m(U)<\infty$
+because every $I\in\mathcal V$ lies in $U$. Choose $I_{n+1}\in\mathcal V$,
+disjoint from $I_1\cup\dots\cup I_n$, with
+\[
+  |I_{n+1}|>\tfrac12\lambda_n .
+\]
+
+\emph{Step 3: the lengths are summable.} Suppose the process never stops.
+The intervals $I_n$ are disjoint and contained in $U$, so
+$\sum_n|I_n|\le m(U)<\infty$; in particular $|I_n|\to0$. Choose $N$ with
 $\sum_{n>N}|I_n|<\frac\eps5$.
 
-\emph{Step 4: the rest of $E$ lies in the enlarged intervals.} Let
-$x\in E\setminus(I_1\cup\dots\cup I_N)$.
-As before, some $I\in\mathcal V$ contains $x$ and is disjoint from
-$I_1,\dots,I_N$. It meets some $I_n$: otherwise $|I|\le k_n<2|I_{n+1}|$
-for every $n$, so $|I|=0$. Let $n$ be the smallest index with
-$I\cap I_n\neq\varnothing$; then $n>N$, and $I$ is disjoint from
-$I_1,\dots,I_{n-1}$, so $|I|\le k_{n-1}<2|I_n|$. The point $x$ is within
-$|I|+\frac12|I_n|<\frac52|I_n|$ of the centre of $I_n$, so $x\in5I_n$, the
-interval with the same centre and $5$ times the length. Hence
-$E\setminus(I_1\cup\dots\cup I_N)\subset\bigcup_{n>N}5I_n$, whose outer
-measure is at most $5\sum_{n>N}|I_n|<\eps$.
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1.5cm,y=1cm]
+  \draw[->] (-0.3,0) -- (8.3,0);
+  % 5 I_n
+  \draw[bookaccent,dashed,thick] (1,0.55) -- (7,0.55);
+  \draw[bookaccent,dashed,thick] (1,0.45) -- (1,0.65);
+  \draw[bookaccent,dashed,thick] (7,0.45) -- (7,0.65);
+  \node[bookaccent,above,font=\small] at (6.3,0.55) {$5I_n$};
+  % I_n
+  \draw[bookaccent,line width=2.6pt] (3.4,0) -- (4.6,0);
+  \node[bookaccent,below,font=\small] at (4.25,-0.08) {$I_n$};
+  \fill[bookaccent] (4,0) circle (1.5pt);
+  \node[bookaccent,above,font=\scriptsize] at (4,0.05) {$c_n$};
+  % I
+  \draw[bookpitfall,line width=2.6pt] (1.7,-0.9) -- (3.7,-0.9);
+  \node[bookpitfall,below,font=\small] at (2.3,-0.98) {$I$};
+  \fill (1.9,-0.9) circle (1.5pt);
+  \node[above,font=\scriptsize] at (1.9,-0.85) {$x$};
+  \fill (3.55,-0.9) circle (1.5pt);
+  \node[above,font=\scriptsize] at (3.55,-0.85) {$z$};
+  \draw[dotted] (3.4,0) -- (3.4,-0.9);
+  \draw[dotted] (3.7,0) -- (3.7,-0.9);
+\end{tikzpicture}
+\captionof{figure}{Step~4 of the proof of \cref{differentiation:lem:vitali}. The
+interval $I$ (red, drawn below the axis) contains the point $x$ and meets
+the chosen interval $I_n$ (blue, centre $c_n$) at a point $z$. Since
+$|I|<2|I_n|$, the point $x$ is at distance less than
+$2|I_n|+\frac12|I_n|$ from $c_n$, so $x$ lies in $5I_n$ (dashed), the
+interval with the same centre and five times the length.}
+\label{differentiation:fig:vitali-five}
+\end{minipage}
+\end{center}
+
+\emph{Step 4: the rest of $E$ lies in the enlarged intervals}
+(\cref{differentiation:fig:vitali-five}). Let
+$x\in E\setminus(I_1\cup\dots\cup I_N)$. As in Step~2, there is
+$I\in\mathcal V$ with $x\in I$ and $I$ disjoint from
+$I_1\cup\dots\cup I_N$.
+
+The interval $I$ meets some $I_n$. Otherwise, for every $n$, $I$ is
+disjoint from $I_1\cup\dots\cup I_n$, so $|I|\le\lambda_n<2|I_{n+1}|$ by
+the definition of $\lambda_n$ and the choice of $I_{n+1}$; as
+$|I_{n+1}|\to0$, this gives $|I|=0$, which is excluded.
+
+Let $n$ be the smallest index with $I\cap I_n\ne\varnothing$. Then $n>N$,
+and $I$ is disjoint from $I_1\cup\dots\cup I_{n-1}$, so
+\[
+  |I|\le\lambda_{n-1}<2|I_n| .
+\]
+Let $c_n$ be the centre of $I_n$ and $z\in I\cap I_n$. Since $x,z\in I$
+and $z\in I_n$,
+\[
+  |x-c_n|\le|x-z|+|z-c_n|\le|I|+\tfrac12|I_n|<2|I_n|+\tfrac12|I_n|
+  =\tfrac52|I_n| ,
+\]
+so $x\in5I_n$. Hence
+\[
+  E\setminus(I_1\cup\dots\cup I_N)\subset\bigcup_{n>N}5I_n,
+  \qquad
+  \mout\Bigl(E\setminus\bigcup_{k=1}^{N}I_k\Bigr)
+  \le\sum_{n>N}|5I_n|=5\sum_{n>N}|I_n|<\eps . \qedhere
+\]
 \end{proof}
+
+\begin{pitfall}[The chosen intervals need not cover $E$]
+The lemma leaves out a set of small outer measure; it cannot promise to
+leave out nothing. Let $E=[0,1]$ and let $\mathcal V$ be the collection of
+all closed intervals of length less than $1$, a Vitali cover of $E$.
+Finitely many disjoint closed intervals $I_1,\dots,I_N$ of $\mathcal V$
+never cover $[0,1]$: none of them contains $[0,1]$, and between two
+consecutive ones there is a gap. But the gaps can be made as short as we
+like, and this is all that the proofs below use.
+\end{pitfall}
 
 For $F\colon[a,b]\to\R$ and $x\in[a,b)$, the right \emph{Dini derivatives}
 are
@@ -430,8 +745,23 @@ are
   D_+F(x)=\liminf_{h\to0^+}\frac{F(x+h)-F(x)}h,
 \]
 and $D^-F(x)$, $D_-F(x)$ are the same with $h\to0^-$, for $x\in(a,b]$.
-They always exist in $[-\infty,\infty]$, and $F$ is differentiable at $x$
-exactly when all four are equal and finite.
+They always exist in $[-\infty,\infty]$, with $D_+F\le D^+F$ and
+$D_-F\le D^-F$ (a $\liminf$ is at most the corresponding $\limsup$), and
+$F$ is differentiable at $x\in(a,b)$ exactly when all four are equal and
+finite. For instance, for $F(x)=|x|$ at $x=0$, the quotient
+$\frac{|h|}h$ is $1$ for $h>0$ and $-1$ for $h<0$, so
+$D^+F(0)=D_+F(0)=1$ and $D^-F(0)=D_-F(0)=-1$. For $F(x)=x\sin\frac1x$,
+$F(0)=0$, the quotient at $0$ is $\sin\frac1h$, which takes every value of
+$[-1,1]$ for arbitrarily small $h$ of each sign; so
+$D^+F(0)=D^-F(0)=1$ and $D_+F(0)=D_-F(0)=-1$. The two readings that the
+proofs use are:
+\begin{itemize}
+  \item if $D^+F(x)>u$, there are arbitrarily small $h>0$ with
+        $F(x+h)-F(x)>uh$;
+  \item if $D_-F(x)<v$, there are arbitrarily small $h>0$ with
+        $F(x)-F(x-h)<vh$ (write the quotient for the negative increment
+        $-h$: $\frac{F(x-h)-F(x)}{-h}=\frac{F(x)-F(x-h)}h$).
+\end{itemize}
 
 \begin{theorem}[Lebesgue's theorem on monotone functions]
 \label{differentiation:thm:monotone}
@@ -443,66 +773,188 @@ everywhere, $F'$ is integrable on $[a,b]$, and
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: $D^+F\le D_-F$ almost everywhere.} For rationals $u>v$, let
-$E=\{x\in(a,b):D^+F(x)>u>v>D_-F(x)\}$ and $s=\mout(E)$. The Dini
-derivatives of an increasing function are $\ge0$, so $E=\varnothing$ if
-$v\le0$; let $v>0$. Let $\eps>0$ and
-$U\supset E$ open with $m(U)<s+\eps$. For $x\in E$ there are arbitrarily
-small $h>0$ with $[x-h,x]\subset U\cap(a,b)$ and $F(x)-F(x-h)<vh$; these
-intervals form a Vitali cover of $E$. By the lemma, choose disjoint ones,
-$I_k=[x_k-h_k,x_k]$ for $k\le N$, with $\mout(E\setminus\bigcup I_k)<\eps$.
-Then
+For an increasing $F$ every difference quotient is $\ge0$, so the four
+Dini derivatives have values in $[0,\infty]$.
+
+\emph{Step 1: $D^+F\le D_-F$ almost everywhere on $(a,b)$.} If
+$D^+F(x)>D_-F(x)$, there are rationals $u>v$ with
+$D^+F(x)>u>v>D_-F(x)$. So
+\[
+  \{x\in(a,b):D^+F(x)>D_-F(x)\}=\bigcup_{u>v\text{ rational}}E_{u,v},
+\]
+where
+\[
+  E_{u,v}=\{x\in(a,b):D^+F(x)>u>v>D_-F(x)\}.
+\]
+This is a countable union, and it is enough to show that each $E_{u,v}$ is null.
+Fix rationals $u>v$, write $E=E_{u,v}$ and $s=\mout(E)\le b-a$. If
+$v\le0$, then $E=\varnothing$ because $D_-F\ge0$; so let $v>0$. Let
+$\eps>0$. By outer regularity
+(\cref{outer-measure:prop:outer-regular}) there is an open $U\supset E$
+with $m(U)<s+\eps$. \Cref{differentiation:fig:two-covers} shows the two
+families of intervals constructed below.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1cm]
+  \draw[->] (-0.2,0) -- (9.2,0);
+  % U
+  \draw[black!55,thick] (0.3,1.25) -- (8.7,1.25);
+  \draw[black!55,thick] (0.3,1.15) -- (0.3,1.35);
+  \draw[black!55,thick] (8.7,1.15) -- (8.7,1.35);
+  \node[black!70,above,font=\small] at (4.5,1.25)
+    {open set $U\supset E$, \ $m(U)<s+\eps$};
+  % I_k
+  \foreach \a/\b/\k in {0.8/3.2/1, 3.9/5.6/2, 6.3/8.3/3}{
+    \draw[bookaccent,line width=2.4pt] (\a,0.55) -- (\b,0.55);
+    \node[bookaccent,above,font=\small] at ({(\a+\b)/2},0.55) {$I_{\k}$};
+    \draw[dotted] (\a,0) -- (\a,0.55);
+    \draw[dotted] (\b,0) -- (\b,0.55);
+  }
+  % J_i
+  \foreach \a/\b/\i in {1.0/1.7/1, 2.1/2.9/2, 4.2/5.3/3, 6.5/7.1/4,
+                        7.4/8.1/5}{
+    \draw[bookpitfall,line width=2.4pt] (\a,-0.5) -- (\b,-0.5);
+    \node[bookpitfall,below,font=\small] at ({(\a+\b)/2},-0.5) {$J_{\i}$};
+  }
+  \node[bookaccent,font=\scriptsize,anchor=west] at (9.3,0.55)
+    {rise $<v\,|I_k|$};
+  \node[bookpitfall,font=\scriptsize,anchor=west] at (9.3,-0.5)
+    {rise $>u\,|J_i|$};
+\end{tikzpicture}
+\captionof{figure}{The two families of intervals in Step~1 of the proof of
+\cref{differentiation:thm:monotone} (here $N=3$ and $M=5$). The disjoint
+intervals $I_k$ (blue, above the axis) lie in $U$, cover $E$ up to outer
+measure $\eps$, and $F$ rises by less than $v|I_k|$ over each. The
+disjoint intervals $J_i$ (red, below the axis) lie inside the $I_k$,
+cover $E$ up to outer measure $2\eps$, and $F$ rises by more than
+$u|J_i|$ over each. As $F$ is increasing, the rise over an $I_k$ is at
+least the sum of the rises over the $J_i$ it contains; so
+$u(s-2\eps)<v(s+\eps)$, which is impossible for small $\eps$ when $u>v$
+and $s>0$.}
+\label{differentiation:fig:two-covers}
+\end{minipage}
+\end{center}
+
+\emph{(1a) Intervals on which $F$ rises slowly.} Let $x\in E$. Since
+$D_-F(x)<v$, there are arbitrarily small $h>0$ with
+$F(x)-F(x-h)<vh$, and for $h$ small enough $[x-h,x]\subset U\cap(a,b)$,
+because $U\cap(a,b)$ is open. The collection of all these intervals
+$[x-h,x]$, for all $x\in E$, is a Vitali cover of $E$. By
+\cref{differentiation:lem:vitali} there are disjoint ones,
+$I_k=[x_k-h_k,x_k]$ for $k=1,\dots,N$, with
+$\mout(E\setminus\bigcup_kI_k)<\eps$. They are disjoint and contained in
+$U$, so $\sum_kh_k\le m(U)$, and
 \begin{equation}
 \label{differentiation:eq:upper}
-  \sum_{k=1}^{N}\bigl(F(x_k)-F(x_k-h_k)\bigr)<v\sum_kh_k\le v\,m(U)
-  <v(s+\eps).
+  \sum_{k=1}^{N}\bigl(F(x_k)-F(x_k-h_k)\bigr)<v\sum_{k=1}^{N}h_k
+  \le v\,m(U)<v(s+\eps).
 \end{equation}
-Let $A$ be the set of points of $E$ in the interior of some $I_k$. As $E$
-is contained in $A$, plus $E\setminus\bigcup I_k$, plus finitely many end
-points, $\mout(A)>s-\eps$. For $y\in A$ there are arbitrarily small
-$h>0$ with $[y,y+h]$ inside the interior of some $I_k$ and
-$F(y+h)-F(y)>uh$; these form a Vitali cover of $A$. Choose disjoint ones,
-$J_i=[y_i,y_i+h'_i]$ for $i\le M$, with $\mout(A\setminus\bigcup J_i)<\eps$,
-so that $\sum_ih'_i>s-2\eps$. Each $J_i$ lies in some $I_k$, and as $F$ is
-increasing, the increases of $F$ over disjoint subintervals of $I_k$ add
-up to at most its increase over $I_k$. Hence, with
+
+\emph{(1b) Inside them, intervals on which $F$ rises fast.} Let $A$ be the
+set of points of $E$ that lie in the interior of some $I_k$. Every point of
+$E$ is in $A$, or in $E\setminus\bigcup_kI_k$, or is one of the $2N$ end
+points of the $I_k$; so by subadditivity
+$s=\mout(E)\le\mout(A)+\mout(E\setminus\bigcup_kI_k)+0<\mout(A)+\eps$,
+that is,
+\[
+  \mout(A)>s-\eps .
+\]
+Let $y\in A$, in the interior of $I_k$. Since $D^+F(y)>u$, there are
+arbitrarily small $h>0$ with $F(y+h)-F(y)>uh$, and for $h$ small enough
+$[y,y+h]$ lies in the interior of $I_k$. The collection of all these
+intervals $[y,y+h]$, for all $y\in A$, is a Vitali cover of $A$. By
+\cref{differentiation:lem:vitali} there are disjoint ones,
+$J_i=[y_i,y_i+\ell_i]$ for $i=1,\dots,M$, with
+$\mout(A\setminus\bigcup_iJ_i)<\eps$. By subadditivity,
+$\mout(A)\le\mout(A\cap\bigcup_iJ_i)+\mout(A\setminus\bigcup_iJ_i)
+<\sum_i\ell_i+\eps$, so
+\[
+  \sum_{i=1}^{M}\ell_i>\mout(A)-\eps>s-2\eps,
+  \qquad\text{and}\qquad
+  \sum_{i=1}^{M}\bigl(F(y_i+\ell_i)-F(y_i)\bigr)>u\sum_{i=1}^{M}\ell_i
+  >u(s-2\eps).
+\]
+
+\emph{(1c) Comparison.} Each $J_i$ lies in exactly one $I_k$. Fix $k$ and
+list the intervals $J_i\subset I_k$ from left to right. The increase
+$F(x_k)-F(x_k-h_k)$ of $F$ over $I_k$ is the sum of the increases of $F$
+over these $J_i$ and over the intervals between them, and every one of
+these increases is $\ge0$ because $F$ is increasing. Hence
+$\sum_{i:J_i\subset I_k}\bigl(F(y_i+\ell_i)-F(y_i)\bigr)
+\le F(x_k)-F(x_k-h_k)$. Summing over $k$ and using
 \eqref{differentiation:eq:upper},
 \[
-  u(s-2\eps)<\sum_{i=1}^{M}\bigl(F(y_i+h'_i)-F(y_i)\bigr)
+  u(s-2\eps)<\sum_{i=1}^{M}\bigl(F(y_i+\ell_i)-F(y_i)\bigr)
   \le\sum_{k=1}^{N}\bigl(F(x_k)-F(x_k-h_k)\bigr)<v(s+\eps).
 \]
-Letting $\eps\to0$ gives $us\le vs$, and $u>v$ forces $s=0$. Taking the
-union over all rational pairs $u>v$, $D^+F\le D_-F$ outside a null set.
+Letting $\eps\to0$ gives $us\le vs$, that is, $(u-v)s\le0$; as $u>v$ and
+$s\ge0$, this forces $s=0$. So every $E_{u,v}$ is null, and
+$D^+F\le D_-F$ outside a null set.
 
-\emph{Step 2: the four Dini derivatives agree.} Apply Step~1 to the
-increasing function $G(x)=-F(-x)$ on $[-b,-a]$. Since
-$\frac{G(-x+h)-G(-x)}h=\frac{F(x)-F(x-h)}h$, we have $D^+G(-x)=D^-F(x)$ and
-$D_-G(-x)=D_+F(x)$, so $D^-F\le D_+F$ almost everywhere. Together,
-$D^+F\le D_-F\le D^-F\le D_+F\le D^+F$ almost everywhere, so all four are
-equal: $F'(x)$ exists in $[0,\infty]$ for almost every $x$.
+\emph{Step 2: the four Dini derivatives agree almost everywhere.} The
+function $G(x)=-F(-x)$ on $[-b,-a]$ is increasing: if $x<y$, then $-y<-x$,
+$F(-y)\le F(-x)$ and $G(x)\le G(y)$. For $x\in(a,b)$ and $h\ne0$,
+\[
+  \frac{G(-x+h)-G(-x)}h=\frac{-F(x-h)+F(x)}h=\frac{F(x-h)-F(x)}{-h},
+\]
+the difference quotient of $F$ at $x$ for the increment $-h$. As
+$h\to0^+$ the increment $-h$ tends to $0^-$, and conversely; so
+\[
+  D^+G(-x)=D^-F(x)\qquad\text{and}\qquad D_-G(-x)=D_+F(x).
+\]
+Step~1 applied to $G$ gives $D^+G\le D_-G$ almost everywhere on
+$(-b,-a)$, that is, $D^-F\le D_+F$ almost everywhere on $(a,b)$ (the map
+$x\mapsto-x$ sends null sets to null sets). Together with Step~1 and the
+two inequalities $\liminf\le\limsup$,
+\[
+  D^+F\le D_-F\le D^-F\le D_+F\le D^+F
+  \qquad\text{almost everywhere on }(a,b).
+\]
+So the four Dini derivatives are equal at almost every $x$: the
+difference quotient of $F$ at $x$ has a limit in $[0,\infty]$ as $h\to0$.
 
 \emph{Step 3: integrability.} Extend $F$ by $F(x)=F(b)$ for $x>b$, and let
-$g_n(x)=n\bigl(F(x+\frac1n)-F(x)\bigr)\ge0$. These are measurable
-(\cref{measurable-functions:lem:monotone}) and $g_n\to F'$ almost
-everywhere on $[a,b]$. Set $F'=\liminf_ng_n$ on $[a,b]$: a measurable
-function with values in $[0,\infty]$
-(\cref{measurable-functions:thm:limits}) that equals the derivative
-wherever $F$ is differentiable, hence almost everywhere by Step~2.
-(Changing a function on a null set changes no integral, so the choice of
-values on the null set is irrelevant; the same convention is used below
-for every derivative that exists only almost everywhere.) By Fatou's lemma and
-translation invariance
+\[
+  g_n(x)=n\bigl(F(x+\tfrac1n)-F(x)\bigr)\ge0\qquad(x\in[a,b]),
+\]
+the difference quotient of $F$ at $x$ for $h=\frac1n$. The functions
+$g_n$ are measurable (an increasing function is measurable,
+\cref{measurable-functions:lem:monotone}). Define
+\[
+  F'=\liminf_{n\to\infty}g_n\quad\text{on }[a,b],
+\]
+a measurable function with values in $[0,\infty]$
+(\cref{measurable-functions:thm:limits}). By Step~2, at almost every $x$
+the difference quotient has a limit in $[0,\infty]$, and $F'(x)$ is that
+limit; in particular $F'(x)$ is the derivative of $F$ at every point where
+$F$ is differentiable. (Changing a function on a null set changes no
+integral, so the values of $F'$ on the remaining null set are irrelevant;
+the same convention is used below for every derivative that exists only
+almost everywhere.)
+
+Let $n>\frac1{b-a}$. The function $F$ is bounded and measurable, hence
+integrable on bounded intervals. By translation invariance
 (\cref{integral:lem:translation} and the remark after
 \cref{integral:def:integrable}, applied to $F\ind_{[a+1/n,b+1/n]}$),
-$\int_a^bF(x+\frac1n)\,dx=\int_{a+1/n}^{b+1/n}F$, so
+$\int_a^bF(x+\frac1n)\,dx=\int_{a+1/n}^{b+1/n}F$. The intervals
+$[a+\frac1n,b+\frac1n]$ and $[a,b]$ share $[a+\frac1n,b]$, whose
+contribution cancels:
+\begin{align*}
+  \int_a^bg_n&=n\Bigl(\int_{a+1/n}^{b+1/n}F-\int_a^bF\Bigr)
+  =n\Bigl(\int_b^{b+1/n}F-\int_a^{a+1/n}F\Bigr)\\
+  &\le n\Bigl(\frac1nF(b)-\frac1nF(a)\Bigr)=F(b)-F(a),
+\end{align*}
+because $F=F(b)$ on $[b,b+\frac1n]$ and $F\ge F(a)$ on
+$[a,a+\frac1n]$. By Fatou's lemma,
 \[
-  \int_a^bF'\le\liminf_n\int_a^bg_n
-  =\liminf_nn\Bigl(\int_b^{b+1/n}F-\int_a^{a+1/n}F\Bigr)
-  \le F(b)-F(a),
+  \int_a^bF'\le\liminf_{n\to\infty}\int_a^bg_n\le F(b)-F(a)<\infty .
 \]
-since the first integral equals $\frac1nF(b)$ and the second is at least
-$\frac1nF(a)$. So $F'$ is integrable, and in particular finite almost
-everywhere: $F$ is differentiable almost everywhere.
+So $F'$ is integrable, hence finite almost everywhere
+(\cref{integral:prop:first}(v)). At almost every $x$ the limit of the
+difference quotient therefore exists and is finite: $F$ is differentiable
+almost everywhere.
 \end{proof}
 
 \begin{example}[The inequality can be strict]
@@ -513,7 +965,10 @@ each interval removed in the construction of the Cantor set $C$, so
 $F'=0$ on $[0,1]\setminus C$, that is, almost everywhere
 (\cref{outer-measure:prop:cantor}). So $\int_0^1F'=0<1=F(1)-F(0)$: all
 the increase of $F$ happens on a null set, invisible to $F'$. A jump does
-the same, for a discontinuous function.
+the same, for a discontinuous function: $S=\ind_{[\frac12,1]}$ on $[0,1]$
+is increasing, $S'=0$ at every $x\ne\frac12$, and
+$\int_0^1S'=0<1=S(1)-S(0)$. The Cantor function shows that continuity
+does not prevent the loss.
 \end{example}
 
 % =====================================================================
@@ -534,12 +989,28 @@ $V_a^b(F)<\infty$.
 
 The total variation is the length of the projection onto the vertical axis
 of the path traced by the graph, counted with multiplicity: how far a
-point moving up and down along the graph travels vertically. Monotone
-functions are of bounded variation, with $V_a^b(F)=|F(b)-F(a)|$: for
-increasing $F$ every partition sum telescopes to $F(b)-F(a)$ (and likewise
-for decreasing $F$). So are $L$-Lipschitz functions, with
-$V_a^b(F)\le L(b-a)$: every partition sum is at most
-$L\sum_k(x_k-x_{k-1})=L(b-a)$.
+point moving up and down along the graph travels vertically. We call
+$\sum_k|F(x_k)-F(x_{k-1})|$ the \emph{sum} of the partition
+$a=x_0<\dots<x_n=b$. Three facts are used repeatedly.
+\begin{itemize}
+  \item \emph{Adding a point to a partition does not decrease its sum:}
+        if $x_{k-1}<c<x_k$, the term $|F(x_k)-F(x_{k-1})|$ is replaced by
+        $|F(x_k)-F(c)|+|F(c)-F(x_{k-1})|$, which is at least as large by
+        the triangle inequality.
+  \item \emph{Monotone functions are of bounded variation}, with
+        $V_a^b(F)=|F(b)-F(a)|$: for increasing $F$ all the differences
+        $F(x_k)-F(x_{k-1})$ are $\ge0$, so every partition sum telescopes
+        to $F(b)-F(a)$ (and likewise for decreasing $F$).
+  \item \emph{$L$-Lipschitz functions are of bounded variation}, with
+        $V_a^b(F)\le L(b-a)$: every partition sum is at most
+        $L\sum_k(x_k-x_{k-1})=L(b-a)$.
+\end{itemize}
+A function of bounded variation is bounded: the partition $a<x<b$ gives
+$|F(x)-F(a)|\le V_a^b(F)$. Continuity is neither necessary nor sufficient:
+the step function $\ind_{[\frac12,1]}$ on $[0,1]$ is increasing, of
+variation $1$, while the continuous function $x\sin\frac1x$ (with value
+$0$ at $0$) oscillates too much near $0$ to be of bounded variation on
+$[0,1]$ (\cref{differentiation:exr:not-bv}).
 
 \begin{theorem}[Jordan decomposition]
 \label{differentiation:thm:jordan}
@@ -549,29 +1020,55 @@ differentiable almost everywhere, with integrable derivative.
 \end{theorem}
 
 \begin{proof}
-If $F=G-H$ with $G,H$ increasing, then for every partition
-$a=x_0<\dots<x_n=b$,
+\emph{A difference of increasing functions is of bounded variation.} Let
+$F=G-H$ with $G,H$ increasing. For every partition $a=x_0<\dots<x_n=b$,
+the triangle inequality and the fact that the increments of $G$ and $H$
+are $\ge0$ give
 \begin{align*}
   \sum_k|F(x_k)-F(x_{k-1})|
   &\le\sum_k\bigl(G(x_k)-G(x_{k-1})\bigr)
   +\sum_k\bigl(H(x_k)-H(x_{k-1})\bigr)\\
   &=G(b)-G(a)+H(b)-H(a),
 \end{align*}
-so $V_a^b(F)<\infty$. Conversely, let $F\in BV([a,b])$ and $V(x)=V_a^x(F)$
-for $x\in(a,b]$, $V(a)=0$. Adding a point to a partition does not decrease
-the sum (triangle inequality), so $V(x)\le V_a^b(F)<\infty$: a partition of
-$[a,x]$ followed by the point $b$ is a partition of $[a,b]$. In the same
-way, for $x<y$, a partition of $[a,x]$ followed by the point $y$ is a
-partition of $[a,y]$, whose sum exceeds that of the first by
-$|F(y)-F(x)|$; taking the supremum over partitions of $[a,x]$,
-$V(y)\ge V(x)+|F(y)-F(x)|$. Hence $V$ and $V-F$ are increasing
-($V(y)-V(x)\ge F(y)-F(x)$), and $F=V-(V-F)$. The last statement follows
-from \cref{differentiation:thm:monotone}.
+so $V_a^b(F)\le G(b)-G(a)+H(b)-H(a)<\infty$.
+
+\emph{Conversely}, let $F\in BV([a,b])$ and define the \emph{variation
+function} $V(a)=0$, $V(x)=V_a^x(F)$ for $x\in(a,b]$.
+
+\emph{$V$ is finite.} Let $a<x<b$ and let $P$ be a partition of $[a,x]$,
+of sum $S$. Then $P$ followed by the point $b$ is a partition of $[a,b]$,
+of sum $S+|F(b)-F(x)|\le V_a^b(F)$. So $S\le V_a^b(F)$ for every $P$, and
+$V(x)\le V_a^b(F)<\infty$.
+
+\emph{$V(y)\ge V(x)+|F(y)-F(x)|$ for $a\le x<y\le b$.} If $x=a$, the
+partition $a<y$ of $[a,y]$ has sum $|F(y)-F(a)|\le V(y)$. If $x>a$, let
+$P$ be a partition of $[a,x]$, of sum $S$. Then $P$ followed by the point
+$y$ is a partition of $[a,y]$, of sum $S+|F(y)-F(x)|\le V(y)$. Taking the
+supremum over $P$ gives $V(x)+|F(y)-F(x)|\le V(y)$.
+
+\emph{Conclusion.} For $x<y$ the last inequality gives
+\begin{align*}
+  V(y)-V(x)&\ge|F(y)-F(x)|\ge0,\\
+  (V-F)(y)-(V-F)(x)&=V(y)-V(x)-\bigl(F(y)-F(x)\bigr)\\
+  &\ge|F(y)-F(x)|-\bigl(F(y)-F(x)\bigr)\ge0 .
+\end{align*}
+So $V$ and $V-F$ are increasing, and $F=V-(V-F)$.
+
+\emph{Differentiability.} By \cref{differentiation:thm:monotone}, $V$ and
+$V-F$ are differentiable almost everywhere with integrable derivatives. At
+every point where both are differentiable, hence almost everywhere,
+$F=V-(V-F)$ is differentiable with $F'=V'-(V-F)'$, an integrable
+function.
 \end{proof}
 
-\begin{figure}[ht]
+The decomposition is not unique: if $F=G-H$ with $G,H$ increasing, then
+also $F=(G+K)-(H+K)$ for every increasing $K$. The pair $(V,V-F)$ of the
+proof is the one built from $F$ alone.
+
+\begin{center}
+\begin{minipage}{\linewidth}
 \centering
-\begin{tikzpicture}[x=7cm,y=1.1cm]
+\begin{tikzpicture}[x=7cm,y=0.78cm]
   \draw[->] (0,0) -- (1.08,0) node[right] {$x$};
   \draw[->] (0,-0.9) -- (0,4.4);
   \foreach \y in {-0.5,1,2,3,4} {\draw (0.006,\y) -- (-0.006,\y);
@@ -582,21 +1079,27 @@ from \cref{differentiation:thm:monotone}.
   \node[font=\scriptsize,bookpitfall,anchor=west] at (1.01,4.05) {$V$};
   \node[font=\scriptsize,bookexample,anchor=west] at (1.01,3.05) {$V-F$};
 \end{tikzpicture}
-\caption{The Jordan decomposition $F=V-(V-F)$ of
-\cref{differentiation:thm:jordan} for $F(x)=\sin(2\pi x)+x$ on $[0,1]$.
-On each of the three intervals where $F$ is monotone, the variation
-$V(x)=V_0^x(F)$ increases by $|\Delta F|$: on such an interval $[x,y]$,
-$V(y)\ge V(x)+|F(y)-F(x)|$ by the proof of
-\cref{differentiation:thm:jordan}; conversely, adding the point $x$ to a
-partition of $[0,y]$ splits it into a partition of $[0,x]$, of sum at most
-$V(x)$, and one of $[x,y]$, of sum $|F(y)-F(x)|$ by monotonicity. So $V$ grows
-like $F$ where $F$ increases, and
-against it where $F$ decreases, so $V-F$ is constant on the first kind of
-interval and increases on the second. Here $V(1)\approx\figval{jordan}{V1}$,
-computed
-with partition sums in \texttt{tools/review\_figures.py}.}
+\captionof{figure}{The Jordan decomposition $F=V-(V-F)$ of
+\cref{differentiation:thm:jordan} for $F(x)=\sin(2\pi x)+x$ on $[0,1]$:
+$F$ (blue), its variation function $V(x)=V_0^x(F)$ (red) and $V-F$
+(orange). Where $F$ increases, $V$ rises with $F$ and $V-F$ is constant;
+where $F$ decreases, $V$ rises as fast as $F$ falls, and $V-F$ increases.
+Here $V(1)\approx\figval{jordan}{V1}$, computed with partition sums in
+\texttt{tools/review\_figures.py}.}
 \label{differentiation:fig:jordan}
-\end{figure}
+\end{minipage}
+\end{center}
+
+In \cref{differentiation:fig:jordan}, $F$ is monotone on each of three
+intervals, and on such an interval $[x,y]$ the variation function
+increases by exactly $|F(y)-F(x)|$. Indeed
+$V(y)\ge V(x)+|F(y)-F(x)|$ by the proof of
+\cref{differentiation:thm:jordan}. Conversely, let $P$ be a partition of
+$[0,y]$. Adding the point $x$ to $P$ does not decrease its sum, and splits
+$P$ into a partition of $[0,x]$, of sum at most $V(x)$, and a partition of
+$[x,y]$, of sum $|F(y)-F(x)|$ because $F$ is monotone on $[x,y]$. So the
+sum of $P$ is at most $V(x)+|F(y)-F(x)|$, and taking the supremum over $P$
+gives $V(y)\le V(x)+|F(y)-F(x)|$.
 
 % =====================================================================
 \section{Absolute continuity and the fundamental theorem}
@@ -614,13 +1117,40 @@ intervals $(x_k,y_k)\subset[a,b]$,
 \]
 \end{definition}
 
-With a single interval this is uniform continuity. Lipschitz functions are
-absolutely continuous (take $\delta=\eps/L$). The Cantor function is
-uniformly continuous but not absolutely continuous: it climbs by $1$ over
-unions of intervals of arbitrarily small total length
+With a single interval the condition reads
+$|y-x|<\delta\Rightarrow|F(y)-F(x)|<\eps$: an absolutely continuous
+function is uniformly continuous. An $L$-Lipschitz function is absolutely
+continuous: with $\delta=\eps/L$,
+$\sum_k|F(y_k)-F(x_k)|\le L\sum_k(y_k-x_k)<L\delta=\eps$. The Cantor
+function is uniformly continuous but not absolutely continuous: it climbs
+by $1$ over unions of intervals of arbitrarily small total length
 (\cref{differentiation:exr:cantor-ac}); alternatively, $\int_0^1F'=0\ne
 F(1)-F(0)$ (\cref{differentiation:ex:cantor}), which is impossible for an
 absolutely continuous $F$ by \cref{differentiation:thm:ftc} below.
+
+\begin{pitfall}[A chain of strict inclusions]
+On a bounded interval $[a,b]$,
+\begin{align*}
+  \text{Lipschitz}&\ \Longrightarrow\ \text{absolutely continuous}
+  \ \Longrightarrow\ \text{continuous and of bounded variation}\\
+  &\ \Longrightarrow\ \text{differentiable almost everywhere}
+\end{align*}
+(the second implication is \cref{differentiation:prop:ac}(ii) below, the
+third \cref{differentiation:thm:jordan}), and no implication can be
+reversed:
+\begin{itemize}
+  \item $\sqrt x$ on $[0,1]$ is absolutely continuous but not Lipschitz
+        (\cref{differentiation:exr:lipschitz});
+  \item the Cantor function is continuous and increasing, hence of
+        bounded variation, but not absolutely continuous;
+  \item $x\sin\frac1x$ on $[0,1]$ is differentiable at every $x\ne0$, but
+        not of bounded variation (\cref{differentiation:exr:not-bv}).
+\end{itemize}
+The many small intervals in \cref{differentiation:def:ac} are what
+separates absolute continuity from uniform continuity: the Cantor function
+moves little over one short interval, but a lot over many short intervals
+of small total length.
+\end{pitfall}
 
 \begin{proposition}[Properties]
 \label{differentiation:prop:ac}
@@ -635,23 +1165,41 @@ absolutely continuous $F$ by \cref{differentiation:thm:ftc} below.
 \end{proposition}
 
 \begin{proof}
-(i) For $F+G$, use $\delta=\min(\delta_1,\delta_2)$, where $\delta_1$ and
-$\delta_2$ work for $F$ and $G$ with $\frac\eps2$, by the triangle
-inequality. For $cF$ with $c\ne0$, use the $\delta$ of $F$ for
-$\eps/|c|$.
+(i) Let $F,G$ be absolutely continuous and $\eps>0$. Let $\delta_1$ and
+$\delta_2$ be the numbers given by \cref{differentiation:def:ac} for $F$
+and for $G$ with $\frac\eps2$, and $\delta=\min(\delta_1,\delta_2)$. For
+disjoint intervals $(x_k,y_k)$ of total length less than $\delta$,
+\[
+  \sum_k|(F+G)(y_k)-(F+G)(x_k)|
+  \le\sum_k|F(y_k)-F(x_k)|+\sum_k|G(y_k)-G(x_k)|
+  <\frac\eps2+\frac\eps2=\eps .
+\]
+For $cF$ with $c\ne0$, the $\delta$ of $F$ for $\eps/|c|$ gives
+$\sum_k|cF(y_k)-cF(x_k)|=|c|\sum_k|F(y_k)-F(x_k)|<|c|\cdot\eps/|c|=\eps$;
+for $c=0$ the function $cF$ is $0$.
 
-(ii) Take $\delta$ for $\eps=1$, and cut $[a,b]$ into $K$ intervals of
-length less than $\delta$. On each, any partition gives a sum less than
-$1$, so $V_a^b(F)\le K$ (adding the cut points to a partition of $[a,b]$
-does not decrease its sum).
+(ii) Let $F$ be absolutely continuous and take $\delta$ for $\eps=1$.
+Choose points $a=c_0<c_1<\dots<c_K=b$ with $c_j-c_{j-1}<\delta$ for every
+$j$. Let $P$ be a partition of $[a,b]$ and let $P^*$ be $P$ together with
+the points $c_j$; the sum of $P^*$ is at least the sum of $P$ (adding
+points does not decrease the sum). For each $j$, the points of $P^*$ in
+$[c_{j-1},c_j]$ cut it into disjoint intervals $(x,y)$ of total length
+$c_j-c_{j-1}<\delta$, so the corresponding terms $|F(y)-F(x)|$ add up to
+less than $1$. Summing over $j=1,\dots,K$, the sum of $P^*$ is less than
+$K$. Hence the sum of $P$ is less than $K$ for every $P$, and
+$V_a^b(F)\le K<\infty$.
 
-(iii) The single function $f$ is uniformly integrable, hence uniformly
-absolutely continuous (\cref{convergence:prop:ui}(i),(ii)): there is
-$\delta$ with
-$\int_E|f|\le\frac\eps2<\eps$ when $m(E)<\delta$. For disjoint intervals
-$(x_k,y_k)$
-of total length less than $\delta$, with $E$ their union,
-$\sum_k|F(y_k)-F(x_k)|\le\sum_k\int_{x_k}^{y_k}|f|=\int_E|f|<\eps$.
+(iii) Let $\eps>0$. The single function $f$ is uniformly integrable,
+hence uniformly absolutely continuous
+(\cref{convergence:prop:ui}(ii) and (i)): there is $\delta>0$ with
+$\int_E|f|\,dm\le\frac\eps2$ whenever $m(E)<\delta$. Let $(x_k,y_k)$ be
+disjoint intervals of total length less than $\delta$, and let $E$ be
+their union, so that $m(E)<\delta$. Then
+\[
+  \sum_k|F(y_k)-F(x_k)|=\sum_k\Bigl|\int_{x_k}^{y_k}f\Bigr|
+  \le\sum_k\int_{(x_k,y_k)}|f|\,dm=\int_E|f|\,dm\le\frac\eps2<\eps .
+  \qedhere
+\]
 \end{proof}
 
 \begin{lemma}[Zero derivative]
@@ -661,25 +1209,86 @@ then $F$ is constant.
 \end{lemma}
 
 \begin{proof}
-Let $c\in(a,b]$; we show $F(c)=F(a)$. Let $\eps,\eta>0$, and $\delta$ as
-in the definition for $\eps$. The set $E$ of $x\in(a,c)$ with $F'(x)=0$
-has measure $c-a$. For $x\in E$ there are arbitrarily small $h>0$ with
-$[x,x+h]\subset(a,c)$ and $|F(x+h)-F(x)|<\eta h$: a Vitali cover of $E$.
-By the lemma, choose disjoint intervals $[x_k,x_k+h_k]$, $k\le N$, ordered
-from left to right, with $\mout(E\setminus\bigcup_k[x_k,x_k+h_k])<\delta$.
-Their complement in $[a,c]$ consists of $N+1$ intervals
-$[a,x_1]$, $[x_1+h_1,x_2]$, \dots, $[x_N+h_N,c]$, of total length
-$(c-a)-\sum_kh_k=m\bigl((a,c)\setminus\bigcup_k[x_k,x_k+h_k]\bigr)$. Since
-$(a,c)\setminus E$ is null, this equals
-$m\bigl(E\setminus\bigcup_k[x_k,x_k+h_k]\bigr)<\delta$. Hence, writing
-$F(c)-F(a)$ as the sum of the
-increases of $F$ over all these intervals,
+Let $c\in(a,b]$; we show $F(c)=F(a)$. Let $\eps>0$ and $\eta>0$, and let
+$\delta$ be given by \cref{differentiation:def:ac} for $\eps$.
+
+\emph{Step 1: intervals on which $F$ is almost flat.} Let $E$ be the set
+of $x\in(a,c)$ with $F'(x)=0$; by hypothesis $(a,c)\setminus E$ is null.
+For $x\in E$, $\frac{F(x+h)-F(x)}h\to0$ as $h\to0$, so for every small
+enough $h>0$ we have $[x,x+h]\subset(a,c)$ and
+\[
+  |F(x+h)-F(x)|<\eta h .
+\]
+These intervals $[x,x+h]$, for all $x\in E$, form a Vitali cover of $E$.
+By \cref{differentiation:lem:vitali} there are disjoint ones,
+$[x_k,x_k+h_k]$ for $k=1,\dots,N$, numbered from left to right, with
+$\mout\bigl(E\setminus\bigcup_k[x_k,x_k+h_k]\bigr)<\delta$.
+
+\emph{Step 2: the gaps are short.} The chosen intervals cut $[a,c]$ into
+themselves and the $N+1$ gaps
+\[
+  (a,x_1),\ (x_1+h_1,x_2),\ \dots,\ (x_{N-1}+h_{N-1},x_N),\ (x_N+h_N,c)
+\]
+(\cref{differentiation:fig:zero}). The union of the gaps is
+$(a,c)\setminus\bigcup_k[x_k,x_k+h_k]$, which differs from
+$E\setminus\bigcup_k[x_k,x_k+h_k]$ by a subset of the null set
+$(a,c)\setminus E$. So the total length of the gaps is
+\[
+  m\Bigl((a,c)\setminus\bigcup_k[x_k,x_k+h_k]\Bigr)
+  =\mout\Bigl(E\setminus\bigcup_k[x_k,x_k+h_k]\Bigr)<\delta .
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1cm]
+  \draw[thick] (0,0) -- (9,0);
+  \draw (0,0.12) -- (0,-0.12) node[below,font=\small] {$a$};
+  \draw (9,0.12) -- (9,-0.12) node[below,font=\small] {$c$};
+  \foreach \a/\b/\k in {0.5/2.6/1, 3.0/5.4/2, 5.7/8.6/3}{
+    \draw[bookaccent,line width=3pt] (\a,0) -- (\b,0);
+    \node[bookaccent,above,font=\scriptsize] at ({(\a+\b)/2},0.12)
+      {$[x_{\k},x_{\k}+h_{\k}]$};
+  }
+  \foreach \a/\b in {0/0.5, 2.6/3.0, 5.4/5.7, 8.6/9}{
+    \draw[bookpitfall,line width=3pt] (\a,0) -- (\b,0);
+  }
+  \node[bookaccent,font=\scriptsize] at (4.2,-0.75)
+    {chosen intervals: $|\Delta F|<\eta h_k$ on each};
+  \node[bookpitfall,font=\scriptsize] at (4.2,-1.25)
+    {gaps: total length $<\delta$, so $\sum|\Delta F|<\eps$};
+\end{tikzpicture}
+\captionof{figure}{The proof of \cref{differentiation:lem:zero}, here with
+$N=3$.
+The interval $[a,c]$ is cut into the chosen intervals $[x_k,x_k+h_k]$
+(blue), on which $F$ is almost flat because $F'=0$ at their left end
+points, and the $N+1=4$ gaps between them (red), whose total length is
+less than $\delta$, so that absolute continuity makes the total increment
+of $F$ over the gaps less than $\eps$.}
+\label{differentiation:fig:zero}
+\end{minipage}
+\end{center}
+
+\emph{Step 3: adding up.} The gaps are disjoint open intervals of total
+length less than $\delta$, so by absolute continuity the increments of $F$
+over them satisfy $\sum_{\text{gaps}}|\Delta F|<\eps$. Over the chosen
+intervals, Step~1 gives
+$\sum_k|F(x_k+h_k)-F(x_k)|<\eta\sum_kh_k\le\eta(c-a)$. Now $F(c)-F(a)$ is
+the sum of the increments of $F$ over the $N+1$ gaps and the $N$ chosen
+intervals (a telescoping sum), so
 \[
   |F(c)-F(a)|\le\sum_{\text{gaps}}|\Delta F|+\sum_{k=1}^{N}
   |F(x_k+h_k)-F(x_k)|<\eps+\eta(c-a).
 \]
-As $\eps$ and $\eta$ are arbitrary, $F(c)=F(a)$.
+As $\eps>0$ and $\eta>0$ are arbitrary, $F(c)=F(a)$.
 \end{proof}
+
+\begin{pitfall}[Where absolute continuity is used]
+For the Cantor function, $F'=0$ almost everywhere and Steps~1 and~2 go
+through unchanged. Step~3 fails: the gaps have small total length, but
+the Cantor function is not absolutely continuous, and it does all of its
+climbing over the gaps.
+\end{pitfall}
 
 \begin{theorem}[Fundamental theorem of calculus]
 \label{differentiation:thm:ftc}
@@ -695,19 +1304,33 @@ In (c), $f=F'$ almost everywhere.
 \end{theorem}
 
 \begin{proof}
-(b)$\Rightarrow$(c): take $f=F'$. (c)$\Rightarrow$(a): $x\mapsto
-\int_a^xf$ is absolutely continuous by \cref{differentiation:prop:ac}(iii),
-and adding the constant $F(a)$ keeps it so
-(\cref{differentiation:prop:ac}(i), a constant being absolutely
-continuous). That $f=F'$ almost everywhere is
-\cref{differentiation:thm:ftc1}.
+\emph{(b)$\Rightarrow$(c).} Take $f=F'$.
 
-(a)$\Rightarrow$(b). By \cref{differentiation:prop:ac}(ii) and the Jordan
-decomposition, $F$ is differentiable almost everywhere and $F'$ is
-integrable. Let $G(x)=F(x)-\int_a^xF'$. It is absolutely continuous
-(\cref{differentiation:prop:ac}), and $G'=F'-F'=0$ almost everywhere by
-\cref{differentiation:thm:ftc1}. By \cref{differentiation:lem:zero}, $G$
-is constant, equal to $G(a)=F(a)$.
+\emph{(c)$\Rightarrow$(a).} The function $x\mapsto\int_a^xf$ is absolutely
+continuous by \cref{differentiation:prop:ac}(iii). A constant function is
+absolutely continuous (all its increments are $0$), so
+$F=F(a)+\int_a^xf$ is absolutely continuous by
+\cref{differentiation:prop:ac}(i).
+
+\emph{In (c), $f=F'$ almost everywhere.} By
+\cref{differentiation:thm:ftc1}, the derivative of $x\mapsto\int_a^xf$ is
+$f(x)$ for almost every $x$, and adding the constant $F(a)$ does not
+change the derivative.
+
+\emph{(a)$\Rightarrow$(b).} Let $F$ be absolutely continuous. By
+\cref{differentiation:prop:ac}(ii), $F$ is of bounded variation; therefore,
+by \cref{differentiation:thm:jordan}, $F$ is differentiable almost
+everywhere and $F'$ is integrable. Let
+\[
+  G(x)=F(x)-\int_a^xF'\qquad(x\in[a,b]).
+\]
+The function $x\mapsto\int_a^xF'$ is absolutely continuous
+(\cref{differentiation:prop:ac}(iii)), so $G$ is absolutely continuous
+(\cref{differentiation:prop:ac}(i)). By \cref{differentiation:thm:ftc1},
+the derivative of $x\mapsto\int_a^xF'$ is $F'(x)$ for almost every $x$;
+so $G'=F'-F'=0$ almost everywhere. Therefore, by
+\cref{differentiation:lem:zero}, $G$ is constant:
+$G(x)=G(a)=F(a)$ for every $x$, that is, $F(x)=F(a)+\int_a^xF'$.
 \end{proof}
 
 \begin{keyidea}[Two halves, two hypotheses]
