@@ -84,12 +84,18 @@ Let $f,g$ be measurable and $1\le p\le\infty$.
 \end{lemma}
 
 \begin{proof}
-(i) If $\|f\|_\infty=\infty$ there is nothing to prove. Otherwise, by
-definition of the infimum there are $M_n$ with $\mu(\{|f|>M_n\})=0$ and
-$M_n\downarrow\|f\|_\infty$ (if $M$ is admissible, so is every $M'\ge M$,
-so the $M_n$ can be taken decreasing). Then
-$\{|f|>\|f\|_\infty\}=\bigcup_n\{|f|>M_n\}$, a countable union of null
-sets, is null. If $|f|\le M$ almost everywhere, then $M$ is admissible, so
+(i) Call $M\ge0$ \emph{admissible} if $\mu(\{|f|>M\})=0$, so that
+$\|f\|_\infty$ is the infimum of the admissible numbers. If
+$\|f\|_\infty=\infty$ there is nothing to prove. Otherwise, by the
+definition of the infimum there are admissible $M_n$ with
+$M_n\to\|f\|_\infty$. If $|f(x)|>\|f\|_\infty$, then $|f(x)|>M_n$ for $n$
+large; so
+\[
+  \{|f|>\|f\|_\infty\}\subset\bigcup_n\{|f|>M_n\},
+\]
+a countable union of null sets. Hence $|f|\le\|f\|_\infty$ almost
+everywhere, that is, $\|f\|_\infty$ is itself admissible. Conversely, if
+$|f|\le M$ almost everywhere, then $M$ is admissible, so
 $\|f\|_\infty\le M$.
 
 (ii) $f=f$ everywhere; the condition is symmetric; and if $f=g$ outside a
@@ -118,7 +124,11 @@ is a vector space as soon as it is closed under these operations, which
 is part of \cref{lp:thm:minkowski}.
 
 So $\|f\|_\infty$ is the supremum of $|f|$ after discarding null sets. For
-instance $\|\ind_\Q\|_\infty=0$ on $\R$, while $\sup\ind_\Q=1$. By
+instance $\|\ind_\Q\|_\infty=0$ on $\R$, while $\sup\ind_\Q=1$. On
+$[0,1]$, the function $f(x)=x$ for $x\ne\frac12$, $f(\frac12)=5$, has
+$\sup|f|=5$ and $\|f\|_\infty=1$: for $M\ge1$ the set $\{|f|>M\}$ is
+contained in $\{\frac12\}$, which is null, and for $M<1$ the set
+$\{|f|>M\}$ contains $(M,1]\setminus\{\frac12\}$, of measure $1-M>0$. By
 \cref{lp:lem:classes}, $\|\cdot\|_p$ is well defined on $L^p$, and it will
 be a norm there (\cref{lp:thm:minkowski}). As is customary, we write $f\in L^p$
 for a
@@ -131,7 +141,13 @@ For counting measure on $\N$, the only null set is $\varnothing$,
 $\|x\|_p=(\sum_n|x_n|^p)^{1/p}$ and $\|x\|_\infty=\sup_n|x_n|$. These are
 the spaces $\ell^p$. For counting measure on $\{1,\dots,d\}$ we get $\R^d$
 with the norms $\|x\|_p$; \cref{lp:fig:balls} draws their unit balls for
-$d=2$.
+$d=2$. For $x=(1,1)\in\R^2$,
+\[
+  \|x\|_1=1+1=2,\quad\|x\|_2=\sqrt{1+1}\approx1.414,\quad
+  \|x\|_4=(1+1)^{1/4}\approx1.189,\quad\|x\|_\infty=1 :
+\]
+the norm decreases as $p$ increases, so the point $(1,1)$ is on the unit
+sphere for $p=\infty$ and outside the unit ball for every $p<\infty$.
 \end{example}
 
 \begin{figure}[ht]
@@ -170,29 +186,32 @@ produce sparse solutions.}
 
 \begin{example}[Powers]
 \label{lp:ex:powers}
-Let $a>0$ and $1\le p<\infty$. On $(0,1]$, $x^{-a}\in L^p$ if and only if
-$ap<1$; on $[1,\infty)$, if and only if $ap>1$. Indeed, with $s=ap$,
-$|x^{-a}|^p=x^{-s}$, and for $0<\eps<1<R$, $\int_\eps^1x^{-s}\,dx=
-\frac{1-\eps^{1-s}}{1-s}$ and $\int_1^Rx^{-s}\,dx=\frac{R^{1-s}-1}{1-s}$
-if $s\ne1$, while both are $\ln\frac1\eps$ and $\ln R$ if $s=1$. As
-$\eps\to0$ the first tends to $\frac1{1-s}$ if $s<1$ and to $\infty$ if
-$s\ge1$; as $R\to\infty$ the second tends to $\frac1{s-1}$ if $s>1$ and
-to $\infty$ if $s\le1$. By monotone convergence (the integrands
-$x^{-s}\ind_{[\eps,1]}$ and $x^{-s}\ind_{[1,R]}$ increase) and
-\cref{integral:prop:riemann} on each $[\eps,1]$ and $[1,R]$, these
-limits are $\int_{(0,1]}x^{-s}\,dm$ and $\int_{[1,\infty)}x^{-s}\,dm$. So
-$x^{-1/2}$ is in
-$L^1((0,1])$ but not in $L^2((0,1])$, while $x^{-1}$ restricted to
-$[1,\infty)$ is in $L^2$ but not in $L^1$. So on $\R$ neither of $L^1$
-and $L^2$ contains the other, and the same functions with other exponents
-show that there is no inclusion between $L^p$ and $L^q$ for $p\neq q$
-(\cref{lp:exr:powers}): local singularities favour small $p$, slow decay
-at infinity favours large $p$.
-\end{example}
+Let $a>0$ and $1\le p<\infty$, and consider $x^{-a}$ with Lebesgue
+measure. We show:
+\[
+  x^{-a}\in L^p((0,1])\iff ap<1,\qquad
+  x^{-a}\in L^p([1,\infty))\iff ap>1 .
+\]
+Let $s=ap$, so that $|x^{-a}|^p=x^{-s}$. For $0<\eps<1<R$, the Riemann
+integrals are
+\[
+  \int_\eps^1x^{-s}\,dx=\frac{1-\eps^{1-s}}{1-s},\qquad
+  \int_1^Rx^{-s}\,dx=\frac{R^{1-s}-1}{1-s}\qquad(s\ne1),
+\]
+and $\ln\frac1\eps$ and $\ln R$ if $s=1$. As $\eps\to0$, the first tends
+to $\frac1{1-s}$ if $s<1$ and to $\infty$ if $s\ge1$. As $R\to\infty$, the
+second tends to $\frac1{s-1}$ if $s>1$ and to $\infty$ if $s\le1$. By
+\cref{integral:prop:riemann} these Riemann integrals are the Lebesgue
+integrals of $x^{-s}\ind_{[\eps,1]}$ and $x^{-s}\ind_{[1,R]}$, and by
+monotone convergence (these functions increase as $\eps\downarrow0$ and
+as $R\uparrow\infty$) their limits are
+$\int_{(0,1]}x^{-s}\,dm$ and $\int_{[1,\infty)}x^{-s}\,dm$. This proves
+the two equivalences.
 
-\begin{figure}[ht]
+\begin{center}
+\begin{minipage}{\linewidth}
 \centering
-\begin{tikzpicture}[x=4cm,y=0.5cm]
+\begin{tikzpicture}[x=4cm,y=0.42cm]
   \input{figures/lp-powers}
   \draw[->] (1,0) -- (3.1,0) node[right] {$p$};
   \draw[->] (1,0) -- (1,9);
@@ -206,7 +225,7 @@ at infinity favours large $p$.
   \node[font=\scriptsize,bookpitfall,anchor=west] at (2.05,2.6)
   {$\int_{[1,\infty)}x^{-p}\,dm=\frac1{p-1}$};
 \end{tikzpicture}
-\caption{The two functions of \cref{lp:ex:powers}: $\|f\|_p^p$ for
+\captionof{figure}{The two functions of \cref{lp:ex:powers}: $\|f\|_p^p$ for
 $f(x)=x^{-1/2}$ on $(0,1]$ (blue) is finite exactly for $p<2$, and
 $\|g\|_p^p$ for $g(x)=\frac1x$ on $[1,\infty)$ (red) exactly for $p>1$.
 On $\R$, $f$ is in $L^1$ but not in $L^2$, and $g$ is in $L^2$ but not in
@@ -214,7 +233,17 @@ $L^1$. For instance, at $p=1.5$ the values are $\figval{lp-powers}{f}$ and
 $\figval{lp-powers}{g}$, checked by
 numerical integration in \texttt{tools/review\_figures.py}.}
 \label{lp:fig:powers}
-\end{figure}
+\end{minipage}
+\end{center}
+
+For example, $x^{-1/2}$ on $(0,1]$ is in $L^1$ ($ap=\frac12<1$) but not
+in $L^2$ ($ap=1$), while $x^{-1}$ on $[1,\infty)$ is in $L^2$ ($ap=2>1$)
+but not in $L^1$ ($ap=1$). So on $\R$ neither of $L^1$ and $L^2$ contains
+the other, and the same functions with other exponents show that there is
+no inclusion between $L^p(\R)$ and $L^q(\R)$ for $p\neq q$
+(\cref{lp:exr:powers}): local singularities favour small $p$, slow decay
+at infinity favours large $p$.
+\end{example}
 
 % =====================================================================
 \section{Hölder's and Minkowski's inequalities}
@@ -228,8 +257,11 @@ $ab\le\frac{a^p}p+\frac{b^q}q$.
 \end{lemma}
 
 \begin{proof}
-If $a=0$ or $b=0$ there is nothing to prove. Otherwise, since $\exp$ is
-convex (its second derivative is positive) and $\frac1p+\frac1q=1$,
+If $a=0$ or $b=0$ the left side is $0$ and there is nothing to prove. Let
+$a,b>0$. The function $\exp$ is convex (its second derivative is
+positive), so for $u,v\in\R$ and $\theta\in[0,1]$,
+$\exp(\theta u+(1-\theta)v)\le\theta\exp(u)+(1-\theta)\exp(v)$. With
+$\theta=\frac1p$, $1-\theta=\frac1q$, $u=\log a^p$ and $v=\log b^q$,
 \[
   ab=\exp\Bigl(\frac1p\log a^p+\frac1q\log b^q\Bigr)
   \le\frac1p\exp(\log a^p)+\frac1q\exp(\log b^q)
@@ -238,9 +270,14 @@ convex (its second derivative is positive) and $\frac1p+\frac1q=1$,
 \]
 \end{proof}
 
-\begin{figure}[ht]
+For $p=q=2$ this is the familiar $ab\le\frac12(a^2+b^2)$, that is,
+$(a-b)^2\ge0$. \Cref{lp:fig:young} gives a geometric reading for general
+$p$.
+
+\begin{center}
+\begin{minipage}{0.40\linewidth}
 \centering
-\begin{tikzpicture}[scale=3]
+\begin{tikzpicture}[scale=2.6]
   \input{figures/young}
   \draw[bookpitfall,thick] (0,0) rectangle (1.2,1);
   \draw[->] (0,0) -- (1.45,0) node[right] {$x$};
@@ -251,7 +288,10 @@ convex (its second derivative is positive) and $\frac1p+\frac1q=1$,
   \node[font=\scriptsize] at (0.25,0.7) {$\frac{b^q}q$};
   \node[font=\scriptsize,anchor=west] at (1.22,1.5) {$y=x^{p-1}$, $x=y^{q-1}$};
 \end{tikzpicture}
-\caption{Young's inequality for $p=3$, $q=\frac32$, $a=1.2$, $b=1$. The
+\end{minipage}\hfill
+\begin{minipage}{0.56\linewidth}
+\captionof{figure}{Young's inequality for $p=3$, $q=\frac32$, $a=1.2$, $b=1$.
+The
 area under the curve $y=x^{p-1}$ from $0$ to $a$ is
 $\frac{a^p}p=\figval{young}{A}$
 (blue); the area to the left of the same curve, $x=y^{q-1}$, from $0$ to
@@ -261,7 +301,8 @@ spare: $\figval{young}{sum}\ge\figval{young}{ab}$. Equality holds when the
 corner $(a,b)$ is on the curve,
 $b=a^{p-1}$. Data from \texttt{tools/review\_figures.py}.}
 \label{lp:fig:young}
-\end{figure}
+\end{minipage}
+\end{center}
 
 \begin{theorem}[Hölder's inequality]
 \label{lp:thm:holder}
@@ -273,21 +314,49 @@ In particular, if $f\in L^p$ and $g\in L^q$, then $fg\in L^1$.
 \end{theorem}
 
 \begin{proof}
-\emph{$p=1$, $q=\infty$.} $|fg|\le|f|\,\|g\|_\infty$ almost everywhere;
-integrate. The case $p=\infty$ is symmetric.
+Products $0\cdot\infty$ are $0$, as always in integration.
 
-\emph{$1<p<\infty$.} If $\|f\|_p=0$, then $f=0$ a.e., so $fg=0$ a.e.\ and
-both sides are $0$; likewise if $\|g\|_q=0$. If one of the norms is
-infinite and the other positive, the right side is $\infty$. Otherwise,
-apply Young's inequality to $a=|f(x)|/\|f\|_p$ and $b=|g(x)|/\|g\|_q$ and
-integrate:
+\emph{The case $p=1$, $q=\infty$.} If $\|g\|_\infty=\infty$, the right
+side is $\infty$ unless $\|f\|_1=0$; in that case $f=0$ almost everywhere,
+so $fg=0$ almost everywhere and both sides are $0$. If
+$\|g\|_\infty<\infty$, then $|g|\le\|g\|_\infty$ almost everywhere
+(\cref{lp:lem:classes}(i)), so $|fg|\le|f|\,\|g\|_\infty$ almost
+everywhere, and integrating gives
+$\int|fg|\,d\mu\le\|g\|_\infty\int|f|\,d\mu=\|f\|_1\|g\|_\infty$. The
+case $p=\infty$, $q=1$ is the same with $f$ and $g$ exchanged.
+
+\emph{The case $1<p<\infty$: degenerate norms.} If $\|f\|_p=0$, then
+$f=0$ almost everywhere (\cref{lp:lem:classes}(iii)), so $fg=0$ almost
+everywhere and both sides are $0$; likewise if $\|g\|_q=0$. If both norms
+are positive and one of them is infinite, the right side is $\infty$.
+
+\emph{The case $1<p<\infty$: both norms positive and finite.} For each
+$x$, apply Young's inequality (\cref{lp:lem:young}) to
+$a=|f(x)|/\|f\|_p$ and $b=|g(x)|/\|g\|_q$:
 \[
-  \frac{\int|fg|}{\|f\|_p\|g\|_q}
-  \le\frac{\int|f|^p}{p\|f\|_p^p}+\frac{\int|g|^q}{q\|g\|_q^q}
-  =\frac1p+\frac1q=1 .
-\qedhere
+  \frac{|f(x)g(x)|}{\|f\|_p\|g\|_q}
+  \le\frac{|f(x)|^p}{p\,\|f\|_p^p}+\frac{|g(x)|^q}{q\,\|g\|_q^q}.
 \]
+Integrate over $X$, using $\int|f|^p\,d\mu=\|f\|_p^p$ and
+$\int|g|^q\,d\mu=\|g\|_q^q$:
+\[
+  \frac{\int|fg|\,d\mu}{\|f\|_p\|g\|_q}
+  \le\frac{\|f\|_p^p}{p\,\|f\|_p^p}+\frac{\|g\|_q^q}{q\,\|g\|_q^q}
+  =\frac1p+\frac1q=1 .
+\]
+Multiplying by $\|f\|_p\|g\|_q$ gives the inequality. The last statement
+follows: if $\|f\|_p$ and $\|g\|_q$ are finite, so is $\int|fg|\,d\mu$.
 \end{proof}
+
+\begin{pitfall}[The exponents must be dual]
+A product of two integrable functions need not be integrable: on $(0,1]$,
+$f(x)=g(x)=x^{-1/2}$ are in $L^1$ (\cref{lp:ex:powers}, $ap=\frac12<1$),
+but $fg=x^{-1}$ is not ($ap=1$). Hölder's inequality asks for more of one
+factor when it asks for less of the other: $f\in L^1$ goes with
+$g\in L^\infty$, $f\in L^2$ with $g\in L^2$, $f\in L^3$ with
+$g\in L^{3/2}$. Here $f\in L^p$ exactly for $p<2$, so its dual exponents
+are the $q>2$, and $g=x^{-1/2}$ is in none of these $L^q$.
+\end{pitfall}
 
 For $p=q=2$ this is the \emph{Cauchy--Schwarz inequality}
 $\int|fg|\le\|f\|_2\|g\|_2$.
@@ -310,15 +379,46 @@ $L^q\subset L^p$. On a probability space, $\|f\|_p\le\|f\|_q$.
 \end{corollary}
 
 \begin{proof}
-If $q=\infty$: $|f|\le\|f\|_\infty$ a.e.\ (\cref{lp:lem:classes}(i)), so
-$\int|f|^p\le\|f\|_\infty^p\mu(X)$ and $\|f\|_p\le\mu(X)^{1/p}\|f\|_\infty$.
-If $q<\infty$, apply Hölder to $|f|^p\cdot1$ with the exponents
-$\frac qp>1$ and its dual $\frac q{q-p}$:
+If $\|f\|_q=\infty$ there is nothing to prove; let $\|f\|_q<\infty$.
+
+\emph{The case $q=\infty$.} By \cref{lp:lem:classes}(i),
+$|f|\le\|f\|_\infty$ almost everywhere, so
+$\int|f|^p\,d\mu\le\|f\|_\infty^p\,\mu(X)$. Taking $p$-th roots,
+$\|f\|_p\le\mu(X)^{1/p}\|f\|_\infty$, which is the claim since
+$\frac1q=0$.
+
+\emph{The case $q<\infty$.} Apply Hölder's inequality to the product
+$|f|^p\cdot1$, with the exponent $r=\frac qp>1$ for $|f|^p$ and its dual
+exponent $r'$, given by $\frac1{r'}=1-\frac pq$, for the constant $1$:
 \[
-  \int|f|^p\le\Bigl(\int|f|^q\Bigr)^{p/q}\mu(X)^{1-p/q}.
+  \int|f|^p\,d\mu\le\Bigl(\int|f|^{pr}\,d\mu\Bigr)^{1/r}
+  \Bigl(\int1^{r'}\,d\mu\Bigr)^{1/r'}
+  =\Bigl(\int|f|^q\,d\mu\Bigr)^{p/q}\mu(X)^{1-p/q}
+  =\|f\|_q^p\,\mu(X)^{1-p/q}.
 \]
-Taking $p$-th roots, $\|f\|_p\le\|f\|_q\,\mu(X)^{1/p-1/q}$.
+Taking $p$-th roots, $\|f\|_p\le\|f\|_q\,\mu(X)^{1/p-1/q}$. On a
+probability space $\mu(X)=1$.
 \end{proof}
+
+\begin{keyidea}[Which $L^p$ is bigger?]
+It depends on the measure space.
+\begin{itemize}
+  \item \emph{Finite measure} (for instance $[0,1]$, or a probability
+        space): $L^\infty\subset L^2\subset L^1$, the spaces shrink as $p$
+        grows (\cref{lp:cor:inclusions}). Only local singularities
+        matter, and a larger $p$ tolerates fewer of them:
+        $x^{-1/2}\in L^1((0,1])\setminus L^2((0,1])$.
+  \item \emph{Counting measure on $\N$}: $\ell^1\subset\ell^2\subset
+        \ell^\infty$, the spaces grow with $p$
+        (\cref{lp:exr:inclusions}). Only decay at infinity matters, and a
+        larger $p$ needs less of it: $(\frac1n)_n\in\ell^2\setminus\ell^1$.
+  \item \emph{Lebesgue measure on $\R$}: both effects are present and
+        there is no inclusion at all (\cref{lp:ex:powers}). The constant
+        function $1$ is in $L^\infty(\R)$ and in no $L^p(\R)$ with
+        $p<\infty$, so finite measure cannot be dropped from
+        \cref{lp:cor:inclusions}.
+\end{itemize}
+\end{keyidea}
 
 \begin{theorem}[Minkowski's inequality]
 \label{lp:thm:minkowski}
@@ -328,25 +428,65 @@ vector space $L^p$.
 \end{theorem}
 
 \begin{proof}
-For $p=1$, integrate $|f+g|\le|f|+|g|$. For $p=\infty$, by
-\cref{lp:lem:classes}(i), $|f+g|\le|f|+|g|\le\|f\|_\infty+\|g\|_\infty$
-outside the union of two null sets, so $\|f+g\|_\infty\le\|f\|_\infty+
-\|g\|_\infty$ by the same lemma.
-Let $1<p<\infty$. First, $|f+g|^p\le(2\max(|f|,|g|))^p\le
-2^p(|f|^p+|g|^p)$, so $f+g\in L^p$. Next,
-$|f+g|^p=|f+g|\,|f+g|^{p-1}\le|f|\,|f+g|^{p-1}+|g|\,|f+g|^{p-1}$, and
-$(p-1)q=p$, so Hölder applied to each of the two products gives
+\emph{The case $p=1$.} Integrate $|f+g|\le|f|+|g|$.
+
+\emph{The case $p=\infty$.} By \cref{lp:lem:classes}(i),
+$|f|\le\|f\|_\infty$ outside a null set $N_1$ and $|g|\le\|g\|_\infty$
+outside a null set $N_2$. Outside the null set $N_1\cup N_2$,
+$|f+g|\le|f|+|g|\le\|f\|_\infty+\|g\|_\infty$. So
+$\|f\|_\infty+\|g\|_\infty$ is a constant that bounds $|f+g|$ almost
+everywhere, and $\|f+g\|_\infty\le\|f\|_\infty+\|g\|_\infty$ by
+\cref{lp:lem:classes}(i).
+
+\emph{The case $1<p<\infty$.}
+\emph{Step 1: $f+g\in L^p$.} At each point,
+$|f+g|\le2\max(|f|,|g|)$, so
 \[
-  \int|f+g|^p\le(\|f\|_p+\|g\|_p)\Bigl(\int|f+g|^{(p-1)q}\Bigr)^{1/q}
-  =(\|f\|_p+\|g\|_p)\Bigl(\int|f+g|^p\Bigr)^{1/q}.
+  |f+g|^p\le2^p\max(|f|,|g|)^p=2^p\max(|f|^p,|g|^p)\le2^p(|f|^p+|g|^p),
 \]
-If $\int|f+g|^p=0$ there is nothing to prove; otherwise divide by
-$(\int|f+g|^p)^{1/q}$, which is finite, and use $1-\frac1q=\frac1p$. The
-norm axioms: $\|cf\|_p=|c|\,\|f\|_p$, for $p<\infty$ because
-$\int|cf|^p=|c|^p\int|f|^p$, and for $p=\infty$ and $c\ne0$ because
-$\{|cf|>|c|M\}=\{|f|>M\}$ (in particular $cf\in L^p$); and
-$\|f\|_p=0$ only for $f=0$ in $L^p$ (\cref{lp:lem:classes}(iii)).
+and $\int|f+g|^p\,d\mu\le2^p(\|f\|_p^p+\|g\|_p^p)<\infty$.
+
+\emph{Step 2: the inequality.} Write
+\[
+  |f+g|^p=|f+g|\,|f+g|^{p-1}\le|f|\,|f+g|^{p-1}+|g|\,|f+g|^{p-1}.
+\]
+The dual exponent is $q=\frac p{p-1}$, so $(p-1)q=p$, and
+$\bigl\||f+g|^{p-1}\bigr\|_q=\bigl(\int|f+g|^{(p-1)q}\,d\mu\bigr)^{1/q}
+=\bigl(\int|f+g|^p\,d\mu\bigr)^{1/q}$. Hölder's inequality, applied to
+each of the two products, gives
+\begin{align*}
+  \int|f+g|^p\,d\mu
+  &\le\|f\|_p\Bigl(\int|f+g|^p\,d\mu\Bigr)^{1/q}
+  +\|g\|_p\Bigl(\int|f+g|^p\,d\mu\Bigr)^{1/q}\\
+  &=(\|f\|_p+\|g\|_p)\Bigl(\int|f+g|^p\,d\mu\Bigr)^{1/q}.
+\end{align*}
+If $\int|f+g|^p\,d\mu=0$, then $\|f+g\|_p=0$ and there is nothing to
+prove. Otherwise divide by $\bigl(\int|f+g|^p\,d\mu\bigr)^{1/q}$, which is
+positive, and finite by Step~1. As $1-\frac1q=\frac1p$, the left side
+becomes $\bigl(\int|f+g|^p\,d\mu\bigr)^{1/p}=\|f+g\|_p$, and we get
+$\|f+g\|_p\le\|f\|_p+\|g\|_p$.
+
+\emph{The norm axioms.} The triangle inequality has just been proved, and
+it shows that $L^p$ is closed under addition.
+\emph{Homogeneity:} $\|cf\|_p=|c|\,\|f\|_p$ for $c\in\R$. For $p<\infty$
+this holds because $\int|cf|^p\,d\mu=|c|^p\int|f|^p\,d\mu$. For $p=\infty$
+and $c\ne0$, $\{|cf|>|c|M\}=\{|f|>M\}$, so $M$ is admissible for $f$
+exactly when $|c|M$ is admissible for $cf$; for $c=0$ both sides are $0$.
+In particular $cf\in L^p$, so $L^p$ is a vector space
+(with \cref{lp:lem:classes}(iv)).
+\emph{Definiteness:} $\|f\|_p=0$ only for $f=0$ in $L^p$
+(\cref{lp:lem:classes}(iii)).
 \end{proof}
+
+\begin{pitfall}[Why $p\ge1$, and why classes]
+For $0<p<1$ the triangle inequality fails. On $\{1,2\}$ with counting
+measure and $p=\frac12$, the vectors $x=(1,0)$ and $y=(0,1)$ have
+$\|x\|_p=\|y\|_p=1$, but
+$\|x+y\|_p=(1^{1/2}+1^{1/2})^2=4>2=\|x\|_p+\|y\|_p$. And on functions
+rather than classes, $\|\cdot\|_p$ is not definite: $\|\ind_\Q\|_p=0$ on
+$\R$ although $\ind_\Q$ is not the zero function. Passing to classes is
+what makes $\|f\|_p=0$ mean $f=0$.
+\end{pitfall}
 
 % =====================================================================
 \section{Completeness and density}
@@ -363,14 +503,32 @@ $\sum_k\|v_k\|<\infty$ converges in $V$.
 \end{lemma}
 
 \begin{proof}
-Let $(u_n)$ be Cauchy. Choose $n_1<n_2<\cdots$ with
-$\|u_m-u_n\|<2^{-k}$ for $m,n\ge n_k$. The series
-$u_{n_1}+\sum_k(u_{n_{k+1}}-u_{n_k})$ has $\sum_k\|u_{n_{k+1}}-u_{n_k}\|<1$,
-so it converges; its partial sums are $u_{n_k}$, so a subsequence of
-$(u_n)$ converges, to $u$ say. A Cauchy sequence with a convergent
-subsequence converges: given $\eps>0$, choose $k$ with $2^{-k}<\eps/2$
-and $\|u_{n_k}-u\|<\eps/2$; then for $n\ge n_k$,
-$\|u_n-u\|\le\|u_n-u_{n_k}\|+\|u_{n_k}-u\|<\eps$.
+Here a series $\sum_kv_k$ \emph{converges in $V$} if its partial sums
+$v_1+\dots+v_n$ converge in $V$, that is, if there is $v\in V$ with
+$\|v-(v_1+\dots+v_n)\|\to0$.
+
+\emph{Step 1: a rapidly converging subsequence.} Let $(u_n)$ be a Cauchy
+sequence in $V$. For each $k\ge1$ there is an index from which all terms
+are within $2^{-k}$ of each other; so we can choose $n_1<n_2<\cdots$ with
+\[
+  \|u_m-u_n\|<2^{-k}\qquad\text{for all }m,n\ge n_k .
+\]
+In particular $\|u_{n_{k+1}}-u_{n_k}\|<2^{-k}$.
+
+\emph{Step 2: the subsequence converges.} Consider the series with terms
+$v_1=u_{n_1}$ and $v_{k+1}=u_{n_{k+1}}-u_{n_k}$ for $k\ge1$. Its norms are
+summable: $\sum_k\|v_k\|\le\|u_{n_1}\|+\sum_{k\ge1}2^{-k}<\infty$. By
+hypothesis the series converges in $V$, to some $u$. Its $K$-th partial
+sum telescopes:
+$u_{n_1}+(u_{n_2}-u_{n_1})+\dots+(u_{n_K}-u_{n_{K-1}})=u_{n_K}$. So
+$u_{n_K}\to u$ as $K\to\infty$.
+
+\emph{Step 3: the whole sequence converges.} Let $\eps>0$. Choose $k$ with
+$2^{-k}<\frac\eps2$ and $\|u_{n_k}-u\|<\frac\eps2$. For $n\ge n_k$,
+\[
+  \|u_n-u\|\le\|u_n-u_{n_k}\|+\|u_{n_k}-u\|<2^{-k}+\frac\eps2<\eps .
+\]
+So $u_n\to u$.
 \end{proof}
 
 \begin{theorem}[Riesz--Fischer]
@@ -380,40 +538,72 @@ $L^p$ with $p<\infty$, a subsequence converges to $f$ almost everywhere.
 \end{theorem}
 
 \begin{proof}
-Let $\sum_k\|f_k\|_p=S<\infty$.
+By \cref{lp:thm:minkowski}, $L^p$ is a normed space. By
+\cref{lp:lem:series} it is enough to show: if $f_1,f_2,\dots\in L^p$ and
+$S=\sum_k\|f_k\|_p<\infty$, then the series $\sum_kf_k$ converges in
+$L^p$.
 
-\emph{$p<\infty$.} Let $G=\sum_k|f_k|\in[0,\infty]$. By Minkowski,
-$\|\sum_{k\le n}|f_k|\|_p\le S$ for every $n$, and by monotone convergence
-$\int G^p=\lim_n\int(\sum_{k\le n}|f_k|)^p\le S^p$. So $G<\infty$ almost
-everywhere, and there the series $\sum_kf_k(x)$ converges absolutely; let
-$f(x)$ be its sum, and $f=0$ on the null set where $G=\infty$. Then
-$|f|\le G$, so $f\in L^p$, and
+\emph{The case $p<\infty$.}
+\emph{Step 1: the series converges absolutely almost everywhere.} Let
+$G_n=\sum_{k\le n}|f_k|$ and $G=\sum_k|f_k|=\lim_nG_n\in[0,\infty]$. By
+Minkowski's inequality, $\|G_n\|_p\le\sum_{k\le n}\|f_k\|_p\le S$. The
+functions $G_n^p$ increase to $G^p$, so by monotone convergence
+\[
+  \int G^p\,d\mu=\lim_{n\to\infty}\int G_n^p\,d\mu\le S^p<\infty .
+\]
+Hence $G^p<\infty$, that is, $G<\infty$, almost everywhere
+(\cref{integral:prop:first}(v)). At every point $x$ with $G(x)<\infty$,
+the real series $\sum_kf_k(x)$ converges absolutely; let $f(x)$ be its
+sum. On the null set $\{G=\infty\}$ let $f=0$. The function $f$ is
+measurable, as the pointwise limit of the measurable functions
+$\ind_{\{G<\infty\}}\sum_{k\le n}f_k$.
+
+\emph{Step 2: $f\in L^p$.} Since $|f|\le G$ everywhere,
+$\int|f|^p\,d\mu\le\int G^p\,d\mu\le S^p$.
+
+\emph{Step 3: the partial sums converge to $f$ in $L^p$.} Fix $n$ and let
+$T_n=\sum_{k>n}|f_k|\in[0,\infty]$. At every point with $G(x)<\infty$,
+\[
+  \Bigl|f(x)-\sum_{k\le n}f_k(x)\Bigr|=\Bigl|\sum_{k>n}f_k(x)\Bigr|
+  \le T_n(x).
+\]
+For $N>n$, Minkowski's inequality gives
+$\bigl\|\sum_{n<k\le N}|f_k|\bigr\|_p\le\sum_{n<k\le N}\|f_k\|_p
+\le\sum_{k>n}\|f_k\|_p$, and the functions
+$\bigl(\sum_{n<k\le N}|f_k|\bigr)^p$ increase to $T_n^p$ as $N\to\infty$;
+so by monotone convergence
+$\|T_n\|_p\le\sum_{k>n}\|f_k\|_p$. Therefore
+\[
+  \Bigl\|f-\sum_{k\le n}f_k\Bigr\|_p\le\|T_n\|_p
+  \le\sum_{k>n}\|f_k\|_p\longrightarrow0\qquad(n\to\infty),
+\]
+the tail of a convergent series. So $\sum_kf_k$ converges to $f$ in $L^p$.
+
+\emph{The case $p=\infty$.} Let
+$N=\bigcup_k\{|f_k|>\|f_k\|_\infty\}$, a countable union of null sets
+(\cref{lp:lem:classes}(i)), hence a null set. On $X\setminus N$,
+$|f_k|\le\|f_k\|_\infty$ for every $k$, and
+$\sum_k\|f_k\|_\infty=S<\infty$; so at each $x\in X\setminus N$ the series
+$\sum_kf_k(x)$ converges absolutely. Let $f(x)$ be its sum, and $f=0$ on
+$N$; $f$ is measurable, as a pointwise limit of measurable functions. On
+$X\setminus N$, $|f|\le\sum_k\|f_k\|_\infty=S$, so $f\in L^\infty$, and
 \[
   \Bigl|f-\sum_{k\le n}f_k\Bigr|\le\sum_{k>n}|f_k|
-  \quad\text{a.e., so}\quad
-  \Bigl\|f-\sum_{k\le n}f_k\Bigr\|_p\le\sum_{k>n}\|f_k\|_p\to0,
+  \le\sum_{k>n}\|f_k\|_\infty .
 \]
-where the second inequality is the argument above applied to the tail:
-for $N>n$, Minkowski gives
-$\|\sum_{n<k\le N}|f_k|\|_p\le\sum_{k>n}\|f_k\|_p$, and monotone
-convergence as $N\to\infty$ gives the same bound for
-$\|\sum_{k>n}|f_k|\|_p$. The right side tends to
-$0$, as the tail of a convergent series. So the series converges in
-$L^p$, and \cref{lp:lem:series} applies.
+As $N$ is null, this gives
+$\bigl\|f-\sum_{k\le n}f_k\bigr\|_\infty\le\sum_{k>n}\|f_k\|_\infty\to0$.
 
-\emph{$p=\infty$.} Outside the null set
-$N=\bigcup_k\{|f_k|>\|f_k\|_\infty\}$ (null by \cref{lp:lem:classes}(i)),
-$|f_k|\le\|f_k\|_\infty$ for every $k$, so the series converges uniformly
-on $X\setminus N$ (Weierstrass test) to some $f$, measurable as a
-pointwise limit; set $f=0$ on $N$. Then $|f|\le S$ on $X\setminus N$, so
-$f\in L^\infty$, and on $X\setminus N$,
-$|f-\sum_{k\le n}f_k|\le\sum_{k>n}|f_k|\le\sum_{k>n}\|f_k\|_\infty$, so
-$\|f-\sum_{k\le n}f_k\|_\infty\le\sum_{k>n}\|f_k\|_\infty\to0$.
-
-\emph{Subsequence.} Convergence in $L^p$ implies convergence in measure,
-by Markov's inequality applied to $|f_n-f|^p$:
-$\mu(\{|f_n-f|\ge\eps\})\le\eps^{-p}\|f_n-f\|_p^p$. Riesz's theorem
-(\cref{convergence:thm:riesz}) gives the subsequence.
+\emph{The subsequence.} Let $f_n\to f$ in $L^p$, $p<\infty$. For
+$\eps>0$, Markov's inequality (\cref{integral:prop:first}(iii)) applied
+to $|f_n-f|^p$ with $t=\eps^p$ gives
+\[
+  \mu(\{|f_n-f|\ge\eps\})=\mu(\{|f_n-f|^p\ge\eps^p\})
+  \le\eps^{-p}\|f_n-f\|_p^p\to0 .
+\]
+So $f_n\to f$ in measure, and Riesz's theorem
+(\cref{convergence:thm:riesz}) gives a subsequence converging to $f$
+almost everywhere.
 \end{proof}
 
 \begin{keyidea}[The holes are filled]
@@ -445,21 +635,46 @@ set, so $|1-g|=1$ on a set of infinite measure and $\|1-g\|_\infty\ge1$
 \end{proposition}
 
 \begin{proof}
-(i) Let $f\in L^p$, $f\ge0$ first. Take simple $0\le\varphi_n\uparrow f$
+(i) \emph{Non-negative $f$.} Let $f\in L^p$ with $f\ge0$. Take simple
+functions $0\le\varphi_n\uparrow f$
 (\cref{measurable-functions:thm:approximation}). Then
-$|f-\varphi_n|^p\le f^p$, which is integrable, and $|f-\varphi_n|^p\to0$,
-so $\|f-\varphi_n\|_p\to0$ by dominated convergence. Each $\varphi_n$ is
-in $L^p$, so for each value $c>0$ of $\varphi_n$,
-$c^p\mu(\{\varphi_n=c\})\le\int\varphi_n^p<\infty$: the set where
-$\varphi_n\ne0$ has finite measure. For general $f$, approximate $f^+$ and
-$f^-$ and use Minkowski.
+$0\le f-\varphi_n\le f$, so $|f-\varphi_n|^p\le f^p$, which is integrable,
+and $|f-\varphi_n|^p\to0$ at every point; by dominated convergence,
+$\|f-\varphi_n\|_p^p=\int|f-\varphi_n|^p\,d\mu\to0$. Each $\varphi_n$ is
+in $L^p$, as $\varphi_n\le f$. If $c>0$ is one of the finitely many
+non-zero values of $\varphi_n$, then
+$c^p\mu(\{\varphi_n=c\})\le\int\varphi_n^p\,d\mu<\infty$; so
+$\{\varphi_n\ne0\}$, a finite union of such sets, has finite measure.
 
-(ii) By (i) and Minkowski, it suffices to approximate $\ind_E$ with
-$m(E)<\infty$. By \cref{differentiation:lem:dense} there is a continuous
-$g$ with bounded support and $\int|\ind_E-g|<\eps$; replacing $g$ by
-$\min(\max(g,0),1)$, still continuous with bounded support, only brings it
-closer to $\ind_E$ at every point. Now $|\ind_E-g|\le1$, so
-$|\ind_E-g|^p\le|\ind_E-g|$ and $\|\ind_E-g\|_p^p<\eps$.
+\emph{General $f$.} Apply the first part to $f^+$ and $f^-$, which are in
+$L^p$ since $f^\pm\le|f|$: there are simple $\varphi_n,\psi_n$, non-zero
+only on sets of finite measure, with $\|f^+-\varphi_n\|_p\to0$ and
+$\|f^--\psi_n\|_p\to0$. Then $\varphi_n-\psi_n$ is simple, non-zero only
+on a set of finite measure, and by Minkowski's inequality
+\[
+  \|f-(\varphi_n-\psi_n)\|_p\le\|f^+-\varphi_n\|_p+\|f^--\psi_n\|_p\to0 .
+\]
+
+(ii) \emph{Indicators.} Let $E\subset\R^d$ be measurable with
+$m(E)<\infty$, and $\eta>0$. By \cref{differentiation:lem:dense} there is
+a continuous $g$ with bounded support and $\int|\ind_E-g|\,dm<\eta$.
+Replace $g$ by $\min(\max(g,0),1)$, which is still continuous with bounded
+support; as $\ind_E$ has values in $[0,1]$, clipping $g$ to $[0,1]$ does
+not increase $|\ind_E-g|$ at any point. Now $|\ind_E-g|\le1$, so
+$|\ind_E-g|^p\le|\ind_E-g|$ (as $p\ge1$), and
+\[
+  \|\ind_E-g\|_p^p=\int|\ind_E-g|^p\,dm\le\int|\ind_E-g|\,dm<\eta .
+\]
+\emph{General $f$.} Let $f\in L^p(\R^d)$ and $\eps>0$. By (i) there is a
+simple $\varphi=\sum_{i=1}^{k}c_i\ind_{E_i}$ with $c_i\ne0$,
+$m(E_i)<\infty$ and $\|f-\varphi\|_p<\frac\eps2$. By the first part, for
+each $i$ there is a continuous $g_i$ with bounded support and
+$\|\ind_{E_i}-g_i\|_p<\frac\eps{2k|c_i|}$. Then $g=\sum_ic_ig_i$ is
+continuous with bounded support, and by Minkowski's inequality
+\[
+  \|f-g\|_p\le\|f-\varphi\|_p+\sum_{i=1}^{k}|c_i|\,\|\ind_{E_i}-g_i\|_p
+  <\frac\eps2+\sum_{i=1}^{k}|c_i|\frac\eps{2k|c_i|}=\eps . \qedhere
+\]
 \end{proof}
 
 % =====================================================================
@@ -473,25 +688,45 @@ On $L^2$, Hölder's inequality with $p=q=2$ shows that
 \]
 is finite, and it depends only on the classes of $f$ and $g$
 (\cref{lp:lem:classes}(v)). It is bilinear and symmetric,
-$\langle f,f\rangle=\|f\|_2^2$, and $\langle f,f\rangle=0$ only for $f=0$
-in $L^2$: an \emph{inner product}. In any real vector space with an inner
-product, $\|f\|=\langle f,f\rangle^{1/2}$ is a norm: for $g\ne0$ and
-$t=\langle f,g\rangle/\|g\|^2$,
-$0\le\|f-tg\|^2=\|f\|^2-\langle f,g\rangle^2/\|g\|^2$, which is the
-\emph{Cauchy--Schwarz inequality} $|\langle f,g\rangle|\le\|f\|\|g\|$
-(clear for $g=0$), and then
-$\|f+g\|^2=\|f\|^2+2\langle f,g\rangle+\|g\|^2\le(\|f\|+\|g\|)^2$.
-A complete inner product space is a \emph{Hilbert space}; by
-the Riesz--Fischer theorem, $L^2(\mu)$ is one. Expanding
-$\|f\pm g\|^2=\|f\|^2\pm2\langle f,g\rangle+\|g\|^2$ and adding gives the
-\emph{parallelogram identity}
+$\langle f,f\rangle=\|f\|_2^2\ge0$, and $\langle f,f\rangle=0$ only for
+$f=0$ in $L^2$: an \emph{inner product}.
+
+\paragraph{Inner product spaces.} Let $H$ be any real vector space with
+an inner product, and $\|f\|=\langle f,f\rangle^{1/2}$. Expanding by
+bilinearity and symmetry, for $f,g\in H$ and $t\in\R$,
+\begin{equation}
+\label{lp:eq:expand}
+  \|f-tg\|^2=\langle f-tg,f-tg\rangle
+  =\|f\|^2-2t\langle f,g\rangle+t^2\|g\|^2 .
+\end{equation}
+\emph{Cauchy--Schwarz inequality:} $|\langle f,g\rangle|\le\|f\|\,\|g\|$.
+This is clear for $g=0$. For $g\ne0$, take
+$t=\langle f,g\rangle/\|g\|^2$ in \eqref{lp:eq:expand}:
+\[
+  0\le\|f-tg\|^2=\|f\|^2-2\frac{\langle f,g\rangle^2}{\|g\|^2}
+  +\frac{\langle f,g\rangle^2}{\|g\|^2}
+  =\|f\|^2-\frac{\langle f,g\rangle^2}{\|g\|^2},
+\]
+that is, $\langle f,g\rangle^2\le\|f\|^2\|g\|^2$.
+\emph{Triangle inequality:} by \eqref{lp:eq:expand} with $t=-1$ and
+Cauchy--Schwarz,
+\[
+  \|f+g\|^2=\|f\|^2+2\langle f,g\rangle+\|g\|^2
+  \le\|f\|^2+2\|f\|\,\|g\|+\|g\|^2=(\|f\|+\|g\|)^2 .
+\]
+So $\|\cdot\|$ is a norm. A complete inner product space is a
+\emph{Hilbert space}; by the Riesz--Fischer theorem, $L^2(\mu)$ is one.
+\emph{Parallelogram identity:} adding \eqref{lp:eq:expand} for $t=1$ and
+for $t=-1$,
 \begin{equation}
 \label{lp:eq:parallelogram}
   \|f+g\|^2+\|f-g\|^2=2\|f\|^2+2\|g\|^2 .
 \end{equation}
-We say $f\perp g$ if $\langle f,g\rangle=0$; then
-$\|f+g\|^2=\|f\|^2+\|g\|^2$ (Pythagoras). The following theorems hold in
-any Hilbert space $H$, with the same proofs.
+\emph{Pythagoras:} we say $f\perp g$ if $\langle f,g\rangle=0$; then
+\eqref{lp:eq:expand} with $t=\pm1$ gives
+$\|f\pm g\|^2=\|f\|^2+\|g\|^2$. For a subset $V$, $f\perp V$ means
+$f\perp v$ for every $v\in V$. The following theorems hold in any Hilbert
+space $H$, with the same proofs as in $L^2$.
 
 \begin{theorem}[Orthogonal projection]
 \label{lp:thm:projection}
@@ -502,38 +737,91 @@ $Pf=f$ for $f\in V$.
 \end{theorem}
 
 \begin{proof}
-\emph{Existence.} Let $d=\inf_{v\in V}\|f-v\|$ and $v_n\in V$ with
-$\|f-v_n\|\to d$. By \eqref{lp:eq:parallelogram} applied to $f-v_n$ and
-$f-v_m$,
+\emph{Step 1: existence of a closest point.} Let
+$d=\inf_{v\in V}\|f-v\|$ and choose $v_n\in V$ with $\|f-v_n\|\to d$.
+Apply the parallelogram identity \eqref{lp:eq:parallelogram} to
+$f-v_n$ and $f-v_m$, whose difference is $v_m-v_n$ and whose sum is
+$2f-v_n-v_m=2\bigl(f-\frac{v_n+v_m}2\bigr)$:
 \[
   \|v_n-v_m\|^2=2\|f-v_n\|^2+2\|f-v_m\|^2
   -4\Bigl\|f-\frac{v_n+v_m}2\Bigr\|^2
-  \le2\|f-v_n\|^2+2\|f-v_m\|^2-4d^2,
+  \le2\|f-v_n\|^2+2\|f-v_m\|^2-4d^2 .
 \]
-since $\frac{v_n+v_m}2\in V$. The right side tends to $0$, so $(v_n)$ is
-Cauchy; it converges in $H$ (complete) to some $Pf$, which lies in $V$
-(closed), and $\|f-Pf\|=d$, since
-$\bigl|\|f-v_n\|-\|f-Pf\|\bigr|\le\|v_n-Pf\|\to0$.
+The inequality holds because the midpoint $\frac{v_n+v_m}2$ is in the
+subspace $V$, so its distance to $f$ is at least $d$
+(\cref{lp:fig:midpoint}). As $n,m\to\infty$ the right side tends to
+$2d^2+2d^2-4d^2=0$, so $(v_n)$ is a Cauchy sequence. As $H$ is complete,
+$(v_n)$ converges to some $u\in H$, and $u\in V$ because $V$ is closed. By
+the reverse triangle inequality,
+$\bigl|\|f-v_n\|-\|f-u\|\bigr|\le\|v_n-u\|\to0$, so $\|f-u\|=d$.
 
-\emph{Orthogonality.} Let $u\in V$ be any point with $\|f-u\|=d$ (for
-instance $u=Pf$). For $v\in V$ and $t\in\R$, $u+tv\in V$, so
-$\|f-u-tv\|^2=d^2-2t\langle f-u,v\rangle+t^2\|v\|^2\ge d^2$, that is
-$t^2\|v\|^2\ge2t\langle f-u,v\rangle$ for all $t$. If $v\ne0$, take
-$t=\langle f-u,v\rangle/\|v\|^2$: this gives $\langle f-u,v\rangle^2\le0$,
-so $\langle f-u,v\rangle=0$; for $v=0$ this is clear. So every minimizer
-$u$ has $f-u\perp V$. Conversely, if $w\in V$ and $f-w\perp V$, then for
-$v\in V$, $\|f-v\|^2=\|f-w\|^2+\|w-v\|^2$ (Pythagoras, as $w-v\in V$),
-which is $>\|f-w\|^2$ for $v\ne w$: $w$ is the only minimizer. In
-particular there is only one $v\in V$ with $f-v\perp V$, and only one
-minimizer, which is $Pf$.
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1.25cm,y=1.25cm]
+  \fill[bookaccent!10] (-0.3,-0.35) rectangle (8.3,0.35);
+  \draw[bookaccent,thick] (-0.3,0) -- (8.3,0);
+  \node[bookaccent] at (8.05,0.2) {$V$};
+  \coordinate (F) at (3.5,2.2);
+  \coordinate (A) at (1.2,0);
+  \coordinate (B) at (7.4,0);
+  \coordinate (M) at (4.3,0);
+  \coordinate (Q) at (3.5,0);
+  \fill (F) circle (1.4pt) node[above] {$f$};
+  \draw[thick] (F) -- (A) node[below] {$v_n$};
+  \draw[thick] (F) -- (B) node[below] {$v_m$};
+  \draw[bookpitfall,thick] (F) -- (M);
+  \fill[bookpitfall] (M) circle (1.4pt);
+  \node[bookpitfall,below] at (4.3,-0.02) {$\frac{v_n+v_m}2$};
+  \draw[dashed] (F) -- (Q);
+  \node[left,font=\scriptsize] at (3.5,0.9) {$d$};
+  \fill (A) circle (1.4pt);
+  \fill (B) circle (1.4pt);
+  \node[font=\scriptsize,anchor=east] at (2.2,1.25) {$\|f-v_n\|$};
+  \node[font=\scriptsize,anchor=west] at (5.55,1.25) {$\|f-v_m\|$};
+  \node[bookpitfall,font=\scriptsize,anchor=west] at (4.0,0.9)
+    {$\ge d$};
+\end{tikzpicture}
+\captionof{figure}{Step~1 of the proof of \cref{lp:thm:projection}, drawn in
+a plane containing $f$, $v_n$ and $v_m$; the subspace $V$ is the
+horizontal line and $d$ (dashed) is the distance from $f$ to $V$. The
+midpoint of $v_n$ and $v_m$ (red) lies in $V$, so the red segment has
+length at least $d$. If the two black segments have lengths close to $d$,
+the parallelogram identity leaves no room: $v_n$ and $v_m$ must be close
+to each other.}
+\label{lp:fig:midpoint}
+\end{minipage}
+\end{center}
 
-\emph{Properties.} If $f-Pf\perp V$ and $g-Pg\perp V$, then
-$(af+bg)-(aPf+bPg)\perp V$, so $P(af+bg)=aPf+bPg$. Pythagoras gives
-$\|f\|^2=\|Pf\|^2+\|f-Pf\|^2\ge\|Pf\|^2$. If $f\in V$, $v=f$ gives
-distance $0$.
-\end{proof}
+\emph{Step 2: a closest point $u$ satisfies $f-u\perp V$.} Let $u\in V$
+with $\|f-u\|=d$, and $v\in V$. For every $t\in\R$, $u+tv\in V$, so by
+\eqref{lp:eq:expand}
+\[
+  d^2\le\|f-u-tv\|^2=d^2-2t\langle f-u,v\rangle+t^2\|v\|^2,
+  \qquad\text{that is,}\qquad
+  2t\langle f-u,v\rangle\le t^2\|v\|^2 .
+\]
+If $v=0$, then $\langle f-u,v\rangle=0$. If $v\ne0$, take
+$t=\langle f-u,v\rangle/\|v\|^2$: the inequality becomes
+$2\langle f-u,v\rangle^2/\|v\|^2\le\langle f-u,v\rangle^2/\|v\|^2$, which
+forces $\langle f-u,v\rangle=0$. So $f-u\perp V$.
 
-\begin{figure}[ht]
+\emph{Step 3: a point $w\in V$ with $f-w\perp V$ is the only closest
+point.} Let $w\in V$ with $f-w\perp V$, and $v\in V$. Then $w-v\in V$, so
+$f-w\perp w-v$, and Pythagoras gives
+\[
+  \|f-v\|^2=\|(f-w)+(w-v)\|^2=\|f-w\|^2+\|w-v\|^2 .
+\]
+This is $>\|f-w\|^2$ for $v\ne w$. So $w$ is a closest point, and no other
+point of $V$ is.
+
+\emph{Conclusion.} By Step~1 there is a closest point $u$; by Step~2,
+$f-u\perp V$; by Step~3 applied to $w=u$, $u$ is the only closest point,
+which we call $Pf$. If $v\in V$ satisfies $f-v\perp V$, Step~3 applied to
+$w=v$ shows that $v$ is the closest point, so $v=Pf$.
+
+\begin{center}
+\begin{minipage}{\linewidth}
 \centering
 \begin{tikzpicture}[scale=1.1]
   \fill[bookaccent!10] (-0.5,-0.6) -- (4.6,-0.6) -- (5.6,1.0) --
@@ -552,11 +840,37 @@ distance $0$.
   \draw[->,black!60] (O) -- (W) node[below right] {$v$};
   \draw[black!60,dotted] (W) -- (F);
 \end{tikzpicture}
-\caption{Orthogonal projection onto a closed subspace $V$: $Pf$ is the
+\captionof{figure}{Orthogonal projection onto a closed subspace $V$: $Pf$ is the
 point of $V$ closest to $f$, characterized by $f-Pf\perp V$. Any other
 $v\in V$ is farther from $f$ (dotted), by Pythagoras.}
 \label{lp:fig:projection}
-\end{figure}
+\end{minipage}
+\end{center}
+
+\emph{Properties.} \emph{Linearity:} for $f,g\in H$ and $a,b\in\R$, the
+point $aPf+bPg$ is in $V$, and
+$(af+bg)-(aPf+bPg)=a(f-Pf)+b(g-Pg)$ is orthogonal to $V$; so
+$P(af+bg)=aPf+bPg$ by the characterization.
+\emph{Norm:} $Pf\in V$ and $f-Pf\perp V$, so by Pythagoras
+$\|f\|^2=\|Pf\|^2+\|f-Pf\|^2\ge\|Pf\|^2$.
+\emph{Points of $V$:} if $f\in V$, then $v=f$ is at distance $0$ from $f$,
+so $Pf=f$.
+\end{proof}
+
+\begin{pitfall}[Closed, and a subspace]
+Both words are needed in \cref{lp:thm:projection}. In $H=L^2([0,1])$, let
+$V$ be the subspace of (classes of) continuous functions and
+$f=\ind_{[0,\frac12]}$. By \cref{lp:prop:dense}(ii), applied on $\R$ and
+restricted to $[0,1]$, there are continuous $g$ with $\|f-g\|_2$ as small
+as we like, so $\inf_{v\in V}\|f-v\|=0$;
+but no continuous $g$ has $\|f-g\|_2=0$, that is, $g=f$ almost
+everywhere: such a $g$ would be $1$ on a dense subset of $(0,\frac12)$
+and $0$ on a dense subset of $(\frac12,1)$, hence, by continuity,
+$g(\frac12)=1$ and $g(\frac12)=0$. The infimum is not attained, because
+$V$ is not closed. In Step~1, closedness is used to keep the limit $u$ in
+$V$, and the subspace property to keep the midpoint in $V$ (a closed
+convex set would do for Step~1).
+\end{pitfall}
 
 \begin{theorem}[Riesz representation theorem]
 \label{lp:thm:riesz-rep}
@@ -566,19 +880,37 @@ $\varphi(f)=\langle f,g\rangle$ for every $f\in H$.
 \end{theorem}
 
 \begin{proof}
-If $\varphi=0$, take $g=0$. Otherwise $V=\{\varphi=0\}$ is a subspace
-($\varphi$ is linear), closed because $|\varphi(f)-\varphi(f')|\le
-C\|f-f'\|$ makes $\varphi$ continuous, and $V\ne H$. Take $f_0\notin V$
-and $z=f_0-Pf_0$, which is orthogonal to $V$ by
-\cref{lp:thm:projection}. As $Pf_0\in V$, $\varphi(z)=\varphi(f_0)\ne0$;
-replacing $z$ by $z/\varphi(z)$, still orthogonal to $V$, we may assume
-$\varphi(z)=1$, and then $z\ne0$. For any $f$,
-$\varphi(f-\varphi(f)z)=\varphi(f)-\varphi(f)=0$, so $f-\varphi(f)z\in V$
-and $\langle f-\varphi(f)z,z\rangle=0$, that is
-$\langle f,z\rangle=\varphi(f)\|z\|^2$. Take $g=z/\|z\|^2$. If $g'$ also
-works, $\langle f,g-g'\rangle=0$ for all $f$; $f=g-g'$ gives
-$\|g-g'\|^2=0$.
+\emph{Existence.} If $\varphi=0$, take $g=0$. Otherwise let
+$V=\{f\in H:\varphi(f)=0\}$. It is a subspace, because $\varphi$ is
+linear. It is closed: if $f_n\in V$ and $f_n\to f$, then
+$|\varphi(f)|=|\varphi(f)-\varphi(f_n)|=|\varphi(f-f_n)|\le C\|f-f_n\|
+\to0$, so $\varphi(f)=0$. And $V\ne H$ because $\varphi\ne0$.
+
+Take $f_0\notin V$ and let $z_0=f_0-Pf_0$, which is orthogonal to $V$ by
+\cref{lp:thm:projection}. As $Pf_0\in V$,
+$\varphi(z_0)=\varphi(f_0)-\varphi(Pf_0)=\varphi(f_0)\ne0$. Let
+$z=z_0/\varphi(z_0)$: then $z\perp V$, $\varphi(z)=1$, and $z\ne0$.
+
+Let $f\in H$. Then
+$\varphi\bigl(f-\varphi(f)z\bigr)=\varphi(f)-\varphi(f)\varphi(z)=0$, so
+$f-\varphi(f)z\in V$, and therefore
+\[
+  0=\langle f-\varphi(f)z,z\rangle=\langle f,z\rangle-\varphi(f)\|z\|^2,
+  \qquad\text{that is,}\qquad
+  \varphi(f)=\Bigl\langle f,\frac z{\|z\|^2}\Bigr\rangle .
+\]
+So $g=z/\|z\|^2$ works.
+
+\emph{Uniqueness.} If $g$ and $g'$ both work, then
+$\langle f,g-g'\rangle=\varphi(f)-\varphi(f)=0$ for all $f\in H$; with
+$f=g-g'$ this gives $\|g-g'\|^2=0$, so $g=g'$.
 \end{proof}
+
+For $H=L^2(\mu)$ the theorem reads: every bounded linear functional on
+$L^2(\mu)$ is $f\mapsto\int fg\,d\mu$ for a unique $g\in L^2(\mu)$. This
+is the case $p=q=2$ of the duality theorem of
+\cref{lp:sec:duality}, obtained here without the Radon--Nikodym theorem
+and without assuming that $\mu$ is $\sigma$-finite.
 
 \begin{example}[Projection onto constants]
 \label{lp:ex:constants}
@@ -614,12 +946,28 @@ returns sparse coefficients.
 % =====================================================================
 
 A linear map $\varphi\colon L^p\to\R$ is \emph{bounded} if
-$\|\varphi\|=\sup\{|\varphi(f)|:\|f\|_p\le1\}<\infty$; then
-$|\varphi(f)-\varphi(f')|\le\|\varphi\|\,\|f-f'\|_p$, so $\varphi$ is
-continuous. The bounded linear maps form the \emph{dual space}
-$(L^p)^*$. Hölder's inequality provides many of them: for $g\in L^q$,
-$\varphi_g(f)=\int fg\,d\mu$, which depends only on the classes of $f$
-and $g$ (\cref{lp:lem:classes}(v)), satisfies $\|\varphi_g\|\le\|g\|_q$.
+\[
+  \|\varphi\|=\sup\{|\varphi(f)|:\|f\|_p\le1\}<\infty .
+\]
+Then $|\varphi(f)|\le\|\varphi\|\,\|f\|_p$ for every $f\in L^p$: this is
+clear if $\|f\|_p=0$ (then $f=0$ in $L^p$ and $\varphi(f)=0$), and
+otherwise it is the definition applied to $f/\|f\|_p$, of norm $1$. By
+linearity, $|\varphi(f)-\varphi(f')|=|\varphi(f-f')|
+\le\|\varphi\|\,\|f-f'\|_p$, so $\varphi$ is continuous: if $f_n\to f$ in
+$L^p$, then $\varphi(f_n)\to\varphi(f)$. The bounded linear maps form the
+\emph{dual space} $(L^p)^*$.
+
+Hölder's inequality provides many of them. For $g\in L^q$, let
+\[
+  \varphi_g(f)=\int fg\,d\mu\qquad(f\in L^p).
+\]
+The integral exists because $fg\in L^1$, it depends only on the classes of
+$f$ and $g$ (\cref{lp:lem:classes}(v)), it is linear in $f$, and
+$|\varphi_g(f)|\le\int|fg|\,d\mu\le\|g\|_q\|f\|_p$; so $\varphi_g$ is
+bounded, with $\|\varphi_g\|\le\|g\|_q$. The theorem says that there are no
+other bounded linear functionals. On $\ell^p$, for instance, it says that
+a bounded linear functional is always $x\mapsto\sum_nx_ng_n$ for some
+sequence $g\in\ell^q$.
 
 \begin{theorem}[The dual of $L^p$]
 \label{lp:thm:duality}
@@ -629,82 +977,181 @@ $\|\varphi_g\|=\|g\|_q$.
 \end{theorem}
 
 \begin{proof}
-\emph{Isometry.} We have $\|\varphi_g\|\le\|g\|_q$ by Hölder; we test on
-functions that nearly attain it. If $\|g\|_q=0$ there is nothing to
-prove. Let $s=\operatorname{sign}(g)$, a measurable
-function with values in $\{-1,0,1\}$ and $sg=|g|$. If $1<p<\infty$ and
-$0<\|g\|_q<\infty$, take $f=s|g|^{q-1}$. Then $|f|^p=|g|^{(q-1)p}=|g|^q$,
-so $\|f\|_p=\|g\|_q^{q/p}$, and
-$\varphi_g(f)=\int|g|^q=\|g\|_q^q=\|g\|_q\|f\|_p$, since
-$q-\frac qp=1$. If $p=1$ and $0<M<\|g\|_\infty$, the set $\{|g|>M\}$ has
-positive measure (\cref{lp:lem:classes}(i)). With $X_n\uparrow X$ and
-$\mu(X_n)<\infty$, the sets $\{|g|>M\}\cap X_n$ increase to $\{|g|>M\}$,
-so one of them, $E$ say, has $0<\mu(E)<\infty$. With $f=s\ind_E$,
-$\|f\|_1=\mu(E)$ and $\varphi_g(f)=\int_E|g|\ge M\mu(E)=M\|f\|_1$. So
-$\|\varphi_g\|\ge M$ for every $M<\|g\|_\infty$. In particular the map is
-injective: it is linear, $\varphi_g-\varphi_{g'}=\varphi_{g-g'}$, so
-$\varphi_g=\varphi_{g'}$ gives $\|g-g'\|_q=\|\varphi_{g-g'}\|=0$.
+Throughout, $\operatorname{sign}(g)$ is the measurable function equal to
+$1$ where $g>0$, $-1$ where $g<0$ and $0$ where $g=0$, so that
+$\operatorname{sign}(g)\,g=|g|$. Recall that $\frac1p+\frac1q=1$ gives,
+for $1<p<\infty$,
+\[
+  (q-1)p=q\qquad\text{and}\qquad q-\frac qp=1 .
+\]
 
-\emph{Surjectivity, $\mu$ finite.} Let $\varphi\in(L^p)^*$, and
-$\nu(A)=\varphi(\ind_A)$ for $A\in\mathcal A$. If $A=\bigcup_kA_k$
-disjointly, then $\|\ind_A-\ind_{A_1\cup\dots\cup A_n}\|_p=
-\mu\bigl(\bigcup_{k>n}A_k\bigr)^{1/p}\to0$, because $p<\infty$ and
-the sets $\bigcup_{k>n}A_k$ decrease to $\varnothing$ in a finite measure
-space (continuity from above). By linearity
+\emph{Step 1: $\|\varphi_g\|=\|g\|_q$ for $g\in L^q$.} We know
+$\|\varphi_g\|\le\|g\|_q$; for the converse we test $\varphi_g$ on a
+function that nearly attains the bound. If $\|g\|_q=0$ there is nothing to
+prove. Let $s=\operatorname{sign}(g)$.
+
+\emph{The case $1<p<\infty$.} Let $f=s|g|^{q-1}$. Then
+$|f|^p=|g|^{(q-1)p}=|g|^q$, so $f\in L^p$ with
+$\|f\|_p=\bigl(\int|g|^q\,d\mu\bigr)^{1/p}=\|g\|_q^{q/p}$, and
+\[
+  \varphi_g(f)=\int s|g|^{q-1}g\,d\mu=\int|g|^q\,d\mu=\|g\|_q^q
+  =\|g\|_q\cdot\|g\|_q^{q-1}=\|g\|_q\,\|g\|_q^{q/p}=\|g\|_q\|f\|_p .
+\]
+As $|\varphi_g(f)|\le\|\varphi_g\|\,\|f\|_p$ and $\|f\|_p>0$, we get
+$\|\varphi_g\|\ge\|g\|_q$.
+
+\emph{The case $p=1$, $q=\infty$.} Let $0<M<\|g\|_\infty$. The set
+$\{|g|>M\}$ has positive measure, since $M$ is not admissible
+(\cref{lp:lem:classes}(i)). Let $X_n\uparrow X$ with $\mu(X_n)<\infty$.
+The sets $\{|g|>M\}\cap X_n$ increase to $\{|g|>M\}$, so by continuity
+from below one of them, $E$ say, has $0<\mu(E)<\infty$. Let
+$f=s\ind_E$. Then $\|f\|_1=\mu(E)$, because $|s|=1$ on $E$, and
+\[
+  \varphi_g(f)=\int_Esg\,d\mu=\int_E|g|\,d\mu\ge M\mu(E)=M\|f\|_1 .
+\]
+So $\|\varphi_g\|\ge M$ for every $M<\|g\|_\infty$, hence
+$\|\varphi_g\|\ge\|g\|_\infty$.
+
+\emph{Step 2: the map $g\mapsto\varphi_g$ is injective.} It is linear, so
+$\varphi_g-\varphi_{g'}=\varphi_{g-g'}$. If $\varphi_g=\varphi_{g'}$, then
+by Step~1 $\|g-g'\|_q=\|\varphi_{g-g'}\|=0$, so $g=g'$ in $L^q$.
+
+It remains to show that every $\varphi\in(L^p)^*$ is some $\varphi_g$. We
+do this first for finite $\mu$ (Steps~3 to~6).
+
+\emph{Step 3: a signed measure.} Let $\mu(X)<\infty$ and
+$\varphi\in(L^p)^*$. For $A\in\mathcal A$, the function $\ind_A$ is in
+$L^p$, and we let $\nu(A)=\varphi(\ind_A)\in\R$. Let $A=\bigcup_kA_k$ be a
+disjoint union of measurable sets. Then
+\[
+  \|\ind_A-\ind_{A_1\cup\dots\cup A_n}\|_p
+  =\Bigl(\int\ind_{\bigcup_{k>n}A_k}\,d\mu\Bigr)^{1/p}
+  =\mu\Bigl(\bigcup_{k>n}A_k\Bigr)^{1/p}\longrightarrow0,
+\]
+because the sets $\bigcup_{k>n}A_k$ decrease to $\varnothing$ in a finite
+measure space (continuity from above), and $p<\infty$. By linearity
 $\varphi(\ind_{A_1\cup\dots\cup A_n})=\sum_{k\le n}\nu(A_k)$, and by
-continuity of $\varphi$ these partial sums tend to $\nu(A)$:
-$\nu(A)=\sum_k\nu(A_k)$. So $\nu$ is a signed measure (its values
-$\varphi(\ind_A)$ are real), and $\nu\ll\mu$ because $\ind_A=0$ in $L^p$
-when $\mu(A)=0$, so that $\nu(A)=\varphi(0)=0$. By the Radon--Nikodym theorem
-(\cref{signed-rn:cor:rn}) there is $g\in L^1$ with
-$\varphi(\ind_A)=\int_Ag\,d\mu$. By linearity,
-$\varphi(f)=\int fg\,d\mu$ for simple $f$. For bounded measurable $f$,
-take simple $f_n$ with $\|f-f_n\|_\infty\to0$
-(\cref{measurable-functions:thm:approximation}, applied to $f^+$ and
-$f^-$, which are bounded, so that the convergence is uniform); then
+continuity of $\varphi$ these partial sums tend to $\varphi(\ind_A)$:
+\[
+  \nu(A)=\sum_k\nu(A_k).
+\]
+So $\nu$ is a signed measure. Moreover $\nu\ll\mu$: if $\mu(A)=0$, then
+$\ind_A=0$ in $L^p$, so $\nu(A)=\varphi(0)=0$.
+
+\emph{Step 4: a density $g$, and $\varphi(f)=\int fg\,d\mu$ for bounded
+$f$.} By the Radon--Nikodym theorem (\cref{signed-rn:cor:rn}(i)) there is
+$g\in\mathcal L^1(\mu)$ with
+\[
+  \varphi(\ind_A)=\nu(A)=\int_Ag\,d\mu=\int\ind_Ag\,d\mu
+  \qquad\text{for every }A\in\mathcal A .
+\]
+By linearity of both sides, $\varphi(f)=\int fg\,d\mu$ for every simple
+$f$. Let $f$ be bounded and measurable. There are simple $f_n$ with
+$\|f-f_n\|_\infty\to0$ (\cref{measurable-functions:thm:approximation},
+applied to $f^+$ and $f^-$, which are bounded, so that the convergence is
+uniform). Then, by \cref{lp:cor:inclusions},
 $\|f-f_n\|_p\le\mu(X)^{1/p}\|f-f_n\|_\infty\to0$, so
-$\varphi(f_n)\to\varphi(f)$ by continuity, and
-$|\int f_ng-\int fg|\le\|f_n-f\|_\infty\|g\|_1\to0$; so $\varphi(f)=
-\int fg$ for bounded $f$ too.
+$\varphi(f_n)\to\varphi(f)$ by continuity of $\varphi$; and
+\[
+  \Bigl|\int f_ng\,d\mu-\int fg\,d\mu\Bigr|\le\|f_n-f\|_\infty\|g\|_1\to0 .
+\]
+As $\varphi(f_n)=\int f_ng\,d\mu$ for every $n$, the limits agree:
+$\varphi(f)=\int fg\,d\mu$ for every bounded measurable $f$.
 
-Next, $g\in L^q$. If $p=1$, let $A=\{|g|>\|\varphi\|\}$ and $f=s\ind_A$:
-then $\int_A|g|=\varphi(f)\le\|\varphi\|\,\|f\|_1=\|\varphi\|\mu(A)$,
-so $\int_A(|g|-\|\varphi\|)\,d\mu\le0$ with an integrand $>0$ on $A$,
-which forces $\mu(A)=0$ (\cref{integral:prop:first}(iv)); so
-$\|g\|_\infty\le\|\varphi\|$. If $p>1$, let $E_n=\{|g|\le n\}$ and
-$f=s|g|^{q-1}\ind_{E_n}$, a bounded function. As in the isometry step,
-$fg=|g|^q\ind_{E_n}$ and $|f|^p=|g|^q\ind_{E_n}$, so with
-$I_n=\int_{E_n}|g|^q\le n^q\mu(X)<\infty$,
-$I_n=\varphi(f)\le\|\varphi\|I_n^{1/p}$. If $I_n>0$, dividing by
-$I_n^{1/p}$ gives $I_n^{1/q}\le\|\varphi\|$, since $1-\frac1p=\frac1q$;
-if $I_n=0$ this is clear. As $E_n\uparrow X$ up to the null set
-$\{|g|=\infty\}$ ($g$ is integrable, \cref{integral:prop:first}(v)),
-monotone convergence gives $\|g\|_q\le\|\varphi\|$. Finally $\varphi$ and
-$\varphi_g$ are continuous
-on $L^p$ ($\varphi_g$ by Hölder) and agree on the simple functions,
-which are dense (\cref{lp:prop:dense}, all of them having support of
-finite measure here); so $\varphi=\varphi_g$.
+\emph{Step 5: $g\in L^q$, with $\|g\|_q\le\|\varphi\|$.} So far $g$ is only
+integrable. Let $s=\operatorname{sign}(g)$.
 
-\emph{Surjectivity, $\mu$ $\sigma$-finite.} Let $X_n\uparrow X$ with
-$\mu(X_n)<\infty$. On the finite measure space $X_n$ (with the
-restriction of $\mu$), $\varphi_n(f)=\varphi(\tilde f)$, where $\tilde f$
-is $f$ extended by $0$, is a bounded linear functional on $L^p(X_n)$ with
-$\|\varphi_n\|\le\|\varphi\|$, as $\|\tilde f\|_p=\|f\|_p$. The finite
-case gives $g_n\in L^q(X_n)$ with $\varphi_n=\varphi_{g_n}$ and
-$\|g_n\|_q\le\|\varphi\|$. The restriction of $g_{n+1}$ to $X_n$ also
-represents $\varphi_n$, since $\varphi_n(f)$ is $\varphi_{n+1}$ applied to
-$f$ extended by $0$ to $X_{n+1}$; by injectivity on $X_n$, $g_{n+1}=g_n$
-a.e.\ on $X_n$. Define $g=g_n$ on $X_n\setminus X_{n-1}$ (with
-$X_0=\varnothing$); by induction $g=g_n$ a.e.\ on each $X_n$. Then
-$\|g\ind_{X_n}\|_q=\|g_n\|_q\le\|\varphi\|$ for every $n$, so
-$\|g\|_q\le\|\varphi\|$: for $q<\infty$ by monotone convergence, and for
-$q=\infty$ because $|g|\le\|\varphi\|$ a.e.\ on each $X_n$, hence a.e.
-For $f\in L^p$, $f\ind_{X_n}\to f$ in $L^p$ (dominated convergence, with
-$|f-f\ind_{X_n}|^p\le|f|^p$), so $\varphi(f\ind_{X_n})\to\varphi(f)$; and
-$\varphi(f\ind_{X_n})=\varphi_n(f|_{X_n})=\int_{X_n}fg\to\int fg$
-(dominated convergence, with $|fg|$ integrable by Hölder); hence
-$\varphi(f)=\int fg$.
+\emph{The case $p=1$.} Let $A=\{|g|>\|\varphi\|\}$ and $f=s\ind_A$, a
+bounded function with $\|f\|_1=\mu(A)$. By Step~4,
+\[
+  \int_A|g|\,d\mu=\int fg\,d\mu=\varphi(f)\le\|\varphi\|\,\|f\|_1
+  =\|\varphi\|\,\mu(A)=\int_A\|\varphi\|\,d\mu ,
+\]
+so $\int_A(|g|-\|\varphi\|)\,d\mu\le0$, with an integrand that is $>0$ at
+every point of $A$. This forces $\mu(A)=0$
+(\cref{integral:prop:first}(iv)). So $|g|\le\|\varphi\|$ almost
+everywhere, and $\|g\|_\infty\le\|\varphi\|$.
+
+\emph{The case $1<p<\infty$.} Let $E_n=\{|g|\le n\}$ and
+$f=s|g|^{q-1}\ind_{E_n}$, a bounded function. As in Step~1,
+$fg=|g|^q\ind_{E_n}$ and $|f|^p=|g|^q\ind_{E_n}$. Let
+\[
+  I_n=\int_{E_n}|g|^q\,d\mu\le n^q\mu(X)<\infty .
+\]
+Then $\int fg\,d\mu=I_n$ and $\|f\|_p=I_n^{1/p}$, so by Step~4
+\[
+  I_n=\varphi(f)\le\|\varphi\|\,\|f\|_p=\|\varphi\|\,I_n^{1/p}.
+\]
+If $I_n>0$, dividing by $I_n^{1/p}$ gives
+$I_n^{1/q}=I_n^{1-1/p}\le\|\varphi\|$; if $I_n=0$ this is clear. So
+$\int|g|^q\ind_{E_n}\,d\mu\le\|\varphi\|^q$ for every $n$. The sets $E_n$
+increase to $\{|g|<\infty\}$, whose complement is null since $g$ is
+integrable (\cref{integral:prop:first}(v)); by monotone convergence,
+$\int|g|^q\,d\mu\le\|\varphi\|^q$, that is, $\|g\|_q\le\|\varphi\|$.
+
+\emph{Step 6: $\varphi=\varphi_g$ on all of $L^p$.} By Step~5,
+$\varphi_g$ is a bounded linear functional on $L^p$. The functionals
+$\varphi$ and $\varphi_g$ are continuous and agree on the simple
+functions (Step~4). The simple functions are dense in $L^p$
+(\cref{lp:prop:dense}(i); every simple function is non-zero only on a set
+of finite measure here, as $\mu(X)<\infty$). For $f\in L^p$, take simple
+$f_n\to f$ in $L^p$: then
+$\varphi(f)=\lim_n\varphi(f_n)=\lim_n\varphi_g(f_n)=\varphi_g(f)$. This
+proves surjectivity when $\mu$ is finite.
+
+\emph{Step 7: $\sigma$-finite $\mu$.} Let $X_n\uparrow X$ with
+$\mu(X_n)<\infty$, and $\varphi\in(L^p)^*$.
+
+\emph{(7a) Local densities.} For a function $f$ on $X_n$, let $\tilde f$
+be $f$ extended by $0$ to $X$. On the finite measure space $X_n$ (with the
+restriction of $\mu$), $\varphi_n(f)=\varphi(\tilde f)$ is a linear
+functional on $L^p(X_n)$, and $\|\tilde f\|_p=\|f\|_p$ gives
+$\|\varphi_n\|\le\|\varphi\|$. By Steps~3 to~6 there is
+$g_n\in L^q(X_n)$ with
+\[
+  \varphi(\tilde f)=\int_{X_n}fg_n\,d\mu\quad\text{for }f\in L^p(X_n),
+  \qquad\|g_n\|_q\le\|\varphi_n\|\le\|\varphi\| .
+\]
+
+\emph{(7b) The local densities are compatible.} For $f\in L^p(X_n)$, the
+extension of $f$ by $0$ to $X_{n+1}$ has the same extension $\tilde f$ to
+$X$; so $\int_{X_n}fg_{n+1}\,d\mu=\varphi(\tilde f)
+=\int_{X_n}fg_n\,d\mu$. Thus the restriction of $g_{n+1}$ to $X_n$
+represents $\varphi_n$ too, and by injectivity (Step~2, on $X_n$),
+$g_{n+1}=g_n$ almost everywhere on $X_n$. Define $g=g_n$ on
+$X_n\setminus X_{n-1}$ (with $X_0=\varnothing$); by induction on $n$,
+$g=g_n$ almost everywhere on $X_n$.
+
+\emph{(7c) $g\in L^q$.} For every $n$,
+$\|g\ind_{X_n}\|_q=\|g_n\|_q\le\|\varphi\|$. If $q<\infty$, the functions
+$|g|^q\ind_{X_n}$ increase to $|g|^q$, and monotone convergence gives
+$\|g\|_q\le\|\varphi\|$. If $q=\infty$, $|g|\le\|\varphi\|$ almost
+everywhere on each $X_n$, hence almost everywhere on $X=\bigcup_nX_n$.
+
+\emph{(7d) $\varphi=\varphi_g$.} Let $f\in L^p$. The functions
+$|f-f\ind_{X_n}|^p=|f|^p\ind_{X\setminus X_n}$ tend to $0$ at every point
+and are dominated by $|f|^p$; by dominated convergence,
+$f\ind_{X_n}\to f$ in $L^p$, so $\varphi(f\ind_{X_n})\to\varphi(f)$. On
+the other hand, by (7a) and (7b),
+\[
+  \varphi(f\ind_{X_n})=\int_{X_n}fg_n\,d\mu=\int fg\ind_{X_n}\,d\mu
+  \longrightarrow\int fg\,d\mu ,
+\]
+by dominated convergence again, with $|fg\ind_{X_n}|\le|fg|$, which is
+integrable by Hölder's inequality. Hence $\varphi(f)=\int fg\,d\mu
+=\varphi_g(f)$.
 \end{proof}
+
+\begin{keyidea}[The shape of the proof]
+A functional $\varphi$ is first read on indicators, where it defines a set
+function $\nu(A)=\varphi(\ind_A)$. Continuity of $\varphi$ in $L^p$,
+$p<\infty$, makes $\nu$ countably additive and absolutely continuous; the
+Radon--Nikodym theorem turns $\nu$ into a density $g$; testing $\varphi$
+on the functions $\operatorname{sign}(g)|g|^{q-1}$, which make Hölder's
+inequality an equality, shows $g\in L^q$; and density of the simple
+functions carries $\varphi(f)=\int fg\,d\mu$ from indicators to all of
+$L^p$.
+\end{keyidea}
 
 \begin{pitfall}[The dual of $L^\infty$ is not $L^1$]
 The theorem stops at $p<\infty$. Every $g\in L^1$ gives a functional on
