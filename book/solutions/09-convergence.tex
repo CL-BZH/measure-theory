@@ -28,10 +28,15 @@ convergence.
 
 \emph{(c)} $f_n=\sqrt n\,\ind_{(0,1/n)}$ on $[0,1]$. For $x>0$,
 $f_n(x)=0$ once $\frac1n\le x$, and $f_n(0)=0$: convergence everywhere to
-$0$. As for the vertical bump, there is no uniform convergence
-($\sup f_n=\sqrt n$), but almost uniform convergence (on $[\delta,1]$)
-and convergence in measure ($m(\{f_n\ge\eps\})\le\frac1n$). Unlike the
-vertical bump, $\int f_n=\sqrt n\cdot\frac1n=\frac1{\sqrt n}\to0$: this
+$0$. There is no uniform convergence, since $\sup f_n=\sqrt n$ does not
+tend to $0$. There is almost uniform convergence: for $0<\delta<1$ and
+$E=[\delta,1]$, we have $m([0,1]\setminus E)=\delta$, and $f_n=0$ on $E$ as
+soon as $\frac1n\le\delta$. There is convergence in measure: for every
+$\eps>0$, $\{f_n\ge\eps\}\subset(0,\frac1n)$, so
+$m(\{f_n\ge\eps\})\le\frac1n\to0$. Unlike the vertical bump
+$n\ind_{[1/n,2/n]}$ of Example~\ref*{book-convergence:ex:bumps}(c), whose
+integral is $1$ for every $n$,
+$\int f_n=\sqrt n\cdot\frac1n=\frac1{\sqrt n}\to0$: this
 sequence converges in all modes except uniformly. The height grows, but
 slower than the width shrinks.
 
@@ -76,7 +81,10 @@ $\int|f_{n_j}-f|\ge\eta$ for every $j$. By
 Exercise~\ref*{book-convergence:exr:subsequence}, a further subsequence
 $(f_{n_{j_i}})$ converges to $f$ almost uniformly, hence almost
 everywhere. Then $|f|\le g$ almost everywhere (a limit of functions
-bounded by $g$), so $f$ is integrable, and the dominated convergence
+bounded by $g$), so $f$ is integrable. The functions
+$|f_{n_{j_i}}-f|$ tend to $0$ almost everywhere and satisfy
+$|f_{n_{j_i}}-f|\le|f_{n_{j_i}}|+|f|\le2g$ almost everywhere, with $2g$
+integrable; so the dominated convergence
 theorem (Theorem~\ref*{book-integral:thm:dct}) gives
 $\int|f_{n_{j_i}}-f|\to0$, contradicting $\int|f_{n_{j_i}}-f|\ge\eta$.
 No finiteness of $\mu$ was used: Riesz's theorem and dominated convergence
@@ -93,9 +101,12 @@ otherwise; since $\frac{2^n}n\ge M$ only for $n\ge N(M)$, with
 $N(M)\to\infty$ as $M\to\infty$, the supremum over $n$ is at most
 $\frac1{N(M)}\to0$.
 
-If $f_n\le g$ for all $n$, then $g\ge\sum_nf_n$, because the supports are
-disjoint, so $\int g\ge\sum_n\frac1n=\infty$: no integrable function
-dominates the sequence.
+Suppose $f_n\le g$ for all $n$. The supports $I_n$ are disjoint, so at each
+point $x$ at most one term of $\sum_nf_n(x)$ is non-zero, and
+$\sum_nf_n(x)=\sup_nf_n(x)\le g(x)$. By monotonicity and the series
+corollary (Corollary~\ref*{book-integral:cor:mct}(iii)),
+$\int g\ge\int\sum_nf_n=\sum_n\int f_n=\sum_n\frac1n=\infty$: no integrable
+function dominates the sequence.
 
 % ---------------------------------------------------------------------
 \solution{convergence:exr:expectations}

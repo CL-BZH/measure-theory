@@ -2,6 +2,7 @@
 \chapter{Modes of Convergence}
 \label{ch:convergence}
 \input{figures/ui-tails-values}%
+\input{figures/scheffe-values}%
 \chaptersubtitle{Pointwise, almost everywhere, in measure, in $L^1$}
 
 \begin{chapterintro}
@@ -69,6 +70,26 @@ asks that the gap have small integral, so a large gap is allowed on a set
 small enough to compensate. All modes except uniform convergence are
 unchanged if $f_n$ or $f$ is modified on a null set.
 \end{intuition}
+
+\begin{pitfall}[Almost uniform is not ``uniform almost everywhere'']
+In (iii) the discarded set $X\setminus E$ has small measure, but in
+general it cannot be taken null. On $[0,1]$ with Lebesgue measure, let
+$f_n(x)=x^n$ and $f=0$. For $0<\eps<1$ and $E=[0,1-\frac\eps2]$, we have
+$m([0,1]\setminus E)=m((1-\frac\eps2,1])=\frac\eps2<\eps$ and
+$\sup_{x\in E}|x^n-0|=(1-\frac\eps2)^n\to0$; therefore $f_n\to0$ almost
+uniformly.
+Now let $N\subset[0,1]$ be any null set. For every $r<1$ the interval
+$(r,1)$ has positive measure, so it is not contained in $N$ and there is a
+point $x_r\in(r,1)\setminus N$. Hence, for every $n$,
+\[
+  \sup_{x\in[0,1]\setminus N}|x^n-0|\ \ge\ x_r^{\,n}\ >\ r^n
+  \quad\text{for every }r<1,
+  \qquad\text{so}\qquad
+  \sup_{x\in[0,1]\setminus N}|x^n-0|\ \ge\ \sup_{r<1}r^n=1 .
+\]
+Thus the convergence is not uniform on the complement of any null set: the
+set $E$ of (iii) has to depend on $\eps$.
+\end{pitfall}
 
 In probability, where $\mu=\Prob$ and the functions are random variables,
 a.e.\ convergence is \emph{almost sure} convergence, convergence in
@@ -183,33 +204,67 @@ in the modes marked ``yes'' in \cref{convergence:tab:bumps}.
 \end{proposition}
 
 \begin{proof}
-In each case $\int f_n$ is the height times the length of the support.
+The candidate limit is $f=0$ in each case, so $|f_n-f|=f_n$, and
+$\int f_n\,dm$ is the height of the bump times the length of its support.
 
-(a) For each $x$, $f_n(x)=0$ once $n>x$: a.e.\ (even everywhere)
-convergence. But $\sup f_n=1$, $m(\{f_n\ge\frac12\})=1$ and $\int f_n=1$
-for every $n$, so there is no uniform convergence, no convergence in
-measure and none in $L^1$. If $m(\R\setminus E)<1$, then $E$ meets every
-$[n,n+1]$, so $\sup_Ef_n=1$: no almost uniform convergence.
+\emph{(a) $f_n=\ind_{[n,n+1]}$ on $\R$.}
+\emph{Almost everywhere: yes.} For each $x\in\R$, $f_n(x)=0$ as soon as
+$n>x$, so $f_n(x)\to0$ for every $x$.
+\emph{Uniformly: no.} For every $n$, $\sup_{x\in\R}f_n(x)=1$, which does
+not tend to $0$.
+\emph{In measure: no.} With $\eps=\frac12$,
+$\{f_n\ge\frac12\}=[n,n+1]$ has measure $1$ for every $n$.
+\emph{In $L^1$: no.} For every $n$, $\int f_n\,dm=1\cdot1=1$.
+\emph{Almost uniformly: no.} We show that the condition of
+\cref{convergence:def:modes}(iii) fails for $\eps=1$. Let $E$ be
+measurable with $m(\R\setminus E)<1$. For each $n$, the interval $[n,n+1]$
+has measure $1>m(\R\setminus E)$, so $[n,n+1]\not\subset\R\setminus E$:
+there is a point $x_n\in E\cap[n,n+1]$. Then
+$\sup_{x\in E}f_n(x)\ge f_n(x_n)=1$ for every $n$, so $f_n$ does not tend
+to $0$ uniformly on $E$.
 
-(b) $\sup f_n=\frac1n\to0$: uniform convergence, which implies a.e.\ and
-almost uniform convergence (take $E=X$), and convergence in measure, since
-$\{f_n\ge\eps\}=\varnothing$ once $\frac1n<\eps$. But $\int f_n=1$.
+\emph{(b) $f_n=\frac1n\ind_{[0,n]}$ on $\R$.}
+\emph{Uniformly: yes}, as $\sup_{x\in\R}f_n(x)=\frac1n\to0$.
+\emph{Almost uniformly: yes}, with $E=\R$ for every $\eps$.
+\emph{Almost everywhere: yes}, as $0\le f_n(x)\le\frac1n\to0$ for every
+$x$.
+\emph{In measure: yes.} Fix $\eps>0$. As soon as $\frac1n<\eps$, no point
+satisfies $f_n(x)\ge\eps$, so $m(\{f_n\ge\eps\})=m(\varnothing)=0$.
+\emph{In $L^1$: no.} For every $n$, $\int f_n\,dm=\frac1n\cdot n=1$.
 
-(c) For each $x>0$, $f_n(x)=0$ once $\frac2n<x$ (and $f_n(0)=0$): convergence
-everywhere. On $E=[\delta,1]$, $f_n=0$ once $\frac1n<\frac\delta2$, so the
-convergence is uniform on $E$, with $m([0,1]\setminus E)=\delta$: almost
-uniform convergence. $m(\{f_n\ge\eps\})\le\frac1n\to0$: convergence in
-measure. But $\sup f_n=n$ and $\int f_n=1$.
+\emph{(c) $f_n=n\ind_{[1/n,2/n]}$ on $[0,1]$.}
+\emph{Almost everywhere: yes.} We have $f_n(0)=0$ for every $n$, and for
+$x>0$, $f_n(x)=0$ as soon as $\frac2n<x$; so $f_n(x)\to0$ for every
+$x\in[0,1]$.
+\emph{Almost uniformly: yes.} Let $0<\eps<1$ and $E=[\frac\eps2,1]$, so
+that $m([0,1]\setminus E)=m([0,\frac\eps2))=\frac\eps2<\eps$. As soon as
+$\frac2n<\frac\eps2$, the support $[\frac1n,\frac2n]$ does not meet $E$,
+so $\sup_{x\in E}f_n(x)=0$.
+\emph{In measure: yes.} For every $\eps>0$,
+$\{f_n\ge\eps\}\subset[\frac1n,\frac2n]$, so
+$m(\{f_n\ge\eps\})\le\frac1n\to0$.
+\emph{Uniformly: no}, as $\sup_{x\in[0,1]}f_n(x)=n$.
+\emph{In $L^1$: no.} For every $n$, $\int f_n\,dm=n\cdot\frac1n=1$.
 
-(d) If $n=2^k+j$, then $m(\{f_n\ge\eps\})\le2^{-k}$ and $\int f_n=2^{-k}$,
-and $k\to\infty$ as $n\to\infty$: convergence in measure and in $L^1$.
-Every $x\in[0,1]$ lies in one of the intervals at each level $k$, so
-$f_n(x)=1$ for infinitely many $n$. At each level $k\ge2$, $x$ lies in at
-most two of the $2^k$ intervals, so $f_n(x)=0$ for infinitely many $n$ as
-well: $f_n(x)$ converges at no point. Hence no a.e.\ convergence, and no
-uniform or almost uniform convergence, which would imply it
-(\cref{convergence:thm:implications}(i)--(ii), proved below independently
-of this proposition).
+\emph{(d) The typewriter.} Let $n=2^k+j$ with $0\le j<2^k$, so that
+$f_n$ is the indicator of an interval of length $2^{-k}$. The level $k$
+consists of the $2^k$ indices $n=2^k,\dots,2^{k+1}-1$, and
+$2^k\le n<2^{k+1}$ gives $k\to\infty$ as $n\to\infty$.
+\emph{In measure: yes.} For every $\eps>0$,
+$m(\{f_n\ge\eps\})\le2^{-k}\to0$.
+\emph{In $L^1$: yes}, as $\int f_n\,dm=1\cdot2^{-k}\to0$.
+\emph{Almost everywhere: no.} Fix $x\in[0,1]$. The $2^k$ intervals of
+level $k$ cover $[0,1]$, so $x$ lies in at least one of them: there is an
+index $n$ of level $k$ with $f_n(x)=1$. Two of these intervals share at
+most an end point, so $x$ lies in at most two of them; for $k\ge2$ at
+least $2^k-2\ge2$ of them do not contain $x$, and there is an index $n'$
+of level $k$ with $f_{n'}(x)=0$. As this holds for every level $k\ge2$,
+the sequence $(f_n(x))_n$ takes the value $1$ infinitely often and the
+value $0$ infinitely often; therefore $(f_n(x))_n$ converges for no
+$x\in[0,1]$.
+\emph{Uniformly, almost uniformly: no.} Each of these two modes would imply
+a.e.\ convergence (\cref{convergence:thm:implications}(i)--(ii), proved
+below independently of this proposition).
 \end{proof}
 
 \begin{intuition}
@@ -240,40 +295,6 @@ bump keeps coming back to every point.
 \end{enumerate}
 No other implication between the five modes holds in general.
 \end{theorem}
-
-\begin{proof}
-(i) Take $E=X$.
-
-(ii) For each $k$, choose $E_k$ with $\mu(X\setminus E_k)<\frac1k$ on which
-$f_n\to f$ uniformly. Then $f_n\to f$ on $\bigcup_kE_k$, whose complement
-has measure at most $\frac1k$ for every $k$, hence is null. For
-convergence in measure, fix $\eps,\eta>0$ and $E$ with
-$\mu(X\setminus E)<\eta$ and uniform convergence on $E$; for $n$ large,
-$|f_n-f|<\eps$ on $E$, so $\mu(\{|f_n-f|\ge\eps\})\le\mu(X\setminus E)
-<\eta$.
-
-(iii) By Markov's inequality (\cref{integral:prop:first}(iii)),
-$\mu(\{|f_n-f|\ge\eps\})\le\frac1\eps\int|f_n-f|\,d\mu\to0$.
-
-(iv) Let $N$ be the null set where $f_n\not\to f$. Egorov's theorem
-(\cref{measurable-functions:thm:egorov}) on the finite measure space
-$X\setminus N$ gives, for each $\eps$, a set $E\subset X\setminus N$ with
-$\mu((X\setminus N)\setminus E)<\eps$, hence $\mu(X\setminus E)<\eps$, on
-which the convergence is uniform. Then use (ii).
-
-(v) A bounded measurable function $g$ on a finite measure space is
-integrable, as $\int|g|\le\mu(X)\sup|g|$; so the $f_n$ and $f$ are
-integrable, and $\int|f_n-f|\,d\mu\le\mu(X)\sup|f_n-f|\to0$.
-
-\emph{No other implication.} \Cref{convergence:tab:bumps} gives
-counterexamples to all the others: (b) is uniform but not $L^1$, so none
-of the first four modes implies $L^1$ convergence; (d) is $L^1$ but not
-a.e., so neither $L^1$ convergence nor convergence in measure implies a.e.\
-or almost uniform convergence; (a) is a.e.\ but not in measure or almost
-uniform; and (c), on $[0,1]$, is almost uniform but not uniform. On a
-finite measure space, (c) still shows that a.e.\ convergence does not
-imply $L^1$ convergence.
-\end{proof}
 
 \begin{figure}[ht]
 \centering
@@ -308,6 +329,79 @@ measure into $L^1$ convergence (\cref{convergence:thm:vitali}).}
 \label{convergence:fig:implications}
 \end{figure}
 
+\begin{proof}
+(i) Take $E=X$ for every $\eps$: then $\mu(X\setminus E)=0<\eps$ and
+$f_n\to f$ uniformly on $E$.
+
+(ii) Let $f_n\to f$ almost uniformly.
+\emph{Almost everywhere.} For each integer $k\ge1$, choose
+$E_k\in\mathcal A$ with $\mu(X\setminus E_k)<\frac1k$ such that
+$f_n\to f$ uniformly on $E_k$. Let $E=\bigcup_kE_k$. Every $x\in E$ lies
+in some $E_k$, and uniform convergence on $E_k$ gives $f_n(x)\to f(x)$.
+For every $k$, $X\setminus E\subset X\setminus E_k$, so
+$\mu(X\setminus E)\le\mu(X\setminus E_k)<\frac1k$; hence
+$\mu(X\setminus E)=0$, and $f_n\to f$ outside the null set
+$X\setminus E$.
+\emph{In measure.} Fix $\eps>0$ and $\eta>0$. Choose $E\in\mathcal A$ with
+$\mu(X\setminus E)<\eta$ such that $f_n\to f$ uniformly on $E$, and then
+$n_0$ such that $\sup_{x\in E}|f_n(x)-f(x)|<\eps$ for $n\ge n_0$. For
+$n\ge n_0$, no point of $E$ satisfies $|f_n-f|\ge\eps$, that is,
+$\{|f_n-f|\ge\eps\}\subset X\setminus E$, so
+\[
+  \mu(\{|f_n-f|\ge\eps\})\le\mu(X\setminus E)<\eta\qquad(n\ge n_0).
+\]
+As $\eta>0$ is arbitrary, $\mu(\{|f_n-f|\ge\eps\})\to0$.
+
+(iii) Let $f_n\to f$ in $L^1$ and $\eps>0$. Markov's inequality
+(\cref{integral:prop:first}(iii)), applied to the non-negative function
+$|f_n-f|$ with $t=\eps$, gives
+$\mu(\{|f_n-f|\ge\eps\})\le\frac1\eps\int|f_n-f|\,d\mu\to0$.
+
+(iv) Let $\mu(X)<\infty$ and let $N$ be a null set such that
+$f_n(x)\to f(x)$ for every $x\in X\setminus N$. Egorov's theorem
+(\cref{measurable-functions:thm:egorov}) asks for convergence at every
+point, so we apply it on $X\setminus N$, with the restriction of $\mu$,
+which is a finite measure. For each $\eps>0$, Egorov's theorem gives a
+measurable set $E\subset X\setminus N$ with
+$\mu((X\setminus N)\setminus E)<\eps$ such that $f_n\to f$ uniformly on
+$E$. As $X\setminus E=\bigl((X\setminus N)\setminus E\bigr)\cup N$ and
+$\mu(N)=0$, we get $\mu(X\setminus E)<\eps$. Therefore $f_n\to f$ almost
+uniformly, and by (ii) $f_n\to f$ in measure.
+
+(v) Let $\mu(X)<\infty$. A bounded measurable function $g$ satisfies
+$\int|g|\,d\mu\le\mu(X)\sup_X|g|<\infty$, so $g$ is integrable. Hence the
+$f_n$ and $f$ are integrable, and
+\[
+  \int|f_n-f|\,d\mu\le\mu(X)\,\sup_{x\in X}|f_n(x)-f(x)|\to0 .
+\]
+
+\emph{No other implication.} Between five modes there are $5\cdot4=20$
+possible implications ``mode A implies mode B''. Six hold on every measure
+space: the four of (i)--(iii), and uniform $\Rightarrow$ a.e.\ and uniform
+$\Rightarrow$ in measure, obtained by chaining (i) and (ii). The other
+fourteen fail, and \cref{convergence:tab:bumps} gives a counterexample to
+each.
+\begin{itemize}
+  \item Bump (b) converges uniformly, almost uniformly, a.e.\ and in
+        measure, but not in $L^1$: none of these four modes implies $L^1$
+        convergence (four implications).
+  \item Bump (d) converges in $L^1$ and in measure, but not a.e., not
+        almost uniformly and not uniformly: neither $L^1$ convergence nor
+        convergence in measure implies any of these three modes (six
+        implications).
+  \item Bump (a) converges a.e., but not in measure, not almost uniformly
+        and not uniformly: a.e.\ convergence implies none of these three
+        modes (three implications).
+  \item Bump (c) converges almost uniformly but not uniformly (one
+        implication).
+\end{itemize}
+Bump (c) lives on $[0,1]$, a finite measure space, and is bounded for each
+$n$; so even there a.e.\ convergence does not imply $L^1$ convergence.
+In (v), boundedness and finite measure are both needed: bump (b) is bounded
+and converges uniformly on a space of infinite measure, without converging
+in $L^1$.
+\end{proof}
+
 \begin{proposition}[Limits are unique almost everywhere]
 \label{convergence:prop:unique}
 If $f_n\to f$ and $f_n\to g$ in measure, then $f=g$ almost everywhere.
@@ -315,14 +409,29 @@ The same holds for the other four modes.
 \end{proposition}
 
 \begin{proof}
-For $\eps>0$, $|f-g|\le|f-f_n|+|f_n-g|$ gives
-$\{|f-g|\ge2\eps\}\subset\{|f_n-f|\ge\eps\}\cup\{|f_n-g|\ge\eps\}$, so
-$\mu(\{|f-g|\ge2\eps\})\le\mu(\{|f_n-f|\ge\eps\})+\mu(\{|f_n-g|\ge\eps\})
-\to0$. So $\mu(\{|f-g|\ge2\eps\})=0$ for every $\eps$, and
-$\{f\ne g\}=\bigcup_k\{|f-g|\ge\frac1k\}$ is null. Uniform, almost uniform
-and $L^1$ convergence imply convergence in measure
-(\cref{convergence:thm:implications}(i)--(iii)), so the same conclusion
-holds for them. For a.e.\ convergence, let $f_n(x)\to f(x)$ for $x$ outside
+\emph{In measure.} Fix $\eps>0$ and $n$. If $|f(x)-f_n(x)|<\eps$ and
+$|f_n(x)-g(x)|<\eps$, then
+$|f(x)-g(x)|\le|f(x)-f_n(x)|+|f_n(x)-g(x)|<2\eps$. By contraposition,
+\[
+  \{|f-g|\ge2\eps\}\subset\{|f_n-f|\ge\eps\}\cup\{|f_n-g|\ge\eps\},
+\]
+so
+\[
+  \mu(\{|f-g|\ge2\eps\})
+  \le\mu(\{|f_n-f|\ge\eps\})+\mu(\{|f_n-g|\ge\eps\}) .
+\]
+The left side does not depend on $n$ and the right side tends to $0$ as
+$n\to\infty$; hence $\mu(\{|f-g|\ge2\eps\})=0$ for every $\eps>0$. A point
+$x$ with $f(x)\ne g(x)$ satisfies $|f(x)-g(x)|\ge\frac1k$ for some integer
+$k\ge1$, so
+$\{f\ne g\}=\bigcup_{k\ge1}\{|f-g|\ge\frac1k\}$ is a countable union of
+null sets (take $\eps=\frac1{2k}$); therefore $\{f\ne g\}$ is null.
+
+\emph{Uniformly, almost uniformly, in $L^1$.} Each of these modes implies
+convergence in measure (\cref{convergence:thm:implications}(i)--(iii)), so
+the first part applies.
+
+\emph{Almost everywhere.} Let $f_n(x)\to f(x)$ for $x$ outside
 a null set $N_1$ and $f_n(x)\to g(x)$ outside a null set $N_2$; for $x$
 outside the null set $N_1\cup N_2$, the real sequence $(f_n(x))$ has the two
 limits $f(x)$ and $g(x)$, so $f(x)=g(x)$.
@@ -340,16 +449,72 @@ an $L^1$ convergent sequence has an a.e.\ convergent subsequence.
 \end{theorem}
 
 \begin{proof}
-Choose $n_1<n_2<\cdots$ such that the sets
-$A_j=\{|f_{n_j}-f|\ge2^{-j}\}$ satisfy $\mu(A_j)<2^{-j}$; this is possible
-because $\mu(\{|f_n-f|\ge2^{-j}\})\to0$ as $n\to\infty$. Let
-$F_k=\bigcup_{j\ge k}A_j$, so that $\mu(F_k)\le\sum_{j\ge k}2^{-j}=2^{1-k}$.
-Outside $F_k$, $|f_{n_j}-f|<2^{-j}$ for every $j\ge k$: the subsequence
-converges uniformly on $X\setminus F_k$. As $2^{1-k}$ is as small as we
-like, the convergence is almost uniform, hence a.e.\ by
-\cref{convergence:thm:implications}(ii). The last statement follows with
-\cref{convergence:thm:implications}(iii).
+\emph{Step 1: a subsequence whose bad sets have summable measures.} For
+each $j\ge1$, convergence in measure with $\eps=2^{-j}$ gives
+$\mu(\{|f_n-f|\ge2^{-j}\})\to0$ as $n\to\infty$, so
+$\mu(\{|f_n-f|\ge2^{-j}\})<2^{-j}$ for every $n$ large enough. Choose
+$n_1$ with this property for $j=1$, then $n_2>n_1$ with this property for
+$j=2$, and so on. This gives indices $n_1<n_2<\cdots$ such that the sets
+\[
+  A_j=\{|f_{n_j}-f|\ge2^{-j}\}\qquad\text{satisfy}\qquad\mu(A_j)<2^{-j}.
+\]
+
+\emph{Step 2: uniform convergence outside a small set.} For $k\ge1$ let
+$F_k=\bigcup_{j\ge k}A_j$. By countable subadditivity,
+\[
+  \mu(F_k)\le\sum_{j\ge k}\mu(A_j)\le\sum_{j\ge k}2^{-j}=2^{1-k}.
+\]
+A point $x\in X\setminus F_k$ lies in no $A_j$ with $j\ge k$, that is,
+$|f_{n_j}(x)-f(x)|<2^{-j}$ for every $j\ge k$. Hence
+\[
+  \sup_{x\in X\setminus F_k}|f_{n_j}(x)-f(x)|\le2^{-j}
+  \quad\text{for every }j\ge k,
+\]
+and $2^{-j}\to0$ as $j\to\infty$: the subsequence $(f_{n_j})_j$ converges
+to $f$ uniformly on $X\setminus F_k$.
+
+\emph{Step 3: conclusion.} Let $\eps>0$ and choose $k$ with
+$2^{1-k}<\eps$. The set $E=X\setminus F_k$ satisfies
+$\mu(X\setminus E)=\mu(F_k)\le2^{1-k}<\eps$, and $f_{n_j}\to f$ uniformly
+on $E$ by Step~2. Therefore $f_{n_j}\to f$ almost uniformly, and by
+\cref{convergence:thm:implications}(ii), $f_{n_j}\to f$ almost everywhere.
+For the last statement, an $L^1$ convergent sequence converges in measure
+by \cref{convergence:thm:implications}(iii), so the first part applies to
+it.
 \end{proof}
+
+For the typewriter and the subsequence $f_{2^k}=\ind_{[0,2^{-k}]}$, the
+sets of the proof are easy to name: for $0<\eps\le1$, the bad set
+$\{f_{2^k}\ge\eps\}$ is $[0,2^{-k}]$, these sets decrease with $k$, and
+their union over $k\ge k_0$ is $[0,2^{-k_0}]$. Outside $[0,2^{-k_0}]$,
+every $f_{2^k}$ with $k\ge k_0$ is $0$ (\cref{convergence:fig:riesz}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.9cm,y=0.26cm]
+  \input{figures/riesz-typewriter}
+  \draw[->] (-0.1,0) -- (4.3,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,17) node[above,font=\scriptsize] {$n$};
+  \foreach \n in {1,2,4,8,15}
+    \node[left,font=\scriptsize] at (0,\n) {$\n$};
+  \foreach \x/\l in {0/0,0.5/\frac18,1/\frac14,2/\frac12,4/1}
+    {\draw (\x,0.25) -- (\x,-0.25);
+     \node[below,font=\scriptsize] at (\x,-0.2) {$\l$};}
+  \node[bookpitfall,font=\scriptsize,anchor=west] at (4.05,1) {$f_1$};
+  \node[bookpitfall,font=\scriptsize,anchor=west] at (2.05,2) {$f_2$};
+  \node[bookpitfall,font=\scriptsize,anchor=west] at (1.05,4) {$f_4$};
+  \node[bookpitfall,font=\scriptsize,anchor=west] at (0.55,8) {$f_8$};
+\end{tikzpicture}
+\caption{The typewriter of \cref{convergence:ex:bumps}(d) and Riesz's
+theorem. Each horizontal bar, at height $n$, is the interval where $f_n=1$,
+for $n=1,\dots,15$. The grey bars sweep across $[0,1]$ at every level, so
+the whole sequence converges at no point. The red bars are the
+subsequence $f_1,f_2,f_4,f_8$, that is, $f_{2^k}=\ind_{[0,2^{-k}]}$: they
+shrink towards $0$ and never come back, so $f_{2^k}(x)\to0$ for every
+$x>0$, uniformly on $(2^{-k_0},1]$ for each $k_0$ (the dashed line marks
+$x=2^{-k_0}$ for $k_0=2$: to its right, no red bar from $f_4$ on).}
+\label{convergence:fig:riesz}
+\end{figure}
 
 \begin{keyidea}[What a subsequence buys]
 Convergence in measure says the bad sets $\{|f_n-f|\ge\eps\}$ are small;
@@ -357,7 +522,9 @@ a.e.\ convergence needs every point to leave the bad sets eventually. The
 typewriter's bad sets are small but sweep over every point. Passing to a
 subsequence whose bad sets have summable measures stops the sweeping: a
 point can only lie in finitely many of them, except for a null set (this
-is the Borel--Cantelli lemma, \cref{convergence:exr:fast}).
+is the Borel--Cantelli lemma, \cref{convergence:exr:fast}). In the proof
+of \cref{convergence:thm:riesz}, the exceptional null set is
+$\bigcap_kF_k$, the set of points that lie in infinitely many $A_j$.
 \end{keyidea}
 
 % =====================================================================
@@ -384,8 +551,10 @@ Let $\mu(X)<\infty$. A family $\mathcal F$ of integrable functions is
 For a single integrable $g$, $\int_{\{|g|\ge M\}}|g|\to0$ by dominated
 convergence: the tail of one function carries little mass. Uniform
 integrability asks for the same with one $M$ for the whole family. The
-tall bumps $n\ind_{[1/n,2/n]}$ fail: for $n\ge M$, the whole mass $1$ of
-$f_n$ lies where $f_n\ge M$.
+tall bumps $f_n=n\ind_{[1/n,2/n]}$ fail: for $n\ge M$, the set
+$\{f_n\ge M\}$ is the whole support $[\frac1n,\frac2n]$, so
+$\int_{\{f_n\ge M\}}f_n=n\cdot\frac1n=1$, and the supremum over $n$ is $1$
+for every $M$.
 \end{intuition}
 
 \begin{figure}[ht]
@@ -434,33 +603,120 @@ functions.
 \end{enumerate}
 \end{proposition}
 
+\begin{pitfall}[Neither half of criterion (i) is enough, and $p=1$ fails
+in (iv)]
+The tall bumps $f_n=n\ind_{[1/n,2/n]}$ on $[0,1]$ are bounded in $L^1$
+($\int f_n=n\cdot\frac1n=1$) but not uniformly absolutely continuous: the
+sets $E_n=[\frac1n,\frac2n]$ have measure $\frac1n\to0$, and
+$\int_{E_n}f_n=1$ for every $n$. So a bound on $\int|g|$, which is the
+case $p=1$ of (iv), does not give uniform integrability. Conversely,
+uniform absolute continuity alone is not enough either: on a space with a
+single point $a$ and $\mu(\{a\})=1$, the constants $g_n=n$ satisfy the
+condition with $\delta=1$ (the only set of measure less than $1$ is
+$\varnothing$), but $\int|g_n|=n$ is unbounded and
+$\int_{\{|g_n|\ge M\}}|g_n|=n$ for $n\ge M$.
+\end{pitfall}
+
 \begin{proof}
-(i) Suppose $\mathcal F$ is uniformly integrable. For every $M$, $E$ and
-$g\in\mathcal F$,
+Throughout the proof, $T(M)=\sup_{u\in\mathcal F}\int_{\{|u|\ge M\}}|u|\,d\mu$
+denotes the supremum of \cref{convergence:def:ui}, so that $\mathcal F$ is
+uniformly integrable exactly when $T(M)\to0$ as $M\to\infty$.
+
+\noindent\begin{minipage}{\linewidth}
+(i) \emph{Uniformly integrable implies bounded in $L^1$ and uniformly
+absolutely continuous.} Let $g\in\mathcal F$, $E\in\mathcal A$ and $M>0$.
+Split $E$ into the part where $|g|<M$ and the part where $|g|\ge M$
+(\cref{convergence:fig:split}):
 \begin{equation}
 \label{convergence:eq:split}
-  \int_E|g|=\int_{E\cap\{|g|<M\}}|g|+\int_{E\cap\{|g|\ge M\}}|g|
-  \le M\mu(E)+\sup_{h\in\mathcal F}\int_{\{|h|\ge M\}}|h| .
+  \int_E|g|\,d\mu
+  =\int_{E\cap\{|g|<M\}}|g|\,d\mu+\int_{E\cap\{|g|\ge M\}}|g|\,d\mu
+  \le M\mu(E)+T(M) .
 \end{equation}
-Choose $M$ with the last term at most $\frac\eps2$. With $E=X$ this
-bounds $\int|g|$ by $M\mu(X)+\frac\eps2$; with $\mu(E)<\delta=
-\frac{\eps}{2M}$ it gives $\int_E|g|\le\eps$.
-Conversely, let $C=\sup_{g}\int|g|$, let $\eps>0$ and take the
-corresponding $\delta$. By Markov's inequality,
-$\mu(\{|g|\ge M\})\le C/M<\delta$ for every $g$ once $M>C/\delta$, and
-then $\int_{\{|g|\ge M\}}|g|\le\eps$ for every $g$.
+{\centering
+\begin{tikzpicture}[x=2.1cm,y=1.25cm]
+  \input{figures/ui-split}
+  \draw[->] (-0.1,0) -- (4.5,0) node[right] {$x$};
+  \draw[->] (0,-0.1) -- (0,2.9);
+  \node[left,font=\small] at (0,1.4) {$M$};
+  \node[font=\small] at (3.95,0.62) {$|g|$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}]
+    (1,-0.08) -- (3.6,-0.08) node[midway,below=4pt,font=\small] {$E$};
+  \node[bookaccent,font=\scriptsize] at (1.35,0.25) {$|g|<M$};
+  \node[bookaccent,font=\scriptsize] at (3.15,0.25) {$|g|<M$};
+  \node[bookpitfall,font=\scriptsize] at (2.2,0.7) {$|g|\ge M$};
+\end{tikzpicture}\par}
+\captionof{figure}{The splitting \eqref{convergence:eq:split} of
+$\int_E|g|$. The curve is the graph of $|g|$ and $E$ is the interval under
+the brace. On
+the part of $E$ where $|g|<M$ (blue), the area under the graph lies inside
+the dashed rectangle of height $M$ over $E$, of area $M\mu(E)$: small when
+$\mu(E)$ is small. On the part of $E$ where $|g|\ge M$ (red), the area
+under the graph is at most $T(M)$, the mass that a function of the family
+can carry above the level $M$: small when $M$ is large, uniformly in $g$.}
+\label{convergence:fig:split}
+\end{minipage}
+\medskip
 
-(ii) For one integrable $g$, $|g|\ind_{\{|g|\ge M\}}\to0$ a.e.\ as
-$M\to\infty$ (as $|g|<\infty$ a.e.) and is dominated by $|g|$, so its
-integral tends to $0$ by dominated convergence. For finitely many, take
-the largest of finitely many $M$'s.
+\noindent The first integral is at most $M\mu(E)$ because the integrand
+is below $M$ on a subset of $E$; the second is at most
+$\int_{\{|g|\ge M\}}|g|\,d\mu\le T(M)$. Let $\eps>0$ and choose $M>0$ with
+$T(M)\le\frac\eps2$. With $E=X$, \eqref{convergence:eq:split} gives
+$\int|g|\,d\mu\le M\mu(X)+\frac\eps2$ for every $g\in\mathcal F$; this
+bound is finite and does not depend on $g$, so $\mathcal F$ is bounded in
+$L^1$. With $\delta=\frac{\eps}{2M}$ and $\mu(E)<\delta$,
+\eqref{convergence:eq:split} gives
+$\int_E|g|\,d\mu\le M\cdot\frac{\eps}{2M}+\frac\eps2=\eps$ for every
+$g\in\mathcal F$; so $\mathcal F$ is uniformly absolutely continuous.
 
-(iii) $\{|g|\ge M\}\subset\{h\ge M\}$ and $|g|\le h$, so
-$\int_{\{|g|\ge M\}}|g|\le\int_{\{h\ge M\}}h$, which tends to $0$ by (ii)
-and does not depend on $g$.
+\emph{Conversely}, let $\mathcal F$ be bounded in $L^1$ and uniformly
+absolutely continuous, and let $C=\sup_{g\in\mathcal F}\int|g|\,d\mu<\infty$.
+Let $\eps>0$ and take the corresponding $\delta>0$. Let $M>C/\delta$ and
+$g\in\mathcal F$. By Markov's inequality (\cref{integral:prop:first}(iii)),
+\[
+  \mu(\{|g|\ge M\})\le\frac1M\int|g|\,d\mu\le\frac CM<\delta .
+\]
+Uniform absolute continuity, applied to the set $E=\{|g|\ge M\}$, gives
+$\int_{\{|g|\ge M\}}|g|\,d\mu\le\eps$. This holds for every $g\in\mathcal F$,
+so $T(M)\le\eps$ for every $M>C/\delta$; hence $T(M)\to0$.
 
-(iv) On $\{|g|\ge M\}$, $|g|=|g|^p|g|^{1-p}\le|g|^pM^{1-p}$, so
-$\int_{\{|g|\ge M\}}|g|\le M^{1-p}\sup_h\int|h|^p\to0$.
+(ii) \emph{One function.} Let $g$ be integrable. The sets $\{|g|\ge M\}$
+decrease as $M$ increases, so $M\mapsto\int_{\{|g|\ge M\}}|g|\,d\mu$ is
+non-increasing, and it is enough to show that the sequence
+$\int|g|\ind_{\{|g|\ge k\}}\,d\mu$, $k=1,2,\dots$, tends to $0$. At every
+point $x$ with $|g(x)|<\infty$, hence almost everywhere
+(\cref{integral:prop:first}(v)), $|g(x)|\ind_{\{|g|\ge k\}}(x)=0$ as soon as
+$k>|g(x)|$. So $|g|\ind_{\{|g|\ge k\}}\to0$ a.e., and
+$|g|\ind_{\{|g|\ge k\}}\le|g|$, which is integrable; by the dominated
+convergence theorem, $\int|g|\ind_{\{|g|\ge k\}}\,d\mu\to0$.
+\emph{Finitely many functions.} Let $\mathcal F=\{g_1,\dots,g_m\}$ and
+$\eps>0$. For each $i$ there is $M_i$ with
+$\int_{\{|g_i|\ge M\}}|g_i|\,d\mu\le\eps$ for $M\ge M_i$. For
+$M\ge\max(M_1,\dots,M_m)$, all $m$ integrals are at most $\eps$, so
+$T(M)\le\eps$.
+
+(iii) Let $g\in\mathcal F$ and $M>0$. If $|g(x)|\ge M$, then
+$h(x)\ge|g(x)|\ge M$; so $\{|g|\ge M\}\subset\{h\ge M\}$. With $|g|\le h$,
+\[
+  \int_{\{|g|\ge M\}}|g|\,d\mu\le\int_{\{h\ge M\}}h\,d\mu .
+\]
+The right side does not depend on $g$, so
+$T(M)\le\int_{\{h\ge M\}}h\,d\mu$, which tends to $0$ as $M\to\infty$ by
+(ii) applied to the single function $h$.
+
+(iv) Let $C_p=\sup_{u\in\mathcal F}\int|u|^p\,d\mu<\infty$, and let
+$g\in\mathcal F$, $M>0$. On $\{|g|\ge M\}$ we have
+$|g|^{p-1}\ge M^{p-1}$, because $p-1>0$; so
+\[
+  |g|=\frac{|g|^p}{|g|^{p-1}}\le\frac{|g|^p}{M^{p-1}}
+  \quad\text{on }\{|g|\ge M\},
+\]
+and integrating over $\{|g|\ge M\}$ gives
+\[
+  \int_{\{|g|\ge M\}}|g|\,d\mu\le M^{1-p}\int|g|^p\,d\mu\le C_pM^{1-p}.
+\]
+Therefore $T(M)\le C_pM^{1-p}$, which tends to $0$ as $M\to\infty$ because
+$1-p<0$.
 \end{proof}
 
 \begin{theorem}[Vitali's convergence theorem]
@@ -476,35 +732,75 @@ integrable, then $\int f_n\to\int f$.
 \end{theorem}
 
 \begin{proof}
-(a)$\Rightarrow$(b). Convergence in measure is
-\cref{convergence:thm:implications}(iii). For uniform integrability we
-use \cref{convergence:prop:ui}(i). The sequence is bounded in $L^1$,
-since $\int|f_n|\le\int|f|+\int|f_n-f|$ and the last term converges. Let
-$\eps>0$ and choose $N$ with $\int|f_n-f|\le\frac\eps2$ for $n>N$. The
-finite family $f,f_1,\dots,f_N$ is uniformly integrable, hence uniformly
-absolutely continuous: there is $\delta$ with $\int_E|f|\le\frac\eps2$ and
-$\int_E|f_n|\le\eps$ for $n\le N$ whenever $\mu(E)<\delta$. Then for
-$n>N$, $\int_E|f_n|\le\int_E|f|+\int|f_n-f|\le\eps$ too.
+\emph{(a)$\Rightarrow$(b).} Let $f$ be integrable and $f_n\to f$ in $L^1$.
+Convergence in measure is \cref{convergence:thm:implications}(iii). For
+uniform integrability we check the two conditions of
+\cref{convergence:prop:ui}(i).
 
-(b)$\Rightarrow$(a). By \cref{convergence:thm:riesz}, a subsequence
-$f_{n_j}\to f$ a.e., and by Fatou's lemma
-$\int|f|\le\liminf_j\int|f_{n_j}|\le\sup_n\int|f_n|<\infty$, finite by
-\cref{convergence:prop:ui}(i): $f$ is integrable. Let $\eps>0$. The family
-$\{f_n\}\cup\{f\}$ is uniformly integrable: $\{f\}$ is by
-\cref{convergence:prop:ui}(ii), and the supremum in the definition over the
-union of two families is the larger of the two suprema. So, by
-\cref{convergence:prop:ui}(i), there is $\delta$ with $\int_E|f_n|\le\eps$
-and $\int_E|f|\le\eps$ whenever $\mu(E)<\delta$. Let
-$A_n=\{|f_n-f|\ge\eps\}$; since $f_n\to f$ in measure, $\mu(A_n)<\delta$
-for $n$ large, and then
+\emph{Bounded in $L^1$.} The sequence $\bigl(\int|f_n-f|\,d\mu\bigr)_n$
+converges, so it is bounded, say by $K$. For every $n$,
+$\int|f_n|\,d\mu\le\int|f|\,d\mu+\int|f_n-f|\,d\mu\le\int|f|\,d\mu+K$.
+
+\emph{Uniformly absolutely continuous.} Let $\eps>0$ and choose $n_0$ with
+$\int|f_n-f|\,d\mu\le\frac\eps2$ for $n>n_0$. The finite family
+$\{f,f_1,\dots,f_{n_0}\}$ is uniformly integrable
+(\cref{convergence:prop:ui}(ii)), hence uniformly absolutely continuous
+(\cref{convergence:prop:ui}(i)): there is $\delta>0$ such that, whenever
+$\mu(E)<\delta$,
 \[
-  \int|f_n-f|\le\int_{X\setminus A_n}|f_n-f|+\int_{A_n}|f_n|
-  +\int_{A_n}|f|\le\eps\mu(X)+2\eps .
+  \int_E|f|\,d\mu\le\frac\eps2
+  \qquad\text{and}\qquad
+  \int_E|f_n|\,d\mu\le\frac\eps2\quad\text{for }n\le n_0 .
 \]
-So $\int|f_n-f|\to0$.
+For $n>n_0$ and $\mu(E)<\delta$,
+\[
+  \int_E|f_n|\,d\mu\le\int_E|f|\,d\mu+\int_E|f_n-f|\,d\mu
+  \le\frac\eps2+\int|f_n-f|\,d\mu\le\frac\eps2+\frac\eps2=\eps .
+\]
+So $\int_E|f_n|\,d\mu\le\eps$ for every $n$ whenever $\mu(E)<\delta$.
+Therefore, by \cref{convergence:prop:ui}(i), $\{f_n\}$ is uniformly
+integrable.
 
-The last statement follows: a.e.\ convergence implies convergence in
-measure on a finite measure space, and $|\int f_n-\int f|\le\int|f_n-f|$.
+\emph{(b)$\Rightarrow$(a).} Let $f_n\to f$ in measure and let $\{f_n\}$ be
+uniformly integrable.
+
+\emph{Step 1: $f$ is integrable.} By \cref{convergence:thm:riesz}, a
+subsequence $f_{n_j}\to f$ almost everywhere, so
+$|f|=\liminf_j|f_{n_j}|$ a.e., and Fatou's lemma gives
+\[
+  \int|f|\,d\mu\le\liminf_{j\to\infty}\int|f_{n_j}|\,d\mu
+  \le\sup_n\int|f_n|\,d\mu<\infty ,
+\]
+the supremum being finite by \cref{convergence:prop:ui}(i).
+
+\emph{Step 2: the family $\{f_n\}\cup\{f\}$ is uniformly integrable.} The
+supremum of \cref{convergence:def:ui} over this family is the larger of
+$\sup_n\int_{\{|f_n|\ge M\}}|f_n|\,d\mu$ and
+$\int_{\{|f|\ge M\}}|f|\,d\mu$. The first tends to $0$ as $M\to\infty$ by
+hypothesis and the second by \cref{convergence:prop:ui}(ii); so their
+maximum tends to $0$.
+
+\emph{Step 3: $\int|f_n-f|\,d\mu\to0$.} Let $\eps>0$. By Step~2 and
+\cref{convergence:prop:ui}(i), there is $\delta>0$ such that
+$\int_E|f_n|\,d\mu\le\eps$ for every $n$ and $\int_E|f|\,d\mu\le\eps$
+whenever $\mu(E)<\delta$. Let $A_n=\{|f_n-f|\ge\eps\}$. Since $f_n\to f$ in
+measure, there is $n_0$ with $\mu(A_n)<\delta$ for $n\ge n_0$. For
+$n\ge n_0$, we split $X$ into $X\setminus A_n$, where $|f_n-f|<\eps$, and
+$A_n$, where $|f_n-f|\le|f_n|+|f|$:
+\[
+  \int|f_n-f|\,d\mu
+  \le\int_{X\setminus A_n}\eps\,d\mu+\int_{A_n}|f_n|\,d\mu
+  +\int_{A_n}|f|\,d\mu
+  \le\eps\mu(X)+\eps+\eps=\eps\,(\mu(X)+2) .
+\]
+As $\mu(X)+2$ is a constant and $\eps>0$ is arbitrary,
+$\int|f_n-f|\,d\mu\to0$.
+
+\emph{The last statement.} Let $f_n\to f$ a.e.\ with $\{f_n\}$ uniformly
+integrable. As $\mu(X)<\infty$, $f_n\to f$ in measure
+(\cref{convergence:thm:implications}(iv)); so (b) holds, hence (a), and
+$\bigl|\int f_n\,d\mu-\int f\,d\mu\bigr|=\bigl|\int(f_n-f)\,d\mu\bigr|
+\le\int|f_n-f|\,d\mu\to0$.
 \end{proof}
 
 \begin{pitfall}[Finite measure is needed]
@@ -532,12 +828,66 @@ $\int f_n\to\int f$. Then $\int|f_n-f|\to0$.
 \end{proposition}
 
 \begin{proof}
-For real numbers, $|a-b|=(a-b)+2(b-a)^+$. So
-$\int|f_n-f|=\int f_n-\int f+2\int(f-f_n)^+$. The first difference tends
-to $0$ by hypothesis. For the second, $0\le(f-f_n)^+\le f$, which is
-integrable, and $(f-f_n)^+\to0$ a.e.; by dominated convergence,
-$\int(f-f_n)^+\to0$.
+For real numbers $a,b$, with $t^+=\max(t,0)$,
+\[
+  |a-b|=(a-b)+2(b-a)^+ :
+\]
+if $a\ge b$, the right side is $(a-b)+0$; if $a<b$, it is
+$(a-b)+2(b-a)=b-a$. With $a=f_n(x)$ and $b=f(x)$, and since $f_n$, $f$ and
+$(f-f_n)^+\le|f|+|f_n|$ are integrable, integration gives the identity
+illustrated in \cref{convergence:fig:scheffe}:
+
+\noindent\begin{minipage}{\linewidth}
+\[
+  \int|f_n-f|\,d\mu
+  =\Bigl(\int f_n\,d\mu-\int f\,d\mu\Bigr)+2\int(f-f_n)^+\,d\mu .
+\]
+{\centering
+\begin{tikzpicture}[x=1.55cm,y=5.2cm]
+  \input{figures/scheffe}
+  \draw[->] (-3.2,0) -- (3.9,0) node[right] {$x$};
+  \node[font=\small] at (-1.45,0.2) {$f$};
+  \node[font=\small] at (1.95,0.3) {$f_n$};
+  \node[bookaccent,font=\scriptsize,align=center] (B) at (-2.1,0.45)
+    {$(f-f_n)^+$:\\below the graph of $f$};
+  \draw[bookaccent,->] (B.south) -- (-0.55,0.2);
+  \node[bookpitfall,font=\scriptsize,align=center] (Rd) at (2.9,0.52)
+    {$(f_n-f)^+$:\\not controlled by $f$};
+  \draw[bookpitfall,->] (Rd.west) -- (1.15,0.42);
+\end{tikzpicture}\par}
+\captionof{figure}{The proof of Scheff\'e's lemma for two densities, $f$
+(solid) and $f_n$ (dashed), both of integral $1$ here. The area between the
+graphs is $\int|f_n-f|$. Its blue part, $\int(f-f_n)^+$, lies below the
+graph of $f$, so dominated convergence applies to it. Its red part,
+$\int(f_n-f)^+$, is not below any fixed integrable function, but it equals
+$\int f_n-\int f+\int(f-f_n)^+$: when the integrals agree, the red area
+equals the blue area (about $\figval{scheffe}{half}$ each here), and
+$\int|f_n-f|$ is twice the blue area.}
+\label{convergence:fig:scheffe}
+\end{minipage}
+\medskip
+
+\noindent The bracket tends to $0$ by hypothesis. For the last integral,
+$f_n\ge0$ gives $f-f_n\le f$, and $f\ge0$, so $0\le(f-f_n)^+\le f$, which is
+integrable; and $(f-f_n)^+\to0$ almost everywhere, because $f_n\to f$ a.e.
+By the dominated convergence theorem, $\int(f-f_n)^+\,d\mu\to0$.
+Therefore $\int|f_n-f|\,d\mu\to0$.
 \end{proof}
+
+\begin{pitfall}[Both hypotheses of Scheff\'e's lemma are needed]
+\emph{Convergence of the integrals.} The tall bumps
+$f_n=n\ind_{[1/n,2/n]}\ge0$ on $[0,1]$ tend to $f=0$ everywhere, but
+$\int f_n=1\not\to0=\int f$, and $\int|f_n-f|=1$.
+
+\emph{Non-negativity.} On $\R$, let
+$f_n=n\ind_{(0,1/n)}-n\ind_{(-1/n,0)}$ and $f=0$. Then $f_n(0)=0$, and for
+$x\ne0$, $f_n(x)=0$ as soon as $\frac1n<|x|$; so $f_n\to0$ everywhere. The
+integrals converge:
+$\int f_n=n\cdot\frac1n-n\cdot\frac1n=0=\int f$. Yet
+$\int|f_n-f|=n\cdot\frac1n+n\cdot\frac1n=2$ for every $n$. The proof
+breaks at the domination $(f-f_n)^+\le f$: here
+$(f-f_n)^+=n\ind_{(-1/n,0)}$ is a tall bump.
+\end{pitfall}
 
 \begin{mlthread}[Consistency, expectations and densities]
 An estimator $\hat\theta_n$ computed from $n$ samples is \emph{consistent}
