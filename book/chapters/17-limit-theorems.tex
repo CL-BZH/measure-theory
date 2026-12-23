@@ -46,7 +46,8 @@ For random variables, the modes of \cref{ch:convergence} read:
 $\eps>0$, that is, convergence in measure) and \emph{convergence in $L^p$}
 ($\E|X_n-X|^p\to0$). All three need the $X_n$ and $X$ to live on the same
 probability space. The central limit theorem is a statement about laws
-only, and needs a weaker mode.
+only, and needs a weaker mode (\cref{limit-theorems:fig:modes} places it
+among the others).
 
 \begin{definition}[Convergence in distribution]
 \label{limit-theorems:def:distribution}
@@ -58,7 +59,47 @@ $\E[f(X_n)]\to\E[f(X)]$ for every bounded continuous $f\colon\R\to\R$.
 Convergence in distribution depends only on the laws $\Prob_{X_n}$ and
 $\Prob_X$, since $\E[f(X_n)]=\int_\R f\,d\Prob_{X_n}$ for bounded Borel $f$
 by the transfer formula (\cref{expectation:prop:transfer}); it is also
-called \emph{weak convergence} of these laws. It is
+called \emph{weak convergence} of these laws. For example, let $X_n$ be
+uniform on the $n$ points $\frac1n,\frac2n,\dots,\frac nn$, and $U$
+uniform on $[0,1]$. For bounded continuous $f$,
+\[
+  \E[f(X_n)]=\frac1n\sum_{k=1}^nf\Bigl(\frac kn\Bigr)
+  \xrightarrow[n\to\infty]{}\int_0^1f(x)\,dx=\E[f(U)],
+\]
+because the left side is a Riemann sum of the continuous function $f$ on
+$[0,1]$. So $X_n\Rightarrow U$: a sequence of discrete laws converges to a
+law with a density, and no common probability space is needed.
+
+\medskip\noindent\begin{minipage}{\linewidth}
+{\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+    mode/.style={draw,rounded corners=2pt,inner sep=5pt,font=\small,
+      align=center}]
+  \node[mode] (as) at (0,1.1) {almost surely};
+  \node[mode] (lp) at (0,-1.1) {in $L^p$, $p\ge1$};
+  \node[mode] (pr) at (5,0) {in probability};
+  \node[mode,fill=bookaccent!15] (di) at (10,0) {in distribution};
+  \draw[->,thick] (as) -- (pr);
+  \draw[->,thick] (lp) -- (pr);
+  \draw[->,thick] (pr) -- (di);
+  \node[font=\scriptsize,align=center] at (5,-1.25)
+    {same probability space needed};
+  \node[font=\scriptsize,align=center] at (10,-1.0)
+    {only the laws matter};
+\end{tikzpicture}\par}
+\captionof{figure}{Modes of convergence of random variables. An arrow is
+an implication: almost sure convergence and convergence in $L^p$ each
+imply convergence in probability (\cref{convergence:thm:implications}, on
+a probability space, where $\|\cdot\|_1\le\|\cdot\|_p$), which implies convergence in distribution
+(\cref{limit-theorems:exr:modes}). No arrow can be reversed in general;
+the typewriter of \cref{convergence:ex:bumps} converges in probability
+and in $L^p$ but not almost surely, and the fair sign in the text below
+converges in distribution but not in probability.}
+\label{limit-theorems:fig:modes}
+\end{minipage}
+\medskip
+
+Convergence in distribution is
 implied by convergence in probability (proved in
 \cref{limit-theorems:exr:modes}; not used below), hence by the other
 modes. The converse fails: if $X$ is a fair sign, $\Prob(X=1)=
@@ -66,9 +107,10 @@ modes. The converse fails: if $X$ is a fair sign, $\Prob(X=1)=
 same law as $X$, so $X_n\Rightarrow X$; but $|X_n-X|=2|X|=2$, so
 $\Prob(|X_n-X|\ge1)=1$ for every $n$ and $X_n$ does not converge to $X$ in
 probability. Testing only with continuous $f$ is essential:
-$X_n=\frac1n$ converges to $0$ in every sense, but
-$\Prob(X_n\le0)=0\not\to1=\Prob(0\le0)$. The next proposition says that
-this is the only kind of exception for distribution functions.
+$X_n=\frac1n$ converges to $0$ in every sense, but for the discontinuous
+$f=\ind_{(-\infty,0]}$,
+$\E[f(X_n)]=\Prob(X_n\le0)=0\not\to1=\Prob(0\le0)$. The next proposition
+says that this is the only kind of exception for distribution functions.
 
 \begin{proposition}[Distribution functions]
 \label{limit-theorems:prop:cdf}
@@ -77,16 +119,62 @@ where $F_X$ is continuous.
 \end{proposition}
 
 \begin{proof}
-For $\delta>0$ let $g$ be the continuous function equal to $1$ on
+The indicator $\ind_{(-\infty,x]}$, whose expectation is the distribution
+function at $x$, is not continuous; we squeeze it between two continuous
+functions (\cref{limit-theorems:fig:ramps}). For $\delta>0$ let $g$ be the
+continuous function equal to $1$ on
 $(-\infty,x]$, to $0$ on $[x+\delta,\infty)$ and linear in between, and
 $h(y)=g(y+\delta)$, equal to $1$ on $(-\infty,x-\delta]$ and $0$ on
-$[x,\infty)$. Then $\ind_{(-\infty,x-\delta]}\le h\le
-\ind_{(-\infty,x]}\le g\le\ind_{(-\infty,x+\delta]}$, so
+$[x,\infty)$. Then
+\[
+  \ind_{(-\infty,x-\delta]}\le h\le\ind_{(-\infty,x]}\le g
+  \le\ind_{(-\infty,x+\delta]} .
+\]
+
+\medskip\noindent\begin{minipage}{\linewidth}
+{\centering
+\begin{tikzpicture}[x=1.5cm,y=1.6cm]
+  \draw[->] (-3.2,0) -- (3.4,0) node[right] {$y$};
+  \draw[->] (-3.2,0) -- (-3.2,1.35);
+  \draw (-3.15,1) -- (-3.25,1) node[left,font=\scriptsize] {$1$};
+  % indicator of (-inf, x], x at 0
+  \draw[black,thick] (-3.2,1) -- (0,1);
+  \draw[black,thick] (0,0) -- (3.2,0);
+  \draw[black,dotted] (0,0) -- (0,1);
+  \fill (0,1) circle (1.6pt);
+  \draw[fill=white] (0,0) circle (1.6pt);
+  % g: ramp on [x, x+delta]
+  \draw[bookpitfall,thick] (-3.2,1.05) -- (0,1.05) -- (1.2,0.05) -- (3.2,0.05);
+  % h: ramp on [x-delta, x]
+  \draw[bookaccent,thick] (-3.2,0.95) -- (-1.2,0.95) -- (0,-0.05) -- (3.2,-0.05);
+  \foreach \x/\l in {-1.2/{x-\delta},0/{x},1.2/{x+\delta}}
+    \draw (\x,0.04) -- (\x,-0.04) node[below,font=\scriptsize] {$\l$};
+  \node[bookpitfall,font=\small] at (0.95,0.62) {$g$};
+  \node[bookaccent,font=\small] at (-0.95,0.42) {$h$};
+  \node[font=\small] at (-2.2,1.22) {$\ind_{(-\infty,x]}$};
+\end{tikzpicture}\par}
+\captionof{figure}{The proof of \cref{limit-theorems:prop:cdf}. The
+indicator $\ind_{(-\infty,x]}$ (black; it jumps from $1$ to $0$ at $x$)
+lies between the continuous functions $h$ (blue), which goes down
+linearly from $1$ to $0$ on $[x-\delta,x]$, and $g$ (red), which goes down
+linearly on $[x,x+\delta]$. The two coloured graphs are drawn slightly
+above and below the black one where they coincide with it.}
+\label{limit-theorems:fig:ramps}
+\end{minipage}
+\medskip
+
+\noindent Taking expectations of these inequalities at $X_n$ gives
+$\E h(X_n)\le F_{X_n}(x)\le\E g(X_n)$, and at $X$ gives
+$F_X(x-\delta)\le\E h(X)$ and $\E g(X)\le F_X(x+\delta)$. Since $h$ and
+$g$ are bounded and continuous, $\E h(X_n)\to\E h(X)$ and
+$\E g(X_n)\to\E g(X)$. Hence
 \begin{align*}
   F_X(x-\delta)&\le\E h(X)=\lim_n\E h(X_n)\le\liminf_nF_{X_n}(x)\\
   &\le\limsup_nF_{X_n}(x)\le\lim_n\E g(X_n)=\E g(X)\le F_X(x+\delta).
 \end{align*}
-Let $\delta\to0$ and use the continuity of $F_X$ at $x$.
+This holds for every $\delta>0$. If $F_X$ is continuous at $x$, both
+$F_X(x-\delta)$ and $F_X(x+\delta)$ tend to $F_X(x)$ as $\delta\to0$;
+therefore $\liminf_nF_{X_n}(x)=\limsup_nF_{X_n}(x)=F_X(x)$.
 \end{proof}
 
 The converse also holds (proved in
@@ -114,17 +202,41 @@ probability; more precisely
 \end{theorem}
 
 \begin{proof}
-$\E[S_n/n]=\mu$, so the left side of the first bound is
-$\operatorname{Var}(S_n/n)=\operatorname{Var}(S_n)/n^2$. Expanding the
-square, $\operatorname{Var}(S_n)=\sum_k\operatorname{Var}(X_k)+
-2\sum_{j<k}\operatorname{Cov}(X_j,X_k)$, and since the covariances
-vanish, $\operatorname{Var}(S_n)\le nC$, so $\operatorname{Var}(S_n/n)\le
-C/n$. Chebyshev's inequality (\cref{expectation:prop:chebyshev}) applied
-to $S_n/n$ gives the second bound.
+By linearity $\E[S_n/n]=\frac1n\sum_{k\le n}\E X_k=\mu$, so the left side
+of the first bound is the variance of $S_n/n$, and
+$\operatorname{Var}(S_n/n)=\operatorname{Var}(S_n)/n^2$
+(\cref{expectation:sec:expectation}). Expanding the square of
+$S_n-n\mu=\sum_{k\le n}(X_k-\mu)$ and taking expectations,
+\[
+  \operatorname{Var}(S_n)
+  =\sum_{k\le n}\E[(X_k-\mu)^2]+2\sum_{j<k\le n}\E[(X_j-\mu)(X_k-\mu)]
+  =\sum_{k\le n}\operatorname{Var}(X_k)
+  +2\sum_{j<k\le n}\operatorname{Cov}(X_j,X_k).
+\]
+The covariances vanish and each variance is at most $C$, so
+$\operatorname{Var}(S_n)\le nC$ and
+\[
+  \E\Bigl[\Bigl(\frac{S_n}n-\mu\Bigr)^2\Bigr]
+  =\frac{\operatorname{Var}(S_n)}{n^2}\le\frac{nC}{n^2}=\frac Cn .
+\]
+Chebyshev's inequality (\cref{expectation:prop:chebyshev}) applied
+to $S_n/n$, of mean $\mu$ and variance at most $\frac Cn$, gives the second
+bound.
 \end{proof}
 
 The bound shows the scale of the error: the standard deviation of the
-average is at most $\sqrt{C/n}$. Independence is not needed, only
+average is at most $\sqrt{C/n}$. For example, for $n$ tosses of a fair
+coin, $X_k\in\{0,1\}$ with $\mu=\frac12$ and
+$\operatorname{Var}(X_k)=\frac12-\frac14=\frac14$, so $C=\frac14$. With
+$n=10\,000$ and $\eps=0.02$, the proportion of heads satisfies
+\[
+  \Prob\Bigl(\Bigl|\frac{S_n}n-\frac12\Bigr|\ge0.02\Bigr)
+  \le\frac{1/4}{10\,000\cdot0.02^2}=\frac{0.25}{4}=\frac1{16} .
+\]
+(The central limit theorem below gives a far smaller approximate value,
+about $6\cdot10^{-5}$: here $0.02$ is four standard deviations
+$\sqrt{C/n}=0.005$, and $2(1-\Phi(4))\approx6.3\cdot10^{-5}$.)
+Independence is not needed, only
 uncorrelatedness; but finite variances are. The strong law removes both
 the variance assumption and the restriction to convergence in probability,
 for i.i.d.\ variables.
@@ -161,6 +273,14 @@ $\frac{S_n}n\to\mu$ almost surely (and in $L^1$).
 \end{theorem}
 
 \begin{proof}
+The difficulty is that the $X_k$ may have no variance, so that the
+$L^2$ arguments of the weak law are not available. The plan: replace
+$X_k$ by a bounded variable $Y_k$ (truncation), show that this changes
+only finitely many terms and does not change the limit of the means, bound
+the variances of the $Y_k$ well enough to get a martingale bounded in
+$L^2$, and conclude with the martingale convergence theorem and
+Kronecker's lemma.
+
 \emph{Truncation.} Let $Y_k=X_k\ind_{\{|X_k|\le k\}}$. By the layer-cake
 formula (\cref{products:thm:area}),
 and since $\Prob(|X_1|>k)\le\Prob(|X_1|>t)$ for $t\in[k-1,k]$,
@@ -263,8 +383,10 @@ $\varphi_{X_n}(t)\to\varphi_X(t)$ for every $t\in\R$.
 \end{theorem}
 
 \begin{proof}
-($\Rightarrow$) $\cos(tx)$ and $\sin(tx)$ are bounded continuous
-functions of $x$.
+($\Rightarrow$) For fixed $t$, $x\mapsto\cos(tx)$ and
+$x\mapsto\sin(tx)$ are bounded continuous functions, so
+$\E[\cos(tX_n)]\to\E[\cos(tX)]$ and $\E[\sin(tX_n)]\to\E[\sin(tX)]$; hence
+$\varphi_{X_n}(t)=\E[\cos(tX_n)]+i\,\E[\sin(tX_n)]\to\varphi_X(t)$.
 
 ($\Leftarrow$) \emph{Step 1: continuous $f$ with bounded support.} As in
 the proof of \cref{expectation:thm:uniqueness}, let $Z$ be standard normal
@@ -276,8 +398,12 @@ the density
   p_{n,\sigma}(z)=\frac1{2\pi}\int e^{-itz}\varphi_{X_n}(t)
   e^{-\sigma^2t^2/2}\,dt ,
 \]
-which tends to the density $p_\sigma$ of $X+\sigma Z$ for every $z$, by
-dominated convergence ($|\varphi_{X_n}|\le1$). All these densities are
+which tends, for every $z$, to the density
+$p_\sigma(z)=\frac1{2\pi}\int e^{-itz}\varphi_X(t)e^{-\sigma^2t^2/2}\,dt$ of
+$X+\sigma Z$, by dominated convergence in $t$: the integrands converge
+pointwise because $\varphi_{X_n}(t)\to\varphi_X(t)$, and they are bounded
+in modulus by the integrable function $e^{-\sigma^2t^2/2}$, as
+$|\varphi_{X_n}|\le1$. All these densities are
 bounded by $c_\sigma=\frac1{2\pi}\int e^{-\sigma^2t^2/2}\,dt$. Since $f$ is
 bounded with bounded support, $|fp_{n,\sigma}|\le c_\sigma|f|$ is
 dominated by an integrable function, and
@@ -329,19 +455,41 @@ For real $x$, $\bigl|e^{ix}-1-ix+\frac{x^2}2\bigr|\le
 \end{lemma}
 
 \begin{proof}
-Integrating by parts, for $n\ge0$,
-$\int_0^x(x-s)^ne^{is}\,ds=\frac{x^{n+1}}{n+1}+\frac i{n+1}\int_0^x
-(x-s)^{n+1}e^{is}\,ds$; starting from $\int_0^xe^{is}\,ds=
-\frac{e^{ix}-1}i$, this gives by induction on $n$ (the remainder for
-$n$ equals $\frac{(ix)^{n+1}}{(n+1)!}$ plus the remainder for $n+1$)
+\emph{Step 1: an integration by parts.} For an integer $n\ge0$, integrate
+by parts with $u(s)=e^{is}$ and $v(s)=-\frac{(x-s)^{n+1}}{n+1}$, so that
+$u'(s)=ie^{is}$ and $v'(s)=(x-s)^n$ (real and imaginary parts
+separately):
+\begin{align*}
+  \int_0^x(x-s)^ne^{is}\,ds
+  &=\Bigl[-\frac{(x-s)^{n+1}}{n+1}e^{is}\Bigr]_0^x
+  +\frac i{n+1}\int_0^x(x-s)^{n+1}e^{is}\,ds\\
+  &=\frac{x^{n+1}}{n+1}+\frac i{n+1}\int_0^x(x-s)^{n+1}e^{is}\,ds .
+\end{align*}
+
+\emph{Step 2: two expansions.} Since $\frac d{ds}e^{is}=ie^{is}$,
+$e^{ix}=1+i\int_0^xe^{is}\,ds$. Using Step~1 with $n=0$, and then with
+$n=1$,
+\begin{align*}
+  e^{ix}&=1+i\Bigl(x+i\int_0^x(x-s)e^{is}\,ds\Bigr)
+  =1+ix-\int_0^x(x-s)e^{is}\,ds\\
+  &=1+ix-\Bigl(\frac{x^2}2+\frac i2\int_0^x(x-s)^2e^{is}\,ds\Bigr)
+  =1+ix-\frac{x^2}2-\frac i2\int_0^x(x-s)^2e^{is}\,ds .
+\end{align*}
+
+\emph{Step 3: the two bounds.} As $|e^{is}|=1$, the second line gives
 \[
-  e^{ix}=\sum_{k=0}^{n}\frac{(ix)^k}{k!}+\frac{i^{n+1}}{n!}\int_0^x
-  (x-s)^ne^{is}\,ds .
+  \Bigl|e^{ix}-1-ix+\frac{x^2}2\Bigr|
+  =\frac12\Bigl|\int_0^x(x-s)^2e^{is}\,ds\Bigr|
+  \le\frac12\Bigl|\int_0^x(x-s)^2\,ds\Bigr|=\frac{|x|^3}6 ,
 \]
-With $n=2$ the remainder is at most $\frac12\bigl|\int_0^x(x-s)^2\,ds\bigr|=
-\frac{|x|^3}6$. With $n=1$, $|e^{ix}-1-ix|\le\frac{x^2}2$, so
-$|e^{ix}-1-ix+\frac{x^2}2|\le\frac{x^2}2+\frac{x^2}2$.
+and the first line gives
+$|e^{ix}-1-ix|\le\bigl|\int_0^x|x-s|\,ds\bigr|=\frac{x^2}2$, so that
+$\bigl|e^{ix}-1-ix+\frac{x^2}2\bigr|\le\frac{x^2}2+\frac{x^2}2=x^2$.
 \end{proof}
+
+The cubic bound is the better one for small $|x|$, the quadratic one for
+large $|x|$; the proof of the central limit theorem needs both, because
+only $\E[X_1^2]$ is assumed finite, not $\E|X_1|^3$.
 
 \begin{theorem}[Central limit theorem]
 \label{limit-theorems:thm:clt}
@@ -365,8 +513,12 @@ $n-1$ times (with \cref{probability-spaces:prop:grouping}), and since the
 $X_k$ have the same law, $\varphi_{S_n}=\varphi^n$; so
 $\varphi_{T_n}(t)=\varphi(t/\sqrt n)^n$.
 
-\emph{Expansion of $\varphi$.} By \cref{limit-theorems:lem:taylor} with
-$x=uX_1$, and $\E X_1=0$, $\E X_1^2=1$,
+\emph{Expansion of $\varphi$.} Since $\E X_1=0$ and $\E X_1^2=1$,
+\[
+  \varphi(u)-1+\frac{u^2}2
+  =\E\Bigl[e^{iuX_1}-1-iuX_1+\frac{u^2X_1^2}2\Bigr].
+\]
+By \cref{limit-theorems:lem:taylor} with $x=uX_1$,
 \[
   \Bigl|\varphi(u)-1+\frac{u^2}2\Bigr|\le\E\Bigl[\min\Bigl(
   \frac{|u|^3|X_1|^3}6,u^2X_1^2\Bigr)\Bigr]=u^2\,\eps(u),
@@ -466,6 +618,24 @@ Durrett, \emph{Probability: Theory and Examples}, 5th ed.,
 Theorem~3.4.17).}
 \label{limit-theorems:fig:clt}
 \end{figure}
+
+\begin{pitfall}[What the central limit theorem does not say]
+\emph{It is a statement about laws.} The variables
+$T_n=(S_n-n\mu)/(\sigma\sqrt n)$ converge in distribution, not in
+probability or almost surely: no random variable is the limit of
+$T_n(\omega)$. Only probabilities such as $\Prob(a<T_n\le b)$ converge, to
+$\Phi(b)-\Phi(a)$.
+
+\emph{A finite variance is needed.} For i.i.d.\ Cauchy variables,
+$S_n/n$ has the same Cauchy law for every $n$
+(\cref{limit-theorems:exr:cauchy}): no normalization of the sums gives a
+normal limit.
+
+\emph{It gives no rate.} The theorem says nothing about how large $n$ must
+be for the normal approximation to be good; that depends on the law of
+$X_1$ (\cref{limit-theorems:fig:clt} and the Berry--Esseen theorem quoted
+in its caption).
+\end{pitfall}
 
 \begin{keyidea}[What the two theorems say together]
 For i.i.d.\ variables with mean $\mu$ and variance $\sigma^2$,
