@@ -417,11 +417,11 @@ at $6$ with probability $\frac4{10}$, and $\E[\tau]=24$
 
 \begin{pitfall}[Unbounded strategies]
 Letting $a\to\infty$ in the gambler's ruin, the walk reaches $b=1$ with
-probability $\lim_a\frac a{a+1}=1$: the stopping time
-$\sigma=\inf\{n:S_n=1\}$ is finite almost surely and $S_\sigma=1$, so
-$\E[S_\sigma]=1\ne0=\E[S_0]$. So $(S_{\sigma\wedge n})$ is not uniformly
+probability $\lim_a\frac a{a+1}=1$: the hitting time of $1$,
+$T_1=\inf\{n:S_n=1\}$, is a stopping time, finite almost surely and $S_{T_1}=1$, so
+$\E[S_{T_1}]=1\ne0=\E[S_0]$. So $(S_{T_1\wedge n})$ is not uniformly
 integrable: if it were, \cref{martingales:thm:optional}(iii) would give
-$\E[S_\sigma]=\E[S_0]=0$. Before reaching $1$, the walk can go arbitrarily
+$\E[S_{T_1}]=\E[S_0]=0$. Before reaching $1$, the walk can go arbitrarily
 far down. ``Wait until you are ahead'' wins
 only with unlimited credit and unlimited time, and the doubling strategy
 of \cref{martingales:exr:doubling} has the same flaw.
