@@ -4,15 +4,27 @@
 % ---------------------------------------------------------------------
 \solution{expectation:exr:normal-moments}
 All moments exist (Example~\ref*{book-expectation:ex:normal}). Integrate
-by parts on $[-R,R]$ with $z\gamma(z)\,dz=-d\gamma(z)$:
+by parts on $[-R,R]$ with $u(z)=z^n$ and $v(z)=-\gamma(z)$, so that
+$u'(z)=nz^{n-1}$ and $v'(z)=z\gamma(z)$ (because
+$\gamma'(z)=-z\gamma(z)$):
 \[
-  \int_{-R}^{R}z^{n+1}\gamma(z)\,dz=\bigl[-z^n\gamma(z)\bigr]_{-R}^{R}
+  \int_{-R}^{R}z^{n+1}\gamma(z)\,dz=\int_{-R}^Ru\,v'
+  =\bigl[-z^n\gamma(z)\bigr]_{-R}^{R}
   +n\int_{-R}^{R}z^{n-1}\gamma(z)\,dz .
 \]
-The bracket tends to $0$, and dominated convergence gives
-$\E[Z^{n+1}]=n\E[Z^{n-1}]$. Starting from $\E[Z^0]=1$ and $\E[Z]=0$,
-$\E[Z^{2k}]=(2k-1)\E[Z^{2k-2}]=\dots=(2k-1)(2k-3)\cdots1$ and
-$\E[Z^{2k+1}]=0$.
+The bracket is $-R^n\gamma(R)+(-R)^n\gamma(-R)$, of absolute value at most
+$2R^n\gamma(R)=\frac2{\sqrt{2\pi}}R^ne^{-R^2/2}$, which tends to $0$ as
+$R\to\infty$. The two integrals converge to the integrals over $\R$ by
+dominated convergence (the integrands $z^{n+1}\gamma(z)$ and
+$z^{n-1}\gamma(z)$ are integrable on $\R$). Hence
+$\E[Z^{n+1}]=n\E[Z^{n-1}]$. Starting from $\E[Z^0]=1$ and taking
+$n=2k-1$, then $n=2k-3$, and so on down to $n=1$,
+\[
+  \E[Z^{2k}]=(2k-1)\E[Z^{2k-2}]=(2k-1)(2k-3)\E[Z^{2k-4}]=\dots
+  =(2k-1)(2k-3)\cdots3\cdot1 .
+\]
+For instance $\E[Z^2]=1$, $\E[Z^4]=3$, $\E[Z^6]=15$. Starting from
+$\E[Z]=0$ and taking $n=2k$, $\E[Z^{2k+1}]=2k\,\E[Z^{2k-1}]=\dots=0$.
 
 \emph{Check.} $e^{-t^2/2}=\sum_k\frac{(-1)^kt^{2k}}{2^kk!}$, so
 $\varphi_Z^{(2k)}(0)=(-1)^k\frac{(2k)!}{2^kk!}$. By
@@ -49,12 +61,19 @@ $\lambda+\mu$; the distribution function determines the law.
 
 \emph{Which comes first.} By Proposition~\ref*{book-expectation:prop:joint}
 the pair has the joint density $\lambda e^{-\lambda x}\mu e^{-\mu y}$ on
-$(0,\infty)^2$. By Tonelli,
+$(0,\infty)^2$. The event $\{X<Y\}$ is $\{(X,Y)\in B\}$ with
+$B=\{(x,y):x<y\}$; by Tonelli, integrating first in $y$ over $(x,\infty)$
+and using $\int_x^\infty\mu e^{-\mu y}\,dy=\bigl[-e^{-\mu y}\bigr]_x^\infty
+=e^{-\mu x}$,
 \[
   \Prob(X<Y)=\int_0^\infty\lambda e^{-\lambda x}
   \Bigl(\int_x^\infty\mu e^{-\mu y}\,dy\Bigr)dx
-  =\int_0^\infty\lambda e^{-(\lambda+\mu)x}\,dx=\frac\lambda{\lambda+\mu}.
+  =\int_0^\infty\lambda e^{-(\lambda+\mu)x}\,dx
+  =\Bigl[-\frac{\lambda}{\lambda+\mu}e^{-(\lambda+\mu)x}\Bigr]_0^\infty
+  =\frac\lambda{\lambda+\mu}.
 \]
+For example, with rates $\lambda=2$ and $\mu=1$, the variable with the
+larger rate comes first with probability $\frac23$.
 
 % ---------------------------------------------------------------------
 \solution{expectation:exr:chi-square}

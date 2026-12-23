@@ -87,6 +87,31 @@ dominated convergence, Fatou's lemma. On a probability space, $L^p\subset
 L^q$ for $q\le p$, with $\|X\|_q\le\|X\|_p$ (\cref{lp:cor:inclusions}), so
 a variable with a finite $p$-th moment has all lower moments.
 
+The variance measures the spread of $X$ around its mean, in squared units.
+Three facts about it are used constantly. Let $X\in L^2$ and $a,b\in\R$.
+\begin{itemize}
+  \item \emph{Scaling and shifting.} By linearity $\E[aX+b]=a\E X+b$, so
+        $(aX+b)-\E[aX+b]=a(X-\E X)$ and
+        \[
+          \operatorname{Var}(aX+b)=\E\bigl[a^2(X-\E X)^2\bigr]
+          =a^2\operatorname{Var}(X):
+        \]
+        a shift does not change the variance, and a factor $a$ multiplies it
+        by $a^2$.
+  \item \emph{Zero variance.} $\operatorname{Var}(X)=0$ means
+        $\E[(X-\E X)^2]=0$ with $(X-\E X)^2\ge0$; by
+        \cref{integral:prop:first}(iv) this holds if and only if
+        $X=\E X$ almost surely. Only constants have variance $0$.
+  \item \emph{Variance of a sum.} For $X,Y\in L^2$, expanding
+        $\bigl((X-\E X)+(Y-\E Y)\bigr)^2$ and using linearity,
+        \[
+          \operatorname{Var}(X+Y)=\operatorname{Var}(X)
+          +2\operatorname{Cov}(X,Y)+\operatorname{Var}(Y).
+        \]
+\end{itemize}
+The \emph{standard deviation} $\sqrt{\operatorname{Var}(X)}=\|X-\E X\|_2$
+has the units of $X$.
+
 \begin{proposition}[Transfer formula]
 \label{expectation:prop:transfer}
 Let $X$ be a random variable with law $\Prob_X$ and $g\colon\R\to\R$ Borel.
@@ -118,6 +143,36 @@ So expectations depend only on the law: two random variables with the same
 law, even on different probability spaces, have the same expectations of
 all functions. This is why the probability space is often left
 unspecified.
+
+For example, let $X$ be the result of a fair die:
+$\Prob(X=s)=\frac16$ for $s\in\{1,\dots,6\}$. The discrete formula, with
+$g(s)=s$ and then $g(s)=s^2$, gives
+\[
+  \E[X]=\frac{1+2+3+4+5+6}6=\frac{21}6=\frac72,\qquad
+  \E[X^2]=\frac{1+4+9+16+25+36}6=\frac{91}6,
+\]
+so $\operatorname{Var}(X)=\E[X^2]-(\E X)^2=\frac{91}6-\frac{49}4=
+\frac{182-147}{12}=\frac{35}{12}$, whatever the probability space on which
+the die is modelled.
+
+\begin{pitfall}[An expectation need not exist]
+\cref{expectation:def:expectation} defines $\E[X]$ only for $X\ge0$
+(possibly $\infty$) or $X$ integrable. The \emph{Cauchy law}, with density
+$p(x)=\frac1{\pi(1+x^2)}$, shows that the restriction matters. It is a
+probability density: by monotone convergence and the fundamental theorem
+of calculus,
+$\int_\R p=\lim_R\frac1\pi\bigl[\arctan x\bigr]_{-R}^R=\frac1\pi\cdot\pi=1$.
+But if $X$ has this density,
+\[
+  \E|X|=\int_\R\frac{|x|}{\pi(1+x^2)}\,dx
+  =\lim_{R\to\infty}\frac2\pi\int_0^R\frac{x}{1+x^2}\,dx
+  =\lim_{R\to\infty}\frac1\pi\log(1+R^2)=\infty ,
+\]
+and both $\E[X^+]$ and $\E[X^-]$ equal $\frac12\E|X|=\infty$ by symmetry:
+$\E[X]$ is not defined. The density is symmetric about $0$, but $0$ is not
+``the mean'', and the law of large numbers of \cref{ch:limit-theorems},
+which assumes integrability, does not apply to this law.
+\end{pitfall}
 
 \begin{example}[Normal moments]
 \label{expectation:ex:normal}
@@ -161,10 +216,31 @@ $\Prob(|X-\E X|\ge t)\le\operatorname{Var}(X)/t^2$.
 \end{proposition}
 
 \begin{proof}
-The first is \cref{integral:prop:first}(iii) applied to $|X|$. For the
-second, $\{|X-\E X|\ge t\}=\{(X-\E X)^2\ge t^2\}$; apply the first to
-$(X-\E X)^2$ and $t^2$, and use $\E[(X-\E X)^2]=\operatorname{Var}(X)$.
+The first inequality is Markov's inequality
+(\cref{integral:prop:first}(iii)) for the function $|X|\ge0$ and the
+measure $\Prob$. For the second, the events $\{|X-\E X|\ge t\}$ and
+$\{(X-\E X)^2\ge t^2\}$ are equal, since $s\mapsto s^2$ is increasing on
+$[0,\infty)$. The first inequality, applied to the random variable
+$(X-\E X)^2$ and the level $t^2$, gives
+\[
+  \Prob(|X-\E X|\ge t)=\Prob\bigl((X-\E X)^2\ge t^2\bigr)
+  \le\frac{\E[(X-\E X)^2]}{t^2}=\frac{\operatorname{Var}(X)}{t^2}.
+\]
 \end{proof}
+
+\begin{intuition}[How to read Chebyshev's inequality]
+Write $\sigma=\sqrt{\operatorname{Var}(X)}$ and take $t=k\sigma$: the
+probability that $X$ is at least $k$ standard deviations away from its mean
+is at most $\frac{\sigma^2}{k^2\sigma^2}=\frac1{k^2}$, for \emph{every} law
+with a finite variance: at most $\frac14$ for $k=2$, at most $\frac19$ for
+$k=3$. For a particular law the truth can be much smaller: for a normal
+variable, $\Prob(|X-\E X|\ge2\sigma)\approx0.046$. But the inequality
+cannot be improved in general. Fix $k\ge1$ and let $X$ take the values
+$-k$, $0$, $k$ with probabilities $\frac1{2k^2}$, $1-\frac1{k^2}$,
+$\frac1{2k^2}$. Then $\E X=0$ and
+$\operatorname{Var}(X)=\E[X^2]=k^2\cdot\frac1{2k^2}+k^2\cdot\frac1{2k^2}=1$,
+so $\sigma=1$, and $\Prob(|X|\ge k\sigma)=\frac1{k^2}$: equality.
+\end{intuition}
 
 A function $\varphi\colon I\to\R$ on an interval is \emph{convex} if
 $\varphi((1-\lambda)x+\lambda y)\le(1-\lambda)\varphi(x)+\lambda\varphi(y)$
@@ -215,14 +291,34 @@ $x_0-x>0$ gives $\varphi(x_0)-\varphi(x)\le c(x_0-x)$, that is
 $\varphi(x)\ge\varphi(x_0)+c(x-x_0)$ for $x<x_0$; multiplying the second
 by $y-x_0>0$ gives $\varphi(y)\ge\varphi(x_0)+c(y-x_0)$ for $y>x_0$.
 
-\emph{Step 3: continuity.} Let $[a,b]\subset I$ and choose $a'<a$ and $b'>b$
-in $I$.
-For $a\le x<y\le b$, the monotonicity of slopes gives
-$s(a',a)\le s(a',y)\le s(x,y)\le s(x,b')\le s(b,b')$, so
-$|\varphi(y)-\varphi(x)|\le L|y-x|$ with
-$L=\max(|s(a',a)|,|s(b,b')|)$: $\varphi$ is Lipschitz on $[a,b]$, hence
-continuous on $I$.
+\emph{Step 3: continuity.} Let $[a,b]\subset I$ and choose $a_0<a$ and
+$b_0>b$ in $I$ (possible because $I$ is open). Let $a\le x<y\le b$. By
+Step~1, a slope increases when either end point of the chord moves to the
+right; moving one end point at a time,
+\[
+  s(a_0,a)\le s(a_0,y)\le s(x,y)\le s(x,b_0)\le s(b,b_0)
+\]
+(first $a\to y$ on the right end, then $a_0\to x$ on the left end; then
+$y\to b_0$ on the right end, then $x\to b$ on the left end). So
+$|s(x,y)|\le L$ with $L=\max(|s(a_0,a)|,|s(b,b_0)|)$, that is,
+\[
+  |\varphi(y)-\varphi(x)|\le L\,|y-x|\qquad\text{for all }x,y\in[a,b].
+\]
+Thus $\varphi$ is Lipschitz on $[a,b]$, hence continuous on $[a,b]$. Every
+point of the open interval $I$ is interior to such an interval $[a,b]$;
+therefore $\varphi$ is continuous on $I$.
 \end{proof}
+
+The line $x\mapsto\varphi(x_0)+c(x-x_0)$ is a \emph{supporting line} of
+$\varphi$ at $x_0$: it touches the graph at $x_0$ and stays below it. If
+$\varphi$ is differentiable at $x_0$, then $s(x,x_0)\to\varphi'(x_0)$ as
+$x\to x_0^-$ and $s(x_0,y)\to\varphi'(x_0)$ as $y\to x_0^+$, so the
+inequalities $s(x,x_0)\le c\le s(x_0,y)$ of Step~2 force
+$c=\varphi'(x_0)$: the supporting line is the tangent. At a corner there
+are several: for $\varphi(x)=|x|$ and $x_0=0$, every $c\in[-1,1]$ works,
+since $|x|\ge cx$. Openness of $I$ matters for continuity: on $[0,1]$, the
+function equal to $0$ on $[0,1)$ and to $1$ at $1$ is convex and
+discontinuous at the end point $1$.
 
 \begin{theorem}[Jensen's inequality]
 \label{expectation:thm:jensen}
@@ -235,16 +331,34 @@ $\E[\varphi(X)]$ is defined in $(-\infty,\infty]$, and
 \end{theorem}
 
 \begin{proof}
-If $I=(a,b)$ with $a$ finite, then $X-a>0$ a.s., so $\E[X]-a=\E[X-a]
-\ge0$, and $\E[X-a]=0$ would force $X-a=0$ a.s.\
-(\cref{integral:prop:first}(iv)), which is excluded; so $\E[X]>a$.
-Likewise $\E[X]<b$ if $b$ is finite. So $x_0=\E[X]\in I$. As $\varphi$ is
+\emph{Step 1: $\E[X]\in I$.} Write $I=(a,b)$ with $-\infty\le a<b\le
+\infty$. If $a$ is finite, then $X-a>0$ a.s., so
+$\E[X]-a=\E[X-a]\ge0$; and $\E[X-a]=0$ would force $X-a=0$ a.s.\
+(\cref{integral:prop:first}(iv)), which is excluded. So $\E[X]>a$.
+In the same way, if $b$ is finite, $\E[b-X]>0$, that is $\E[X]<b$. Hence
+$x_0=\E[X]$ is in $I$.
+
+\emph{Step 2: $\E[\varphi(X)]$ is defined.} As $\varphi$ is
 continuous (\cref{expectation:lem:support}), $\varphi(X)$, defined
-outside the null set $\{X\notin I\}$, is a random variable. With $c$ from
-\cref{expectation:lem:support},
-$\varphi(X)\ge\varphi(x_0)+c(X-x_0)$, an integrable lower bound; so
-$\varphi(X)^-$ is integrable, $\E[\varphi(X)]$ is defined, and taking
-expectations gives $\E[\varphi(X)]\ge\varphi(x_0)+c\cdot0$.
+outside the null set $\{X\notin I\}$, is a random variable. Let $c$ be the
+slope of a supporting line at $x_0$ (\cref{expectation:lem:support}), and
+$\ell(x)=\varphi(x_0)+c(x-x_0)$. Then
+\[
+  \varphi(X)\ge\ell(X)=\varphi(x_0)+c(X-x_0)\qquad\text{almost surely},
+\]
+and $\ell(X)$ is integrable because $X$ is. The negative part satisfies
+$\varphi(X)^-\le\ell(X)^-\le|\ell(X)|$, so $\E[\varphi(X)^-]<\infty$, and
+$\E[\varphi(X)]=\E[\varphi(X)^+]-\E[\varphi(X)^-]$ is defined in
+$(-\infty,\infty]$.
+
+\emph{Step 3: the inequality.} If $\E[\varphi(X)]=\infty$ there is nothing
+to prove. Otherwise $\varphi(X)$ is integrable, and monotonicity and
+linearity of the expectation give
+\[
+  \E[\varphi(X)]\ge\E[\ell(X)]=\varphi(x_0)+c\,(\E[X]-x_0)
+  =\varphi(x_0)=\varphi(\E[X]),
+\]
+because $x_0=\E[X]$.
 \end{proof}
 
 \begin{intuition}
@@ -253,7 +367,15 @@ than applying $\varphi$ and then averaging: the chord lies above the
 graph. With $\varphi(x)=x^2$ it is $(\E X)^2\le\E[X^2]$, that is
 $\operatorname{Var}(X)\ge0$; with $\varphi=-\log$ on $(0,\infty)$ it is
 $\E[\log X]\le\log\E[X]$, the inequality behind the evidence lower bound
-in variational inference (see the ML box below).
+in variational inference (see the ML box below). For a \emph{concave}
+function $\psi$ (one for which $-\psi$ is convex) the inequality is
+reversed, $\E[\psi(X)]\le\psi(\E[X])$: apply the theorem to $-\psi$. A
+way to remember the direction is the case $\varphi(x)=x^2$, where the
+inequality says that a variance is non-negative. Without convexity there
+is no inequality in either direction: for $X=\pm1$ with probability
+$\frac12$ each, $\E X=0$, and $\varphi(x)=x^2$ gives
+$\varphi(\E X)=0<1=\E\varphi(X)$, while the concave $\psi(x)=-x^2$ gives
+$\psi(\E X)=0>-1=\E\psi(X)$.
 \end{intuition}
 
 \begin{figure}[ht]
@@ -307,28 +429,55 @@ continuously differentiable with $h'>0$. For Borel $f\colon I\to[0,\infty]$,
 \end{lemma}
 
 \begin{proof}
-For Borel $A\subset I$, let $\nu_1(A)=m(A)$ and
-$\nu_2(A)=\int_J\ind_A(h(s))h'(s)\,ds$; the integrand is measurable, as
-$\ind_A\circ h=\ind_{h^{-1}(A)}$ with $h$ continuous. Both are measures:
-for $\nu_2$, if the $A_k$ are disjoint, $\ind_{\bigcup_kA_k}\circ h=
-\sum_k\ind_{A_k}\circ h$, and the series form of monotone convergence
-(\cref{integral:cor:mct}(iii)) gives countable additivity. As $h'>0$, $h$ is
-strictly increasing (mean value theorem). For a compact interval
-$A=[\alpha,\beta]\subset I$, the set $\{s:h(s)\in A\}$ is therefore
-$[a',b']$ with $a'=h^{-1}(\alpha)$, $b'=h^{-1}(\beta)$, and since $h'$ is
-continuous, its Lebesgue and Riemann integrals on $[a',b']$ agree
-(\cref{integral:prop:riemann}), and the fundamental theorem of calculus
-(\cref{why-measure:rem:calculus}(i)) gives
-$\nu_2(A)=h(b')-h(a')=\beta-\alpha=\nu_1(A)$.
-These intervals, with $\varnothing$, form a $\pi$-system generating the
-Borel sets of $I$ (an open interval $(a,b)\subset I$ is the countable
-union of the $[a+\frac1k,b-\frac1k]$, and open subsets of $I$ are
-countable unions of open intervals), and $I$ is an increasing union of such
-intervals, of
-finite measure for both. By \cref{measure-spaces:thm:uniqueness},
-$\nu_1=\nu_2$. The formula then holds for simple $f$ by linearity, and
-for all $f\ge0$ by monotone convergence.
+\emph{Step 1: two measures on $I$.} For Borel $A\subset I$, let
+\[
+  \nu_1(A)=m(A)=\int_I\ind_A(u)\,du,\qquad
+  \nu_2(A)=\int_J\ind_A(h(s))\,h'(s)\,ds :
+\]
+the two sides of the formula for $f=\ind_A$. The integrand of $\nu_2$ is
+measurable, as $\ind_A\circ h=\ind_{h^{-1}(A)}$ with $h$ continuous. Both
+are measures: for $\nu_2$, if the $A_k$ are disjoint, $\ind_{\bigcup_kA_k}
+\circ h=\sum_k\ind_{A_k}\circ h$, and the series form of monotone
+convergence (\cref{integral:cor:mct}(iii)) gives
+$\nu_2\bigl(\bigcup_kA_k\bigr)=\sum_k\nu_2(A_k)$.
+
+\emph{Step 2: they agree on compact intervals.} As $h'>0$, $h$ is
+strictly increasing (mean value theorem). Let
+$A=[\alpha,\beta]\subset I$, and let $s_\alpha=h^{-1}(\alpha)$ and
+$s_\beta=h^{-1}(\beta)$ be the points of $J$ that $h$ sends to the end
+points. Because $h$ is an increasing bijection, $h(s)\in[\alpha,\beta]$
+if and only if $s\in[s_\alpha,s_\beta]$. Since $h'$ is
+continuous, its Lebesgue and Riemann integrals on $[s_\alpha,s_\beta]$
+agree (\cref{integral:prop:riemann}), and the fundamental theorem of
+calculus (\cref{why-measure:rem:calculus}(i)) gives
+\[
+  \nu_2(A)=\int_{s_\alpha}^{s_\beta}h'(s)\,ds=h(s_\beta)-h(s_\alpha)
+  =\beta-\alpha=\nu_1(A).
+\]
+
+\emph{Step 3: they are equal.} The compact intervals contained in $I$,
+together with $\varnothing$, form a $\pi$-system (the intersection of two
+of them is one of them or empty). It generates the Borel sets of $I$: an
+open interval $(a,b)\subset I$ is the countable union of the intervals
+$[a+\frac1k,b-\frac1k]$, and every open subset of $I$ is a countable union
+of open intervals. Moreover $I$ is an increasing union of compact
+intervals, on which $\nu_1$ and $\nu_2$ are finite by Step~2. Therefore, by
+\cref{measure-spaces:thm:uniqueness}, $\nu_1=\nu_2$ on the Borel sets of
+$I$: the formula holds for indicators.
+
+\emph{Step 4: all $f\ge0$.} Both sides of the formula are linear in $f$, so
+the formula holds for non-negative simple functions. A Borel
+$f\colon I\to[0,\infty]$ is the increasing limit of non-negative simple
+functions $f_k$; then $f_k(h(s))h'(s)\uparrow f(h(s))h'(s)$, and monotone
+convergence on both sides gives the formula for $f$.
 \end{proof}
+
+\begin{intuition}
+This is the substitution $u=h(s)$, $du=h'(s)\,ds$ of calculus, now for all
+non-negative Borel functions. The factor $h'(s)$ is the local stretching:
+$h$ maps a short interval of length $ds$ around $s$ onto an interval of
+length about $h'(s)\,ds$.
+\end{intuition}
 
 \begin{theorem}[Densities under monotone maps]
 \label{expectation:thm:transformation}
@@ -347,16 +496,25 @@ sign (intermediate value theorem).
 
 \emph{Step 1: increasing $g$.} Suppose first $g'>0$. By the inverse
 function theorem of one-variable calculus, $h=g^{-1}\colon J\to I$ is
-differentiable with $h'=1/(g'\circ h)>0$, which is continuous. For Borel
-$B\subset\R$, the set
-$h(B\cap J)=g^{-1}(B\cap J)$ is Borel ($g$ is continuous), and, as
-$X\in I$ a.s.,
+differentiable with $h'=1/(g'\circ h)>0$, which is continuous. Let
+$B\subset\R$ be Borel. For $x\in I$, $g(x)\in B$ if and only if
+$g(x)\in B\cap J$, if and only if $x\in h(B\cap J)$; and the set
+$h(B\cap J)=g^{-1}(B\cap J)$ is Borel, because $g$ is continuous. As
+$X\in I$ almost surely and $X$ has density $p$,
 \[
-  \Prob(Y\in B)=\Prob(X\in h(B\cap J))=\int_I\ind_{h(B\cap J)}(u)p(u)\,du
-  =\int_J\ind_{B}(s)\,p(h(s))\,h'(s)\,ds
+  \Prob(Y\in B)=\Prob\bigl(X\in h(B\cap J)\bigr)
+  =\int_I\ind_{h(B\cap J)}(u)\,p(u)\,du .
 \]
-by \cref{expectation:lem:substitution}, since
-$\ind_{h(B\cap J)}(h(s))=\ind_B(s)$ for $s\in J$ ($h$ is injective).
+Apply \cref{expectation:lem:substitution} to
+$f=\ind_{h(B\cap J)}\,p$. Since $h$ is injective,
+$h(s)\in h(B\cap J)$ if and only if $s\in B$, for $s\in J$; so
+$f(h(s))=\ind_B(s)\,p(h(s))$, and
+\[
+  \Prob(Y\in B)=\int_J\ind_{B}(s)\,p(h(s))\,h'(s)\,ds
+  =\int_B q(s)\,ds ,
+\]
+with $q(s)=p(h(s))\,h'(s)$ on $J$ and $q=0$ outside $J$. This is the
+statement, as $h'=|(g^{-1})'|$ here.
 
 \emph{Step 2: decreasing $g$.} If $g'<0$, then $\tilde g=-g$ is a bijection of
 $I$ onto $-J$ with
@@ -370,11 +528,84 @@ $g^{-1}(y)=\tilde g^{-1}(-y)$, we have $(g^{-1})'(y)=
 |(g^{-1})'(y)|$.
 \end{proof}
 
-\begin{example}[Log-normal and exponential]
+Since $(g^{-1})'(y)=1/g'(g^{-1}(y))$, the formula is often used in the
+form
+\[
+  q(y)=\frac{p(x)}{|g'(x)|}\qquad\text{at the point }x=g^{-1}(y):
+\]
+where $g$ is steep, the probability carried by a short interval around $x$
+is spread over a longer interval around $y$, and the density is divided by
+the stretching factor $|g'(x)|$ (\cref{expectation:fig:transformation}).
+
+\medskip\noindent\begin{minipage}{\linewidth}
+{\centering
+\begin{tikzpicture}[x=5.2cm,y=5.2cm]
+  % strips for [0.2,0.3] -> [0.04,0.09] and [0.8,0.9] -> [0.64,0.81]
+  \fill[bookaccent!30] (0.2,0) -- (0.2,0.04) -- (0,0.04) -- (0,0.09)
+    -- (0.3,0.09) -- (0.3,0) -- cycle;
+  \fill[bookpitfall!25] (0.8,0) -- (0.8,0.64) -- (0,0.64) -- (0,0.81)
+    -- (0.9,0.81) -- (0.9,0) -- cycle;
+  \draw[->] (0,0) -- (1.12,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.1) node[above] {$y$};
+  \draw[thick] plot[domain=0:1,samples=60] (\x,{\x*\x});
+  \node[font=\small,anchor=west] at (1.0,1.0) {$y=g(x)=x^2$};
+  \foreach \x in {0.2,0.3,0.8,0.9}
+    \node[below,font=\scriptsize] at (\x,0) {$\x$};
+  \node[below,font=\scriptsize] at (1,0) {$1$};
+  \draw (1,0.012) -- (1,-0.012);
+  \draw (0.012,1) -- (-0.012,1) node[left,font=\scriptsize] {$1$};
+  \node[left,font=\scriptsize] at (0,0.02) {$0.04$};
+  \node[left,font=\scriptsize] at (0,0.105) {$0.09$};
+  \node[left,font=\scriptsize] at (0,0.64) {$0.64$};
+  \node[left,font=\scriptsize] at (0,0.81) {$0.81$};
+  \draw[decorate,decoration={brace,amplitude=3pt}] (-0.14,0.64) --
+    (-0.14,0.81) node[midway,left=4pt,font=\scriptsize,align=right]
+    {length $0.17$\\probability $0.1$};
+  \draw[decorate,decoration={brace,amplitude=2pt}] (-0.14,0.04) --
+    (-0.14,0.09) node[midway,left=4pt,font=\scriptsize,align=right]
+    {length $0.05$\\probability $0.1$};
+\end{tikzpicture}\par}
+\captionof{figure}{How a density transforms, for $U$ uniform on $(0,1)$
+(density $p=1$) and $Y=g(U)=U^2$. The two intervals $[0.2,0.3]$ and
+$[0.8,0.9]$ of the $x$-axis have the same length $0.1$, hence the same
+probability $0.1$ for $U$. The map $g$ sends the first (blue) onto
+$[0.04,0.09]$, of length $0.05$, and the second (red) onto $[0.64,0.81]$,
+of length $0.17$. The same probability $0.1$ sits on a short interval near
+$0$ and on a long one near $1$: the density of $Y$ is about
+$\frac{0.1}{0.05}=2$ on the first and about $\frac{0.1}{0.17}\approx0.59$
+on the second, in agreement with $q(y)=\frac1{2\sqrt y}$
+(\cref{expectation:ex:lognormal}).}
+\label{expectation:fig:transformation}
+\end{minipage}
+\medskip
+
+\begin{pitfall}[The map must be one-to-one]
+The formula is for a bijection $g$. If $g$ is not injective, several
+points $x$ are sent to the same $y$ and their contributions add up. For
+$Z$ standard normal and $Y=Z^2$, the two points $\pm\sqrt y$ both
+contribute: for $y>0$,
+$\Prob(Y\le y)=\Prob(-\sqrt y\le Z\le\sqrt y)=2\int_0^{\sqrt y}\gamma$,
+and the density of $Y$ is
+$2\gamma(\sqrt y)\cdot\frac1{2\sqrt y}=\frac1{\sqrt{2\pi y}}e^{-y/2}$,
+twice what the formula would give for one branch
+(\cref{expectation:exr:chi-square}).
+\end{pitfall}
+
+\begin{example}[Square of a uniform, log-normal and exponential]
 \label{expectation:ex:lognormal}
-If $Z$ is standard normal, $Y=e^Z$ has density
+If $U$ is uniform on $(0,1)$, with density $p=1$ on $I=(0,1)$, the map
+$g(u)=u^2$ is an increasing bijection of $(0,1)$ onto $J=(0,1)$ with
+$g'(u)=2u\ne0$, $g^{-1}(y)=\sqrt y$ and $(g^{-1})'(y)=\frac1{2\sqrt y}$. So
+$Y=U^2$ has the density $q(y)=1\cdot\frac1{2\sqrt y}$ on $(0,1)$. Check:
+$\Prob(Y\le\frac14)=\Prob(U\le\frac12)=\frac12$, and indeed
+$\int_0^{1/4}\frac{dy}{2\sqrt y}=\bigl[\sqrt y\bigr]_0^{1/4}=\frac12$.
+
+If $Z$ is standard normal, with density $\gamma$ on $I=\R$, the map
+$g(z)=e^z$ is an increasing bijection of $\R$ onto $J=(0,\infty)$ with
+$g^{-1}(y)=\log y$ and $(g^{-1})'(y)=\frac1y$. So $Y=e^Z$ has density
 $q(y)=\gamma(\log y)\cdot\frac1y$ on $(0,\infty)$: the \emph{log-normal}
-law. If $U$ is uniform on $(0,1)$ and $\lambda>0$, the map
+law (\cref{expectation:fig:lognormal}). If $U$ is uniform on $(0,1)$ and
+$\lambda>0$, the map
 $g(u)=-\frac1\lambda\log u$ is a decreasing bijection from $(0,1)$ onto
 $(0,\infty)$, with $g^{-1}(y)=e^{-\lambda y}$ and
 $|(g^{-1})'(y)|=\lambda e^{-\lambda y}$; so $Y=g(U)$ has density
@@ -430,8 +661,18 @@ p(g^{-1}(y))$, gives
 
 A random vector $(X,Y)$ has a \emph{joint density} $r\ge0$ on $\R^2$ if
 $\Prob((X,Y)\in B)=\int_Br\,dm^2$ for Borel $B\subset\R^2$. Then $X$ has
-the \emph{marginal} density $p(x)=\int r(x,y)\,dy$: by Tonelli,
-$\Prob(X\in A)=\int_{A\times\R}r=\int_A\bigl(\int r(x,y)\,dy\bigr)dx$.
+the \emph{marginal} density $p(x)=\int r(x,y)\,dy$: for Borel
+$A\subset\R$, $\{X\in A\}=\{(X,Y)\in A\times\R\}$, and by Tonelli's theorem
+(\cref{products:thm:tonelli})
+\[
+  \Prob(X\in A)=\int_{A\times\R}r\,dm^2
+  =\int_A\Bigl(\int_\R r(x,y)\,dy\Bigr)dx=\int_Ap(x)\,dx .
+\]
+Likewise $Y$ has the marginal density $q(y)=\int r(x,y)\,dx$. The joint
+density determines the marginals, but not conversely: the two laws of
+\cref{probability-spaces:fig:product-law} have the same $\mathcal N(0,1)$
+marginals and are different. The marginals determine the joint law when
+$X$ and $Y$ are independent, and then the joint density is the product:
 
 \begin{proposition}[Independence and densities]
 \label{expectation:prop:joint}
@@ -440,11 +681,18 @@ only if $(X,Y)$ has the joint density $p(x)q(y)$.
 \end{proposition}
 
 \begin{proof}
-The measure with density $p(x)q(y)$ gives the rectangle $A\times B$ the
-value $\int_Ap\int_Bq=\Prob_X(A)\Prob_Y(B)$ (Tonelli), so it is
-$\Prob_X\otimes\Prob_Y$ (uniqueness of product measures). By
-\cref{probability-spaces:cor:rv}, independence means
-$\Prob_{(X,Y)}=\Prob_X\otimes\Prob_Y$.
+Let $\rho$ be the measure on $\mathcal B(\R^2)$ with density $p(x)q(y)$
+with respect to $m^2$. For Borel $A,B\subset\R$, Tonelli's theorem gives
+\[
+  \rho(A\times B)=\int_A\Bigl(\int_Bp(x)q(y)\,dy\Bigr)dx
+  =\int_Ap(x)\,dx\int_Bq(y)\,dy=\Prob_X(A)\,\Prob_Y(B).
+\]
+The product measure $\Prob_X\otimes\Prob_Y$ is the only measure with these
+values on rectangles (\cref{products:thm:product}); hence
+$\rho=\Prob_X\otimes\Prob_Y$. By \cref{probability-spaces:cor:rv}, $X$ and
+$Y$ are independent if and only if
+$\Prob_{(X,Y)}=\Prob_X\otimes\Prob_Y=\rho$, that is, if and only if
+$(X,Y)$ has the joint density $p(x)q(y)$.
 \end{proof}
 
 \begin{theorem}[Products and sums of independent variables]
@@ -466,27 +714,76 @@ Let $X$ and $Y$ be independent.
 \begin{proof}
 By \cref{probability-spaces:cor:rv}, $\Prob_{(X,Y)}=\Prob_X\otimes\Prob_Y$.
 
-(i) By the transfer formula and Tonelli,
-$\E[|XY|]=\int\!\!\int|x||y|\,d\Prob_X\,d\Prob_Y=\E|X|\,\E|Y|<\infty$,
-and then Fubini gives
-$\E[XY]=\int\!\!\int xy\,d\Prob_X\,d\Prob_Y=\E[X]\E[Y]$. The centred
-variables $X-\E X$ and $Y-\E Y$ are functions of $X$ and of $Y$, hence
-independent (\cref{probability-spaces:prop:grouping}), so
-$\operatorname{Cov}(X,Y)=\E[(X-\E X)(Y-\E Y)]=0$, and
-\begin{align*}
-  \operatorname{Var}(X+Y)&=\E\bigl[\bigl((X-\E X)+(Y-\E Y)\bigr)^2\bigr]
-  =\operatorname{Var}(X)+2\operatorname{Cov}(X,Y)+\operatorname{Var}(Y)\\
-  &=\operatorname{Var}(X)+\operatorname{Var}(Y).
-\end{align*}
+(i) The transfer formula (\cref{expectation:prop:transfer}) for the
+vector $(X,Y)$ and the function $(x,y)\mapsto|xy|\ge0$, and then Tonelli's
+theorem for the product measure, give
+\[
+  \E[|XY|]=\int_{\R^2}|x|\,|y|\,d(\Prob_X\otimes\Prob_Y)(x,y)
+  =\int_\R\Bigl(\int_\R|x|\,d\Prob_X(x)\Bigr)|y|\,d\Prob_Y(y)
+  =\E|X|\,\E|Y|<\infty .
+\]
+So $XY$ is integrable, that is, $(x,y)\mapsto xy$ is integrable for
+$\Prob_X\otimes\Prob_Y$, and the same computation without absolute values
+is allowed by Fubini's theorem (\cref{products:thm:fubini}):
+\[
+  \E[XY]=\int_\R\Bigl(\int_\R x\,d\Prob_X(x)\Bigr)y\,d\Prob_Y(y)
+  =\E[X]\,\E[Y].
+\]
+Now let $X,Y\in L^2$. By \cref{expectation:lem:moments}(ii) and the
+formula just proved,
+$\operatorname{Cov}(X,Y)=\E[XY]-\E[X]\E[Y]=0$, and by the formula for the
+variance of a sum (\cref{expectation:sec:expectation}),
+\[
+  \operatorname{Var}(X+Y)
+  =\operatorname{Var}(X)+2\operatorname{Cov}(X,Y)+\operatorname{Var}(Y)
+  =\operatorname{Var}(X)+\operatorname{Var}(Y).
+\]
 
-(ii) By the transfer formula and Tonelli,
-$\Prob(X+Y\in B)=\int\!\!\int\ind_B(x+y)\,d\Prob_X(x)\,d\Prob_Y(y)
-=\int\Prob_X(B-y)\,d\Prob_Y(y)$.
+(ii) For a Borel set $B$ and $y\in\R$, write
+$B-y=\{b-y:b\in B\}$, so that $x+y\in B$ if and only if $x\in B-y$. By the
+transfer formula for $(X,Y)$ and the function $\ind_B(x+y)$, and Tonelli's
+theorem,
+\[
+  \Prob(X+Y\in B)=\int_\R\Bigl(\int_\R\ind_B(x+y)\,d\Prob_X(x)\Bigr)
+  d\Prob_Y(y)=\int_\R\Prob_X(B-y)\,d\Prob_Y(y).
+\]
 
-(iii) $\Prob_X(B-y)=\int\ind_B(x+y)p(x)\,dx=\int_Bp(z-y)\,dz$ by
-translation invariance, and Tonelli exchanges $\int_B dz$ with
-$\int d\Prob_Y(y)$. With $d\Prob_Y=q\,dm$ we get $p*q$.
+(iii) Let $X$ have density $p$. For fixed $y$, the translation invariance
+of Lebesgue measure (substitute $z=x+y$) gives
+\[
+  \Prob_X(B-y)=\int_\R\ind_B(x+y)\,p(x)\,dx=\int_\R\ind_B(z)\,p(z-y)\,dz
+  =\int_Bp(z-y)\,dz .
+\]
+Insert this in (ii) and exchange the two integrals (Tonelli, the integrand
+$p(z-y)\ind_B(z)$ being non-negative and measurable in $(z,y)$):
+\[
+  \Prob(X+Y\in B)=\int_\R\Bigl(\int_Bp(z-y)\,dz\Bigr)d\Prob_Y(y)
+  =\int_B\Bigl(\int_\R p(z-y)\,d\Prob_Y(y)\Bigr)dz .
+\]
+This says that $z\mapsto\int p(z-y)\,d\Prob_Y(y)$ is a density of $X+Y$.
+If $\Prob_Y=q\,m$, then $\int p(z-y)\,d\Prob_Y(y)=\int p(z-y)q(y)\,dy$ by
+\cref{signed-rn:prop:chain}.
 \end{proof}
+
+\begin{pitfall}[What fails without independence]
+\emph{The product need not be integrable.} Let $X\ge0$ be integrable with
+$\E[X^2]=\infty$ (for instance with density $2x^{-3}$ on $(1,\infty)$:
+$\E X=\int_1^\infty2x^{-2}\,dx=2$ and
+$\E X^2=\int_1^\infty2x^{-1}\,dx=\infty$), and $Y=X$. Then $X$ and $Y$ are
+integrable, but $XY=X^2$ is not.
+
+\emph{Variances need not add.} For $Y=X\in L^2$,
+$\operatorname{Var}(X+Y)=\operatorname{Var}(2X)=4\operatorname{Var}(X)$,
+not $2\operatorname{Var}(X)$; for $Y=-X$, $\operatorname{Var}(X+Y)=0$.
+
+\emph{Zero covariance is weaker than independence.} Let $X$ be uniform on
+$\{-1,0,1\}$ and $Y=X^2$. Then $\E X=0$ and $\E[XY]=\E[X^3]=\E[X]=0$, so
+$\operatorname{Cov}(X,Y)=0$. But
+$\Prob(X=0,Y=0)=\Prob(X=0)=\frac13\ne\frac13\cdot\frac13=
+\Prob(X=0)\Prob(Y=0)$: the variables are not independent
+(\cref{expectation:exr:uncorrelated}). Covariance only detects
+\emph{linear} dependence.
+\end{pitfall}
 
 \begin{figure}[ht]
 \centering
@@ -520,22 +817,53 @@ at the centre); the central limit theorem
 
 \begin{example}[Sums of uniforms]
 \label{expectation:ex:uniforms}
-For independent uniform $U_1,U_2$ on $[0,1]$, the density of $U_1+U_2$ is
-$\int\ind_{[0,1]}(z-y)\ind_{[0,1]}(y)\,dy=m([z-1,z]\cap[0,1])$, which is
-$z$ on $[0,1]$ and $2-z$ on $[1,2]$: a triangle. Convolving again gives
-the densities of \cref{expectation:fig:irwin-hall}; for instance the
-density of $U_1+U_2+U_3$ at $1.5$ is $0.75$ and that of $S_4$ at $2$ is
-$\frac23\approx0.667$, against $0.691$ for the normal density with the
-same mean and variance.
+For independent uniform $U_1,U_2$ on $[0,1]$, both with density
+$\ind_{[0,1]}$, the density of $U_1+U_2$ is, by
+\cref{expectation:thm:independent}(iii),
+\[
+  f_2(z)=\int\ind_{[0,1]}(z-y)\ind_{[0,1]}(y)\,dy
+  =m\bigl([z-1,z]\cap[0,1]\bigr),
+\]
+because $0\le z-y\le1$ means $z-1\le y\le z$. For $z\in[0,1]$ the
+intersection is $[0,z]$, of length $z$; for $z\in[1,2]$ it is $[z-1,1]$, of
+length $2-z$; otherwise it is empty or a point. So $f_2(z)=z$ on $[0,1]$,
+$f_2(z)=2-z$ on $[1,2]$: a triangle.
+
+Convolving again gives the densities of
+\cref{expectation:fig:irwin-hall}. The density of $S_3=U_1+U_2+U_3$ is
+$f_3(z)=\int f_2(z-y)\ind_{[0,1]}(y)\,dy=\int_{z-1}^{z}f_2(u)\,du$
+(substituting $u=z-y$). For $z\in[1,2]$,
+\[
+  f_3(z)=\int_{z-1}^1u\,du+\int_1^z(2-u)\,du
+  =\frac{1-(z-1)^2}2+\Bigl(2z-\frac{z^2}2\Bigr)-\frac32
+  =\frac34-\Bigl(z-\frac32\Bigr)^2 ,
+\]
+so the density of $S_3$ at $1.5$ is $0.75$. In the same way the density of
+$S_4$ at $2$ is
+\[
+  f_4(2)=\int_1^2f_3(u)\,du=\frac34-\int_1^2\Bigl(u-\frac32\Bigr)^2du
+  =\frac34-\frac1{12}=\frac23\approx0.667 .
+\]
+The normal density with the same mean $2$ and variance $\frac4{12}=\frac13$
+as $S_4$ (each $U_i$ has variance $\int_0^1u^2\,du-\frac14=\frac1{12}$, and
+variances of independent variables add) has the value
+$\frac1{\sqrt{2\pi/3}}\approx0.691$ at $2$.
 \end{example}
 
-Uncorrelated variables need not be independent
-(\cref{expectation:exr:uncorrelated}); for independence, the product rule
-must hold for all bounded functions: $X,Y$ are independent if and only if
-$\E[f(X)g(Y)]=\E[f(X)]\E[g(Y)]$ for all bounded Borel $f,g$ ($f(X)$ and
-$g(Y)$ are independent by \cref{probability-spaces:prop:grouping} and
-bounded, hence integrable, so \cref{expectation:thm:independent}(i)
-applies; take indicators for the converse).
+Uncorrelated variables need not be independent, as the pitfall above
+shows: the product rule for the two functions $x$ and $y$ is not enough.
+For independence, the product rule must hold for all bounded functions:
+$X,Y$ are independent if and only if
+\[
+  \E[f(X)g(Y)]=\E[f(X)]\,\E[g(Y)]\qquad
+  \text{for all bounded Borel }f,g\colon\R\to\R .
+\]
+If $X,Y$ are independent, then $f(X)$ and $g(Y)$ are independent
+(\cref{probability-spaces:prop:grouping}) and bounded, hence integrable,
+and \cref{expectation:thm:independent}(i) gives the product rule.
+Conversely, the product rule for $f=\ind_A$ and $g=\ind_B$, with $A,B$
+Borel, reads $\Prob(X\in A,Y\in B)=\Prob(X\in A)\Prob(Y\in B)$, which is
+the definition of independence.
 
 % =====================================================================
 \section{Generating functions}
@@ -655,16 +983,34 @@ $e^{it}$ of the unit circle.
 \label{expectation:sec:characteristic}
 % =====================================================================
 
-For a complex-valued $f=u+iv$ with $u,v$ measurable, $|u|,|v|\le|f|\le
-|u|+|v|$, so $u$ and $v$ are integrable exactly when $|f|$ is; we then
-set $\int f=\int u+i\int v$. This is linear over $\C$: for $c=a+ib$,
-$cf=(au-bv)+i(av+bu)$, and linearity of the real integral gives $\int
-cf=c\int f$. Dominated convergence holds: if $f_n\to f$ almost everywhere
-and $|f_n|\le g$ with $g$ integrable, apply \cref{integral:thm:dct} to
-the real and imaginary parts, bounded by $|f_n|\le g$. And $|\int
-f|\le\int|f|$: writing $\int f=re^{i\theta}$ with $r\ge0$,
-$|\int f|=e^{-i\theta}\int f=\int e^{-i\theta}f$, a real number, so it
-equals $\int\operatorname{Re}(e^{-i\theta}f)\le\int|f|$.
+Characteristic functions are expectations of complex-valued random
+variables, so we first extend the integral to complex values. Let
+$f=u+iv$ with $u,v$ real and measurable. Since
+$|u|,|v|\le|f|=\sqrt{u^2+v^2}\le|u|+|v|$, the functions $u$ and $v$ are
+both integrable exactly when $|f|$ is; we then say that $f$ is integrable
+and set
+\[
+  \int f=\int u+i\int v .
+\]
+Three properties of the real integral carry over.
+\begin{itemize}
+  \item \emph{Linearity over $\C$.} Additivity is clear. For $c=a+ib$,
+        $cf=(au-bv)+i(av+bu)$, and linearity of the real integral gives
+        $\int cf=(a\int u-b\int v)+i(a\int v+b\int u)=(a+ib)(\int u+i\int
+        v)=c\int f$.
+  \item \emph{Dominated convergence.} If $f_n\to f$ almost everywhere and
+        $|f_n|\le g$ with $g$ integrable, then the real and imaginary
+        parts of $f_n$ converge to those of $f$ and are bounded by
+        $|f_n|\le g$; so \cref{integral:thm:dct} applies to each, and
+        $\int f_n\to\int f$.
+  \item \emph{The inequality $|\int f|\le\int|f|$.} Write the complex
+        number $\int f$ as $re^{i\theta}$ with $r=|\int f|\ge0$. Then
+        $r=e^{-i\theta}\int f=\int e^{-i\theta}f$ by linearity. This number
+        is real, so it is the integral of the real part of
+        $e^{-i\theta}f$, and
+        $\operatorname{Re}(e^{-i\theta}f)\le|e^{-i\theta}f|=|f|$; hence
+        $|\int f|=\int\operatorname{Re}(e^{-i\theta}f)\le\int|f|$.
+\end{itemize}
 
 \begin{definition}[Characteristic function]
 \label{expectation:def:cf}
@@ -707,9 +1053,17 @@ integrand is at most $2$ and tends to $0$ pointwise).
 
 (ii) $e^{it(aX+b)}=e^{itb}e^{i(at)X}$.
 
-(iii) $e^{itX}$ and $e^{itY}$ are independent bounded complex variables;
-applying \cref{expectation:thm:independent}(i) to their real and
-imaginary parts gives $\E[e^{itX}e^{itY}]=\E[e^{itX}]\E[e^{itY}]$.
+(iii) Write $e^{itX}=C_X+iS_X$ with $C_X=\cos(tX)$, $S_X=\sin(tX)$, and
+likewise $e^{itY}=C_Y+iS_Y$. Each of $C_X,S_X$ is a bounded Borel function
+of $X$, each of $C_Y,S_Y$ one of $Y$, so
+\cref{expectation:thm:independent}(i) applies to the four products:
+\begin{align*}
+  \E\bigl[e^{it(X+Y)}\bigr]
+  &=\E[C_XC_Y]-\E[S_XS_Y]+i\,\E[C_XS_Y]+i\,\E[S_XC_Y]\\
+  &=\E[C_X]\E[C_Y]-\E[S_X]\E[S_Y]+i\,\E[C_X]\E[S_Y]+i\,\E[S_X]\E[C_Y]\\
+  &=\bigl(\E[C_X]+i\,\E[S_X]\bigr)\bigl(\E[C_Y]+i\,\E[S_Y]\bigr)
+  =\varphi_X(t)\,\varphi_Y(t).
+\end{align*}
 
 (iv) By induction on $j$. If $\varphi^{(j-1)}(t)=\E[(iX)^{j-1}e^{itX}]$,
 the derivative in $t$ of the integrand is $(iX)^je^{itX}$, of modulus
@@ -762,9 +1116,17 @@ $v=-\gamma$, $v'(z)=z\gamma(z)$,
 boundary term is bounded by $2\gamma(R)\to0$, and the two integrals
 converge to the integrals over $\R$ by dominated convergence (the
 integrands are bounded by $|z|\gamma(z)$ and $\gamma(z)$). This gives
-$\varphi'(t)=-t\varphi(t)$. So $\frac{d}{dt}\bigl(e^{t^2/2}\varphi(t)\bigr)
-=0$, and $e^{t^2/2}\varphi(t)=\varphi(0)=1$. The second statement follows
-from \cref{expectation:prop:cf}(ii) with $X=\mu+\sigma Z$.
+$\int z\sin(tz)\gamma(z)\,dz=t\varphi(t)$, that is,
+$\varphi'(t)=-t\varphi(t)$. So
+\[
+  \frac{d}{dt}\bigl(e^{t^2/2}\varphi(t)\bigr)
+  =e^{t^2/2}\bigl(t\varphi(t)+\varphi'(t)\bigr)=0 ,
+\]
+the function $e^{t^2/2}\varphi(t)$ is constant, and its value at $t=0$ is
+$\varphi(0)=1$: $\varphi(t)=e^{-t^2/2}$. For the second statement,
+$X=\mu+\sigma Z$ has law $\mathcal N(\mu,\sigma^2)$, and
+\cref{expectation:prop:cf}(ii) with $a=\sigma$, $b=\mu$ gives
+$\varphi_X(t)=e^{it\mu}\varphi_Z(\sigma t)=e^{i\mu t-\sigma^2t^2/2}$.
 \end{proof}
 
 \begin{theorem}[Uniqueness]
@@ -773,8 +1135,13 @@ If $\varphi_X=\varphi_Y$, then $X$ and $Y$ have the same law.
 \end{theorem}
 
 \begin{proof}
-\emph{Smoothing.} Enlarging the probability space if necessary, let $Z$
-be standard normal and independent of $X$: on $\Omega\times\R$ with
+The idea is to blur $X$ by adding a small independent Gaussian noise
+$\sigma Z$: the blurred variable has a density that can be written in
+terms of $\varphi_X$ alone (Step~1), and $X$ is recovered when the noise
+tends to $0$ (Step~2).
+
+\emph{Step 1: smoothing.} Enlarging the probability space if necessary,
+let $Z$ be standard normal and independent of $X$: on $\Omega\times\R$ with
 $\Prob\otimes\mathcal N(0,1)$, the variables $(\omega,z)\mapsto X(\omega)$
 (same law as $X$) and $(\omega,z)\mapsto z$ have the product of their laws
 as joint law (check on rectangles), so they are independent by
@@ -795,22 +1162,44 @@ and imaginary parts),
 \]
 using $\gamma(v)=\frac1{\sqrt{2\pi}}\varphi_Z(v)=\frac1{2\pi}\int
 e^{-isv}e^{-s^2/2}\,ds$ (the integral is real, so the sign of the
-exponent does not matter). With $u=z-X$, the integrand is bounded by
-$e^{-\sigma^2t^2/2}$, integrable on $\Omega\times\R$, so by Fubini
-\[
-  p_\sigma(z)=\frac1{2\pi}\int e^{-itz}\,\varphi_X(t)\,
+exponent does not matter). Put $u=z-X$ and take expectations:
+\begin{align*}
+  p_\sigma(z)&=\E\Bigl[\frac1{2\pi}\int e^{-it(z-X)}e^{-\sigma^2t^2/2}\,dt
+  \Bigr]
+  =\frac1{2\pi}\int e^{-itz}\,\E\bigl[e^{itX}\bigr]\,e^{-\sigma^2t^2/2}\,dt\\
+  &=\frac1{2\pi}\int e^{-itz}\,\varphi_X(t)\,
   e^{-\sigma^2t^2/2}\,dt .
-\]
-So $\varphi_X$ determines the law of $X+\sigma Z$, for every $\sigma>0$.
+\end{align*}
+The exchange of $\E$ and $\int dt$ is Fubini's theorem on $\Omega\times\R$
+(for the real and imaginary parts): the integrand
+$e^{-it(z-X)}e^{-\sigma^2t^2/2}$ has modulus $e^{-\sigma^2t^2/2}$, which is
+integrable for $\Prob\otimes m$. So the density $p_\sigma$ of
+$X+\sigma Z$ is given by a formula that involves only $\varphi_X$.
 
-\emph{Letting $\sigma\to0$.} For bounded continuous $f$,
-$f(X+\sigma Z)\to f(X)$ pointwise as $\sigma\to0$, so
-$\E[f(X+\sigma Z)]\to\E[f(X)]$ by dominated convergence. So $\varphi_X$
-determines $\E[f(X)]$ for every bounded continuous $f$. For $a\in\R$, the
-continuous functions $f_k$ equal to $1$ on $(-\infty,a]$, to $0$ on
-$[a+\frac1k,\infty)$ and linear in between decrease to
-$\ind_{(-\infty,a]}$, so $\E[f_k(X)]\to\Prob(X\le a)$. Hence $\varphi_X$
-determines the distribution function of $X$, and its law
+\emph{Step 2: letting $\sigma\to0$.} Now let $\varphi_X=\varphi_Y$, and
+let $\tilde Z$ be standard normal and independent of $Y$. By Step~1,
+applied to $X$ and to $Y$, the variables $X+\sigma Z$ and
+$Y+\sigma\tilde Z$ have the same density $p_\sigma$, for every $\sigma>0$.
+Let $f\colon\R\to\R$ be bounded and continuous. By the transfer formula,
+\[
+  \E[f(X+\sigma Z)]=\int f\,p_\sigma\,dm=\E[f(Y+\sigma\tilde Z)].
+\]
+As $\sigma\to0$, $f(X+\sigma Z)\to f(X)$ pointwise, with
+$|f(X+\sigma Z)|\le\sup|f|$; so $\E[f(X+\sigma Z)]\to\E[f(X)]$ by dominated
+convergence, and likewise $\E[f(Y+\sigma\tilde Z)]\to\E[f(Y)]$. Hence
+\[
+  \E[f(X)]=\E[f(Y)]\qquad\text{for every bounded continuous }f .
+\]
+
+\emph{Step 3: from continuous functions to distribution functions.} Fix
+$a\in\R$, and let $f_k$ be the continuous function equal to $1$ on
+$(-\infty,a]$, to $0$ on $[a+\frac1k,\infty)$ and linear in between. Then
+$0\le f_k\le1$ and $f_k\downarrow\ind_{(-\infty,a]}$ pointwise as
+$k\to\infty$, so by dominated convergence
+$\E[f_k(X)]\to\E[\ind_{(-\infty,a]}(X)]=\Prob(X\le a)$, and likewise for
+$Y$. By Step~2, $\E[f_k(X)]=\E[f_k(Y)]$ for every $k$; therefore
+$\Prob(X\le a)=\Prob(Y\le a)$ for every $a$. So $X$ and $Y$ have the same
+distribution function, hence the same law
 (\cref{measure-spaces:cor:distributions}).
 \end{proof}
 
@@ -820,7 +1209,18 @@ If $X\sim\mathcal N(\mu_1,\sigma_1^2)$ and $Y\sim\mathcal N(\mu_2,
 \sigma_2^2)$ are independent, then $\varphi_{X+Y}(t)=e^{i(\mu_1+\mu_2)t
 -(\sigma_1^2+\sigma_2^2)t^2/2}$, so by uniqueness
 $X+Y\sim\mathcal N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$, a computation that
-would be tedious as a convolution.
+would be tedious as a convolution. In detail, by
+\cref{expectation:prop:cf}(iii) and \cref{expectation:prop:gaussian-cf},
+\[
+  \varphi_{X+Y}(t)=\varphi_X(t)\,\varphi_Y(t)
+  =e^{i\mu_1t-\sigma_1^2t^2/2}\,e^{i\mu_2t-\sigma_2^2t^2/2}
+  =e^{i(\mu_1+\mu_2)t-(\sigma_1^2+\sigma_2^2)t^2/2},
+\]
+which is the characteristic function of
+$\mathcal N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$. Independence is used in
+the first equality, and it is needed for the conclusion: for $Y=-X$ with
+$X\sim\mathcal N(0,1)$, both are standard normal but $X+Y=0$ is not
+$\mathcal N(0,2)$.
 \end{example}
 
 \begin{keyidea}[Why characteristic functions]
