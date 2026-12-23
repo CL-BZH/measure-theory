@@ -61,8 +61,28 @@ A submartingale tends to go up and a supermartingale to go down (a
 supermartingale is the fortune in a game unfavourable to the player);
 $X$ is a submartingale if and only if $-X$ is a supermartingale, and a
 martingale is both. Without mention of a filtration, one uses the
-\emph{natural filtration} $\mathcal F_n=\sigma(X_0,\dots,X_n)$. The
-defining property, stated for one step, extends to several steps.
+\emph{natural filtration} $\mathcal F_n=\sigma(X_0,\dots,X_n)$.
+
+Since $X_n$ is $\mathcal F_n$-measurable, $\E[X_n\mid\mathcal F_n]=X_n$,
+and the martingale property can be written
+\[
+  \E[X_{n+1}-X_n\mid\mathcal F_n]=0 :
+\]
+given everything known at time $n$, the next increment has mean zero. It
+is a statement about every increment given \emph{all} the past, which is
+much more than a statement about expectations.
+
+\begin{pitfall}[Constant expectation does not make a martingale]
+Let $\xi=\pm1$ with probability $\frac12$ each, and $X_0=0$, $X_n=(-1)^n\xi$
+for $n\ge1$, with the natural filtration. Then $\E[X_n]=0$ for every $n$,
+but for $n\ge1$ the variable $X_{n+1}=-X_n$ is $\mathcal F_n$-measurable,
+so $\E[X_{n+1}\mid\mathcal F_n]=-X_n\ne X_n$: knowing $X_n$, the next value
+is known, and it is not $X_n$. Conversely, a martingale has constant
+expectation (\cref{martingales:lem:steps}), so a sequence whose
+expectation changes is not a martingale.
+\end{pitfall}
+
+The defining property, stated for one step, extends to several steps.
 
 \begin{lemma}[Several steps]
 \label{martingales:lem:steps}
@@ -141,6 +161,49 @@ martingale, apply this to the submartingales $X$ and $-X$.
 \end{enumerate}
 \end{example}
 
+\Cref{martingales:fig:tree} shows example (d) for three coin tosses, where
+each conditional expectation is an average over two equally likely
+continuations.
+
+\medskip\noindent\begin{minipage}{\linewidth}
+{\centering
+\begin{tikzpicture}[x=2.6cm,y=0.72cm,
+    val/.style={draw,fill=white,rounded corners=1pt,inner sep=2pt,
+      font=\small}]
+  % edges of the lattice of the simple random walk up to time 3
+  \foreach \n/\s in {0/0,1/1,1/-1,2/2,2/0,2/-2} {
+    \draw[black!55] (\n,\s) -- (\n+1,\s+1);
+    \draw[black!55] (\n,\s) -- (\n+1,\s-1);
+  }
+  \node[val] at (0,0) {$0.75$};
+  \node[val] at (1,1) {$1.25$};
+  \node[val] at (1,-1) {$0.25$};
+  \node[val] at (2,2) {$2$};
+  \node[val] at (2,0) {$0.5$};
+  \node[val] at (2,-2) {$0$};
+  \node[val,fill=bookaccent!18] at (3,3) {$3$};
+  \node[val,fill=bookaccent!18] at (3,1) {$1$};
+  \node[val,fill=bookaccent!18] at (3,-1) {$0$};
+  \node[val,fill=bookaccent!18] at (3,-3) {$0$};
+  \foreach \s in {3,1,-1,-3}
+    \node[anchor=west,font=\scriptsize] at (3.22,\s) {$S_3=\s$};
+  \foreach \n in {0,1,2,3}
+    \node[font=\small] at (\n,-4.1) {$n=\n$};
+\end{tikzpicture}\par}
+\captionof{figure}{Doob's martingale $X_n=\E[X\mid\mathcal F_n]$ for
+$X=\max(S_3,0)$, where $S$ is the simple random walk and
+$\mathcal F_n=\sigma(\xi_1,\dots,\xi_n)$. Time runs to
+the right; a step up is $\xi_k=+1$, a step down $\xi_k=-1$, and the height
+of a box is the value of $S_n$. The shaded boxes at $n=3$ contain the
+values of $X$. Every other box contains the value of $X_n$ at that
+position: the average of the two boxes that can follow, for instance
+$\frac{2+0.5}2=1.25$ and $\frac{1.25+0.25}2=0.75$. The first box is
+$\E[X]=\frac{3+3\cdot1}8=0.75$ (the values $3,1,0,0$ of $X$ have
+probabilities $\frac18,\frac38,\frac38,\frac18$).}
+\label{martingales:fig:tree}
+\end{minipage}
+\medskip
+
 % =====================================================================
 \section{Strategies and stopping times}
 \label{martingales:sec:stopping}
@@ -170,11 +233,29 @@ and integrable, as $|H_k|\le C$ gives $|(H\cdot X)_n|\le
 C\sum_{k\le n}(|X_k|+|X_{k-1}|)$. The increment $(H\cdot X)_{n+1}-
 (H\cdot X)_n=H_{n+1}(X_{n+1}-X_n)$ is integrable; taking out the known
 factor $H_{n+1}$ and using $\E[X_n\mid\mathcal F_n]=X_n$,
-$\E[(H\cdot X)_{n+1}-(H\cdot X)_n\mid\mathcal F_n]=
-H_{n+1}\bigl(\E[X_{n+1}\mid\mathcal F_n]-X_n\bigr)$ a.s., which is $0$ for a
+\[
+  \E[(H\cdot X)_{n+1}-(H\cdot X)_n\mid\mathcal F_n]
+  =\E[H_{n+1}(X_{n+1}-X_n)\mid\mathcal F_n]
+  =H_{n+1}\bigl(\E[X_{n+1}\mid\mathcal F_n]-X_n\bigr)\quad\text{a.s.},
+\]
+which is $0$ for a
 martingale, and $\ge0$ ($\le0$) for a submartingale (supermartingale)
 when $H_{n+1}\ge0$.
 \end{proof}
+
+\begin{pitfall}[Predictable, not merely adapted]
+The stake $H_k$ must be decided before round $k$: it is
+$\mathcal F_{k-1}$-measurable. If it were only $\mathcal F_k$-measurable,
+the player could look at the result of round $k$ before betting on it. For
+the simple random walk $S$ with steps $\xi_k=\pm1$, take
+$H_k=\ind_{\{\xi_k=1\}}$, which is $\mathcal F_k$- but not
+$\mathcal F_{k-1}$-measurable: bet one unit exactly on the rounds that are
+won. Then $(H\cdot S)_n=\sum_{k\le n}\ind_{\{\xi_k=1\}}\xi_k$ is the number
+of steps $+1$ among the first $n$, with expectation $\frac n2$, not $0$:
+$H\cdot S$ is not a martingale. Boundedness of $H$ is what keeps
+$H\cdot X$ integrable; the doubling strategy of
+\cref{martingales:exr:doubling} shows what unbounded stakes can do.
+\end{pitfall}
 
 \begin{proposition}[Doob decomposition]
 \label{martingales:prop:doob-decomposition}
@@ -246,7 +327,16 @@ Whether to stop at time $n$ must be decided from the information at time
 $n$, without looking into the future. The \emph{hitting time}
 $\tau=\inf\{n:X_n\in B\}$ of a Borel set $B$ (with $\inf\varnothing=
 \infty$) is a stopping time, since $\{\tau\le n\}=\bigcup_{k\le n}
-\{X_k\in B\}$. The last time $X$ is in $B$ is usually not.
+\{X_k\in B\}\in\mathcal F_n$. So is a constant time $\tau=N$, and so is
+$\min(\tau,N)$ for a stopping time $\tau$, since
+$\{\min(\tau,N)\le n\}$ is $\{\tau\le n\}$ for $n<N$ and $\Omega$ for
+$n\ge N$. The last time $X$ is in $B$ is usually not a stopping time.
+For example, for the simple random walk, let
+$\rho=\max\{n\le3:S_n=0\}$ be the last visit to $0$ up to time $3$. Then
+$\{\rho=0\}=\{S_2\ne0\}$ (the walk can only be at $0$ at even times), and
+this event is not in $\mathcal F_0=\{\varnothing,\Omega\}$: it has
+probability $\frac12$. To know at time $0$ that the walk will not come
+back, one has to look at the future.
 
 \begin{theorem}[Optional stopping]
 \label{martingales:thm:optional}
@@ -357,17 +447,23 @@ $\lambda>0$. Then
 \begin{proof}
 Let $A_k=\{X_0<\lambda,\dots,X_{k-1}<\lambda,X_k\ge\lambda\}\in\mathcal F_k$,
 the event that $X$ first reaches $\lambda$ at time $k$; the $A_k$, $k\le n$,
-are disjoint with union $\{X_n^*\ge\lambda\}$. Since $X_k\ge\lambda$ on
-$A_k$, $\E[X_n\mid\mathcal F_k]\ge X_k$ for $k\le n$
-(\cref{martingales:lem:steps}), and $A_k\in
-\mathcal F_k$,
+are disjoint with union $\{X_n^*\ge\lambda\}$. Fix $k\le n$. Three facts
+give the three steps of the next display: $X_k\ge\lambda$ on
+$A_k$; $\E[X_n\mid\mathcal F_k]\ge X_k$
+(\cref{martingales:lem:steps}); and $A_k\in\mathcal F_k$, so that the
+defining property of $\E[X_n\mid\mathcal F_k]$ applies to $A_k$:
 \[
-  \lambda\Prob(A_k)\le\E[X_k\ind_{A_k}]\le\E\bigl[\E[X_n\mid\mathcal F_k]
-  \ind_{A_k}\bigr]=\E[X_n\ind_{A_k}] .
+  \lambda\Prob(A_k)=\E[\lambda\ind_{A_k}]\le\E[X_k\ind_{A_k}]
+  \le\E\bigl[\E[X_n\mid\mathcal F_k]\ind_{A_k}\bigr]=\E[X_n\ind_{A_k}] .
 \]
-Summing over $k\le n$ gives $\lambda\Prob(X_n^*\ge\lambda)\le
-\E[X_n\ind_{\{X_n^*\ge\lambda\}}]$, the first inequality; the second uses
-$X_n\ge0$.
+Summing over $k\le n$, and using that the $A_k$ are disjoint with union
+$\{X_n^*\ge\lambda\}$,
+\[
+  \lambda\,\Prob(X_n^*\ge\lambda)=\sum_{k\le n}\lambda\Prob(A_k)
+  \le\sum_{k\le n}\E[X_n\ind_{A_k}]
+  =\E\bigl[X_n\ind_{\{X_n^*\ge\lambda\}}\bigr],
+\]
+which is the first inequality; the second holds because $X_n\ge0$.
 \end{proof}
 
 Compared with Markov's inequality for the single variable $X_n$, the
@@ -570,6 +666,15 @@ null set where $X_n$ does not converge to a finite limit, $X_\infty=
 \limsup_nX_n$ outside a null set is a real-valued random variable.
 \end{proof}
 
+\begin{pitfall}[A martingale need not converge]
+The hypothesis $\sup_n\E[X_n^+]<\infty$ cannot be dropped. The simple
+random walk $S$ is a martingale, and $|S_{n+1}-S_n|=1$ for every $n$, so
+$S_n(\omega)$ converges in $\R$ for no $\omega$. By the theorem, read
+in the other direction, this forces $\sup_n\E[S_n^+]=\infty$: the walk is
+not bounded in $L^1$, although $\E[S_n]=0$ for every $n$. The paths spread
+out more and more ($\E[S_n^2]=n$ by \cref{martingales:ex:examples}(b)).
+\end{pitfall}
+
 \begin{corollary}[Non-negative supermartingales]
 \label{martingales:cor:nonnegative}
 A non-negative supermartingale converges almost surely.
@@ -606,10 +711,21 @@ exercise.}
 \label{martingales:fig:polya}
 \end{figure}
 
-Convergence almost surely does not imply convergence of expectations:
-the product martingale $M_n=\prod_{k\le n}\eta_k$ with $\eta_k\in\{0,2\}$
-equally likely has $\E[M_n]=1$, but $M_n=0$ eventually, almost surely.
-The next theorem identifies the martingales for which no mass is lost.
+Convergence almost surely does not imply convergence of expectations.
+Take the product martingale $M_n=\prod_{k\le n}\eta_k$ of
+\cref{martingales:ex:examples}(c) with independent $\eta_k\in\{0,2\}$,
+each value with probability $\frac12$, so that $\E\eta_k=1$ and
+$\E[M_n]=1$ for every $n$. The value of $M_n$ is $2^n$ if
+$\eta_1=\dots=\eta_n=2$, an event of probability $2^{-n}$, and $0$
+otherwise; once $M_n=0$, it stays $0$. Hence
+$\Prob(M_n\ne0\text{ for all }n)=\lim_n2^{-n}=0$: almost surely $M_n=0$
+from some $n$ on, and $M_\infty=0$. So
+\[
+  \E[M_\infty]=0\ne1=\lim_n\E[M_n] :
+\]
+the whole expectation is carried by the event $\{M_n=2^n\}$, of vanishing
+probability, and is lost in the limit. The next theorem identifies the
+martingales for which no mass is lost.
 
 \begin{theorem}[Uniformly integrable martingales]
 \label{martingales:thm:ui}
