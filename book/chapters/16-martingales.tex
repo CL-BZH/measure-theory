@@ -568,6 +568,32 @@ than the previous time, $t_j\ge2j-1$, so at most $\frac{n+1}2$ terms are
 non-zero.
 \end{proof}
 
+\Cref{martingales:fig:upcrossings} shows the upcrossings of one path, and the
+strategy used in the proof of the next lemma.
+
+\medskip\noindent\begin{minipage}{\linewidth}
+{\centering
+\begin{tikzpicture}[x=0.2cm,y=0.5cm]
+  \input{figures/upcrossings}
+  \draw[->] (0,0) -- (62,0) node[right] {$k$};
+  \draw[black!50,dashed] (0,-1) -- (60,-1) node[right,black] {$a=-1$};
+  \draw[black!50,dashed] (0,2) -- (60,2) node[right,black] {$b=2$};
+  \draw (0,-2.6) -- (0,3.6);
+  \foreach \y in {-2,0,2} \node[left,font=\scriptsize] at (0,\y) {$\y$};
+\end{tikzpicture}\par}
+\captionof{figure}{Upcrossings of $[a,b]=[-1,2]$ by a simulated simple random walk
+(a martingale) up to time $n=60$. The greedy times $s_j$ (red: first time
+at or below $a$) and $t_j$ (green: first later time at or above $b$) give
+$U_{60}[-1,2]=3$ completed upcrossings and a fourth in progress. The
+shaded stretches are the times when the predictable strategy $H$ of
+Step~2 holds the process; each completed stretch gains at least
+$b-a=3$ for $Y=(X-a)^+$, and the last one, still open at time $60$,
+gains $Y_{60}=(0-a)^+=1\ge0$. Data from \texttt{tools/review\_figures.py}.}
+\label{martingales:fig:upcrossings}
+\end{minipage}
+\medskip
+
+
 \begin{lemma}[Upcrossing inequality]
 \label{martingales:lem:upcrossing}
 If $X$ is a submartingale, $(b-a)\E\bigl[U_n[a,b]\bigr]\le
@@ -590,11 +616,21 @@ $\{H_k=1\}=\bigcup_j\bigl(\{s_j\le k-1\}\setminus\{t_j\le k-1\}\bigr)$, which
 is in $\mathcal F_{k-1}$ by \cref{martingales:lem:upcrossing-times} (for
 $Y$, which has the same times): $H$ is predictable.
 
-\emph{Step 3: its gains.} Each completed upcrossing
-contributes the telescoping sum $Y_{t_j}-Y_{s_j}\ge b-a$ to
-$(H\cdot Y)_n$ (as $Y_{s_j}=0$ and $Y_{t_j}\ge b-a$), and an incomplete
-last one contributes $Y_n-Y_{s_j}=Y_n\ge0$; hence
-$(H\cdot Y)_n\ge(b-a)U_n[a,b]$.
+\emph{Step 3: its gains.} By definition
+$(H\cdot Y)_n=\sum_{k\le n}H_k(Y_k-Y_{k-1})$, and the times $k\le n$ with
+$H_k=1$ form the blocks $s_j<k\le t_j$. For a completed upcrossing
+($t_j\le n$) the block contributes a telescoping sum:
+\[
+  \sum_{k=s_j+1}^{t_j}(Y_k-Y_{k-1})=Y_{t_j}-Y_{s_j}\ge(b-a)-0 ,
+\]
+because $X_{s_j}\le a$ gives $Y_{s_j}=(X_{s_j}-a)^+=0$, and
+$X_{t_j}\ge b$ gives $Y_{t_j}=(X_{t_j}-a)^+\ge b-a$. If an upcrossing is
+still in progress at time $n$ ($s_j<n<t_j$), its block contributes
+$\sum_{k=s_j+1}^{n}(Y_k-Y_{k-1})=Y_n-Y_{s_j}=Y_n\ge0$. There are
+$U_n[a,b]$ completed upcrossings by time $n$; hence
+\[
+  (H\cdot Y)_n\ge(b-a)\,U_n[a,b].
+\]
 
 \emph{Step 4: the complementary strategy.} On the other hand $((1-H)\cdot Y)$ is
 a
@@ -608,26 +644,6 @@ Y_n-Y_0$ and $Y_0\ge0$,
 \]
 \end{proof}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[x=0.2cm,y=0.5cm]
-  \input{figures/upcrossings}
-  \draw[->] (0,0) -- (62,0) node[right] {$k$};
-  \draw[black!50,dashed] (0,-1) -- (60,-1) node[right,black] {$a=-1$};
-  \draw[black!50,dashed] (0,2) -- (60,2) node[right,black] {$b=2$};
-  \draw (0,-2.6) -- (0,3.6);
-  \foreach \y in {-2,0,2} \node[left,font=\scriptsize] at (0,\y) {$\y$};
-\end{tikzpicture}
-\caption{Upcrossings of $[a,b]=[-1,2]$ by a simulated simple random walk
-(a martingale) up to time $n=60$. The greedy times $s_j$ (red: first time
-at or below $a$) and $t_j$ (green: first later time at or above $b$) give
-$U_{60}[-1,2]=3$ completed upcrossings and a fourth in progress. The
-shaded stretches are the times when the predictable strategy $H$ of
-Step~2 holds the process; each completed stretch gains at least
-$b-a=3$ for $Y=(X-a)^+$, and the last one, still open at time $60$,
-gains $Y_{60}=(0-a)^+=1\ge0$. Data from \texttt{tools/review\_figures.py}.}
-\label{martingales:fig:upcrossings}
-\end{figure}
 
 \begin{theorem}[Martingale convergence theorem]
 \label{martingales:thm:convergence}
@@ -686,8 +702,9 @@ $\sup_n\E[(-X_n)^+]=0<\infty$; by \cref{martingales:thm:convergence},
 $-X_n$, hence $X_n$, converges almost surely.
 \end{proof}
 
-\begin{figure}[ht]
-\centering
+
+\medskip\noindent\begin{minipage}{\linewidth}
+{\centering
 \begin{tikzpicture}
   \draw[->] (0,0) -- (8.3,0) node[right] {$n$};
   \draw[->] (0,0) -- (0,3.3) node[above] {$M_n$};
@@ -699,8 +716,8 @@ $-X_n$, hence $X_n$, converges almost surely.
     \draw (0.05,\y) -- (-0.05,\y) node[left,font=\scriptsize] {$\l$};
   }
   \input{figures/polya}
-\end{tikzpicture}
-\caption{Eight runs of P\'olya's urn (\cref{martingales:exr:polya}) over
+\end{tikzpicture}\par}
+\captionof{figure}{Eight runs of P\'olya's urn (\cref{martingales:exr:polya}) over
 $1000$ draws, on a logarithmic time axis
 (\texttt{tools/chapter16\_figures.py}). The proportion $M_n$ of red balls
 is a martingale with values in $[0,1]$; each run converges, but to its own
@@ -709,7 +726,13 @@ and
 $\figval{polya}{max}$). The limit is uniform on $[0,1]$, as shown in the
 exercise.}
 \label{martingales:fig:polya}
-\end{figure}
+\end{minipage}
+\medskip
+
+
+\noindent \Cref{martingales:fig:polya} shows the convergence theorem at work on
+a martingale with values in $[0,1]$: every path converges, each to its own
+limit.
 
 Convergence almost surely does not imply convergence of expectations.
 Take the product martingale $M_n=\prod_{k\le n}\eta_k$ of
@@ -757,18 +780,31 @@ $\mathcal F_n$-measurable and integrable. So $X_n=\E[X_\infty\mid\mathcal F_n]$:
 take
 $Y=X_\infty$.
 
-(c)$\Rightarrow$(a). Let $Z=\E[Y\mid\mathcal G]$ for some
-$\sigma$-algebra $\mathcal G\subset\mathcal F$. The event
-$G=\{|Z|\ge M\}$ is in $\mathcal G$, and $|Z|\le\E[|Y|\mid\mathcal G]$
-(\cref{conditional-expectation:thm:rules}(ii)), so
-$\E[|Z|\ind_G]\le\E\bigl[\E[|Y|\mid\mathcal G]\ind_G\bigr]=\E[|Y|\ind_G]$;
-and, by Markov's inequality and taking expectations in the same bound,
-$\Prob(G)\le\E|Z|/M\le\E|Y|/M$. Given $\eps$, the single integrable
-$Y$ has a $\delta$ with $\E[|Y|\ind_A]<\eps$ when $\Prob(A)<\delta$
-(\cref{convergence:prop:ui}); for $M>\E|Y|/\delta$ we get
-$\E[|Z|\ind_{\{|Z|\ge M\}}]<\eps$ for every $\mathcal G$. So the family of
-all conditional expectations of $Y$, and in particular $(X_n)$, is
-uniformly integrable.
+(c)$\Rightarrow$(a). We show more: the family of \emph{all} conditional
+expectations of one integrable $Y$ is uniformly integrable. Let
+$Z=\E[Y\mid\mathcal G]$ for some $\sigma$-algebra
+$\mathcal G\subset\mathcal F$, let $M>0$, and $G=\{|Z|\ge M\}$, an event of
+$\mathcal G$. By \cref{conditional-expectation:thm:rules}(ii),
+$|Z|\le\E[|Y|\mid\mathcal G]$; multiplying by $\ind_G$ and using the
+defining property of $\E[|Y|\mid\mathcal G]$ on $G\in\mathcal G$,
+\[
+  \E[|Z|\ind_G]\le\E\bigl[\E[|Y|\mid\mathcal G]\ind_G\bigr]=\E[|Y|\ind_G].
+\]
+The same bound with $\Omega$ in place of $G$ gives $\E|Z|\le\E|Y|$, so by
+Markov's inequality
+\[
+  \Prob(G)=\Prob(|Z|\ge M)\le\frac{\E|Z|}M\le\frac{\E|Y|}M .
+\]
+Now let $\eps>0$. The single integrable variable $Y$ has a $\delta>0$ with
+$\E[|Y|\ind_A]\le\eps$ whenever $\Prob(A)<\delta$
+(\cref{convergence:prop:ui}(i) and (ii), for the family $\{Y\}$). Choose $M>\E|Y|/\delta$. Then
+$\Prob(G)<\delta$, and therefore
+\[
+  \E\bigl[|Z|\ind_{\{|Z|\ge M\}}\bigr]\le\E[|Y|\ind_G]\le\eps ,
+\]
+with an $M$ that does not depend on $\mathcal G$. So the family of all
+conditional expectations of $Y$, and in particular the sequence
+$X_n=\E[Y\mid\mathcal F_n]$, is uniformly integrable.
 
 \emph{Lévy.} Let $X_n=\E[Y\mid\mathcal F_n]\to X_\infty$, a.s.\ and in
 $L^1$. For $A\in\bigcup_n\mathcal F_n$, $\E[X_\infty\ind_A]=
