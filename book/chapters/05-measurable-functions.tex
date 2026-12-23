@@ -52,13 +52,43 @@ $f^{-1}(C)=\{x\in X:f(x)\in C\}$.
 \end{definition}
 
 The definition imitates continuity (preimages of open sets are open), with
-measurable sets in place of open sets. Preimages commute with all set
-operations,
-\[
+measurable sets in place of open sets. Whether a map is measurable depends
+on the two $\sigma$-algebras as much as on the map.
+
+\begin{intuition}[The same map, two $\sigma$-algebras]
+Let $X=\{1,\dots,6\}$ be the faces of a die, $Y=\R$ with $\mathcal
+C=\mathcal B(\R)$, and $g(\omega)=\omega$ the number shown.
+\begin{itemize}
+  \item With $\mathcal A=\Pow(X)$, every subset of $X$ is in $\mathcal
+        A$, so every $g^{-1}(C)$ is: the map $g$ is measurable.
+  \item With $\mathcal A=\{\varnothing,\{1,3,5\},\{2,4,6\},X\}$, the
+        $\sigma$-algebra ``is the result odd?'' of
+        \cref{measure-spaces:ex:sigma}, the map $g$ is \emph{not}
+        measurable: the interval $C=(5,7)$ is a Borel set and
+        $g^{-1}(C)=\{6\}\notin\mathcal A$. The map $h$ with $h(\omega)=1$
+        for odd $\omega$ and $h(\omega)=0$ for even $\omega$ is measurable
+        for this $\mathcal A$: the set $h^{-1}(C)$ is $\varnothing$,
+        $\{1,3,5\}$, $\{2,4,6\}$ or $X$, according to which of the
+        values $0$ and $1$ lie in $C$.
+\end{itemize}
+A measurable map is one whose values can be described using only the
+sets of $\mathcal A$: the fewer sets $\mathcal A$ has, the fewer maps are
+measurable.
+\end{intuition}
+
+Preimages commute with all set operations: for $C\subset Y$ and
+$C_1,C_2,\dots\subset Y$,
+\begin{equation}
+\label{measurable-functions:eq:preimages}
+  f^{-1}(\varnothing)=\varnothing,\qquad
   f^{-1}(Y\setminus C)=X\setminus f^{-1}(C),\qquad
-  f^{-1}\Bigl(\bigcup_nC_n\Bigr)=\bigcup_nf^{-1}(C_n),
-\]
-and this is why measurability needs to be checked only on generators.
+  f^{-1}\Bigl(\bigcup_nC_n\Bigr)=\bigcup_nf^{-1}(C_n).
+\end{equation}
+(For the second identity: $x\in f^{-1}(Y\setminus C)$ means $f(x)\notin
+C$, that is $x\notin f^{-1}(C)$. For the third: $x\in
+f^{-1}(\bigcup_nC_n)$ means that $f(x)\in C_n$ for some $n$, that is
+$x\in f^{-1}(C_n)$ for some $n$.) Because of these identities, measurability
+needs to be checked only on generators.
 
 \begin{lemma}[Checking on generators]
 \label{measurable-functions:lem:generators}
@@ -67,9 +97,26 @@ $G\in\mathcal G$, then $f$ is $\mathcal A/\mathcal C$-measurable.
 \end{lemma}
 
 \begin{proof}
-By the two identities above, the collection $\{C\subset Y:\
-f^{-1}(C)\in\mathcal A\}$ is a $\sigma$-algebra; it contains $\mathcal G$,
-hence contains $\sigma(\mathcal G)=\mathcal C$.
+Let $\mathcal S=\{C\subset Y:f^{-1}(C)\in\mathcal A\}$ be the collection of
+the sets whose preimage is measurable. We check with
+\eqref{measurable-functions:eq:preimages} that $\mathcal S$ is a
+$\sigma$-algebra on $Y$.
+\begin{itemize}
+  \item $f^{-1}(\varnothing)=\varnothing\in\mathcal A$, so
+        $\varnothing\in\mathcal S$.
+  \item If $C\in\mathcal S$, then $f^{-1}(Y\setminus C)=X\setminus
+        f^{-1}(C)\in\mathcal A$, because $\mathcal A$ is closed under
+        complements; so $Y\setminus C\in\mathcal S$.
+  \item If $C_1,C_2,\dots\in\mathcal S$, then
+        $f^{-1}(\bigcup_nC_n)=\bigcup_nf^{-1}(C_n)\in\mathcal A$, because
+        $\mathcal A$ is closed under countable unions; so
+        $\bigcup_nC_n\in\mathcal S$.
+\end{itemize}
+By hypothesis $\mathcal G\subset\mathcal S$. Since $\sigma(\mathcal G)$ is
+the smallest $\sigma$-algebra on $Y$ that contains $\mathcal G$, we get
+$\mathcal C=\sigma(\mathcal G)\subset\mathcal S$. Thus
+$f^{-1}(C)\in\mathcal A$ for every $C\in\mathcal C$: the map $f$ is
+measurable.
 \end{proof}
 
 \paragraph{Real-valued functions.} Unless said otherwise, $\R$ carries the
@@ -89,29 +136,89 @@ restricted to the rationals.
 \end{proposition}
 
 \begin{proof}
-If $f$ is measurable, $\{f>a\}=f^{-1}((a,\infty))\in\mathcal A$, since
-$(a,\infty)$ is open. Conversely, the half-lines $(a,\infty)$ generate
-$\mathcal B(\R)$: their complements $(-\infty,a]$ do
-(\cref{measure-spaces:prop:borel-generators}), and a $\sigma$-algebra
-containing a set contains its complement. So
-\cref{measurable-functions:lem:generators} applies. The four families determine
-each other:
-$\{f\ge a\}=\bigcap_n\{f>a-\frac1n\}$, $\{f<a\}=X\setminus\{f\ge a\}$,
-$\{f\le a\}=X\setminus\{f>a\}$, and $\{f>a\}=\bigcup_n\{f\ge a+\frac1n\}$.
-For rationals, $\{f>a\}=\bigcup_{q\in\Q,\,q>a}\{f>q\}=\bigcup_{q\in\Q,\,
-q>a}\{f\ge q\}$ and $\{f<a\}=\bigcup_{q\in\Q,\,q<a}\{f<q\}=\bigcup_{q\in
-\Q,\,q<a}\{f\le q\}$; so each family with rational $a$ gives all the sets
-$\{f>a\}$, or all the sets $\{f<a\}$, $a\in\R$, hence all four families.
+\emph{The family $\{f>a\}$.} If $f$ is measurable, then
+$\{f>a\}=f^{-1}((a,\infty))\in\mathcal A$, since the open set $(a,\infty)$
+is a Borel set. Conversely, suppose that $\{f>a\}\in\mathcal A$ for every
+$a\in\R$. The half-lines $(a,\infty)$ generate $\mathcal B(\R)$: a
+$\sigma$-algebra that contains every $(a,\infty)$ contains every
+complement $(-\infty,a]=\R\setminus(a,\infty)$, hence contains $\mathcal
+B(\R)$ by \cref{measure-spaces:prop:borel-generators}(iii). Therefore, by
+\cref{measurable-functions:lem:generators} with $\mathcal G$ the family of
+the half-lines $(a,\infty)$, the function $f$ is measurable.
+
+\emph{The other three families.} Each family is obtained from another one
+by countably many set operations, in a cycle:
+\begin{align*}
+  \{f\ge a\}&=\bigcap_{n\ge1}\Bigl\{f>a-\frac1n\Bigr\},&
+  \{f<a\}&=X\setminus\{f\ge a\},\\
+  \{f\le a\}&=\bigcap_{n\ge1}\Bigl\{f<a+\frac1n\Bigr\},&
+  \{f>a\}&=X\setminus\{f\le a\}.
+\end{align*}
+(First identity: $f(x)\ge a$ if and only if $f(x)>a-\frac1n$ for every
+$n\ge1$; the third is similar.) So if all the sets of one family are in
+$\mathcal A$, the sets of the next family are in $\mathcal A$, and going
+round the cycle, so are the sets $\{f>a\}$: the function $f$ is
+measurable. Conversely, if $f$ is measurable, the sets of all four
+families are in $\mathcal A$.
+
+\emph{Rational $a$.} For $a\in\R$, a real number is larger than $a$ if and
+only if it is larger than some rational $q>a$, and smaller than $a$ if and
+only if it is smaller than some rational $q<a$. Hence
+\begin{align*}
+  \{f>a\}&=\bigcup_{q\in\Q,\,q>a}\{f>q\}=\bigcup_{q\in\Q,\,q>a}\{f\ge q\},\\
+  \{f<a\}&=\bigcup_{q\in\Q,\,q<a}\{f<q\}=\bigcup_{q\in\Q,\,q<a}\{f\le q\}.
+\end{align*}
+These are countable unions. So if the sets of one family are in $\mathcal
+A$ for rational $a$, then all the sets $\{f>a\}$, $a\in\R$, or all the
+sets $\{f<a\}$, $a\in\R$, are in $\mathcal A$, and $f$ is measurable by
+the previous step.
 \end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1.5cm]
+  \draw[->] (-0.3,0) -- (10,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,2.5);
+  \draw[dashed,semithick,bookexample] (0,1.5) -- (9.7,1.5);
+  \node[left,bookexample] at (0,1.5) {$a$};
+  \draw[thick,bookaccent,domain=0:9.4248,samples=160]
+    plot (\x,{1+sin(deg(\x))});
+  \node[bookaccent] at (5.2,1.05) {$f$};
+  \foreach \l/\r in {0.5236/2.6180,6.8068/8.9012} {
+    \draw[line width=2.2pt,bookpitfall] (\l,0) -- (\r,0);
+    \draw[dotted] (\l,0) -- (\l,1.5);
+    \draw[dotted] (\r,0) -- (\r,1.5);
+    \draw[bookpitfall,fill=white] (\l,0) circle (1.6pt);
+    \draw[bookpitfall,fill=white] (\r,0) circle (1.6pt);
+  }
+  \node[below=3pt,bookpitfall] at (4.7124,0) {$\{f>a\}$: the two thick
+    intervals};
+\end{tikzpicture}
+\caption{The criterion of \cref{measurable-functions:prop:criterion}. For
+the function $f(x)=1+\sin x$ on $[0,3\pi]$ (blue) and the level
+$a=\frac32$ (dashed, orange), the set $\{f>a\}$ (thick, red, on the
+$x$-axis) is made of the points above which the graph is higher than
+the dashed line: $\{f>a\}=(\frac\pi6,\frac{5\pi}6)\cup
+(\frac{13\pi}6,\frac{17\pi}6)$, because $\sin x>\frac12$ exactly there. The
+end points (white dots) are excluded: there $f=a$. The function is
+measurable when such a set is measurable for \emph{every} level $a$.}
+\label{measurable-functions:fig:criterion}
+\end{figure}
 
 \begin{example}[Measurable functions]
 \label{measurable-functions:ex:examples}
 \begin{enumerate}[label=(\alph*)]
-  \item The indicator function $\ind_E$ is measurable if and only if
-        $E\in\mathcal A$: the sets $\{\ind_E>a\}$ are $X$, $E$ or
-        $\varnothing$.
+  \item The indicator function $\ind_E$ of a set $E\subset X$ is
+        measurable if and only if $E\in\mathcal A$: the set
+        $\{\ind_E>a\}$ is $X$ for $a<0$, $E$ for $0\le a<1$ and
+        $\varnothing$ for $a\ge1$. In particular the indicator function
+        $\ind_V$ of a Vitali set $V\subset[0,1]$
+        (\cref{measurable-sets:thm:vitali}) is \emph{not} Lebesgue
+        measurable.
   \item Every continuous $f\colon\R^d\to\R$ is Borel measurable:
-        $\{f>a\}=f^{-1}((a,\infty))$ is open.
+        $\{f>a\}=f^{-1}((a,\infty))$ is the preimage of an open set by a
+        continuous function, hence open, hence a Borel set
+        (\cref{measurable-functions:fig:criterion}).
   \item Every monotone $f\colon\R\to\R$ is Borel measurable
         (\cref{measurable-functions:lem:monotone} below).
   \item Dirichlet's function $\ind_\Q$ is Borel measurable, since $\Q$ is a
@@ -127,19 +234,39 @@ measurable.
 \end{lemma}
 
 \begin{proof}
-Let $f$ be increasing, $a\in\R$ and
-$J=\{f>a\}$. (For decreasing $f$, the same argument with the roles of left
-and right exchanged shows that $J$ is $I\cap(-\infty,c)$ or
-$I\cap(-\infty,c]$ with $c=\sup J$.) If $x\in J$ and $y\in I$ with $y>x$, then
-$f(y)\ge f(x)>a$,
-so $y\in J$. If $J$ is not empty, let $c=\inf J\in[-\infty,\infty)$.
-Every $y\in I$ with $y>c$ lies to the right of some point of $J$ (by
-definition of the infimum), so $y\in J$; and no $y<c$ is in $J$. Hence
-$I\cap(c,\infty)\subset J\subset I\cap[c,\infty)$, so $J$ is
-$I\cap(c,\infty)$ or $I\cap[c,\infty)$, a Borel set. By
-\cref{measurable-functions:prop:criterion} (for the trace $\sigma$-algebra
-of $\mathcal B(\R)$ on $I$), $f$ is Borel measurable.
+Here $I$ carries the trace $\mathcal B(I)$ of $\mathcal B(\R)$ on $I$
+(\cref{measure-spaces:def:trace}), whose elements are the sets $I\cap B$
+with $B\in\mathcal B(\R)$.
+
+\emph{Increasing $f$} (that is, $f(x)\le f(y)$ whenever $x\le y$). Let
+$a\in\R$ and $J=\{x\in I:f(x)>a\}$. If $J=\varnothing$, then
+$J\in\mathcal B(I)$. Suppose $J\neq\varnothing$.
+\begin{itemize}
+  \item \emph{$J$ contains every point of $I$ to the right of one of its
+        points.} If $x\in J$ and $y\in I$ with $y>x$, then $f(y)\ge
+        f(x)>a$, so $y\in J$.
+  \item Let $c=\inf J\in[-\infty,\infty)$. If $y\in I$ and $y>c$, then $y$
+        is not a lower bound of $J$, so there is $x\in J$ with $x<y$, and
+        $y\in J$ by the first point. If $y\in I$ and $y<c$, then $y\notin
+        J$, because $c$ is a lower bound of $J$.
+\end{itemize}
+Hence $I\cap(c,\infty)\subset J\subset I\cap[c,\infty)$. These two sets
+differ at most by the point $c$, so $J=I\cap(c,\infty)$ or
+$J=I\cap[c,\infty)$. In both cases $J$ is the intersection of $I$ with a
+Borel set; thus $J\in\mathcal B(I)$. By
+\cref{measurable-functions:prop:criterion} on the measurable space
+$(I,\mathcal B(I))$, the function $f$ is Borel measurable.
+
+\emph{Decreasing $f$.} The function $g=-f$ is increasing, hence Borel
+measurable by the first case. For $a\in\R$, $\{f>a\}=\{g<-a\}$, and
+$\{g<-a\}\in\mathcal B(I)$ by \cref{measurable-functions:prop:criterion}
+applied to $g$ (family $\{g<b\}$). So, by the same proposition applied to
+$f$, the function $f$ is Borel measurable.
 \end{proof}
+
+A monotone function can have infinitely many jumps (countably many, at
+most), so \cref{measurable-functions:lem:monotone} is not a consequence of
+example (b).
 
 \begin{proposition}[Compositions]
 \label{measurable-functions:prop:composition}
@@ -151,8 +278,19 @@ continuous), then $g\circ f$ is measurable.
 \end{proposition}
 
 \begin{proof}
-$(g\circ f)^{-1}(D)=f^{-1}(g^{-1}(D))$, and $g^{-1}(D)\in\mathcal C$.
+Let $D\in\mathcal D$. A point $x$ satisfies $g(f(x))\in D$ if and only if
+$f(x)\in g^{-1}(D)$; so
+\[
+  (g\circ f)^{-1}(D)=f^{-1}\bigl(g^{-1}(D)\bigr).
+\]
+Since $g$ is measurable, $g^{-1}(D)\in\mathcal C$; since $f$ is measurable,
+$f^{-1}(g^{-1}(D))\in\mathcal A$. For the particular case take
+$Y=Z=\R$ and $\mathcal C=\mathcal D=\mathcal B(\R)$; a continuous $g$ is
+Borel measurable by \cref{measurable-functions:ex:examples}(b).
 \end{proof}
+
+For example, if $f\colon X\to\R$ is measurable, then so are $e^f$, $\sin
+f$, $f^2$ and $|f|$, without any computation of level sets.
 
 \begin{pitfall}[Why the target carries Borel sets]
 One might want to call $f\colon\R\to\R$ measurable when preimages of
@@ -161,8 +299,7 @@ functions would qualify: by the pitfall after
 \cref{measurable-sets:thm:not-borel}, even the continuous function
 $\psi^{-1}\colon[0,2]\to[0,1]$ fails, since the preimage of the Lebesgue
 measurable set $M$ is the non-measurable set $\psi(M)$. With Borel sets in
-the
-target, continuous functions are measurable, and so are compositions
+the target, continuous functions are measurable, and so are compositions
 $g\circ f$ with $g$ Borel. The price is that $f\circ g$ need not be
 measurable when $f$ is only Lebesgue measurable, even if $g$ is continuous
 (\cref{measurable-functions:exr:composition}).
@@ -217,24 +354,48 @@ Borel subsets of $[-\infty,\infty]$ are measurable.
 $([-\infty,\infty]\setminus B)\cap\R=\R\setminus(B\cap\R)$ is Borel; and
 $(\bigcup_nB_n)\cap\R=\bigcup_n(B_n\cap\R)$. Let
 $\mathcal G=\sigma(\{(a,+\infty]:a\in\R\})$. Each $(a,+\infty]$ is in
-$\bar{\mathcal B}$, so $\mathcal G\subset\bar{\mathcal B}$. Conversely,
-$\mathcal G$ contains $\{+\infty\}=\bigcap_n(n,+\infty]$ and
-$\{-\infty\}=[-\infty,\infty]\setminus\bigcup_n(-n,+\infty]$, hence
-$\R$. The sets of $\mathcal G$ contained in $\R$ form a $\sigma$-algebra
-on $\R$ (for complements, $\R\setminus B=\R\cap([-\infty,\infty]\setminus
-B)$) containing the half-lines $(a,\infty)=(a,+\infty]\setminus
-\{+\infty\}$, which generate $\mathcal B(\R)$ (proof of
-\cref{measurable-functions:prop:criterion}); so
-$\mathcal B(\R)\subset\mathcal G$. A set $B\in\bar{\mathcal B}$ is the
-union of $B\cap\R$ and of $B\cap\{-\infty,+\infty\}$, so it is in
-$\mathcal G$.
+$\bar{\mathcal B}$ (its intersection with $\R$ is the open set
+$(a,\infty)$), and $\bar{\mathcal B}$ is a $\sigma$-algebra, so $\mathcal
+G\subset\bar{\mathcal B}$.
+
+Conversely, we show $\bar{\mathcal B}\subset\mathcal G$. First, $\mathcal
+G$ contains the two points at infinity and $\R$:
+\begin{gather*}
+  \{+\infty\}=\bigcap_{n\ge1}(n,+\infty],\qquad
+  \{-\infty\}=[-\infty,\infty]\setminus\bigcup_{n\ge1}(-n,+\infty],\\
+  \R=[-\infty,\infty]\setminus\bigl(\{-\infty\}\cup\{+\infty\}\bigr).
+\end{gather*}
+Next, let $\mathcal G_\R=\{B\in\mathcal G:B\subset\R\}$. The collection
+$\mathcal G_\R$ is a $\sigma$-algebra on $\R$: it contains $\varnothing$;
+if $B\in\mathcal G_\R$, then $\R\setminus
+B=\R\cap([-\infty,\infty]\setminus B)\in\mathcal G$; and a countable union
+of sets of $\mathcal G$ contained in $\R$ is a set of $\mathcal G$
+contained in $\R$. The collection $\mathcal G_\R$ contains the half-lines
+$(a,\infty)=(a,+\infty]\setminus\{+\infty\}$, which generate $\mathcal
+B(\R)$ (proof of \cref{measurable-functions:prop:criterion}). Hence
+$\mathcal B(\R)\subset\mathcal G_\R\subset\mathcal G$. Finally, let
+$B\in\bar{\mathcal B}$. Then
+\[
+  B=(B\cap\R)\cup\bigl(B\cap\{-\infty,+\infty\}\bigr),
+\]
+where $B\cap\R\in\mathcal B(\R)\subset\mathcal G$ and
+$B\cap\{-\infty,+\infty\}$ is one of the four sets $\varnothing$,
+$\{-\infty\}$, $\{+\infty\}$, $\{-\infty,+\infty\}$, all in $\mathcal G$.
+Therefore $B\in\mathcal G$.
 
 (ii) By (i) and \cref{measurable-functions:lem:generators}, $f$ is
 measurable if and only if every $\{f>a\}=f^{-1}((a,+\infty])$ is in
-$\mathcal A$. The four families determine each other by the identities
-in the proof of \cref{measurable-functions:prop:criterion}, which hold
-for extended values, and $\{f>a\}=\bigcup_{q\in\Q,\,q>a}\{f>q\}$.
+$\mathcal A$. The identities between the four families, and the
+identities with rational $q$, in the proof of
+\cref{measurable-functions:prop:criterion} compare $f(x)$ with real
+numbers only; they hold also when $f(x)=\pm\infty$ (for instance
+$+\infty\ge a$ and $+\infty>a-\frac1n$ for every $n$). So the rest of that
+proof applies without change.
 \end{proof}
+
+A real-valued function is a particular function with values in
+$[-\infty,\infty]$, and for such a function the two notions of
+measurability agree, since both are characterised by the sets $\{f>a\}$.
 
 % =====================================================================
 \section{Operations on measurable functions}
@@ -249,16 +410,23 @@ measurable, and so is $1/f$ if $f$ does not vanish.
 \end{theorem}
 
 \begin{proof}
-\emph{Sum.} If $f(x)+g(x)>a$, there is a rational $q$ with
-$f(x)>q>a-g(x)$; conversely $f(x)>q$ and $g(x)>a-q$ give $f(x)+g(x)>a$.
-Hence
+\emph{Sum.} Let $a\in\R$. The set $\{f+g>a\}$ cannot be written directly
+with the level sets of $f$ and $g$, because the condition $f(x)>a-g(x)$
+compares $f(x)$ with a number that depends on $x$. A rational number
+placed between the two sides removes the difficulty. If $f(x)+g(x)>a$,
+then $f(x)>a-g(x)$, and since $\Q$ is dense in $\R$ there is a rational
+$q$ with $f(x)>q>a-g(x)$, that is, $f(x)>q$ and $g(x)>a-q$. Conversely, if
+$f(x)>q$ and $g(x)>a-q$ for some rational $q$, then
+$f(x)+g(x)>q+(a-q)=a$. Hence
 \[
   \{f+g>a\}=\bigcup_{q\in\Q}\bigl(\{f>q\}\cap\{g>a-q\}\bigr),
 \]
-a countable union of measurable sets.
+a countable union of sets of $\mathcal A$. Thus, by
+\cref{measurable-functions:prop:criterion}, $f+g$ is measurable.
 
-\emph{Continuous functions of $f$.} $cf$, $|f|$, $f^2$, $f^+$ and $f^-$
-are $h\circ f$ for a continuous $h\colon\R\to\R$, hence measurable by
+\emph{Continuous functions of $f$.} The functions $cf$, $|f|$, $f^2$,
+$f^+$ and $f^-$ are $h\circ f$ for the continuous functions $h(t)=ct$,
+$|t|$, $t^2$, $\max(t,0)$ and $\max(-t,0)$, hence measurable by
 \cref{measurable-functions:prop:composition}. When $f$ does not vanish,
 $1/f=h\circ f$ with $h(t)=1/t$, continuous on the open set
 $\R\setminus\{0\}$. For $O\subset\R$ open, $h^{-1}(O)$ is open in
@@ -267,11 +435,24 @@ $(1/f)^{-1}(O)=f^{-1}(h^{-1}(O))\in\mathcal A$; by
 \cref{measurable-functions:lem:generators} (open sets generate
 $\mathcal B(\R)$), $1/f$ is measurable.
 
-\emph{Product.} $fg=\frac14\bigl((f+g)^2-(f-g)^2\bigr)$.
+\emph{Product.} Expanding the squares gives
+$(f+g)^2-(f-g)^2=4fg$, so
+\[
+  fg=\tfrac14\bigl((f+g)^2-(f-g)^2\bigr).
+\]
+By the previous steps, $f+g$ and $f-g=f+(-1)g$ are measurable, then their
+squares, then the difference of the squares and its multiple by
+$\frac14$.
 
-\emph{Maximum, minimum.} $\{\max(f,g)>a\}=\{f>a\}\cup\{g>a\}$ and
-$\min(f,g)=-\max(-f,-g)$.
+\emph{Maximum, minimum.} The larger of two numbers exceeds $a$ if and only
+if one of them does: $\{\max(f,g)>a\}=\{f>a\}\cup\{g>a\}\in\mathcal A$.
+Then $\min(f,g)=-\max(-f,-g)$ is measurable by the previous steps.
 \end{proof}
+
+None of these implications can be reversed: $|f|$ and $f^2$ can be
+measurable (even constant) for a non-measurable $f$
+(\cref{measurable-functions:exr:abs}), and $f+g$ is measurable for
+$g=-f$, whatever $f$ is.
 
 \begin{theorem}[Limits]
 \label{measurable-functions:thm:limits}
@@ -283,16 +464,57 @@ measurable.
 \end{theorem}
 
 \begin{proof}
-$\sup_nf_n(x)>a$ exactly when some $f_n(x)>a$, so
-$\{\sup_nf_n>a\}=\bigcup_n\{f_n>a\}$. Likewise
-$\{\inf_nf_n<a\}=\bigcup_n\{f_n<a\}$, and the $\{\cdot<a\}$ criterion
-applies. Then $\limsup_nf_n=\inf_k\sup_{n\ge k}f_n$ and
-$\liminf_nf_n=\sup_k\inf_{n\ge k}f_n$. If the sequence converges, its
-limit equals $\limsup_nf_n$. The set of convergence is
-$\{\limsup_nf_n=\liminf_nf_n\}$; for two measurable $g,h$ with values in
-$[-\infty,\infty]$, the set $\{g<h\}=\bigcup_{q\in\Q}(\{g<q\}\cap\{q<h\})$
-is measurable, and $\{g=h\}$ is the complement of $\{g<h\}\cup\{h<g\}$.
+All functions have values in $[-\infty,\infty]$, and we use the criteria
+of \cref{measurable-functions:lem:extended}(ii).
+
+\emph{Supremum and infimum.} Let $a\in\R$. The number $\sup_nf_n(x)$ is
+larger than $a$ if and only if $a$ is not an upper bound of the numbers
+$f_n(x)$, that is, if and only if $f_n(x)>a$ for some $n$. Likewise
+$\inf_nf_n(x)<a$ if and only if $f_n(x)<a$ for some $n$. So
+\[
+  \Bigl\{\sup_nf_n>a\Bigr\}=\bigcup_n\{f_n>a\}\in\mathcal A,\qquad
+  \Bigl\{\inf_nf_n<a\Bigr\}=\bigcup_n\{f_n<a\}\in\mathcal A,
+\]
+and $\sup_nf_n$ is measurable by the criterion with the sets $\{\cdot>a\}$,
+$\inf_nf_n$ by the criterion with the sets $\{\cdot<a\}$.
+
+\emph{Upper and lower limits.} By definition,
+\[
+  \limsup_nf_n=\inf_{k\ge1}g_k\quad\text{with }g_k=\sup_{n\ge k}f_n,
+  \qquad
+  \liminf_nf_n=\sup_{k\ge1}h_k\quad\text{with }h_k=\inf_{n\ge k}f_n .
+\]
+Each $g_k$ is the supremum of the sequence $f_k,f_{k+1},\dots$, hence
+measurable by the first step, and so is each $h_k$. By the first step
+again, applied to the sequences $(g_k)$ and $(h_k)$, the functions
+$\limsup_nf_n$ and $\liminf_nf_n$ are measurable.
+
+\emph{Limit.} If $(f_n(x))$ converges for every $x$, then
+$\lim_nf_n=\limsup_nf_n$, which is measurable.
+
+\emph{Set of convergence.} A sequence of $[-\infty,\infty]$ converges in
+$[-\infty,\infty]$ if and only if its upper and lower limits are equal. So
+the set of convergence is $\{g=h\}$ with $g=\limsup_nf_n$ and
+$h=\liminf_nf_n$, two measurable functions. For any two measurable
+$g,h\colon X\to[-\infty,\infty]$, the set $\{g=h\}$ is measurable. Indeed,
+if $g(x)<h(x)$, there is a rational $q$ with $g(x)<q<h(x)$, and conversely;
+hence
+\[
+  \{g<h\}=\bigcup_{q\in\Q}\bigl(\{g<q\}\cap\{h>q\}\bigr)\in\mathcal A .
+\]
+Exchanging $g$ and $h$, $\{h<g\}\in\mathcal A$. Finally
+$\{g=h\}=X\setminus(\{g<h\}\cup\{h<g\})\in\mathcal A$.
 \end{proof}
+
+\begin{pitfall}[Countably many functions only]
+The proof used that a \emph{countable} union of measurable sets is
+measurable. For an uncountable family the theorem fails. Let $V\subset
+[0,1]$ be a Vitali set and, for each $t\in V$, let $f_t=\ind_{\{t\}}$ on
+$\R$. Each $f_t$ is Lebesgue measurable, because $\{t\}$ is a measurable
+set. But $\sup_{t\in V}f_t(x)$ equals $1$ if $x\in V$ and $0$ otherwise:
+the supremum is $\ind_V$, which is not Lebesgue measurable
+(\cref{measurable-functions:ex:examples}(a)).
+\end{pitfall}
 
 \Cref{measurable-functions:thm:algebra} is about real-valued functions.
 The integral of \cref{ch:integral} also needs a few operations on
@@ -319,34 +541,68 @@ and $c\in\R$.
 \end{lemma}
 
 \begin{proof}
-(i) $\{\max(f,g)>a\}=\{f>a\}\cup\{g>a\}$ and $\{-f>a\}=\{f<-a\}$;
-then $\min(f,g)=-\max(-f,-g)$, and $f^\pm$ are maxima with the constant
+Throughout, measurability is checked with
+\cref{measurable-functions:lem:extended}(ii).
+
+(i) For $a\in\R$, $\{\max(f,g)>a\}=\{f>a\}\cup\{g>a\}$ and
+$\{-f>a\}=\{f<-a\}$ are in $\mathcal A$; so $\max(f,g)$ and $-f$ are
+measurable. Then $\min(f,g)=-\max(-f,-g)$ is measurable, and so are
+$f^+=\max(f,0)$ and $f^-=\max(-f,0)$, maxima with the constant function
 $0$. The sets $\{f<g\}$ and $\{f=g\}$ were shown to be measurable in the
-proof of \cref{measurable-functions:thm:limits}, and $\{f\le g\}$ is the
-complement of $\{g<f\}$. Also $|f|=\max(f^+,f^-)$, since one of the
-two is $0$ at each point. Finally $\{f\ind_E>a\}=\{f>a\}\cap E$ if $a\ge0$
-and $(\{f>a\}\cap E)\cup(X\setminus E)$ if $a<0$, both in $\mathcal A$;
-and $f\ind_E$ equals $f$ on $E$ and $0$ off $E$, so its positive and
-negative parts are $f^\pm$ on $E$ and $0$ off $E$.
+proof of \cref{measurable-functions:thm:limits}, and $\{f\le
+g\}=X\setminus\{g<f\}$. Next, at each point one of the two numbers
+$f^+(x)$, $f^-(x)$ is $0$ and the other one is $|f(x)|$; so
+$|f|=\max(f^+,f^-)$ is measurable. Finally, the function $f\ind_E$
+equals $f$ on $E$ and $0$ on $X\setminus E$. For $a\ge0$, the value $0$
+is not larger than $a$, so $\{f\ind_E>a\}=\{f>a\}\cap E$; for $a<0$, the
+value $0$ is larger than $a$, so $\{f\ind_E>a\}=(\{f>a\}\cap E)\cup
+(X\setminus E)$. Both sets are in $\mathcal A$; therefore $f\ind_E$ is
+measurable. Its positive part is $f^+$ on $E$ and $0$ on $X\setminus E$,
+that is $f^+\ind_E$, and likewise for the negative part.
 
-(ii) \emph{Sum.} The identity
-$\{f+g>a\}=\bigcup_{q\in\Q}(\{f>q\}\cap\{g>a-q\})$ of
-\cref{measurable-functions:thm:algebra} still holds. If $f(x)>q$ and
-$g(x)>a-q$, then $f(x)+g(x)>a$ (sums in $[0,\infty]$). Conversely, let
-$f(x)+g(x)>a$. If both values are finite, a rational $q$ with
-$f(x)>q>a-g(x)$ exists as before. If $f(x)=\infty$, take a rational
-$q>a-g(x)$ (possible since $g(x)\ge0$). If $g(x)=\infty$, take $q=-1<f(x)$.
-\emph{Multiple.} For $c>0$, $\{cf>a\}=\{f>a/c\}$; for $c=0$, $cf=0$.
-\emph{Restriction.} $\{f\ind_E>a\}=\{f>a\}\cap E$ if $a\ge0$, and $X$ if
-$a<0$.
+(ii) \emph{Sum.} We show that the identity
+\[
+  \{f+g>a\}=\bigcup_{q\in\Q}\bigl(\{f>q\}\cap\{g>a-q\}\bigr)
+\]
+of \cref{measurable-functions:thm:algebra} still holds for $f,g$ with
+values in $[0,\infty]$. If $f(x)>q$ and $g(x)>a-q$ for a rational $q$,
+then $f(x)+g(x)>a$ (this is clear if one of the two values is $\infty$,
+and is the addition of two inequalities otherwise). Conversely, let
+$f(x)+g(x)>a$; we look for a rational $q$ with $f(x)>q$ and $g(x)>a-q$.
+\begin{itemize}
+  \item If both values are finite, a rational $q$ with $f(x)>q>a-g(x)$
+        exists as in the proof of \cref{measurable-functions:thm:algebra}.
+  \item If $f(x)=\infty$ and $g(x)<\infty$, take a rational $q>a-g(x)$:
+        then $f(x)=\infty>q$ and $g(x)>a-q$.
+  \item If $g(x)=\infty$, take $q=-1$: then $f(x)\ge0>q$ and
+        $g(x)=\infty>a+1=a-q$.
+\end{itemize}
+So $\{f+g>a\}$ is a countable union of sets of $\mathcal A$, and $f+g$ is
+measurable.
 
-(iii) For $a\in\R$, $\{\tilde h>a\}=\{h>a\}$ if $a\ge0$ and $\{h>a\}\cup
-(X\setminus E)$ if $a<0$, while $\{h>a\}=\{\tilde h>a\}\cap E$. If $h$ is
-$\mathcal A_E$-measurable, the sets $\{h>a\}$ are in $\mathcal A_E\subset
-\mathcal A$, so the sets $\{\tilde h>a\}$ are in $\mathcal A$; if $\tilde h$
-is measurable, the sets $\{\tilde h>a\}\cap E$ are in $\mathcal A$ and
-contained in $E$. Conclude by \cref{measurable-functions:lem:extended}(ii),
-on $X$ and on $E$.
+\emph{Multiple.} For $c>0$, $\{cf>a\}=\{f>a/c\}\in\mathcal A$; for $c=0$,
+$cf=0$ is constant.
+
+\emph{Restriction.} The function $f\ind_E$ is measurable by (i).
+
+(iii) The functions $h$ and $\tilde h$ have the same values on $E$, and
+$\tilde h=0$ on $X\setminus E$. So for $a\in\R$,
+\[
+  \{h>a\}=\{\tilde h>a\}\cap E,\qquad
+  \{\tilde h>a\}=
+  \begin{cases}
+    \{h>a\}&\text{if }a\ge0,\\
+    \{h>a\}\cup(X\setminus E)&\text{if }a<0 .
+  \end{cases}
+\]
+If $h$ is $\mathcal A_E$-measurable, the sets $\{h>a\}$ are in $\mathcal
+A_E\subset\mathcal A$, so by the second identity the sets $\{\tilde
+h>a\}$ are in $\mathcal A$: the function $\tilde h$ is measurable on
+$(X,\mathcal A)$. If $\tilde h$ is measurable, then by the first identity
+the sets $\{h>a\}$ are in $\mathcal A$ and contained in $E$, that is, in
+$\mathcal A_E$: the function $h$ is $\mathcal A_E$-measurable. (Both
+conclusions use \cref{measurable-functions:lem:extended}(ii), on $X$ and
+on $E$.)
 \end{proof}
 
 \begin{keyidea}[Measurability survives limits]
@@ -378,11 +634,20 @@ Let $(X,\mathcal A,\mu)$ be complete (such as $(\R^d,\mathcal L,m)$).
 $\{g>a\}=(\{f>a\}\setminus N)\cup(\{g>a\}\cap N)$. The first set is
 in $\mathcal A$, and the second is a subset of $N$, hence in $\mathcal A$
 by completeness.
-(ii) $f=\limsup_nf_n$ outside a null set, and $\limsup_nf_n$ is
-measurable (\cref{measurable-functions:thm:limits}); apply (i).
+
+
+(ii) Let $N$ be a null set that contains every $x$ for which $f_n(x)$
+does not converge to $f(x)$, and let $g=\limsup_nf_n$, a measurable
+function by \cref{measurable-functions:thm:limits}. For $x\notin N$, the
+sequence $(f_n(x))$ converges to $f(x)$, so $g(x)=f(x)$. Thus $\{f\ne
+g\}\subset N$, that is $f=g$ a.e.; by (i), applied to the measurable
+function $g$, the function $f$ is measurable.
 \end{proof}
 
-Without completeness (ii) can fail
+Without completeness both statements can fail: on $(\R,\mathcal B(\R),m)$
+the function $\ind_M$, with $M$ the non-Borel subset of the Cantor set of
+\cref{measurable-sets:thm:not-borel}, is equal a.e.\ to the measurable
+function $0$ without being Borel measurable
 (\cref{measurable-functions:exr:ae-limit}).
 
 % =====================================================================
@@ -404,12 +669,80 @@ cover $X$, and
   \varphi=\sum_{i=1}^{k}c_i\,\ind_{A_i};
 \end{equation}
 this is the \emph{canonical form} of $\varphi$. Conversely any finite
-linear combination of indicator functions of measurable sets is simple. By
-\cref{measurable-functions:thm:algebra}, sums, products, maxima and minima
-of simple functions are simple. In the Riemann theory, the role of simple
+linear combination $\sum_jb_j\ind_{B_j}$ of indicator functions of
+measurable sets $B_j$ is simple: it is measurable by
+\cref{measurable-functions:thm:algebra} and takes at most $2^m$ values if
+there are $m$ sets (one value for each choice of the sets $B_j$ that
+contain the point). The sets $B_j$ may overlap, and the same simple
+function has many such expressions; the canonical form is the one with
+distinct values on disjoint sets that cover $X$.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\noindent
+\begin{tikzpicture}[x=1.4cm,y=0.42cm]
+  \draw[->] (-0.9,0) -- (3.9,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,6.2);
+  \foreach \x in {1,2,3} \node[below,font=\scriptsize] at (\x,0) {$\x$};
+  \node[below,font=\scriptsize] at (0,0) {$0$};
+  \foreach \y in {2,3,5} {\draw (0.05,\y) -- (-0.05,\y);
+    \node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \draw[very thick,bookaccent] (0,2) -- (2,2);
+  \draw[very thick,bookexample] (1,3) -- (3,3);
+  \node[bookaccent,font=\scriptsize,below] at (1,2) {$2\,\ind_{[0,2]}$};
+  \node[bookexample,font=\scriptsize,above] at (2,3) {$3\,\ind_{[1,3]}$};
+  \node[font=\small] at (1.5,6.6) {the two terms};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=1.4cm,y=0.42cm]
+  \draw[->] (-0.9,0) -- (3.9,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,6.2);
+  \foreach \x in {1,2,3} \node[below,font=\scriptsize] at (\x,0) {$\x$};
+  \node[below,font=\scriptsize] at (0,0) {$0$};
+  \foreach \y in {2,3,5} {\draw (0.05,\y) -- (-0.05,\y);
+    \node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \foreach \x/\y in {1/2,1/5,2/5,2/3,3/3} \draw[dotted] (\x,0) -- (\x,\y);
+  \draw[very thick,bookpitfall] (-0.9,0) -- (0,0);
+  \draw[very thick,bookpitfall] (3,0) -- (3.75,0);
+  \draw[very thick,bookpitfall] (0,2) -- (1,2);
+  \draw[very thick,bookpitfall] (1,5) -- (2,5);
+  \draw[very thick,bookpitfall] (2,3) -- (3,3);
+  \fill[bookpitfall] (0,2) circle (1.6pt) (1,5) circle (1.6pt)
+    (2,5) circle (1.6pt) (3,3) circle (1.6pt);
+  \draw[bookpitfall,fill=white] (1,2) circle (1.6pt) (2,3) circle (1.6pt);
+  \node[bookpitfall,font=\scriptsize,above] at (0.5,2) {$[0,1)$};
+  \node[bookpitfall,font=\scriptsize,above] at (1.5,5) {$[1,2]$};
+  \node[bookpitfall,font=\scriptsize,above] at (2.5,3) {$(2,3]$};
+  \node[font=\small] at (1.5,6.6) {the sum $\varphi$};
+\end{tikzpicture}
+\captionof{figure}{Two expressions of one simple function. Left: the two terms
+$2\,\ind_{[0,2]}$ (blue) and $3\,\ind_{[1,3]}$ (orange), whose sets overlap
+on $[1,2]$. Right: their sum $\varphi$ (red), which takes the four distinct
+values $0$, $2$, $5$, $3$ on the four disjoint sets $\R\setminus[0,3]$,
+$[0,1)$, $[1,2]$, $(2,3]$ of its canonical form; the last three sets are
+written above the matching pieces of the graph (full dots: value taken at
+the end point; white dots: value not taken).}
+\label{measurable-functions:fig:canonical}
+\end{minipage}
+\end{center}
+
+For example, on $X=\R$ the function
+$\varphi=2\,\ind_{[0,2]}+3\,\ind_{[1,3]}$ takes the value $2+3=5$ on
+$[0,2]\cap[1,3]=[1,2]$, the value $2$ on $[0,1)$, the value $3$ on $(2,3]$
+and the value $0$ elsewhere (\cref{measurable-functions:fig:canonical}).
+Its canonical form is therefore
+\[
+  \varphi=0\cdot\ind_{\R\setminus[0,3]}+2\,\ind_{[0,1)}+5\,\ind_{[1,2]}
+  +3\,\ind_{(2,3]} .
+\]
+
+By \cref{measurable-functions:thm:algebra}, sums, products, maxima and
+minima of simple functions are measurable, and they take finitely many
+values; so they are simple. In the Riemann theory, the role of simple
 functions was played by step functions, which are constant on
 \emph{intervals}; here the sets $A_i$ may be any measurable sets, such as
-$\Q\cap[0,1]$.
+$\Q\cap[0,1]$: Dirichlet's function $\ind_\Q$ is simple, and is not a step
+function.
 
 \begin{theorem}[Approximation by simple functions]
 \label{measurable-functions:thm:approximation}
@@ -418,37 +751,8 @@ $0\le\varphi_1\le\varphi_2\le\dots$ with $\varphi_n(x)\to f(x)$ for every
 $x\in X$. The convergence is uniform on every set on which $f$ is bounded.
 \end{theorem}
 
-\begin{proof}
-\emph{Construction.} For $n\ge1$ define
-\[
-  \varphi_n(x)=
-  \begin{cases}
-    \dfrac{\lfloor2^nf(x)\rfloor}{2^n} & \text{if }f(x)<n,\\[6pt]
-    n & \text{if }f(x)\ge n .
-  \end{cases}
-\]
-In words: cut the range $[0,n)$ into intervals of length $2^{-n}$ and round
-$f(x)$ down to the left end point of its interval; above $n$, cap at $n$
-(\cref{measurable-functions:fig:simple}). The function $\varphi_n$ takes the
-finitely many values $j2^{-n}$, $0\le j\le n2^n$, on the sets
-$\{j2^{-n}\le f<(j+1)2^{-n}\}$ (for $j<n2^n$) and $\{f\ge n\}$, which are
-measurable. So $\varphi_n$ is simple and $0\le\varphi_n\le f$.
-
-\emph{Monotone.} Let $x\in X$. If $f(x)\ge n+1$, then
-$\varphi_n(x)=n<n+1=\varphi_{n+1}(x)$. If $n\le f(x)<n+1$, then
-$\varphi_{n+1}(x)$ is $f(x)$ rounded down to a multiple of $2^{-n-1}$, which
-is at least $n$ since $n$ is such a multiple; so $\varphi_{n+1}(x)\ge
-n=\varphi_n(x)$. If $f(x)<n$, rounding down to a multiple of $2^{-n-1}$ is
-at least rounding down to a multiple of $2^{-n}$, because multiples of
-$2^{-n}$ are multiples of $2^{-n-1}$.
-
-\emph{Convergence.} If $f(x)=\infty$, then $\varphi_n(x)=n\to\infty$. If
-$f(x)<\infty$, then for $n>f(x)$ we have $0\le f(x)-\varphi_n(x)<2^{-n}$.
-On a set where $f\le M$, this holds for all $n>M$ at once, so the
-convergence is uniform there.
-\end{proof}
-
-\begin{figure}[ht]
+\begin{center}
+\begin{minipage}{\linewidth}
 \centering
 \begin{tikzpicture}[x=4.6cm,y=3.4cm,
   declare function={f(\x)=0.5+0.35*sin(360*\x)+0.1*\x;}]
@@ -467,7 +771,7 @@ convergence is uniform there.
   \foreach \y/\l in {0.25/\frac14,0.5/\frac12,0.75/\frac34,1/1}
     \node[left] at (0,\y) {$\l$};
 \end{tikzpicture}
-\caption{A function $f$ (red) and, from left to right, the simple
+\captionof{figure}{A function $f$ (red) and, from left to right, the simple
 functions $\varphi_1$, $\varphi_2$, $\varphi_3$ (blue) of
 \cref{measurable-functions:thm:approximation}. Each $\varphi_n$ rounds $f$
 down to a multiple of $2^{-n}$ (grid lines at multiples of $\frac14$), so
@@ -476,7 +780,67 @@ $2^{-n}$ of it. The sets on which $\varphi_n$ is constant are cut out by
 the \emph{values} of $f$, not by a partition of the $x$-axis given in
 advance. The steps are computed by \texttt{tools/chapter5\_figures.py}.}
 \label{measurable-functions:fig:simple}
-\end{figure}
+\end{minipage}
+\end{center}
+
+\begin{proof}
+\emph{Construction.} For $n\ge1$ define
+\[
+  \varphi_n(x)=
+  \begin{cases}
+    \dfrac{\lfloor2^nf(x)\rfloor}{2^n} & \text{if }f(x)<n,\\[6pt]
+    n & \text{if }f(x)\ge n .
+  \end{cases}
+\]
+In words: cut the range $[0,n)$ into intervals of length $2^{-n}$ and round
+$f(x)$ down to the left end point of its interval; above $n$, cap at $n$
+(\cref{measurable-functions:fig:simple}). The function $\varphi_n$ takes the
+finitely many values $j2^{-n}$, $0\le j\le n2^n$, on the sets
+$\{j2^{-n}\le f<(j+1)2^{-n}\}$ (for $j<n2^n$) and $\{f\ge n\}$, which are
+measurable (each is the intersection of $\{f\ge j2^{-n}\}$ and
+$\{f<(j+1)2^{-n}\}$). So $\varphi_n$ is simple. Moreover
+$0\le\varphi_n\le f$: where $f(x)<n$, because $\lfloor t\rfloor\le t$ for
+$t=2^nf(x)$; where $f(x)\ge n$, because $\varphi_n(x)=n$.
+
+\emph{Monotone.} Let $x\in X$; we show $\varphi_n(x)\le\varphi_{n+1}(x)$
+in three cases.
+\begin{itemize}
+  \item If $f(x)\ge n+1$, then $\varphi_n(x)=n<n+1=\varphi_{n+1}(x)$.
+  \item If $n\le f(x)<n+1$, then $\varphi_n(x)=n$ and
+        $\varphi_{n+1}(x)=\lfloor2^{n+1}f(x)\rfloor/2^{n+1}$. As
+        $2^{n+1}f(x)\ge2^{n+1}n$ and $2^{n+1}n$ is an integer,
+        $\lfloor2^{n+1}f(x)\rfloor\ge2^{n+1}n$; so $\varphi_{n+1}(x)\ge
+        n=\varphi_n(x)$.
+  \item If $f(x)<n$, both functions are given by the first formula. Let
+        $t=2^nf(x)$. The integer $2\lfloor t\rfloor$ is at most $2t$, and
+        $\lfloor2t\rfloor$ is the largest integer that is at most $2t$;
+        so $2\lfloor t\rfloor\le\lfloor2t\rfloor$, and
+        \[
+          \varphi_n(x)=\frac{\lfloor t\rfloor}{2^n}
+          =\frac{2\lfloor t\rfloor}{2^{n+1}}
+          \le\frac{\lfloor2t\rfloor}{2^{n+1}}
+          =\frac{\lfloor2^{n+1}f(x)\rfloor}{2^{n+1}}=\varphi_{n+1}(x).
+        \]
+\end{itemize}
+
+\emph{Convergence.} If $f(x)=\infty$, then $\varphi_n(x)=n\to\infty$. If
+$f(x)<\infty$, let $n>f(x)$ and $t=2^nf(x)$. Since $t-1<\lfloor t\rfloor
+\le t$, dividing by $2^n$ gives $f(x)-2^{-n}<\varphi_n(x)\le f(x)$, that
+is
+\[
+  0\le f(x)-\varphi_n(x)<2^{-n}\qquad\text{for every }n>f(x),
+\]
+and $\varphi_n(x)\to f(x)$. On a set $S$ where $f\le M$ for a real number
+$M$, the last inequality holds for all $x\in S$ as soon as $n>M$; hence
+$\sup_{x\in S}|f(x)-\varphi_n(x)|\le2^{-n}$ for $n>M$, and the convergence
+is uniform on $S$.
+\end{proof}
+
+The cap at $n$ is what makes $\varphi_n$ take finitely many values when
+$f$ is unbounded, and what handles the value $f(x)=\infty$. Where $f$ is
+unbounded the convergence is not uniform in general: for $f(x)=1/x$ on
+$(0,1]$, $\sup_x(f(x)-\varphi_n(x))=\infty$ for every $n$, since
+$\varphi_n\le n$.
 
 \begin{example}[One point]
 \label{measurable-functions:ex:one-point}
@@ -492,6 +856,21 @@ $\varphi_4(0.3)=\lfloor\figval{simple-approx}{s4}\rfloor/16=
 \figval{simple-approx}{phi4}$. The errors are below
 $\frac12,\frac14,\frac18,\frac1{16}$, as the proof guarantees.
 \end{example}
+
+\paragraph{Functions of both signs.} For a measurable $f\colon X\to\R$,
+the theorem is applied to $f^+$ and $f^-$ separately. If
+$0\le\varphi_n^{+}\uparrow f^+$ and $0\le\varphi_n^{-}\uparrow f^-$ are
+the simple functions of
+\cref{measurable-functions:thm:approximation}, then
+$\varphi_n=\varphi_n^{+}-\varphi_n^{-}$ is simple and
+\[
+  \varphi_n(x)\to f^+(x)-f^-(x)=f(x)\quad\text{for every }x,\qquad
+  |\varphi_n|\le\varphi_n^{+}+\varphi_n^{-}\le f^++f^-=|f| .
+\]
+So every real measurable function is a pointwise limit of simple
+functions that it dominates in absolute value. This is the form in which
+the approximation theorem is used for functions of both signs in later
+chapters.
 
 % =====================================================================
 \section{Random variables and distributions}
@@ -518,11 +897,15 @@ with $\R\setminus B$ and $\bigcup_nB_n$ Borel when $B$ and the $B_n$ are.
 Each $X^{-1}(B)$ is in $\mathcal F$ because $X$ is measurable.
 \end{proof}
 
-The $\sigma$-algebra $\sigma(X)$ is the information revealed by observing
-$X$. For example, if $\Omega$ is the set
-of outcomes of a die and $X(\omega)=1$ for odd and $0$ for even faces, then
-$\sigma(X)$ is the $\sigma$-algebra $\{\varnothing,\text{odd},\text{even},
-\Omega\}$ of \cref{measure-spaces:ex:sigma}.
+The $\sigma$-algebra $\sigma(X)$ is the smallest $\sigma$-algebra on
+$\Omega$ for which $X$ is measurable: a $\sigma$-algebra for which $X$ is
+measurable must contain every $X^{-1}(B)$. It is the information revealed
+by observing $X$. For example, if $\Omega=\{1,\dots,6\}$ is the set of
+outcomes of a die and $X(\omega)=1$ for odd and $0$ for even faces, then
+$X^{-1}(B)$ is $\varnothing$, $\{1,3,5\}$, $\{2,4,6\}$ or $\Omega$,
+according to which of the values $0$ and $1$ are in $B$; so $\sigma(X)$ is
+the $\sigma$-algebra $\{\varnothing,\{1,3,5\},\{2,4,6\},\Omega\}$ of
+\cref{measure-spaces:ex:sigma}.
 
 A measurable map transports a measure from its domain to its target. That
 the result is a measure needs a proof, which comes first.
@@ -535,9 +918,19 @@ measure on $\mathcal C$.
 \end{lemma}
 
 \begin{proof}
-$f^{-1}(\varnothing)=\varnothing$, and preimages of pairwise disjoint sets
-are pairwise disjoint, with $f^{-1}(\bigcup_nC_n)=\bigcup_nf^{-1}(C_n)$;
-countable additivity of $\mu$ gives that of the new function.
+Write $\nu(C)=\mu(f^{-1}(C))$ for $C\in\mathcal C$; the number $\nu(C)$ is
+defined because $f^{-1}(C)\in\mathcal A$. First
+$\nu(\varnothing)=\mu(f^{-1}(\varnothing))=\mu(\varnothing)=0$. Let
+$C_1,C_2,\dots\in\mathcal C$ be pairwise disjoint. Their preimages are
+pairwise disjoint, because a point $x$ in $f^{-1}(C_i)\cap f^{-1}(C_j)$
+would have $f(x)\in C_i\cap C_j=\varnothing$. Therefore, by
+\eqref{measurable-functions:eq:preimages} and the countable additivity of
+$\mu$,
+\[
+  \nu\Bigl(\bigcup_nC_n\Bigr)=\mu\Bigl(f^{-1}\Bigl(\bigcup_nC_n\Bigr)\Bigr)
+  =\mu\Bigl(\bigcup_nf^{-1}(C_n)\Bigr)=\sum_n\mu\bigl(f^{-1}(C_n)\bigr)
+  =\sum_n\nu(C_n).\qedhere
+\]
 \end{proof}
 
 \begin{definition}[Push-forward measure, distribution]
@@ -551,22 +944,43 @@ $\Prob_X(B)=\Prob(X\in B)$. Its distribution function is
 $F_X(x)=\Prob(X\le x)$.
 \end{definition}
 
-By \cref{measure-spaces:cor:distributions}, the distribution of $X$ is
+Here $\{X\in B\}$ is the usual short notation for the event
+$X^{-1}(B)=\{\omega\in\Omega:X(\omega)\in B\}$, and $\{X\le x\}$ for
+$X^{-1}((-\infty,x])$; so $F_X(x)=\Prob_X((-\infty,x])$ is the
+distribution function of the measure $\Prob_X$ in the sense of
+\cref{measure-spaces:def:distribution}. By
+\cref{measure-spaces:cor:distributions}, the distribution of $X$ is
 determined by $F_X$. Two random variables, possibly on different
 probability spaces, with the same distribution are indistinguishable by
 any statement about probabilities of their values.
 
+For the die above, with $\Prob(\{\omega\})=\frac16$ for each face and
+$X=1$ on odd faces, $X=0$ on even faces: $\Prob_X(\{1\})=\Prob(\{1,3,5\})
+=\frac36=\frac12$ and $\Prob_X(\{0\})=\Prob(\{2,4,6\})=\frac12$, so
+$\Prob_X=\frac12\delta_0+\frac12\delta_1$. A coin toss on the probability
+space $\{\text{heads},\text{tails}\}$, with $Y=1$ for heads and $0$ for
+tails, has the same distribution, although $X$ and $Y$ are defined on
+different spaces.
+
 \begin{example}[An exponential random variable]
 \label{measurable-functions:ex:exponential}
-On $([0,1),\mathcal B,m)$, let $U(\omega)=\omega$ (uniform) and
-$X=-\ln(1-U)$, which is real-valued and measurable as a continuous
-function of $U$. For $x\ge0$,
+On the probability space $([0,1),\mathcal B([0,1)),m)$, let
+$U(\omega)=\omega$. The random variable $U$ is \emph{uniform}:
+$\Prob(U\le t)=m([0,t])=t$ for $0\le t<1$. Let $X=-\ln(1-U)$, which is
+real-valued (as $1-U\in(0,1]$), non-negative, and measurable as a
+continuous function of $U$ (\cref{measurable-functions:prop:composition}).
+For $x\ge0$, since the exponential function is increasing,
 \[
-  F_X(x)=\Prob(-\ln(1-U)\le x)=\Prob(U\le1-e^{-x})=1-e^{-x},
+  -\ln(1-U)\le x\iff\ln(1-U)\ge-x\iff1-U\ge e^{-x}\iff U\le1-e^{-x},
 \]
-and $F_X(x)=0$ for $x<0$. This is the exponential distribution with
-parameter $1$. For instance $\Prob(X\le1)=1-e^{-1}\approx0.632$ and
-$\Prob(X>3)=e^{-3}\approx0.050$.
+and $1-e^{-x}\in[0,1)$; so
+\[
+  F_X(x)=\Prob(-\ln(1-U)\le x)=\Prob(U\le1-e^{-x})=1-e^{-x}.
+\]
+For $x<0$, $F_X(x)=\Prob(X\le x)=0$ because $X\ge0$. This is the
+exponential distribution with parameter $1$. For instance
+$\Prob(X\le1)=1-e^{-1}\approx0.632$ and
+$\Prob(X>3)=1-F_X(3)=e^{-3}\approx0.050$.
 \end{example}
 
 The example generalises: every distribution on $\R$ is the law of a
@@ -575,30 +989,20 @@ and define its \emph{generalised inverse}
 \[
   G(u)=\inf\{x\in\R:F(x)\ge u\},\qquad0<u<1 .
 \]
-The set is non-empty (since $F(x)\to1>u$) and bounded below (since
-$F(x)\to0<u$), so $G(u)$ is a real number.
+The set is non-empty (since $F(x)\to1>u$ as $x\to+\infty$) and bounded
+below (since $F(x)\to0<u$ as $x\to-\infty$, and $F$ is increasing), so
+$G(u)$ is a real number. When $F$ is continuous and strictly increasing,
+$G$ is the inverse function of $F$; for $F(x)=1-e^{-x}$ ($x\ge0$), solving
+$1-e^{-x}=u$ gives $G(u)=-\ln(1-u)$, the function of
+\cref{measurable-functions:ex:exponential}. The definition with an
+infimum also covers jumps and flat stretches of $F$
+(\cref{measurable-functions:fig:inverse-transform}). A random variable $U$
+is \emph{uniform on $(0,1)$} if it takes its values in $(0,1)$ and
+$\Prob(U\le t)=t$ for $0\le t\le1$; for instance $U(\omega)=\omega$ on
+$((0,1),\mathcal B((0,1)),m)$.
 
-\begin{proposition}[Inverse transform sampling]
-\label{measurable-functions:prop:inverse-transform}
-For $0<u<1$ and $x\in\R$, $G(u)\le x$ if and only if $u\le F(x)$.
-Consequently, if $U$ is uniform on $(0,1)$, then $G(U)$ is a random
-variable with distribution function $F$.
-\end{proposition}
-
-\begin{proof}
-If $u\le F(x)$, then $x$ belongs to the set defining $G(u)$, so
-$G(u)\le x$. Conversely, suppose $G(u)\le x$. For every $n$ there is $x_n$
-with $F(x_n)\ge u$ and $x_n<G(u)+\frac1n\le x+\frac1n$; as $F$ is
-increasing, $F(x+\frac1n)\ge u$, and by right-continuity $F(x)\ge u$.
-
-$G$ is increasing: if $u\le u'$, then $\{x:F(x)\ge u'\}\subset
-\{x:F(x)\ge u\}$, so $G(u)\le G(u')$. Hence $G$ is Borel measurable on
-$(0,1)$ (\cref{measurable-functions:lem:monotone}), so $G(U)$ is a random
-variable, and by the equivalence
-$\Prob(G(U)\le x)=\Prob(U\le F(x))=F(x)$.
-\end{proof}
-
-\begin{figure}[ht]
+\begin{center}
+\begin{minipage}{\linewidth}
 \centering
 \begin{tikzpicture}[x=1.15cm,y=3cm]
   \draw[->] (-0.6,0) -- (3.6,0) node[right] {$x$};
@@ -631,7 +1035,7 @@ $\Prob(G(U)\le x)=\Prob(U\le F(x))=F(x)$.
     \node[bookpitfall] at (0.9,3.3) {$G$};
   \end{scope}
 \end{tikzpicture}
-\caption{\Cref{measurable-functions:prop:inverse-transform} for a
+\captionof{figure}{\Cref{measurable-functions:prop:inverse-transform} for a
 distribution function $F$ (left) with an atom of mass $0.2$ at $1$ and no
 mass on $(1,2)$, and its generalised inverse $G$ (right). The jump of $F$
 becomes the flat stretch $G=1$ on $(0.3,0.5]$, so
@@ -642,7 +1046,41 @@ $G(0.75)=\figval{inverse-transform}{G075}$, read off $F$ by going right from $u$
 until $F$ reaches
 it. Data from \texttt{tools/review\_figures.py}.}
 \label{measurable-functions:fig:inverse-transform}
-\end{figure}
+\end{minipage}
+\end{center}
+
+\begin{proposition}[Inverse transform sampling]
+\label{measurable-functions:prop:inverse-transform}
+For $0<u<1$ and $x\in\R$, $G(u)\le x$ if and only if $u\le F(x)$.
+Consequently, if $U$ is uniform on $(0,1)$, then $G(U)$ is a random
+variable with distribution function $F$.
+\end{proposition}
+
+\begin{proof}
+\emph{The equivalence.} Write $S_u=\{y\in\R:F(y)\ge u\}$, so that
+$G(u)=\inf S_u$. If $u\le F(x)$, then $x\in S_u$, so $G(u)=\inf S_u\le x$.
+Conversely, suppose $G(u)\le x$. Let $n\ge1$. As $G(u)+\frac1n$ is not a
+lower bound of $S_u$, there is $x_n\in S_u$ with $x_n<G(u)+\frac1n\le
+x+\frac1n$. Since $F$ is increasing,
+\[
+  F\Bigl(x+\frac1n\Bigr)\ge F(x_n)\ge u\qquad\text{for every }n\ge1 .
+\]
+Since $F$ is right-continuous, $F(x+\frac1n)\to F(x)$ as $n\to\infty$;
+therefore $F(x)\ge u$.
+
+\emph{$G(U)$ is a random variable.} The function $G$ is increasing: if
+$u\le u'$, then $S_{u'}\subset S_u$, so $G(u)=\inf S_u\le\inf
+S_{u'}=G(u')$. Hence, by \cref{measurable-functions:lem:monotone}, $G$ is
+Borel measurable on $(0,1)$; and $G(U)=G\circ U$ is measurable by
+\cref{measurable-functions:prop:composition}.
+
+\emph{Its distribution function.} Let $x\in\R$. By the equivalence, applied
+with $u=U(\omega)$ for each $\omega$, the events $\{G(U)\le x\}$ and
+$\{U\le F(x)\}$ are equal. As $0\le F(x)\le1$ and $U$ is uniform,
+\[
+  \Prob(G(U)\le x)=\Prob(U\le F(x))=F(x).\qedhere
+\]
+\end{proof}
 
 \begin{mlthread}[Sampling and reparameterisation]
 Inverse transform sampling is how a computer that produces uniform random
@@ -687,30 +1125,51 @@ them, with $\eps2^{-k}$ for the $k$-th tolerance.
   B_{k,N}=\bigcup_{n\ge N}\Bigl\{x:|f_n(x)-f(x)|\ge\frac1k\Bigr\},
 \]
 the points where some $f_n$, $n\ge N$, is still $\frac1k$ away from $f$.
-These sets are measurable and decrease in $N$, and their intersection over
-$N$ is empty, since $f_n(x)\to f(x)$. As $\mu(X)<\infty$, continuity from
-above gives $\mu(B_{k,N})\to0$ as $N\to\infty$.
+Fix $k$.
+\begin{itemize}
+  \item Each $B_{k,N}$ is measurable: $|f_n-f|$ is measurable
+        (\cref{measurable-functions:thm:algebra}), so each set
+        $\{|f_n-f|\ge\frac1k\}$ is in $\mathcal A$, and $B_{k,N}$ is a
+        countable union of such sets.
+  \item The sets decrease in $N$: $B_{k,1}\supset B_{k,2}\supset\cdots$,
+        since the union defining $B_{k,N+1}$ has fewer terms.
+  \item Their intersection is empty. Let $x\in X$. As $f_n(x)\to f(x)$,
+        there is $N$ with $|f_n(x)-f(x)|<\frac1k$ for all $n\ge N$, that
+        is, $x\notin B_{k,N}$. So no $x$ is in $\bigcap_NB_{k,N}$.
+\end{itemize}
+As $\mu(B_{k,1})\le\mu(X)<\infty$, continuity from above
+(\cref{measure-spaces:prop:rules}) gives
+\[
+  \lim_{N\to\infty}\mu(B_{k,N})=\mu\Bigl(\bigcap_NB_{k,N}\Bigr)
+  =\mu(\varnothing)=0 .
+\]
 
-\emph{Step 2: discarding them.} Choose $N_k$ with
-$\mu(B_{k,N_k})<\eps2^{-k}$. Let $E=X\setminus\bigcup_kB_{k,N_k}$. Then
-$\mu(X\setminus E)\le\sum_k\eps2^{-k}=\eps$, and on $E$, for every $k$,
-$|f_n-f|<\frac1k$ for all $n\ge N_k$: this is uniform convergence. (Use
-$\eps/2$ in place of $\eps$ to get a strict inequality.)
+\emph{Step 2: discarding them.} For each $k$, by Step~1 choose $N_k$ with
+$\mu(B_{k,N_k})<\eps2^{-k}$. Let
+\[
+  E=X\setminus\bigcup_{k\ge1}B_{k,N_k}\in\mathcal A .
+\]
+By countable subadditivity,
+\[
+  \mu(X\setminus E)=\mu\Bigl(\bigcup_{k\ge1}B_{k,N_k}\Bigr)
+  \le\sum_{k\ge1}\mu(B_{k,N_k})<\sum_{k\ge1}\eps2^{-k}=\eps
+\]
+(the inequality between the two sums is strict because each term on the
+left is strictly smaller than the matching term on the right, and both
+series converge).
+
+\emph{Step 3: uniform convergence on $E$.} Let $k\ge1$. A point $x\in E$
+is not in $B_{k,N_k}$, so $|f_n(x)-f(x)|<\frac1k$ for all $n\ge N_k$. The
+index $N_k$ does not depend on $x$; hence
+\[
+  \sup_{x\in E}|f_n(x)-f(x)|\le\frac1k\qquad\text{for all }n\ge N_k .
+\]
+As $k$ is arbitrary, $\sup_E|f_n-f|\to0$: the convergence is uniform on
+$E$.
 \end{proof}
 
-\begin{pitfall}[Finite measure is needed]
-On $\R$ with Lebesgue measure, $f_n=\ind_{[n,n+1]}$ converges to $0$ at
-every point, but $\sup|f_n|=1$ on every set that contains points of
-infinitely many $[n,n+1]$; a set $E$ with $m(\R\setminus E)<\eps<1$ is such
-a set. So Egorov's theorem fails on spaces of infinite measure
-(\cref{measurable-functions:exr:egorov}). It also cannot give
-$\mu(X\setminus E)=0$: the functions $x^n$ on $[0,1)$ converge to $0$
-pointwise, but a set $E$ with $m([0,1)\setminus E)=0$ meets every
-$[1-\delta,1)$, which has positive measure, so $\sup_Ex^n=1$ for every
-$n$.
-\end{pitfall}
-
-\begin{figure}[ht]
+\begin{center}
+\begin{minipage}{\linewidth}
 \centering
 \begin{tikzpicture}[x=6cm,y=3.6cm]
   \fill[bookpitfall!12] (0.9,0) rectangle (1,1.05);
@@ -726,7 +1185,7 @@ $n$.
   \node[font=\scriptsize,bookpitfall,align=center] at (0.95,1.16) {discarded};
   \node[font=\scriptsize,bookexample] at (0.45,0.92) {$E=[0,0.9]$};
 \end{tikzpicture}
-\caption{Egorov's theorem for $f_n(x)=x^n$ on $[0,1)$, $n=1,2,4,8,16,32$
+\captionof{figure}{Egorov's theorem for $f_n(x)=x^n$ on $[0,1)$, $n=1,2,4,8,16,32$
 (steeper as $n$ grows). On $E=[0,0.9]$ the largest value of $x^n$ is
 $0.9^n$, which tends to $0$ (it is below $0.05$ from $n=\figval{egorov}{N}$ on),
 so the
@@ -734,7 +1193,40 @@ convergence is uniform on $E$. Near $1$ every $x^n$ is close to $1$, so a
 set of positive measure (shaded) has to be discarded, though it can be
 made as small as we like. Data from \texttt{tools/review\_figures.py}.}
 \label{measurable-functions:fig:egorov}
-\end{figure}
+\end{minipage}
+\end{center}
+
+\paragraph{The exceptional set cannot be null.} Egorov's theorem cannot
+give $\mu(X\setminus E)=0$ either. The functions $x^n$ on $[0,1)$ converge
+to $0$ pointwise. Let $E\subset[0,1)$ with $m([0,1)\setminus E)=0$. For
+every $\delta\in(0,1)$ the interval $[1-\delta,1)$ has positive measure
+$\delta$, so $E$ contains a point $x\ge1-\delta$, and
+$\sup_Ex^n\ge(1-\delta)^n$. Letting $\delta\to0$, $\sup_Ex^n=1$ for every
+$n$: the convergence is not uniform on $E$
+(\cref{measurable-functions:fig:egorov}).
+
+
+\paragraph{Convergence almost everywhere is enough.} If $f_n(x)\to f(x)$
+only for $x$ outside a null set $N$, apply the theorem on the measure
+space $X\setminus N$ (with the trace $\sigma$-algebra and the restriction
+of $\mu$), on which the convergence holds at every point. The theorem
+gives a measurable $E\subset X\setminus N$ with $\mu((X\setminus
+N)\setminus E)<\eps$ and uniform convergence on $E$; and
+$\mu(X\setminus E)=\mu(N)+\mu((X\setminus N)\setminus E)<\eps$. This is
+the form in which Egorov's theorem is used in \cref{ch:convergence}.
+
+\begin{pitfall}[Finite measure is needed]
+On $\R$ with Lebesgue measure, $f_n=\ind_{[n,n+1]}$ converges to $0$ at
+every point (for a given $x$, $f_n(x)=0$ as soon as $n>x$). Let $E$ be a
+set with $m(\R\setminus E)<\eps<1$. For every $n$, the interval $[n,n+1]$
+has measure $1>m(\R\setminus E)$, so $[n,n+1]$ is not contained in
+$\R\setminus E$: there is a point $x_n\in E\cap[n,n+1]$, and
+$f_n(x_n)=1$. Thus $\sup_E|f_n|=1$ for every $n$, and the convergence is
+not uniform on $E$. So Egorov's theorem fails on spaces of infinite
+measure (\cref{measurable-functions:exr:egorov}); in the proof, the step
+that fails is continuity from above, since here $B_{k,N}=[N,\infty)$ has
+infinite measure for every $N$.
+\end{pitfall}
 
 \begin{theorem}[Luzin]
 \label{measurable-functions:thm:luzin}
@@ -745,40 +1237,120 @@ $f|_F$ is continuous.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: simple functions.} Let
-$\varphi=\sum_{i=1}^{k}c_i\ind_{A_i}$ in canonical form on $E$. By
-\cref{measurable-sets:lem:inner-closed} choose closed sets $F_i\subset A_i$
-with $m(A_i\setminus F_i)<\eps/k$, and let $F=F_1\cup\dots\cup F_k$,
-closed, with $m(E\setminus F)<\eps$. The $F_i$ are pairwise disjoint closed
-sets, so each point of $F_i$ has a neighbourhood that does not meet the
-other $F_j$ (a finite union of closed sets not containing the point). On
-that neighbourhood, $\varphi|_F$ is constant; so $\varphi|_F$ is
-continuous.
-
-\emph{Step 2: general $f$.} Write $f=f^+-f^-$; applying the following to
-$f^+$ and $f^-$ with $\eps/2$ each and intersecting the closed sets, we may
-assume $f\ge0$. By \cref{measurable-functions:thm:approximation} there are
-simple $\varphi_n\to f$ pointwise on $E$. By Step~1 choose closed
-$F_n\subset E$ with $m(E\setminus F_n)<\eps2^{-n-2}$ and $\varphi_n|_{F_n}$
-continuous. By Egorov's theorem on $(E,\mathcal L\cap E,m)$, there is a
-measurable $E_0\subset E$ with $m(E\setminus E_0)<\eps/8$ on which
-$\varphi_n\to f$ uniformly, and inside it a closed $F_0$ with
-$m(E_0\setminus F_0)<\eps/8$. Let $F=F_0\cap\bigcap_nF_n$, closed, with
+\emph{Step 1: the theorem holds for simple functions.} Let
+$\varphi=\sum_{i=1}^{k}c_i\ind_{A_i}$ be a simple function on $E$, in
+canonical form: the sets $A_i$ are measurable, pairwise disjoint, and
+their union is $E$. By \cref{measurable-sets:lem:inner-closed} (with
+$\eps/(2k)$), choose closed sets $F_i\subset A_i$ with $m(A_i\setminus
+F_i)<\eps/k$, and let $F=F_1\cup\dots\cup F_k$. The set $F$ is closed, as
+a finite union of closed sets. Since the $A_i$ are disjoint and
+$F_i\subset A_i$, the set $E\setminus F$ is the disjoint union of the sets
+$A_i\setminus F_i$, so
 \[
-  m(E\setminus F)\le m(E\setminus F_0)+\sum_nm(E\setminus F_n)
-  <\frac\eps4+\frac\eps4<\eps .
+  m(E\setminus F)=\sum_{i=1}^{k}m(A_i\setminus F_i)<k\cdot\frac\eps k=\eps .
 \]
-On $F$, each $\varphi_n$ is continuous and $\varphi_n\to f$ uniformly, so
-$f|_F$ is continuous, as a uniform limit of continuous functions.
+To see that $\varphi|_F$ is continuous, let $x\in F$, say $x\in F_i$. The
+set $\bigcup_{j\ne i}F_j$ is closed and does not contain $x$ (the $F_j$
+are pairwise disjoint), so there is $r>0$ such that the ball $B(x,r)$ does
+not meet any $F_j$ with $j\ne i$. Then every $y\in F$ with $|y-x|<r$ is in
+$F_i$, where $\varphi=c_i$; thus $\varphi(y)=\varphi(x)$. So
+$\varphi|_F$ is constant near $x$, hence continuous at $x$
+(\cref{measurable-functions:fig:luzin}).
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=10cm,y=0.75cm]
+  \draw[->] (-0.03,0) -- (1.06,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,3.6);
+  \foreach \y in {1,2,3} {\draw (0.006,\y) -- (-0.006,\y);
+    \node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \foreach \x/\l in {0/0,0.3/0.3,0.7/0.7,1/1}
+    \node[below,font=\scriptsize] at (\x,0) {$\l$};
+  \fill[bookpitfall!15] (0.27,0) rectangle (0.33,3.4);
+  \fill[bookpitfall!15] (0.67,0) rectangle (0.73,3.4);
+  \draw[black!45] (0,1) -- (0.3,1);
+  \draw[black!45] (0.3,3) -- (0.7,3);
+  \draw[black!45] (0.7,2) -- (1,2);
+  \draw[black!45,fill=white] (0.3,1) circle (1.4pt) (0.7,2) circle (1.4pt);
+  \fill[black!45] (0.3,3) circle (1.4pt) (0.7,3) circle (1.4pt);
+  \draw[line width=1.8pt,bookaccent] (0,1) -- (0.27,1);
+  \draw[line width=1.8pt,bookaccent] (0.33,3) -- (0.67,3);
+  \draw[line width=1.8pt,bookaccent] (0.73,2) -- (1,2);
+  \draw[line width=1.8pt,bookaccent] (0,0) -- (0.27,0);
+  \draw[line width=1.8pt,bookaccent] (0.33,0) -- (0.67,0);
+  \draw[line width=1.8pt,bookaccent] (0.73,0) -- (1,0);
+  \node[bookaccent,font=\scriptsize,above] at (0.135,0.02) {$F_1$};
+  \node[bookaccent,font=\scriptsize,above] at (0.5,0.02) {$F_2$};
+  \node[bookaccent,font=\scriptsize,above] at (0.865,0.02) {$F_3$};
+  \node[bookpitfall,font=\scriptsize] at (0.5,3.75) {removed: the two shaded
+    strips};
+\end{tikzpicture}
+\captionof{figure}{Step~1 of the proof of \cref{measurable-functions:thm:luzin} for
+the simple function $\varphi=\ind_{[0,0.3)}+3\,\ind_{[0.3,0.7]}
++2\,\ind_{(0.7,1]}$ on $E=[0,1]$ (grey graph, with jumps at $0.3$ and
+$0.7$). The closed sets $F_1=[0,0.27]$, $F_2=[0.33,0.67]$, $F_3=[0.73,1]$
+(blue, on the $x$-axis) lie inside the three sets on which $\varphi$ is
+constant, and are separated by gaps. On $F=F_1\cup F_2\cup F_3$ the
+function $\varphi$ (blue graph) is constant near every point of $F$, hence
+$\varphi|_F$ is continuous, although $\varphi$ is not continuous on $E$.
+The removed set (red strips) has measure $0.12$, and can be made as small
+as we like.}
+\label{measurable-functions:fig:luzin}
+\end{minipage}
+\end{center}
+
+\emph{Step 2: reduction to $f\ge0$.} Suppose the theorem holds for
+non-negative functions, and write $f=f^+-f^-$. Apply the theorem to $f^+$
+and to $f^-$ with $\eps/2$: there are closed sets $F^+,F^-\subset E$ with
+$m(E\setminus F^\pm)<\eps/2$ such that $f^+|_{F^+}$ and $f^-|_{F^-}$ are
+continuous. Then $F=F^+\cap F^-$ is closed, $E\setminus F=(E\setminus
+F^+)\cup(E\setminus F^-)$ has measure less than $\eps$, and
+$f|_F=f^+|_F-f^-|_F$ is continuous. So we may assume $f\ge0$.
+
+\emph{Step 3: $f\ge0$.} By \cref{measurable-functions:thm:approximation}
+there are simple functions $\varphi_n$ on $E$ with $\varphi_n(x)\to f(x)$
+for every $x\in E$.
+\begin{itemize}
+  \item By Step~1, for each $n\ge1$ choose a closed set $F_n\subset E$
+        with $m(E\setminus F_n)<\eps2^{-n-2}$ such that
+        $\varphi_n|_{F_n}$ is continuous.
+  \item By Egorov's theorem on the finite measure space $(E,\mathcal
+        L(E),m)$, there is a measurable $E_0\subset E$ with $m(E\setminus
+        E_0)<\eps/8$ on which $\varphi_n\to f$ uniformly. By
+        \cref{measurable-sets:lem:inner-closed}, there is a closed
+        $F_0\subset E_0$ with $m(E_0\setminus F_0)<\eps/8$. As $E\setminus
+        F_0=(E\setminus E_0)\cup(E_0\setminus F_0)$, we get $m(E\setminus
+        F_0)<\eps/8+\eps/8=\eps/4$.
+\end{itemize}
+Let $F=F_0\cap\bigcap_{n\ge1}F_n$, closed as an intersection of closed
+sets. Since $E\setminus F=(E\setminus F_0)\cup\bigcup_{n\ge1}(E\setminus
+F_n)$,
+\[
+  m(E\setminus F)\le m(E\setminus F_0)+\sum_{n\ge1}m(E\setminus F_n)
+  <\frac\eps4+\sum_{n\ge1}\frac{\eps}{2^{n+2}}
+  =\frac\eps4+\frac\eps4<\eps .
+\]
+On $F$: each $\varphi_n|_F$ is continuous, as the restriction of the
+continuous function $\varphi_n|_{F_n}$ to $F\subset F_n$; and
+$\varphi_n\to f$ uniformly on $F$, because $F\subset F_0\subset E_0$. A
+uniform limit of continuous functions is continuous; therefore $f|_F$ is
+continuous.
 \end{proof}
 
 \begin{intuition}
 Luzin's theorem does \emph{not} say that $f$ is continuous at the points
-of $F$; it says that $f$ \emph{restricted to} $F$ is continuous. Dirichlet's
-function $\ind_\Q$ on $[0,1]$ is discontinuous everywhere, but its
-restriction to the closed set $F=$ ``a large closed subset of the
-irrationals'' (which exists by inner regularity, since the irrationals have
-measure $1$) is the constant $0$.
+of $F$; it says that $f$ \emph{restricted to} $F$ is continuous: for
+$x\in F$ and points $y\in F$ tending to $x$, $f(y)\to f(x)$; points $y$
+outside $F$ are ignored. Dirichlet's function $\ind_\Q$ on $[0,1]$ is
+discontinuous at every point. But the set $A=[0,1]\setminus\Q$ of the
+irrationals is measurable with $m(A)=1$, so by
+\cref{measurable-sets:lem:inner-closed} there is a closed set $F\subset A$
+with $m(A\setminus F)<\eps$, hence $m([0,1]\setminus F)<\eps$; and the
+restriction of $\ind_\Q$ to $F$ is the constant $0$, a continuous
+function. Nor can the exceptional set be removed: no closed set $F$ with
+$m([0,1]\setminus F)=0$ makes $\ind_\Q|_F$ continuous
+(\cref{measurable-functions:exr:luzin-sharp}).
 \end{intuition}
 
 \begin{sources}
@@ -870,4 +1442,13 @@ $u=0.9$.
 \label{measurable-functions:exr:egorov}
 For $f_n=\ind_{[n,n+1]}$ on $\R$, show that there is no measurable
 $E\subset\R$ with $m(\R\setminus E)<1$ on which $f_n\to0$ uniformly.
+\end{exercise}
+
+\begin{exercise}[Luzin's exceptional set cannot be null]
+\label{measurable-functions:exr:luzin-sharp}
+Let $F\subset[0,1]$ be a closed set with $m([0,1]\setminus F)=0$. Show
+that $F=[0,1]$, and deduce that the restriction of Dirichlet's function
+$\ind_\Q$ to $F$ is not continuous.
+\hint{The set $[0,1]\setminus F$ is open in $[0,1]$; a non-empty set of
+this kind contains an interval of positive length.}
 \end{exercise}

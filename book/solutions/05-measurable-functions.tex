@@ -79,3 +79,21 @@ $\sup_E|f_n-0|=1$ for every $n$, and $f_n$ does not converge uniformly to
 $0$ on $E$. Egorov's theorem needs $\mu(X)<\infty$; here the ``mass'' of
 $f_n$ escapes to infinity, as in the tents of
 Example~\ref*{book-why-measure:ex:spike} it escaped into a spike.
+
+% ---------------------------------------------------------------------
+\solution{measurable-functions:exr:luzin-sharp}
+\emph{$F=[0,1]$.} Suppose that there is a point $x\in[0,1]\setminus F$.
+Since $F$ is closed, there is $r>0$ such that $(x-r,x+r)$ does not meet
+$F$. The set $(x-r,x+r)\cap[0,1]$ is an interval that contains $x$ and has
+positive length (at least $\min(r,1)$, since $x\in[0,1]$), and it is
+contained in $[0,1]\setminus F$. So $m([0,1]\setminus F)>0$, which
+contradicts the hypothesis. Hence $[0,1]\setminus F=\varnothing$.
+
+\emph{The restriction is not continuous.} By the first part, the
+restriction of $\ind_\Q$ to $F$ is $\ind_\Q$ on $[0,1]$. Take the rational
+point $x=0$ and the irrational points $y_n=\sqrt2/n\in[0,1]$ ($n\ge2$):
+$y_n\to0$, but $\ind_\Q(y_n)=0$ does not tend to $\ind_\Q(0)=1$. So
+$\ind_\Q|_F$ is not continuous at $0$. The exceptional set
+$E\setminus F$ of Luzin's theorem
+(Theorem~\ref*{book-measurable-functions:thm:luzin}) can be given a
+measure as small as we like, but in general not measure $0$.
