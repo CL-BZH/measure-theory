@@ -3,12 +3,13 @@
 
 % ---------------------------------------------------------------------
 \solution{signed-rn:exr:hahn-unique}
-The set $E=P\setminus P'$ lies in $P\cap N'$. Every measurable $C\subset
-E$ has $\nu(C)\ge0$ (as $C\subset P$) and $\nu(C)\le0$ (as $C\subset N'$),
+The set $E=P\setminus \tilde P$ lies in $P\cap \tilde N$. Every measurable
+$C\subset
+E$ has $\nu(C)\ge0$ (as $C\subset P$) and $\nu(C)\le0$ (as $C\subset \tilde N$),
 so $\nu(C)=0$. Hence $\nu^+(E)=\nu(E\cap P)=0$ and
 $\nu^-(E)=-\nu(E\cap N)=-\nu(\varnothing)=0$, so $|\nu|(E)=0$. The same
-argument with the roles exchanged gives $|\nu|(P'\setminus P)=0$, and
-$|\nu|(P\symdiff P')=0$.
+argument with the roles exchanged gives $|\nu|(\tilde P\setminus P)=0$, and
+$|\nu|(P\symdiff \tilde P)=0$.
 
 % ---------------------------------------------------------------------
 \solution{signed-rn:exr:eps-delta}
@@ -51,27 +52,31 @@ everywhere.
 
 % ---------------------------------------------------------------------
 \solution{signed-rn:exr:three-parts}
-\emph{The discrete parts.} The measures $\mu_{ac}$, $\mu_{sc}$, $\mu'_{ac}$
-and $\mu'_{sc}$ have no atoms (for the absolutely continuous ones,
-$m(\{x\})=0$ gives $\mu_{ac}(\{x\})=\mu'_{ac}(\{x\})=0$). So
-$\mu_d(\{x\})=\mu'_d(\{x\})=\mu(\{x\})$ for every $x$. Let $D'$ be a
-countable set carrying $\mu'_d$, that is $\mu'_d(\R\setminus D')=0$. Then
-every atom $x$ of $\mu$ is in $D'$, since otherwise
-$\mu'_d(\{x\})\le\mu'_d(\R\setminus D')=0$; so $D\subset D'$ and, by
-countable additivity over the countable set $A\cap D'$,
+\emph{The discrete parts.} The measures $\mu_{ac}$, $\mu_{sc}$, $\tilde\mu_{ac}$
+and $\tilde\mu_{sc}$ have no atoms (for the absolutely continuous ones,
+$m(\{x\})=0$ gives $\mu_{ac}(\{x\})=\tilde\mu_{ac}(\{x\})=0$). So
+$\mu_d(\{x\})=\tilde\mu_d(\{x\})=\mu(\{x\})$ for every $x$. Let $\tilde D$ be a
+countable set carrying $\tilde\mu_d$, that is $\tilde\mu_d(\R\setminus \tilde
+D)=0$. Then
+every atom $x$ of $\mu$ is in $\tilde D$, since otherwise
+$\tilde\mu_d(\{x\})\le\tilde\mu_d(\R\setminus \tilde D)=0$; so $D\subset \tilde
+D$ and, by
+countable additivity over the countable set $A\cap \tilde D$,
 \[
-  \mu'_d(A)=\mu'_d(A\cap D')=\sum_{x\in A\cap D'}\mu(\{x\})
+  \tilde\mu_d(A)=\tilde\mu_d(A\cap \tilde D)=\sum_{x\in A\cap \tilde
+D}\mu(\{x\})
   =\sum_{x\in A\cap D}\mu(\{x\})=\mu(A\cap D)=\mu_d(A),
 \]
-the points of $D'\setminus D$ contributing $0$.
+the points of $\tilde D\setminus D$ contributing $0$.
 
 \emph{The other parts.} Subtracting the finite measure $\mu_d$,
-$\mu_{ac}+\mu_{sc}=\mu'_{ac}+\mu'_{sc}$. By the Radon--Nikodym theorem
+$\mu_{ac}+\mu_{sc}=\tilde\mu_{ac}+\tilde\mu_{sc}$. By the Radon--Nikodym theorem
 (Theorem~\ref*{book-signed-rn:thm:lebesgue}, $m$ being $\sigma$-finite),
-$\mu'_{ac}=h'm$ for an integrable $h'\ge0$, as $\mu_{ac}=hm$. So both
+$\tilde\mu_{ac}=\tilde hm$ for an integrable $\tilde h\ge0$, as $\mu_{ac}=hm$.
+So both
 sides are Lebesgue decompositions of the same finite measure with respect
-to $m$, and the uniqueness part of that theorem gives $h=h'$ almost
-everywhere, hence $\mu_{ac}=\mu'_{ac}$, and $\mu_{sc}=\mu'_{sc}$.
+to $m$, and the uniqueness part of that theorem gives $h=\tilde h$ almost
+everywhere, hence $\mu_{ac}=\tilde\mu_{ac}$, and $\mu_{sc}=\tilde\mu_{sc}$.
 
 For example, a mixture of a point mass, a normal distribution and the
 Cantor distribution has all three parts.
