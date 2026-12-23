@@ -201,8 +201,7 @@ $X_n\in\mathcal A$ and $\mu(X_n)<\infty$.
 \end{enumerate}
 \end{example}
 
-\begin{remark}[Why countable: not less, not more]
-\label{measure-spaces:rem:countable}
+\begin{pitfall}[Why countable: not less, not more]
 \emph{Finite additivity is strictly weaker.} On $\Pow(\N)$ let
 $\nu(E)=0$ if $E$ is finite and $\nu(E)=+\infty$ if $E$ is infinite. If
 $E$ and $F$ are disjoint, $E\cup F$ is finite exactly when both are, so
@@ -217,7 +216,7 @@ interval $[0,1]$ is the disjoint union of its points, and
 $m(\{x\})=0$ for each of them; additivity over this uncountable family
 would give $m([0,1])=0$. Countable additivity is the strongest form of
 additivity that Lebesgue measure can have.
-\end{remark}
+\end{pitfall}
 
 \begin{mlthread}[Empirical measures]
 A data set $x_1,\dots,x_n$ is the probability measure
@@ -652,8 +651,7 @@ family contains $X$ (if the total masses agree), is closed under proper
 differences (subtract), and under increasing unions (continuity from
 below), but not obviously under intersections.
 
-\begin{example}[A $\lambda$-system that is not a $\sigma$-algebra]
-\label{measure-spaces:ex:lambda-not-sigma}
+\begin{pitfall}[A $\lambda$-system need not be a $\sigma$-algebra]
 On $X=\{1,2,3,4\}$ let $\mathcal D$ be the collection of subsets with an
 even number of elements: $\varnothing$, the six pairs, and $X$. It is a
 $\lambda$-system: $X\in\mathcal D$; if $A\subset B$ have $|A|$ and $|B|$
@@ -672,7 +670,7 @@ $\lambda$-system $\mathcal D$, while $\sigma(\mathcal C)=\Pow(X)$ is not
 contained in $\mathcal D$ (\cref{measure-spaces:exr:not-unique} computes
 $\sigma(\mathcal C)$ and gives two measures that agree on $\mathcal C$
 but are different).
-\end{example}
+\end{pitfall}
 
 \begin{theorem}[Dynkin's $\pi$-$\lambda$ theorem]
 \label{measure-spaces:thm:pi-lambda}
@@ -761,11 +759,11 @@ $A\in\sigma(\mathcal P)$, $A\cap X_n\uparrow A$, and continuity from below
 gives $\mu(A)=\lim_n\mu(A\cap X_n)=\lim_n\nu(A\cap X_n)=\nu(A)$.
 \end{proof}
 
-\begin{remark}[The two hypotheses]
-\label{measure-spaces:rem:uniqueness-hyp}
+\begin{pitfall}[The two hypotheses of the uniqueness theorem]
 \emph{The $\pi$-system.} Without closure under intersections the
 conclusion fails already on a set with four points
-(\cref{measure-spaces:ex:lambda-not-sigma,measure-spaces:exr:not-unique}).
+(the pitfall before \cref{measure-spaces:thm:pi-lambda}, and
+\cref{measure-spaces:exr:not-unique}).
 
 \emph{The sets $X_n$ of finite measure.} On $\mathcal B(\R)$ let $\mu$ be
 counting measure and $\nu=2\mu$. Every non-empty interval $(a,b]$ is
@@ -775,7 +773,7 @@ $\pi$-system of the intervals $(a,b]$, which generates $\mathcal B(\R)$.
 But $\mu(\{0\})=1\neq2=\nu(\{0\})$. Here no set of the $\pi$-system except
 $\varnothing$ has finite measure, and the subtraction in the proof, which
 needs finite values, is not available.
-\end{remark}
+\end{pitfall}
 
 \begin{corollary}[Lebesgue measure is determined by lengths]
 \label{measure-spaces:cor:lebesgue-unique}
@@ -975,8 +973,7 @@ $(-n,n]\uparrow\R$ of finite measure $F(n)-F(-n)$; they are equal by
 \cref{measure-spaces:thm:uniqueness}.
 \end{proof}
 
-\begin{remark}[Why right-continuous]
-\label{measure-spaces:rem:right-continuous}
+\begin{pitfall}[Why right-continuous]
 Right-continuity is forced by the choice of the intervals $(a,b]$, closed
 on the right. If $\mu$ is a measure with $\mu((a,b])=F(b)-F(a)$ finite,
 then $(a,a+\frac1n]\downarrow\varnothing$, and continuity from above
@@ -991,7 +988,7 @@ union of the intervals $(\frac1{n+1},\frac1n]$, $n\ge1$, each of which has
 $\mu_0=1-1=0$, while $\mu_0((0,1])=1-0=1$. This also shows that finite
 additivity on the algebra is not enough in
 \cref{measure-spaces:thm:extension}.
-\end{remark}
+\end{pitfall}
 
 For $F(x)=x$ this is again Lebesgue measure on $\mathcal B(\R)$. In
 general $\mu_F$ puts mass where $F$ increases, and point masses where $F$
