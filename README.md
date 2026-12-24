@@ -30,12 +30,11 @@ The repository holds three kinds of documents.
   stars (0 to 3), without the full proofs. Every box can be read on its
   own; its corner gives the number and page of the result in the book.
 
-**Status: first draft of the book complete.** All 17 chapters of the book
-and their solutions are drafted and await review. The guide to Capiński &
+**Status.** All 17 chapters of the book and their solutions are complete;
+the text may still be revised. The guide to Capiński &
 Kopp covers all eight chapters, the guide to Axler covers his measure
 theory chapters (1–7, 9, 12), and the guide to Tao covers Sections 1.1–1.7
-and the related articles 2.2–2.4. The Essentials cover all 17 chapters
-and are drafted.
+and the related articles 2.2–2.4. The Essentials cover all 17 chapters.
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
@@ -150,7 +149,8 @@ The data of the quantitative figures are computed by scripts in `tools/`
 ```sh
 python3 tools/disk_grid.py        # grid approximations of the disk (Ch. 1)
 python3 tools/cantor_function.py  # graph of the Cantor function (guide)
-python3 tools/review_figures.py   # the figures added in December 2026 (Ch. 2-17)
+python3 tools/chapters_02_17_figures.py  # figures of Chapters 2 to 17
+python3 tools/chapters_09_12_figures.py  # further figures of Chapters 9 to 12
 python3 tools/check_figures.py    # rerun all scripts; report stale files
 ```
 

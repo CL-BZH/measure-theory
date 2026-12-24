@@ -1,11 +1,10 @@
-"""Data of the figures added to Chapters 9 to 12 in the reader's pass of
-December 2026.
+"""Data of the figures of Chapters 9 to 12.
 
 Each function computes the data of one figure and writes it to
 book/figures/<name>.tex, which the chapter reads with \\input.  Run from
 the repository root:
-    python3 tools/reader_pass_09_12_figures.py            # all figures
-    python3 tools/reader_pass_09_12_figures.py NAME ...   # some of them
+    python3 tools/chapters_09_12_figures.py            # all figures
+    python3 tools/chapters_09_12_figures.py NAME ...   # some of them
 """
 import math
 import sys
@@ -14,7 +13,7 @@ from pathlib import Path
 from figvals import num, values
 
 FIG = Path(__file__).resolve().parent.parent / "book" / "figures"
-SCRIPT = "reader_pass_09_12_figures.py"
+SCRIPT = "chapters_09_12_figures.py"
 GEN = {}
 
 
