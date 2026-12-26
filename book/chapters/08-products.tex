@@ -580,7 +580,7 @@ column $n\ge2$ contains $a_{n,n}=1$ and $a_{n-1,n}=-1$; so
 $\sum_n\sum_ma_{m,n}=1+0+0+\dots=1$. The iterated sums differ. Fubini does
 not apply because $\sum_{m,n}|a_{m,n}|=\infty$; Tonelli applied to $|a|$
 would have detected it. (The same array, indexed from $0$, is the pitfall on
-iterated sums in Chapter~4 of the companion book \emph{Real Analysis}.)
+iterated sums in Chapter~4 of the companion book \realanbook{}.)
 \Cref{products:exr:classic} gives a continuous example on $(0,1]^2$.
 \end{example}
 
@@ -1009,8 +1009,8 @@ Step~4 to $S$ and the Borel set $T([0,1)^n)$ gives
 $c(ST)=m(S(T([0,1)^n)))=c(S)\,c(T)$.
 
 \emph{Step 6: elementary matrices.} Consider the three kinds of elementary
-matrices (\emph{Linear and Multilinear Algebra}, Definition~3.37), whose
-determinants are $-1$, $\lambda$ and $1$ (\emph{Linear and Multilinear Algebra},
+matrices (\linalgbook{}, Definition~3.37), whose
+determinants are $-1$, $\lambda$ and $1$ (\linalgbook{},
 Corollary~5.14(iv), applied to $I_n$). Exchanging two coordinates maps $[0,1)^n$
 onto itself, so $c=1=|\det|$. Multiplying coordinate $i$ by $\lambda\ne0$ maps
 $[0,1)^n$ onto a box whose $i$-th side has length $|\lambda|$ and whose other
@@ -1065,8 +1065,8 @@ $[\lambda y_j,\lambda y_j+1)$, of length $1$ whatever $y_j$ is. So
 $m(A)=\int_{[0,1)^{n-1}}1\,dm^{n-1}=1$, that is, $c=1=|\det|$.
 
 \emph{Step 7: all invertible maps.} $T$ is a product $E_1\cdots E_r$ of
-elementary matrices (\emph{Linear and Multilinear Algebra}, Corollary~3.44), and
-the determinant is multiplicative (\emph{Linear and Multilinear Algebra},
+elementary matrices (\linalgbook{}, Corollary~3.44), and
+the determinant is multiplicative (\linalgbook{},
 Corollary~5.14(i)). By Steps~5 and~6,
 $c(T)=\prod_kc(E_k)=\prod_k|\det E_k|=|\det T|$. This proves (i).
 
@@ -1100,7 +1100,7 @@ and has volume $0$, in agreement with $\det=0$.
 
 For a nonlinear map, the same factor appears point by point, with the
 differential in place of $T$. We state the theorem and refer to
-\emph{Advanced Calculus for Machine Learning} for the proof, which applies
+\acmlbook{} for the proof, which applies
 \cref{products:thm:linear} to the differential on small cubes and
 controls the error uniformly.
 
@@ -1114,14 +1114,13 @@ Lebesgue measurable $f\colon V\to[0,\infty]$,
 \]
 A Lebesgue measurable $f\colon V\to\R$ is integrable on $V$ if and only if
 $(f\circ\varphi)\,|\det D\varphi|$ is integrable on $U$, and the formula
-then holds. (\emph{Advanced Calculus for Machine Learning},
+then holds. (\acmlbook{},
 Theorem~20.1.)
 \end{theorem}
 
 By the inverse function theorem, an injective map of class $C^1$ on an
 open set whose differential is invertible at every point is a
-diffeomorphism onto its image, which is open (\emph{Advanced Calculus for
-Machine Learning}, Corollary~10.5). For a linear $\varphi=T$,
+diffeomorphism onto its image, which is open (\acmlbook{}, Corollary~10.5). For a linear $\varphi=T$,
 $D\varphi=T$ everywhere, and the theorem is \cref{products:thm:linear}(ii)
 applied to $f$, multiplied by $|\det T|$.
 
@@ -1172,7 +1171,7 @@ $\int_{\R^2}f=2\pi\int_0^\infty h(r)\,r\,dr$.
 \emph{Step 1: the map.} Let $U=(0,\infty)\times(0,2\pi)$, $V=\R^2$ minus
 the half-line $L=\{(x,0):x\ge0\}$, and $\varphi(r,\theta)=(r\cos\theta,
 r\sin\theta)$. Both $U$ and $V$ are open ($L$ is closed). We use from
-\emph{Real Analysis} (Theorems~10.14 and~10.15) that $\sin^2+\cos^2=1$,
+\realanbook{} (Theorems~10.14 and~10.15) that $\sin^2+\cos^2=1$,
 that $\frac\pi2$ is the smallest positive zero of the even function
 $\cos$, so $\cos>0$ on $(-\frac\pi2,\frac\pi2)$, and that
 $\sin(x+\frac\pi2)=\cos x$, $\cos(x+\frac\pi2)=-\sin x$. Hence $\sin x=
@@ -1197,8 +1196,7 @@ in $(0,2\pi)$. It is of class $C^1$, with
   \det D\varphi(r,\theta)=\det\begin{pmatrix}\cos\theta&-r\sin\theta\\
   \sin\theta&r\cos\theta\end{pmatrix}=r>0 ,
 \]
-so it is a diffeomorphism (\emph{Advanced Calculus for Machine
-Learning}, Corollary~10.5).
+so it is a diffeomorphism (\acmlbook{}, Corollary~10.5).
 
 \emph{Step 2: the formula.} $L$ lies in the line $\{y=0\}$, so it is
 null (\cref{outer-measure:ex:hyperplane}), and $\int_{\R^2}f=\int_Vf$.
