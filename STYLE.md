@@ -98,6 +98,7 @@ take the stars and the label of the book result they restate:
 
 | Symbol | Macro | Meaning |
 |---|---|---|
+| $(3,1)$ versus $\begin{bmatrix}3\\1\end{bmatrix}$ | `bmatrix`, `bsmallmatrix` | a tuple (vector or point given by numbers): round brackets, commas; a matrix: square brackets, no commas. A vector has a column, it is not one: no transposed tuple, a column of numbers only in a product of matrices |
 | $\lvert I\rvert$, $\lvert B\rvert$ | `\vol{B}` | length of an interval, volume of a box |
 | $\mathcal E(\mathbb R^d)$ | `\Elem` | elementary sets (finite unions of boxes) |
 | $m_0$ | `\mel` | elementary measure |
