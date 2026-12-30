@@ -88,9 +88,10 @@ this guide constructs such a set.
   \item The differentiation theorems are stated for $f\in\mathcal L^1(\R)$. They
         are local statements, and hold for every $f$ that is integrable on each
         bounded interval: apply them to $f\chi_{(-n,n)}$ for each $n$
-        (compare Exercise~4B.4). The book states
-        Theorem~\bookref{differentiation:thm:ldt} for such functions from the
-        start.
+        (compare Exercise~4B.4). In 4.19 the function $g$ is then
+        $g(x)=\int_0^xf$, because $\int_{-\infty}^xf$ need not exist. The book
+        states Theorem~\bookref{differentiation:thm:ldt} for such functions from
+        the start.
   \item If $f$ is integrable on no interval around $b$ (Exercise~3A.12), there
         is no finite average, and $f^*(b)=\infty$ (Exercise~4B.5).
 \end{itemize}
@@ -102,8 +103,8 @@ the density at $b$ is $1$ or $0$, then the proportions of $E$ in $(b-t,b)$ and
 in $(b,b+t)$ also tend to $1$ or to $0$; the solution of Exercise~4B.10 proves
 it.
 
-A density strictly between $0$ and $1$ says nothing about the two sides
-separately. At $0$, the sets $[0,\infty)$ and $\bigcup_{n\ge1}\{x:
+A density strictly between $0$ and $1$ does not determine the proportions on the
+two sides, only the limit of their mean. At $0$, the sets $[0,\infty)$ and $\bigcup_{n\ge1}\{x:
 \frac{2n+1}{2n(n+1)}<|x|\le\frac1n\}$ both have density $\frac12$: the first one
 fills one side, the second one about half of each side (Exercise~4B.9).
 \end{pitfall}
@@ -192,7 +193,8 @@ $z\in I\cap J$. For $x\in I$ we have $|x-z|<|I|\le|J|$ and
 $|z-q|<\frac12|J|$. So $|x-q|<\frac32|J|$, which says that $x\in3*J$.}
 
 \axhint{4A.6}{Verify the formula of Example~4.7 for $(\chi_{[0,1]})^*$.}{if
-$0<b<1$, small intervals around $b$ lie in $[0,1]$. Let $b\le0$. The average
+$0<b<1$, small intervals around $b$ lie in $[0,1]$, and no average is greater
+than $1$. Let $b\le0$. The average
 over $[b-t,b+t]$ is $0$ for $t\le-b$. For $-b\le t\le1-b$ it is
 $\frac{b+t}{2t}=\frac12+\frac b{2t}$, which increases (in the wide sense) with
 $t$; for $t\ge1-b$ it is $\frac1{2t}$, which decreases. So the best $t$ is
@@ -234,8 +236,8 @@ The supremum is therefore attained at $t=1-b$ or at $t=3-b$:
 \[
   h^*(b)=\max\Bigl(\frac1{2(1-b)},\,\frac1{3-b}\Bigr).
 \]
-The first number is the larger one if and only if $3-b\ge2(1-b)$, that is,
-$b\ge-1$.
+The first number is at least as large as the second one if and only if
+$3-b\ge2(1-b)$, that is, $b\ge-1$.
 
 \emph{Case $1\le b\le\frac32$.} The interval $[b-t,b+t]$ reaches the point $1$
 for $t=b-1$, the point $2$ for $t=2-b$, the point $0$ for $t=b$ and the point
