@@ -82,8 +82,8 @@ the pair has the joint density $\lambda e^{-\lambda x}\mu e^{-\mu y}$ on
 $(0,\infty)^2$. The event $\{X<Y\}$ is $\{(X,Y)\in B\}$ with
 $B=\{(x,y):x<y\}$.
 
-By Tonelli, integrating first in $y$ over $(x,\infty)$ and using $\int_x^\infty\mu e^{-\mu y}\,dy=\bigl[-e^{-\mu y}\bigr]_x^\infty
-=e^{-\mu x}$,
+By Tonelli, integrating first in $y$ over $(x,\infty)$ and using
+$\int_x^\infty\mu e^{-\mu y}\,dy=\bigl[-e^{-\mu y}\bigr]_x^\infty=e^{-\mu x}$,
 \[
   \Prob(X<Y)=\int_0^\infty\lambda e^{-\lambda x}
   \Bigl(\int_x^\infty\mu e^{-\mu y}\,dy\Bigr)dx
@@ -186,16 +186,16 @@ corners are then the values of two independent signs.
 
 % ---------------------------------------------------------------------
 \solution{expectation:exr:inversion}
-\emph{Step 1: the limit of the densities.} In the proof of Theorem~\ref*{book-expectation:thm:uniqueness}, $X+\sigma Z$
-has the density
+\emph{Step 1: the limit of the densities.} In the proof of
+Theorem~\ref*{book-expectation:thm:uniqueness}, $X+\sigma Z$ has the density
 $p_\sigma(z)=\frac1{2\pi}\int e^{-itz}\varphi_X(t)e^{-\sigma^2t^2/2}\,dt$.
 The integrand is bounded by $|\varphi_X|$, integrable, so as $\sigma\to0$,
 $p_\sigma(z)\to p(z)=\frac1{2\pi}\int e^{-itz}\varphi_X(t)\,dt$ for every
 $z$, by dominated convergence, with
 $|p_\sigma|,|p|\le\frac1{2\pi}\int|\varphi_X|$.
 
-The function $p$ is bounded. It is continuous by dominated convergence, and real, as a limit of the real
-functions $p_\sigma$.
+The function $p$ is bounded. It is continuous by dominated convergence, and
+real, as a limit of the real functions $p_\sigma$.
 
 \emph{Step 2: the probability of an interval.} For $a<b$,
 $\Prob(a<X+\sigma Z\le b)=\int_a^bp_\sigma\to\int_a^bp$ by
@@ -211,12 +211,15 @@ $\Prob(a<X\le b)=\int_a^bp$ for all $a<b$ outside the countable set of
 atoms of $\Prob_X$; by right-continuity of both sides in $a$ and $b$, for
 all $a<b$.
 
-\emph{Step 3: $p$ is a density of $X$.} In particular $\int_a^bp\ge0$ for all intervals, so the
-continuous $p$ is $\ge0$.
+\emph{Step 3: $p$ is a density of $X$.} In particular $\int_a^bp\ge0$ for all
+intervals, so the continuous $p$ is $\ge0$.
 
-The measures $\Prob_X$ and $pm$ agree on the
-$\pi$-system of intervals $(a,b]$ and are finite, so they are equal: $p$
-is a density of $X$.
+The measures $\Prob_X$ and $pm$ agree on the intervals $(a,b]$, which form a
+$\pi$-system together with $\varnothing$ and generate $\mathcal B(\R)$. The
+intervals $(-k,k]$ increase to $\R$, and their measure is at most $1$.
+Therefore, by the uniqueness theorem for measures
+(Theorem~\ref*{book-measure-spaces:thm:uniqueness}), the two measures are equal:
+$p$ is a density of $X$.
 
 % ---------------------------------------------------------------------
 \solution{expectation:exr:geometric}
@@ -231,8 +234,8 @@ Proposition~\ref*{book-expectation:prop:gf}(ii) are the values at $1$:
   G_X'(s)=\frac{p(1-qs)+pqs}{(1-qs)^2}=\frac p{(1-qs)^2},\qquad
   G_X''(s)=\frac{2pq}{(1-qs)^3}.
 \]
-At $s=1$ we have $1-qs=1-q=p$, so $\E[X]=G_X'(1)=\frac1p$ and $\E[X(X-1)]=G_X''(1)=
-\frac{2q}{p^2}<\infty$; so $\E[X^2]<\infty$ and
+At $s=1$ we have $1-qs=1-q=p$, so $\E[X]=G_X'(1)=\frac1p$ and
+$\E[X(X-1)]=G_X''(1)=\frac{2q}{p^2}<\infty$; so $\E[X^2]<\infty$ and
 \[
   \operatorname{Var}X=\frac{2q}{p^2}+\frac1p-\frac1{p^2}
   =\frac{2q+p-1}{p^2}=\frac{q}{p^2}=\frac{1-p}{p^2}.

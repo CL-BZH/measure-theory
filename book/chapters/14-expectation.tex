@@ -422,9 +422,9 @@ area under each curve is $1$.}
 \section{Inequalities}
 \label{expectation:sec:inequalities}
 % =====================================================================
-Often the whole law of $X$ is not known, only its mean, or its mean and its
-variance. The next inequalities bound the probability that $|X|$ is large, or
-that $X$ is far from its mean, from these numbers alone.
+Often the whole law of $X$ is not known, only the mean of $|X|$, or the mean
+and the variance of $X$. The next inequalities bound the probability that $|X|$
+is large, or that $X$ is far from its mean, from these numbers alone.
 
 \begin{proposition}[Markov and Chebyshev]
 \label{expectation:prop:chebyshev}
@@ -714,14 +714,13 @@ two values, and the supporting line that the proof uses.\withnextfigure
 \end{tikzpicture}
 \caption{Jensen's inequality for $\varphi(x)=x^2$ and $X$ equal to $0.2$
 with probability $0.6$ and to $1.8$ with probability $0.4$. The point
-$(\E[X],\E[\varphi(X)])=(\figval{jensen}{EX},\figval{jensen}{Ephi})$ (red) is the
-weighted average of the two
+$(\E[X],\E[\varphi(X)])=(\figval{jensen}{EX},\figval{jensen}{Ephi})$ (red) is
+the weighted average of the two
 points of the graph, so it lies on the chord between them, above the
-graph, where $\varphi(\E[X])\approx\figval{jensen}{phiEX}$ (blue). The proof uses
-the
-supporting line at $\E[X]$, of slope $c=\figval{jensen}{c}$ (green): $\varphi(X)$
-lies
-above it, and so does its average. Data from
+graph, where $\varphi(\E[X])\approx\figval{jensen}{phiEX}$ (blue). The proof
+uses the supporting line at $\E[X]$, of slope $c=\figval{jensen}{c}$ (green):
+the two points of the graph lie above this line, and so does their weighted
+average. Data from
 \texttt{tools/chapters\_02\_17\_figures.py}.}
 \label{expectation:fig:jensen}
 \end{figure}
@@ -755,19 +754,19 @@ $\E[\varphi(X)]=\E[\varphi(X)^+]-\E[\varphi(X)^-]$ is defined in
 $(-\infty,\infty]$.
 
 \emph{Step 3: the inequality.} If $\E[\varphi(X)]=\infty$ there is nothing
-to prove. Otherwise $\varphi(X)$ is integrable, and monotonicity and
-linearity of the expectation give
+to prove. Otherwise $\varphi(X)$ is integrable. As $x_0=\E[X]$, monotonicity
+and linearity of the expectation give
 \[
   \E[\varphi(X)]\ge\E[\ell(X)]=\varphi(x_0)+c\,(\E[X]-x_0)
-  =\varphi(x_0)=\varphi(\E[X]),
+  =\varphi(x_0)=\varphi(\E[X]).
+  \qedhere
 \]
-because $x_0=\E[X]$.
 \end{proof}
 
 \begin{intuition}
 For a convex $\varphi$, averaging and then applying $\varphi$ gives at most
-what applying $\varphi$ and then averaging gives: the chord lies above the
-graph.
+what applying $\varphi$ and then averaging gives: the chord is nowhere below
+the graph.
 
 With $\varphi(x)=x^2$ this is $(\E[X])^2\le\E[X^2]$, that is
 $\operatorname{Var}(X)\ge0$: a way to remember the direction of the
@@ -809,10 +808,11 @@ and then $p=F_X'$ almost everywhere.
 The result $X$ of a die has no density: $\Prob(X=1)=\frac16$, while
 $\int_{\{1\}}p\,dm=0$ for every $p$, because $\{1\}$ is a null set.
 
-The law determines the density only up to a null set: a density can be
-changed on a null Borel set and is still a density of the same variable. For
-instance $\ind_{[0,1]}$ and $\ind_{(0,1)}$ are both densities of a uniform
-variable. ``The density of $X$'' means one of these functions.
+The law determines the density only up to a null set: a density of $X$ that is
+replaced on a null set by other values, in such a way that it remains a Borel
+function, is still a density of $X$. For instance $\ind_{[0,1]}$ and
+$\ind_{(0,1)}$ are both densities of a uniform variable. ``The density of $X$''
+means one of these functions.
 
 \emph{The question.} Let $X$ have the density $p$. What is the density of
 $g(X)$? One cannot simply carry the values of $p$ along. For $U$ uniform on
@@ -828,6 +828,7 @@ dimension. It is the case $n=1$ of \cref{products:thm:change}, which rests on
 a theorem quoted from \acmlbook{}; in one dimension the uniqueness theorem for
 measures gives a direct proof.
 
+\Needspace{7\baselineskip}
 \begin{lemma}[Change of variables on $\R$]
 \label{expectation:lem:substitution}
 Let $I,J$ be open intervals and $h\colon J\to I$ a bijection that is
@@ -1131,7 +1132,8 @@ determinant.
 \label{expectation:prop:transformation-n}
 Let $U,V\subset\R^n$ be open and $g\colon U\to V$ a $C^1$ diffeomorphism.
 Let the random vector $X$ have a density $p$, with $X\in U$ almost surely.
-Then $Y=g(X)$ has the density
+Then $Y=g(X)$ (with any constant value on the null event $\{X\notin U\}$) has
+the density
 \[
   q(y)=p\bigl(g^{-1}(y)\bigr)\,\bigl|\det Dg^{-1}(y)\bigr|
   \quad(y\in V),\qquad q=0\text{ outside }V .
@@ -1312,12 +1314,13 @@ determine the joint law, and the joint density is the product.
 \begin{proposition}[Independence and densities]
 \label{expectation:prop:joint}
 Let $X,Y$ have densities $p,q$. Then $X$ and $Y$ are independent if and
-only if $(X,Y)$ has the joint density $p(x)q(y)$.
+only if $(X,Y)$ has the joint density $(x,y)\mapsto p(x)q(y)$.
 \end{proposition}
 
 \begin{proof}
-Let $\rho$ be the measure on $\mathcal B(\R^2)$ with density $p(x)q(y)$
-with respect to $m^2$. For Borel $A,B\subset\R$, Tonelli's theorem gives
+Let $\rho$ be the measure on $\mathcal B(\R^2)$ with density
+$(x,y)\mapsto p(x)q(y)$ with respect to $m^2$. For Borel $A,B\subset\R$,
+Tonelli's theorem gives
 \[
   \rho(A\times B)=\int_A\Bigl(\int_Bp(x)q(y)\,dy\Bigr)dx
   =\int_Ap(x)\,dx\int_Bq(y)\,dy=\Prob_X(A)\,\Prob_Y(B).
@@ -1327,7 +1330,7 @@ values on rectangles (\cref{products:thm:product}); hence
 $\rho=\Prob_X\otimes\Prob_Y$. By \cref{probability-spaces:cor:rv}, $X$ and
 $Y$ are independent if and only if
 $\Prob_{(X,Y)}=\Prob_X\otimes\Prob_Y=\rho$, that is, if and only if
-$(X,Y)$ has the joint density $p(x)q(y)$.
+$(X,Y)$ has the joint density $(x,y)\mapsto p(x)q(y)$.
 \end{proof}
 
 In \cref{expectation:ex:triangle} the variables are not independent: the event
@@ -2231,8 +2234,8 @@ functions), which gives uniqueness.
   \item Independence: joint density $p(x)q(y)$; $\E[XY]=\E[X]\,\E[Y]$;
         variances add; the law of a sum is a convolution.
   \item For $X$ with values in $\N_0$, $G_X(s)=\E[s^X]$ determines the
-        law, gives the factorial moments as limits of derivatives at
-        $1^-$; and $G_{X+Y}=G_XG_Y$ for independent $X,Y$.
+        law, and $\E[X(X-1)\cdots(X-j+1)]$ is the limit of $G_X^{(j)}$ at
+        $1^-$; $G_{X+Y}=G_XG_Y$ for independent $X,Y$.
   \item $\varphi_X(t)=\E[e^{itX}]$: products for independent sums,
         moments as derivatives, $e^{-t^2/2}$ for the standard normal, and
         $\varphi_X$ determines the law of $X$.
