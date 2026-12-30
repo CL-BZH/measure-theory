@@ -735,7 +735,8 @@ and in (iii), on the right, for three sets $E_1,E_2,E_3$.\withnextfigure
   \node at (-1.75,0) {$E_3$};
   \node at (0.55,0) {$E_2\setminus E_3$};
   \node at (2.6,0) {$E_1\setminus E_2$};
-  \node[below] at (0,-1.6) {$E_1\supset E_2\supset E_3$: pass to $E_1\setminus E_n$};
+  \node[below] at (0,-1.6) {$E_1\supset E_2\supset E_3$: pass to $E_1\setminus
+  E_n$};
 \end{tikzpicture}
 \caption{The proof of \cref{measurable-sets:cor:rules}, for three sets.
 Left: the increasing sets $E_1$ (blue), $E_2$ (blue and green), $E_3$ (all
@@ -1308,8 +1309,8 @@ does (\cref{ch:measure-spaces}).
 The Cantor function is a continuous increasing function on $[0,1]$ that
 climbs from $0$ to $1$ while being constant on every interval removed in
 the construction of the Cantor set: all its increase happens on a null
-set. (Increasing means that $x\le y$ implies $F(x)\le F(y)$; strictly
-increasing, that $x<y$ implies $F(x)<F(y)$.)
+set. (As always, increasing means that $x\le y$ implies $F(x)\le F(y)$: a
+function that is constant on an interval can be increasing.)
 
 The function reappears in \cref{ch:differentiation} as the standard example of a
 continuous increasing function that is not the integral of its
@@ -1512,7 +1513,8 @@ $B\subset J$ is Borel, then $g^{-1}(B)$ is Borel.
 
 \begin{proof}
 There is no formula for a general Borel set $B$, so we cannot start from $B$.
-Instead we collect all the sets for which the conclusion holds. Let
+Instead we collect all the ``good'' sets, those for which the conclusion holds,
+and show that all Borel sets are among them. Let
 $\mathcal D$ be the collection of sets $B\subset\R$ such that
 $g^{-1}(B\cap J)$ is Borel.
 
@@ -1536,6 +1538,24 @@ sets; therefore, by \cref{measurable-sets:lem:generated}, $\mathcal
 D\supset\mathcal B(\R)$. If $B\subset J$ is Borel, then $B\in\mathcal D$ and
 $B\cap J=B$; hence $g^{-1}(B)$ is Borel.
 \end{proof}
+
+\begin{keyidea}[The good sets principle]
+\pagelabel{measurable-sets:box:good-sets}
+This proof is a model for many others. Suppose that all the sets of a generated
+$\sigma$-algebra $\sigma(\mathcal C)$ have to be shown to have a certain
+property. Its sets are not given by a formula, so we do not start from one of
+them. We call the sets that have the property \emph{good}, and show that
+\begin{itemize}
+  \item the good sets form a $\sigma$-algebra;
+  \item every set of $\mathcal C$ is good.
+\end{itemize}
+Then the good sets contain $\sigma(\mathcal C)$, because $\sigma(\mathcal C)$ is
+contained in every $\sigma$-algebra that contains $\mathcal C$
+(\cref{measurable-sets:lem:generated}).
+
+In the proof above, $\mathcal C$ is the collection of the open sets, and $B$ is
+good when $g^{-1}(B\cap J)$ is Borel.
+\end{keyidea}
 
 \begin{theorem}[A measurable set that is not Borel]
 \label{measurable-sets:thm:not-borel}
@@ -1690,8 +1710,9 @@ constructing one, in Exercise~1.4.16.
 
 \textbf{Capi\'nski \& Kopp.} Sections~2.3--2.5 start from
 Carath\'eodory's criterion (Definition~2.3) and prove that the measurable
-sets form a $\sigma$-field on which outer measure is countably additive
-(Theorem~2.8), approximation by open and closed sets (Theorem~2.12,
+sets form a $\sigma$-field (their word for a $\sigma$-algebra) on which outer
+measure is countably additive (Theorem~2.8), approximation by open and closed
+sets (Theorem~2.12,
 Exercise~2.8), monotone continuity (Theorem~2.13), and that Borel sets are
 measurable (Section~2.5). The Cantor function (their ``Lebesgue function'') is
 defined with ternary digits in Section~2.1, and its continuity is Exercise~2.3;

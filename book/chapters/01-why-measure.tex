@@ -177,6 +177,11 @@ the sum telescoping to $n^2-0^2$; for $n=8$ it is
 $0.3984375-0.2734375=0.125=1/8$.
 \end{example}
 
+In this book \emph{increasing} is meant in the wide sense: $x\le y$ implies
+$f(x)\le f(y)$, so that a constant function is increasing. When $x<y$ implies
+$f(x)<f(y)$, we say \emph{strictly increasing}. The word \emph{decreasing} is
+used in the same way.
+
 Adding points to a partition can only tighten the trap. Here is a case with
 one added point.
 
@@ -858,7 +863,9 @@ point, and it is not Riemann integrable.
 
 The exact condition comes in \cref{ch:riemann-lebesgue}: a bounded function is
 Riemann integrable if and only if its set of discontinuities is ``negligible'',
-in a sense defined there (\cref{riemann-lebesgue:thm:criterion}).
+that is, can be covered by countably many intervals of total length as small as
+we like (\cref{riemann-lebesgue:thm:criterion}); such a set is called a null set
+in \cref{ch:outer-measure}.
 
 We now turn to limits. When does $f_k\to f$ imply $\int_a^bf_k\to\int_a^bf$?
 Recall that $f_k\to f$ \emph{uniformly} on $[a,b]$ when
@@ -1389,7 +1396,8 @@ for series:
         taken ``in bulk'' rather than one after the other (Godement's image).
         The one exception is a series of terms $u_n\ge0$, for which
         $\sum_{n\in\N}u_n=+\infty$ is allowed, since a divergent series of
-        non-negative terms diverges in every order.
+        non-negative terms diverges in every order
+        (\cref{integral:prop:families}).
 \end{itemize}
 We do the same for integrals:
 \begin{itemize}
@@ -1667,7 +1675,7 @@ endpoint, here $r_k$). So
   \int_{[0,1]}f\,dm=\sum_k2^{-k}\int_{[0,1]}g_k\,dm
   =\sum_k2^{-k}\,2\sqrt{1-r_k}\le2 ,
 \]
-as expected.
+as expected. \Cref{integral:ex:repairs}(b) writes this computation out.
 \end{example}
 
 \subsection{Limits}
@@ -1959,7 +1967,9 @@ The ramps approach $\ind_{(1/2,1]}$, which is Riemann integrable. So in
 this example the hole disappears if we enlarge $C([0,1])$ to all Riemann
 integrable functions.
 
-This does not work in general. There are Cauchy sequences of step functions
+This does not work in general. A \emph{step function} on $[0,1]$ is a finite
+linear combination of indicator functions of intervals, such as
+$\ind_{(1/2,1]}$. There are Cauchy sequences of step functions
 (for $d_1$) that no Riemann integrable function has as a limit. We construct
 one in \cref{ch:riemann-lebesgue} (\cref{riemann-lebesgue:prop:holes}), with
 the help of a Cantor set of positive length.

@@ -150,18 +150,45 @@ of the volumes of its maximal dyadic cubes
 
 % ---------------------------------------------------------------------
 \solution{outer-measure:exr:gdelta}
-If $\mout(E)=\infty$, take $G=\R^d$, which is open. Otherwise, by outer
-regularity (Proposition~\ref*{book-outer-measure:prop:outer-regular}),
-for each $n$ there is an open $U_n\supset E$ with
-$\mout(U_n)\le\mout(E)+\frac1n$. Let $G=\bigcap_nU_n$, a $G_\delta$ set
-containing $E$. By monotonicity, for every $n$,
+\emph{(a)} For every $n$, each $r_k$ lies in $U_n$, so $G$ contains
+$\Q\cap[0,1]$. By monotonicity, countable subadditivity and
+Theorem~\ref*{book-outer-measure:thm:elementary},
 \[
-  \mout(E)\le\mout(G)\le\mout(U_n)\le\mout(E)+\frac1n,
+  \mout(G)\le\mout(U_n)\le\sum_{k=1}^{\infty}2\cdot2^{-n-k}=2^{1-n}
+  \qquad\text{for every }n ;
 \]
-so $\mout(G)=\mout(E)$.
+therefore $\mout(G)=0$.
 
-This is used in Chapter~\ref*{book-ch:measurable-sets}:
-every set has a $G_\delta$ ``hull'' with the same outer measure.
+\emph{(b)} Let $x_1,x_2,\dots$ be any sequence of points of $G$. We construct a
+point of $G$ that is not in the sequence.
+
+\emph{Step 1: nested intervals.} Let $I_0=[0,1]$. Suppose that a closed interval
+$I_{n-1}\subset[0,1]$ of positive length is given. Its interior contains a
+rational number, which is one of the $r_k$ and lies in the open set $U_n$. So
+there is a closed interval $J$ of positive length with
+$J\subset I_{n-1}\cap U_n$.
+
+Cut $J$ into three closed intervals of equal length. The left one and the right
+one are disjoint, so at least one of them does not contain $x_n$; let $I_n$ be
+such a one. Then $I_n\subset I_{n-1}$, $I_n\subset U_n$ and $x_n\notin I_n$.
+
+\emph{Step 2: a common point.} Write $I_n=[a_n,b_n]$. As the intervals are
+nested, $a_n\le a_{n+p}\le b_{n+p}\le b_p$ for all $n,p\ge1$: every $b_p$ is an
+upper bound of the numbers $a_n$. Hence $x=\sup_na_n$ satisfies
+$a_p\le x\le b_p$ for every $p$, that is, $x\in I_p$ for every $p$.
+
+The point $x$ lies in every $U_n$, so $x\in G$; and $x\ne x_n$ for every $n$,
+because $x_n\notin I_n$. So no sequence contains all the points of $G$:
+the set $G$ is uncountable.
+
+\emph{(c)} The construction in (b) used only that the sets $U_n$ are open and
+contain $\Q\cap[0,1]$. Therefore every countable intersection of open sets that
+contains $\Q\cap[0,1]$ is uncountable. The set $\Q\cap[0,1]$ is countable; hence
+it is not a countable intersection of open sets.
+
+So a null set can have a much larger null set around it: here the uncountable
+set $G$ contains the countable set $\Q\cap[0,1]$, and both have outer measure
+$0$.
 
 % ---------------------------------------------------------------------
 \solution{outer-measure:exr:quarter}

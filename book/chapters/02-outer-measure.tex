@@ -1386,8 +1386,9 @@ of $E$: they satisfy $\mout(U_\eps)\le\eps$.
 
 If countable intersections of open sets are allowed instead of open sets,
 the infimum is attained: there is always such an intersection $G\supset E$
-with $\mout(G)=\mout(E)$ (\cref{outer-measure:exr:gdelta}). The set $G$ is in
-general no longer open.
+with $\mout(G)=\mout(E)$ (\cref{measurable-sets:lem:hull}). The set $G$ is in
+general no longer open. For $E=\Q\cap[0,1]$, \cref{outer-measure:exr:gdelta}
+gives such a set $G$ explicitly, and shows that it is much larger than $E$.
 \end{remark}
 
 \begin{keyidea}[What we know, and what is missing]
@@ -1507,11 +1508,22 @@ open set with $\mout(U)\le\frac23$ and $\Jout(U)=1$. Deduce that $U$ is not
 Jordan measurable.
 \end{exercise}
 
-\begin{exercise}[$G_\delta$ hulls]
+\begin{exercise}[A null intersection of open sets]
 \label{outer-measure:exr:gdelta}
-Show that for every $E\subset\R^d$ there is a set $G\supset E$ that is a
-countable intersection of open sets (a $G_\delta$ set) with
-$\mout(G)=\mout(E)$.
+List $\Q\cap[0,1]$ as $r_1,r_2,\dots$ and let
+\[
+  U_n=\bigcup_{k\ge1}(r_k-2^{-n-k},r_k+2^{-n-k}),\quad n\ge1,\qquad
+  G=\bigcap_{n\ge1}U_n .
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $G$ is null and contains $\Q\cap[0,1]$.
+  \item Show that $G$ is uncountable.
+  \item Deduce from the proof of (b) that $\Q\cap[0,1]$ is not a countable
+        intersection of open sets.
+\end{enumerate}
+\hint{for (b), let $x_1,x_2,\dots$ be points of $G$; construct closed intervals
+$I_1\supset I_2\supset\dots$ of positive length with $I_n\subset U_n$ and
+$x_n\notin I_n$.}
 \end{exercise}
 
 \begin{exercise}[A point of the Cantor set]
