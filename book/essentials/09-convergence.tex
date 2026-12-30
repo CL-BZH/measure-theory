@@ -1,212 +1,414 @@
 % Essentials of Chapter 9: Modes of Convergence
 \esschapter{ch:convergence}{Modes of Convergence}{There are five ways for
 $f_n$ to converge to $f$, and four moving bumps separate them. Convergence
-in measure gives an a.e.\ convergent subsequence (Riesz). On a finite
-measure space, uniform integrability is exactly what turns convergence in
-measure into $L^1$ convergence (Vitali).}
+in measure gives a subsequence that converges almost everywhere (Riesz). On a
+finite measure space, integrable functions that converge in measure converge in
+$L^1$ exactly when they are uniformly integrable (Vitali).}
 
 \esssection{The five modes}
 
 \begin{essdef}[3]{Modes of convergence}{convergence:def:modes}
-Let $(X,\mathcal A,\mu)$ be a measure space and $f_n,f\colon X\to\R$
+Let $(X,\mathcal A,\mu)$ be a measure space and let $f_n,f\colon X\to\R$ be
 measurable. We say that $f_n\to f$
 \begin{tight}
-  \item uniformly if $\sup_{x\in X}|f_n(x)-f(x)|\to0$;
-  \item almost everywhere if $f_n(x)\to f(x)$ for all $x$ outside a null
-        set;
-  \item almost uniformly if for every $\eps>0$ there is $E\in\mathcal A$
-        with $\mu(X\setminus E)<\eps$ such that $f_n\to f$ uniformly on
-        $E$;
-  \item in measure if $\mu(\{|f_n-f|\ge\eps\})\to0$ for every $\eps>0$;
-  \item in $L^1$ (in mean) if $f_n$ and $f$ are integrable and
+  \item \emph{uniformly} if $\sup_{x\in X}|f_n(x)-f(x)|\to0$;
+  \item \emph{almost everywhere} (a.e.) if $f_n(x)\to f(x)$ for every $x$
+        outside a null set;
+  \item \emph{almost uniformly} if for every $\eps>0$ there is $E\in\mathcal A$
+        with $\mu(X\setminus E)<\eps$ such that $f_n\to f$ uniformly on $E$;
+  \item \emph{in measure} if for every $\eps>0$,
+        $\mu(\{|f_n-f|\ge\eps\})\to0$;
+  \item \emph{in $L^1$} (or \emph{in mean}) if $f_n$ and $f$ are integrable and
         $\int|f_n-f|\,d\mu\to0$.
 \end{tight}
-In each mode the limit is unique up to a null set
-(\bk{convergence:prop:unique}), and limits in two different modes are equal
-almost everywhere (\bk{convergence:cor:two-modes}).
+
+For random variables on a probability space, a.e.\ convergence is called
+\emph{almost sure} convergence, convergence in measure is \emph{convergence in
+probability}, and $L^1$ convergence is \emph{convergence in mean}.
 \end{essdef}
 
-\begin{essex}[3]{Four moving bumps}{convergence:ex:bumps}
-All four examples use Lebesgue measure, and the modes are those of
-\bk{convergence:def:modes}.
-\begin{tight}
-  \item $f_n=\ind_{[n,n+1]}$ on $\R$ (the bump moves away): converges to
-        $0$ everywhere, but not almost uniformly, not in measure, not in
-        $L^1$.
-  \item $f_n=\frac1n\ind_{[0,n]}$ on $\R$ (the bump spreads out):
-        converges to $0$ uniformly, hence a.e., almost uniformly and in
-        measure, but not in $L^1$ ($\int f_n=1$).
-  \item $f_n=n\ind_{[1/n,2/n]}$ on $[0,1]$, for $n\ge2$ (the bump grows tall):
-        converges to $0$ everywhere, almost uniformly and in measure, but
-        not uniformly and not in $L^1$.
-  \item The typewriter on $[0,1]$: $f_n$ is the indicator of the $n$-th
-        dyadic interval in the list $[0,1]$, $[0,\frac12]$, $[\frac12,1]$,
-        $[0,\frac14]$, \dots. It converges to $0$ in measure and in
-        $L^1$, but $f_n(x)$ converges at no point.
-\end{tight}
-These four sequences realise every gap between the modes
-(\bk{convergence:prop:table}).
+\begin{essex}[1]{On a finite set the five modes agree}{convergence:ex:finite}
+Let $X=\{1,\dots,N\}$ with all subsets measurable and $0<\mu(\{x\})<\infty$ for
+every $x$. Then uniform, a.e., almost uniform convergence, convergence in
+measure and in $L^1$ all mean that
+\[
+  f_n(x)\to f(x)\qquad\text{for every }x\in X .
+\]
+
+\emph{Reason.} The maximum of $N$ gaps $|f_n(x)-f(x)|$ tends to $0$ as soon as
+each of them does. Conversely, a point of positive measure lies in no null set
+and in no set of small enough measure.
 \end{essex}
 
-\begin{essthm}[3]{Implications between the modes}{convergence:thm:implications}
-Let $(X,\mathcal A,\mu)$ be a measure space and $f_n,f\colon X\to\R$
-measurable. For the modes of \bk{convergence:def:modes}:
+\begin{esspitfall}
+\emph{Almost uniform is not ``uniform outside a null set''}
+(Section~\bk{convergence:sec:modes}). On $[0,1]$, $x^n\to0$ uniformly on
+$[0,1-\frac\eps2]$ for every $\eps\in(0,1)$, hence almost uniformly. But outside
+any null set there are points as close to $1$ as we like, so the supremum of
+$x^n$ there is $1$ for every $n$.
+\end{esspitfall}
+
+\Needspace{26\baselineskip}
+\begin{essex}[2]{Four moving bumps}{convergence:ex:bumps}
+With Lebesgue measure on $\R$ or on $[0,1]$, the following functions converge to
+$0$ in some modes only.
 \begin{tight}
-  \item Uniform convergence implies almost uniform convergence.
-  \item Almost uniform convergence implies convergence a.e.\ and in
-        measure.
-  \item $L^1$ convergence implies convergence in measure (by Markov's
-        inequality).
-  \item If $\mu(X)<\infty$, a.e.\ convergence implies almost uniform
-        convergence (Egorov), hence convergence in measure.
-  \item If $\mu(X)<\infty$ and the $f_n$ are integrable (for instance
-        bounded), uniform convergence implies that $f$ is integrable and that
-        $f_n\to f$ in $L^1$.
+  \item (a) \emph{The bump moves away:} $f_n=\ind_{[n,n+1]}$ on $\R$.
+  \item (b) \emph{The bump spreads out:} $f_n=\frac1n\ind_{[0,n]}$ on $\R$.
+  \item (c) \emph{The bump grows tall:} $f_n=n\ind_{[1/n,2/n]}$ on $[0,1]$,
+        $n\ge2$.
+  \item (d) \emph{The typewriter:} $f_n$ is the indicator of the $n$-th interval
+        in the list $[0,1]$, $[0,\frac12]$, $[\frac12,1]$, $[0,\frac14]$, \dots,
+        $[\frac34,1]$, \dots\ of the dyadic intervals of $[0,1]$, level by level.
 \end{tight}
-Only the first three and their combinations hold on every measure space.
+
+The answers (\bk{convergence:prop:table}) are:
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & uniformly & a.e. & almost uniformly & in measure & in $L^1$ \\
+\midrule
+(a) moves away & no & yes & no & no & no \\
+(b) spreads out & yes & yes & yes & yes & no \\
+(c) grows tall & no & yes & yes & yes & no \\
+(d) typewriter & no & no & no & yes & yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In (a), (b) and (c), $\int f_n\,dm=1$ for every $n$: no convergence in $L^1$. In
+(d), the integral is the length of the interval and tends to $0$; but every
+point of $[0,1]$ is covered again at each level, so $f_n(x)$ converges for no
+$x\in[0,1]$.
+\end{essex}
+
+\begin{essthm}[3]{Implications between the
+modes}{convergence:thm:implications}
+Let $(X,\mathcal A,\mu)$ be a measure space and let $f_n,f\colon X\to\R$ be
+measurable. Almost uniform convergence means uniform convergence outside a set
+of measure less than $\eps$, for every $\eps>0$.
+
+On \emph{every} measure space:
+\begin{tight}
+  \item uniform convergence implies almost uniform convergence;
+  \item almost uniform convergence implies convergence a.e.\ and in measure;
+  \item $L^1$ convergence implies convergence in measure, by Markov's
+        inequality:
+        \[
+          \mu(\{|f_n-f|\ge\eps\})\le\frac1\eps\int|f_n-f|\,d\mu .
+        \]
+\end{tight}
+
+If $\mu(X)<\infty$, also:
+\begin{tight}
+  \item a.e.\ convergence implies almost uniform convergence (Egorov), hence
+        convergence in measure;
+  \item if the $f_n$ are integrable (for instance bounded), uniform convergence
+        implies that $f$ is integrable and that $f_n\to f$ in $L^1$.
+\end{tight}
+
+Apart from the first three implications and their combinations, no implication
+between two of the five modes holds on every measure space.
 \end{essthm}
+
+\Needspace{12\baselineskip}
+\begin{esspitfall}
+\emph{Convergence in measure, or in $L^1$, does not imply a.e.\ convergence.}
+The typewriter, the indicators of the dyadic intervals
+$[j2^{-k},(j+1)2^{-k}]$ of $[0,1]$ listed level by level, tends to $0$ in
+measure and in $L^1$, but converges at no point; only a subsequence converges
+almost everywhere (\bk{convergence:ex:bumps}).
+
+\emph{On a space of infinite measure, a.e.\ convergence does not imply
+convergence in measure.} The functions $\ind_{[n,n+1]}$ tend to $0$ at every
+point of $\R$, but $m(\{\ind_{[n,n+1]}\ge\frac12\})=1$ for every $n$.
+
+\emph{On a space of finite measure, a.e.\ convergence does not imply $L^1$
+convergence.} On $[0,1]$, the functions $n\ind_{[1/n,2/n]}$ tend to $0$ at every
+point and have the integral $1$.
+\end{esspitfall}
+
+\begin{essthm}[1]{Limits are unique almost
+everywhere}{convergence:prop:unique}
+Let $f_n,f,g\colon X\to\R$ be measurable on a measure space
+$(X,\mathcal A,\mu)$. If $f_n\to f$ in one of the five modes (uniformly, a.e.,
+almost uniformly, in measure, in $L^1$) and $f_n\to g$ in the same mode or in
+another one, then $f=g$ almost everywhere (\bk{convergence:prop:unique},
+\bk{convergence:cor:two-modes}).
+
+So the a.e.\ limit, when it exists, is the only possible limit in the other
+modes, up to a null set.
+\end{essthm}
+
+\begin{essmethod}[2]{decide in which modes a sequence converges}
+Let $f_n$ be measurable real functions on a measure space $(X,\mathcal A,\mu)$.
+\begin{steps}
+  \item Find the limit $f(x)$ of $f_n(x)$ at each point $x$. If it exists almost
+        everywhere, $f$ is the only possible limit in every mode, up to a null
+        set.
+  \item Compute or bound $\sup_X|f_n-f|$, $\mu(\{|f_n-f|\ge\eps\})$ and
+        $\int|f_n-f|\,d\mu$.
+  \item Compare with the four bumps: does the mass move away
+        ($\ind_{[n,n+1]}$), spread out ($\frac1n\ind_{[0,n]}$), grow tall
+        ($n\ind_{[1/n,2/n]}$), or sweep across the space (typewriter)?
+  \item For $L^1$ convergence, use dominated convergence; or, if
+        $\mu(X)<\infty$, convergence in measure together with uniform
+        integrability (for instance a bound on $\int|f_n|^p\,d\mu$ that does not
+        depend on $n$, with $p>1$).
+\end{steps}
+\end{essmethod}
+
+\esssection{Subsequences}
 
 \begin{essthm}[3]{Riesz's theorem}{convergence:thm:riesz}
-Let $(X,\mathcal A,\mu)$ be a measure space and $f_n,f\colon X\to\R$
-measurable. If $f_n\to f$ in measure, some subsequence $f_{n_j}$ converges to
-$f$ almost uniformly, hence almost everywhere. In particular, an $L^1$
-convergent sequence has an a.e.\ convergent subsequence.
+Let $(X,\mathcal A,\mu)$ be a measure space and let $f_n,f\colon X\to\R$ be
+measurable. If $f_n\to f$ in measure, there is a subsequence $(f_{n_j})_j$ with
+\[
+  f_{n_j}\to f\quad\text{almost uniformly, hence almost everywhere.}
+\]
+
+In particular, an $L^1$ convergent sequence has a subsequence that converges
+almost everywhere to the same limit.
+
+\emph{Example.} The typewriter (the indicators of the dyadic intervals of
+$[0,1]$, listed level by level) converges at no point. Its subsequence
+$\ind_{[0,2^{-k}]}$ tends to $0$ at every $x\in(0,1]$.
 \end{essthm}
 
-\begin{essproof}[3]{Riesz's theorem}{convergence:thm:riesz}
+\Needspace{15\baselineskip}
+\begin{essproof}[2]{Riesz's theorem}{convergence:thm:riesz}
 Let $f_n\to f$ in measure on a measure space $(X,\mathcal A,\mu)$, with
-$f_n,f\colon X\to\R$ measurable. Choose $n_1<n_2<\cdots$ with
-$\mu(A_j)<2^{-j}$, where $A_j= \{|f_{n_j}-f|\ge2^{-j}\}$. Let
-$B_k=\bigcup_{j\ge k}A_j$, so $\mu(B_k)< 2^{1-k}$. Outside $B_k$,
-$|f_{n_j}-f|<2^{-j}$ for every $j\ge k$: the subsequence converges uniformly
-on $X\setminus B_k$.
+$f_n,f\colon X\to\R$ measurable.
+
+\emph{Step 1: bad sets with summable measures.} For each $j$,
+$\mu(\{|f_n-f|\ge2^{-j}\})\to0$ as $n\to\infty$. So we can choose
+$n_1<n_2<\cdots$ such that
+\[
+  A_j=\{|f_{n_j}-f|\ge2^{-j}\}\qquad\text{satisfies}\qquad\mu(A_j)<2^{-j} .
+\]
+
+\emph{Step 2: uniform convergence outside a small set.} Let
+$F_k=\bigcup_{j\ge k}A_j$; then $\mu(F_k)\le\sum_{j\ge k}2^{-j}=2^{1-k}$.
+Outside $F_k$ we have $|f_{n_j}-f|<2^{-j}$ for every $j\ge k$, so
+$f_{n_j}\to f$ uniformly on $X\setminus F_k$.
+
+\emph{Step 3: conclusion.} Given $\eps>0$, take $k$ with $2^{1-k}<\eps$ and
+$E=X\setminus F_k$: the convergence is almost uniform, hence almost everywhere.
 \end{essproof}
 
-\begin{essthm}[2]{Borel--Cantelli, measure form (\exr{convergence:exr:fast})}{}
-Let $(X,\mathcal A,\mu)$ be a measure space. If $A_1,A_2,\dots\in\mathcal A$
-and $\sum_n\mu(A_n)<\infty$, almost every $x$ lies in only finitely many
-$A_n$. Consequently, if $f_n,f\colon X\to\R$ are measurable and
+\begin{essthm}[2]{Borel--Cantelli, measure form
+(\exr{convergence:exr:fast})}{}
+Let $(X,\mathcal A,\mu)$ be a measure space.
+
+\emph{Borel--Cantelli lemma.} If $A_1,A_2,\dots\in\mathcal A$ and
+$\sum_n\mu(A_n)<\infty$, then almost every $x\in X$ lies in only finitely many
+of the sets $A_n$.
+
+\emph{Fast convergence.} If $f_n,f\colon X\to\R$ are measurable and
 $\sum_n\int|f_n-f|\,d\mu<\infty$, then $f_n\to f$ almost everywhere.
-\inwords{integrate $\sum_n\ind_{A_n}$: its integral is finite, so it is
-finite almost everywhere.}
+
+\emph{Reason.} The function $S=\sum_n\ind_{A_n}$ counts the sets $A_n$ that
+contain $x$. By monotone convergence $\int S\,d\mu=\sum_n\mu(A_n)<\infty$, so
+$S<\infty$ almost everywhere. For the second statement, integrate
+$\sum_n|f_n-f|$ in the same way: at almost every $x$ this series converges, so
+its terms tend to $0$.
 \end{essthm}
 
 \esssection{Uniform integrability}
 
 \begin{essdef}[3]{Uniform integrability}{convergence:def:ui}
-Let $(X,\mathcal A,\mu)$ be a measure space with $\mu(X)<\infty$. A family
-$\mathcal F$ of integrable functions $X\to\R$ is uniformly integrable if
+Let $(X,\mathcal A,\mu)$ be a measure space with $\mu(X)<\infty$. A non-empty
+family $\mathcal F$ of integrable functions $X\to\R$ is \emph{uniformly
+integrable} if
 \[
   \sup_{g\in\mathcal F}\int_{\{|g|\ge M\}}|g|\,d\mu\longrightarrow0
   \qquad\text{as }M\to\infty .
 \]
-\inwords{no member of the family hides much mass where it is large.}
+\inwords{the part of the functions above the height $M$ carries little mass,
+with one $M$ for the whole family.}
 \end{essdef}
 
+\begin{essex}[1]{Two families of bumps}{convergence:ex:ui}
+On $[0,1]$ with Lebesgue measure, both sequences become higher and narrower.
+
+\emph{Not uniformly integrable:} $f_n=n\ind_{[1/n,2/n]}$, $n\ge2$. For $n\ge M$,
+$\int_{\{f_n\ge M\}}f_n\,dm=n\cdot\frac1n=1$; so the supremum over $n$ is $1$
+for every $M$.
+
+\emph{Uniformly integrable:} $f_n=\sqrt n\,\ind_{[0,1/n]}$. The height $M$ is
+reached only if $\sqrt n\ge M$, and then
+\[
+  \int_{\{f_n\ge M\}}f_n\,dm=\sqrt n\cdot\frac1n=\frac1{\sqrt n}\le\frac1M .
+\]
+\end{essex}
+
 \begin{essthm}[2]{Criteria for uniform integrability}{convergence:prop:ui}
-Let $(X,\mathcal A,\mu)$ be a measure space with $\mu(X)<\infty$ and $\mathcal
-F$ a family of integrable functions $X\to\R$.
+Let $(X,\mathcal A,\mu)$ be a measure space with $\mu(X)<\infty$ and let
+$\mathcal F$ be a non-empty family of integrable functions $X\to\R$.
+
+\emph{Equivalent form.} $\mathcal F$ is uniformly integrable if and only if both
+conditions hold:
 \begin{tight}
-  \item $\mathcal F$ is uniformly integrable if and only if it is bounded
-        in $L^1$ ($\sup_{g\in\mathcal F}\int|g|<\infty$) and uniformly
-        absolutely continuous: for every $\eps>0$ there is $\delta>0$ with
-        $\int_E|g|\le\eps$ for all $g\in\mathcal F$ and all $E\in\mathcal A$
-        with $\mu(E)<\delta$.
-  \item A finite family is uniformly integrable.
-  \item If $|g|\le h$ for all $g\in\mathcal F$, with $h$ integrable, then
-        $\mathcal F$ is uniformly integrable.
-  \item If $\sup_{g\in\mathcal F}\int|g|^p<\infty$ for some $p>1$, then
-        $\mathcal F$ is uniformly integrable.
+  \item $\mathcal F$ is bounded in $L^1$:
+        $\sup_{g\in\mathcal F}\int|g|\,d\mu<\infty$;
+  \item $\mathcal F$ is uniformly absolutely continuous: for every $\eps>0$ there
+        is $\delta>0$ such that $\int_E|g|\,d\mu\le\eps$ for every
+        $g\in\mathcal F$ and every $E\in\mathcal A$ with $\mu(E)<\delta$.
+\end{tight}
+
+\emph{Sufficient conditions.} $\mathcal F$ is uniformly integrable in each of
+the following cases:
+\begin{tight}
+  \item $\mathcal F$ is finite;
+  \item $|g|\le h$ for every $g\in\mathcal F$, with one integrable function $h$;
+  \item $\sup_{g\in\mathcal F}\int|g|^p\,d\mu<\infty$ for some $p>1$.
 \end{tight}
 \end{essthm}
 
-\begin{essproof}[2]{the $L^p$ criterion}{convergence:prop:ui}
-Let $\mathcal F$ be a family of integrable functions on a finite measure space
-$(X,\mathcal A,\mu)$ with $\sup_{h\in\mathcal F}\int|h|^p\,d\mu<\infty$ for
-some $p>1$, and let $g\in\mathcal F$, $M>0$. On $\{|g|\ge M\}$,
-$|g|=|g|^p/|g|^{p-1}\le|g|^p/M^{p-1}$. Hence $\int_{\{|g|\ge M\}}|g|\le
-M^{1-p}\sup_{h\in\mathcal F}\int|h|^p$, which tends to $0$ as $M\to\infty$,
-uniformly in $g$.
+\begin{essproof}[1]{a bound in $L^p$, $p>1$, gives uniform
+integrability}{convergence:prop:ui}
+Let $\mathcal F$ be a family of integrable functions on a measure space
+$(X,\mathcal A,\mu)$ with $\mu(X)<\infty$, let $p>1$ and
+$C=\sup_{u\in\mathcal F}\int|u|^p\,d\mu<\infty$. Let $g\in\mathcal F$ and $M>0$.
+
+On $\{|g|\ge M\}$ we have $|g|^{p-1}\ge M^{p-1}$, because $p-1>0$; so
+\[
+  |g|=\frac{|g|^p}{|g|^{p-1}}\le\frac{|g|^p}{M^{p-1}} .
+\]
+Integration over $\{|g|\ge M\}$ gives
+$\int_{\{|g|\ge M\}}|g|\,d\mu\le C\,M^{1-p}$. This bound does not depend on $g$,
+and it tends to $0$ as $M\to\infty$, because $1-p<0$.
 \end{essproof}
 
+\begin{esspitfall}
+\emph{Bounded in $L^1$ is not enough} (the case $p=1$ of a bound in $L^p$). On
+$[0,1]$, the functions $f_n=n\ind_{[1/n,2/n]}$ have $\int f_n\,dm=1$ for every
+$n$, and they are not uniformly integrable: all the mass sits on
+$[\frac1n,\frac2n]$, a set of measure $\frac1n$.
+
+\emph{Uniform absolute continuity alone is not enough.} On a space with one
+point $a$ and $\mu(\{a\})=1$, the constants $g_n=n$ satisfy the condition with
+$\delta=1$, because the only set of measure less than $1$ is empty; but
+$\int|g_n|\,d\mu=n$ is not bounded.
+
+\emph{Uniform integrability does not need a dominating function.} On $[0,1]$,
+the sequence $f_n=\frac{2^n}n\ind_{(2^{-n},2^{1-n}]}$ is uniformly integrable;
+but the supports are disjoint, so a function $g$ with $f_n\le g$ for all $n$ has
+$\int g\,dm\ge\sum_n\int f_n\,dm=\sum_n\frac1n=\infty$
+(\exr{convergence:exr:ui-not-dominated}).
+\end{esspitfall}
+
+\Needspace{16\baselineskip}
 \begin{essthm}[3]{Vitali's convergence theorem}{convergence:thm:vitali}
-Let $(X,\mathcal A,\mu)$ be a measure space with $\mu(X)<\infty$, let the
-$f_n\colon X\to\R$ be integrable and $f\colon X\to\R$ measurable. The
-following are equivalent:
+Let $(X,\mathcal A,\mu)$ be a measure space with $\mu(X)<\infty$, let
+$f_n\colon X\to\R$ be integrable and $f\colon X\to\R$ measurable. The following
+are equivalent:
 \begin{tight}
-  \item $f$ is integrable and $f_n\to f$ in $L^1$;
-  \item $f_n\to f$ in measure and $\{f_n\}$ is uniformly integrable.
+  \item (a) $f$ is integrable and $f_n\to f$ in $L^1$;
+  \item (b) $f_n\to f$ in measure and the family $\{f_n\}$ is uniformly
+        integrable.
 \end{tight}
+
 In particular, if $f_n\to f$ almost everywhere and $\{f_n\}$ is uniformly
-integrable, then $\int f_n\to\int f$. \inwords{dominated convergence, with
-domination replaced by the exact condition it was used for.}
+integrable, then
+\[
+  \int f_n\,d\mu\to\int f\,d\mu .
+\]
+\inwords{on a finite measure space this extends dominated convergence, since
+domination implies uniform integrability.}
 \end{essthm}
 
-\begin{essthm}[2]{Scheffé's lemma}{convergence:prop:scheffe}
-Let $(X,\mathcal A,\mu)$ be a measure space and $f_n,f\colon X\to[0,\infty)$
-integrable, with $f_n\to f$ almost everywhere and $\int f_n\,d\mu\to\int
-f\,d\mu$. Then $\int|f_n-f|\,d\mu\to0$. For probability densities $p_n,p$ on
-$\R$ (non-negative, of Lebesgue integral $1$) with $p_n\to p$ a.e., and
-$P_n(A)=\int_Ap_n$ and $P(A)=\int_Ap$, this gives
-$\sup_A|P_n(A)-P(A)|\le\int|p_n-p|\to0$, the supremum over Borel sets $A$
-(\exr{convergence:exr:scheffe}).
-\end{essthm}
+\begin{essproof}[2]{Vitali's theorem, (b) implies (a)}{convergence:thm:vitali}
+Let $\mu(X)<\infty$, let the integrable functions $f_n$ tend to $f$ in measure,
+and let $\{f_n\}$ be uniformly integrable.
 
-\begin{essmethod}[3]{decide in which modes a sequence converges}
-\begin{steps}
-  \item Find the pointwise limit $f$ of the measurable functions $f_n$ on the
-        measure space $(X,\mathcal A,\mu)$. If it exists almost everywhere, it
-        is the only possible limit in every mode, up to a null set.
-  \item Compute $\sup|f_n-f|$, $\mu(\{|f_n-f|\ge\eps\})$ and
-        $\int|f_n-f|$.
-  \item Compare with the four bumps: is mass escaping sideways,
-        spreading out, growing tall, or sweeping across?
-  \item For $L^1$ convergence, use dominated convergence, or uniform
-        integrability (for instance an $L^p$ bound with $p>1$) together
-        with convergence in measure.
-\end{steps}
-\end{essmethod}
+\emph{Step 1: $f$ is integrable.} A uniformly integrable family is bounded in
+$L^1$: $\int|f_n|\,d\mu\le K$ for every $n$. By Riesz's theorem a subsequence
+converges to $f$ almost everywhere; therefore, by Fatou's lemma,
+$\int|f|\,d\mu\le K$.
+
+\emph{Step 2: small sets.} The family $\{f_n\}\cup\{f\}$ is still uniformly
+integrable. So, given $\eps>0$, there is $\delta>0$ such that $\mu(E)<\delta$
+implies $\int_E|f_n|\,d\mu\le\eps$ for every $n$ and
+$\int_E|f|\,d\mu\le\eps$.
+
+\emph{Step 3: cut the space.} Let $A_n=\{|f_n-f|\ge\eps\}$. For $n$ large,
+$\mu(A_n)<\delta$, and
+\[
+  \int|f_n-f|\,d\mu\le\int_{X\setminus A_n}\eps\,d\mu
+  +\int_{A_n}|f_n|\,d\mu+\int_{A_n}|f|\,d\mu\le\eps\,(\mu(X)+2) .
+\]
+As $\eps>0$ is arbitrary, $\int|f_n-f|\,d\mu\to0$.
+\end{essproof}
 
 \begin{esspitfall}
-\begin{tight}
-  \item Convergence in measure does not imply a.e.\ convergence: the
-        typewriter, the indicators of the dyadic intervals
-        $[j2^{-k},(j+1)2^{-k}]$ of $[0,1]$ listed level by level, tends to
-        $0$ in measure and in $L^1$ but converges at no point
-        (\bk{convergence:ex:bumps}); only a subsequence converges a.e.
-  \item On a space of infinite measure, a.e.\ convergence does not imply
-        convergence in measure ($f_n=\ind_{[n,n+1]}$ on $\R$ with Lebesgue
-        measure). The bumps $\ind_{[n,n+1]}$ even satisfy the uniform
-        integrability condition (the integral over $\{|f_n|\ge M\}$ is $0$ for
-        $M>1$), yet $\int f_n=1$ does not tend to $0$: Vitali's theorem needs
-        $\mu(X)<\infty$.
-  \item Uniform integrability is weaker than domination: on $[0,1]$ with
-        Lebesgue measure, $f_n=\frac{2^n}n\ind_{(2^{-n},2^{1-n}]}$ is
-        uniformly integrable but not dominated by any integrable function
-        (\exr{convergence:exr:ui-not-dominated}). Boundedness in $L^1$ is not
-        enough: $n\ind_{(0,1/n)}$ on $[0,1]$.
-\end{tight}
+\emph{Vitali's theorem needs $\mu(X)<\infty$.} On $\R$ with Lebesgue measure,
+the bumps $f_n=\ind_{[n,n+1]}$ satisfy the condition of uniform integrability,
+since $\{|f_n|\ge M\}$ is empty for $M>1$, and they tend to $0$ everywhere. Yet
+$\int f_n\,dm=1$ for every $n$ (Section~\bk{convergence:sec:ui}).
+\end{esspitfall}
+
+\begin{essthm}[2]{Scheffé's lemma}{convergence:prop:scheffe}
+Let $(X,\mathcal A,\mu)$ be any measure space and let $f_n,f\colon
+X\to[0,\infty)$ be integrable, with $f_n\to f$ almost everywhere and $\int
+f_n\,d\mu\to\int f\,d\mu$. Then
+\[
+  \int|f_n-f|\,d\mu\to0 .
+\]
+
+\emph{Reason.} We have $|f_n-f|=(f_n-f)+2(f-f_n)^+$, where $t^+=\max(t,0)$. The
+integral of the first term tends to $0$ by hypothesis. The second term is
+dominated by $2f$, because $f_n\ge0$; so its integral tends to $0$ by dominated
+convergence.
+
+\emph{Densities} (\exr{convergence:exr:scheffe}). Let $p_n,p\ge0$ be probability
+densities on $\R$ (of Lebesgue integral $1$) with $p_n\to p$ a.e., and let
+$P_n(A)=\int_Ap_n\,dm$ and $P(A)=\int_Ap\,dm$ for Borel sets $A$. Then
+\[
+  \sup_A|P_n(A)-P(A)|\le\int|p_n-p|\,dm\to0 .
+\]
+\end{essthm}
+
+\begin{esspitfall}
+\emph{Scheffé's lemma needs both hypotheses} (Section~\bk{convergence:sec:ui}).
+
+\emph{Convergence of the integrals:} on $[0,1]$, $f_n=n\ind_{[1/n,2/n]}\ge0$
+tends to $f=0$ everywhere, but $\int f_n\,dm=1$ does not tend to $0$, and
+$\int|f_n-f|\,dm=1$.
+
+\emph{Non-negative functions:} on $\R$, $f_n=n\ind_{(0,1/n)}-n\ind_{(-1/n,0)}$
+tends to $f=0$ everywhere and $\int f_n\,dm=0=\int f\,dm$; but
+$\int|f_n-f|\,dm=2$ for every $n$.
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{convergence:exr:classify}: $\ind_{[n,n+1/n]}$ on $\R$ tends to
-        $0$ a.e., in measure and in $L^1$, but not almost uniformly (so
-        Egorov's theorem fails on a space of infinite measure);
-        $\frac1{1+nx}$ and
-        $\sqrt n\,\ind_{(0,1/n)}$ on $[0,1]$ tend to $0$ in every mode but
-        uniformly (\stars{3}).
-  \item \exr{convergence:exr:dct-measure}: on any measure space, dominated
-        convergence holds with convergence in measure instead of a.e.: if
-        $f_n\to f$ in measure and $|f_n|\le g$ with $g$ integrable, then
-        $\int|f_n-f|\to0$ (argue by contradiction with sub-subsequences)
-        (\stars{2}).
-  \item \exr{convergence:exr:subsequence}: on any measure space, $f_n\to f$ in
-        measure if and only if every subsequence of $(f_n)$ has a further
-        subsequence converging to $f$ almost uniformly.
-  \item \exr{convergence:exr:expectations}: if the random variables $X_n\to X$
-        in probability on a probability space and $\sup_n\E[X_n^2]<\infty$,
-        then $X$ is integrable and $\E[X_n]\to\E[X]$; a bound on $\E[|X_n|]$ is
-        not enough (\stars{2}).
+  \item \exr{convergence:exr:classify} (\stars{3}): on $\R$, $\ind_{[n,n+1/n]}$
+        tends to $0$ a.e., in measure and in $L^1$, but not almost uniformly: on
+        a space of infinite measure, a.e.\ convergence does not imply almost
+        uniform convergence. On $[0,1]$, $\frac1{1+nx}$ and
+        $\sqrt n\,\ind_{(0,1/n)}$ tend to $0$ in every mode except uniformly.
+  \item \exr{convergence:exr:fast} (\stars{2}): if $\sum_n\mu(A_n)<\infty$, almost
+        every point lies in finitely many $A_n$ only (Borel--Cantelli); if
+        $\sum_n\int|f_n-f|\,d\mu<\infty$, then $f_n\to f$ almost everywhere.
+  \item \exr{convergence:exr:subsequence} (\stars{1}): on any measure space,
+        $f_n\to f$ in measure if and only if every subsequence of $(f_n)$ has a
+        further subsequence that converges to $f$ almost uniformly.
+  \item \exr{convergence:exr:dct-measure} (\stars{2}): dominated convergence holds
+        with convergence in measure. On any measure space, if $f_n\to f$ in
+        measure and $|f_n|\le g$ with $g$ integrable, then
+        $\int|f_n-f|\,d\mu\to0$. (Argue by contradiction, with a subsequence of
+        a subsequence.)
+  \item \exr{convergence:exr:ui-not-dominated} (\stars{1}): on $[0,1]$,
+        $\frac{2^n}n\ind_{(2^{-n},2^{1-n}]}$ is uniformly integrable and tends to
+        $0$ in $L^1$, but no integrable function dominates the sequence.
+  \item \exr{convergence:exr:expectations} (\stars{2}): if the random variables
+        $X_n$ tend to $X$ in probability and $\sup_n\E[X_n^2]<\infty$, then $X$
+        is integrable and $\E[X_n]\to\E[X]$. A bound on $\E[|X_n|]$ is not
+        enough: $X_n=n\ind_{(0,1/n)}$ on $[0,1]$.
+  \item \exr{convergence:exr:scheffe} (\stars{1}): if probability densities
+        $p_n$ on $\R$ converge a.e.\ to a probability density $p$, the
+        probabilities $P_n(A)=\int_Ap_n\,dm$ tend to $P(A)=\int_Ap\,dm$ uniformly
+        over the Borel sets $A$.
 \end{tight}
 \end{essexercises}
