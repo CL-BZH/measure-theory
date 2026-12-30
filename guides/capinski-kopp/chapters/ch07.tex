@@ -14,52 +14,73 @@ Capi\'nski \& Kopp & The book \\
 7.1 Densities and conditioning (motivation) &
   Section~\bookref{signed-rn:sec:densities} \\
 7.2 Absolute continuity (Definition~7.1), the $\eps$-$\delta$ form
-  (Proposition~7.1), Radon--Nikodym (Theorems~7.2, 7.3, 7.5,
-  Proposition~7.6), chain rules (Proposition~7.7) &
+  (Proposition~7.1) &
   Definition~\bookref{signed-rn:def:ac},
-  Exercise~\bookref{signed-rn:exr:eps-delta},
+  Exercise~\bookref{signed-rn:exr:eps-delta} \\
+7.2 Radon--Nikodym (Theorems~7.2, 7.3 and 7.5, Proposition~7.6) &
   Corollary~\bookref{signed-rn:cor:rn},
+  Lemma~\bookref{signed-rn:lem:unique} (uniqueness) \\
+7.2 Change of measure (Proposition~7.4), sum and chain rules
+  (Proposition~7.7) &
   Proposition~\bookref{signed-rn:prop:chain},
   Exercise~\bookref{signed-rn:exr:chain} \\
 7.2 Singularity (Definition~7.3, Proposition~7.8), Lebesgue
   decomposition (Theorem~7.9, Corollary~7.10) &
   Definition~\bookref{signed-rn:def:singular},
+  Lemma~\bookref{signed-rn:lem:ac-rules},
   Theorem~\bookref{signed-rn:thm:lebesgue} \\
-7.3.1 Lebesgue--Stieltjes measures &
+7.3.1 Lebesgue--Stieltjes measures (Definition~7.4) &
   Theorem~\bookref{measure-spaces:thm:stieltjes} \\
 7.3.2 Absolutely continuous functions (Definition~7.5,
   Proposition~7.12, Theorem~7.13) &
   Definition~\bookref{differentiation:def:ac},
-  Theorems~\bookref{differentiation:thm:ftc1},
-  \bookref{signed-rn:thm:stieltjes-ac} \\
-7.3.3 Bounded variation (Definition~7.6, Propositions~7.14--7.15,
+  Proposition~\bookref{differentiation:prop:ac}(iii),
+  Theorem~\bookref{signed-rn:thm:stieltjes-ac} \\
+7.3.3 Bounded variation (Definition~7.6, Proposition~7.15,
   Theorem~7.16, Proposition~7.17) &
   Definition~\bookref{differentiation:def:bv},
+  Proposition~\bookref{differentiation:prop:additivity},
   Theorem~\bookref{differentiation:thm:jordan},
-  Proposition~\bookref{differentiation:prop:ac} \\
+  Proposition~\bookref{differentiation:prop:ac}(ii) \\
 7.3.4 Signed measures (Definition~7.8), total variation
-  (Theorem~7.19), Lebesgue--Radon--Nikodym for signed measures
-  (Theorem~7.20) &
-  Definition~\bookref{signed-rn:def:signed},
-  Theorem~\bookref{signed-rn:thm:lebesgue} \\
+  (Theorem~7.19) &
+  Definitions~\bookref{signed-rn:def:signed} and
+  \bookref{signed-rn:def:jordan},
+  Proposition~\bookref{signed-rn:prop:minimal} \\
+7.3.4 Radon--Nikodym for signed measures (Theorem~7.20) &
+  Corollary~\bookref{signed-rn:cor:rn}(i) \\
 7.3.4 Derivatives of measures (Theorem~7.21), fundamental theorem of
-  calculus (Theorem~7.22, Corollaries~7.23--7.24) &
-  Theorems~\bookref{differentiation:thm:ldt},
-  \bookref{differentiation:thm:ftc}, Lemma~\bookref{differentiation:lem:zero} \\
+  calculus (Theorem~7.22, Corollaries~7.23 and 7.24) &
+  Theorem~\bookref{differentiation:thm:ftc},
+  Lemma~\bookref{differentiation:lem:zero},
+  Theorem~\bookref{differentiation:thm:ftc1}; Theorem~7.21 is not in the
+  book \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\textwidth}{@{}
+    >{\raggedright\arraybackslash}p{0.44\textwidth}
+    >{\raggedright\arraybackslash}X@{}}
+\toprule
+Capi\'nski \& Kopp & The book \\
+\midrule
 7.3.4 Hahn--Jordan (Theorem~7.25, Proposition~7.27) &
   Theorem~\bookref{signed-rn:thm:hahn},
   Corollary~\bookref{signed-rn:cor:jordan} \\
 7.4.1 Conditional expectation (Definition~7.10, Proposition~7.28,
   Theorem~7.29) &
   Theorems~\bookref{conditional-expectation:thm:existence},
-  \bookref{conditional-expectation:thm:rules},
+  \bookref{conditional-expectation:thm:rules} and
   \bookref{conditional-expectation:thm:jensen} \\
-7.4.2 Martingales, Doob decomposition, transforms (Theorem~7.30),
-  stopping (Definition~7.13, Theorem~7.31) &
+7.4.2 Martingales (Definition~7.12), Doob decomposition, transforms
+  (Theorem~7.30) &
   Definition~\bookref{martingales:def:martingale},
-  Propositions~\bookref{martingales:prop:doob-decomposition},
-  \bookref{martingales:prop:transform},
-  Theorem~\bookref{martingales:thm:optional} \\
+  Propositions~\bookref{martingales:prop:doob-decomposition} and
+  \bookref{martingales:prop:transform} \\
+7.4.2 Stopping (Definition~7.13, Theorem~7.31) &
+  Definition~\bookref{martingales:def:stopping},
+  Theorem~\bookref{martingales:thm:optional}(i),(ii) \\
 7.4.3 Option pricing in the binomial model &
   not in the book \\
 \bottomrule
@@ -70,466 +91,725 @@ Capi\'nski \& Kopp & The book \\
 
 \paragraph{Bradley's proof of the Radon--Nikodym theorem.} Capi\'nski \&
 Kopp first treat a probability measure $\mu$ that dominates $\nu$
-($\nu\le\mu$). For a finite partition $\mathcal P$ they take the simple
-function $h_{\mathcal P}=\nu(A)/\mu(A)$ on each cell $A$, show that
-$\int h_{\mathcal P}^2\,d\mu$ increases under refinement, with the
-Pythagorean identity $\int(h_2^2-h_1^2)=\int(h_2-h_1)^2$, and obtain $h$ as
-the limit of the $h_{\mathcal P}$ along partitions that nearly maximise
-$\int h_{\mathcal P}^2$. The general finite case follows by applying this
-to $\nu$ and $\mu$ under $\varphi=\nu+\mu$ and dividing. The identity is
-the orthogonality of martingale increments, as the authors point out
-later. The book proves the Lebesgue decomposition and the Radon--Nikodym
-theorem together, by taking the largest density below $\nu$
+($\nu\le\mu$).
+\begin{itemize}
+  \item For a finite partition $\mathcal P$ they take the simple function
+        $h_{\mathcal P}$ with the value $\nu(A)/\mu(A)$ on each cell $A$
+        (and $0$ if $\mu(A)=0$).
+  \item The integral $\int h_{\mathcal P}^2\,d\mu$ does not decrease under
+        refinement: if the partition of $h_2$ refines the one of $h_1$, then
+        $\int(h_2^2-h_1^2)\,d\mu=\int(h_2-h_1)^2\,d\mu$.
+  \item The density $h$ is the limit of the $h_{\mathcal P}$ along partitions
+        that nearly maximise $\int h_{\mathcal P}^2\,d\mu$.
+\end{itemize}
+For two finite measures $\nu\ll\mu$ they apply this to $\nu$ and to $\mu$, both
+dominated by $\varphi=\nu+\mu$, and divide the two densities. The identity in
+the second item is the orthogonality of martingale increments, as the authors
+point out later.
+
+The book proves the Lebesgue decomposition and the Radon--Nikodym
+theorem together. It takes the largest function $h$ with
+$\int_Ah\,d\mu\le\nu(A)$ for every $A$
 (Theorem~\bookref{signed-rn:thm:lebesgue}).
 
 \paragraph{Hahn from Radon--Nikodym.} For a bounded signed measure $\nu$
-the authors build the total variation $|\nu|$ (Theorem~7.19), define
-$\nu^\pm=\frac12(|\nu|\pm\nu)$, then show $d\nu=h\,d|\nu|$ with $|h|=1$
-(Theorem~7.25), and read off the Hahn sets $\{h=\pm1\}$. The book goes the
-other way: it proves Hahn directly by a maximising argument
-(Theorem~\bookref{signed-rn:thm:hahn}) and gets Jordan from it
-(Corollary~\bookref{signed-rn:cor:jordan}). Capi\'nski \& Kopp allow
-signed measures with values in $(-\infty,\infty]$; the book's signed
-measures are real-valued.
+the authors first build the total variation $|\nu|$ (Theorem~7.19) and define
+$\nu^\pm=\frac12(|\nu|\pm\nu)$. The Radon--Nikodym theorem gives $h$ with
+$\nu(E)=\int_Eh\,d|\nu|$ and $|h|=1$ (Theorem~7.25). The Hahn sets are
+$\{h=1\}$ and $\{h=-1\}$.
+
+The book goes the other way. It proves Hahn's theorem directly by a maximising
+argument (Theorem~\bookref{signed-rn:thm:hahn}) and gets $\nu^\pm$ and $|\nu|$
+from it (Corollary~\bookref{signed-rn:cor:jordan}).
+
+Capi\'nski \& Kopp allow signed measures with values in $(-\infty,\infty]$; the
+signed measures of the book are real-valued.
 
 \paragraph{The fundamental theorem of calculus from Radon--Nikodym.}
 Capi\'nski \& Kopp derive the fundamental theorem from the Radon--Nikodym
 derivative of $m_F$ and a characterisation of derivatives of measures
-(Theorem~7.21). The book follows the classical route: Vitali covering,
-the maximal inequality, the Lebesgue differentiation theorem, Lebesgue's
-theorem on monotone functions, and then the fundamental theorem
-(\bookch{ch:differentiation}). Lebesgue's theorem that monotone functions
-are differentiable almost everywhere does not appear in Capi\'nski \&
-Kopp.
+(Theorem~7.21).
+
+The book follows the classical route: Vitali covering, the maximal inequality,
+the Lebesgue differentiation theorem, Lebesgue's theorem on monotone functions,
+and then the fundamental theorem (\bookch{ch:differentiation}). Lebesgue's
+theorem that every monotone function is differentiable almost everywhere is not
+in Capi\'nski \& Kopp.
 
 \paragraph{Lebesgue--Stieltjes measures.} Section~7.3.1 repeats the
 outer-measure construction of Chapter~2 with $F(b)-F(a)$ in place of
-$b-a$; the only new step is the right-continuity argument in the proof of
-$m_F^*((a,b])=F(b)-F(a)$. The book builds $\mu_F$ by Carathéodory's
+$b-a$. The proof that $m_F^*((a,b])=F(b)-F(a)$ is the one place that changes: it
+uses the right-continuity of $F$. The book builds $\mu_F$ with Carathéodory's
 extension theorem (Theorem~\bookref{measure-spaces:thm:stieltjes}).
 
 \paragraph{Conditional expectation and martingales.} The second
-construction of $E(X\mid\mathcal G)$, by Radon--Nikodym on $\mathcal G$, is
-the book's (Theorem~\bookref{conditional-expectation:thm:existence}).
+construction of $E(X\mid\mathcal G)$, by the Radon--Nikodym theorem on
+$\mathcal G$, is the one of the book
+(Theorem~\bookref{conditional-expectation:thm:existence}).
+
 Section~7.4.2 is a short introduction to martingales in discrete time:
 Doob decomposition, transforms, the discrete It\^o isometry, stopping at a
-bounded time. Convergence theorems, Doob's inequalities and optional
-stopping for unbounded times are left to other texts; the book proves
-them in \bookch{ch:martingales}.
+bounded time. For more it refers to other texts. The book also proves Doob's
+inequalities, convergence theorems, and optional stopping for unbounded times
+(\bookch{ch:martingales}).
 
 \section{Points to watch}
 
 \begin{pitfall}[The proof of the fundamental theorem has a gap]
-The proof of Theorem~7.22 takes the dyadic difference quotients
-$h_n=\sum_i\frac{F(t_{i+1})-F(t_i)}{t_{i+1}-t_i}\ind_{(t_i,t_{i+1}]}$ and
-says they converge a.e.\ to $h=\frac{dm_F}{dm}$ because they ``correspond''
-to the $h_{\mathcal Q_n}$ of Step~2 of Theorem~7.3. They do not: Step~2
-uses partitions chosen to nearly maximise $\int h_{\mathcal P}^2$, and a
-dominated measure $0\le\nu\le\mu$, whereas $m_F$ is signed and not bounded
-by $m$. The dyadic quotients do converge a.e.\ (it is a martingale
-convergence theorem; Exercise~\bookref{martingales:exr:dyadic}), but even
-then the conclusion does not follow. Theorem~7.21(ii) requires
-$\nu(J)/m(J)\to L$ over \emph{all} small open intervals $J\ni x$, not
-only dyadic ones. Convergence along dyadic intervals does not give a
-derivative. The missing ingredient is the Lebesgue differentiation theorem
-(Theorem~\bookref{differentiation:thm:ldt}); with it,
-$F(x)-F(a)=\int_a^xh$ is differentiable a.e.\ with derivative $h$
-(Theorem~\bookref{differentiation:thm:ftc1}). The proof also cites
-``Theorem~4.2'' for Theorem~7.21.
+Let $F$ be absolutely continuous on $[a,b]$ and $h=\frac{dm_F}{dm}$. The proof
+of Theorem~7.22 uses the dyadic difference quotients $h_n(x)$: the slope of $F$
+over the dyadic interval $(t_i,t_{i+1}]$ of length $\frac{b-a}{2^n}$ that
+contains $x$. Two steps fail.
+
+\emph{First step: ``$h_n\to h$ a.e.''} The proof says that the $h_n$ correspond
+to the $h_{\mathcal Q_n}$ of Step~2 of Theorem~7.3. But there the partitions are
+chosen to nearly maximise $\int h_{\mathcal P}^2$, and the measures satisfy
+$0\le\nu\le\mu$. Here the partitions are given, and $m_F$ is signed and not
+dominated by $m$. The claim itself is true: it is a martingale
+convergence theorem (Exercise~\bookref{martingales:exr:dyadic} of the book).
+
+\emph{Second step: ``$h=F'$ a.e.''} Theorem~7.21(ii) (cited as
+``Theorem~4.2'') is about \emph{all} small open intervals $J\ni x$, not only
+the dyadic ones. At a given point, convergence along dyadic intervals does not
+give a derivative. Take
+\[
+  F(t)=t\,\sin^2\bigl(\pi\log_2|t|\bigr)\quad(-1\le t<0),\qquad F(0)=0 .
+\]
+The dyadic intervals of $[-1,0]$ that contain $0$ are $(-2^{-n},0]$. As
+$F(-2^{-n})=0$, all these slopes are $0$. But at $t=-2^{-n-1/2}$ the sine is
+$\pm1$, so $F(t)/t=1$. Hence $F$ has no derivative at $0$.
+
+\emph{The repair.} What is missing is the Lebesgue differentiation theorem
+(Theorem~\bookref{differentiation:thm:ldt}). By the definition of $h$,
+$F(x)-F(a)=\int_a^xh\,dm$ with $h\in L^1$; therefore, by
+Theorem~\bookref{differentiation:thm:ftc1} of the book, $F'=h$ almost
+everywhere.
 \end{pitfall}
 
 \begin{pitfall}[Theorem 7.21]
-In (ii), ``$l(J)<\eps$'' should read $l(J)<\delta$. The first display of
-the proof, $|F(y)-F(x)|<\eps|y-x|$ whenever $|y-x|<\delta$, does not
-follow from differentiability at $a$ for arbitrary $x,y$. What
-differentiability gives is $|F(y)-F(a)|\le\eps|y-a|$ for $|y-a|<\delta$,
-and that is all the proof actually uses.
+In (ii), ``$l(J)<\eps$'' should read $l(J)<\delta$.
+
+The first display of the proof, $|F(y)-F(x)|<\eps|y-x|$ whenever
+$|y-x|<\delta$, does not follow from differentiability at the single point $a$.
+Differentiability at $a$ with $F'(a)=0$ gives
+\[
+  |F(y)-F(a)|\le\eps|y-a|\qquad\text{for }|y-a|<\delta ,
+\]
+and the proof uses only this.
 \end{pitfall}
 
 \begin{pitfall}[Signed measures: three repairs]
 \begin{itemize}
-  \item Theorem~7.19 proves that $|\nu|$ is countably additive, but
-        $\nu^\pm=\frac12(|\nu|\pm\nu)$ make sense only if $|\nu|$ is
-        finite. It is: for a countable partition $(E_i)$,
-        $\sum|\nu(E_i)|=\nu\bigl(\bigcup_{\nu(E_i)>0}E_i\bigr)
-        -\nu\bigl(\bigcup_{\nu(E_i)<0}E_i\bigr)\le2\sup_F|\nu(F)|$.
-  \item Proposition~7.27 should read $\nu^-(F)=-\nu(A\cap F)$: on the
-        negative set $A=\{h=-1\}$, $\nu$ takes values $\le0$. In the proof
-        of Theorem~7.25, ``$|h|\ge1$ $\nu$-a.e.''\ should be
-        $|\nu|$-a.e.
-  \item In the proof of Theorem~7.20, ``$|\lambda(E)|=0$'' should be
-        $|\lambda|(E)=0$, and the uniqueness claims need an argument: if
-        $\nu_a+\nu_s=\nu_a'+\nu_s'$, then $\nu_a-\nu_a'=\nu_s'-\nu_s$ is
-        both $\ll\mu$ and $\perp\mu$, hence zero; and two functions in
-        $L^1(\mu)$ with the same integral over every set agree a.e.
+  \item \emph{$|\nu|$ is finite.} Theorem~7.19 proves that $|\nu|$ is a
+        measure. The definition $\nu^\pm=\frac12(|\nu|\pm\nu)$ also needs that
+        $|\nu|$ is finite. This holds: for a countable partition $(E_i)$ of
+        $E$, let $G$ be the union of the $E_i$ with $\nu(E_i)>0$ and $H$ the
+        union of the others. Then
+        \[
+          \sum_i|\nu(E_i)|=\nu(G)-\nu(H)\le2\sup_F|\nu(F)|<\infty ,
+        \]
+        because $\nu$ is bounded.
+  \item \emph{Signs and null sets.} Proposition~7.27 should read
+        $\nu^-(F)=-\nu(A\cap F)$: on $A=\{h=-1\}$, $\nu$ takes values
+        $\le0$. In the proof of Theorem~7.25, ``$\nu$-a.e.''\ should be
+        $|\nu|$-a.e.: a set with $\nu(E)=0$ may have $|\nu|(E)>0$.
+  \item \emph{Theorem~7.20.} In the proof, ``$|\lambda(E)|=0$'' should be
+        $|\lambda|(E)=0$. The uniqueness needs an argument. Let
+        $\nu_a+\nu_s=\rho_a+\rho_s$ be two decompositions. Then
+        $\nu_a-\rho_a=\rho_s-\nu_s$ is both $\ll\mu$ and $\perp\mu$, hence
+        $0$. And two functions in $L^1(\mu)$ with the same integral over every
+        set are equal $\mu$-a.e.
 \end{itemize}
 \end{pitfall}
 
 \begin{pitfall}[Finiteness and the $\eps$-$\delta$ form]
-Proposition~7.1 assumes both measures finite, but only $\nu$ needs to
-be. Finiteness of $\nu$ is essential: $\nu(A)=\int_A\frac{dx}x$ on
-$(0,1]$ is $\ll m$, yet $\nu((0,\delta))=\infty$ for every $\delta$. In
-the proof, ``$\nu(F_1)$ is finite'' should be $\nu(E_1)$, which is
-finite because $\nu$ is.
+Proposition~7.1 assumes that $\nu$ and $\mu$ are finite. Only $\nu$ needs to be.
+In the proof, ``as $\nu(F_1)$ is finite'' should be $\nu(E_1)$, where
+$E_1=\bigcup_{i\ge1}F_i$.
+
+Without the finiteness of $\nu$ the statement is false. On $(0,1]$ let
+$\nu(A)=\int_A\frac{dx}x$. Then $\nu\ll m$, but
+$\nu((0,\delta))=\int_0^\delta\frac{dx}x=\infty$ for every $\delta\in(0,1]$.
 \end{pitfall}
 
 \begin{pitfall}[Lebesgue measure is not the only translation-invariant
 measure]
-Section~7.3.1 states that Lebesgue measure is ``the unique
+Section~7.3.1 says that Lebesgue measure is ``the unique
 translation-invariant measure on $\R$''. Counting measure, the zero
-measure and $c\,m$ for $c>0$ are also translation invariant. The
-correct statement: a translation-invariant measure on $\mathcal B(\R)$
+measure and $c\,m$ with $c>0$ are translation invariant too.
+
+A correct statement: a translation-invariant measure $\mu$ on $\mathcal B(\R)$
 that is finite on bounded sets is $c\,m$ with $c=\mu((0,1])$
-(Exercise~\bookref{measure-spaces:exr:translation}).
+(Exercise~\bookref{measure-spaces:exr:translation} of the book).
 \end{pitfall}
 
 \begin{pitfall}[Martingale details]
 \begin{itemize}
-  \item ``$X^2$ is a submartingale'' needs $X_n\in L^2$: conditional
-        Jensen needs $\varphi(X_{n+1})=X_{n+1}^2$ integrable. The display
-        should read $E(X_{n+1}^2\mid\mathcal F_n)\ge(E(X_{n+1}\mid
-        \mathcal F_n))^2=X_n^2$.
-  \item Definition~7.13 should require $\{\tau=n\}\in\mathcal F_n$ for
-        every $n\ge0$, including $n=0$.
-  \item Theorem~7.31 does not need $X_0=0$: the proof gives
-        $(c\cdot X)_n=X_{\tau\wedge n}-X_0$, which is a martingale, and so
-        is $X^\tau$.
-  \item Exercise~7.18 adds the proviso ``provided all the products are
-        integrable''. It is automatic: for independent $Z_k\ge0$,
-        $E(Z_1\cdots Z_n)=\prod E(Z_k)=1$.
+  \item ``$X^2$ is a submartingale'' needs $X_n\in L^2$ for every $n$: the
+        conditional Jensen inequality (Theorem~7.29(v)) is stated for
+        $\varphi(X)\in L^1$.
+  \item Definition~7.13 asks for $\{\tau=n\}\in\mathcal F_n$ for $n\ge1$. It
+        should do so for $n=0$ too: the text then uses
+        $\{\tau\le n\}=\bigcup_{k=0}^n\{\tau=k\}\in\mathcal F_n$.
+  \item Theorem~7.31 does not need $X_0=0$. The proof gives
+        $(c\cdot X)_n=X_{\tau\wedge n}-X_0$. This is a martingale, and adding
+        the integrable $\mathcal F_0$-measurable $X_0$ gives the martingale
+        $X^\tau$.
+  \item Exercise~7.18 asks that the products be integrable. This is automatic:
+        for independent $Z_k\ge0$ with $E(Z_k)=1$,
+        $E(Z_1\cdots Z_n)=E(Z_1)\cdots E(Z_n)=1$.
 \end{itemize}
 \end{pitfall}
 
 \begin{pitfall}[The binomial model]
-Step~2 of Section~7.4.3 writes the martingale condition as
-$X(0)R=pX(0)U+(1-p)X(0)D$. The risk-neutral probability comes from the
-\emph{stock}: $S(0)R=pS(0)U+(1-p)S(0)D$, which gives $p=\frac{R-D}{U-D}$.
-It lies in $(0,1)$ only if $D<R<U$ (with $D=R$ or $R=U$ there is
-arbitrage). The call price $C=R^{-1}p(S(0)U-K)$ assumes
-$S(0)D\le K\le S(0)U$. Exercise~7.21 asks for a martingale in continuous
-time, which the book never defines. Read it as: $E(Y(t)\mid\mathcal F_s)
-=Y(s)$ for $s<t$, with $\mathcal F_s=\sigma(w(u):u\le s)$.
-\end{pitfall}
-
-\begin{pitfall}[Smaller points]
 \begin{itemize}
-  \item Proof of Theorem~7.9: ``So $\lambda_a\ll\lambda$'' should be
-        $\lambda_a\ll\mu$.
-  \item Theorem~7.13: in the proof, $\delta$ must be chosen from $\eps$
-        before the open set $O$; and ``absolutely continuous on $\R$'' is
-        best read as ``on every bounded interval'', applying the argument
-        to $B\cap(-n,n)$.
-  \item Definition~7.7 tacitly needs $F$ right-continuous, so that
-        $m_{F_1}$ and $m_{F_2}$ are defined.
-  \item Exercise~7.15 writes $\nu^+(F)=\int_Ff^+\,d\nu$; it should be
-        $d\mu$.
-  \item Solutions in Chapter~9: in 7.12(b) the step
-        $y_n-x_1\le\sum_k(y_k-x_k)$ is false (the gaps between the
-        intervals count on the left); in 7.20 Jensen's inequality is
-        written the wrong way round; in 7.16, $f\in L^1(\nu)$ for a signed
-        measure means $\int|f|\,d|\nu|<\infty$, not the finiteness of
-        $\int f^\pm\,d\nu$. Correct versions are below.
+  \item Step~2 of Section~7.4.3 writes the martingale condition as
+        $X(0)R=pX(0)U+(1-p)X(0)D$. The probability $p$ comes from the
+        \emph{stock}:
+        \[
+          S(0)R=pS(0)U+(1-p)S(0)D,\qquad\text{so}\qquad p=\frac{R-D}{U-D}.
+        \]
+  \item One assumes $D<R<U$, not only $D\le R\le U$. If $R=D$, the stock is
+        never worth less than the bank account, and is worth more with positive
+        probability: this is an arbitrage. The case $R=U$ is
+        the same with the roles exchanged.
+  \item The price $C=R^{-1}p(S(0)U-K)$ is right for
+        $S(0)D\le K\le S(0)U$. In general,
+        $C=R^{-1}\bigl(p(S(0)U-K)^++(1-p)(S(0)D-K)^+\bigr)$.
 \end{itemize}
 \end{pitfall}
 
+\begin{pitfall}[Slips in the solutions of Chapter 9]
+\begin{itemize}
+  \item Exercise~7.12(b): the step
+        $y_n-x_1\le\sum_k(y_k-x_k)$ is false. The left side also counts the
+        gaps between the intervals.
+  \item Exercise~7.16: for a signed measure $\nu$, the integrability of $f$
+        means $\int|f|\,d|\nu|<\infty$. It is not enough to speak of
+        $\int f^+\,d\nu$ and $\int f^-\,d\nu$.
+  \item Exercise~7.20: Jensen's inequality is written the wrong way round.
+  \item Exercise~7.21: $E(e^{-\sigma\sqrt{t-s}\,Z})$ is
+        $e^{+\frac12\sigma^2(t-s)}$; the printed exponent has a minus sign, with
+        which the factors would not cancel. (The solution has $-\sigma w$ where
+        the exercise has $+\sigma w$; both are right, as $-w$ is also a Wiener
+        process.)
+\end{itemize}
+\end{pitfall}
+
+\begin{pitfall}[Small slips in the text]
+\begin{itemize}
+  \item After Proposition~7.1: $\nu(F)=\int_Ff\,d\mu$ is a measure for
+        $f\ge0$; for other $f$ it is a signed measure.
+  \item Proof of Theorem~7.9: ``So $\lambda_a\ll\lambda$'' should be
+        $\lambda_a\ll\mu$.
+  \item Theorem~7.13: in the proof, $\delta$ must be chosen from $\eps$
+        before the open set $O$. ``Absolutely continuous on $\R$'' is
+        to be read as ``on every bounded interval'', because Definition~7.5
+        is for an interval $[a,b]$; one then applies the argument to
+        $B\cap(-n,n)$.
+  \item Definition~7.7 needs $F$ right-continuous, so that
+        $m_{F_1}$ and $m_{F_2}$ are defined.
+  \item Proof of Proposition~7.18: the last formula should end with
+        $\ge\nu(F)$.
+  \item Exercise~7.15: in $\nu^+(F)=\int_Ff^+\,d\nu$ and
+        $\nu^-(F)=\int_Ff^-\,d\nu$, read $d\mu$.
+  \item Exercise~7.21 asks for a martingale in continuous time, which
+        the text does not define. Read it as: $Y(t)$ is
+        integrable and $\mathcal F_t$-measurable, and
+        $E(Y(t)\mid\mathcal F_s)=Y(s)$ for $s<t$, with
+        $\mathcal F_s=\sigma(w(u):0\le u\le s)$.
+\end{itemize}
+\end{pitfall}
+
+\Needspace{16\baselineskip}
 \section{Exercises}
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.1}{Sums of absolutely continuous measures}
-If $\lambda_1\ll\mu$ and $\lambda_2\ll\mu$, show that
-$\lambda_1+\lambda_2\ll\mu$.
+Let $\lambda_1,\lambda_2,\mu$ be measures with $\lambda_1\ll\mu$ and
+$\lambda_2\ll\mu$. Prove that $\lambda_1+\lambda_2\ll\mu$.
 \end{ckexercise}
 \solutionhead
-If $\mu(A)=0$ then $\lambda_1(A)=\lambda_2(A)=0$, so
-$(\lambda_1+\lambda_2)(A)=0$.
+Let $\mu(A)=0$. Then $\lambda_1(A)=0$ and $\lambda_2(A)=0$, so
+$(\lambda_1+\lambda_2)(A)=0+0=0$.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.2}{Common refinement}
-Let $\mathcal P_1,\mathcal P_2$ be finite partitions of $\Omega$. Show that
-the coarsest partition refining both consists of the intersections
-$A\cap B$, $A\in\mathcal P_1$, $B\in\mathcal P_2$.
+Let $\mathcal P_1,\mathcal P_2$ be finite partitions of $\Omega$. Consider the
+intersections $A\cap B$ with $A\in\mathcal P_1$ and $B\in\mathcal P_2$. Show
+that they form a partition that refines both, and that no partition with this
+property has fewer sets.
 \end{ckexercise}
 \solutionhead
-Let $\mathcal R$ be the family of non-empty sets $A\cap B$. They are
-disjoint (two of them with $(A,B)\ne(A',B')$ differ in one coordinate,
-and $A\cap A'=\varnothing$ or $B\cap B'=\varnothing$), and they cover
-$\Omega$, since each $\omega$ lies in one $A$ and one $B$. Each
-$A\in\mathcal P_1$ is the disjoint union $\bigcup_{B\in\mathcal P_2}A\cap
-B$, so $\mathcal R$ refines $\mathcal P_1$, and likewise $\mathcal P_2$.
+We leave out empty sets: the sets of $\mathcal P_1$ and $\mathcal P_2$ are
+non-empty, and $\mathcal R$ is the family of the non-empty sets $A\cap B$.
 
-Let $\mathcal Q$ refine both. Each non-empty $C\in\mathcal Q$ lies in
-exactly one $A\in\mathcal P_1$ (the sets of $\mathcal P_1$ are unions of
-sets of $\mathcal Q$, and are disjoint) and in exactly one
-$B\in\mathcal P_2$, so $C\subset A\cap B$. As $\mathcal Q$ covers
-$\Omega$, each $A\cap B\in\mathcal R$ is the union of the $C\in\mathcal Q$
-it contains: $\mathcal Q$ refines $\mathcal R$. In particular $\mathcal Q$
-has at least as many sets as $\mathcal R$, with equality only if
-$\mathcal Q=\mathcal R$.
+\emph{Step 1: $\mathcal R$ is a partition.} Every $\omega\in\Omega$ lies in one
+$A\in\mathcal P_1$ and in one $B\in\mathcal P_2$, hence in $A\cap B$. So
+$\mathcal R$ covers $\Omega$. Two sets $A_1\cap B_1$ and $A_2\cap B_2$ with
+different pairs have $A_1\ne A_2$ or $B_1\neq B_2$. In the first case they are
+disjoint because $A_1\cap A_2=\varnothing$, in the second because
+$B_1\cap B_2=\varnothing$.
+
+\emph{Step 2: $\mathcal R$ refines both.} Each $A\in\mathcal P_1$ is the
+disjoint union of the sets $A\cap B$, $B\in\mathcal P_2$. Each $B\in\mathcal
+P_2$ is the disjoint union of the sets $A\cap B$, $A\in\mathcal P_1$.
+
+\emph{Step 3: $\mathcal R$ is the coarsest.} Let $\mathcal Q$ be a partition
+into non-empty sets that refines both, and $C\in\mathcal Q$. Each set of
+$\mathcal P_1$ is a union of sets of $\mathcal Q$. So the set
+$A\in\mathcal P_1$ that meets $C$ contains $C$. In the same way $C\subset B$
+for one $B\in\mathcal P_2$. Therefore $C\subset A\cap B$.
+
+Hence every set of $\mathcal R$ is the union of the sets $C\in\mathcal Q$ that
+it contains: $\mathcal Q$ refines $\mathcal R$. So $\mathcal Q$ has at least as
+many sets as $\mathcal R$, and as many only if $\mathcal Q=\mathcal R$.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.3}{Domination between indicator densities}
-On $[0,1]$ with Lebesgue measure let $\mu=\ind_A\,m$ and $\nu=\ind_B\,m$.
-When does $\mu$ dominate $\nu$? Find $\frac{d\nu}{d\mu}$ by the
-construction of Theorem~7.3.
+On $[0,1]$ let $\mu(F)=m(F\cap A)$ and $\nu(F)=m(F\cap B)$: the densities are
+$\ind_A$ and $\ind_B$. For which $A$ and $B$ does $\mu$ dominate $\nu$? In that
+case, find $\frac{d\nu}{d\mu}$ by the construction of Theorem~7.3.
 \end{ckexercise}
 \solutionhead
-$\mu$ dominates $\nu$ if and only if $m(B\setminus A)=0$. If
-$\nu\le\mu$, take $F=B\setminus A$: $m(B\setminus A)=\nu(F)\le\mu(F)=0$.
-Conversely, if $m(B\setminus A)=0$ then $\nu(F)=m(F\cap B)=m(F\cap
-B\cap A)\le m(F\cap A)=\mu(F)$.
+\emph{The condition is $m(B\setminus A)=0$.}
 
-(Theorem~7.3 assumes $\mu(\Omega)=1$, that is $m(A)=1$; as the text
-notes after the proof, any finite $\mu$ will do.) Take the partition
-$\mathcal P=\{A\cap B,\ A\setminus B,\ A^c\}$. Then $h_{\mathcal P}=1$ on
-$A\cap B$ (if $m(A\cap B)>0$), $h_{\mathcal P}=0$ on $A\setminus B$
-(because $\nu(A\setminus B)=0$), and $h_{\mathcal P}=0$ on $A^c$ (because
-$\mu(A^c)=0$). Every refinement $\mathcal Q$ has the same values on its
-cells of positive $\mu$-measure, since $\nu(C)=\mu(C)$ for $C\subset
-A\cap B$ and $\nu(C)=0$ for $C\subset A\setminus B$. So $\int
-h_{\mathcal Q}^2\,d\mu=m(A\cap B)$ for all of them, the supremum $c$ is
-attained at $\mathcal P$, and
-\[
-  \frac{d\nu}{d\mu}=\ind_{A\cap B}=\ind_B\quad\mu\text{-a.e.}
-\]
-Check: $\int_F\ind_B\,d\mu=m(F\cap A\cap B)=m(F\cap B)=\nu(F)$.
+It is necessary: if $\nu\le\mu$, then
+$m(B\setminus A)=\nu(B\setminus A)\le\mu(B\setminus A)=0$.
 
-% ---------------------------------------------------------------------
-\begin{ckexercise}{7.4}{Domination on a finite set}
-On a finite $\Omega$ with all subsets, let $\mu,\nu$ be measures with
-$\mu(\{\omega\})\ne0$ and $\nu(\{\omega\})\ne0$ for every $\omega$. When
-does $\mu$ dominate $\nu$? Find $\frac{d\nu}{d\mu}$.
-\end{ckexercise}
-\solutionhead
-Every set is a finite disjoint union of singletons, so $\nu\le\mu$ if and
-only if $\nu(\{\omega\})\le\mu(\{\omega\})$ for every $\omega$. The
-partition into singletons is the finest one, and it gives
+It is sufficient: if $m(B\setminus A)=0$, then for every $F$
 \[
-  \frac{d\nu}{d\mu}(\omega)=\frac{\nu(\{\omega\})}{\mu(\{\omega\})}\in(0,1].
+  \nu(F)=m(F\cap B)=m(F\cap B\cap A)\le m(F\cap A)=\mu(F).
 \]
-Check: $\int_Fh\,d\mu=\sum_{\omega\in F}h(\omega)\mu(\{\omega\})
+
+\emph{The derivative.} Theorem~7.3 assumes $\mu(\Omega)=1$, but any finite $\mu$
+will do, as the text says after the proof. Take the partition
+$\mathcal P$ into the sets $A\cap B$, $A\setminus B$ and $A^c$.
+\begin{itemize}
+  \item On $A\cap B$, $h_{\mathcal P}=1$, because $\nu(A\cap B)=\mu(A\cap B)$
+        (if this number is $0$, the value is $0$, on a $\mu$-null set).
+  \item On $A\setminus B$, $h_{\mathcal P}=0$, because $\nu(A\setminus B)=0$.
+  \item On $A^c$, $h_{\mathcal P}=0$, because $\mu(A^c)=0$.
+\end{itemize}
+
+Let $\mathcal Q$ refine $\mathcal P$, and let $C\in\mathcal Q$ with $\mu(C)>0$.
+Then $C\subset A\cap B$ and $\nu(C)=\mu(C)$, or $C\subset A\setminus B$ and
+$\nu(C)=0$. So $h_{\mathcal Q}=h_{\mathcal P}$ $\mu$-a.e., and
+\[
+  \int h_{\mathcal Q}^2\,d\mu=\int h_{\mathcal P}^2\,d\mu=m(A\cap B).
+\]
+An arbitrary partition has a common refinement with $\mathcal P$, and refining
+does not decrease the integral. Therefore $m(A\cap B)$ is the supremum $c$ of
+Step~2 of the theorem, and $\mathcal P$ attains it. We may take
+$\mathcal P_n=\mathcal P$ for every $n$, and get
+\[
+  \frac{d\nu}{d\mu}=h_{\mathcal P}=\ind_{A\cap B}=\ind_B\qquad\mu\text{-a.e.}
+\]
+\emph{Check.} $\int_F\ind_B\,d\mu=\mu(F\cap B)=m(F\cap A\cap B)=m(F\cap B)
 =\nu(F)$.
 
 % ---------------------------------------------------------------------
-\begin{ckexercise}{7.5}{Absolute continuity between densities}
-On $[0,1]$ let $\mu=f\,m$ and $\nu=g\,m$ be probability measures. Find a
-condition characterising $\nu\ll\mu$ and find $\frac{d\nu}{d\mu}$.
+\begin{ckexercise}{7.4}{Domination on a finite set}
+Let $\Omega$ be finite, with the field of all subsets, and let $\mu,\nu$ be
+finite measures that charge every point: $\mu(\{\omega\})>0$ and
+$\nu(\{\omega\})>0$ for all $\omega$. When does $\mu$ dominate $\nu$, and what
+is then $\frac{d\nu}{d\mu}$?
 \end{ckexercise}
 \solutionhead
-$\nu\ll\mu$ if and only if $g=0$ a.e.\ on $Z=\{f=0\}$. Indeed, $\mu(Z)=0$,
-so if $\nu\ll\mu$ then $\int_Zg\,dm=\nu(Z)=0$ and $g=0$ a.e.\ on $Z$.
-Conversely, if $\mu(E)=0$ then $f=0$ a.e.\ on $E$, so $E\subset Z$ up to a
-null set, so $g=0$ a.e.\ on $E$ and $\nu(E)=0$. In that case
+\emph{The condition is $\nu(\{\omega\})\le\mu(\{\omega\})$ for every $\omega$.}
+It is necessary: take $F=\{\omega\}$ in $\nu(F)\le\mu(F)$. It is sufficient: add
+the inequalities over $\omega\in F$.
+
+\emph{The derivative.} The partition into single points refines all others, so
+the construction of Theorem~7.3 stops there:
 \[
-  \frac{d\nu}{d\mu}=\frac gf\ \text{on }\{f>0\},\qquad 0\ \text{on }Z,
+  \frac{d\nu}{d\mu}(\omega)=\frac{\nu(\{\omega\})}{\mu(\{\omega\})}\in(0,1].
 \]
-since, integrating against the density $f$ (Exercise~7.16, or
-Proposition~\bookref{signed-rn:prop:chain}),
-$\int_E\frac gf\ind_{\{f>0\}}\,d\mu=\int_{E\cap\{f>0\}}g\,dm=\nu(E)$.
+\emph{Check.} With $h$ this function,
+$\int_Fh\,d\mu=\sum_{\omega\in F}h(\omega)\,\mu(\{\omega\})
+=\sum_{\omega\in F}\nu(\{\omega\})=\nu(F)$.
+
+% ---------------------------------------------------------------------
+\begin{ckexercise}{7.5}{Absolute continuity between densities}
+On $[0,1]$ let $\mu$ and $\nu$ be the probability measures with densities $f$
+and $g$ with respect to $m$. Characterise $\nu\ll\mu$ by a condition on
+$f$ and $g$, and find $\frac{d\nu}{d\mu}$.
+\end{ckexercise}
+\solutionhead
+Let $Z=\{f=0\}$. \emph{The condition is: $g=0$ $m$-a.e.\ on $Z$.}
+
+\emph{It is necessary.} We have $\mu(Z)=\int_Zf\,dm=0$. If $\nu\ll\mu$, then
+$\int_Zg\,dm=\nu(Z)=0$. As $g\ge0$, $g=0$ a.e.\ on $Z$.
+
+\emph{It is sufficient.} Let $\mu(E)=0$, that is, $\int_Ef\,dm=0$. As $f\ge0$,
+$f=0$ a.e.\ on $E$, so $m(E\setminus Z)=0$. Hence
+$\nu(E)=\int_{E\setminus Z}g\,dm+\int_{E\cap Z}g\,dm=0+0$.
+
+\emph{The derivative.} Under this condition let $h=\frac gf$ on $\{f>0\}$ and
+$h=0$ on $Z$. For $\varphi\ge0$ we have $\int\varphi\,d\mu=\int\varphi f\,dm$
+(Exercise~7.16, or Proposition~\bookref{signed-rn:prop:chain} of the book). So
+\[
+  \int_Eh\,d\mu=\int_{E\setminus Z}\frac gf\,f\,dm=\int_{E\setminus Z}g\,dm
+  =\int_Eg\,dm=\nu(E),
+\]
+where the third equality is the condition. Therefore $\frac{d\nu}{d\mu}=h$.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.6}{Absolute continuity on a finite set}
-On a finite $\Omega$ with all subsets, characterise $\nu\ll\mu$ and find
-$\frac{d\nu}{d\mu}$.
+Let $\mu,\nu$ be finite measures on a finite set $\Omega$ with all its subsets.
+Characterise $\nu\ll\mu$, and find $\frac{d\nu}{d\mu}$.
 \end{ckexercise}
 \solutionhead
-(We take $\mu,\nu$ finite, as the Radon--Nikodym theorem needs.) The
-$\mu$-null sets are the subsets of $Z=\{\omega:\mu(\{\omega\})=0\}$, so
-$\nu\ll\mu$ if and only if $\nu(\{\omega\})=0$ for every $\omega\in Z$.
-Then $\frac{d\nu}{d\mu}(\omega)=\frac{\nu(\{\omega\})}{\mu(\{\omega\})}$ for
-$\omega\notin Z$, and any value (say $0$) on $Z$, which is $\mu$-null.
+Let $Z=\{\omega:\mu(\{\omega\})=0\}$. The $\mu$-null sets are the subsets of
+$Z$, because $\mu(F)=\sum_{\omega\in F}\mu(\{\omega\})$. So $\nu\ll\mu$ if and
+only if $\nu(\{\omega\})=0$ for every $\omega\in Z$.
+
+In that case
+\[
+  \frac{d\nu}{d\mu}(\omega)=\frac{\nu(\{\omega\})}{\mu(\{\omega\})}
+  \qquad(\omega\notin Z),
+\]
+with any value, for instance $0$, on the $\mu$-null set $Z$. Indeed, both
+$\int_F\frac{d\nu}{d\mu}\,d\mu$ and $\nu(F)$ are equal to
+$\sum_{\omega\in F\setminus Z}\nu(\{\omega\})$.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.7}{The inverse rule}
-If $\nu\ll\mu$ and $\mu\ll\nu$ ($\sigma$-finite), show that
-$\frac{d\mu}{d\nu}=\bigl(\frac{d\nu}{d\mu}\bigr)^{-1}$ a.e.
+Let $\mu,\nu$ be $\sigma$-finite, with $\nu\ll\mu$ and $\mu\ll\nu$. Show that
+$\frac{d\mu}{d\nu}=1\big/\frac{d\nu}{d\mu}$ almost everywhere.
 \end{ckexercise}
 \solutionhead
-Let $h=\frac{d\nu}{d\mu}$, finite-valued and $\ge0$. The set $Z=\{h=0\}$
-has $\nu(Z)=\int_Zh\,d\mu=0$, hence $\mu(Z)=0$ as $\mu\ll\nu$; so $Z$ is
-null for both measures and $h^{-1}$ (put $=0$ on $Z$) is defined a.e.
-For every $F$, integrating against the density $h$
-(Proposition~\bookref{signed-rn:prop:chain}),
+Let $h=\frac{d\nu}{d\mu}$, a function with values in $[0,\infty)$.
+
+\emph{$h>0$ almost everywhere.} Let $Z=\{h=0\}$. Then
+$\nu(Z)=\int_Zh\,d\mu=0$, and $\mu(Z)=0$ because $\mu\ll\nu$. So $\frac1h$ is
+defined outside a set that is null for both measures; we put $\frac1h=0$ on $Z$.
+
+\emph{$\frac1h$ is the derivative.} We integrate with respect to $\nu$ by
+means of its density $h$ (Proposition~\bookref{signed-rn:prop:chain} of the
+book). For every $F$,
 \[
-  \int_Fh^{-1}\,d\nu=\int_Fh^{-1}h\,d\mu=\mu(F\setminus Z)=\mu(F).
+  \int_F\frac1h\,d\nu=\int_F\frac1h\,h\,d\mu=\mu(F\setminus Z)=\mu(F).
 \]
-By uniqueness of the Radon--Nikodym derivative,
-$\frac{d\mu}{d\nu}=h^{-1}$ $\nu$-a.e.\ (equivalently $\mu$-a.e.: the two
-measures have the same null sets). The same follows from
-Proposition~7.7(ii) with $\lambda=\mu$: $1=\frac{d\mu}{d\mu}=
-\frac{d\mu}{d\nu}\,h$.
+Therefore, by the uniqueness of the Radon--Nikodym derivative,
+$\frac{d\mu}{d\nu}=\frac1h$ $\nu$-a.e. This is the same as $\mu$-a.e., because
+the two measures have the same null sets.
+
+\emph{Another way.} Proposition~7.7(ii) with $\lambda=\mu$ gives
+$1=\frac{d\mu}{d\mu}=\frac{d\mu}{d\nu}\,h$ $\mu$-a.e.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.8}{A point mass, a uniform law and their mixture}
-Let $P_1=\delta_0$, $P_2=\frac1{25}m|_{[0,25]}$, $P_3=\frac12P_1+\frac12P_2$.
-For which $i\ne j$ is $P_i\ll P_j$? Find the derivatives.
+On $\R$ let $P_1=\delta_0$, let $P_2$ be the uniform law on $[0,25]$, and
+$P_3=\frac12P_1+\frac12P_2$. Decide for all $i\ne j$ whether $P_i\ll P_j$, and
+find the derivatives that exist.
 \end{ckexercise}
 \solutionhead
-$P_1\not\ll P_2$, since $P_2(\{0\})=0<1=P_1(\{0\})$, and $P_2\not\ll P_1$,
-since $P_1((0,25])=0<1=P_2((0,25])$. Neither $P_3\ll P_1$ nor $P_3\ll P_2$,
-for the same two sets. But $P_3(E)=0$ forces $P_1(E)=P_2(E)=0$, so
-$P_1\ll P_3$ and $P_2\ll P_3$, with
+The sets $\{0\}$ and $(0,25]$ decide most cases:
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $P_1$ & $P_2$ & $P_3$ \\
+\midrule
+$\{0\}$ & $1$ & $0$ & $\frac12$ \\
+$(0,25]$ & $0$ & $1$ & $\frac12$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Not absolutely continuous.} As $P_2(\{0\})=0$, neither $P_1$ nor $P_3$ is
+$\ll P_2$. As $P_1((0,25])=0$, neither $P_2$ nor $P_3$ is $\ll P_1$.
+
+\emph{Absolutely continuous.} If $P_3(E)=0$, then $P_1(E)=P_2(E)=0$, since both
+are non-negative and $P_3$ is half their sum. So $P_1\ll P_3$ and $P_2\ll P_3$.
+
+\emph{The derivatives} are
 \[
-  \frac{dP_1}{dP_3}=2\ind_{\{0\}},\qquad
-  \frac{dP_2}{dP_3}=2\ind_{(0,25]} .
+  \frac{dP_1}{dP_3}=2\,\ind_{\{0\}},\qquad
+  \frac{dP_2}{dP_3}=2\,\ind_{(0,25]} .
 \]
-Check: $\int_E2\ind_{\{0\}}\,dP_3=2\cdot\frac12P_1(E\cap\{0\})+2\cdot
-\frac12P_2(E\cap\{0\})=\delta_0(E)$, and similarly for $P_2$ (with
-$P_1((0,25])=0$ and $P_2(\{0\})=0$).
+Indeed, for every Borel set $E$,
+\begin{align*}
+  2P_3(E\cap\{0\})&=P_1(E\cap\{0\})+P_2(E\cap\{0\})=P_1(E)+0,\\
+  2P_3(E\cap(0,25])&=P_1(E\cap(0,25])+P_2(E\cap(0,25])=0+P_2(E).
+\end{align*}
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.9}{A Lebesgue decomposition}
-Let $\lambda=\delta_0+m|_{[1,3]}$ and $\mu=\delta_1+m|_{[2,4]}$. Find
-$\lambda_a$, $\lambda_s$ and $h$ as in Corollary~7.10.
+For $\lambda=\delta_0+m|_{[1,3]}$ and $\mu=\delta_1+m|_{[2,4]}$, find
+the decomposition $\lambda=\lambda_a+\lambda_s$ with respect to $\mu$ and the
+density $h$ of $\lambda_a$ (Corollary~7.10).
 \end{ckexercise}
 \solutionhead
-$\mu$ is concentrated on $\{1\}\cup[2,4]$, and $N=\{0\}\cup(1,2)$ is
-$\mu$-null. Split $\lambda$ over $N$ and its complement:
+We look for the part of $\lambda$ that sits on a $\mu$-null set. The measure
+$\mu$ charges the point $1$ and the interval $[2,4]$. So
+$N=\{0\}\cup(1,2)$ is $\mu$-null (\cref{ck:fig:decomposition}). We cut $\lambda$
+along $N$ and its complement:
+\[
+  \lambda_s(E)=\lambda(E\cap N),\qquad
+  \lambda_a(E)=\lambda(E\setminus N).
+\]
+\begin{keeptogether}
+\centering
+\begin{tikzpicture}[x=2.3cm,y=1cm]
+  \foreach \y in {0,1.2} {
+    \draw[->,black!60] (-0.3,\y) -- (4.5,\y);
+    \foreach \x in {0,...,4} \draw (\x,\y+0.05) -- (\x,\y-0.05);
+  }
+  \foreach \x in {0,...,4} \node[below,font=\small] at (\x,-0.08) {$\x$};
+  \node[left] at (-0.35,1.2) {$\lambda$};
+  \node[left] at (-0.35,0) {$\mu$};
+  \fill[bookpitfall] (0,1.2) circle (2.4pt);
+  \draw[bookpitfall,line width=2.5pt] (1,1.2) -- (2,1.2);
+  \draw[bookaccent,line width=2.5pt] (2,1.2) -- (3,1.2);
+  \node[bookpitfall,above] at (0,1.27) {$\delta_0$};
+  \node[bookpitfall,above] at (1.5,1.27) {$\lambda_s$};
+  \node[bookaccent,above] at (2.5,1.27) {$\lambda_a$};
+  \fill[black!65] (1,0) circle (2.4pt);
+  \draw[black!65,line width=2.5pt] (2,0) -- (4,0);
+  \node[above] at (1,0.07) {$\delta_1$};
+\end{tikzpicture}
+\captionof{figure}{Exercise~7.9. Dots are point masses, thick lines are parts
+with density $1$. Red: the singular part of $\lambda$, where $\mu$ has no mass.
+Blue: the absolutely continuous part of $\lambda$.}
+\label{ck:fig:decomposition}
+\end{keeptogether}
+
+As $\lambda(\{1\})=0$, this gives
 \[
   \lambda_s=\delta_0+m|_{(1,2)},\qquad \lambda_a=m|_{[2,3]},\qquad
-  h=\frac{d\lambda_a}{d\mu}=\ind_{[2,3]} .
+  h=\ind_{[2,3]} .
 \]
-($\lambda$ gives the point $1$ no mass.) Then $\lambda_s$ is concentrated
-on the $\mu$-null set $N$, so $\lambda_s\perp\mu$; and
-$\int_Eh\,d\mu=\mu(E\cap[2,3])=m(E\cap[2,3])=\lambda_a(E)$, so
-$\lambda_a\ll\mu$. Note that the singular part must be placed on $(1,2)$,
-not $[1,2)$: $\mu(\{1\})=1$.
+
+\emph{Check.} The measure $\lambda_s$ is concentrated on $N$ and $\mu$ on the
+complement of $N$, so $\lambda_s\perp\mu$. For every Borel set $E$,
+\[
+  \int_Eh\,d\mu=\mu(E\cap[2,3])=m(E\cap[2,3])=\lambda_a(E);
+\]
+so $\lambda_a\ll\mu$ with density $h$. By the uniqueness in Theorem~7.9, this
+is the decomposition.
+
+The set $N$ must not contain the point $1$, because $\mu(\{1\})=1$. As
+$\lambda(\{1\})=0$, this point plays no role in $\lambda$.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.10}{Discrete distribution functions}
-Let $F$ be increasing and right-continuous, and increase only by jumps at
-countably many points. Show that every subset of $\R$ is
-$m_F$-measurable.
+Let $F\colon\R\to\R$ be increasing and right-continuous, and suppose that $F$
+grows only by jumps, at the points of a countable set (as for a discrete law).
+Show that every subset of $\R$ is $m_F$-measurable.
 \end{ckexercise}
 \solutionhead
-We read the hypothesis as: there is a countable set $C$ such that
-$F(b)-F(a)=\sum_{c\in C\cap(a,b]}j_c$ for $a<b$, with $j_c=F(c)-F(c-)$
-(this is the case for a discrete distribution). The measure
-$\rho=\sum_{c\in C}j_c\delta_c$ and $m_F$ agree on the intervals $(a,b]$,
-a $\pi$-system generating $\mathcal B(\R)$ on which both are finite, with
-$(-n,n]\uparrow\R$, so $\rho=m_F$ on Borel sets
-(Theorem~\bookref{measure-spaces:thm:uniqueness}). Hence
-$m_F(\R\setminus C)=\rho(\R\setminus C)=0$. Now let $E\subset\R$. Then
-$E\cap C$ is countable, hence Borel, and $E\setminus C\subset\R\setminus
-C$ is a subset of a null set, hence in $\mathcal M_F$ because $m_F$ is
-complete. So $E=(E\cap C)\cup(E\setminus C)\in\mathcal M_F$.
+\emph{The hypothesis in a formula.} There is a countable set $C$ such that, with
+the jumps $j_c=F(c)-F(c-)$,
+\[
+  F(b)-F(a)=\sum_{c\in C\cap(a,b]}j_c\qquad\text{for }a<b .
+\]
+
+\emph{Step 1: $m_F(\R\setminus C)=0$.} Let $\rho=\sum_{c\in C}j_c\,\delta_c$. By
+the formula, $\rho((a,b])=F(b)-F(a)=m_F((a,b])<\infty$ for all $a<b$. The
+intervals $(a,b]$, with $\varnothing$, form a $\pi$-system that generates the
+Borel sets, and the intervals $(-n,n]$ increase to $\R$. Therefore, by the
+uniqueness of measures (Theorem~\bookref{measure-spaces:thm:uniqueness} of the
+book), $\rho=m_F$ on the Borel sets. Hence
+$m_F(\R\setminus C)=\rho(\R\setminus C)=0$.
+
+\emph{Step 2: an arbitrary set $E\subset\R$.} The set $E\cap C$ is
+countable, hence a Borel set. The set $E\setminus C$ is a subset of the
+$m_F$-null set $\R\setminus C$; it is $m_F$-measurable because $m_F$ is
+complete. Therefore $E=(E\cap C)\cup(E\setminus C)$ is $m_F$-measurable.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.11}{A Lebesgue--Stieltjes measure}
-Find $m_F$ for $F(x)=0$ ($x<0$), $2x$ ($0\le x\le1$), $2$ ($x\ge1$).
+Let $F(x)=0$ for $x<0$, $F(x)=2x$ for $0\le x\le1$ and $F(x)=2$ for $x\ge1$.
+Describe the measure $m_F$.
 \end{ckexercise}
 \solutionhead
-$F$ is continuous and increasing, and $F(b)-F(a)=2\,m((a,b]\cap[0,1])$ for
-all $a<b$. By uniqueness on the intervals $(a,b]$, $m_F=2m|_{[0,1]}$ on
-Borel sets: $m_F$ has the density $2\ind_{[0,1]}$. Since
-$m_F(\R\setminus[0,1])=0$, every subset of $\R\setminus[0,1]$ is
-$m_F$-measurable; a set $E$ is $m_F$-measurable if and only if
-$E\cap[0,1]$ is Lebesgue measurable.
+The function $F$ is increasing and continuous. For all $a<b$,
+\[
+  m_F((a,b])=F(b)-F(a)=2\,m\bigl((a,b]\cap[0,1]\bigr).
+\]
+The measures $m_F$ and $E\mapsto2\,m(E\cap[0,1])$ agree on the intervals
+$(a,b]$; therefore, by uniqueness as in Exercise~7.10, they agree on the Borel
+sets. So $m_F$ has the density $2\,\ind_{[0,1]}$ with respect to $m$.
+
+\emph{The measurable sets.} As $m_F(\R\setminus[0,1])=0$, every subset of
+$\R\setminus[0,1]$ is $m_F$-measurable. On $[0,1]$, $m_F$ and $m$ have the same
+null Borel sets, so they have the same measurable sets after completion. Hence
+$E$ is $m_F$-measurable if and only if $E\cap[0,1]$ is Lebesgue measurable.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.12}{Which are absolutely continuous?}
-(a) $f(x)=|x|$ on $[-1,1]$; (b) $g(x)=\sqrt x$ on $[0,1]$; (c) the
-Lebesgue (Cantor) function.
+Examine the absolute continuity of (a) $f(x)=|x|$ on $[-1,1]$; (b)
+$g(x)=\sqrt x$ on $[0,1]$; (c) the Lebesgue (Cantor) function.
 \end{ckexercise}
 \solutionhead
-(a) Yes: $\bigl||y|-|x|\bigr|\le|y-x|$, so $\delta=\eps$ works.
+(a) Yes. For all $x,y$, $\bigl||y|-|x|\bigr|\le|y-x|$. So a sum of lengths
+$\sum_k(y_k-x_k)<\eps$ gives $\sum_k|f(y_k)-f(x_k)|<\eps$, and
+$\delta=\eps$ works.
 
-(b) Yes, by Proposition~7.12: $\sqrt x=\int_0^x\varphi$ with
-$\varphi(t)=\frac1{2\sqrt t}\in L^1[0,1]$. Explicitly, for disjoint
-$(x_k,y_k)\subset[0,1]$ with union $E$ and $m(E)<\delta$,
+(b) Yes. Let $\varphi(t)=\frac1{2\sqrt t}$ on $(0,1]$. This function is
+integrable, and $\sqrt x=\int_0^x\varphi\,dm$; therefore $g$ is absolutely
+continuous by Proposition~7.12.
+
+\emph{An explicit $\delta$ in (b).} Let $E\subset[0,1]$ be the union of the
+disjoint intervals $(x_k,y_k)$, with $m(E)<\delta\le1$. We compare $E$ with
+$[0,\delta]$. As $\varphi$ is decreasing, $\varphi\le\varphi(\delta)$ on
+$E\setminus[0,\delta]$ and $\varphi\ge\varphi(\delta)$ on
+$[0,\delta]\setminus E$. So
+\begin{align*}
+  \int_E\varphi-\int_{[0,\delta]}\varphi
+  &=\int_{E\setminus[0,\delta]}\varphi-\int_{[0,\delta]\setminus E}\varphi\\
+  &\le\varphi(\delta)\bigl(m(E\setminus[0,\delta])-m([0,\delta]\setminus E)
+  \bigr)=\varphi(\delta)\bigl(m(E)-\delta\bigr)\le0 .
+\end{align*}
+Hence
 \[
-  \sum_k(\sqrt{y_k}-\sqrt{x_k})=\int_E\varphi\le\int_0^\delta\varphi
+  \sum_k\bigl(\sqrt{y_k}-\sqrt{x_k}\bigr)=\int_E\varphi\le\int_0^\delta\varphi
   =\sqrt\delta ,
 \]
-because $\varphi$ is decreasing: $\int_E\varphi-\int_{[0,\delta]}\varphi
-=\int_{E\setminus[0,\delta]}\varphi-\int_{[0,\delta]\setminus E}\varphi\le
-\varphi(\delta)\bigl(m(E\setminus[0,\delta])-m([0,\delta]\setminus
-E)\bigr)\le0$. So $\delta=\eps^2$ works. (The Chapter~9 solution uses the
-same $\delta$ but an invalid inequality.)
+and $\delta=\eps^2$ works for $0<\eps\le1$. The solution in Chapter~9 has the
+same $\delta$, with an argument that is not valid (see the pitfall on the
+solutions).
 
-(c) No. At stage $n$ of the Cantor construction the set $C$ is covered by
-$2^n$ disjoint closed intervals $[x_k,y_k]$ of total length
-$(\frac23)^n$, and the Cantor function $F$ is constant on each gap, so
-$\sum_k(F(y_k)-F(x_k))=F(1)-F(0)=1$. With $\eps=\frac12$, no $\delta$
-works.
+(c) No. After $n$ stages of the construction, the Cantor set is covered by $2^n$
+disjoint closed intervals $[x_k,y_k]$ of length $3^{-n}$, of total length
+$(\frac23)^n$. The Cantor function $F$ is constant on the gaps between them. So
+its whole growth takes place on these intervals:
+\[
+  \sum_{k=1}^{2^n}\bigl(F(y_k)-F(x_k)\bigr)=F(1)-F(0)=1 .
+\]
+As $(\frac23)^n\to0$, no $\delta$ works for $\eps=\frac12$.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.13}{Bounded variation}
-(a) Find $T_F[a,b]$ for increasing $F$. (b) Show that $F\in BV[a,b]$ is
-continuous a.e.\ and measurable. (c) Find a differentiable function not
-in $BV[0,1]$. (d) Show that Lipschitz functions are in $BV[a,b]$.
+(a) Let $F$ be increasing on $[a,b]$; compute $T_F[a,b]$. (b) Let
+$F\in BV[a,b]$. Show that $F$ is Lebesgue measurable, and continuous at almost
+every point. (c) Give a differentiable function on $[0,1]$ that is not in
+$BV[0,1]$. (d) Show that every Lipschitz function on $[a,b]$ is in $BV[a,b]$.
 \end{ckexercise}
 \solutionhead
-(a) For every partition the terms are non-negative and the sum
-telescopes: $\sum|F(x_k)-F(x_{k-1})|=\sum(F(x_k)-F(x_{k-1}))
-=F(b)-F(a)$. So $T_F[a,b]=F(b)-F(a)$.
+(a) For a partition $a=x_0<\dots<x_n=b$ all the differences are $\ge0$, and the
+sum telescopes:
+\[
+  \sum_{k=1}^n|F(x_k)-F(x_{k-1})|=\sum_{k=1}^n\bigl(F(x_k)-F(x_{k-1})\bigr)
+  =F(b)-F(a).
+\]
+So $T_F[a,b]=F(b)-F(a)$.
 
-(b) By Theorem~7.16, $F=F_1-F_2$ with $F_1,F_2$ increasing. Each has at
-most countably many discontinuities (Proposition~7.11), so $F$ is
-continuous outside a countable set, in particular a.e. Each $F_i$ is
-Borel, since $\{F_i>t\}$ is an interval, so $F$ is Borel, hence
-Lebesgue measurable.
+(b) By Theorem~7.16, $F=F_1-F_2$ with $F_1,F_2$ increasing.
 
-(c) $f(x)=x^2\cos\frac\pi{x^2}$, $f(0)=0$. It is differentiable at
-$x\ne0$, and at $0$ since $|f(x)/x|\le|x|$. At $x_k=k^{-1/2}$,
-$f(x_k)=\frac{(-1)^k}k$. The partition $0<x_N<x_{N-1}<\dots<x_1=1$ gives
+\emph{Continuity.} Each $F_i$ has at most countably many discontinuities
+(Proposition~7.11). So $F$ is continuous outside a countable set, which is null.
+
+\emph{Measurability.} For every $t$ the set $\{F_i>t\}$ is an interval, because
+$F_i$ is increasing. So $F_1$ and $F_2$ are Borel functions, and so is $F$.
+
+(c) Let $f(x)=x^2\cos\frac\pi{x^2}$ for $x\ne0$ and $f(0)=0$.
+
+\emph{Differentiable.} At $x\neq0$, $f$ is a composition and product of
+differentiable functions. At $0$,
+$\bigl|\frac{f(x)-f(0)}x\bigr|\le|x|\to0$, so $f'(0)=0$.
+
+\emph{Not of bounded variation.} Let $x_k=\frac1{\sqrt k}$. Then
+$f(x_k)=\frac{\cos k\pi}k=\frac{(-1)^k}k$. Two neighbours have opposite signs,
+so the partition $0<x_N<x_{N-1}<\dots<x_1=1$ gives a sum of at least
 \[
   \sum_{k=1}^{N-1}|f(x_k)-f(x_{k+1})|=\sum_{k=1}^{N-1}\Bigl(\frac1k
-  +\frac1{k+1}\Bigr)\ge\sum_{k=1}^{N-1}\frac1k\to\infty .
+  +\frac1{k+1}\Bigr)\ge\sum_{k=1}^{N-1}\frac1k
+  \ \longrightarrow\ \infty\qquad(N\to\infty).
 \]
+Therefore $T_f[0,1]=\infty$.
 
-(d) $\sum|F(x_k)-F(x_{k-1})|\le M\sum(x_k-x_{k-1})=M(b-a)$, so
-$T_F[a,b]\le M(b-a)$.
+(d) Let $|F(y)-F(x)|\le M|y-x|$ for all $x,y$. For every partition,
+\[
+  \sum_{k=1}^n|F(x_k)-F(x_{k-1})|\le M\sum_{k=1}^n(x_k-x_{k-1})=M(b-a).
+\]
+So $T_F[a,b]\le M(b-a)<\infty$.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.14}{The variations as extrema}
-For a bounded signed measure $\nu$, show that
-$\nu^+(F)=\sup_{G\subset F}\nu(G)$ and $\nu^-(F)=-\inf_{G\subset F}\nu(G)$.
+Let $\nu$ be a bounded signed measure. Show that, for every measurable $F$,
+\[
+  \nu^+(F)=\sup_{G\subset F}\nu(G),\qquad\nu^-(F)=-\inf_{G\subset F}\nu(G),
+\]
+where $G$ runs through the measurable subsets of $F$.
 \end{ckexercise}
 \solutionhead
-Let $(A,B)$ be the Hahn decomposition of Proposition~7.27:
-$\nu^+(F)=\nu(F\cap B)$ and $\nu^-(F)=-\nu(F\cap A)$. For measurable
-$G\subset F$,
+Let $A,B$ be the sets of Proposition~7.27: $\nu^+(F)=\nu(F\cap B)$ and
+$\nu^-(F)=-\nu(F\cap A)$. Both $\nu^+$ and $\nu^-$ are measures, and
+$\nu=\nu^+-\nu^-$.
+
+\emph{The supremum.} For $G\subset F$,
 \[
-  \nu(G)=\nu(G\cap B)+\nu(G\cap A)=\nu^+(G)-\nu^-(G)\le\nu^+(G)\le
-  \nu^+(F),
+  \nu(G)=\nu^+(G)-\nu^-(G)\le\nu^+(G)\le\nu^+(F).
 \]
-as $\nu^+$ is a measure. Equality holds at $G=F\cap B$. So
-$\sup_{G\subset F}\nu(G)=\nu^+(F)$, attained. Symmetrically,
-$\nu(G)\ge-\nu^-(G)\ge-\nu^-(F)$, with equality at $G=F\cap A$.
+The set $G=F\cap B$ gives equality: $\nu(F\cap B)=\nu^+(F)$. So the supremum is
+$\nu^+(F)$, and it is attained.
+
+\emph{The infimum.} For $G\subset F$,
+\[
+  \nu(G)=\nu^+(G)-\nu^-(G)\ge-\nu^-(G)\ge-\nu^-(F).
+\]
+The set $G=F\cap A$ gives equality: $\nu(F\cap A)=-\nu^-(F)$. So the infimum is
+$-\nu^-(F)$, and it is attained.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.15}{Hahn decomposition of an indefinite integral}
-Let $\nu(F)=\int_Ff\,d\mu$ with $f\in L^1(\mu)$. Show that $A=\{f<0\}$,
-$B=\{f\ge0\}$ are Hahn sets, $\nu^+(F)=\int_Ff^+\,d\mu$ and
-$\nu^-(F)=\int_Ff^-\,d\mu$.
+Let $\mu$ be a measure, $f\in L^1(\mu)$ and $\nu(F)=\int_Ff\,d\mu$. Show that
+$A=\{f<0\}$ and $B=\{f\ge0\}$ are Hahn sets for $\nu$, and that
+$\nu^+(F)=\int_Ff^+\,d\mu$ and $\nu^-(F)=\int_Ff^-\,d\mu$.
 \end{ckexercise}
 \solutionhead
-Let $\nu_1(F)=\int_Ff^+\,d\mu$ and $\nu_2(F)=\int_Ff^-\,d\mu$, finite
-measures with $\nu=\nu_1-\nu_2$; $\nu_1$ vanishes on subsets of $A$ and
-$\nu_2$ on subsets of $B$. By Exercise~7.14, for $G\subset F$,
-$\nu(G)\le\nu_1(G)\le\nu_1(F)$, while $\nu(F\cap B)=\nu_1(F\cap B)-0=
-\nu_1(F)$. So $\nu^+(F)=\sup_{G\subset F}\nu(G)=\nu_1(F)=\nu(F\cap B)$.
-Likewise $\nu^-(F)=\nu_2(F)=-\nu(F\cap A)$. So $(A,B)$ has the property of
-Proposition~7.27. (Hahn sets are unique only up to $|\nu|$-null sets: the
-set $\{f=0\}$ could be put on either side.)
+Let $\nu_1(F)=\int_Ff^+\,d\mu$ and $\nu_2(F)=\int_Ff^-\,d\mu$. These are finite
+measures, and $\nu=\nu_1-\nu_2$. As $f^+=0$ on $A$ and $f^-=0$ on $B$,
+\[
+  \nu_1(F)=\nu_1(F\cap B)=\nu(F\cap B),\qquad
+  \nu_2(F)=\nu_2(F\cap A)=-\nu(F\cap A).
+\]
+
+\emph{$\nu^+=\nu_1$.} For $G\subset F$,
+$\nu(G)=\nu_1(G)-\nu_2(G)\le\nu_1(G)\le\nu_1(F)$, with equality for $G=F\cap B$.
+Therefore, by Exercise~7.14, $\nu^+(F)=\nu_1(F)=\nu(F\cap B)$.
+
+\emph{$\nu^-=\nu_2$.} As $\nu=\nu^+-\nu^-$, we get
+$\nu^-=\nu^+-\nu=\nu_1-(\nu_1-\nu_2)=\nu_2$, so $\nu^-(F)=-\nu(F\cap A)$.
+
+So $A$ and $B$ have the property of Proposition~7.27: they are Hahn sets for
+$\nu$.
+
+\emph{Uniqueness.} Hahn sets are unique only up to $|\nu|$-null sets. For
+example, the set $\{f=0\}$ could be moved from $B$ to $A$.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.16}{Integrating against a signed density}
-Let $\mu$ be finite, $g\in L^1(\mu)$ and $\nu(F)=\int_Fg\,d\mu$. Show
-that $f\in L^1(\nu)$ if and only if $fg\in L^1(\mu)$, and then
-$\int_Ef\,d\nu=\int_Efg\,d\mu$.
+Let $\mu$ be a finite measure, $g\in L^1(\mu)$ and $\nu(F)=\int_Fg\,d\mu$. Show
+that $f\in L^1(\nu)$ if and only if $fg\in L^1(\mu)$, and that then
+$\int_Ef\,d\nu=\int_Efg\,d\mu$ for every measurable $E$.
 \end{ckexercise}
 \solutionhead
-First, for a measure $\rho=k\mu$ with $k\ge0$ and measurable $\varphi\ge0$,
-$\int\varphi\,d\rho=\int\varphi k\,d\mu$: true for indicators by
-definition, for simple $\varphi$ by linearity, and for $\varphi\ge0$ by
-monotone convergence (as in Proposition~7.4).
+\emph{Step 1: non-negative densities.} Let $\rho(F)=\int_Fk\,d\mu$ with
+$k\ge0$. Then, for every measurable $\varphi\ge0$,
+\[
+  \int\varphi\,d\rho=\int\varphi k\,d\mu .
+\]
+For $\varphi=\ind_F$ this is the definition of $\rho$. By linearity it holds for
+simple $\varphi\ge0$. For a general $\varphi\ge0$, take simple
+$\varphi_n\uparrow\varphi$; then $\varphi_nk\uparrow\varphi k$, and monotone
+convergence gives the equality in the limit.
 
-By Exercise~7.15, $\nu^\pm=g^\pm\mu$, so $|\nu|=\nu^++\nu^-=|g|\mu$. For
-the signed measure $\nu$, $f\in L^1(\nu)$ means $\int|f|\,d|\nu|<\infty$,
-and $\int|f|\,d|\nu|=\int|f||g|\,d\mu$. Hence $f\in L^1(\nu)$ if and only
-if $fg\in L^1(\mu)$. In that case all four integrals $\int_Ef^\pm
-g^\pm\,d\mu$ are finite and
+\emph{Step 2: integrability.} By Exercise~7.15, $\nu^+$ and $\nu^-$ have the
+densities $g^+$ and $g^-$. So $|\nu|=\nu^++\nu^-$ has the density
+$g^++g^-=|g|$. The function $f$ is in $L^1(\nu)$ if it is integrable for
+$\nu^+$ and for $\nu^-$, that is, if $\int|f|\,d|\nu|<\infty$. By Step~1,
+\[
+  \int|f|\,d|\nu|=\int|f|\,|g|\,d\mu=\int|fg|\,d\mu .
+\]
+Therefore $f\in L^1(\nu)$ if and only if $fg\in L^1(\mu)$.
+
+\emph{Step 3: the formula.} Let $f\in L^1(\nu)$. Then $fg^+$ and $fg^-$ are in
+$L^1(\mu)$, because $|fg^\pm|\le|fg|$. Step~1 for $f^+$ and for $f^-$ on $E$
+gives, by subtraction, $\int_Ef\,d\nu^\pm=\int_Efg^\pm\,d\mu$. Hence
 \[
   \int_Ef\,d\nu=\int_Ef\,d\nu^+-\int_Ef\,d\nu^-
   =\int_Efg^+\,d\mu-\int_Efg^-\,d\mu=\int_Efg\,d\mu .
@@ -539,93 +819,156 @@ g^\pm\,d\mu$ are finite and
 \begin{ckexercise}{7.17}{Two conditional expectations}
 On $[0,1]$ with Lebesgue measure, let $X(\omega)=\omega$. Find
 $E(X\mid\mathcal G)$ for (a) $\mathcal G=\{\varnothing,[0,\frac12],
-(\frac12,1],[0,1]\}$; (b) $\mathcal G$ generated by the Borel subsets of
-$[0,\frac12]$.
+(\frac12,1],[0,1]\}$; (b) the $\sigma$-field $\mathcal G$ generated by the Borel
+subsets of $[0,\frac12]$.
 \end{ckexercise}
 \solutionhead
-(a) On each atom, the average of $X$: $E(X\mid\mathcal G)=2\int_0^{1/2}
-\omega\,d\omega=\frac14$ on $[0,\frac12]$ and $2\int_{1/2}^1\omega\,
-d\omega=\frac34$ on $(\frac12,1]$.
+(a) A $\mathcal G$-measurable function is constant on $[0,\frac12]$ and on
+$(\frac12,1]$. The defining property on these two sets says that the constants
+are the averages of $X$:
+\[
+  \frac1{1/2}\int_0^{1/2}\omega\,d\omega=2\cdot\frac18=\frac14,\qquad
+  \frac1{1/2}\int_{1/2}^1\omega\,d\omega=2\cdot\frac38=\frac34 .
+\]
+So $E(X\mid\mathcal G)=\frac14$ on $[0,\frac12]$ and $\frac34$ on
+$(\frac12,1]$.
 
-(b) $\mathcal G=\{B,\ B\cup(\frac12,1]:B\subset[0,\frac12]\text{ Borel}\}$.
-Let $Y=X$ on $[0,\frac12]$ and $Y=\frac34$ on $(\frac12,1]$. It is
-$\mathcal G$-measurable: $\{Y\in C\}$ is $C\cap[0,\frac12]$, with
-$(\frac12,1]$ added if $\frac34\in C$. On $G=B$, $\int_GY=\int_GX$
-trivially; on $G=B\cup(\frac12,1]$ add $\int_{(1/2,1]}\frac34=\frac38=
-\int_{1/2}^1\omega\,d\omega$. So $E(X\mid\mathcal G)=Y$: on $[0,\frac12]$
-we know $\omega$, on $(\frac12,1]$ only that it lies there.
+(b) \emph{The $\sigma$-field.} It consists of the Borel sets
+$D\subset[0,\frac12]$ and of the sets $D\cup(\frac12,1]$ with such $D$. The
+interval $(\frac12,1]$ cannot be cut.
+
+\emph{A candidate.} Let $Y(\omega)=\omega$ on $[0,\frac12]$ and $Y=\frac34$ on
+$(\frac12,1]$. For a Borel set $S\subset\R$, $\{Y\in S\}$ is
+$S\cap[0,\frac12]$, together with $(\frac12,1]$ if $\frac34\in S$. So $Y$ is
+$\mathcal G$-measurable.
+
+\emph{The integrals.} For $G=D\subset[0,\frac12]$, $Y=X$ on $G$, so
+$\int_GY\,dm=\int_GX\,dm$. For $G=D\cup(\frac12,1]$ the additional part is
+\[
+  \int_{1/2}^1\frac34\,d\omega=\frac38=\int_{1/2}^1\omega\,d\omega ,
+\]
+so the two integrals are equal again. Therefore $E(X\mid\mathcal G)=Y$ almost
+surely.
+
+\emph{In words.} The information $\mathcal G$ tells us $\omega$ exactly if
+$\omega\le\frac12$; otherwise only that $\omega>\frac12$, and the best guess is
+the mean $\frac34$.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.18}{Products of independent mean-one variables}
-Let $Z_n\ge0$ be independent with $E(Z_n)=1$, $\mathcal F_n=\sigma(Z_k:k\le
-n)$, $X_0=1$, $X_n=Z_1\cdots Z_n$. Show that $(X_n)$ is a martingale.
+Let $Z_1,Z_2,\dots\ge0$ be independent with $E(Z_n)=1$, and
+$\mathcal F_n=\sigma(Z_1,\dots,Z_n)$. Let $X_0=1$ and $X_n=Z_1Z_2\cdots Z_n$.
+Show that $(X_n)$ is a martingale.
 \end{ckexercise}
 \solutionhead
-$X_n$ is $\mathcal F_n$-measurable, and integrable without any extra
-assumption: $E(X_n)=\prod_{k\le n}E(Z_k)=1$ by independence. Since
-$X_{n-1}\ge0$ is $\mathcal F_{n-1}$-measurable, $X_n=X_{n-1}Z_n$ is
-integrable, and $Z_n$ is independent of $\mathcal F_{n-1}$,
-\[
-  E(X_n\mid\mathcal F_{n-1})=X_{n-1}E(Z_n\mid\mathcal F_{n-1})
-  =X_{n-1}E(Z_n)=X_{n-1},
-\]
-by Theorem~7.29(iii) and Proposition~7.28(iii).
+\emph{Adapted and integrable.} $X_n$ is a product of $\mathcal F_n$-measurable
+variables, so it is $\mathcal F_n$-measurable. By independence,
+$E(X_n)=E(Z_1)\cdots E(Z_n)=1<\infty$. So the integrability that the text
+assumes holds automatically.
+
+\emph{The martingale property.} We have $X_n=X_{n-1}Z_n$, where $X_{n-1}$ is
+$\mathcal F_{n-1}$-measurable and $Z_n$ is independent of $\mathcal F_{n-1}$.
+Hence
+\begin{align*}
+  E(X_n\mid\mathcal F_{n-1})&=X_{n-1}\,E(Z_n\mid\mathcal F_{n-1})
+  &&\text{(known factor, Theorem~7.29(iii))}\\
+  &=X_{n-1}\,E(Z_n)=X_{n-1}
+  &&\text{(independence, Proposition~7.28(iii)).}
+\end{align*}
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.19}{Partial sums with non-zero mean}
-Let $Z_n$ be independent and integrable with $E(Z_n)=\mu\ne0$, and
-$X_n=Z_1+\dots+Z_n$. Show that $(X_n)$ is not a martingale for its natural
-filtration, and compensate.
+Let $Z_1,Z_2,\dots$ be independent and integrable, all with the same mean
+$\mu\ne0$, let $X_n=Z_1+\dots+Z_n$ and $\mathcal F_n=\sigma(Z_1,\dots,Z_n)$.
+Show that $(X_n)$ is not a martingale, and change $X_n$ so that it becomes one.
 \end{ckexercise}
 \solutionhead
-A martingale has constant expectation, but $E(X_n)=n\mu$, and
-$E(X_2)=2\mu\ne\mu=E(X_1)$. Indeed $E(X_n\mid\mathcal F_{n-1})=X_{n-1}+\mu$.
-Subtract the drift: $M_n=X_n-n\mu=\sum_{k\le n}(Z_k-\mu)$ is a martingale
-by Example~7.7, since the $Z_k-\mu$ are independent with mean $0$. This is
-the Doob decomposition $X_n=M_n+n\mu$, with deterministic predictable part
-$A_n=n\mu$.
+\emph{Not a martingale.} A martingale has a constant expectation. Here
+$E(X_1)=\mu$ and $E(X_2)=2\mu\ne\mu$.
+
+\emph{The compensation.} Subtract the mean at each step:
+\[
+  M_n=X_n-n\mu=\sum_{k=1}^n(Z_k-\mu).
+\]
+The variables $Z_k-\mu$ are independent with mean $0$; therefore $(M_n)$ is a
+martingale by Example~7.7.
+
+The equality $X_n=M_n+n\mu$ is the Doob decomposition of $(X_n)$. Its
+predictable part $A_n=n\mu$ is not random.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.20}{The compensator of a squared random walk}
-Let $Z_n=\pm1$ with probability $\frac12$, independent, $X_0=0$,
-$X_n=Z_1+\dots+Z_n$. Show that $(X_n^2)$ is a submartingale and find $A_n$
-in its Doob decomposition. What is unexpected?
+Let $Z_1,Z_2,\dots$ be independent, equal to $1$ or $-1$ with probability
+$\frac12$ each, $X_0=0$ and $X_n=Z_1+\dots+Z_n$. Show that $(X_n^2)$ is a
+submartingale, and find the process $(A_n)$ of its Doob decomposition. What is
+special about it?
 \end{ckexercise}
 \solutionhead
-$|X_n|\le n$, so $X_n\in L^2$. Using $Z_n^2=1$ and the independence of
-$Z_n$ from $\mathcal F_{n-1}$,
+\emph{One step.} As $|X_n|\le n$, all variables are bounded. With $Z_n^2=1$,
 \[
-  E(X_n^2\mid\mathcal F_{n-1})=E(X_{n-1}^2+2X_{n-1}Z_n+Z_n^2\mid
-  \mathcal F_{n-1})=X_{n-1}^2+2X_{n-1}E(Z_n)+1=X_{n-1}^2+1 .
+  X_n^2=(X_{n-1}+Z_n)^2=X_{n-1}^2+2X_{n-1}Z_n+1 .
 \]
-So $X^2$ is a submartingale, $\Delta A_n=E(X_n^2-X_{n-1}^2\mid
-\mathcal F_{n-1})=1$, and $A_n=n$: $X_n^2-n$ is a martingale. The
-unexpected feature is that the increasing process is deterministic. Here
-the conditional variance of each step is the constant $1$; indeed
-$\sum_{k\le n}(\Delta X_k)^2=n$ exactly.
+Here $X_{n-1}$ is $\mathcal F_{n-1}$-measurable, and $Z_n$ is independent of
+$\mathcal F_{n-1}$ with mean $0$. Hence
+\[
+  E(X_n^2\mid\mathcal F_{n-1})=X_{n-1}^2+2X_{n-1}E(Z_n)+1=X_{n-1}^2+1 .
+\]
+
+\emph{Conclusion.} The right side is $\ge X_{n-1}^2$, so $(X_n^2)$ is a
+submartingale. The increments of its compensator are
+\[
+  \Delta A_n=E(X_n^2\mid\mathcal F_{n-1})-X_{n-1}^2=1 .
+\]
+Therefore $A_n=n$, and $(X_n^2-n)$ is a martingale.
+
+\emph{What is special.} The process $(A_n)$ is not random. In general
+$\Delta A_n=E((\Delta X_n)^2\mid\mathcal F_{n-1})$ depends on the past
+(formula (7.5)). Here $(\Delta X_n)^2=Z_n^2=1$ always.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{7.21}{The discounted Black--Scholes price}
-Let $S(t)=S(0)\exp\{(r-\frac12\sigma^2)t+\sigma w(t)\}$, $w$ a Wiener
-process. Show that $e^{-rt}S(t)$ is a martingale.
+Let $w$ be a Wiener process, $S(0)$ a constant and
+$S(t)=S(0)\exp\{(r-\frac12\sigma^2)t+\sigma w(t)\}$. Show that the discounted
+price $Y(t)=e^{-rt}S(t)$ is a martingale.
 \end{ckexercise}
 \solutionhead
-Let $\mathcal F_s=\sigma(w(u):u\le s)$ and $Y(t)=e^{-rt}S(t)$. We use
-that $w(t)-w(s)$ is independent of $\mathcal F_s$ for $s<t$ (independence
-of increments over disjoint intervals, extended from finitely many
-$w(u_i)$ to $\mathcal F_s$ by the $\pi$-system argument,
-Proposition~\bookref{probability-spaces:prop:pi}). For $s<t$,
+Let $\mathcal F_s=\sigma(w(u):0\le u\le s)$. By definition
+$Y(t)=S(0)\exp\{\sigma w(t)-\frac12\sigma^2t\}$, which is
+$\mathcal F_t$-measurable.
+
+\emph{Step 1: an expectation.} For $Z\sim\mathcal N(0,1)$ and $a\in\R$,
 \[
-  Y(t)=Y(s)\exp\Bigl\{\sigma\bigl(w(t)-w(s)\bigr)-\tfrac12\sigma^2(t-s)
-  \Bigr\}.
+  E(e^{aZ})=\frac1{\sqrt{2\pi}}\int_\R e^{az-z^2/2}\,dz
+  =e^{a^2/2}\,\frac1{\sqrt{2\pi}}\int_\R e^{-(z-a)^2/2}\,dz=e^{a^2/2},
 \]
-$Y(t)$ is integrable, since $E(e^{\sigma w(t)})=e^{\sigma^2t/2}$ (the
-Gaussian moment generating function $E(e^{aZ})=e^{a^2/2}$ for
-$Z\sim\mathcal N(0,1)$). Taking out the known factor $Y(s)$ and using
-independence,
+because $az-\frac{z^2}2=\frac{a^2}2-\frac{(z-a)^2}2$. For $s<t$, the increment
+$w(t)-w(s)$ has the law of $\sqrt{t-s}\,Z$, so
+\begin{equation}
+\label{ck:eq:increment}
+  E\bigl(e^{\sigma(w(t)-w(s))}\bigr)=e^{\sigma^2(t-s)/2}.
+\end{equation}
+In particular, as $w(0)=0$, $E(Y(t))=S(0)e^{-\sigma^2t/2}e^{\sigma^2t/2}=S(0)$.
+So $Y(t)$ is integrable.
+
+\emph{Step 2: $w(t)-w(s)$ is independent of $\mathcal F_s$.} Let
+$0\le u_1<\dots<u_k\le s$. The increments $w(u_1)-w(0)$,
+$w(u_2)-w(u_1)$, \dots, $w(u_k)-w(u_{k-1})$ and $w(t)-w(s)$ are independent. So
+$w(t)-w(s)$ is independent of $(w(u_1),\dots,w(u_k))$.
+
+The events that depend on finitely many $w(u_i)$, $u_i\le s$, form a
+$\pi$-system that generates $\mathcal F_s$. Therefore the independence extends
+to $\mathcal F_s$ (Proposition~\bookref{probability-spaces:prop:pi} of the
+book).
+
+\emph{Step 3: the martingale property.} For $s<t$,
+\[
+  Y(t)=Y(s)\,e^{-\sigma^2(t-s)/2}\,e^{\sigma(w(t)-w(s))}.
+\]
+The factor $Y(s)$ is $\mathcal F_s$-measurable, and the last factor is
+independent of $\mathcal F_s$. By Theorem~7.29(iii), Proposition~7.28(iii)
+and \eqref{ck:eq:increment},
 \[
   E(Y(t)\mid\mathcal F_s)=Y(s)\,e^{-\sigma^2(t-s)/2}\,
-  E\bigl(e^{\sigma(w(t)-w(s))}\bigr)=Y(s)\,e^{-\sigma^2(t-s)/2}\,
-  e^{\sigma^2(t-s)/2}=Y(s),
+  E\bigl(e^{\sigma(w(t)-w(s))}\bigr)
+  =Y(s)\,e^{-\sigma^2(t-s)/2}\,e^{\sigma^2(t-s)/2}=Y(s).
 \]
-because $w(t)-w(s)\sim\mathcal N(0,t-s)$.
