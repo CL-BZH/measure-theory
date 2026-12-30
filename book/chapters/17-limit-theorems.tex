@@ -6,21 +6,26 @@
 \chaptersubtitle{Laws of large numbers and the central limit theorem}
 
 \begin{chapterintro}
-Averages of many independent random quantities behave predictably. The
-\emph{law of large numbers} says that the average of independent,
-identically distributed (i.i.d.)\ integrable variables converges to their
-mean: in probability (the weak law) and almost surely (the strong law).
-The \emph{central limit theorem} says how fast: the error is of order
-$\frac1{\sqrt n}$, and after rescaling by $\sqrt n$ its law is
-approximately normal, whatever the law of the summands, as long as it has
-a finite and non-zero variance. These two theorems are the reason Monte Carlo
-methods,
-statistics, and empirical risk minimization work. Their proofs use a large part
-of the
-book: truncation and Borel--Cantelli for the strong law,
-together with the convergence of $L^2$-bounded martingales; and, for the
-central limit theorem, a new mode of convergence, convergence in
-distribution, which we characterize through characteristic functions by
+Averages of many independent random quantities behave predictably. Two
+theorems make this precise for independent, identically distributed
+(i.i.d.)\ variables: independent variables with the same law.
+\begin{itemize}
+  \item \emph{The law of large numbers:} if the variables are integrable,
+        their average converges to their mean, in probability (the weak law)
+        and almost surely (the strong law).
+  \item \emph{The central limit theorem} says how fast: the error is of order
+        $\frac1{\sqrt n}$, and after rescaling by $\sqrt n$ its law is
+        approximately normal, whatever the law of the variables, as long as it
+        has a finite and non-zero variance.
+\end{itemize}
+
+These two theorems are the reason Monte Carlo methods, statistics, and
+empirical risk minimisation work.
+
+Their proofs use a large part of the book. The strong law needs truncation,
+the Borel--Cantelli lemma and the convergence of $L^2$-bounded martingales.
+The central limit theorem needs a new mode of convergence, convergence in
+distribution, which we characterise through characteristic functions by
 Lévy's continuity theorem.
 
 You will learn:
@@ -32,61 +37,107 @@ You will learn:
   \item Lévy's continuity theorem;
   \item the central limit theorem.
 \end{itemize}
-\prerequisites{\cref{ch:convergence}, \cref{ch:probability-spaces}
-(Borel--Cantelli), \cref{ch:expectation} (characteristic functions) and
-\cref{ch:martingales} ($L^2$ martingales).}
+\prerequisites{\cref{ch:convergence} (modes of convergence, uniform
+integrability), \cref{ch:probability-spaces} (independence, Borel--Cantelli),
+\cref{ch:expectation} (variance, characteristic functions),
+\cref{ch:martingales} ($L^2$ martingales), and from Part~II
+\cref{ch:integral} (dominated convergence) and \cref{ch:products} (Tonelli's
+theorem, the layer-cake formula).}
 \end{chapterintro}
 
+\Needspace{12\baselineskip}
 % =====================================================================
 \section{Convergence in distribution}
 \label{limit-theorems:sec:distribution}
 % =====================================================================
 
 For random variables, the modes of \cref{ch:convergence} read:
-\emph{almost sure} convergence ($X_n\to X$ outside a null set),
-\emph{convergence in probability} ($\Prob(|X_n-X|\ge\eps)\to0$ for every
-$\eps>0$, that is, convergence in measure) and \emph{convergence in $L^p$}
-($\E[|X_n-X|^p]\to0$). All three need the $X_n$ and $X$ to live on the same
-probability space. The central limit theorem is a statement about laws
-only, and needs a weaker mode (\cref{limit-theorems:fig:modes} places it
-among the others).
+\begin{itemize}
+  \item \emph{almost sure} convergence: $X_n\to X$ outside a null set;
+  \item \emph{convergence in probability}: $\Prob(|X_n-X|\ge\eps)\to0$ for every
+        $\eps>0$ (this is convergence in measure);
+  \item \emph{convergence in $L^p$}: $\E[|X_n-X|^p]\to0$.
+\end{itemize}
+All three compare the numbers $X_n(\omega)$ and $X(\omega)$, so they need the
+$X_n$ and $X$ to live on the same probability space.
+
+The central limit theorem says something else: the \emph{law} of a normalised
+sum is close to a normal law. No normal variable is given on the same space. We
+need a mode of convergence that looks at laws only.
+
+A law on $\R$ is known when the expectations $\E[f(X)]$ are known for all
+bounded continuous functions $f$ (Step~3 of the proof of
+\cref{expectation:thm:uniqueness}). It is natural to ask that these numbers
+converge.
 
 \begin{definition}[Convergence in distribution]
 \label{limit-theorems:def:distribution}
 Random variables $X_n$ (possibly on different probability spaces)
 \emph{converge in distribution} to $X$, written $X_n\Rightarrow X$, if
-$\E[f(X_n)]\to\E[f(X)]$ for every bounded continuous $f\colon\R\to\R$.
+\[
+  \E[f(X_n)]\to\E[f(X)]\qquad\text{for every bounded continuous }
+  f\colon\R\to\R .
+\]
 \end{definition}
 
 Convergence in distribution depends only on the laws $\Prob_{X_n}$ and
 $\Prob_X$, since $\E[f(X_n)]=\int_\R f\,d\Prob_{X_n}$ for bounded Borel $f$
-by the transfer formula (\cref{expectation:prop:transfer}); it is also
-called \emph{weak convergence} of these laws. For example, let $X_n$ be
-uniform on the $n$ points $\frac1n,\frac2n,\dots,\frac nn$, and $U$
-uniform on $[0,1]$. For bounded continuous $f$,
+by the transfer formula (\cref{expectation:prop:transfer}). It is also
+called \emph{weak convergence} of these laws.
+
+\begin{example}[From $n$ points to the uniform law]
+\label{limit-theorems:ex:uniform-points}
+Let $X_n$ be uniform on the $n$ points $\frac1n,\frac2n,\dots,\frac nn$, and
+$U$ uniform on $[0,1]$. For bounded continuous $f$,
 \[
   \E[f(X_n)]=\frac1n\sum_{k=1}^nf\Bigl(\frac kn\Bigr)
   \xrightarrow[n\to\infty]{}\int_0^1f(x)\,dx=\E[f(U)],
 \]
 because the left side is a Riemann sum of the continuous function $f$ on
-$[0,1]$. So $X_n\Rightarrow U$: a sequence of discrete laws converges to a
-law with a density, and no common probability space is needed.
+$[0,1]$. So $X_n\Rightarrow U$.
 
-The law of the limit is unique: if $X_n\Rightarrow X$ and $X_n\Rightarrow
-Y$, then $\E[f(X)]=\E[f(Y)]$ for every bounded continuous $f$, and hence $X$
-and $Y$ have the same law (Step~3 of the proof of
-\cref{expectation:thm:uniqueness}). The limit variable itself is not unique:
-any variable with the same law can replace $X$.
+For instance, with $f(x)=x^2$ on $[0,1]$ (extended by $0$ on the left and by $1$
+on the right) and $n=5$,
+$\E[f(X_5)]=\frac15\cdot\frac{1+4+9+16+25}{25}=0.44$, while
+$\E[f(U)]=\frac13$; for $n=100$ the value is $0.33835$.
 
-Convergence in distribution is
-implied by convergence in probability (proved in
-\cref{limit-theorems:exr:modes}; not used below), hence by the other
-modes (\cref{limit-theorems:fig:modes}). The converse fails: if $X$ is a fair
-sign, $\Prob(X=1)=
-\Prob(X=-1)=\frac12$, and $X_n=-X$ for every $n$, then $X_n$ has the
-same law as $X$, so $X_n\Rightarrow X$; but $|X_n-X|=2|X|=2$, so
-$\Prob(|X_n-X|\ge1)=1$ for every $n$ and $X_n$ does not converge to $X$ in
-probability.\withnextfigure
+A sequence of discrete laws converges to a law with a density, and no common
+probability space is needed.
+\end{example}
+
+\begin{proposition}[First properties]
+\label{limit-theorems:prop:first}
+\leavevmode
+\begin{enumerate}
+  \item \emph{The law of the limit is unique:} if $X_n\Rightarrow X$ and
+        $X_n\Rightarrow Y$, then $X$ and $Y$ have the same law.
+  \item \emph{Continuous maps:} if $X_n\Rightarrow X$ and $g\colon\R\to\R$ is
+        continuous, then $g(X_n)\Rightarrow g(X)$. For instance
+        $aX_n+b\Rightarrow aX+b$ for real $a,b$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) For every bounded continuous $f$, the sequence $\E[f(X_n)]$ has only one
+limit, so $\E[f(X)]=\E[f(Y)]$. By Step~3 of the proof of
+\cref{expectation:thm:uniqueness}, $X$ and $Y$ have the same law.
+
+(ii) If $f$ is bounded and continuous, so is $f\circ g$. Hence
+$\E[f(g(X_n))]\to\E[f(g(X))]$.
+\end{proof}
+
+The limit variable itself is not unique: any variable with the same law can
+replace $X$. This is the main difference with the other modes.
+
+\emph{Comparison with the other modes.} Convergence in probability implies
+convergence in distribution (proved in \cref{limit-theorems:exr:modes}; not used
+below). The converse fails. Let $X$ be a fair sign,
+$\Prob(X=1)=\Prob(X=-1)=\frac12$, and $X_n=-X$ for every $n$. Then $X_n$ has
+the same law as $X$, so $X_n\Rightarrow X$. But $|X_n-X|=2|X|=2$, so
+$\Prob(|X_n-X|\ge1)=1$ for every $n$, and $X_n$ does not converge to $X$ in
+probability.
+
+\Cref{limit-theorems:fig:modes} shows all the implications.\withnextfigure
 \begin{herefigure}
 \begin{tikzpicture}[x=1cm,y=1cm,
     mode/.style={draw,rounded corners=2pt,inner sep=5pt,font=\small,
@@ -109,22 +160,29 @@ an implication: almost sure convergence and convergence in $L^p$ each
 imply convergence in probability (\cref{convergence:thm:implications}, on
 a probability space, where $\|\cdot\|_1\le\|\cdot\|_p$), which implies
 convergence in distribution
-(\cref{limit-theorems:exr:modes}). No arrow can be reversed in general;
-of the bumps of \cref{convergence:ex:bumps} on $[0,1]$, the typewriter
-converges in probability and in $L^p$ but not almost surely, and the tall
-bumps $n\ind_{[1/n,2/n]}$ converge to $0$ almost surely but not in $L^p$; for a
-fair sign $X$ the constant
-sequence $X_n=-X$ converges to $X$ in distribution but not in
-probability.}
+(\cref{limit-theorems:exr:modes}). No arrow can be reversed in general.}
 \label{limit-theorems:fig:modes}
 \end{herefigure}
 
-Testing only with continuous $f$ is essential:
-$X_n=\frac1n$ converges to $0$ in every sense, but for the discontinuous
+No arrow can be reversed. For the last one, take the fair sign above. For the
+two others, take bumps of \cref{convergence:ex:bumps} on $[0,1]$:
+\begin{itemize}
+  \item the typewriter converges to $0$ in probability and in $L^p$, but not
+        almost surely;
+  \item the tall bumps $n\ind_{[1/n,2/n]}$ converge to $0$ almost surely, hence
+        in probability, but not in $L^p$.
+\end{itemize}
+
+\emph{Why only continuous test functions?} The sequence $X_n=\frac1n$ converges
+to $0$ in every sense. But for the discontinuous function
 $f=\ind_{(-\infty,0]}$,
-$\E[f(X_n)]=\Prob(X_n\le0)=0\not\to1=\Prob(0\le0)$. Here the distribution
-function of the limit jumps at $0$. The next proposition says that
-distribution functions can fail to converge only at such points.
+\[
+  \E[f(X_n)]=\Prob\bigl(\tfrac1n\le0\bigr)=0\qquad\text{for every }n,
+  \qquad\text{while}\qquad f(0)=1 .
+\]
+Here $\E[f(X_n)]$ is the value at $0$ of the distribution function of $X_n$, and
+the distribution function of the limit jumps at $0$. The next proposition says
+that distribution functions can fail to converge only at such points.
 
 \begin{proposition}[Distribution functions]
 \label{limit-theorems:prop:cdf}
@@ -134,10 +192,12 @@ where $F_X$ is continuous.
 
 \begin{proof}
 The indicator $\ind_{(-\infty,x]}$, whose expectation is the distribution
-function at $x$, is not continuous; we squeeze it between two continuous
-functions (\cref{limit-theorems:fig:ramps}). For $\delta>0$ let $g$ be the
+function at $x$, is not continuous. We squeeze it between two continuous
+functions.
+
+\emph{The two functions.} For $\delta>0$ let $g$ be the
 continuous function equal to $1$ on
-$(-\infty,x]$, to $0$ on $[x+\delta,\infty)$ and linear in between, and
+$(-\infty,x]$, to $0$ on $[x+\delta,\infty)$ and linear in between. Let
 $h(y)=g(y+\delta)$, equal to $1$ on $(-\infty,x-\delta]$ and $0$ on
 $[x,\infty)$. Then
 \[
@@ -177,38 +237,80 @@ above and below the black one where they coincide with it.}
 \label{limit-theorems:fig:ramps}
 \end{herefigure}
 
-\noindent Taking expectations of these inequalities at $X_n$ gives
-$\E[h(X_n)]\le F_{X_n}(x)\le\E[g(X_n)]$, and at $X$ gives
-$F_X(x-\delta)\le\E[h(X)]$ and $\E[g(X)]\le F_X(x+\delta)$. Since $h$ and
-$g$ are bounded and continuous, $\E[h(X_n)]\to\E[h(X)]$ and
-$\E[g(X_n)]\to\E[g(X)]$. Hence
+\emph{Expectations.} Taking expectations of these inequalities at $X_n$ and at
+$X$ gives
+\[
+  \E[h(X_n)]\le F_{X_n}(x)\le\E[g(X_n)],\qquad
+  F_X(x-\delta)\le\E[h(X)],\qquad\E[g(X)]\le F_X(x+\delta).
+\]
+
+\emph{The limit in $n$.} Since $h$ and $g$ are bounded and continuous,
+$\E[h(X_n)]\to\E[h(X)]$ and $\E[g(X_n)]\to\E[g(X)]$. Hence
 \begin{align*}
   F_X(x-\delta)&\le\E[h(X)]=\lim_n\E[h(X_n)]\le\liminf_nF_{X_n}(x)\\
   &\le\limsup_nF_{X_n}(x)\le\lim_n\E[g(X_n)]=\E[g(X)]\le F_X(x+\delta).
 \end{align*}
-This holds for every $\delta>0$. If $F_X$ is continuous at $x$, both
-$F_X(x-\delta)$ and $F_X(x+\delta)$ tend to $F_X(x)$ as $\delta\to0$;
-therefore $\liminf_nF_{X_n}(x)=\limsup_nF_{X_n}(x)=F_X(x)$.
+
+\emph{The limit in $\delta$.} This holds for every $\delta>0$. If $F_X$ is
+continuous at $x$, both $F_X(x-\delta)$ and $F_X(x+\delta)$ tend to $F_X(x)$ as
+$\delta\to0$; therefore
+$\liminf_nF_{X_n}(x)=\limsup_nF_{X_n}(x)=F_X(x)$.
 \end{proof}
 
-The converse also holds (proved in
+For the uniform law on $n$ points
+(\cref{limit-theorems:ex:uniform-points}), $F_{X_n}(x)=\frac{\lfloor
+nx\rfloor}n$ for $x\in[0,1]$, the proportion of the points $\frac kn$ that are
+at most $x$. It differs from $F_U(x)=x$ by at most $\frac1n$
+(\cref{limit-theorems:fig:uniform-points}).\withnextfigure
+\begin{herefigure}
+\begin{tikzpicture}[x=5.4cm,y=2.9cm]
+  \draw[->] (-0.12,0) -- (1.2,0) node[right] {$x$};
+  \draw[->] (0,-0.06) -- (0,1.16);
+  \draw[black,dashed,thick] (0,0) -- (1,1);
+  \foreach \k in {0,...,4} {
+    \draw[bookaccent,very thick] (0.2*\k,0.2*\k) -- (0.2*\k+0.2,0.2*\k);
+    \fill[bookaccent] (0.2*\k+0.2,0.2*\k+0.2) circle (1.6pt);
+    \draw[bookaccent,fill=white] (0.2*\k+0.2,0.2*\k) circle (1.6pt);
+  }
+  \draw[bookaccent,very thick] (-0.12,0) -- (0,0);
+  \draw[bookaccent,very thick] (1,1) -- (1.16,1);
+  \foreach \x in {0.2,0.4,0.6,0.8,1}
+    \draw (\x,-0.02) -- (\x,-0.04) node[below,font=\scriptsize] {$\x$};
+  \draw (0.01,1) -- (-0.01,1) node[left,font=\scriptsize] {$1$};
+  \node[bookaccent,font=\small,anchor=west] at (0.82,0.62) {$F_{X_5}$};
+  \node[font=\small,anchor=east] at (0.66,0.76) {$F_U$};
+\end{tikzpicture}
+\caption{The distribution function of the uniform law on the five points
+$\frac15,\dots,\frac55$ (blue, with jumps of height $\frac15$) and the one of
+the uniform law on $[0,1]$ (dashed). With $n$ points the jumps have height
+$\frac1n$.}
+\label{limit-theorems:fig:uniform-points}
+\end{herefigure}
+
+The converse of the proposition also holds (proved in
 \cref{limit-theorems:exr:cdf-converse}; not used below), so
 convergence in distribution is convergence of distribution functions at
-continuity points of the limit.
+the continuity points of the limit.
 
 % =====================================================================
 \section{The weak law of large numbers}
 \label{limit-theorems:sec:weak}
 % =====================================================================
 
-Throughout, $S_n=X_1+\dots+X_n$.
+Toss a fair coin $n$ times. Why should the proportion of heads be close to
+$\frac12$ for large $n$? The variance of a sum of independent variables grows
+like $n$, and division by $n$ divides a variance by $n^2$; so the variance of
+the average is of order $\frac1n$. This is the idea of the weak
+law.
+
+Throughout the chapter, $S_n=X_1+\dots+X_n$.
 
 \begin{theorem}[Weak law of large numbers]
 \label{limit-theorems:thm:weak}
 Let $X_1,X_2,\ldots$ be in $L^2$, uncorrelated ($\operatorname{Cov}(X_j,
 X_k)=0$ for $j\ne k$), with the same mean $\mu$ and
-$\operatorname{Var}(X_k)\le C$. Then $\frac{S_n}n\to\mu$ in $L^2$ and in
-probability; more precisely
+$\operatorname{Var}(X_k)\le C$ for every $k$. Then $\frac{S_n}n\to\mu$ in $L^2$
+and in probability; more precisely, for every $n\ge1$ and $\eps>0$,
 \[
   \E\Bigl[\Bigl(\frac{S_n}n-\mu\Bigr)^2\Bigr]\le\frac Cn,\qquad
   \Prob\Bigl(\Bigl|\frac{S_n}n-\mu\Bigr|\ge\eps\Bigr)\le\frac C{n\eps^2}.
@@ -216,43 +318,57 @@ probability; more precisely
 \end{theorem}
 
 \begin{proof}
-By linearity $\E[S_n/n]=\frac1n\sum_{k\le n}\E[X_k]=\mu$, so the left side
-of the first bound is the variance of $S_n/n$, and
-$\operatorname{Var}(S_n/n)=\operatorname{Var}(S_n)/n^2$
-(\cref{expectation:prop:variance}(i)). Expanding the square of
+\emph{The mean.} By linearity
+$\E\bigl[\frac{S_n}n\bigr]=\frac1n\sum_{k\le n}\E[X_k]=\mu$. So the left side of
+the first bound is the variance of $\frac{S_n}n$, and
+$\operatorname{Var}\bigl(\frac{S_n}n\bigr)
+=\frac1{n^2}\operatorname{Var}(S_n)$ (\cref{expectation:prop:variance}(i)).
+
+\emph{The variance of the sum.} Expanding the square of
 $S_n-n\mu=\sum_{k\le n}(X_k-\mu)$ and taking expectations,
-\[
+\begin{align*}
   \operatorname{Var}(S_n)
-  =\sum_{k\le n}\E[(X_k-\mu)^2]+2\sum_{j<k\le n}\E[(X_j-\mu)(X_k-\mu)]
-  =\sum_{k\le n}\operatorname{Var}(X_k)
+  &=\sum_{k\le n}\E[(X_k-\mu)^2]+2\sum_{j<k\le n}\E[(X_j-\mu)(X_k-\mu)]\\
+  &=\sum_{k\le n}\operatorname{Var}(X_k)
   +2\sum_{j<k\le n}\operatorname{Cov}(X_j,X_k).
-\]
-The covariances vanish and each variance is at most $C$, so
-$\operatorname{Var}(S_n)\le nC$ and
+\end{align*}
+The covariances vanish and each variance is at most $C$; hence
+$\operatorname{Var}(S_n)\le nC$.
+
+\emph{The two bounds.} Therefore
 \[
   \E\Bigl[\Bigl(\frac{S_n}n-\mu\Bigr)^2\Bigr]
   =\frac{\operatorname{Var}(S_n)}{n^2}\le\frac{nC}{n^2}=\frac Cn .
 \]
 Chebyshev's inequality (\cref{expectation:prop:chebyshev}) applied
-to $S_n/n$, of mean $\mu$ and variance at most $\frac Cn$, gives the second
-bound.
+to $\frac{S_n}n$, of mean $\mu$ and variance at most $\frac Cn$, gives the
+second bound.
 \end{proof}
 
-The bound shows the scale of the error: the standard deviation of the
-average is at most $\sqrt{C/n}$. For example, for $n$ tosses of a fair
-coin, $X_k\in\{0,1\}$ with $\mu=\frac12$ and
-$\operatorname{Var}(X_k)=\frac12-\frac14=\frac14$, so $C=\frac14$. With
-$n=10\,000$ and $\eps=0.02$, the proportion of heads satisfies
+\begin{example}[Ten thousand tosses]
+\label{limit-theorems:ex:tosses}
+For tosses of a fair coin, let $X_k=1$ for heads and $X_k=0$ for tails. Then
+$\mu=\frac12$ and
+$\operatorname{Var}(X_k)=\E[X_k^2]-\mu^2=\frac12-\frac14=\frac14$, so
+$C=\frac14$. With $n=10\,000$ and $\eps=0.02$, the proportion of heads satisfies
 \[
   \Prob\Bigl(\Bigl|\frac{S_n}n-\frac12\Bigr|\ge0.02\Bigr)
   \le\frac{1/4}{10\,000\cdot0.02^2}=\frac{0.25}{4}=\frac1{16} .
 \]
-(The central limit theorem below gives a far smaller approximate value,
-about $6\cdot10^{-5}$: here $0.02$ is four standard deviations
-$\sqrt{C/n}=0.005$, and $2(1-\Phi(4))\approx6.3\cdot10^{-5}$.)
 
-Independence is not needed, only uncorrelatedness; but the proof uses finite
-variances. The strong law removes both
+This bound is far from sharp. The standard deviation of the average is
+$\sqrt{C/n}=0.005$, so that $0.02$ is four standard deviations. Let
+$\Phi(x)=\int_{-\infty}^x\frac1{\sqrt{2\pi}}e^{-z^2/2}\,dz$ be the distribution
+function of $\mathcal N(0,1)$. The central limit theorem of
+\cref{limit-theorems:sec:clt} gives the approximate value
+$2(1-\Phi(4))\approx6.3\cdot10^{-5}$.
+\end{example}
+
+Independence is not needed for the weak law, only zero correlation. But some
+hypothesis of this kind is necessary: if all $X_k$ are the same variable $X$,
+then $\frac{S_n}n=X$ for every $n$, and nothing is averaged.
+
+The proof uses finite variances. The strong law removes both
 the variance assumption and the restriction to convergence in probability,
 for i.i.d.\ variables.
 
@@ -261,6 +377,10 @@ for i.i.d.\ variables.
 \label{limit-theorems:sec:strong}
 % =====================================================================
 
+The convergence theorems for martingales give the convergence of random
+\emph{series}. The next lemma, on sequences of numbers, passes from a series to
+averages.
+
 \begin{lemma}[Kronecker]
 \label{limit-theorems:lem:kronecker}
 If $x_1,x_2,\ldots$ are real numbers and $\sum_kx_k/k$ converges, then
@@ -268,86 +388,163 @@ $\frac1n\sum_{k\le n}x_k\to0$.
 \end{lemma}
 
 \begin{proof}
-Let $r_k=\sum_{j>k}x_j/j$, so $r_k\to0$ and $x_k=k(r_{k-1}-r_k)$. Summing
-by parts, writing $\sum_{k=1}^nkr_{k-1}=\sum_{k=0}^{n-1}(k+1)r_k$,
+We express the $x_k$ by the remainders of the convergent series. Let
+$r_k=\sum_{j>k}x_j/j$ for $k\ge0$. Then $r_k\to0$, and
+$r_{k-1}-r_k=x_k/k$, that is, $x_k=k(r_{k-1}-r_k)$ for $k\ge1$.
+
+\emph{Summation by parts.} Writing
+$\sum_{k=1}^nkr_{k-1}=\sum_{k=0}^{n-1}(k+1)r_k$,
 \[
   \sum_{k=1}^{n}x_k=\sum_{k=0}^{n-1}(k+1)r_k-\sum_{k=1}^{n}kr_k
-  =\sum_{k=0}^{n-1}r_k-nr_n ,
+  =\sum_{k=0}^{n-1}r_k-nr_n .
 \]
-so $\frac1n\sum_{k\le n}x_k=\frac1n\sum_{k=0}^{n-1}r_k-r_n$. Here
-$r_n\to0$, and the averages of a sequence tending to $0$ tend to $0$:
-given $\eps>0$, take $K$ with $|r_k|<\eps$ for $k\ge K$; then for $n>K$,
-$\bigl|\frac1n\sum_{k=0}^{n-1}r_k\bigr|\le\frac1n\sum_{k<K}|r_k|+\eps$,
-which is $<2\eps$ for $n$ large.
+So
+\[
+  \frac1n\sum_{k\le n}x_k=\frac1n\sum_{k=0}^{n-1}r_k-r_n .
+\]
+
+\emph{Both terms tend to $0$.} We know that $r_n\to0$. The first term is an
+average of a sequence that tends to $0$. Given $\eps>0$, take $K$ with
+$|r_k|<\eps$ for $k\ge K$; then for $n>K$,
+\[
+  \Bigl|\frac1n\sum_{k=0}^{n-1}r_k\Bigr|
+  \le\frac1n\sum_{k<K}|r_k|+\eps ,
+\]
+which is less than $2\eps$ for $n$ large, because $\sum_{k<K}|r_k|$ does not
+depend on $n$.
 \end{proof}
+
+For example, $\sum_k\frac{(-1)^k}k$ converges, and the averages of $x_k=(-1)^k$
+are $-\frac1n$ for odd $n$ and $0$ for even $n$: they tend to $0$.
 
 \begin{theorem}[Kolmogorov's strong law of large numbers]
 \label{limit-theorems:thm:strong}
 Let $X_1,X_2,\ldots$ be i.i.d.\ and integrable, with mean $\mu$. Then
-$\frac{S_n}n\to\mu$ almost surely (and in $L^1$).
+$\frac{S_n}n\to\mu$ almost surely and in $L^1$.
 \end{theorem}
 
 \begin{proof}
 The difficulty is that the $X_k$ may have infinite variance, so that the
-$L^2$ arguments of the weak law are not available. The plan: replace
-$X_k$ by a bounded variable $Y_k$ (truncation), show that this changes
-only finitely many terms and does not change the limit of the means, bound
-the variances of the $Y_k$ well enough to get a martingale bounded in
-$L^2$, and conclude with the martingale convergence theorem and
-Kronecker's lemma.
+$L^2$ arguments of the weak law are not available. The path:
+\begin{itemize}
+  \item replace $X_k$ by a bounded variable $Y_k$ (truncation), and show that
+        this changes only finitely many terms and does not change the limit of
+        the means (Steps 1 and 2);
+  \item bound the variances of the $Y_k$ well enough to get a martingale bounded
+        in $L^2$ (Steps 3 and 4);
+  \item conclude with the martingale convergence theorem and Kronecker's lemma
+        (Step 5), and add the convergence in $L^1$ (Step 6).
+\end{itemize}
 
-\emph{Truncation.} Let $Y_k=X_k\ind_{\{|X_k|\le k\}}$. By the layer-cake
-formula (\cref{products:thm:area}),
-and since $\Prob(|X_1|>k)\le\Prob(|X_1|>t)$ for $t\in[k-1,k]$,
+\emph{Step 1: truncation.} Let $Y_k=X_k\ind_{\{|X_k|\le k\}}$, so that
+$X_k\ne Y_k$ only if $|X_k|>k$. For $t\in[k-1,k]$,
+$\Prob(|X_1|>k)\le\Prob(|X_1|>t)$. By the layer-cake formula
+(\cref{products:cor:layer-cake}),
 \[
   \sum_{k\ge1}\Prob(X_k\ne Y_k)=\sum_{k\ge1}\Prob(|X_1|>k)
-  \le\sum_{k\ge1}\int_{k-1}^k\Prob(|X_1|>t)\,dt=\E[|X_1|]<\infty ,
+  \le\sum_{k\ge1}\int_{k-1}^k\Prob(|X_1|>t)\,dt=\E[|X_1|]<\infty .
 \]
-so by the first Borel--Cantelli lemma, almost surely $X_k=Y_k$ for all
-$k\ge K(\omega)$. Then $\frac1n\sum_{k\le n}(X_k-Y_k)=\frac1n
-\sum_{k<K(\omega)}(X_k-Y_k)\to0$, and it suffices to show
-$\frac1n\sum_{k\le n}Y_k\to\mu$ a.s. Since $X_k$ has the law of $X_1$,
-$\E[Y_k]=\E[X_1\ind_{\{|X_1|\le k\}}]$, which tends to $\mu$ by dominated
-convergence (with bound $|X_1|$); so also $\frac1n\sum_{k\le n}\E[Y_k]\to
-\mu$ (averages of a convergent sequence, as in the proof of
-\cref{limit-theorems:lem:kronecker}). It remains to show that
-$\frac1n\sum_{k\le n}(Y_k-\E[Y_k])\to0$ a.s.
+Therefore, by the first Borel--Cantelli lemma
+(\cref{probability-spaces:thm:borel-cantelli}), almost surely there is an
+integer $K(\omega)$ with $X_k=Y_k$ for all $k\ge K(\omega)$. Then
+\[
+  \frac1n\sum_{k\le n}(X_k-Y_k)=\frac1n\sum_{k<K(\omega)}(X_k-Y_k)\to0
+  \qquad(n\ge K(\omega),\ n\to\infty).
+\]
+So it suffices to show that $\frac1n\sum_{k\le n}Y_k\to\mu$ a.s.
 
-\emph{Variances.} For $m\ge1$, $\sum_{k\ge m}\frac1{k^2}\le\frac1{m^2}+
-\int_m^\infty\frac{dx}{x^2}\le\frac2m$. With $m(x)$ the smallest integer
-$\ge\max(|x|,1)$, this gives $x^2\sum_{k\ge m(x)}\frac1{k^2}\le
-\frac{2x^2}{\max(|x|,1)}\le2|x|$. Hence, by Tonelli,
+\emph{Step 2: the means.} Since $X_k$ has the law of $X_1$,
+$\E[Y_k]=\E[X_1\ind_{\{|X_1|\le k\}}]$. This tends to $\mu$ by dominated
+convergence, with bound $|X_1|$.
+
+The averages of a convergent sequence have the same limit (subtract the limit,
+and use the argument at the end of the proof of
+\cref{limit-theorems:lem:kronecker}). So
+$\frac1n\sum_{k\le n}\E[Y_k]\to\mu$, and it remains to show that
+\[
+  \frac1n\sum_{k\le n}(Y_k-\E[Y_k])\to0\quad\text{a.s.}
+\]
+
+\emph{Step 3: the variances.} We show that
+$\sum_k\operatorname{Var}(Y_k)/k^2<\infty$. We have
+$\operatorname{Var}(Y_k)\le\E[Y_k^2]=\E[X_1^2\ind_{\{|X_1|\le k\}}]$; hence, by
+Tonelli's theorem for the sum and the expectation,
 \[
   \sum_{k\ge1}\frac{\operatorname{Var}(Y_k)}{k^2}
   \le\sum_{k\ge1}\frac{\E[X_1^2\ind_{\{|X_1|\le k\}}]}{k^2}
-  =\E\Bigl[X_1^2\sum_{k\ge m(X_1)}\frac1{k^2}\Bigr]\le2\E[|X_1|]<\infty .
+  =\E\Bigl[X_1^2\sum_{k\ge1,\,k\ge|X_1|}\frac1{k^2}\Bigr].
 \]
 
-The first inequality uses $\operatorname{Var}(Y_k)\le\E[Y_k^2]=
-\E[X_1^2\ind_{\{|X_1|\le k\}}]$; the equality is Tonelli, as $k\ge1$ and
-$k\ge|x|$ together mean $k\ge m(x)$.
+We bound the inner sum. For an integer $m\ge1$,
+\[
+  \sum_{k\ge m}\frac1{k^2}\le\frac1{m^2}+\int_m^\infty\frac{dx}{x^2}
+  =\frac1{m^2}+\frac1m\le\frac2m .
+\]
+For a real number $x$, the integers $k\ge1$ with $k\ge|x|$ are those with
+$k\ge m$, where $m$ is the smallest integer $\ge\max(|x|,1)$. So
+\[
+  x^2\sum_{k\ge1,\,k\ge|x|}\frac1{k^2}\le\frac{2x^2}{\max(|x|,1)}\le2|x| .
+\]
+With $x=X_1$ this gives
+$\sum_{k\ge1}\operatorname{Var}(Y_k)/k^2\le2\E[|X_1|]<\infty$.
 
-\emph{A martingale.} The variables $Z_k=(Y_k-\E[Y_k])/k$ are independent
-(functions of the independent $X_k$), bounded and centred, so
-$M_n=\sum_{k\le n}Z_k$ is a martingale (\cref{martingales:ex:examples}(a))
-with $\E[M_n^2]=\sum_{k\le n}\operatorname{Var}(Y_k)/k^2$: expanding the
-square, each cross term $\E[Z_jZ_k]$, $j\ne k$, equals
-$\E[Z_j]\E[Z_k]=0$ by \cref{expectation:thm:independent}(i) applied to the
-pair $Z_j,Z_k$. This is bounded by the variance bound. By
-\cref{martingales:thm:l2} it converges almost surely, that is,
-$\sum_kx_k/k$ converges for $x_k=Y_k-\E[Y_k]$; Kronecker's lemma gives
-$\frac1n\sum_{k\le n}(Y_k-\E[Y_k])\to0$ a.s.
+\emph{Step 4: a martingale bounded in $L^2$.} Let
+\[
+  Z_k=\frac{Y_k-\E[Y_k]}k,\qquad M_0=0,\quad M_n=\sum_{k=1}^nZ_k .
+\]
+The $Z_k$ are independent (functions of the independent $X_k$), bounded and
+centred, so $M$ is a martingale (\cref{martingales:ex:examples}(a)). By
+\eqref{martingales:eq:pythagoras} and Step~3,
+\[
+  \E[M_n^2]=\sum_{k\le n}\E[Z_k^2]
+  =\sum_{k\le n}\frac{\operatorname{Var}(Y_k)}{k^2}\le2\E[|X_1|]
+  \qquad\text{for every }n .
+\]
 
-\emph{$L^1$.} The family $\{S_n/n\}$ is uniformly integrable: it is
-bounded in $L^1$ by $\E[|X_1|]$, and for every event $A$ and $M>0$,
-$\E[|S_n/n|\ind_A]\le\frac1n\sum_{k\le n}\E[|X_k|\ind_A]$, and splitting
-$A$ according to $|X_k|\le M$ or $|X_k|>M$,
-$\E[|X_k|\ind_A]\le M\Prob(A)+\E[|X_k|\ind_{\{|X_k|>M\}}]=M\Prob(A)+
-\E[|X_1|\ind_{\{|X_1|>M\}}]$, since the $X_k$ have the law of $X_1$; this
-is small uniformly in $n$ when $M$ is large and $\Prob(A)$ small
-(\cref{convergence:prop:ui}(i)). Vitali's theorem upgrades the a.s.\
-convergence to $L^1$.
+\emph{Step 5: almost sure convergence.} By \cref{martingales:thm:l2}, $M_n$
+converges almost surely. That is, for almost every $\omega$ the series
+$\sum_kx_k/k$ converges for the numbers $x_k=Y_k(\omega)-\E[Y_k]$. Therefore, by
+Kronecker's lemma, $\frac1n\sum_{k\le n}(Y_k-\E[Y_k])\to0$ a.s. With Steps 1
+and 2, $\frac{S_n}n\to\mu$ a.s.
+
+\emph{Step 6: convergence in $L^1$.} We show that the family
+$\bigl\{\frac{S_n}n\bigr\}$ is uniformly integrable; Vitali's theorem
+(\cref{convergence:thm:vitali}) then gives convergence in $L^1$. We use the
+criterion \cref{convergence:prop:ui}(i).
+
+The family is bounded in $L^1$:
+$\E\bigl[\bigl|\frac{S_n}n\bigr|\bigr]\le\frac1n\sum_{k\le n}\E[|X_k|]
+=\E[|X_1|]$.
+
+For $c>0$ let $\rho(c)=\E[|X_1|\ind_{\{|X_1|>c\}}]$, which tends to $0$ as
+$c\to\infty$ by dominated convergence. Let $A$ be an event. Splitting $A$
+according to $|X_k|\le c$ or $|X_k|>c$, and since $X_k$ has the law of $X_1$,
+\[
+  \E[|X_k|\ind_A]\le c\,\Prob(A)+\E[|X_k|\ind_{\{|X_k|>c\}}]
+  =c\,\Prob(A)+\rho(c).
+\]
+The average of these bounds over $k\le n$ gives
+$\E\bigl[\bigl|\frac{S_n}n\bigr|\ind_A\bigr]\le c\,\Prob(A)+\rho(c)$ for every
+$n$.
+
+Given $\eps>0$, choose $c$ with $\rho(c)\le\frac\eps2$, and then
+$\delta=\frac\eps{2c}$. If $\Prob(A)<\delta$, the bound is at most $\eps$, for
+every $n$. So the family is uniformly absolutely continuous, hence uniformly
+integrable.
 \end{proof}
+
+\begin{example}[Finite mean, infinite variance]
+\label{limit-theorems:ex:heavy-tail}
+Let $X_1,X_2,\dots$ be i.i.d.\ with values in $[1,\infty)$ and
+$\Prob(X_1>x)=x^{-3/2}$ for $x\ge1$. By the layer-cake formula for $X_1$ and for
+$X_1^2$ (with $\Prob(X_1^2>t)=\Prob(X_1>\sqrt t)=t^{-3/4}$ for $t\ge1$),
+\[
+  \E[X_1]=1+\int_1^\infty x^{-3/2}\,dx=1+2=3,\qquad
+  \E[X_1^2]=1+\int_1^\infty t^{-3/4}\,dt=\infty .
+\]
+\Cref{limit-theorems:thm:weak} says nothing about these variables, because their
+variance is infinite. By the strong law, $\frac{S_n}n\to3$ almost surely.
+\end{example}
 
 \Cref{limit-theorems:fig:lln} shows the running averages of five simulated
 sequences of independent exponential variables.\withnextfigure
@@ -371,9 +568,9 @@ sequences of independent exponential variables.\withnextfigure
 exponential variables with mean $1$, on a logarithmic $n$-axis (seed $5$,
 \texttt{tools/chapter17\_figures.py}; vertical range $[0.4,1.6]$, values
 outside are cut off; the averages are plotted for $n\le30$ and then for the
-multiples of $20$, and joined by segments). Almost surely, a run converges to $1$ (strong
-law); the dashed curves $1\pm\frac2{\sqrt n}$, two standard deviations
-$\frac{2\sigma}{\sqrt n}$ with $\sigma=1$, show the size of the
+multiples of $20$, and joined by segments). Almost surely, a run converges to
+$1$ (strong law); the dashed curves $1\pm\frac2{\sqrt n}$, two standard
+deviations $\frac{2\sigma}{\sqrt n}$ with $\sigma=1$, show the size of the
 fluctuations predicted by the central limit theorem. At $n=10\,000$ the five
 averages lie between $\figval{lln}{min}$ and
 $\figval{lln}{max}$.}
@@ -381,18 +578,27 @@ $\figval{lln}{max}$.}
 \end{figure}
 
 \begin{intuition}
-The strong law says more than the weak law: not only is $S_n/n$ likely to
-be close to $\mu$ for each large $n$, but along almost every sample path
-it actually converges. For i.i.d.\ variables, integrability is exactly the
-right hypothesis: if $\E[|X_1|]=\infty$, then, almost surely, $|X_n|>n$
-infinitely often and $S_n/n$ has no finite limit (proved in
+The weak law looks at one large $n$ at a time: for each of them, $\frac{S_n}n$
+is likely to be close to $\mu$. The strong law looks at one sample path at a
+time: along almost every path, $\frac{S_n}n$ converges, so from some $n$ on it
+stays close to $\mu$.
+
+For i.i.d.\ variables, integrability is exactly the right hypothesis. If
+$\E[|X_1|]=\infty$, then, almost surely, $|X_n|>n$ infinitely often and
+$\frac{S_n}n$ has no finite limit (proved in
 \cref{limit-theorems:exr:converse}).
 \end{intuition}
-
 % =====================================================================
 \section{Lévy's continuity theorem}
 \label{limit-theorems:sec:levy}
 % =====================================================================
+
+The definition of $X_n\Rightarrow X$ asks for the limit of $\E[f(X_n)]$ for
+\emph{all} bounded continuous $f$. For sums of independent variables only a few
+of these expectations are easy to compute: those of the exponentials
+$x\mapsto e^{itx}$, because the characteristic function of a sum is a product
+(\cref{expectation:prop:cf}(iii)). Lévy's theorem says that the exponentials
+are enough.
 
 \begin{theorem}[Lévy's continuity theorem]
 \label{limit-theorems:thm:levy}
@@ -400,72 +606,156 @@ Let $X_n,X$ be random variables. Then $X_n\Rightarrow X$ if and only if
 $\varphi_{X_n}(t)\to\varphi_X(t)$ for every $t\in\R$.
 \end{theorem}
 
+For example, if $X_n\sim\mathcal N(\mu_n,\sigma_n^2)$ with $\mu_n\to\mu$ and
+$\sigma_n\to\sigma>0$, then
+$\varphi_{X_n}(t)=e^{i\mu_nt-\sigma_n^2t^2/2}\to e^{i\mu t-\sigma^2t^2/2}$ for
+every $t$ (\cref{expectation:prop:gaussian-cf}); hence $X_n\Rightarrow X$ with
+$X\sim\mathcal N(\mu,\sigma^2)$.
+
 \begin{proof}
 ($\Rightarrow$) For fixed $t$, $x\mapsto\cos(tx)$ and
 $x\mapsto\sin(tx)$ are bounded continuous functions, so
 $\E[\cos(tX_n)]\to\E[\cos(tX)]$ and $\E[\sin(tX_n)]\to\E[\sin(tX)]$; hence
-$\varphi_{X_n}(t)=\E[\cos(tX_n)]+i\,\E[\sin(tX_n)]\to\varphi_X(t)$.
+\[
+  \varphi_{X_n}(t)=\E[\cos(tX_n)]+i\,\E[\sin(tX_n)]\to\varphi_X(t).
+\]
 
-($\Leftarrow$) \emph{Step 1: continuous $f$ with bounded support.} Write
-$\|f\|_\infty=\sup|f|$. As in
-the proof of \cref{expectation:thm:uniqueness}, let $Z$ be standard normal
-and independent of $X_n$ (and of $X$): on each of the probability spaces
-of the $X_n$ and of $X$, enlarged as in that proof. For $\sigma>0$, $X_n+\sigma
-Z$ has
-the density
+($\Leftarrow$) Suppose that $\varphi_{X_n}(t)\to\varphi_X(t)$ for every $t$. The
+idea is the one of the uniqueness theorem (\cref{expectation:thm:uniqueness}).
+After adding a small Gaussian noise $\sigma Z$, the variables have densities
+that are given by the characteristic functions, and these densities converge
+(Step~1). This gives $\E[f(X_n+\sigma Z)]\to\E[f(X+\sigma Z)]$ for continuous
+$f$ with bounded support (Step~2). Then the noise is removed (Step~3), and
+finally the bounded support (Step~4).
+
+Write $\|f\|_\infty=\sup|f|$. Let $Z$ be standard normal and independent of
+$X_n$ (and of $X$), on each of the probability spaces of the $X_n$ and of $X$,
+enlarged if necessary as in the proof of \cref{expectation:thm:uniqueness}.
+
+\emph{Step 1: the densities with noise converge.} Let $\sigma>0$. By
+\eqref{expectation:eq:p-sigma}, $X_n+\sigma Z$ and $X+\sigma Z$ have the
+densities
 \[
   p_{n,\sigma}(z)=\frac1{2\pi}\int e^{-itz}\varphi_{X_n}(t)
-  e^{-\sigma^2t^2/2}\,dt ,
+  e^{-\sigma^2t^2/2}\,dt ,\qquad
+  p_\sigma(z)=\frac1{2\pi}\int e^{-itz}\varphi_X(t)e^{-\sigma^2t^2/2}\,dt .
 \]
-which tends, for every $z$, to the density
-$p_\sigma(z)=\frac1{2\pi}\int e^{-itz}\varphi_X(t)e^{-\sigma^2t^2/2}\,dt$ of
-$X+\sigma Z$, by dominated convergence in $t$: the integrands converge
-pointwise because $\varphi_{X_n}(t)\to\varphi_X(t)$, and they are bounded
-in modulus by the integrable function $e^{-\sigma^2t^2/2}$, as
-$|\varphi_{X_n}|\le1$. All these densities are
-bounded by $c_\sigma=\frac1{2\pi}\int e^{-\sigma^2t^2/2}\,dt$. Since $f$ is
-bounded with bounded support, $|fp_{n,\sigma}|\le c_\sigma|f|$ is
-dominated by an integrable function, and
-$\E[f(X_n+\sigma Z)]=\int fp_{n,\sigma}\to\int fp_\sigma=\E[f(X+\sigma Z)]$.
-Now $f$ is uniformly continuous: given $\eps>0$, take $\delta$ with
-$|f(x)-f(y)|\le\eps$ for $|x-y|\le\delta$, and then $\sigma$ so small that
-$2\|f\|_\infty\Prob(\sigma|Z|>\delta)\le\eps$. For every random variable
-$W$, splitting according to $\sigma|Z|\le\delta$ or $\sigma|Z|>\delta$,
+Fix $z$. As $n\to\infty$ the integrands converge for every $t$, because
+$\varphi_{X_n}(t)\to\varphi_X(t)$. Since $|\varphi_{X_n}|\le1$, their modulus is
+at most $e^{-\sigma^2t^2/2}$, which is integrable and does not depend on $n$.
+Therefore, by dominated convergence, $p_{n,\sigma}(z)\to p_\sigma(z)$ for every
+$z$. Moreover all these densities are at most
+$c_\sigma=\frac1{2\pi}\int e^{-\sigma^2t^2/2}\,dt$.
+
+\emph{Step 2: test functions with bounded support, with noise.} Let $f$ be
+continuous with bounded support; $f$ is then bounded and integrable. We have
+$fp_{n,\sigma}\to fp_\sigma$ pointwise and
+$|fp_{n,\sigma}|\le c_\sigma|f|$, an integrable function. By the transfer
+formula and dominated convergence,
+\[
+  \E[f(X_n+\sigma Z)]=\int fp_{n,\sigma}\,dm\to\int fp_\sigma\,dm
+  =\E[f(X+\sigma Z)].
+\]
+
+\emph{Step 3: removing the noise.} Let $f$ be as in Step~2 and $\eps>0$. The
+function $f$ is uniformly continuous: there is $\delta>0$ with
+$|f(x)-f(y)|\le\eps$ whenever $|x-y|\le\delta$. As
+$\Prob(\sigma|Z|>\delta)\to0$ when $\sigma\to0$, choose $\sigma$ with
+$2\|f\|_\infty\Prob(\sigma|Z|>\delta)\le\eps$.
+
+Let $W$ be any random variable independent of $Z$. Splitting according to
+$\sigma|Z|\le\delta$ or $\sigma|Z|>\delta$,
 \[
   |\E[f(W+\sigma Z)]-\E[f(W)]|\le\E[|f(W+\sigma Z)-f(W)|]
   \le\eps+2\|f\|_\infty\Prob(\sigma|Z|>\delta)\le2\eps .
 \]
-Applying this to $W=X_n$ and $W=X$,
-$|\E[f(X_n)]-\E[f(X)]|\le4\eps+|\E[f(X_n+\sigma Z)]-\E[f(X+\sigma Z)]|$, and
-the last term tends to $0$; so $\limsup_n|\E[f(X_n)]-\E[f(X)]|\le4\eps$. As
-$\eps$ is arbitrary, $\E[f(X_n)]\to\E[f(X)]$.
+The important point is that this bound is the same for all $W$. We use it for
+$W=X_n$ and for $W=X$:
+\[
+  |\E[f(X_n)]-\E[f(X)]|
+  \le4\eps+|\E[f(X_n+\sigma Z)]-\E[f(X+\sigma Z)]| .
+\]
+By Step~2 the last term tends to $0$ as $n\to\infty$; so
+$\limsup_n|\E[f(X_n)]-\E[f(X)]|\le4\eps$. As $\eps$ is arbitrary,
+$\E[f(X_n)]\to\E[f(X)]$.
 
-\emph{Step 2: bounded continuous $f$.} Given $\eps$, take $K$ with
-$\Prob(|X|>K)<\eps$ and a continuous $h$ with $0\le h\le1$, $h=1$ on
-$[-K,K]$ and $h=0$ outside $[-K-1,K+1]$. By Step 1,
-$\E[h(X_n)]\to\E[h(X)]\ge1-\eps$, so $\E[1-h(X_n)]\le2\eps$ for $n$ large:
-no mass escapes to infinity. By Step 1 applied to $fh$,
-$\E[(fh)(X_n)]\to\E[(fh)(X)]$, and
-$|\E[f(X_n)]-\E[(fh)(X_n)]|\le\|f\|_\infty\E[1-h(X_n)]\le2\eps\|f\|_\infty$,
-and similarly $|\E[f(X)]-\E[(fh)(X)]|\le\|f\|_\infty\E[1-h(X)]\le
-\eps\|f\|_\infty$. Hence
-$\limsup_n|\E[f(X_n)]-\E[f(X)]|\le3\eps\|f\|_\infty$, and $\eps$ is
-arbitrary.
+\emph{Step 4: bounded continuous test functions.} Let $f$ be bounded and
+continuous, and $\eps>0$. Take $K$ with $\Prob(|X|>K)<\eps$, and a continuous
+$h$ with $0\le h\le1$, $h=1$ on $[-K,K]$ and $h=0$ outside $[-K-1,K+1]$. The
+product $fh$ has bounded support.
+
+\emph{No mass escapes to infinity.} By Step~3 for $h$,
+$\E[h(X_n)]\to\E[h(X)]\ge\Prob(|X|\le K)\ge1-\eps$. So
+$\E[1-h(X_n)]\le2\eps$ for $n$ large.
+
+\emph{Comparison of $f$ with $fh$.} Since $f-fh=f(1-h)$, for $n$ large
+\begin{align*}
+  |\E[f(X_n)]-\E[(fh)(X_n)]|&\le\|f\|_\infty\E[1-h(X_n)]
+  \le2\eps\|f\|_\infty,\\
+  |\E[f(X)]-\E[(fh)(X)]|&\le\|f\|_\infty\E[1-h(X)]\le\eps\|f\|_\infty.
+\end{align*}
+By Step~3 for $fh$, $\E[(fh)(X_n)]\to\E[(fh)(X)]$. Hence
+$\limsup_n|\E[f(X_n)]-\E[f(X)]|\le3\eps\|f\|_\infty$. As $\eps$ is arbitrary,
+$\E[f(X_n)]\to\E[f(X)]$; therefore $X_n\Rightarrow X$.
 \end{proof}
 
+\begin{pitfall}[The limit must be a characteristic function]
 The theorem assumes that the limit $\varphi_X$ is the characteristic
 function of a random variable. A pointwise limit of characteristic
-functions need not be one: for $X_n$ normal with variance $n$,
-$\varphi_{X_n}(t)=e^{-nt^2/2}$ tends to $\ind_{\{0\}}(t)$, which is not
-continuous, and the mass of $X_n$ escapes to infinity. (Lévy's theorem
-in its full form says that a pointwise limit that is continuous at $0$ is
-always a characteristic function, see R.~Durrett, \emph{Probability:
+functions need not be one.
+
+Let $Z$ be standard normal and $X_n=\sqrt n\,Z$, with variance $n$. Then
+\[
+  \varphi_{X_n}(t)=e^{-nt^2/2}\to\ind_{\{0\}}(t),
+\]
+which is not continuous, so it is not a characteristic function
+(\cref{expectation:prop:cf}(i)). By the theorem, $X_n$ has no limit in
+distribution. The mass of $X_n$ escapes to infinity: for every $K$,
+$\Prob(|X_n|\le K)=\Prob\bigl(|Z|\le\frac K{\sqrt n}\bigr)\to0$.
+
+(Lévy's theorem in its full form says that a pointwise limit that is continuous
+at $0$ is always a characteristic function, see R.~Durrett, \emph{Probability:
 Theory and Examples}, 5th ed., Theorem~3.3.17; we do not need it.)
+\end{pitfall}
 
 % =====================================================================
 \section{The central limit theorem}
 \label{limit-theorems:sec:clt}
 % =====================================================================
+
+Let $X_1,X_2,\dots$ be i.i.d.\ with mean $0$ and variance $1$. The variance of
+$S_n$ is $n$, so $\frac{S_n}{\sqrt n}$ has mean $0$ and variance $1$ for every
+$n$: the factor $\frac1{\sqrt n}$ is the one that keeps the size of the sum
+constant. What does the law of $\frac{S_n}{\sqrt n}$ look like for large $n$?
+
+By Lévy's theorem we have to follow its characteristic function. If $\varphi$ is
+the characteristic function of $X_1$, the one of $\frac{S_n}{\sqrt n}$ is
+$t\mapsto\varphi\bigl(\frac t{\sqrt n}\bigr)^n$.
+
+\Needspace{16\baselineskip}
+\begin{example}[Sums of fair signs]
+\label{limit-theorems:ex:signs-cf}
+For fair signs, $\varphi(t)=\cos t$ (\cref{expectation:ex:cf}). For $t=1$ the
+values of $\bigl(\cos\frac1{\sqrt n}\bigr)^n$ are
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$n$ & $1$ & $4$ & $16$ & $100$ & limit \\
+\midrule
+$\bigl(\cos\frac1{\sqrt n}\bigr)^n$ & $0.540$ & $0.593$ & $0.603$ & $0.606$
+& $e^{-1/2}\approx0.607$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The reason is the expansion of the cosine at $0$:
+$\cos\frac t{\sqrt n}\approx1-\frac{t^2}{2n}$, and
+$\bigl(1-\frac{t^2}{2n}\bigr)^n\to e^{-t^2/2}$, the characteristic function of
+$\mathcal N(0,1)$.
+\end{example}
+
+For a general law with mean $0$ and variance $1$ the plan is the same:
+$\varphi(u)\approx1-\frac{u^2}2$ near $u=0$, and only these two moments matter.
+The next two lemmas make the two approximations rigorous.
 
 \begin{lemma}[Taylor bounds for $e^{ix}$]
 \label{limit-theorems:lem:taylor}
@@ -486,29 +776,76 @@ separately):
 \end{align*}
 
 \emph{Step 2: two expansions.} Since $\frac d{ds}e^{is}=ie^{is}$,
-$e^{ix}=1+i\int_0^xe^{is}\,ds$. Using Step~1 with $n=0$, and then with
-$n=1$,
-\begin{align*}
-  e^{ix}&=1+i\Bigl(x+i\int_0^x(x-s)e^{is}\,ds\Bigr)
-  =1+ix-\int_0^x(x-s)e^{is}\,ds\\
-  &=1+ix-\Bigl(\frac{x^2}2+\frac i2\int_0^x(x-s)^2e^{is}\,ds\Bigr)
+$e^{ix}=1+i\int_0^xe^{is}\,ds$. Step~1 with $n=0$ gives the first expansion:
+\[
+  e^{ix}=1+i\Bigl(x+i\int_0^x(x-s)e^{is}\,ds\Bigr)
+  =1+ix-\int_0^x(x-s)e^{is}\,ds .
+\]
+Step~1 with $n=1$, applied to the last integral, gives the second one:
+\[
+  e^{ix}=1+ix-\Bigl(\frac{x^2}2+\frac i2\int_0^x(x-s)^2e^{is}\,ds\Bigr)
   =1+ix-\frac{x^2}2-\frac i2\int_0^x(x-s)^2e^{is}\,ds .
-\end{align*}
+\]
 
-\emph{Step 3: the two bounds.} As $|e^{is}|=1$, the second line gives
+\emph{Step 3: the cubic bound.} As $|e^{is}|=1$, the second expansion gives
 \[
   \Bigl|e^{ix}-1-ix+\frac{x^2}2\Bigr|
   =\frac12\Bigl|\int_0^x(x-s)^2e^{is}\,ds\Bigr|
-  \le\frac12\Bigl|\int_0^x(x-s)^2\,ds\Bigr|=\frac{|x|^3}6 ,
+  \le\frac12\Bigl|\int_0^x(x-s)^2\,ds\Bigr|=\frac{|x|^3}6 .
 \]
-and the first line gives
+
+\emph{Step 4: the quadratic bound.} The first expansion gives
 $|e^{ix}-1-ix|\le\bigl|\int_0^x|x-s|\,ds\bigr|=\frac{x^2}2$, so that
-$\bigl|e^{ix}-1-ix+\frac{x^2}2\bigr|\le\frac{x^2}2+\frac{x^2}2=x^2$.
+\[
+  \Bigl|e^{ix}-1-ix+\frac{x^2}2\Bigr|\le\frac{x^2}2+\frac{x^2}2=x^2 .
+\qedhere
+\]
 \end{proof}
 
 The cubic bound is the better one for small $|x|$, the quadratic one for
-large $|x|$; the proof of the central limit theorem needs both, because
-only $\E[X_1^2]$ is assumed finite, not $\E[|X_1|^3]$.
+large $|x|$ (they are equal for $|x|=6$). The proof of the central limit theorem
+needs both, because only $\E[X_1^2]$ is assumed finite, not $\E[|X_1|^3]$.
+
+\Needspace{16\baselineskip}
+\begin{lemma}[Products and powers]
+\label{limit-theorems:lem:products}
+\leavevmode
+\begin{enumerate}
+  \item If $a_1,\dots,a_n$ and $b_1,\dots,b_n$ are complex numbers of modulus at
+        most $1$, then
+        \[
+          \Bigl|\prod_{k=1}^na_k-\prod_{k=1}^nb_k\Bigr|
+          \le\sum_{k=1}^n|a_k-b_k| .
+        \]
+  \item For every $t\in\R$,
+        $\bigl(1-\frac{t^2}{2n}\bigr)^n\to e^{-t^2/2}$ as $n\to\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Change one factor at a time. For $n=2$,
+$a_1a_2-b_1b_2=(a_1-b_1)b_2+a_1(a_2-b_2)$. In general the sum
+\[
+  \prod_{k=1}^na_k-\prod_{k=1}^nb_k
+  =\sum_{k=1}^na_1\cdots a_{k-1}\,(a_k-b_k)\,b_{k+1}\cdots b_n
+\]
+telescopes. Its $k$-th term is
+\[
+  a_1\cdots a_k\,b_{k+1}\cdots b_n-a_1\cdots a_{k-1}\,b_k\cdots b_n .
+\]
+In each
+term the factors other than $a_k-b_k$ have modulus at most $1$.
+
+(ii) For $t=0$ both sides are $1$. Let $t\ne0$, $n>\frac{t^2}2$ and
+$h_n=-\frac{t^2}{2n}\in(-1,0)$. Then
+\[
+  n\log\Bigl(1-\frac{t^2}{2n}\Bigr)=n\,h_n\,\frac{\log(1+h_n)}{h_n}
+  =-\frac{t^2}2\cdot\frac{\log(1+h_n)}{h_n}.
+\]
+As $h_n\to0$, the quotient tends to the derivative of $\log$ at $1$, which is
+$1$. So the left side tends to $-\frac{t^2}2$. The exponential function is
+continuous, and the claim follows.
+\end{proof}
 
 \begin{theorem}[Central limit theorem]
 \label{limit-theorems:thm:clt}
@@ -524,15 +861,27 @@ for every $x\in\R$.
 \end{theorem}
 
 \begin{proof}
-Replacing $X_k$ by $(X_k-\mu)/\sigma$, we may assume $\mu=0$ and
-$\sigma=1$. Let $\varphi$ be the characteristic function of $X_1$ and
-$T_n=S_n/\sqrt n$. By \cref{expectation:prop:cf}(ii),
-$\varphi_{T_n}(t)=\varphi_{S_n}(t/\sqrt n)$, and by (iii), applied
-$n-1$ times (with \cref{probability-spaces:prop:grouping}), and since the
-$X_k$ have the same law, $\varphi_{S_n}=\varphi^n$; so
-$\varphi_{T_n}(t)=\varphi(t/\sqrt n)^n$.
+\emph{Reduction.} Replacing $X_k$ by $(X_k-\mu)/\sigma$, we may assume $\mu=0$
+and $\sigma=1$. Let $\varphi$ be the characteristic function of $X_1$ and
+$T_n=S_n/\sqrt n$. We show that $\varphi_{T_n}(t)\to e^{-t^2/2}$ for every $t$.
 
-\emph{Expansion of $\varphi$.} Since $\E[X_1]=0$ and $\E[X_1^2]=1$,
+\emph{Step 1: the characteristic function of $T_n$.} By
+\cref{expectation:prop:cf}(ii),
+$\varphi_{T_n}(t)=\varphi_{S_n}\bigl(\frac t{\sqrt n}\bigr)$. The variables
+$S_{k-1}$ and $X_k$ are independent (\cref{probability-spaces:prop:grouping}),
+so part (iii), applied $n-1$ times, and the equality of the laws give
+$\varphi_{S_n}=\varphi^n$. Hence
+\[
+  \varphi_{T_n}(t)=\varphi\Bigl(\frac t{\sqrt n}\Bigr)^n .
+\]
+
+\emph{Step 2: expansion of $\varphi$ at $0$.} We show that
+\begin{equation}
+\label{limit-theorems:eq:expansion}
+  \Bigl|\varphi(u)-1+\frac{u^2}2\Bigr|\le u^2\,\eps(u)\qquad(u\in\R),
+  \qquad\text{with }\eps(u)\to0\text{ as }u\to0 .
+\end{equation}
+Since $\E[X_1]=0$ and $\E[X_1^2]=1$,
 \[
   \varphi(u)-1+\frac{u^2}2
   =\E\Bigl[e^{iuX_1}-1-iuX_1+\frac{u^2X_1^2}2\Bigr].
@@ -543,93 +892,52 @@ By \cref{limit-theorems:lem:taylor} with $x=uX_1$,
   \frac{|u|^3|X_1|^3}6,u^2X_1^2\Bigr)\Bigr]=u^2\,\eps(u),
   \quad\eps(u)=\E\Bigl[\min\Bigl(\frac{|u||X_1|^3}6,X_1^2\Bigr)\Bigr].
 \]
-As $u\to0$ the integrand tends to $0$ and is dominated by $X_1^2$, so
-$\eps(u)\to0$.
+As $u\to0$ the variable in the last expectation tends to $0$, by the first
+member of the minimum. By the second member, it is at most $X_1^2$, which is
+integrable. Therefore, by dominated convergence, $\eps(u)\to0$.
 
-\emph{Products.} For complex numbers with $|a_k|,|b_k|\le1$,
-$|\prod_{k\le n}a_k-\prod_{k\le n}b_k|\le\sum_{k\le n}|a_k-b_k|$: change
-one factor at a time,
-$\prod_ka_k-\prod_kb_k=\sum_{k\le n}a_1\cdots a_{k-1}(a_k-b_k)
-b_{k+1}\cdots b_n$, and each product of the other factors has modulus at
-most $1$.
-For fixed $t$ and $n\ge t^2/2$, $|1-\frac{t^2}{2n}|\le1$, so
+\emph{Step 3: the $n$-th power.} Fix $t$ and let $n\ge\frac{t^2}2$, so that
+$\bigl|1-\frac{t^2}{2n}\bigr|\le1$. By \cref{limit-theorems:lem:products}(i),
+with all $a_k=\varphi\bigl(\frac t{\sqrt n}\bigr)$ and all
+$b_k=1-\frac{t^2}{2n}$, and then by \eqref{limit-theorems:eq:expansion} with
+$u=\frac t{\sqrt n}$,
 \[
   \Bigl|\varphi\Bigl(\frac t{\sqrt n}\Bigr)^n-\Bigl(1-\frac{t^2}{2n}
   \Bigr)^n\Bigr|\le n\Bigl|\varphi\Bigl(\frac t{\sqrt n}\Bigr)-1+
-  \frac{t^2}{2n}\Bigr|\le t^2\eps\Bigl(\frac t{\sqrt n}\Bigr)\to0 .
+  \frac{t^2}{2n}\Bigr|\le n\cdot\frac{t^2}n\,\eps\Bigl(\frac t{\sqrt n}\Bigr)
+  =t^2\eps\Bigl(\frac t{\sqrt n}\Bigr)\to0 .
 \]
-Since $(1-\frac{t^2}{2n})^n\to e^{-t^2/2}$ (for $t\ne0$ and
-$n>t^2/2$, $n\log(1-\frac{t^2}{2n})=-\frac{t^2}2\cdot
-\frac{\log(1+h_n)}{h_n}$ with $h_n=-\frac{t^2}{2n}\to0$, and
-$\frac{\log(1+h)}h\to\log'(1)=1$; then apply the continuous $\exp$),
-$\varphi_{T_n}(t)\to
-e^{-t^2/2}=\varphi_Z(t)$ (\cref{expectation:prop:gaussian-cf}). By Lévy's
-theorem $T_n\Rightarrow Z$, and since $\Phi$ is continuous,
-\cref{limit-theorems:prop:cdf} gives the convergence of distribution
-functions at every $x$.
+By \cref{limit-theorems:lem:products}(ii),
+$\bigl(1-\frac{t^2}{2n}\bigr)^n\to e^{-t^2/2}$; hence
+$\varphi_{T_n}(t)\to e^{-t^2/2}$.
+
+\emph{Step 4: conclusion.} The limit is $\varphi_Z(t)$ for a standard normal $Z$
+(\cref{expectation:prop:gaussian-cf}). Therefore, by Lévy's theorem
+(\cref{limit-theorems:thm:levy}), $T_n\Rightarrow Z$. Since $\Phi$ is
+continuous, \cref{limit-theorems:prop:cdf} gives the convergence of the
+distribution functions at every $x$.
 \end{proof}
 
-The mode of convergence in this theorem cannot be improved to convergence in
-probability: the sums keep moving.
-
-\begin{proposition}[No limit in probability]
-\label{limit-theorems:prop:no-limit}
-Let $X_1,X_2,\ldots$ be i.i.d.\ with mean $\mu$ and variance
-$\sigma^2\in(0,\infty)$, and $T_n=(S_n-n\mu)/(\sigma\sqrt n)$. There is no
-random variable $T$ with $T_n\to T$ in probability, hence none with
-$T_n\to T$ almost surely.
-\end{proposition}
-
-\begin{proof}
-We may assume $\mu=0$ and $\sigma=1$, as in the previous proof. We compare
-$T_n$ with $T_{2n}$. Let
+\begin{example}[Coin tossing]
+\label{limit-theorems:ex:coins}
+Toss $1000$ fair coins and let $S$ be the number of heads, with mean
+$1000\cdot\frac12=500$ and variance $1000\cdot\frac14=250$. What is the
+probability of at least $530$ heads? By the central limit theorem,
 \[
-  D_n=T_{2n}-T_n,\qquad
-  \tilde T_n=\frac{X_{n+1}+\dots+X_{2n}}{\sqrt n},\qquad
-  c=1-\frac1{\sqrt2}.
+  \Prob(S\ge530)=\Prob\Bigl(\frac{S-500}{\sqrt{250}}\ge
+  \frac{30}{\sqrt{250}}\Bigr)\approx
+  1-\Phi(\figval{clt}{z})\approx\figval{clt}{clt} .
 \]
+The exact value is $\figval{clt}{exact}$.
 
-\emph{Step 1: the law of $D_n$ does not concentrate at $0$.} Since
-$S_{2n}=\sqrt n\,(T_n+\tilde T_n)$,
-\[
-  D_n=\frac{T_n+\tilde T_n}{\sqrt2}-T_n=-c\,T_n+\frac1{\sqrt2}\tilde T_n .
-\]
-The variables $T_n$ and $\tilde T_n$ are independent
-(\cref{probability-spaces:prop:grouping}) and have the same law. Let
-$t\in\R$. By \cref{expectation:prop:cf}(ii) and (iii), and since
-$\varphi_{T_n}(s)\to e^{-s^2/2}$ for every $s$ (proof of
-\cref{limit-theorems:thm:clt}),
-\[
-  \varphi_{D_n}(t)=\varphi_{T_n}(-ct)\,\varphi_{T_n}\Bigl(\frac t{\sqrt2}
-  \Bigr)\to e^{-c^2t^2/2}\,e^{-t^2/4}=e^{-(2-\sqrt2)t^2/2},
-\]
-because $c^2+\frac12=\bigl(1-\sqrt2+\frac12\bigr)+\frac12=2-\sqrt2$. For
-$t=1$ the limit is less than $1$.
+The approximation is better with the \emph{continuity correction}. Since $S$
+takes integer values, $\{S\ge530\}=\{S\ge529.5\}$, and the middle of the gap
+between $529$ and $530$ is the natural place to cut. With $529.5$ in place of
+$530$ the approximation gives $\figval{clt}{corrected}$.
+\end{example}
 
-\emph{Step 2: a limit in probability would give the limit $1$.} Suppose
-that $T_n\to T$ in probability, and let $\eps>0$. If $|D_n|\ge\eps$, then
-$|T_{2n}-T|\ge\frac\eps2$ or $|T_n-T|\ge\frac\eps2$; hence
-\[
-  \Prob(|D_n|\ge\eps)\le\Prob\Bigl(|T_{2n}-T|\ge\frac\eps2\Bigr)
-  +\Prob\Bigl(|T_n-T|\ge\frac\eps2\Bigr)\to0 .
-\]
-For real $y$, $|e^{iy}-1|=\bigl|\int_0^ye^{is}\,ds\bigr|\le|y|$, and
-$|e^{iy}-1|\le2$. Splitting according to $|D_n|<\eps$ or $|D_n|\ge\eps$,
-\[
-  |\varphi_{D_n}(1)-1|\le\E\bigl[|e^{iD_n}-1|\bigr]
-  \le\eps+2\,\Prob(|D_n|\ge\eps),
-\]
-so $\limsup_n|\varphi_{D_n}(1)-1|\le\eps$ for every $\eps>0$, and
-$\varphi_{D_n}(1)\to1$. This contradicts Step~1; therefore $T_n$ has no limit
-in probability. Almost sure convergence implies convergence in probability
-(\cref{convergence:thm:implications}(iv)), so there is no almost sure limit
-either.
-\end{proof}
-
-\Cref{limit-theorems:fig:cf} shows the convergence of characteristic
-functions on which the proof rests, for uniform variables, and
-\cref{limit-theorems:fig:clt} shows the convergence of distribution
-functions that the theorem states, for binomial variables.\withnextfigure
+\Cref{limit-theorems:fig:cf} shows, for uniform variables, the convergence of
+characteristic functions on which the proof rests.\withnextfigure
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=0.85cm,y=2.6cm]
@@ -658,14 +966,14 @@ $\varphi(u)=\frac{\sin\sqrt3u}{\sqrt3u}$, and the characteristic function
 $\varphi(t/\sqrt n)^n$ of $S_n/\sqrt n$ is shown for $n=1,2,4,16$. It
 converges to $e^{-t^2/2}$ (dashed), the characteristic function of
 $\mathcal N(0,1)$; the largest distance on $[-6,6]$ is $\figval{cf-clt}{d1}$,
-$\figval{cf-clt}{d2}$,
-$\figval{cf-clt}{d4}$ and $\figval{cf-clt}{d16}$.
-Lévy's theorem turns this into
-convergence of the
-laws. Data from \texttt{tools/chapters\_02\_17\_figures.py}.}
+$\figval{cf-clt}{d2}$, $\figval{cf-clt}{d4}$ and $\figval{cf-clt}{d16}$.
+Lévy's theorem turns this into convergence of the laws. Data from
+\texttt{tools/chapters\_02\_17\_figures.py}.}
 \label{limit-theorems:fig:cf}
 \end{figure}
 
+\Cref{limit-theorems:fig:clt} shows, for binomial variables, the convergence of
+distribution functions that the theorem states.\withnextfigure
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
@@ -688,20 +996,84 @@ laws. Data from \texttt{tools/chapters\_02\_17\_figures.py}.}
   \draw[black,dashed,thick] (2.0,0.3) -- (2.4,0.3)
     node[right,text=black,font=\small] {$\Phi$};
 \end{tikzpicture}
-\caption{The distribution function of the standardized binomial
+\caption{The distribution function of the standardised binomial
 $(S_n-np)/\sqrt{np(1-p)}$, $p=0.3$, for $n=4,16,64$, against $\Phi$
 (computed exactly, \texttt{tools/chapter17\_figures.py}). The coloured
 segments are the steps of these functions; the jumps between them are not
-drawn. The largest
-vertical distance is $\figval{clt}{d4}$, $\figval{clt}{d16}$ and
-$\figval{clt}{d64}$: it is about halved each time
-$n$ is multiplied by $4$, a rate $\frac1{\sqrt n}$ (the Berry--Esseen
-theorem, not proved here, bounds the distance by a constant times
-$\frac1{\sqrt n}$ when $\E[|X_1|^3]<\infty$:
-Durrett, \emph{Probability: Theory and Examples}, 5th ed.,
-Theorem~3.4.17).}
+drawn. The largest vertical distance is $\figval{clt}{d4}$,
+$\figval{clt}{d16}$ and $\figval{clt}{d64}$.}
 \label{limit-theorems:fig:clt}
 \end{figure}
+
+In this figure the largest distance is about halved each time $n$ is multiplied
+by $4$: a rate $\frac1{\sqrt n}$. The Berry--Esseen theorem, not proved here,
+bounds the distance by a constant times $\frac1{\sqrt n}$ when
+$\E[|X_1|^3]<\infty$ (Durrett, \emph{Probability: Theory and Examples}, 5th ed.,
+Theorem~3.4.17).
+
+Do the variables $T_n$ themselves converge? No: the mode of convergence in the
+theorem cannot be improved to convergence in probability. Half of the terms of
+$S_{2n}$ are new, independent of the first $n$, and so the normalised sums keep
+moving.
+
+\begin{proposition}[No limit in probability]
+\label{limit-theorems:prop:no-limit}
+Let $X_1,X_2,\ldots$ be i.i.d.\ with mean $\mu$ and variance
+$\sigma^2\in(0,\infty)$, and $T_n=(S_n-n\mu)/(\sigma\sqrt n)$. There is no
+random variable $T$ with $T_n\to T$ in probability, hence none with
+$T_n\to T$ almost surely.
+\end{proposition}
+
+\begin{proof}
+We may assume $\mu=0$ and $\sigma=1$, as in the previous proof. We compare
+$T_n$ with $T_{2n}$: if $T_n$ had a limit in probability, their difference would
+tend to $0$ in probability; we show that it does not. Let
+\[
+  D_n=T_{2n}-T_n,\qquad
+  \tilde T_n=\frac{X_{n+1}+\dots+X_{2n}}{\sqrt n},\qquad
+  c=1-\frac1{\sqrt2}.
+\]
+
+\emph{Step 1: the law of $D_n$ does not concentrate at $0$.} Since
+$S_{2n}=\sqrt n\,(T_n+\tilde T_n)$,
+\[
+  D_n=\frac{T_n+\tilde T_n}{\sqrt2}-T_n=-c\,T_n+\frac1{\sqrt2}\tilde T_n .
+\]
+The variables $T_n$ and $\tilde T_n$ are independent
+(\cref{probability-spaces:prop:grouping}) and have the same law.
+
+Let $t\in\R$. By \cref{expectation:prop:cf}(ii) and (iii), and since
+$\varphi_{T_n}(s)\to e^{-s^2/2}$ for every $s$ (proof of
+\cref{limit-theorems:thm:clt}),
+\[
+  \varphi_{D_n}(t)=\varphi_{T_n}(-ct)\,\varphi_{T_n}\Bigl(\frac t{\sqrt2}
+  \Bigr)\to e^{-c^2t^2/2}\,e^{-t^2/4}=e^{-(2-\sqrt2)t^2/2},
+\]
+because $c^2+\frac12=\bigl(1-\sqrt2+\frac12\bigr)+\frac12=2-\sqrt2$. For
+$t=1$ the limit is less than $1$.
+
+\emph{Step 2: a limit in probability would give the limit $1$.} Suppose
+that $T_n\to T$ in probability, and let $\eps>0$. If $|D_n|\ge\eps$, then
+$|T_{2n}-T|\ge\frac\eps2$ or $|T_n-T|\ge\frac\eps2$; hence
+\[
+  \Prob(|D_n|\ge\eps)\le\Prob\Bigl(|T_{2n}-T|\ge\frac\eps2\Bigr)
+  +\Prob\Bigl(|T_n-T|\ge\frac\eps2\Bigr)\to0 .
+\]
+
+For real $y$, $|e^{iy}-1|=\bigl|\int_0^ye^{is}\,ds\bigr|\le|y|$, and
+$|e^{iy}-1|\le2$. Splitting according to $|D_n|<\eps$ or $|D_n|\ge\eps$,
+\[
+  |\varphi_{D_n}(1)-1|\le\E\bigl[|e^{iD_n}-1|\bigr]
+  \le\eps+2\,\Prob(|D_n|\ge\eps),
+\]
+so $\limsup_n|\varphi_{D_n}(1)-1|\le\eps$ for every $\eps>0$, and
+$\varphi_{D_n}(1)\to1$. This contradicts Step~1; therefore $T_n$ has no limit
+in probability.
+
+\emph{Almost sure limits.} By \cref{convergence:thm:implications}(iv), almost
+sure convergence implies convergence in probability; so there is no almost
+sure limit either.
+\end{proof}
 
 \begin{pitfall}[What the central limit theorem does not say]
 \emph{It is a statement about laws.} The variables
@@ -711,16 +1083,18 @@ random variable is the limit of $T_n(\omega)$. What converges is
 probabilities such as $\Prob(a<T_n\le b)$, to $\Phi(b)-\Phi(a)$.
 
 \emph{Without a finite variance the conclusion can fail.} For i.i.d.\ Cauchy
-variables, $S_n/n$ has the same Cauchy law for every $n$
-(\cref{limit-theorems:exr:cauchy}), and no choice of numbers $a_n>0$ and
-$b_n$ gives $(S_n-b_n)/a_n$ a limit law $\mathcal N(m,s^2)$ with $s>0$.
-Indeed the characteristic function of $(S_n-b_n)/a_n$ has modulus
-$e^{-n|t|/a_n}$; if it converged to $e^{-s^2t^2/2}$ for every $t$, then $t=1$
-would give $\frac n{a_n}\to\frac{s^2}2$ and $t=2$ would give
-$\frac{2n}{a_n}\to2s^2$, that is $\frac n{a_n}\to s^2\ne\frac{s^2}2$.
+variables, $\frac{S_n}n$ has the same Cauchy law for every $n$
+(\cref{limit-theorems:exr:cauchy}). No other normalisation helps: there are no
+numbers $a_n>0$ and $b_n$ such that $(S_n-b_n)/a_n$ has a limit law
+$\mathcal N(m,s^2)$ with $s>0$.
 
-But an infinite variance does not always exclude a normal limit, with
-another normalization: if $X_1$ is symmetric with $\Prob(|X_1|>x)=x^{-2}$ for
+Indeed the characteristic function of $(S_n-b_n)/a_n$ has modulus
+$e^{-n|t|/a_n}$. If it converged to $e^{-s^2t^2/2}$ for every $t$, then $t=1$
+would give $\frac n{a_n}\to\frac{s^2}2$, and $t=2$ would give
+$\frac{2n}{a_n}\to2s^2$, that is, $\frac n{a_n}\to s^2\ne\frac{s^2}2$.
+
+\emph{An infinite variance does not always exclude a normal limit,} with
+another normalisation. If $X_1$ is symmetric with $\Prob(|X_1|>x)=x^{-2}$ for
 $x\ge1$, then $\E[X_1^2]=\infty$ and $S_n/\sqrt{n\log n}\Rightarrow
 \mathcal N(0,1)$ (Durrett, \emph{Probability: Theory and Examples}, 5th ed.,
 Example~3.4.13).
@@ -728,7 +1102,7 @@ Example~3.4.13).
 \emph{It gives no rate.} The theorem says nothing about how large $n$ must
 be for the normal approximation to be good; that depends on the law of
 $X_1$ (\cref{limit-theorems:fig:clt} and the Berry--Esseen theorem quoted
-in its caption).
+after this figure).
 \end{pitfall}
 
 \begin{keyidea}[What the two theorems say together]
@@ -738,41 +1112,31 @@ $\sigma^2\in(0,\infty)$, and large $n$,
   \frac{S_n}n\approx\mu+\frac\sigma{\sqrt n}Z,\qquad Z\sim\mathcal N(0,1),
 \]
 where $\approx$ means that the two sides have nearly the same law. The strong
-law gives the first term, the central limit theorem the second. The
-universality is striking: only $\mu$ and $\sigma$ survive in
-the limit; every other feature of the law of $X_1$ is washed out.
+law gives the first term, the central limit theorem the second.
+
+Only $\mu$ and $\sigma$ survive in the limit; every other feature of the law of
+$X_1$ is washed out.
 \end{keyidea}
 
-\begin{example}[Coin tossing]
-\label{limit-theorems:ex:coins}
-Toss $1000$ fair coins and let $S$ be the number of heads, with mean $500$
-and variance $250$. By the central limit theorem,
-$\Prob(S\ge530)\approx1-\Phi\bigl(\frac{30}{\sqrt{250}}\bigr)=
-1-\Phi(\figval{clt}{z})\approx\figval{clt}{clt}$; the exact value is
-$\figval{clt}{exact}$, and with the
-\emph{continuity correction} (using $529.5$ in place of $530$, since $S$
-takes integer values) the approximation gives $\figval{clt}{corrected}$.
-\end{example}
-
-\begin{mlthread}[Generalization, Monte Carlo and minibatches]
-The empirical risk $\frac1n\sum_{k\le n}\ell(\theta;x_k)$ of a fixed model
-on i.i.d.\ data converges almost surely to the true risk
+\begin{mlthread}[Generalisation, Monte Carlo and minibatches]
+\emph{Empirical risk.} The empirical risk $\frac1n\sum_{k\le n}\ell(\theta;x_k)$
+of a fixed model on i.i.d.\ data converges almost surely to the true risk
 $\E[\ell(\theta;X)]$ by the strong law, if the loss $\ell(\theta;X)$ is
 integrable. If the loss has a finite standard deviation $\sigma>0$, the
 fluctuations are of order $\frac\sigma{\sqrt n}$ by the central limit
 theorem. Turning this into a statement uniform over all models $\theta$ is
-the subject of generalization bounds.
+the subject of generalisation bounds.
 
-Monte Carlo estimates of $\E[g(X)]$ have error
+\emph{Monte Carlo.} Estimates of $\E[g(X)]$ have error
 $\approx\frac\sigma{\sqrt n}Z$ in law, where $\sigma$ is now the standard
 deviation of $g(X)$. This gives confidence intervals and the rule that a
 tenfold gain in accuracy costs a hundred times as many samples.
 
-A minibatch gradient is an average of $B$ per-example gradients, i.i.d.\ when
-the examples are drawn with replacement. If they have finite second moments,
-the noise has covariance $\frac1B$ times that of one example, and for large
-$B$ each of its coordinates is approximately Gaussian: this is the starting
-point of stochastic differential equation models of SGD.
+\emph{Minibatches.} A minibatch gradient is an average of $B$ per-example
+gradients, i.i.d.\ when the examples are drawn with replacement. If they have
+finite second moments, the noise has covariance $\frac1B$ times that of one
+example, and for large $B$ each of its coordinates is approximately Gaussian:
+this is the starting point of stochastic differential equation models of SGD.
 \end{mlthread}
 
 \begin{sources}
@@ -803,10 +1167,11 @@ price of assuming that the limit is a characteristic function.
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item $X_n\Rightarrow X$: $\E[f(X_n)]\to\E[f(X)]$ for bounded continuous
+  \item $X_n\Rightarrow X$: $\E[f(X_n)]\to\E[f(X)]$ for every bounded continuous
         $f$; then distribution functions converge at continuity points of
         the limit (and conversely,
-        \cref{limit-theorems:exr:cdf-converse}).
+        \cref{limit-theorems:exr:cdf-converse}). Only the law of the limit is
+        determined.
   \item Weak law: if the $X_k$ are uncorrelated, with the same mean $\mu$ and
         variances at most $C$, then $S_n/n\to\mu$ in $L^2$, with error at
         most $\sqrt{C/n}$ in the norm of $L^2$.
@@ -815,23 +1180,31 @@ price of assuming that the limit is a characteristic function.
         Borel--Cantelli, an $L^2$ martingale and Kronecker's lemma.
   \item Lévy: $\varphi_{X_n}\to\varphi_X$ pointwise if and only if
         $X_n\Rightarrow X$.
-  \item CLT: for i.i.d.\ variables with variance $\sigma^2\in(0,\infty)$,
+  \item Central limit theorem: for i.i.d.\ variables with variance
+        $\sigma^2\in(0,\infty)$,
         $(S_n-n\mu)/(\sigma\sqrt n)\Rightarrow Z\sim\mathcal N(0,1)$; there
         is no limit in probability.
 \end{itemize}
 \end{chaptersummary}
 
+\Needspace{16\baselineskip}
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
 
 \begin{exercise}[Comparing modes]
 \label{limit-theorems:exr:modes}
-(i) Show that convergence in probability implies convergence in
-distribution. (ii) Show that if $X_n\Rightarrow c$ for a constant $c$,
-then $X_n\to c$ in probability. (iii) Give an example where $X_n\Rightarrow
-X$ but $X_n$ does not converge to $X$ in probability, and one where
-$X_n\Rightarrow X$ but $X_n$ does not converge in probability to any random
-variable.
+\begin{enumerate}
+  \item Show that convergence in probability implies convergence in
+        distribution.
+  \item Show that if $X_n\Rightarrow c$ for a constant $c$,
+        then $X_n\to c$ in probability.
+  \item Give an example where $X_n\Rightarrow X$ but $X_n$ does not converge to
+        $X$ in probability, and one where $X_n\Rightarrow X$ but $X_n$ does not
+        converge in probability to any random variable.
+\end{enumerate}
+\hint{for (i), argue by contradiction with an almost surely convergent
+subsequence; for (ii), compare $\ind_{\{|x-c|\ge\eps\}}$ with the continuous
+function $\min(1,|x-c|/\eps)$; for (iii), use one fair sign.}
 \end{exercise}
 
 \begin{exercise}[Distribution functions, converse]
@@ -853,6 +1226,9 @@ Let $f$ be continuous on $[0,1]$ and
 Using $B_n(p)=\E[f(S_n/n)]$ for $S_n$ binomial
 with parameters $n,p$ and the weak law, show that $B_n\to f$ uniformly on
 $[0,1]$. (This proves the Weierstrass approximation theorem.)
+\hint{$f$ is uniformly continuous. Split the expectation of
+$|f(\frac{S_n}n)-f(p)|$ according to $|\frac{S_n}n-p|<\delta$ or not, and use
+$p(1-p)\le\frac14$.}
 \end{exercise}
 
 \begin{exercise}[Integrability is necessary]
@@ -860,24 +1236,35 @@ $[0,1]$. (This proves the Weierstrass approximation theorem.)
 Let $X_1,X_2,\ldots$ be i.i.d.\ with $\E[|X_1|]=\infty$. Show that
 $\Prob(|X_n|>n\text{ for infinitely many }n)=1$, and deduce that $S_n/n$
 converges to a finite limit with probability $0$.
+\hint{use the layer-cake formula and the second Borel--Cantelli lemma; then
+write $\frac{X_n}n$ in terms of $\frac{S_n}n$ and $\frac{S_{n-1}}{n-1}$.}
 \end{exercise}
 
 \begin{exercise}[Empirical distribution functions]
 \label{limit-theorems:exr:empirical}
 Let $X_1,X_2,\ldots$ be i.i.d.\ with distribution function $F$, and
 $F_n(x)=\frac1n\#\{k\le n:X_k\le x\}$. Show that $F_n(x)\to F(x)$ almost
-surely for each $x$, and that $\sqrt n(F_n(x)-F(x))\Rightarrow
-\mathcal N(0,F(x)(1-F(x)))$ when $0<F(x)<1$.
+surely for each $x$, and that
+\[
+  \sqrt n\,(F_n(x)-F(x))\Rightarrow\mathcal N\bigl(0,F(x)(1-F(x))\bigr)
+  \qquad\text{when }0<F(x)<1 .
+\]
+\hint{for fixed $x$, $F_n(x)$ is the average of the variables
+$\ind_{\{X_k\le x\}}$.}
 \end{exercise}
 
-\begin{exercise}[Without a variance]
+\begin{exercise}[Averages of Cauchy variables]
 \label{limit-theorems:exr:cauchy}
 The standard Cauchy law has density $\frac1{\pi(1+x^2)}$ and, as we admit
 (Durrett, \emph{Probability: Theory and Examples}, 5th ed.,
-Example~3.3.16), characteristic function $e^{-|t|}$. Show that a variable
-with this law is not integrable, and that if
-$X_1,X_2,\ldots$ are i.i.d.\ Cauchy, $S_n/n$ is again standard Cauchy for
-every $n$: averaging does not help. Deduce that $S_n/n$ does not converge
-in probability to a constant, and that $S_n/\sqrt n$ does not converge in
-distribution.
+Example~3.3.16), characteristic function $e^{-|t|}$.
+\begin{enumerate}
+  \item Show that a variable with this law is not integrable.
+  \item Show that if $X_1,X_2,\ldots$ are i.i.d.\ standard Cauchy, then $S_n/n$
+        is again standard Cauchy for every $n$: averaging does not help.
+  \item Deduce that $S_n/n$ does not converge in probability to a constant.
+  \item Show that $S_n/\sqrt n$ does not converge in distribution.
+\end{enumerate}
+\hint{for (ii), compute the characteristic function of $S_n/n$; for (iv), use
+\cref{limit-theorems:thm:levy} and the continuity of characteristic functions.}
 \end{exercise}

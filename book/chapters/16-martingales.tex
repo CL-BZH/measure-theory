@@ -1567,14 +1567,15 @@ theorem.
 
 \begin{theorem}[Martingales bounded in $L^2$]
 \label{martingales:thm:l2}
-Let $X$ be a martingale with $\sup_n\E[X_n^2]<\infty$. Then $X_n$
-converges almost surely and in $L^2$ to a limit $X_\infty$. Moreover, for every
+Let $X$ be a martingale with $\E[X_n^2]<\infty$ for every $n$. Then, for every
 $n$,
 \begin{equation}
 \label{martingales:eq:pythagoras}
-  \E[X_n^2]=\E[X_0^2]+\sum_{k=1}^{n}\E[(X_k-X_{k-1})^2],
+  \E[X_n^2]=\E[X_0^2]+\sum_{k=1}^{n}\E[(X_k-X_{k-1})^2].
 \end{equation}
-and for the limit
+
+If moreover $\sup_n\E[X_n^2]<\infty$, then $X_n$ converges almost surely and in
+$L^2$ to a limit $X_\infty$, and
 \[
   \E[X_\infty^2]=\E[X_0^2]+\sum_{k\ge1}\E[(X_k-X_{k-1})^2],\qquad
   \operatorname{Var}(X_\infty)=\operatorname{Var}(X_0)+\sum_{k\ge1}
@@ -1599,7 +1600,8 @@ The same computation with $X_0$ in place of $D_j$ gives $\E[X_0D_k]=0$.
 Expand the square $X_n^2=(X_0+\sum_{k\le n}D_k)^2$ and take expectations. All
 cross terms vanish, which gives \eqref{martingales:eq:pythagoras}.
 
-\emph{Step 2: convergence in $L^2$.} By \eqref{martingales:eq:pythagoras}, the
+\emph{Step 2: convergence in $L^2$.} From now on, let
+$\sup_n\E[X_n^2]<\infty$. By \eqref{martingales:eq:pythagoras}, the
 partial sums of $\sum_k\E[D_k^2]$ are bounded by $\sup_n\E[X_n^2]$, so this
 series converges. For $m>n$, the same orthogonality gives
 \[
@@ -1636,7 +1638,7 @@ $\operatorname{Var}(X_\infty)$.
 \label{martingales:ex:signs}
 Let $\eps_1,\eps_2,\ldots$ be independent fair signs $\pm1$ and
 $(a_k)$ real with $\sum_ka_k^2<\infty$. Then $X_n=\sum_{k\le n}\eps_ka_k$ is
-a martingale (\cref{martingales:ex:examples}(a)), and by
+a martingale (\cref{martingales:ex:examples}(a)). Each $X_n$ is bounded, so by
 \eqref{martingales:eq:pythagoras}
 \[
   \E[X_n^2]=\sum_{k\le n}a_k^2\le\sum_ka_k^2<\infty .
