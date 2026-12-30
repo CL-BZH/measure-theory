@@ -9,7 +9,9 @@ functions turn convolutions into products and determine the law.}
 \begin{essdef}[3]{Expectation, moments, variance, covariance}
   {expectation:def:expectation} Let $X,Y$ be random variables on a probability
 space $(\Omega,\mathcal F,\Prob)$. For $X\ge0$, or $X$ integrable, the
-expectation is $\E[X]=\int_\Omega X\,d\Prob$. We write $X\in L^p$ ($1\le
+expectation is $\E[X]=\int_\Omega X\,d\Prob$; more generally
+$\E[X]=\E[X^+]-\E[X^-]\in[-\infty,\infty]$ if at least one of the two terms is
+finite. We write $X\in L^p$ ($1\le
 p<\infty$) if $\E[|X|^p]<\infty$; then $\E[X^k]$ is the $k$-th moment, for
 integers $1\le k\le p$. For $X,Y\in L^2$, $\operatorname{Var}(X)=\E[(X-
 \E[X])^2]=\E[X^2]-(\E[X])^2$ and $\operatorname{Cov}(X,Y)=\E[(X-\E[X])(Y-

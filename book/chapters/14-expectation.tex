@@ -416,10 +416,12 @@ supporting line used in its proof, for a random variable with two values.\withne
     \clip (-0.35,-0.9) rectangle (2.2,4.5);
     \input{figures/jensen}
   \end{scope}
-  \foreach \x in {0.2,1.8} \node[below,font=\scriptsize] at (\x,0) {$\x$};
-  \node[font=\scriptsize,bookaccent,anchor=west] at (2.0,4.0)
+  \foreach \x in {0.2,1.8} \draw (\x,0.06) -- (\x,-0.06);
+  \node[font=\scriptsize,anchor=north east,inner xsep=0pt] at (0.21,0) {$0.2$};
+  \node[below,font=\scriptsize] at (1.8,0) {$1.8$};
+  \node[font=\scriptsize,bookaccent,anchor=west] at (2.12,4.3)
   {$\varphi(x)=x^2$};
-  \node[font=\scriptsize,bookdef,anchor=west] at (1.85,2.6) {supporting line};
+  \node[font=\scriptsize,bookdef,anchor=west] at (2.12,2.8) {supporting line};
 \end{tikzpicture}
 \caption{Jensen's inequality for $\varphi(x)=x^2$ and $X$ equal to $0.2$
 with probability $0.6$ and to $1.8$ with probability $0.4$. The point
@@ -917,12 +919,12 @@ example after it does the computation.\withnextfigure
   \node[black!60,font=\small,above] at (0.8,3.0) {$n=1$};
   \node[bookaccent,font=\small,right] at (2.15,3.05) {$n=2$};
   \node[bookdef,font=\small,above] at (3.0,2.3) {$n=3$};
-  \node[bookpitfall,font=\small,right] at (5.3,1.75) {$n=4$};
+  \node[bookpitfall,font=\small,right] at (4.95,1.75) {$n=4$};
 \end{tikzpicture}
 \caption{Densities of $S_n=U_1+\dots+U_n$ for independent uniform
-$U_i$ on $[0,1]$, computed as repeated convolutions
-(\texttt{tools/chapter14\_figures.py}): the box, then a triangle,
-then piecewise quadratic and cubic bells. Dashed: the normal density with
+$U_i$ on $[0,1]$, the repeated convolutions of $\ind_{[0,1]}$ (drawn from
+their explicit formulas by \texttt{tools/chapter14\_figures.py}): the box,
+then a triangle, then piecewise quadratic and cubic bells. Dashed: the normal density with
 the same mean $2$ and variance $\frac4{12}$ as $S_4$. Already for $n=4$
 the two differ by less than $\figval{irwin-hall}{bound}$ (the largest gap,
 $\figval{irwin-hall}{gap}$, is
