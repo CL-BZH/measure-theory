@@ -20,7 +20,7 @@ L^2(\mathcal G)$.) Hence
   =\E[\operatorname{Var}(X\mid\mathcal G)]+\operatorname{Var}(Y).
 \end{align*}
 The first term is $\ge0$, so $\operatorname{Var}(Y)\le\operatorname{Var}
-(X)$. For an estimator $T$ and a statistic $S$, $\E[T\mid S]$ has the same
+(X)$. For an estimator $T\in L^2$ and a statistic $S$, $\E[T\mid S]$ has the same
 mean as $T$ and a variance smaller by $\E[\operatorname{Var}(T\mid S)]$:
 the Rao--Blackwell improvement.
 
@@ -78,8 +78,8 @@ length $2\cdot2^{-n}$,
   \le2\cdot\frac1{2\cdot2^{-n}}\int_{x-2^{-n}}^{x+2^{-n}}|f-f(x)|
   \xrightarrow[n\to\infty]{}0 .
 \]
-The intervals are not centred at $x$, but they occupy at least half of a
-centred interval, which is enough. (This is a first instance of the
+The intervals $I_n(x)$ are not centred at $x$, but $I_n(x)$ has half the
+length of the centred interval that contains it, which is enough. (This is a first instance of the
 martingale convergence theorem of Chapter~\ref*{book-ch:martingales}.)
 
 % ---------------------------------------------------------------------
