@@ -25,20 +25,25 @@ Uniqueness of the extension (Exercises~1.7.7, 1.7.8) &
   Theorem~\bookref{measure-spaces:thm:uniqueness},
   Exercise~\bookref{measure-spaces:exr:not-unique} \\
 1.7.3 Lebesgue--Stieltjes measures (Theorem~1.7.9,
-  Exercises~1.7.11--1.7.15) &
+  Exercises~1.7.11, 1.7.12) &
   Theorem~\bookref{measure-spaces:thm:stieltjes},
-  Proposition~\bookref{measure-spaces:prop:atoms},
+  Propositions~\bookref{measure-spaces:prop:all-stieltjes},
+  \bookref{measure-spaces:prop:atoms},
   Corollary~\bookref{measure-spaces:cor:distributions} \\
-Cantor measure (Exercise~1.7.15) &
-  Example~\bookref{measure-spaces:ex:cantor-measure},
+Absolutely continuous, pure point and singular continuous examples
+  (Exercises~1.7.13--1.7.15) &
+  Examples~\bookref{measure-spaces:ex:stieltjes},
+  \bookref{measure-spaces:ex:mixed},
+  \bookref{measure-spaces:ex:cantor-measure},
   Exercise~\bookref{measure-spaces:exr:cantor} \\
 1.7.4 Product $\sigma$-algebras, sections (Exercises~1.7.18, 1.7.19) &
   Definition~\bookref{products:def:product},
   Lemma~\bookref{products:lem:sections},
   Propositions~\bookref{products:prop:borel},
-  \bookref{products:prop:lebesgue} \\
-Product measure (Proposition~1.7.11) &
-  Theorem~\bookref{products:thm:product} \\
+  \bookref{products:prop:lebesgue-product} \\
+Product measure (Proposition~1.7.11, Example~1.7.13) &
+  Theorem~\bookref{products:thm:product},
+  Proposition~\bookref{products:prop:lebesgue} \\
 Monotone class lemma (Lemma~1.7.14) &
   replaced by the $\pi$-$\lambda$ theorem,
   Theorem~\bookref{measure-spaces:thm:pi-lambda} \\
@@ -60,34 +65,37 @@ Area and distribution formulas (Exercises~1.7.24, 1.7.25) &
 \section{What Tao does differently}
 
 \paragraph{Abstraction after the fact.} Tao built Lebesgue measure by hand
-in Section~1.2 and only now isolates the abstract machinery: outer
-measure, Carath\'eodory measurability, pre-measures and the
-Hahn--Kolmogorov extension. The book does the same in
-\bookch{ch:measure-spaces}, where the machinery is used to build
-Lebesgue--Stieltjes measures and probability measures.
+in Section~1.2. Only now is the abstract machinery isolated: outer
+measures, Carath\'eodory measurability, pre-measures and the
+Hahn--Kolmogorov extension, all of it after the integral. The book does this in
+\bookch{ch:measure-spaces}, before the integral, and uses the machinery there to
+build Lebesgue--Stieltjes measures and probability measures.
 
-\paragraph{Lebesgue--Stieltjes for any monotone $F$.} Tao allows any
+\paragraph{Lebesgue--Stieltjes measures for any monotone $F$.} Tao allows any
 non-decreasing $F$ and writes the measures of the four kinds of interval
-with the one-sided limits $F_-$, $F_+$ (1.33); the measure only depends on
-$F_+$ (Exercise~1.7.12). The book assumes $F$ right-continuous and works
-with half-open intervals $(a,b]$
+with the one-sided limits $F_-$ and $F_+$ (1.33). The measure depends only on
+$F_+$ (Exercise~1.7.12). The book assumes that $F$ is right-continuous, so that
+$F=F_+$, and works with half-open intervals $(a,b]$
 (Theorem~\bookref{measure-spaces:thm:stieltjes}).
 
-\paragraph{Product measure by extension.} Tao defines the product measure
-by applying the Hahn--Kolmogorov theorem to the algebra of finite unions
-of rectangles;
-uniqueness comes from Exercise~1.7.7. The book defines it by integrating
-the measures of sections, as $E\mapsto\int_X\nu(E_x)\,d\mu(x)$
-(Theorem~\bookref{products:thm:product}), so that Tonelli for indicators is
-built in. Tao's measurability of the section integrals goes through his
-monotone class lemma (Lemma~1.7.14); the book uses Dynkin's
-$\pi$-$\lambda$ theorem.
+\paragraph{Product measure by extension.} Tao applies the Hahn--Kolmogorov
+theorem to the algebra of finite unions of rectangles; uniqueness comes from
+Exercise~1.7.7.
 
-\paragraph{Complete and incomplete Tonelli.} Tao states Tonelli first for
-$\mathcal B_X\times\mathcal B_Y$-measurable functions, then for functions
-measurable for the completion (Theorem~1.7.18), where the sections are
-measurable only almost everywhere. The book states the second form for
-Lebesgue measure only (Corollary~\bookref{products:cor:lebesgue}).
+The book defines the product measure by integrating the measures of sections:
+for measures $\mu$ on $X$ and $\nu$ on $Y$,
+$(\mu\otimes\nu)(E)=\int_X\nu(E_x)\,d\mu(x)$
+(Theorem~\bookref{products:thm:product}). So Tonelli's theorem for indicators is
+contained in the construction.
+
+For the measurability of the integrals over sections, Tao uses the monotone
+class lemma (Lemma~1.7.14); the book uses Dynkin's $\pi$-$\lambda$ theorem.
+
+\paragraph{Complete and incomplete Tonelli.} Tao states Tonelli's theorem first
+for $\mathcal B_X\times\mathcal B_Y$-measurable functions, then for functions
+measurable for the completion of the product (Theorem~1.7.18), where the
+sections are measurable only almost everywhere. The book states the second form
+for Lebesgue measure only (Corollary~\bookref{products:cor:lebesgue}).
 
 \section{Points to watch}
 
@@ -95,31 +103,59 @@ Lebesgue measure only (Corollary~\bookref{products:cor:lebesgue}).
 \begin{itemize}
   \item In (1.33) and in the identity after Exercise~1.7.13, read
         $-\infty<a<b<+\infty$.
+  \item p.~157: read $E\in\mathcal B_0$ for ``$E=\mathcal B_0$''. p.~158, first
+        lines: read $\mu_0(E_n)=\inf_{U\supset E_n}\mu_0(U)$.
   \item Exercise~1.7.18(i): the rectangles are $E\times F$ with
         $E\in\mathcal B_X$, $F\in\mathcal B_Y$. Exercise~1.7.21 is about
         $\sigma$-finite measure spaces.
-  \item Exercise~1.7.14(ii): Dirac measures are Example~1.4.22.
-  \item In (1.38) the second integral is $\int_Y\mu_X(E^y)\,d\mu_Y(y)$.
-  \item In Exercise~1.7.23 the two iterated integrals are $\ne$.
-  \item Exercise~1.7.19(ii) needs countably many atoms. The discrete
-        $\sigma$-algebra on $X$ is atomic, but by part (vii) the product
-        $2^X\times2^X$ need not be discrete; it contains the singletons, so
-        if it were atomic its atoms would be the singletons and it would be
-        discrete.
+  \item p.~168: the statement on the sets of $\overline{\mathcal B_X\times
+        \mathcal B_Y}$ at the beginning of the proof is Exercise~1.4.26, not
+        1.4.28.
+  \item In (1.37), (1.38), Theorem~1.7.21(iii) and Exercise~1.7.23 the second
+        iterated integral is printed like the first one. It should be the
+        integral in the other order,
+        $\int_Y\bigl(\int_Xf(x,y)\,d\mu_X(x)\bigr)\,d\mu_Y(y)$, and
+        $\int_Y\mu_X(E^y)\,d\mu_Y(y)$ in (1.38).
+  \item Remark~1.7.22: Tonelli's theorem fails in the \emph{non}-$\sigma$-finite
+        setting.
 \end{itemize}
 \end{pitfall}
 
-\begin{pitfall}[Two traps in the non-$\sigma$-finite exercises]
+\begin{pitfall}[Statements that need a correction]
 \begin{itemize}
-  \item In Exercise~1.7.8(iv), $c\#$ is a \emph{different} extension only
+  \item \emph{Exercise~1.7.8.} The finite unions of bounded intervals $[a,b)$ do
+  not
+        form a Boolean algebra: the complement of $[0,1)$ is not one of them.
+        Allow also the intervals $(-\infty,b)$, $[a,+\infty)$ and $\R$.
+  \item \emph{Exercise~1.7.8(iv).} $c\#$ is a \emph{different} extension only
         for $c<+\infty$: $\infty\cdot\#$ is the Hahn--Kolmogorov extension
         itself.
-  \item In Exercise~1.7.22(iv), Tao's hint defines one measure by
-        $\int_X\#(S_x)\,dm(x)$. Without $\sigma$-finiteness the
-        measurability of $x\mapsto\#(S_x)$ is not automatic (the monotone
-        class argument needs continuity from above). The solution below
-        uses the Hahn--Kolmogorov product instead.
+  \item \emph{Exercise~1.7.13(ii).} If $F\colon\R\to\R$ is non-decreasing and
+        absolutely continuous, $F'$ is integrable on bounded intervals, but not
+        always on $\R$: $F(x)=x$. The exercise does not need more.
+  \item \emph{Exercise~1.7.19(ii).} The product of two atomic $\sigma$-algebras
+  is
+        atomic if there are countably many atoms in each. In general it need not
+        be. The $\sigma$-algebra $2^X$ of all subsets is atomic, but by
+        part~(vii) the product $2^X\times2^X$ need not be discrete. It contains
+        the sets with one point; so if it were atomic, its atoms would be these
+        sets, and it would be discrete.
 \end{itemize}
+\end{pitfall}
+
+\begin{pitfall}[The hint of Exercise~1.7.22(iv)]
+On $[0,1]\times[0,1]$, with Lebesgue measure $m$ on the first factor and
+counting measure $\#$ on all subsets of the second one, the hint suggests to
+define two measures by the two iterated integrals. One of them is
+$S\mapsto\int\#(S_x)\,dm(x)$, and the function $x\mapsto\#(S_x)$ need \emph{not}
+be measurable.
+
+Take a set $A\subset[0,1]$ that is not Lebesgue measurable, and let
+$S=\{(x,x):x\in A\}$. It is the intersection of the diagonal with the rectangle
+$[0,1]\times A$, so it belongs to the product $\sigma$-algebra
+$\mathcal L([0,1])\times2^{[0,1]}$. But $\#(S_x)=\ind_A(x)$.
+
+The solution below uses the Hahn--Kolmogorov extension as the second measure.
 \end{pitfall}
 
 \section{Exercises}
@@ -129,9 +165,13 @@ Lebesgue measure only (Corollary~\bookref{products:cor:lebesgue}).
 If $\mu^*(E)=0$, show that $E$ is Carath\'eodory measurable.
 \end{taoexercise}
 \solutionhead
-For every $A$, monotonicity gives $\mu^*(A\cap E)+\mu^*(A\setminus E)\le
-\mu^*(E)+\mu^*(A)=\mu^*(A)$, and subadditivity gives the reverse
-inequality.
+Let $A\subset X$. We have $A\cap E\subset E$ and $A\setminus E\subset A$. So by
+monotonicity
+\[
+  \mu^*(A\cap E)+\mu^*(A\setminus E)\le\mu^*(E)+\mu^*(A)=\mu^*(A).
+\]
+Subadditivity, applied to $A=(A\cap E)\cup(A\setminus E)$, gives the reverse
+inequality. Therefore there is equality for every $A$.
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{1.7.2}{Carath\'eodory measurability for Lebesgue outer
@@ -140,64 +180,82 @@ Show that $E\subset\R^d$ is Carath\'eodory measurable for $m^*$ if and only
 if it is Lebesgue measurable.
 \end{taoexercise}
 \solutionhead
-Every $A\subset\R^d$ has a measurable hull: a Lebesgue measurable $G\supset
-A$ with $m(G)=m^*(A)$ (intersect open sets $U_n\supset A$ with
-$m(U_n)\le m^*(A)+\frac1n$).
+\emph{Measurable hulls.} Let $A\subset\R^d$ with $m^*(A)<\infty$. For $n\ge1$
+there is an open $U_n\supset A$ with $m(U_n)\le m^*(A)+\frac1n$. The set
+$G=\bigcap_nU_n$ is Lebesgue measurable, $A\subset G$, and $m(G)=m^*(A)$.
 
-If $E$ is Lebesgue measurable and $m^*(A)<\infty$, then with such a $G$,
+\emph{Lebesgue measurable implies Carath\'eodory measurable.} Let $E$ be
+Lebesgue measurable and $A\subset\R^d$. We must show that
+$m^*(A\cap E)+m^*(A\setminus E)\le m^*(A)$; the reverse inequality is
+subadditivity. If $m^*(A)=\infty$ there is nothing to prove. Otherwise take
+$G\supset A$ as above:
 \[
   m^*(A\cap E)+m^*(A\setminus E)\le m(G\cap E)+m(G\setminus E)=m(G)
-  =m^*(A),
+  =m^*(A).
 \]
-and the reverse inequality is subadditivity; if $m^*(A)=\infty$ there is
-nothing to prove.
 
-Conversely, let $E$ be Carath\'eodory measurable, $B_n=B(0,n)$, and $G$ a
-measurable hull of $E\cap B_n$ with $G\subset B_n$ (intersect with $B_n$).
-Testing with $A=G$:
+\emph{Carath\'eodory measurable implies Lebesgue measurable.} Let $E$ be
+Carath\'eodory measurable, and let $B_n=B(0,n)$. Let $G$ be a measurable set
+with $E\cap B_n\subset G$ and $m(G)=m^*(E\cap B_n)$. We may replace $G$ by
+$G\cap B_n$, so we assume that $G\subset B_n$. The condition on $E$, with the
+test set $A=G$, gives
 \[
   m(G)=m^*(G\cap E)+m^*(G\setminus E)\ge m^*(E\cap B_n)+m^*(G\setminus E)
   =m(G)+m^*(G\setminus E).
 \]
-As $m(G)<\infty$, $m^*(G\setminus E)=0$, so $E\cap B_n=G\setminus
-(G\setminus E)$ is Lebesgue measurable, and so is $E=\bigcup_n(E\cap B_n)$.
+Since $m(G)<\infty$, it follows that $m^*(G\setminus E)=0$.
+
+Because $G\subset B_n$, we have $E\cap B_n=G\setminus(G\setminus E)$. This is
+the difference of a measurable set and a null set; therefore $E\cap B_n$ is
+Lebesgue measurable. Hence $E=\bigcup_n(E\cap B_n)$ is Lebesgue measurable.
 
 \taohint{1.7.3}{A Boolean algebra is a $\sigma$-algebra if and only if it
-is closed under countable disjoint unions.}{$\bigcup_nE_n=\bigcup_n
-\bigl(E_n\setminus(E_1\cup\dots\cup E_{n-1})\bigr)$, a disjoint union of
-sets of the algebra.}
+is closed under countable disjoint unions.}{any countable union is a countable
+disjoint union of sets of the algebra:
+$\bigcup_nE_n=\bigcup_n\bigl(E_n\setminus(E_1\cup\dots\cup E_{n-1})\bigr)$.}
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{1.7.4}{Relaxing the definition of a pre-measure}
-(i) Show that finite additivity can be replaced by $\mu_0(\varnothing)=0$.
-(ii) Show that countable additivity can be replaced by countable
-subadditivity. (iii) Show that both relaxations at once admit maps that are
-not pre-measures.
+A pre-measure is a finitely additive measure $\mu_0$ on a Boolean algebra
+$\mathcal B_0$ that is countably additive on the disjoint sequences whose union
+is in $\mathcal B_0$. (i) Show that finite additivity can be replaced by
+$\mu_0(\varnothing)=0$. (ii) Show that countable additivity can be replaced by
+countable subadditivity. (iii) Show that both relaxations at once admit maps
+that are not pre-measures.
 \end{taoexercise}
 \solutionhead
-(i) If $\mu_0(\varnothing)=0$ and $\mu_0$ is countably additive on
-disjoint sequences with union in $\mathcal B_0$, apply this to
-$E_1,\dots,E_k,\varnothing,\varnothing,\dots$: finite additivity follows.
+(i) Let $\mu_0(\varnothing)=0$, and let $\mu_0$ be countably additive in this
+sense. If $E_1,\dots,E_k\in\mathcal B_0$ are disjoint, apply countable
+additivity to the sequence $E_1,\dots,E_k,\varnothing,\varnothing,\dots$ The
+terms after the $k$-th are $0$, so $\mu_0(E_1\cup\dots\cup
+E_k)=\mu_0(E_1)+\dots+\mu_0(E_k)$.
 
 (ii) Let $\mu_0$ be finitely additive and countably subadditive, and let
-$E=\bigcup_nE_n\in\mathcal B_0$ with disjoint $E_n\in\mathcal B_0$. By
-finite additivity and monotonicity (which follows from it),
-$\sum_{n\le N}\mu_0(E_n)=\mu_0(E_1\cup\dots\cup E_N)\le\mu_0(E)$ for every
-$N$, so $\sum_n\mu_0(E_n)\le\mu_0(E)$; subadditivity gives equality.
+$E=\bigcup_nE_n\in\mathcal B_0$ with disjoint $E_n\in\mathcal B_0$. Finite
+additivity implies monotonicity. So for every $N$
+\[
+  \sum_{n\le N}\mu_0(E_n)=\mu_0(E_1\cup\dots\cup E_N)\le\mu_0(E).
+\]
+Let $N\to\infty$: $\sum_n\mu_0(E_n)\le\mu_0(E)$. The other inequality is
+subadditivity.
 
-(iii) On $X=\{1,2\}$ with the power set, let $\mu_0(\varnothing)=0$ and
-$\mu_0(E)=1$ for $E\ne\varnothing$. It is countably subadditive, but
+(iii) On $X=\{1,2\}$ with all its subsets, let $\mu_0(\varnothing)=0$ and
+$\mu_0(E)=1$ for $E\ne\varnothing$. If $\bigcup_nE_n\ne\varnothing$, some $E_n$
+is not empty, so $\mu_0$ is countably subadditive. But
 $\mu_0(\{1,2\})=1\ne2=\mu_0(\{1\})+\mu_0(\{2\})$.
 
-\taohint{1.7.5}{Elementary measure is a pre-measure on the elementary
-algebra.}{for elementary $E$ written as a disjoint union of elementary
-$E_n$, the inequality $m(E)\ge\sum_nm(E_n)$ is finite additivity; for $\le$,
-shrink $E$ to a compact elementary set and enlarge each $E_n$ to an open
-elementary set at a cost $\eps2^{-n}$, then use compactness as in
-Lemma~1.2.6. If $E$ is co-elementary, its measure is $+\infty$; either
-some $E_n$ is co-elementary, or all are elementary and, for every box $B$,
-the elementary case applied to $E\cap B=\bigcup_n(E_n\cap B)$ gives
-$\sum_nm(E_n)\ge m(E\cap B)$, which is unbounded.}
+\taohint{1.7.5}{Elementary measure is a pre-measure on the elementary algebra
+(prove this without Lebesgue measure).}{let first $E$ be elementary, and the
+disjoint union of elementary $E_n$. Finite additivity and monotonicity give
+$m(E)\ge\sum_nm(E_n)$, as in 1.7.4(ii). For ``$\le$'', shrink $E$ to a compact
+elementary set at the cost~$\eps$, and enlarge each $E_n$ to an open elementary
+set at the cost $\eps2^{-n}$. Then use compactness, as in Lemma~1.2.6.
+
+Let now $E$ be co-elementary, so $m(E)=+\infty$. If some $E_n$ is co-elementary,
+both sides are $+\infty$. If all the $E_n$ are elementary, let $B$ be a box. The
+first case, applied to $E\cap B=\bigcup_n(E_n\cap B)$, gives $\sum_nm(E_n)\ge
+m(E\cap B)$, and this is not bounded, since $\R^d\setminus E$ has finite
+measure.}
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{1.7.6}{A finitely additive measure that is not a
@@ -206,271 +264,470 @@ Construct a finitely additive measure on a Boolean algebra that is not a
 pre-measure.
 \end{taoexercise}
 \solutionhead
-On $X=\N$ with the power set, let $\mu_0(E)=0$ for finite $E$ and
-$\mu_0(E)=+\infty$ for infinite $E$. A finite disjoint union is infinite if
-and only if one of the sets is, so $\mu_0$ is finitely additive. But
-$\N=\bigcup_n\{n\}$ gives $\mu_0(\N)=+\infty\ne0=\sum_n\mu_0(\{n\})$.
+On $X=\N$ with all its subsets, let $\mu_0(E)=0$ for finite $E$ and
+$\mu_0(E)=+\infty$ for infinite $E$.
 
-\taohint{1.7.7}{Uniqueness of the extension of a $\sigma$-finite
-pre-measure.}{follow Tao's hint: covering $E\in\mathcal B'$ by sets of
-$\mathcal B_0$ gives $\mu'(E)\le\mu^*(E)=\mu(E)$. For $E$ inside some
-$A\in\mathcal B_0$ of finite measure, apply this also to $A\setminus E$
-and subtract: $\mu'(E)=\mu(E)$. Then write $X$ as an increasing union of
-such $A_n$. Compare Theorem~\bookref{measure-spaces:thm:uniqueness} of
-the book.}
+\emph{Finite additivity.} Let $E$ and $F$ be disjoint. Then $E\cup F$ is
+infinite if and only if $E$ or $F$ is infinite. So $\mu_0(E\cup
+F)=\mu_0(E)+\mu_0(F)$: both sides are $0$, or both are $+\infty$.
+
+\emph{No countable additivity.} $\N$ is the disjoint union of the sets $\{n\}$,
+but $\mu_0(\N)=+\infty$ and $\sum_n\mu_0(\{n\})=0$.
+
+\taohint{1.7.7}{The extension of a $\sigma$-finite pre-measure $\mu_0$ is
+unique: if $\nu$ on $\mathcal C$ is another countably additive extension, it
+agrees with the Hahn--Kolmogorov extension $\mu$ on $\mathcal B\cap\mathcal
+C$.}{let $E\in\mathcal B\cap\mathcal C$. For every cover $E\subset\bigcup_nE_n$
+by sets of $\mathcal B_0$, $\nu(E)\le\sum_n\mu_0(E_n)$. So
+$\nu(E)\le\mu^*(E)=\mu(E)$.
+
+Let first $E\subset A$ with $A\in\mathcal B_0$ and $\mu_0(A)<\infty$. The
+inequality also holds for $A\setminus E$, and
+\[
+  \mu_0(A)=\nu(E)+\nu(A\setminus E)\le\mu(E)+\mu(A\setminus E)=\mu_0(A).
+\]
+All the terms are finite, so $\nu(E)=\mu(E)$. In general, $X$ is the union of an
+increasing sequence of such sets $A_n$; let $n\to\infty$ in
+$\nu(E\cap A_n)=\mu(E\cap A_n)$. Compare
+Theorem~\bookref{measure-spaces:thm:uniqueness} of the book.}
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{1.7.8}{Uniqueness fails without $\sigma$-finiteness}
-Let $\mathcal A$ be the finite unions of intervals $[a,b)$ in $\R$, and
-$\mu_0(E)=+\infty$ for $E\ne\varnothing$, $\mu_0(\varnothing)=0$. (i) Show
-that $\mu_0$ is a pre-measure. (ii) Show that $\mathcal A$ generates the
-Borel $\sigma$-algebra. (iii) Show that the Hahn--Kolmogorov extension
-gives every non-empty Borel set infinite measure. (iv) Show that $c\#$ is
-another extension.
+Let $\mathcal A$ be the family of the finite unions of intervals $[a,b)$ in
+$\R$, with $-\infty\le a<b\le+\infty$ (and $(-\infty,b)$ for $a=-\infty$). Let
+$\mu_0(\varnothing)=0$ and $\mu_0(E)=+\infty$ for non-empty $E\in\mathcal A$.
+(i) Show that $\mu_0$ is a pre-measure. (ii) Show that $\mathcal A$ generates
+the Borel $\sigma$-algebra. (iii) Show that the Hahn--Kolmogorov extension
+gives every non-empty Borel set infinite measure. (iv) Show that $c\#$, for
+$0<c<\infty$, is another extension.
 \end{taoexercise}
 \solutionhead
-(i) If $E\in\mathcal A$ is a disjoint union of $E_n\in\mathcal A$, either
-$E=\varnothing$ and all $E_n$ are empty, or some $E_n\ne\varnothing$ and
-both sides are $+\infty$.
+(i) $\mathcal A$ is a Boolean algebra. Let $E\in\mathcal A$ be the disjoint
+union of sets $E_n\in\mathcal A$. If $E=\varnothing$, all the $E_n$ are empty
+and both sides of $\mu_0(E)=\sum_n\mu_0(E_n)$ are $0$. Otherwise some $E_n$ is
+not empty, and both sides are $+\infty$.
 
-(ii) The sets of $\mathcal A$ are Borel, and $(a,b)=\bigcup_n[a+\frac1n,
-b)$, so every open set, a countable union of open intervals, lies in the
-generated $\sigma$-algebra.
+(ii) The sets of $\mathcal A$ are Borel sets. Conversely, for real $a<b$ and a
+large $n_0$, $(a,b)=\bigcup_{n\ge n_0}[a+\frac1n,b)$. So the generated
+$\sigma$-algebra contains the bounded open intervals. Every open set is a
+countable union of them, so it contains the open sets, and hence all the Borel
+sets.
 
-(iii) The extension is the outer measure $\mu^*(E)=\inf\sum_n\mu_0(E_n)$
-over covers by sets of $\mathcal A$. A cover of a non-empty $E$ contains a
-non-empty set, so every sum is $+\infty$.
+(iii) The extension is given by the outer measure
+$\mu^*(E)=\inf\sum_n\mu_0(E_n)$, where the infimum is over the covers of $E$ by
+sets $E_n\in\mathcal A$. A cover of a non-empty $E$ contains a non-empty set. So
+all these sums are $+\infty$, and $\mu^*(E)=+\infty$.
 
-(iv) For $0<c<\infty$, $c\#$ is a measure on the Borel sets, it vanishes on
-$\varnothing$, and it is $+\infty$ on every non-empty set of $\mathcal A$
-(these are infinite sets). It differs from the extension of (iii) on
-singletons. (For $c=+\infty$ it is the same measure.) The pre-measure
-$\mu_0$ is not $\sigma$-finite, so Exercise~1.7.7 does not apply.
+(iv) $c\#$ is a measure on the Borel sets, and $c\#(\varnothing)=0$. Every
+non-empty set of $\mathcal A$ contains an interval, so it is infinite and has
+the measure $+\infty$ for $c\#$. So $c\#$ extends $\mu_0$. But
+$c\#(\{0\})=c<+\infty$, so it is not the measure of~(iii).
 
-\taohint{1.7.9}{Approximation of the extension by the algebra.}{(i) if
-$\mu(E)<\infty$, choose covers $E\subset\bigcup_mF_{n,m}$ with
-$\sum_m\mu_0(F_{n,m})\le\mu(E)+\frac1n$, and let $F=\bigcap_n
-\bigcup_mF_{n,m}$; for general $E$ use $\sigma$-finiteness and intersect
-with the pieces. (ii) truncate the countable cover to a finite union, as
-in Exercise~1.4.28. (iii) $E$ is then Carath\'eodory measurable, being at
-outer distance $0$ from measurable sets: test the Carath\'eodory condition
-with the approximating sets and let $\eps\to0$.}
+There is no contradiction with Exercise~1.7.7: $\mu_0$ is not $\sigma$-finite,
+since the only set of finite measure in $\mathcal A$ is~$\varnothing$.
 
-\taohint{1.7.10}{The claims in the proof of Theorem~1.7.9.}{additivity of
-$|\cdot|_F$ for two adjacent intervals is a case check on which of the
-shared endpoints belongs to which interval; well-definedness of $\mu_0$
-then follows by taking a common refinement of two partitions; for (1.35),
-$|[a+\eps,b-\eps]|_F\to|(a,b)|_F$ and similarly for the other kinds of
-interval, by the definition of $F_\pm$; outer approximation by open
-intervals is the same with $\eps$ outside.}
+\taohint{1.7.9}{Let $\mu$ on $\mathcal B$ be the Hahn--Kolmogorov extension of a
+$\sigma$-finite pre-measure on $\mathcal B_0$. (i) Every $E\in\mathcal B$ lies
+in some $F=\bigcap_n\bigcup_mF_{n,m}$, $F_{n,m}\in\mathcal B_0$, with
+$\mu(F\setminus E)=0$. (ii) If $\mu(E)<\infty$ and $\eps>0$, some $F\in\mathcal
+B_0$ has $\mu(E\triangle F)\le\eps$. (iii) If a set $E$ can be approximated for
+$\mu^*$ in this way, for every $\eps$, then $E\in\mathcal B$.}{(i) Write $X$ as
+a disjoint union of sets $A_k\in\mathcal B_0$ of finite measure. For each $n$
+and $k$, cover $E\cap A_k$ by countably many sets of $\mathcal B_0$ whose
+measures have a sum at most $\mu(E\cap A_k)+\frac{2^{-k}}n$. Let $F_n$ be the
+union of all these sets, for all $k$. Then $E\subset F_n$ and $\mu(F_n\setminus
+E)\le\frac1n$. Let $F=\bigcap_nF_n$.
 
-\taohint{1.7.11}{Radon measures on $\R$ are the Lebesgue--Stieltjes
-measures.}{$\mu_F([a,b])<\infty$, and inner and outer regularity hold for
-intervals by (1.35) and its outer version, then for all Borel sets by
-approximating with the algebra $\mathcal B_0$ (Exercise~1.7.9). Conversely
-let $F(x)=\mu((0,x])$ for $x\ge0$ and $-\mu((x,0])$ for $x<0$, which is
-non-decreasing and right-continuous; $\mu$ and $\mu_F$ agree on half-open
-intervals and are $\sigma$-finite.}
+(ii) Cover $E$ by $F_1,F_2,\dots\in\mathcal B_0$ with
+$\sum_m\mu_0(F_m)\le\mu(E)+\frac\eps2$, and let $F=F_1\cup\dots\cup F_M$ with
+$M$ so large that $\sum_{m>M}\mu_0(F_m)\le\frac\eps2$. Then both $\mu(F\setminus
+E)$ and $\mu(E\setminus F)$ are at most $\frac\eps2$.
 
-\taohint{1.7.12}{$\mu_F=\mu_{F'}$ if and only if $F_\pm=F'_\pm+C$.}{by (1.33),
-$\mu_F((a,b])=F_+(b)-F_+(a)$, so equal measures give $F_+-F'_+$ constant;
-then $F_-(x)=\lim_{y\uparrow x}F_+(y)$ gives the same for $F_-$. Conversely
-(1.33) only involves $F_\pm$.}
+(iii) Let $A\subset X$, and let $F\in\mathcal B_0$ with $\mu^*(E\triangle
+F)\le\eps$. Since $A\cap E\subset(A\cap F)\cup(E\triangle F)$ and
+$A\setminus E\subset(A\setminus F)\cup(E\triangle F)$,
+\[
+  \mu^*(A\cap E)+\mu^*(A\setminus E)\le\mu^*(A\cap F)+\mu^*(A\setminus F)+2\eps
+  =\mu^*(A)+2\eps .
+\]
+Let $\eps\to0$.}
 
-\taohint{1.7.13}{Lebesgue--Stieltjes measure for absolutely continuous
-$F$.}{(i) $\mu_F$ and $m$ agree on intervals. (ii) by Theorem~1.6.40,
-$\mu_F([a,b])=F(b)-F(a)=\int_{[a,b]}F'$, so $\mu_F$ and $m_{F'}$ agree on
-intervals and both are finite on bounded sets; Exercise~1.7.7 identifies
-them on Borel sets, and the formula for $\int f\,d\mu_F$ follows for simple
-$f$ and then by monotone convergence.}
+\taohint{1.7.10}{The claims in the proof of Theorem~1.7.9 on the $F$-volume
+$|I|_F$ of intervals.}{\emph{Additivity.} For two adjacent disjoint intervals,
+the common endpoint $c$ belongs to one of them. Both cases give the same term,
+$F_+(c)$ or $F_-(c)$, once with each sign.
 
-\taohint{1.7.14}{Lebesgue--Stieltjes measure for jump
-functions.}{(i) by (1.33), $\mu_H(I)=1$ if $0\in I$ and $0$ otherwise. (ii)
-both sides are measures finite on bounded sets that agree on intervals: the
-measure of an interval under $\mu_F$ is the sum of the jumps of $F$ inside
-it, counting the endpoint jumps according to (1.33).}
+\emph{$\mu_0$ is well defined.} Two partitions of a set into intervals have a
+common refinement, and additivity shows that the sum does not change under a
+refinement.
+
+\emph{(1.35) and the outer version.} For instance for $(a,b)$,
+$|[a+\eps,b-\eps]|_F=F_+(b-\eps)-F_-(a+\eps)$, which tends to
+$F_-(b)-F_+(a)=|(a,b)|_F$ as $\eps\to0$. In the same way
+$|(a-\eps,b+\eps)|_F\to|[a,b]|_F$. The other kinds of interval have one endpoint
+of each sort; for an unbounded interval let the compact interval grow.}
+
+\taohint{1.7.11}{The measures $\mu_F$ of non-decreasing functions $F$ are
+exactly the Radon measures on~$\R$.}{\emph{$\mu_F$ is a Radon measure.}
+$\mu_F([a,b])<\infty$ by (1.33). \emph{Outer regularity:} let $\mu_F(E)<\infty$.
+By the construction, $E$ is covered by countably many intervals $I_n$ with
+$\sum_n|I_n|_F\le\mu_F(E)+\eps$. Enlarge each $I_n$ to an open interval at the
+cost $\eps2^{-n}$ (1.7.10).
+
+\emph{Inner regularity:} let first $E\subset[-n,n]$. Take an open
+$U\supset[-n,n]\setminus E$ with $\mu_F\bigl(U\setminus([-n,n]\setminus
+E)\bigr)\le\eps$. Then $K=[-n,n]\setminus U$ is compact, $K\subset E$ and
+$\mu_F(E\setminus K)\le\eps$. For general $E$ use $E\cap[-n,n]$ and let
+$n\to\infty$.
+
+\emph{Converse.} Let $F(x)=\mu((0,x])$ for $x\ge0$ and $F(x)=-\mu((x,0])$ for
+$x<0$. It is non-decreasing and right-continuous, and
+$\mu((a,b])=F(b)-F(a)=\mu_F((a,b])$. So $\mu$ and $\mu_F$ agree on the half-open
+intervals, and then on all Borel sets by uniqueness. In the book:
+Proposition~\bookref{measure-spaces:prop:all-stieltjes}, without regularity.}
+
+\taohint{1.7.12}{For non-decreasing $F$ and $G$, $\mu_F=\mu_G$ if and only if
+there is a constant $C$ with $F_+=G_++C$ and $F_-=G_-+C$.}{by (1.33),
+$\mu_F((a,b])=F_+(b)-F_+(a)$. So equal measures give a constant $F_+-G_+$. The
+same constant works for $F_-$ and $G_-$, because $F_-(x)$ is the limit of
+$F_+(y)$ as $y\to x$ with $y<x$. Conversely, (1.33) contains only differences of
+values of $F_+$ and $F_-$; use the uniqueness in Theorem~1.7.9.}
+
+\taohint{1.7.13}{(i) If $F(x)=x$, then $\mu_F=m$. (ii) If $F$ is non-decreasing
+and absolutely continuous, then $\mu_F(E)=\int_EF'\,dm$ and
+$\int f\,d\mu_F=\int fF'\,dm$ for unsigned Borel $f$.}{(i) $\mu_F$ and $m$ agree
+on the intervals; use the uniqueness in Theorem~1.7.9.
+
+(ii) By Theorem~1.6.40, $\mu_F([a,b])=F(b)-F(a)=\int_{[a,b]}F'$, and points have
+measure $0$ on both sides. So $\mu_F$ and the measure $E\mapsto\int_EF'$
+(Exercise~1.4.48) agree on the bounded intervals, where they are finite, and
+hence on all Borel sets. This is the second formula for indicators. It follows
+for simple $f$ by linearity, and for unsigned Borel $f$ by monotone
+convergence.}
+
+\taohint{1.7.14}{(i) For $H=\ind_{[0,+\infty)}$, $\mu_H=\delta_0$. (ii) For a
+jump function $F=\sum_nc_nJ_n$ with jumps at the points $x_n$,
+$\mu_F=\sum_nc_n\delta_{x_n}$.}{(i) by (1.33), $\mu_H(I)=1$ if $0\in I$ and
+$\mu_H(I)=0$ otherwise, for every interval~$I$.
+
+(ii) The same computation gives $\mu_{J_n}=\delta_{x_n}$, whatever the value of
+$J_n$ at $x_n$. The series for $F$ converges uniformly, so one-sided limits may
+be taken term by term: $F_\pm=\sum_nc_n(J_n)_\pm$. So by (1.33)
+$\mu_F(I)=\sum_nc_n\mu_{J_n}(I)$ for every interval $I$; use uniqueness.}
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{1.7.15}{Cantor measure}
 (i) For non-decreasing $F$, show that $F$ is continuous if and only if
 $\mu_F(\{x\})=0$ for all $x$. (ii) For the Cantor function $F$ (extended
-by $0$ and $1$), show that $\mu_F$ is a probability measure with
-$\mu_F(\R\setminus C)=0$. (iii) Show that $\mu=\mu_F$ satisfies
-$\mu(\frac13E)=\frac12\mu(E)$ and $\mu(\frac13E+\frac23)=\frac12\mu(E)$
-for Borel $E\subset[0,1]$.
+by $0$ on the left of $[0,1]$ and by $1$ on the right), show that $\mu_F$ is a
+probability measure with $\mu_F(\R\setminus C)=0$, where $C$ is the Cantor set.
+(iii) Show that $\mu=\mu_F$ satisfies $\mu(\frac13E)=\frac12\mu(E)$ and
+$\mu(\frac13E+\frac23)=\frac12\mu(E)$ for Borel $E\subset[0,1]$.
 \end{taoexercise}
 \solutionhead
-(i) $\mu_F(\{x\})=F_+(x)-F_-(x)$ by (1.34), and $F$ is continuous at $x$
-exactly when $F_-(x)=F_+(x)$.
+(i) By (1.34), $\mu_F(\{x\})=F_+(x)-F_-(x)$. Since $F_-(x)\le F(x)\le F_+(x)$,
+this number is $0$ if and only if $F$ is continuous at~$x$.
 
-(ii) $\mu_F(\R)=F(+\infty)-F(-\infty)=1$. The set $\R\setminus C$ is the
-union of $(-\infty,0)$, $(1,\infty)$ and the countably many open intervals
-$(a,b)$ removed in the construction of $C$. $F$ is continuous and constant
-on each of them, so by (1.33) each has measure $F_-(b)-F_+(a)=0$.
-
-(iii) Passing to the limit in the recursion defining the $F_n$ gives
-$F(\frac x3)=\frac12F(x)$ and $F(\frac x3+\frac23)=\frac12+\frac12F(x)$ on
-$[0,1]$. The maps $E\mapsto2\mu(\frac13E)$ and $E\mapsto2\mu(\frac13E+
-\frac23)$ are finite measures on the Borel subsets of $[0,1]$. For
-$x\in[0,1]$, using continuity of $F$ and $F(0)=0$, $F(\frac23)=\frac12$,
+(ii) The function $F$ is continuous and non-decreasing. So
 \[
-  2\mu\bigl([0,\tfrac x3]\bigr)=2F(\tfrac x3)=F(x),\qquad
-  2\mu\bigl([\tfrac23,\tfrac23+\tfrac x3]\bigr)
-  =2\bigl(F(\tfrac23+\tfrac x3)-\tfrac12\bigr)=F(x),
+  \mu_F(\R)=\lim_{n\to\infty}\mu_F([-n,n])
+  =\lim_{n\to\infty}\bigl(F(n)-F(-n)\bigr)=1 .
 \]
-which is $\mu([0,x])$. The intervals $[0,x]$ form a $\pi$-system generating
-the Borel subsets of $[0,1]$, and the total masses agree ($x=1$), so the
-three measures coincide (uniqueness, Exercise~1.7.7 or
-Theorem~\bookref{measure-spaces:thm:uniqueness} of the book).
+The set $\R\setminus C$ is the union of $(-\infty,0)$, of $(1,+\infty)$ and of
+the countably many open intervals $(a,b)$ that are removed in the construction
+of $C$. On each of them $F$ is constant. By continuity, for a removed interval
+$(a,b)$,
+\[
+  \mu_F((a,b))=F_-(b)-F_+(a)=F(b)-F(a)=0 ,
+\]
+and the two half-lines have measure $0$ in the same way. Therefore
+$\mu_F(\R\setminus C)=0$.
 
-\taohint{1.7.16}{Riemann--Stieltjes sums converge to $\int f\,dF$.}{$f$ is
-uniformly continuous: if $|f(s)-f(t)|\le\eps$ for $|s-t|\le\delta$, the
-Riemann--Stieltjes sum differs from $\int_{[a,b]}f\,dF=\sum_i
-\int_{I_i}f\,d\mu_F$ by at most $\eps\mu_F([a,b])$, the $I_i$ being the
-partition intervals (half-open, the continuity of $F$ at $a,b$ making the
-endpoints harmless).}
+(iii) \emph{Self-similarity of $F$.} Let $n\to\infty$ in the recursion that
+defines the functions $F_n$ (Exercise~1.6.48). For $x\in[0,1]$,
+\[
+  F\bigl(\tfrac x3\bigr)=\tfrac12F(x),\qquad
+  F\bigl(\tfrac23+\tfrac x3\bigr)=\tfrac12+\tfrac12F(x).
+\]
 
-\taohint{1.7.17}{Integration by parts for continuous monotone $F,G$.}{use
-1.7.16 for both integrals with the same partition and tags at left and
-right endpoints, $\sum_iF(t_{i-1})(G(t_i)-G(t_{i-1}))+\sum_iG(t_i)
-(F(t_i)-F(t_{i-1}))=F(b)G(b)-F(a)G(a)$ (summation by parts).}
+\emph{Three measures.} The formulas $\mu_1(E)=2\mu(\frac13E)$ and
+$\mu_2(E)=2\mu(\frac13E+\frac23)$ define finite measures on the Borel subsets of
+$[0,1]$. We compare them with $\mu$ on the intervals $[0,x]$, $0\le x\le1$.
+Points have measure $0$, and $F(0)=0$, $F(\frac23)=\frac12$. So
+\begin{align*}
+  \mu([0,x])&=F(x)-F(0)=F(x),\\
+  \mu_1([0,x])&=2\mu\bigl([0,\tfrac x3]\bigr)=2F\bigl(\tfrac x3\bigr)=F(x),\\
+  \mu_2([0,x])&=2\mu\bigl([\tfrac23,\tfrac23+\tfrac x3]\bigr)
+  =2\bigl(F(\tfrac23+\tfrac x3)-\tfrac12\bigr)=F(x).
+\end{align*}
 
-\taohint{1.7.18}{The product $\sigma$-algebra, sections, and their
-number.}{(i), (ii) $\pi_X^{-1}(E)=E\times Y$, and $E\times F$ is the
-intersection of two such sets. (iii), (iv) the sets whose sections are
-measurable form a $\sigma$-algebra containing the rectangles
-(Lemma~\bookref{products:lem:sections} of the book); for functions, pass
-through simple functions. (v) a set of the product $\sigma$-algebra lies in
-the $\sigma$-algebra generated by countably many rectangles $E_n\times F_n$
-(the sets with this property form a $\sigma$-algebra); then every section
-lies in the $\sigma$-algebra generated by the countably many $F_n$, which
-has at most $\mathfrak c$ elements (Exercise~1.4.16).}
+\emph{Uniqueness.} The intervals $[0,x]$ form a $\pi$-system (a family closed
+under intersections) that contains $[0,1]$ and generates the Borel subsets of
+$[0,1]$. Finite measures that agree on it are equal
+(Theorem~\bookref{measure-spaces:thm:uniqueness} of the book). Therefore
+$\mu_1=\mu_2=\mu$, and these are the two formulas.
+
+\taohint{1.7.16}{Riemann--Stieltjes sums of a continuous $f$ on $[a,b]$ converge
+to $\int_{[a,b]}f\,dF$, if $F$ is non-decreasing and continuous at $a$ and at
+$b$.}{let $|f(s)-f(t)|\le\eps$ for $|s-t|\le\delta$, and let the partition have
+mesh at most~$\delta$. If $F$ jumps at some $t_i$, then $F(t_i)-F(t_{i-1})$ is
+\emph{not} the measure of an interval. It has three parts:
+\[
+  \bigl(F_+(t_{i-1})-F(t_{i-1})\bigr)+\mu_F\bigl((t_{i-1},t_i)\bigr)
+  +\bigl(F(t_i)-F_-(t_i)\bigr).
+\]
+So the mass $\mu_F(\{t_i\})=F_+(t_i)-F_-(t_i)$ is shared between the $i$-th and
+the $(i+1)$-th term of the sum. At the ends $a$ and $b$ there is no mass.
+
+In the integral, $f$ takes the value $f(t_i)$ on this mass, and values $f(t)$
+with $t\in(t_{i-1},t_i)$ on the open intervals. In the sum, these values are
+replaced by some $f(t_j^*)$ at a distance at most $\delta$. So the sum and the
+integral differ by at most $\eps\mu_F([a,b])$.}
+
+\taohint{1.7.17}{Integration by parts:
+$\int_{[a,b]}F\,dG+\int_{[a,b]}G\,dF=F(b)G(b)-F(a)G(a)$ for continuous
+non-decreasing $F$ and $G$.}{use 1.7.16 for both integrals, with the same
+partition, with the left endpoints as tags for the first one and the right
+endpoints for the second one. The sum of the two Riemann--Stieltjes sums
+telescopes:
+\[
+  F(t_{i-1})\bigl(G(t_i)-G(t_{i-1})\bigr)+G(t_i)\bigl(F(t_i)-F(t_{i-1})\bigr)
+  =F(t_i)G(t_i)-F(t_{i-1})G(t_{i-1}).
+\]}
+
+\taohint{1.7.18}{(i), (ii) The product $\sigma$-algebra is generated by the
+rectangles $E\times F$, and is the coarsest one for which both projections are
+measurable. (iii), (iv) Sections of measurable sets and functions are
+measurable. (v) A measurable $E$ has at most $\mathfrak c$ distinct
+sections~$E_x$.}{(i), (ii) The sets $\pi_X^{-1}(E)=E\times Y$ and
+$\pi_Y^{-1}(F)=X\times F$ are rectangles, and their intersection is $E\times F$.
+
+(iii) The sets whose sections are all measurable form a $\sigma$-algebra that
+contains the rectangles (Lemma~\bookref{products:lem:sections} of the book).
+(iv) The set $\{f_x>\lambda\}$ is the section at $x$ of $\{f>\lambda\}$.
+
+(v) The sets that lie in the $\sigma$-algebra generated by some countable family
+of rectangles form a $\sigma$-algebra, which contains the rectangles. So $E$ is
+in the $\sigma$-algebra generated by some rectangles $E_n\times F_n$, $n\ge1$.
+By (iii), every section $E_x$ is in the $\sigma$-algebra generated by the sets
+$F_n$, which has at most $\mathfrak c$ elements (Exercise~1.4.16).}
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{1.7.19}{Products of $\sigma$-algebras}
-Show that products of trivial, atomic, finite or Borel $\sigma$-algebras
-are of the same kind; that $\mathcal L(\R^d)\times\mathcal L(\R^{d'})\ne
-\mathcal L(\R^{d+d'})$, the latter being the completion of the former; that
-a product of discrete $\sigma$-algebras need not be discrete; but that it
+Show that products of (i) trivial, (ii) atomic (with countably many atoms, see
+Points to watch), (iii) finite, (iv) Borel $\sigma$-algebras (on $\R^{d_1}$ and
+$\R^{d_2}$) are of the same kind. (v) Show that $\mathcal
+L[\R^{d_1}]\times\mathcal L[\R^{d_2}]\ne \mathcal L[\R^{d_1+d_2}]$, and (vi)
+that the second one is the completion of the first one. (vii) Show that a
+product of discrete $\sigma$-algebras need not be discrete, but (viii) that it
 is discrete if one of the two sets is at most countable.
 \end{taoexercise}
 \solutionhead
-(i)--(iii) Let the atoms be $A_\alpha$ and $B_\beta$, \emph{countably many
-of each}. The rectangles $A_\alpha\times B_\beta$ are in the product, and
-so is every union of them, which is a countable union; the atomic
-$\sigma$-algebra of these unions contains all rectangles $E\times F$. So
-the product is atomic, with atoms $A_\alpha\times B_\beta$. Trivial and
-finite $\sigma$-algebras are special cases. With uncountably many atoms
-the claim can fail: see (vii) and Points to watch.
+(i)--(iii) Let the non-empty atoms be $A_\alpha$ in $X$ and $B_\beta$ in $Y$,
+countably many of each. The sets $A_\alpha\times B_\beta$ form a countable
+partition of $X\times Y$. Let $\mathcal P$ be the atomic $\sigma$-algebra of
+this partition.
+\begin{itemize}
+  \item A set of $\mathcal P$ is a countable union of rectangles
+        $A_\alpha\times B_\beta$, so it is in the product $\sigma$-algebra.
+  \item If $E$ is a union of atoms $A_\alpha$ and $F$ a union of atoms
+  $B_\beta$, then
+        $E\times F$ is a union of sets $A_\alpha\times B_\beta$. So $\mathcal P$
+        contains the rectangles that generate the product $\sigma$-algebra.
+\end{itemize}
+Hence the product is $\mathcal P$, which is atomic. If both $\sigma$-algebras
+are trivial, there is one atom, $X\times Y$; if both are finite, there are
+finitely many atoms, so $\mathcal P$ is finite.
 
-(iv) This is Exercise~1.4.17 and the fact that open subsets of
-$\R^{d+d'}$ are countable unions of products of open boxes.
+(iv) Products of Borel sets are Borel (Exercise~1.4.17), so the product
+$\sigma$-algebra is contained in $\mathcal B[\R^{d_1+d_2}]$. Conversely, an open
+subset of $\R^{d_1+d_2}$ is a countable union of boxes, and a box is a product
+of two boxes. So the product $\sigma$-algebra contains the open sets, and hence
+the Borel sets.
 
-(v) Let $N\subset\R^{d'}$ be non-measurable and $E=\{0\}\times N$. It is
-Lebesgue null in $\R^{d+d'}$ (it lies in $\{0\}\times\R^{d'}$), hence
-Lebesgue measurable. Its section at $x=0$ is $N$, which is not in
-$\mathcal L(\R^{d'})$; by Exercise~1.7.18(iii), $E\notin\mathcal L(\R^d)
-\times\mathcal L(\R^{d'})$.
+(v) Let $N\subset\R^{d_2}$ be a set that is not measurable, and $E=\{0\}\times
+N$. It is a null set in $\R^{d_1+d_2}$, because it lies in
+$\{0\}\times\R^{d_2}$; so it is Lebesgue measurable. Its section at $x=0$ is
+$N\notin\mathcal L[\R^{d_2}]$. By Exercise~1.7.18(iii), $E\notin\mathcal
+L[\R^{d_1}]\times\mathcal L[\R^{d_2}]$.
 
-(vi) The product $\sigma$-algebra lies between $\mathcal B(\R^{d+d'})$ and
-$\mathcal L(\R^{d+d'})$ (by (iv), and since products of Lebesgue sets are
-Lebesgue measurable), and the completion of the Borel sets is the Lebesgue
-$\sigma$-algebra (Exercise~1.4.27).
+(vi) Let $\mathcal P=\mathcal L[\R^{d_1}]\times\mathcal L[\R^{d_2}]$ and
+$d=d_1+d_2$. By (iv), $\mathcal B[\R^d]\subset\mathcal P$. Products of Lebesgue
+measurable sets are Lebesgue measurable (Exercise~1.2.22), so $\mathcal
+P\subset\mathcal L[\R^d]$.
 
-(vii) Let $X$ have cardinality larger than $\mathfrak c$, for instance
-$X=2^\R$, and let $\Delta=\{(x,x):x\in X\}$. Its sections $\Delta_x=\{x\}$
-are pairwise distinct, so there are more than $\mathfrak c$ of them; by
-Exercise~1.7.18(v), $\Delta$ is not in $2^X\times2^X$.
+The completion of $\mathcal P$ for Lebesgue measure contains the completion of
+the Borel $\sigma$-algebra, which is $\mathcal L[\R^d]$ (Exercise~1.4.27). It is
+contained in $\mathcal L[\R^d]$, because Lebesgue measure on $\mathcal L[\R^d]$
+is complete. So it is equal to $\mathcal L[\R^d]$.
 
-(viii) If $X$ is at most countable, every $E\subset X\times Y$ is the
-countable union of the rectangles $\{x\}\times E_x$.
+(vii) Let $X$ be a set of cardinality larger than $\mathfrak c$, for instance
+the set of all subsets of $\R$. Let $\Delta=\{(x,x):x\in X\}$. Its sections
+$\Delta_x=\{x\}$ are pairwise distinct, so there are more than $\mathfrak c$ of
+them. By Exercise~1.7.18(v), $\Delta\notin2^X\times2^X$.
 
-\taohint{1.7.20}{Products of Dirac and of counting measures.}{both sides
-agree on rectangles: $\delta_x(E)\delta_y(F)=\delta_{(x,y)}(E\times F)$
-and $\#(E)\#(F)=\#(E\times F)$; the spaces are $\sigma$-finite (for
-counting measure because $X,Y$ are countable), so uniqueness in
-Proposition~1.7.11 applies.}
+(viii) Let $X$ be at most countable. Every $E\subset X\times Y$ is the countable
+union of the rectangles $\{x\}\times E_x$, $x\in X$. So $E$ is in the product
+$\sigma$-algebra. If $Y$ is at most countable, use the sets $E^y\times\{y\}$.
 
-\taohint{1.7.21}{Associativity.}{both $\sigma$-algebras are generated by
-the boxes $E\times F\times G$ (generate in two steps), and both measures
-give $\mu_X(E)\mu_Y(F)\mu_Z(G)$ to them; the boxes form a $\pi$-system and
-the spaces are $\sigma$-finite.}
+\taohint{1.7.20}{(i) The product of the Dirac measures $\delta_x$ and $\delta_y$
+is $\delta_{(x,y)}$. (ii) On at most countable sets, the product of counting
+measures is counting measure.}{both sides agree on rectangles:
+\[
+  \delta_x(E)\,\delta_y(F)=\delta_{(x,y)}(E\times
+  F),\qquad\#(E)\,\#(F)=\#(E\times F).
+\]
+Use the uniqueness in Proposition~1.7.11. The spaces are $\sigma$-finite: Dirac
+measures are finite, and at most countable sets are countable unions of sets
+with one point. (For this last point, read (ii) with the $\sigma$-algebras of
+all subsets.)}
+
+\taohint{1.7.21}{Products of $\sigma$-finite measure spaces are associative,
+after $(X\times Y)\times Z$ and $X\times(Y\times Z)$ are identified.}{both
+$\sigma$-algebras are generated by the sets $E\times F\times G$. Indeed, for a
+fixed $G\in\mathcal B_Z$, the sets $S\subset X\times Y$ for which $S\times G$ is
+in the $\sigma$-algebra generated by these sets form a $\sigma$-algebra that
+contains all $E\times F$; the other side is treated in the same way.
+
+Both measures give the value $\mu_X(E)\mu_Y(F)\mu_Z(G)$ to $E\times F\times G$.
+These sets are closed under intersections, and $X\times Y\times Z$ is the union
+of an increasing sequence of such sets of finite measure: use the uniqueness of
+measures.}
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{1.7.22}{Tonelli and uniqueness fail without
 $\sigma$-finiteness}
-On $X=[0,1]$ with Lebesgue measure and $Y=[0,1]$ with counting measure,
-let $f=\ind_\Delta$ with $\Delta$ the diagonal. (i) Show that $f$ is
-product measurable. (ii), (iii) Show that the two iterated integrals are
-$1$ and $0$. (iv) Show that there are two different measures $\mu$ on the
-product $\sigma$-algebra with $\mu(E\times F)=m(E)\#(F)$.
+Let $X=[0,1]$ with Lebesgue measure $m$ on the Lebesgue measurable sets, and
+$Y=[0,1]$ with counting measure $\#$ on all subsets. Let $f=\ind_\Delta$, where
+$\Delta$ is the diagonal. (i) Show that $f$ is measurable for the product
+$\sigma$-algebra. (ii), (iii) Show that $\int_X(\int_Yf\,d\#)\,dm=1$ and
+$\int_Y(\int_Xf\,dm)\,d\#=0$. (iv) Show that there are two different measures
+$\mu$ on the product $\sigma$-algebra with $\mu(E\times F)=m(E)\#(F)$.
 \end{taoexercise}
 \solutionhead
-(i) $\Delta=\bigcap_{n\ge1}\bigcup_{k<n}I_{n,k}\times I_{n,k}$ with
-$I_{n,k}=[\frac kn,\frac{k+1}n]$: a point of the right side has $|x-y|\le
-\frac1n$ for all $n$.
+(i) For $n\ge1$ and $0\le k<n$ let $I_{n,k}=[\frac kn,\frac{k+1}n]$. Then
+\[
+  \Delta=\bigcap_{n\ge1}\ \bigcup_{k=0}^{n-1}I_{n,k}\times I_{n,k}.
+\]
+Indeed, $(x,x)$ is in the right side, since each $x$ is in some $I_{n,k}$ for
+every $n$. Conversely, a point $(x,y)$ of the right side has $|x-y|\le\frac1n$
+for every $n$, so $x=y$. Therefore $\Delta$ is in the product $\sigma$-algebra.
 
 (ii) For each $x$, $\int_Yf(x,y)\,d\#(y)=\#(\{x\})=1$, and $\int_X1\,dm=1$.
 
-(iii) For each $y$, $\int_Xf(x,y)\,dm(x)=m(\{y\})=0$, and the sum of zeros
-is~$0$.
+(iii) For each $y$, $\int_Xf(x,y)\,dm(x)=m(\{y\})=0$, and the integral of the
+function $0$ is~$0$.
 
-(iv) First, $\nu(S)=\sum_{y\in[0,1]}m(S^y)$ (a sum of non-negative terms,
-the sections $S^y$ being Lebesgue measurable by Exercise~1.7.18(iii)) is a
-measure: for disjoint $S_n$, $m((\bigcup_nS_n)^y)=\sum_nm(S_n^y)$, and sums
-of non-negative terms can be interchanged. It satisfies
-$\nu(E\times F)=\sum_{y\in F}m(E)=m(E)\#(F)$, and $\nu(\Delta)=0$.
+(iv) \emph{First measure.} For $S$ in the product $\sigma$-algebra let
+\[
+  \nu(S)=\int_Ym(S^y)\,d\#(y)=\sum_{y\in[0,1]}m(S^y).
+\]
+The sections $S^y$ are Lebesgue measurable (Exercise~1.7.18(iii)), and every
+function on $Y$ is measurable. For disjoint $S_n$ with the union $S$ we have
+$m(S^y)=\sum_nm(S_n^y)$ for every $y$. Sums of non-negative terms may be
+exchanged, so $\nu(S)=\sum_n\nu(S_n)$, and $\nu$ is a measure. It has the
+required values:
+\[
+  \nu(E\times F)=\sum_{y\in F}m(E)=m(E)\#(F).
+\]
+By (iii), $\nu(\Delta)=0$.
 
-Second, let $\mu$ be the Hahn--Kolmogorov extension of $m\times\#$ from the
-algebra of finite unions of rectangles (the pre-measure property does not
-need $\sigma$-finiteness). Suppose $\Delta\subset\bigcup_nE_n\times F_n$
-with $\sum_nm(E_n)\#(F_n)<\infty$. Then each $F_n$ with $m(E_n)>0$ is
-finite, so the $y$ covered by such rectangles form a countable set $D$; a
-point $(x,x)$ with $x\notin D$ is covered by rectangles with $m(E_n)=0$, so
-$x$ lies in a null set. Thus $[0,1]$ would be contained in a countable set
-union a null set, which is absurd. So every cover has infinite total
-measure, and $\mu(\Delta)=+\infty\ne0=\nu(\Delta)$.
+\emph{Second measure.} In the proof of Proposition~1.7.11, the pre-measure on
+the finite unions of rectangles is constructed without the hypothesis of
+$\sigma$-finiteness. Let $\mu$ be its Hahn--Kolmogorov extension. It has the
+same values on rectangles. We show that $\mu(\Delta)=+\infty$.
 
-\taohint{1.7.23}{Fubini fails without absolute integrability.}{on
-$[0,1]^2$ let $f(x,y)=\frac{x^2-y^2}{(x^2+y^2)^2}$ for $x,y>0$ and $f=0$ on
-the axes. For $x>0$, $y\mapsto f(x,y)$ is bounded and, since
-$\partial_y\frac y{x^2+y^2}=f$, $\int_0^1f(x,y)\,dy=\frac1{1+x^2}$; so one
-iterated integral is $\frac\pi4$ and, by symmetry, the other is
-$-\frac\pi4$. This is Exercise~\bookref{products:exr:classic} of the book.
-Tao's hint gives a discrete variant: put the double series of Remark~0.0.3
-on dyadic squares.}
+Suppose that $\mu(\Delta)<\infty$. Then $\Delta$ is covered by countably many
+rectangles $E_n\times F_n$ with $\sum_nm(E_n)\#(F_n)<\infty$. We separate them
+into two kinds.
+\begin{itemize}
+  \item If $m(E_n)>0$, then $\#(F_n)<\infty$. So the union $D$ of these sets
+  $F_n$ is
+        countable.
+  \item Let $Z$ be the union of the sets $E_n$ with $m(E_n)=0$. It is a null
+  set.
+\end{itemize}
+Let $x\in[0,1]$. The point $(x,x)$ lies in some $E_n\times F_n$. So $x\in
+F_n\subset D$ in the first case, and $x\in E_n\subset Z$ in the second one.
+Hence $[0,1]=D\cup Z$ would be a null set, which is absurd.
 
-\taohint{1.7.24}{The area under the graph, abstractly.}{for measurable $f$
-write the region as a countable union of rectangles, as in
-Exercise~1.3.6, and apply Tonelli for sets: the section at $x$ has measure
-$f(x)$. For the converse, if the region is measurable, its sections at
-level $t$ give $\{f\ge t\}$, measurable by Exercise~1.7.18(iii). See
-Theorem~\bookref{products:thm:area} of the book.}
+Therefore $\mu(\Delta)=+\infty\ne0=\nu(\Delta)$.
+
+\taohint{1.7.23}{Fubini's theorem fails without absolute integrability on the
+product: give a Borel measurable $f$ on $[0,1]^2$ whose two iterated integrals
+exist and are different.}{let $f(x,y)=\frac{x^2-y^2}{(x^2+y^2)^2}$ for $x,y>0$,
+and $f=0$ on the axes. Fix $x>0$. The function $y\mapsto f(x,y)$ is bounded, and
+it is the derivative of $y\mapsto\frac y{x^2+y^2}$ for $y>0$. So
+\[
+  \int_{[0,1]}f(x,y)\,dy=\frac1{1+x^2},\qquad
+  \int_{[0,1]}\Bigl(\int_{[0,1]}f(x,y)\,dy\Bigr)dx=\frac\pi4 .
+\]
+Since $f(y,x)=-f(x,y)$, the other iterated integral is $-\frac\pi4$. This is
+Exercise~\bookref{products:exr:classic} of the book.
+
+Tao's hint gives a discrete variant. Cut $(0,1]$ into the intervals
+$J_n=(2^{-n},2^{1-n}]$, and give $f$ the value $x_{n,m}\,2^{n+m}$ on $J_n\times
+J_m$, where $x_{n,m}$ is the double sequence of Remark~0.0.3.}
+
+\taohint{1.7.24}{$f\colon X\to[0,+\infty]$ is measurable if and only if the
+region $\{0\le t\le f(x)\}$ is measurable in $X\times\R$, and then the measure
+of the region is $\int f\,d\mu$; the same with $0\le t<f(x)$.}{if $f$ is
+measurable, the region is measurable: see the solution of 1.7.25. By Tonelli's
+theorem its measure is the integral of the measures of its sections at $x$,
+which are $f(x)$.
+
+Conversely, for $t\ge0$ the section of the region at the level $t$ is $\{f\ge
+t\}$, or $\{f>t\}$ for the second region. It is measurable by
+Exercise~1.7.18(iii). See Theorem~\bookref{products:thm:area} of the book.}
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{1.7.25}{The distribution formula}
-For $\sigma$-finite $X$ and measurable $f\colon X\to[0,+\infty]$, show that
+For a $\sigma$-finite $X$ and a measurable $f\colon X\to[0,+\infty]$, show that
 $\int_Xf\,d\mu=\int_{[0,+\infty]}\mu(\{f\ge\lambda\})\,d\lambda$, and the same
 with $\{f>\lambda\}$.
 \end{taoexercise}
 \solutionhead
-The set $S=\{(x,\lambda):0\le\lambda\le f(x)\}$ is in $\mathcal B\times
-\mathcal B[\R]$: $f(x)\ge\lambda$ if and only if $f(x)>q$ for every
-rational $q<\lambda$, so its complement in $X\times[0,\infty)$ is
-$\bigcup_{q\in\Q}\{f\le q\}\times(q,\infty)$. By Tonelli,
-\[
-  \int_{[0,+\infty)}\mu(\{f\ge\lambda\})\,d\lambda
-  =\int_X\int_{[0,\infty)}\ind_{[0,f(x)]}(\lambda)\,d\lambda\,d\mu(x)
-  =\int_Xf\,d\mu,
-\]
-and the point $\lambda=+\infty$ is null. With $\{f>\lambda\}$ use the set
-$\{0\le\lambda<f(x)\}=\bigcup_{q\in\Q}\{f>q\}\times[0,q)$ and
-$\int\ind_{[0,f(x))}=f(x)$. The book's
-Exercise~\bookref{products:exr:layer} does the case of $f^p$.
+The point $\lambda=+\infty$ has measure $0$, so we integrate over $[0,+\infty)$.
 
-\taohint{1.7.26}{Approximations to the identity converge in
-$L^1$.}{Tonelli gives $\|f*P_t\|_{L^1}\le\|f\|_{L^1}$, since $\int P_t=1$.
-For continuous $g$ with compact support, $\|g*P_t-g\|_{L^1}\le\int
-P_t(y)\|g(\cdot-y)-g\|_{L^1}\,dy\to0$ by Proposition~1.6.13 and dominated
-convergence (the mass of $P_t$ concentrates near $0$). Conclude with the
-density argument.}
+\emph{The regions are measurable.} Let
+\[
+  S=\{(x,\lambda):0\le\lambda\le f(x)\},\qquad
+  R=\{(x,\lambda):0\le\lambda<f(x)\},\qquad\lambda\in\R .
+\]
+If $\lambda<f(x)$, there is a rational $q$ with $\lambda<q<f(x)$. If
+$\lambda>f(x)$, there is a rational $q$ with $f(x)<q<\lambda$. So
+\[
+  R=\bigcup_{q\in\Q,\,q>0}\{f>q\}\times[0,q),\qquad
+  \bigl(X\times[0,\infty)\bigr)\setminus S
+  =\bigcup_{q\in\Q,\,q>0}\{f<q\}\times(q,\infty).
+\]
+Both are countable unions of rectangles. Therefore $R$ and $S$ are in the
+product $\sigma$-algebra.
+
+\emph{Tonelli's theorem for $\ind_S$.} The section of $S$ at $x$ is the set of
+the real $\lambda$ with $0\le\lambda\le f(x)$, whose Lebesgue measure is $f(x)$.
+The section at $\lambda\ge0$ is $\{f\ge\lambda\}$. By Theorem~1.7.15,
+\[
+  \int_Xf\,d\mu=\int_X\Bigl(\int_\R\ind_S(x,\lambda)\,d\lambda\Bigr)d\mu(x)
+  =\int_\R\Bigl(\int_X\ind_S(x,\lambda)\,d\mu(x)\Bigr)d\lambda
+  =\int_{[0,+\infty)}\mu(\{f\ge\lambda\})\,d\lambda .
+\]
+
+\emph{The other formula.} Do the same with $R$. The section of $R$ at $x$ is
+$[0,f(x))$, which also has the measure $f(x)$, and the section at $\lambda\ge0$
+is $\{f>\lambda\}$.
+
+The book's Exercise~\bookref{products:exr:layer} does the same for~$f^p$.
+
+\taohint{1.7.26}{If $P$ is a good kernel (Exercise~1.6.27) and $f\in L^1(\R^d)$,
+then $\|f*P_t-f\|_{L^1}\to0$ as $t\to0$.}{since $\int P_t=1$,
+$f*P_t(x)-f(x)=\int\bigl(f(x-y)-f(x)\bigr)P_t(y)\,dy$ for almost every $x$. By
+Tonelli's theorem, and with $y=tz$,
+\[
+  \|f*P_t-f\|_{L^1}\le\int P_t(y)\,\|f(\cdot-y)-f\|_{L^1}\,dy
+  =\int P(z)\,\|f(\cdot-tz)-f\|_{L^1}\,dz .
+\]
+For each $z$ the norm on the right tends to $0$ as $t\to0$ (Proposition~1.6.13),
+and it is at most $2\|f\|_{L^1}$. Conclude by dominated convergence, with the
+dominating function $2\|f\|_{L^1}P$. The density argument of Tao's hint is
+hidden in Proposition~1.6.13.}
