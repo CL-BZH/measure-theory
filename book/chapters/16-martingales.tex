@@ -418,20 +418,23 @@ $S_n^2-n$, at the bounded times $\tau\wedge n$, leads to $\E[\tau]=ab=24$
 (proved in \cref{martingales:exr:ruin-time}; not used below). A simulation of
 $100\,000$
 walks
-(\texttt{tools/chapter16\_figures.py}) gives $\figval{gamblers-ruin}{pb}$ and
+(\texttt{tools/chapter16\_figures.py}) gives the frequency
+$\figval{gamblers-ruin}{pb}$ of walks that end at $b$ and the average duration
 $\figval{gamblers-ruin}{tau}$.
+
 \Cref{martingales:fig:ruin} shows six simulated paths for $a=4$,
 $b=6$.\withnextfigure
 \begin{herefigure}
 \begin{tikzpicture}
-  \draw[->] (0,0) -- (8.0,0) node[right] {$n$};
-  \draw[->] (0,-1.6) -- (0,2.3) node[above] {$S_n$};
+  \draw[black!40] (0,0) -- (7.8,0);
+  \draw (0.05,0) -- (-0.05,0) node[left,font=\scriptsize] {$0$};
+  \draw[->] (0,-1.95) -- (8.0,-1.95) node[right] {$n$};
+  \draw[->] (0,-1.95) -- (0,2.3) node[above] {$S_n$};
   \draw[dashed,black!70] (0,1.92) -- (7.8,1.92) node[right] {$b=6$};
   \draw[dashed,black!70] (0,-1.28) -- (7.8,-1.28) node[right] {$-a=-4$};
-  \foreach \x in {10,20,30} {
-    \draw (0.24*\x,0.05) -- (0.24*\x,-0.05);
-    \node[below right,font=\scriptsize] at (0.24*\x,-0.02) {$\x$};
-  }
+  \foreach \x in {0,10,20,30}
+    \draw (0.24*\x,-1.9) -- (0.24*\x,-2.0) node[below,font=\scriptsize]
+      {$\x$};
   \input{figures/gamblers-ruin}
 \end{tikzpicture}
 \caption{Six paths of the simple random walk, each stopped (dot) at the
@@ -653,7 +656,7 @@ strategy used in the proof of the next lemma.
   \draw[->] (0,0) -- (62,0) node[right] {$k$};
   \draw[black!50,dashed] (0,-1) -- (60,-1) node[right,black] {$a=-1$};
   \draw[black!50,dashed] (0,2) -- (60,2) node[right,black] {$b=2$};
-  \draw (0,-2.6) -- (0,3.6);
+  \draw[->] (0,-2.6) -- (0,4) node[above] {$X_k$};
   \foreach \y in {-2,0,2} \node[left,font=\scriptsize] at (0,\y) {$\y$};
 \end{tikzpicture}
 \caption{Upcrossings of $[a,b]=[-1,2]$ by a simulated simple random walk
@@ -779,7 +782,9 @@ $\sup_n\E[(-X_n)^+]=0<\infty$; by \cref{martingales:thm:convergence},
 $-X_n$, hence $X_n$, converges almost surely to an integrable limit.
 \end{proof}
 
-
+\Cref{martingales:fig:polya} shows the convergence theorem at work on
+a martingale with values in $[0,1]$: almost every path converges, and the
+limit depends on the path.\withnextfigure
 \begin{herefigure}
 \begin{tikzpicture}
   \draw[->] (0,0) -- (8.3,0) node[right] {$n$};
@@ -794,8 +799,8 @@ $-X_n$, hence $X_n$, converges almost surely to an integrable limit.
   \input{figures/polya}
 \end{tikzpicture}
 \caption{Eight runs of P\'olya's urn (\cref{martingales:exr:polya}) over
-$1000$ draws, on a logarithmic time axis
-(\texttt{tools/chapter16\_figures.py}). The proportion $M_n$ of red balls
+$1000$ draws, on a logarithmic time axis (seed $11$,
+\texttt{tools/chapter16\_figures.py}). The proportion $M_n$ of red balls
 is a martingale with values in $[0,1]$, so it converges almost surely; the
 limit is random and differs from run to run (the values after $1000$ draws lie
 between $\figval{polya}{min}$
@@ -804,11 +809,6 @@ $\figval{polya}{max}$). The limit is uniform on $[0,1]$, as shown in the
 exercise.}
 \label{martingales:fig:polya}
 \end{herefigure}
-
-
-\noindent \Cref{martingales:fig:polya} shows the convergence theorem at work on
-a martingale with values in $[0,1]$: almost every path converges, and the
-limit depends on the path.
 
 Convergence almost surely does not imply convergence of expectations.
 Take the product martingale $M_n=\prod_{k\le n}\eta_k$ of
