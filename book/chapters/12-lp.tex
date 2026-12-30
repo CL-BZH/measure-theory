@@ -232,7 +232,8 @@ the two equivalences.
 \end{tikzpicture}
 \caption{The two functions of \cref{lp:ex:powers}: $\|f\|_p^p$ for
 $f(x)=x^{-1/2}$ on $(0,1]$ (blue) is finite exactly for $p<2$, and
-$\|g\|_p^p$ for $g(x)=\frac1x$ on $[1,\infty)$ (red) exactly for $p>1$.
+$\|g\|_p^p$ for $g(x)=\frac1x$ on $[1,\infty)$ (red) exactly for $p>1$; the
+blue curve tends to $\infty$ at the dashed line $p=2$, the red one at $p=1$.
 Extended by $0$ to $\R$, $f$ is in $L^1$ but not in $L^2$, and $g$ is in
 $L^2$ but not in $L^1$. For instance, at $p=1.5$ the values are $\figval{lp-powers}{f}$ and
 $\figval{lp-powers}{g}$, checked by
@@ -291,7 +292,7 @@ $p$.
   \node[left,font=\scriptsize] at (0,1) {$b$};
   \node[font=\scriptsize] at (0.95,0.28) {$\frac{a^p}p$};
   \node[font=\scriptsize] at (0.25,0.7) {$\frac{b^q}q$};
-  \node[font=\scriptsize,anchor=west] at (1.22,1.5) {$y=x^{p-1}$, $x=y^{q-1}$};
+  \node[font=\scriptsize,anchor=west] at (1.24,1.4) {$y=x^{p-1}$, $x=y^{q-1}$};
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}{0.56\linewidth}
@@ -618,9 +619,9 @@ almost everywhere.
 \end{proof}
 
 \begin{keyidea}[The holes are filled]
-\Cref{why-measure:sec:failures} found Cauchy sequences of step functions,
+\Cref{riemann-lebesgue:prop:holes} gave a Cauchy sequence of step functions,
 for the distance $d_1(f,g)=\int|f-g|$, with no Riemann integrable limit.
-In $L^1$ every such sequence has a limit, and every element of $L^1(\R)$ is
+In $L^1$ every Cauchy sequence has a limit, and every element of $L^1(\R)$ is
 a limit of step functions (\cref{riemann-lebesgue:thm:density}). So $L^1(\R)$ is
 \emph{the completion} of the step functions: nothing is missing, and
 nothing superfluous was added.
@@ -1229,8 +1230,13 @@ same norm $1$ (it exists by the Hahn--Banach theorem: \funcanbook{},
 Corollary~3.10), vanishes on every sequence with finitely many
 non-zero terms. If it were $x\mapsto\sum_nx_ng_n$ with $g\in\ell^1$, then
 $g_n=\varphi(e_n)=0$ for every $n$ ($e_n$ the $n$-th unit sequence), so
-$\varphi=0$, while $\varphi(1,1,\dots)=1$. In the proof, the first step that fails is the countable additivity of $\nu$, which used
-$p<\infty$: here $\nu(\N)=1$, while $\nu(\{n\})=0$ for every $n$.
+$\varphi=0$, while $\varphi(1,1,\dots)=1$.
+
+What fails in the proof is the countable additivity of $\nu$ in Step~3, which
+used $p<\infty$. Step~3 is about a finite measure: give the point $n$ the
+mass $2^{-n}$ instead of $1$. The only null set is still $\varnothing$, so
+$L^\infty$ and its norm do not change, and $\nu(A)=\varphi(\ind_A)$ has
+$\nu(\N)=1$, while $\nu(\{n\})=0$ for every $n$.
 \end{pitfall}
 
 \begin{pitfall}[For $p=1$ the measure must be $\sigma$-finite]
@@ -1254,12 +1260,14 @@ and the a.e.\ convergent subsequence (7.23), and identifies the dual of
 $\ell^p$ (7.26). Hilbert spaces are Chapter~8: Cauchy--Schwarz (8.11),
 the parallelogram equality (8.20), closest points in closed convex sets
 (8.28), orthogonal projection (8.37), and the Riesz representation
-theorem (8.47). The dual of $L^p(\mu)$ is 9.42, proved for $1<p<\infty$,
-as here, with the Radon--Nikodym theorem, and without assuming that $\mu$ is
-$\sigma$-finite.
+theorem (8.47). The dual of $L^p(\mu)$ is 9.42, for $1<p<\infty$ without
+assuming that $\mu$ is $\sigma$-finite, and for $p=1$ with this assumption.
+The case $1<p<\infty$ is proved there, as here, with the Radon--Nikodym
+theorem; the case $p=1$ is left as an exercise.
 
-\textbf{Tao.} Not in \emph{An Introduction to Measure Theory}; $L^p$ spaces
-and duality are in \emph{An Epsilon of Room, I}, Section~1.3.
+\textbf{Tao.} \emph{An Introduction to Measure Theory} defines only the norms
+of $L^1$ and $L^\infty$ (Remark~1.5.6); $L^p$ spaces and duality are in
+\emph{An Epsilon of Room, I}, Section~1.3.
 
 \textbf{Capi\'nski \& Kopp.} Chapter~5 works on subsets $E$ of $\R$ with
 Lebesgue measure: completeness of $L^1$ (Theorem~5.1), $L^2$ as an inner
