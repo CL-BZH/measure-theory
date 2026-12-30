@@ -4,28 +4,30 @@
 % ---------------------------------------------------------------------
 \solution{outer-measure:exr:closed-boxes}
 \emph{Closed boxes.} Let $\mout_c(E)$ be the infimum over covers by closed
-boxes. Closed boxes are boxes, so $\mout(E)\le\mout_c(E)$. Conversely, if
-$(B_k)$ is a cover of $E$ by boxes, the closures $\cl{B_k}$ are closed
-boxes with the same volumes (the closure of a product of intervals is the
-product of their closures, which have the same lengths; empty boxes can be
-left out), and they cover
-$E$; so $\mout_c(E)\le\sum_k\vol{B_k}$. Taking the infimum over the covers $(B_k)$
-gives $\mout_c(E)\le\mout(E)$.
+boxes. Closed boxes are boxes, so $\mout(E)\le\mout_c(E)$.
+
+Conversely, let $(B_k)$ be a cover of $E$ by boxes; empty boxes can be left
+out. The closures $\cl{B_k}$ are closed boxes with the same volumes, because
+the closure of a product of intervals is the product of their closures, which
+have the same lengths. They cover $E$; so $\mout_c(E)\le\sum_k\vol{B_k}$.
+Taking the infimum over the covers $(B_k)$ gives $\mout_c(E)\le\mout(E)$.
 
 \emph{Cubes.} Let $\mout_q(E)$ be the infimum over covers by cubes; again
 $\mout(E)\le\mout_q(E)$. For the converse inequality we may assume
-$\mout(E)<\infty$, and it is enough to show that every
+$\mout(E)<\infty$.
+
+It is enough to show that every
 box $B$ can be covered by finitely many cubes of total volume at most
-$\vol B+\eta$, for any $\eta>0$; then a cover $(B_k)$ of $E$ of cost at
-most $\mout(E)+\eps$ gives, with $\eta=\eps2^{-k}$ for $B_k$, a cover by
-countably many cubes of cost at most $\mout(E)+2\eps$.
+$\vol B+\eta$, for any $\eta>0$. For then, given $\eps>0$, a cover $(B_k)$ of
+$E$ of cost at most $\mout(E)+\eps$ gives, with $\eta=\eps2^{-k}$ for $B_k$, a
+cover by countably many cubes of cost at most $\mout(E)+2\eps$.
 
 So let $B$ have sides of lengths $\ell_1,\dots,\ell_d$ and left endpoints
 $a_1,\dots,a_d$. Choose rational numbers $q_i>\ell_i$ with
 $\prod_iq_i\le\prod_i\ell_i+\eta$ (possible since the product is
 continuous in the $q_i$), and write $q_i=p_i/N$ with a common denominator
 $N$ and integers $p_i\ge1$. The closed box
-$\prod_i[a_i,a_i+q_i]$ contains $B$ and is the union of the
+$\prod_i[a_i,a_i+q_i]$ contains $B$. It is the union of the
 $p_1\cdots p_d$ closed cubes
 $\prod_i[a_i+\frac{j_i}{N},a_i+\frac{j_i+1}{N}]$, $0\le j_i<p_i$, of side
 $\frac1N$. Their total volume is $p_1\cdots p_d\,N^{-d}=\prod_iq_i\le
@@ -92,19 +94,26 @@ The total length of $K_n$ is
 For $n=1,2,3$: $\lambda_1=0.75$, $\lambda_2=0.625$,
 $\lambda_3=0.5625$.
 
-\emph{(b) $\mout(K)=\frac12$.} Upper bound: $K\subset K_n$, an elementary
-set, so $\mout(K)\le\mel(K_n)=\lambda_n=\frac12+2^{-n-1}$ for every $n$,
-hence $\mout(K)\le\frac12$. Lower bound: a point of $[0,1]$ not in $K$ is
+\emph{(b) $\mout(K)=\frac12$.} \emph{Upper bound.} $K\subset K_n$, an
+elementary set, so $\mout(K)\le\mel(K_n)=\lambda_n=\frac12+2^{-n-1}$ for
+every $n$, hence $\mout(K)\le\frac12$.
+
+\emph{Lower bound.} A point of $[0,1]$ not in $K$ is
 outside some $K_n$, so it lies in one of the open intervals removed at
 some step. At step $k$ there are $2^{k-1}$ removed intervals of length
 $4^{-k}$. So the removed intervals are countably many, of total length
-$\sum_{k\ge1}2^{k-1}4^{-k}=\frac14\sum_{k\ge1}2^{-(k-1)}=\frac12$, and
-with $K$ they cover $[0,1]$. By
+\[
+  \sum_{k\ge1}2^{k-1}4^{-k}=\frac14\sum_{k\ge1}2^{-(k-1)}=\frac14\cdot2
+  =\frac12,
+\]
+and with $K$ they cover $[0,1]$. By
 subadditivity and Theorem~\ref*{book-outer-measure:thm:elementary},
 $1=\mout([0,1])\le\mout(K)+\frac12$, so $\mout(K)\ge\frac12$.
 
 \emph{(c) Closed, no interval.} $K$ is an intersection of the closed sets
-$K_n$, hence closed. If an interval $I$ lies in $K$, it lies in every
+$K_n$, hence closed.
+
+If an interval $I$ lies in $K$, it lies in every
 $K_n$. Being connected, it lies in one of the finitely many disjoint closed
 intervals of $K_n$ (otherwise it would contain a point of a gap between
 two of them, which is not in $K_n$). So $\vol I\le L_n$ for every $n$, and
@@ -116,20 +125,25 @@ Exercise~\ref*{book-outer-measure:exr:interior} fails even for closed sets.
 
 % ---------------------------------------------------------------------
 \solution{outer-measure:exr:open-not-jordan}
-$U$ is the intersection of the open interval $(0,1)$ with a union of open
-intervals, hence open, and it is bounded. By subadditivity and
-Theorem~\ref*{book-outer-measure:thm:elementary},
+\emph{$\mout(U)\le\frac23$.} $U$ is the intersection of the open interval
+$(0,1)$ with a union of open intervals, hence open, and it is bounded. By
+subadditivity and Theorem~\ref*{book-outer-measure:thm:elementary},
 \[
   \mout(U)\le\sum_{k=1}^{\infty}\vol{(r_k-4^{-k},r_k+4^{-k})}
   =\sum_{k=1}^{\infty}2\cdot4^{-k}=2\cdot\frac{1/4}{1-1/4}=\frac23 .
 \]
-On the other hand $U\supset\Q\cap(0,1)$, which is dense in $[0,1]$, so the
+
+\emph{$\Jout(U)=1$.} The set $U$ contains $\Q\cap(0,1)$, which is dense in
+$[0,1]$, so the
 closure of $U$ is $[0,1]$, and by
 Exercise~\ref*{book-why-measure:exr:closure} (Jordan outer measure of the
-closure) $\Jout(U)=\Jout([0,1])=1$. Finally
-$\Jin(U)\le\mout(U)\le\frac23<1=\Jout(U)$
-(Corollary~\ref*{book-outer-measure:cor:jordan}), so $U$ is not Jordan
-measurable. So this open set has no Jordan measure, while the outer measure
+closure) $\Jout(U)=\Jout([0,1])=1$.
+
+\emph{Conclusion.} We have $\Jin(U)\le\mout(U)\le\frac23<1=\Jout(U)$
+(Corollary~\ref*{book-outer-measure:cor:jordan}); therefore $U$ is not
+Jordan measurable.
+
+This open set has no Jordan measure, while the outer measure
 of an open set is always the sum
 of the volumes of its maximal dyadic cubes
 (Lemma~\ref*{book-outer-measure:lem:open-dyadic}).
@@ -144,7 +158,9 @@ containing $E$. By monotonicity, for every $n$,
 \[
   \mout(E)\le\mout(G)\le\mout(U_n)\le\mout(E)+\frac1n,
 \]
-so $\mout(G)=\mout(E)$. This is used in Chapter~\ref*{book-ch:measurable-sets}:
+so $\mout(G)=\mout(E)$.
+
+This is used in Chapter~\ref*{book-ch:measurable-sets}:
 every set has a $G_\delta$ ``hull'' with the same outer measure.
 
 % ---------------------------------------------------------------------
