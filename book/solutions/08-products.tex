@@ -3,29 +3,42 @@
 
 % ---------------------------------------------------------------------
 \solution{products:exr:classic}
-$f$ is continuous on $(0,1]^2$, hence Borel measurable. Fix $x\in(0,1]$.
+The function $f$ is continuous on $(0,1]^2$, hence Borel measurable.
+
+\emph{First $y$, then $x$.} Fix $x\in(0,1]$.
 The function $y\mapsto f(x,y)$ is continuous on $[0,1]$ (at $y=0$ it equals
 $x^{-2}$), with antiderivative $y\mapsto\frac{y}{x^2+y^2}$; indeed
 \[
   \frac{\partial}{\partial y}\frac{y}{x^2+y^2}
   =\frac{(x^2+y^2)-2y^2}{(x^2+y^2)^2}=\frac{x^2-y^2}{(x^2+y^2)^2}.
 \]
-So $\int_0^1f(x,y)\,dy=\frac1{1+x^2}$, and
+So $\int_0^1f(x,y)\,dy=\bigl[\frac
+y{x^2+y^2}\bigr]_{y=0}^{y=1}=\frac1{1+x^2}$, and
 \[
   \int_0^1\Bigl(\int_0^1f(x,y)\,dy\Bigr)dx=\int_0^1\frac{dx}{1+x^2}
   =\arctan1=\frac\pi4 .
 \]
-Since $f(y,x)=-f(x,y)$, exchanging the names of the variables gives
-$\int_0^1f(x,y)\,dx=-\frac1{1+y^2}$ and
-$\int_0^1\bigl(\int_0^1f\,dx\bigr)dy=-\frac\pi4$.
 
-If $f$ were integrable on $(0,1]^2$ (for $m^2=m\otimes m$,
+\emph{First $x$, then $y$.} Exchanging the two variables changes the sign of
+$f$: $f(y,x)=-f(x,y)$. So the first computation, with the names of the variables
+exchanged, gives
+\[
+  \int_0^1f(x,y)\,dx=-\frac1{1+y^2},\qquad
+  \int_0^1\Bigl(\int_0^1f(x,y)\,dx\Bigr)dy=-\frac\pi4 .
+\]
+
+\emph{Conclusion.} If $f$ were integrable on $(0,1]^2$ (for $m^2=m\otimes m$,
 Proposition~\ref*{book-products:prop:lebesgue}), Fubini's theorem would
 make the two iterated integrals equal. They are not, so $\int|f|\,dm^2=\infty$.
 
-Polar coordinates (Corollary~\ref*{book-products:cor:polar}) show where the
-infinite mass is. For $x=r\cos\theta$ and $y=r\sin\theta$ we have
-$|f(x,y)|=\frac{|\cos2\theta|}{r^2}$, so the integral of $|f|$ over the quarter
+\emph{Where the infinite mass is.} Polar coordinates
+(Corollary~\ref*{book-products:cor:polar}) show this. For $x=r\cos\theta$ and
+$y=r\sin\theta$ we have
+\[
+  |f(x,y)|=\frac{r^2\,|\cos^2\theta-\sin^2\theta|}{r^4}
+  =\frac{|\cos2\theta|}{r^2},
+\]
+so the integral of $|f|$ over the quarter
 of the unit disk in $(0,1]^2$ is
 \[
   \int_0^{\pi/2}|\cos2\theta|\,d\theta\,\int_0^1\frac1{r^2}\,r\,dr
@@ -35,19 +48,24 @@ and the divergence comes from small $r$, that is, from the corner $(0,0)$.
 
 % ---------------------------------------------------------------------
 \solution{products:exr:product-functions}
-The projections $\pi_1(x,y)=x$ and $\pi_2(x,y)=y$ are measurable for
-$\mathcal A\otimes\mathcal C$, since $\pi_1^{-1}(A)=A\times Y$ and
-$\pi_2^{-1}(C)=X\times C$ are rectangles. So $g\circ\pi_1$ and
-$h\circ\pi_2$ are measurable, and so is their product $f$: on the measurable
-set where both factors are finite, $f$ is a product of real-valued measurable
-functions, and on the rest $f$ takes only the values $\pm\infty$ and $0$ (with
-$0\cdot\infty=0$), each on a measurable set given by the signs and the zeros of
-the two factors. By Tonelli,
+\emph{Measurability.} The projections $\pi_1(x,y)=x$ and $\pi_2(x,y)=y$ are
+measurable for $\mathcal A\otimes\mathcal C$, since $\pi_1^{-1}(A)=A\times Y$
+and $\pi_2^{-1}(C)=X\times C$ are rectangles. So $g\circ\pi_1$ and
+$h\circ\pi_2$ are measurable, and $f$ is their product.
+
+On the measurable set where both factors are finite, $f$ is a product of
+real-valued measurable functions. On the rest $f$ takes only the values
+$\pm\infty$ and $0$ (with $0\cdot\infty=0$), each on a measurable set given by
+the signs and the zeros of the two factors. So $f$ is measurable.
+
+\emph{Integrability.} By Tonelli for $|f|$,
 \[
   \int|f|\,d(\mu\otimes\nu)=\int_X|g(x)|\Bigl(\int_Y|h(y)|\,d\nu(y)\Bigr)
   d\mu(x)=\int|g|\,d\mu\int|h|\,d\nu<\infty .
 \]
-So $f$ is integrable. For every $x$ with $|g(x)|<\infty$, that is, for almost
+So $f$ is integrable.
+
+\emph{The integral.} For every $x$ with $|g(x)|<\infty$, that is, for almost
 every $x$, linearity gives $\int_Yg(x)h(y)\,d\nu(y)=g(x)\int_Yh\,d\nu$; hence,
 by Fubini,
 \[
@@ -60,37 +78,52 @@ by Fubini,
 Let $B=\{(u,z)\in\R^2\times\R:|u|^2+z^2\le1\}$, the closed unit ball,
 which is closed and hence Borel. Write $\R^3=\R^2\times\R$; by
 Proposition~\ref*{book-products:prop:lebesgue}, $m^3=m^2\otimes m$ on Borel
-sets. The horizontal section of $B$ at height $z$ is
-$B^z=\{u\in\R^2:|u|^2\le1-z^2\}$: empty for $|z|>1$, and for $|z|\le1$ the
-closed disk of radius $r=\sqrt{1-z^2}$, which is $rD$ with $D$ the closed
-unit disk. The area of $D$ is $\pi$
+sets.
+
+\emph{The sections.} The horizontal section of $B$ at height $z$ is
+$B^z=\{u\in\R^2:|u|^2\le1-z^2\}$. It is empty for $|z|>1$. For $|z|\le1$ it is
+the closed disk of radius $r=\sqrt{1-z^2}$, that is, $rD$ with $D$ the closed
+unit disk.
+
+\emph{Their areas.} The area of $D$ is $\pi$
 (Example~\ref*{book-why-measure:ex:disk-proof}; Jordan measurable sets are
 Lebesgue measurable, Corollary~\ref*{book-measurable-sets:cor:borel}, with
-the same measure, Corollary~\ref*{book-outer-measure:cor:jordan}), so
-$m^2(B^z)=r^2\pi=\pi(1-z^2)$ by
-Lemma~\ref*{book-measurable-sets:lem:invariance} (for $r=0$ the section
-is a point, of area $0$). By (\ref*{book-products:eq:sections}),
+the same measure, Corollary~\ref*{book-outer-measure:cor:jordan}). So, by
+Lemma~\ref*{book-measurable-sets:lem:invariance},
 \[
-  m^3(B)=\int_{-1}^{1}\pi(1-z^2)\,dz=\pi\Bigl(2-\frac23\Bigr)=\frac43\pi .
+  m^2(B^z)=r^2\pi=\pi(1-z^2)
+\]
+(for $r=0$ the section is a point, of area $0$).
+
+\emph{The volume.} By (\ref*{book-products:eq:sections}),
+\[
+  m^3(B)=\int_{-1}^{1}\pi(1-z^2)\,dz
+  =\pi\Bigl[z-\frac{z^3}3\Bigr]_{-1}^{1}=\pi\Bigl(2-\frac23\Bigr)=\frac43\pi .
 \]
 
 % ---------------------------------------------------------------------
 \solution{products:exr:layer}
-Let $x$ be a point with $0<f(x)<\infty$. The function $t\mapsto pt^{p-1}$ is
-positive and continuous on $(0,f(x)]$, with antiderivative $t\mapsto t^p$. So
-(as an improper integral at the left endpoint $0$ when $p<1$,
-Theorem~\ref*{book-riemann-lebesgue:thm:improper} and the paragraph that
-follows its proof)
+The idea is to write $f(x)^p$ as an integral over $t$ and to exchange the two
+integrals.
+
+\emph{One point $x$.} Let $x$ be a point with $0<f(x)<\infty$. The function
+$t\mapsto pt^{p-1}$ is positive and continuous on $(0,f(x)]$, with
+antiderivative $t\mapsto t^p$. So (as an improper integral at the left
+endpoint $0$ when $p<1$, Theorem~\ref*{book-riemann-lebesgue:thm:improper} and
+the paragraph that follows its proof)
 \[
   f(x)^p=\int_0^{f(x)}pt^{p-1}\,dt
   =\int_0^\infty pt^{p-1}\ind_{G_f}(x,t)\,dt ,
 \]
 where $G_f=\{(x,t):0\le t<f(x)\}$ is the region of
 Theorem~\ref*{book-products:thm:area}. Where $f(x)=0$, both sides are $0$, and
-where $f(x)=\infty$, both sides are $+\infty$. The function $(x,t)\mapsto pt^{p-1}\ind_{G_f}(x,t)$ is
-non-negative and measurable for $\mathcal A\otimes\mathcal B$ (a product
-of measurable functions; set it to $0$ at $t=0$ when $p<1$, which changes
-nothing). Integrating over $x$ and exchanging the order by Tonelli,
+where $f(x)=\infty$, both sides are $+\infty$.
+
+\emph{The exchange.} The function
+$(x,t)\mapsto pt^{p-1}\ind_{G_f}(x,t)$ is non-negative and measurable for
+$\mathcal A\otimes\mathcal B$ (a product of measurable functions; set it to
+$0$ at $t=0$ when $p<1$, which changes nothing). Integrating over $x$ and
+exchanging the order by Tonelli,
 \[
   \int f^p\,d\mu=\int_0^\infty pt^{p-1}\Bigl(\int\ind_{G_f}(x,t)\,
   d\mu(x)\Bigr)dt=\int_0^\infty pt^{p-1}\mu(\{f>t\})\,dt ,
@@ -98,10 +131,12 @@ nothing). Integrating over $x$ and exchanging the order by Tonelli,
 since the horizontal section of $G_f$ at height $t\ge0$ is $\{f>t\}$.
 
 \emph{Exponential variable.} Here $\mu=\Prob$ on the underlying
-probability space and $f=X$. With $p=1$,
-$\E[X]=\int_0^\infty e^{-t}\,dt=1$. With $p=2$,
-$\E[X^2]=\int_0^\infty2te^{-t}\,dt=2\bigl[-(t+1)e^{-t}\bigr]_0^\infty=2$,
-using $\frac{d}{dt}\bigl[-(t+1)e^{-t}\bigr]=te^{-t}$. So $X$ has mean $1$
+probability space and $f=X$. With $p=1$ and $p=2$,
+\[
+  \E[X]=\int_0^\infty e^{-t}\,dt=1,\qquad
+  \E[X^2]=\int_0^\infty2te^{-t}\,dt=2\bigl[-(t+1)e^{-t}\bigr]_0^\infty=2,
+\]
+since $\frac{d}{dt}\bigl[-(t+1)e^{-t}\bigr]=te^{-t}$. So $X$ has mean $1$
 and variance $\E[X^2]-\E[X]^2=1$.
 
 % ---------------------------------------------------------------------
@@ -124,15 +159,19 @@ in $x$,
   \int_{\R^2}|F|\,dm^2=\int\Bigl(\int|f(x-y)|\,dx\Bigr)|g(y)|\,dy
   =\int|f|\int|g|<\infty .
 \]
+
 \emph{Convolution.} By Fubini, for almost every $x$ the section
 $y\mapsto F(x,y)$ is integrable, so $(f*g)(x)=\int F(x,y)\,dy$ is defined
 for almost every $x$, and $|(f*g)(x)|\le\int|F(x,y)|\,dy$. Integrating in
 $x$ and using Tonelli again,
-$\int|f*g|\le\int_{\R^2}|F|\,dm^2=\int|f|\int|g|$.
+\[
+  \int|f*g|\le\int_{\R^2}|F|\,dm^2=\int|f|\int|g| .
+\]
 
 % ---------------------------------------------------------------------
 \solution{products:exr:series}
-Let $\#$ be counting measure on $\Pow(\N)$, which is $\sigma$-finite
+\emph{The product is counting measure.} Let $\#$ be counting measure on
+$\Pow(\N)$, which is $\sigma$-finite
 ($\N=\bigcup_n\{1,\dots,n\}$). Every subset of $\N\times\N$ is a countable
 union of singletons $\{(n,k)\}=\{n\}\times\{k\}$, so
 $\Pow(\N)\otimes\Pow(\N)=\Pow(\N\times\N)$, and $\#\otimes\#$ gives each
@@ -141,7 +180,7 @@ finite set its number of elements and an infinite set (a countable
 disjoint union of infinitely many singletons) the measure $\infty$: it is
 counting measure on $\N\times\N$.
 
-For $x\colon\N\times\N\to[0,\infty]$, Tonelli and
+\emph{The double series.} For $x\colon\N\times\N\to[0,\infty]$, Tonelli and
 (\ref*{book-integral:eq:counting}) applied on each factor give
 \[
   \sum_n\sum_kx_{n,k}=\int x\,d(\#\otimes\#)=\sum_k\sum_nx_{n,k}.
@@ -157,13 +196,16 @@ was used in Chapter~\ref*{book-ch:outer-measure} for the countable subadditivity
 of Lebesgue outer measure, in Chapter~\ref*{book-ch:measurable-sets} for the
 countable additivity of Lebesgue measure, and in
 Chapter~\ref*{book-ch:measure-spaces} for discrete and Lebesgue--Stieltjes
-measures. The argument
-above uses none of these. It needs only: that
+measures.
+
+The argument above uses none of these. It needs only: that
 counting measure on $\N$ is a measure (a statement about numbers of
 elements), monotone convergence and the series corollary (whose proofs use
 continuity from below, not double series), the $\pi$-$\lambda$ theorem, and
-Theorem~\ref*{book-products:thm:product}. So it is a valid, though roundabout,
-proof. The direct proof is shorter: both iterated sums equal the supremum
+Theorem~\ref*{book-products:thm:product}. So it is not circular: it is a valid,
+though roundabout, proof.
+
+The direct proof is shorter: both iterated sums equal the supremum
 of the finite sums $\sum_{n\le N,\,k\le K}x_{n,k}$, because finite sums can
 be exchanged and suprema of increasing families can be taken in either
 order.
@@ -190,14 +232,20 @@ $|z|^{-\alpha}\ind_{\{|z|\le1\}}$ and $|z|^{-\alpha}\ind_{\{|z|\ge1\}}$,
   \qquad
   \int_{\{|z|\ge1\}}|z|^{-\alpha}\,dz=2\pi\int_{[1,\infty)}r^{1-\alpha}\,dr
 \]
-(the point $z=0$ is null). By monotone convergence on $[\frac1k,1]$ and
+(the point $z=0$ is null).
+
+By monotone convergence on $[\frac1k,1]$ and
 $[1,k]$ and Proposition~\ref*{book-integral:prop:riemann}, as in
 Example~\ref*{book-riemann-lebesgue:ex:improper}:
-$\int_{(0,1]}r^{1-\alpha}\,dr$ is finite if and only if $1-\alpha>-1$, that
-is $\alpha<2$, and then equals $\frac1{2-\alpha}$; and
-$\int_{[1,\infty)}r^{1-\alpha}\,dr$ is finite if and only if $1-\alpha<-1$,
-that is $\alpha>2$, and then equals $\frac1{\alpha-2}$. So the two
-integrals are $\frac{2\pi}{2-\alpha}$ ($\alpha<2$) and
+\begin{itemize}
+  \item $\int_{(0,1]}r^{1-\alpha}\,dr$ is finite if and only if
+        $1-\alpha>-1$, that is $\alpha<2$, and then equals
+        $\frac1{2-\alpha}$;
+  \item $\int_{[1,\infty)}r^{1-\alpha}\,dr$ is finite if and only if
+        $1-\alpha<-1$, that is $\alpha>2$, and then equals
+        $\frac1{\alpha-2}$.
+\end{itemize}
+So the two integrals are $\frac{2\pi}{2-\alpha}$ ($\alpha<2$) and
 $\frac{2\pi}{\alpha-2}$ ($\alpha>2$).
 
 On $\R$ the thresholds are $1$ instead of $2$: $|x|^{-\alpha}$ is
@@ -209,14 +257,17 @@ thresholds by one: in the plane, the threshold is the dimension $2$.
 \solution{products:exr:gaussian-rotation}
 \emph{Step 1: invariance.} Let $R$ be a rotation and $A$ a Borel set.
 $R(A)=(R^{-1})^{-1}(A)$ is Borel ($R^{-1}$ is continuous, hence Borel
-measurable, Lemma~\ref*{book-measurable-functions:lem:generators}), and
-$\gamma_2(R(A))=\int f$ with
-$f=\ind_{R(A)}p$, a non-negative Borel function. By
+measurable, Lemma~\ref*{book-measurable-functions:lem:generators}).
+
+Let $f=\ind_{R(A)}\,p$, a non-negative Borel function; then
+$\gamma_2(R(A))=\int f(y)\,dy$. By
 Theorem~\ref*{book-products:thm:linear}(ii) with $T=R$ and $|\det R|=1$,
-$\int f(Rz)\,dz=\int f(y)\,dy$. Since $R$ is injective,
-$\ind_{R(A)}(Rz)=\ind_A(z)$, and since $|Rz|=|z|$, $p(Rz)=p(z)$. Hence
+$\int f(y)\,dy=\int f(Rz)\,dz$.
+
+Since $R$ is injective, $\ind_{R(A)}(Rz)=\ind_A(z)$; and since $|Rz|=|z|$,
+$p(Rz)=p(z)$. So $f(Rz)=\ind_A(z)\,p(z)$, and
 \[
-  \gamma_2(R(A))=\int f(y)\,dy=\int\ind_A(z)p(z)\,dz=\gamma_2(A).
+  \gamma_2(R(A))=\int f(Rz)\,dz=\int\ind_A(z)\,p(z)\,dz=\gamma_2(A).
 \]
 
 \emph{Step 2: half-planes.} Let $u=(\cos\alpha,\sin\alpha)$ and let $R$ be
@@ -224,10 +275,17 @@ the rotation by the angle $\alpha$, so that $Re_1=u$. Rotations preserve
 the inner product, so for every $z$, $\langle Rz,u\rangle=\langle Rz,
 Re_1\rangle=\langle z,e_1\rangle$. Hence $z\in H_0=\{z:\langle z,e_1\rangle
 \le t\}$ if and only if $Rz\in H_\alpha=\{w:\langle w,u\rangle\le t\}$,
-that is, $H_\alpha=R(H_0)$, and Step~1 gives $\gamma_2(H_\alpha)=
-\gamma_2(H_0)$. By Tonelli, $\gamma_2(H_0)=\int_{-\infty}^t\frac{e^{-x^2/2}}
-{\sqrt{2\pi}}\,dx$, using $\int_\R e^{-y^2/2}\,dy=\sqrt{2\pi}$
-(Example~\ref*{book-products:ex:gaussian}). In the language of
+that is, $H_\alpha=R(H_0)$; therefore, by Step~1, $\gamma_2(H_\alpha)=
+\gamma_2(H_0)$.
+
+\emph{The common value.} By Tonelli and $\int_\R e^{-y^2/2}\,dy=\sqrt{2\pi}$
+(Example~\ref*{book-products:ex:gaussian}),
+\[
+  \gamma_2(H_0)=\frac1{2\pi}\int_{-\infty}^te^{-x^2/2}
+  \Bigl(\int_\R e^{-y^2/2}\,dy\Bigr)dx
+  =\frac1{\sqrt{2\pi}}\int_{-\infty}^te^{-x^2/2}\,dx .
+\]
+In the language of
 probability: if $X,Y$ are independent standard normal variables, the law
 of $(X,Y)$ is $\gamma_2$ (Proposition~\ref*{book-expectation:prop:joint}),
 so $X\cos\alpha+Y\sin\alpha$ is again standard normal.
