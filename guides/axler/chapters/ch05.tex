@@ -106,24 +106,6 @@ is not proved in his chapter. The book proves it
 (Corollary~\bookref{products:cor:polar}).
 \end{pitfall}
 
-\begin{pitfall}[Exercise 5B.4: one direction is hard]
-In the printing of 2020 the exercise says that the graph of $f\colon X\to\R$ is
-in $\mathcal S\otimes\mathcal B$ ``if and only if'' $f$ is $\mathcal
-S$-measurable. Only ``if'' follows from the results of the chapter, and we treat
-this direction only.
-
-For ``only if'' one would like to write
-\[
-  f^{-1}(B)=\{x\in X:(x,y)\in\mathrm{graph}(f)\text{ for some }y\in B\},
-\]
-the projection on $X$ of the set $\mathrm{graph}(f)\cap(X\times B)$. But the
-projection of a set of $\mathcal S\otimes\mathcal B$ need not be in $\mathcal
-S$: cross sections of measurable sets are measurable (5.6), projections are
-another matter. When $X$ is a Borel subset of $\R$ with its Borel sets, ``only
-if'' is true, but it is a theorem of descriptive set theory (Kechris,
-\emph{Classical Descriptive Set Theory}, Theorem~14.12).
-\end{pitfall}
-
 \section{Exercises}
 
 \subsection*{Section 5A}
@@ -230,7 +212,7 @@ it is $\sigma$-finite; (b) $X$ is the union of an increasing sequence of
 measurable sets of finite measure; (c) $X$ is the union of a disjoint sequence
 of such sets.}{from sets $X_k$ as in (a) form $X_1\cup\dots\cup X_k$, which
 gives (b). From an increasing sequence form the differences $X_k\setminus
-X_{k-1}$, which gives (c). And (c) implies (a).}
+X_{k-1}$, with $X_0=\varnothing$, which gives (c). And (c) implies (a).}
 
 \axhint{5A.9}{If $\mu$ and $\nu$ are $\sigma$-finite, then $\mu\times\nu$ is
 $\sigma$-finite.}{by Exercise~5A.8 there are increasing sequences with
@@ -390,9 +372,12 @@ of the sets $\{f>\frac1n\}$; for $t<0$, $\{f>t\}=X$.}
 
 \axhint{5B.4}{If $f\colon X\to\R$ is $\mathcal S$-measurable, then the graph of
 $f$ is in $\mathcal S\otimes\mathcal B$, where $\mathcal B$ is the
-$\sigma$-algebra of the Borel subsets of $\R$. (For the converse see the points
-to watch.)}{the graph is the set where the function $(x,y)\mapsto f(x)-y$ is
-$0$, and this function is measurable, as in Exercise~5A.4.}
+$\sigma$-algebra of the Borel subsets of $\R$.}{the graph is the set where the
+function $(x,y)\mapsto f(x)-y$ is $0$, and this function is measurable, as in
+Exercise~5A.4. (The exercise does not ask for the converse, and the results of the
+chapter do not give it: the set $f^{-1}(B)$ is the projection on $X$ of
+$\mathrm{graph}(f)\cap(X\times B)$, and in contrast to cross sections (5.6),
+projections of measurable sets need not be measurable.)}
 
 \subsection*{Section 5C}
 
