@@ -3,37 +3,48 @@
 
 % ---------------------------------------------------------------------
 \solution{measurable-functions:exr:abs}
-$|f|=1$ on $[0,1]$, a constant, hence measurable. But
-$\{f>0\}=V$, which is not Lebesgue measurable
-(Theorem~\ref*{book-measurable-sets:thm:vitali}), so $f$ is not Lebesgue
-measurable. So the converse of ``$f$ measurable $\Rightarrow$ $|f|$
-measurable'' fails; this will matter in Chapter~\ref*{book-ch:integral},
-where integrability is defined for measurable $f$ with $\int|f|<\infty$,
-and measurability of $f$ itself must be assumed.
+\emph{$|f|$ is measurable:} $|f|=1$ on $[0,1]$, a constant.
+
+\emph{$f$ is not measurable:} $\{f>0\}=V$, which is not Lebesgue measurable
+(Theorem~\ref*{book-measurable-sets:thm:vitali}).
+
+So the converse of ``$f$ measurable $\Rightarrow$ $|f|$
+measurable'' fails. This will matter in Chapter~\ref*{book-ch:integral}:
+integrability is defined there for \emph{measurable} $f$ with
+$\int|f|<\infty$, and the measurability of $f$ itself must be assumed.
 
 % ---------------------------------------------------------------------
 \solution{measurable-functions:exr:composition}
-$M$ is Lebesgue measurable (a subset of the null set $C$), so $\ind_M$ is
-Lebesgue measurable (Example~\ref*{book-measurable-functions:ex:examples}).
-$\psi^{-1}$ is continuous by
+\emph{$f$ is measurable.} The set $M$ is a subset of the null set $C$, hence
+Lebesgue measurable; therefore $f=\ind_M$ is Lebesgue measurable
+(Example~\ref*{book-measurable-functions:ex:examples}).
+
+\emph{$\psi^{-1}$ is continuous} by
 Theorem~\ref*{book-measurable-sets:thm:not-borel}(i).
-For $y\in[0,2]$, $\ind_M(\psi^{-1}(y))=1$ exactly when $\psi^{-1}(y)\in M$,
-that is $y\in\psi(M)=W$. So $f\circ\psi^{-1}=\ind_W$, and $W$ is not
-Lebesgue measurable: $\{f\circ\psi^{-1}>\frac12\}=W$. A Lebesgue measurable
-function composed on the right with a continuous function need not be
-Lebesgue measurable, whereas
+
+\emph{$f\circ\psi^{-1}$ is not measurable.} For $y\in[0,2]$,
+$\ind_M(\psi^{-1}(y))=1$ if and only if $\psi^{-1}(y)\in M$, that is
+$y\in\psi(M)=W$. So $f\circ\psi^{-1}=\ind_W$, and
+$\{f\circ\psi^{-1}>\frac12\}=W$ is not Lebesgue measurable.
+
+A Lebesgue measurable function composed on the right with a continuous function
+need not be Lebesgue measurable, whereas
 Proposition~\ref*{book-measurable-functions:prop:composition} allows
 composition on the left with Borel functions.
 
 % ---------------------------------------------------------------------
 \solution{measurable-functions:exr:ae-limit}
-$f_n(x)=0=f(x)$ for $x\notin M$, so $f_n\to f$ outside $M\subset C$, and $C$
-is a Borel null set: $f_n\to f$ almost everywhere. But $\{f>\frac12\}=M$ is
-not a Borel set, so $f$ is not Borel measurable. There is no contradiction:
+\emph{Convergence a.e.} For $x\notin M$, $f_n(x)=0=f(x)$. So $f_n\to f$ outside
+$M\subset C$, and $C$ is a Borel null set; therefore $f_n\to f$ almost
+everywhere.
+
+\emph{$f$ is not Borel measurable,} because $\{f>\frac12\}=M$ is
+not a Borel set.
+
+There is no contradiction:
 Lemma~\ref*{book-measurable-functions:lem:ae}(ii)
 assumes a \emph{complete} measure space, and $(\R,\mathcal B,m)$ is not
 complete. In the completion $(\R,\mathcal L,m)$, $f$ is measurable.
-
 % ---------------------------------------------------------------------
 \solution{measurable-functions:exr:square}
 $Y=X^2$ takes values in $[0,1]$, so $F_Y(t)=0$ for $t<0$ and $F_Y(t)=1$ for
@@ -73,13 +84,24 @@ $G$ would correspond to flat stretches of $F$.
 
 % ---------------------------------------------------------------------
 \solution{measurable-functions:exr:egorov}
-Let $E$ be measurable with $m(\R\setminus E)<1$. For every $n$,
-$m([n,n+1])=1>m(\R\setminus E)$, so $[n,n+1]\not\subset\R\setminus E$:
-there is $x_n\in E\cap[n,n+1]$, and $f_n(x_n)=1$. Hence
-$\sup_E|f_n-0|=1$ for every $n$, and $f_n$ does not converge uniformly to
-$0$ on $E$. Egorov's theorem needs $\mu(X)<\infty$; here the ``mass'' of
-$f_n$ escapes to infinity, as in the tents of
-Example~\ref*{book-why-measure:ex:spike} it escaped into a spike.
+\emph{Convergence.} For fixed $x\in\R$, $|f_n(x)|=|x|/n\to0$. If $S$ is a bounded
+set, say $S\subset[-R,R]$, then
+\[
+  \sup_{x\in S}|f_n(x)|\le\frac Rn\to0 ,
+\]
+so $f_n\to0$ uniformly on $S$.
+
+\emph{No set $E$ will do.} Let $E\subset\R$ be measurable with
+$m(\R\setminus E)<\infty$. If $E$ were bounded, say $E\subset[-R,R]$, then
+$\R\setminus E$ would contain $(R,\infty)$ and have infinite measure. So $E$ is
+unbounded, and for every $n$
+\[
+  \sup_{x\in E}|f_n(x)|=\frac1n\sup_{x\in E}|x|=\infty .
+\]
+Therefore $f_n$ does not converge uniformly to $0$ on $E$.
+
+Egorov's theorem needs $\mu(X)<\infty$. On $\R$ the set to discard, however
+large its (finite) measure, is not large enough.
 
 % ---------------------------------------------------------------------
 \solution{measurable-functions:exr:luzin-sharp}
