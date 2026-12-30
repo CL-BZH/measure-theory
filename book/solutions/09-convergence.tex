@@ -3,44 +3,76 @@
 
 % ---------------------------------------------------------------------
 \solution{convergence:exr:classify}
-\emph{(a)} $f_n=\ind_{[n,n+1/n]}$ on $\R$, with candidate limit $0$. For
+\emph{(a) $f_n=\ind_{[n,n+1/n]}$ on $\R$.} The candidate limit is $0$.
+
+\emph{Almost everywhere: yes.} For
 $n\ge2$ the intervals $[n,n+\frac1n]\subset[n,n+\frac12]$ are disjoint, so
 each $x$ lies in at most one of them (plus possibly $[1,2]$), and
-$f_n(x)\to0$ for every $x$. There is no uniform convergence, since
-$\sup f_n=1$. There is convergence in measure and in $L^1$:
+$f_n(x)\to0$ for every $x$.
+
+\emph{Uniformly: no}, since $\sup f_n=1$ for every $n$.
+
+\emph{In measure and in $L^1$: yes}, since
 $m(\{f_n\ge\eps\})\le\frac1n$ and $\int f_n=\frac1n$.
 
-There is no almost uniform convergence. Suppose $m(\R\setminus E)<\eps$
-and $\sup_Ef_n\to0$. Then for $n\ge N$ we have $\sup_Ef_n<1$, so $E$ does
-not meet $[n,n+\frac1n]$, and $\R\setminus E$ contains the disjoint
-intervals $[n,n+\frac1n]$, $n\ge\max(N,2)$, of total length
-$\sum_n\frac1n=\infty$. This is a contradiction. So this sequence
-converges a.e., in measure and in $L^1$, but not almost uniformly:
-Egorov's theorem fails on a space of infinite measure.
+\emph{Almost uniformly: no.} Suppose that $m(\R\setminus E)<1$
+and $\sup_Ef_n\to0$. Then there is $N$ with $\sup_Ef_n<1$ for $n\ge N$, so $E$
+does not meet $[n,n+\frac1n]$ for these $n$. Hence $\R\setminus E$ contains the
+disjoint intervals $[n,n+\frac1n]$, $n\ge\max(N,2)$, of total length
+\[
+  \sum_{n\ge\max(N,2)}\frac1n=\infty .
+\]
+This is a contradiction.
 
-\emph{(b)} $f_n(x)=x^n$ on $[0,1]$ converges at every point to
-$h=\ind_{\{1\}}$, which is $0$ almost everywhere; the limit in every mode
-is $0$ (or $h$, the same function a.e.). There is no uniform convergence: a
-uniform limit is also the limit at every point, so it could only be $h$, and
-$\sup_{x\in[0,1)}|x^n-h(x)|=\sup_{x\in[0,1)}x^n=1$ for every $n$. For
-$0<\delta<1$ and $E=[0,1-\delta]$, we have $m([0,1]\setminus E)=\delta$ and
-$\sup_{x\in E}x^n=(1-\delta)^n\to0$, so the convergence is almost uniform, hence
-also in measure. And $\int_0^1x^n\,dx=\frac1{n+1}\to0$: $L^1$
-convergence.
+So this sequence converges a.e., in measure and in $L^1$, but not almost
+uniformly: Egorov's theorem fails on a space of infinite measure.
 
-\emph{(c)} $f_n=\sqrt n\,\ind_{(0,1/n)}$ on $[0,1]$. For $x>0$,
-$f_n(x)=0$ once $\frac1n\le x$, and $f_n(0)=0$: convergence everywhere to
-$0$. There is no uniform convergence, since $\sup f_n=\sqrt n$ does not
-tend to $0$. There is almost uniform convergence: for $0<\delta<1$ and
+\emph{(b) $f_n(x)=\frac1{1+nx}$ on $[0,1]$.}
+
+\emph{Almost everywhere: yes.} For $x>0$, $f_n(x)\to0$, and $f_n(0)=1$ for every
+$n$. So $f_n$ converges at every point to $h=\ind_{\{0\}}$, which is $0$ almost
+everywhere. The limit in every mode is $0$ (or $h$, the same function a.e.).
+
+\emph{Uniformly: no.} A uniform limit is also the limit at every point, so it
+could only be $h$. But for every $n$,
+\[
+  \sup_{x\in(0,1]}|f_n(x)-h(x)|=\sup_{x\in(0,1]}\frac1{1+nx}=1,
+\]
+since $\frac1{1+nx}\to1$ as $x\to0$.
+
+\emph{Almost uniformly: yes, hence also in measure.} For
+$0<\delta<1$ and $E=[\delta,1]$, we have $m([0,1]\setminus E)=\delta$ and
+$\sup_{x\in E}f_n(x)=\frac1{1+n\delta}\to0$.
+
+\emph{In $L^1$: yes.} We have
+\[
+  \int_0^1\frac{dx}{1+nx}=\Bigl[\frac{\log(1+nx)}n\Bigr]_0^1
+  =\frac{\log(1+n)}n\le\frac{2\sqrt{1+n}}n\to0 ,
+\]
+because $\log y=2\log\sqrt y\le2\sqrt y$ for $y\ge1$.
+
+\emph{(c) $f_n=\sqrt n\,\ind_{(0,1/n)}$ on $[0,1]$.}
+
+\emph{Almost everywhere: yes.} For $x>0$, $f_n(x)=0$ once $\frac1n\le x$, and
+$f_n(0)=0$; so $f_n(x)\to0$ for every $x$.
+
+\emph{Uniformly: no}, since $\sup f_n=\sqrt n$ does not tend to $0$.
+
+\emph{Almost uniformly: yes.} For $0<\delta<1$ and
 $E=[\delta,1]$, we have $m([0,1]\setminus E)=\delta$, and $f_n=0$ on $E$ as
-soon as $\frac1n\le\delta$. There is convergence in measure: for every
+soon as $\frac1n\le\delta$.
+
+\emph{In measure: yes.} For every
 $\eps>0$, $\{f_n\ge\eps\}\subset(0,\frac1n)$, so
-$m(\{f_n\ge\eps\})\le\frac1n\to0$. Unlike the vertical bump
-$n\ind_{[1/n,2/n]}$ of Example~\ref*{book-convergence:ex:bumps}(c), whose
-integral is $1$ for every $n$,
-$\int f_n=\sqrt n\cdot\frac1n=\frac1{\sqrt n}\to0$: this
-sequence converges in all modes except uniformly. The height grows, but
-slower than the width shrinks.
+$m(\{f_n\ge\eps\})\le\frac1n\to0$.
+
+\emph{In $L^1$: yes.}
+$\int f_n=\sqrt n\cdot\frac1n=\frac1{\sqrt n}\to0$.
+
+So this sequence converges in all modes except uniformly. The vertical bump
+$n\ind_{[1/n,2/n]}$ of Example~\ref*{book-convergence:ex:bumps}(c) has the
+integral $1$ for every $n$. Here the height grows too, but slower than the width
+shrinks.
 
 % ---------------------------------------------------------------------
 \solution{convergence:exr:fast}
@@ -51,16 +83,17 @@ $\int S\,d\mu=\sum_n\mu(A_n)<\infty$, so $S<\infty$ almost everywhere
 (Proposition~\ref*{book-integral:prop:first}(v)): almost every $x$ lies in
 only finitely many $A_n$.
 
-(ii) Similarly, $\int\sum_n|f_n-f|\,d\mu=\sum_n\int|f_n-f|\,d\mu<\infty$,
-so $\sum_n|f_n(x)-f(x)|<\infty$ for almost every $x$. For those $x$, the
-terms of the convergent series tend to $0$: $f_n(x)\to f(x)$.
+(ii) By the series corollary again,
+$\int\sum_n|f_n-f|\,d\mu=\sum_n\int|f_n-f|\,d\mu<\infty$, so
+$\sum_n|f_n(x)-f(x)|<\infty$ for almost every $x$. For those $x$, the terms of
+the convergent series tend to $0$: $f_n(x)\to f(x)$.
 
 (Part (ii) also follows from (i): for each $k$, the sets
 $\{|f_n-f|\ge\frac1k\}$ have measures at most $k\int|f_n-f|$, which are
 summable, so almost every $x$ has $|f_n(x)-f(x)|<\frac1k$ for $n$ large.
-In this form it is the Borel--Cantelli lemma that the key idea \emph{What a subsequence
-buys} of the book (p.~\pageref*{book-convergence:box:subsequence}) refers
-to.)
+In this form it is the Borel--Cantelli lemma that the key idea \emph{What a
+subsequence buys} of the book (p.~\pageref*{book-convergence:box:subsequence})
+refers to.)
 
 % ---------------------------------------------------------------------
 \solution{convergence:exr:subsequence}
@@ -79,44 +112,57 @@ the hypothesis.
 
 % ---------------------------------------------------------------------
 \solution{convergence:exr:dct-measure}
-Suppose not. Then there are $\eta>0$ and a subsequence with
-$\int|f_{n_j}-f|\ge\eta$ for every $j$. By
+Suppose that $\int|f_n-f|$ does not tend to $0$. Then there are $\eta>0$ and a
+subsequence with $\int|f_{n_j}-f|\ge\eta$ for every $j$.
+
+\emph{A further subsequence.} By
 Exercise~\ref*{book-convergence:exr:subsequence}, a further subsequence
 $(f_{n_{j_i}})$ converges to $f$ almost uniformly, hence almost
 everywhere. Then $|f|\le g$ almost everywhere (a limit of functions
-bounded by $g$), so $f$ is integrable. The functions
+bounded by $g$), so $f$ is integrable.
+
+\emph{Dominated convergence.} The functions
 $|f_{n_{j_i}}-f|$ tend to $0$ almost everywhere and satisfy
 $|f_{n_{j_i}}-f|\le|f_{n_{j_i}}|+|f|\le2g$ almost everywhere, with $2g$
 integrable; so the dominated convergence
 theorem (Theorem~\ref*{book-integral:thm:dct}) gives
 $\int|f_{n_{j_i}}-f|\to0$, contradicting $\int|f_{n_{j_i}}-f|\ge\eta$.
+
 No finiteness of $\mu$ was used: Riesz's theorem and dominated convergence
 hold on every measure space.
 
 % ---------------------------------------------------------------------
 \solution{convergence:exr:ui-not-dominated}
-Let $I_n=(2^{-n},2^{1-n}]$, of length $2^{-n}$; these intervals are
-disjoint. Then $\int f_n=\frac{2^n}{n}2^{-n}=\frac1n\to0$: $f_n\to0$ in
-$L^1$. By Vitali's theorem (Theorem~\ref*{book-convergence:thm:vitali},
-(a)$\Rightarrow$(b)), the sequence is uniformly integrable. Directly:
+\emph{Uniformly integrable.} Let $I_n=(2^{-n},2^{1-n}]$, of length $2^{-n}$;
+these intervals are disjoint. Then $\int f_n=\frac{2^n}{n}2^{-n}=\frac1n\to0$:
+$f_n\to0$ in $L^1$. By Vitali's theorem
+(Theorem~\ref*{book-convergence:thm:vitali}, (a)$\Rightarrow$(b)), the
+sequence is uniformly integrable.
+
+This can also be seen directly:
 $\int_{\{f_n\ge M\}}f_n$ is $\frac1n$ if $\frac{2^n}{n}\ge M$ and $0$
 otherwise; since $\frac{2^n}n\ge M$ only for $n\ge N(M)$, with
 $N(M)\to\infty$ as $M\to\infty$, the supremum over $n$ is at most
 $\frac1{N(M)}\to0$.
 
-Suppose $f_n\le g$ for all $n$. The supports $I_n$ are disjoint, so at each
-point $x$ at most one term of $\sum_nf_n(x)$ is non-zero, and
-$\sum_nf_n(x)=\sup_nf_n(x)\le g(x)$. By monotonicity and the series
+\emph{Not dominated.} Suppose $f_n\le g$ for all $n$. The supports $I_n$ are
+disjoint, so at each point $x$ at most one term of $\sum_nf_n(x)$ is non-zero,
+and $\sum_nf_n(x)=\sup_nf_n(x)\le g(x)$. By monotonicity and the series
 corollary (Corollary~\ref*{book-integral:cor:mct}(iii)),
-$\int g\ge\int\sum_nf_n=\sum_n\int f_n=\sum_n\frac1n=\infty$: no integrable
+\[
+  \int g\ge\int\sum_nf_n=\sum_n\int f_n=\sum_n\frac1n=\infty :
+\]
+no integrable
 function dominates the sequence.
 
 % ---------------------------------------------------------------------
 \solution{convergence:exr:expectations}
 The underlying space is a probability space, so it has finite measure.
-Each $X_n$ is integrable, since $|x|\le1+x^2$. By
+Each $X_n$ is integrable, since $|x|\le1+x^2$ for every real $x$. By
 Proposition~\ref*{book-convergence:prop:ui}(iv) with $p=2$, $(X_n)$ is
-uniformly integrable. Vitali's theorem ((b)$\Rightarrow$(a)) shows that
+uniformly integrable.
+
+Therefore Vitali's theorem ((b)$\Rightarrow$(a)) shows that
 $X$ is integrable and $\E[|X_n-X|]\to0$, hence
 $|\E[X_n]-\E[X]|\le\E[|X_n-X|]\to0$.
 
@@ -137,9 +183,12 @@ $p_n,p\ge0$ are integrable, $p_n\to p$ a.e.\ and $\int p_n=1=\int p$,
 Scheff\'e's lemma (Proposition~\ref*{book-convergence:prop:scheffe}) gives
 $\int|p_n-p|\to0$.
 
-In fact the supremum equals $\frac12\int|p_n-p|$. Since
+\emph{The exact value.} In fact the supremum equals $\frac12\int|p_n-p|$. Since
 $\int(p_n-p)=0$, the integrals of $(p_n-p)^+$ and $(p_n-p)^-$ are equal,
 each to $\frac12\int|p_n-p|$. For every $A$,
-$-\int(p_n-p)^-\le\int_A(p_n-p)\le\int(p_n-p)^+$, so
+\[
+  -\int(p_n-p)^-\le\int_A(p_n-p)\le\int(p_n-p)^+ ,
+\]
+so
 $|P_n(A)-P(A)|\le\frac12\int|p_n-p|$, and $A=\{p_n>p\}$ gives
 equality.
