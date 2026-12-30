@@ -118,8 +118,8 @@ and $m(3D_j)=3^dm(D_j)$,
   }
   \node[bookaccent] at (0,0) {$D_1$};
   \node[bookaccent] at (3.3,0.3) {$D_2$};
-  \node[bookaccent,font=\small] at (-2.6,2.6) {$3D_1$};
-  \node[bookaccent,font=\small] at (5.6,2.2) {$3D_2$};
+  \node[bookaccent,font=\small] at (-2.5,2.5) {$3D_1$};
+  \node[bookaccent,font=\small] at (5.3,2.1) {$3D_2$};
 \end{tikzpicture}
 \caption{The greedy choice in the finite Vitali covering lemma. The
 largest ball $D_1$ is chosen first (shaded), every ball meeting $D_1$ is
@@ -249,6 +249,8 @@ $\{Mf>t\}$ whose measure the maximal inequality bounds.\withnextfigure
   \input{figures/maximal}
   \draw[->] (-4.2,0) -- (5.3,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,1.2);
+  \foreach \x in {0,1} {\draw[bookpitfall,fill=white] (\x,1) circle (1.4pt);
+    \fill[bookpitfall] (\x,0.5) circle (1.4pt);}
   \draw[black!40,dashed] (-4.2,0.2) -- (5.1,0.2);
   \node[left,font=\scriptsize] at (-4.2,0.2) {$t=0.2$};
   \foreach \x in {-3,-1.5,1,2.5,4} \node[below,font=\scriptsize] at (\x,0)
@@ -262,11 +264,13 @@ $\{Mf>t\}$ whose measure the maximal inequality bounds.\withnextfigure
   \node[font=\scriptsize,bookexample] at (-0.75,0.1) {$\{Mf>0.2\}$};
 \end{tikzpicture}
 \caption{The maximal function of $f=\ind_{[0,1]}$ on $\R$ (red), computed
-as a supremum of averages over a grid of radii: $Mf=1$ on $(0,1)$,
+as a supremum of averages over a grid of radii; the blue bar on the axis
+marks the interval $[0,1]$, where $f=1$. We have $Mf=1$ on $(0,1)$,
 $Mf(x)=\frac1{2x}$ for $x\ge1$
 (\cref{differentiation:exr:maximal-indicator}) and, by the symmetry
-$x\mapsto1-x$, $\frac1{2(1-x)}$ for $x\le0$; on $(0,1)$ small balls lie
-inside $[0,1]$, so $Mf=1$. The set $\{Mf>t\}$ for
+$x\mapsto1-x$, $Mf(x)=\frac1{2(1-x)}$ for $x\le0$; at the two endpoints
+$Mf(0)=Mf(1)=\frac12$ (dots). On $(0,1)$ small balls lie inside $[0,1]$, so
+$Mf=1$. The set $\{Mf>t\}$ for
 $t=0.2$ is $(\figval{maximal}{lo},\figval{maximal}{hi})$ (shaded), of measure
 $\figval{maximal}{measure}$, within the bound $\frac3t\int
 f=\figval{maximal}{bound}$ of \cref{differentiation:thm:maximal}. The tail
@@ -515,7 +519,7 @@ jump of this example.\withnextfigure
     cycle;
   \draw[->] (-0.1,0) -- (3.5,0) node[right] {$y$};
   \draw[->] (0,-0.1) -- (0,2.5);
-  \draw[thick] plot[domain=0.3:2.75,samples=80]
+  \draw[thick] plot[domain=0.3:2.55,samples=80]
     (\x,{1+0.9*(\x-1.6)+0.6*(\x-1.6)*(\x-1.6)});
   \draw[dashed] (0,1) -- (3.2,1);
   \node[left,font=\scriptsize] at (0,1) {$f(x)$};
@@ -525,7 +529,7 @@ jump of this example.\withnextfigure
   \draw (2.1,0.05) -- (2.1,-0.05) node[below,font=\scriptsize] {$x+r$};
   \draw[dotted] (1.1,0) -- (1.1,1);
   \draw[dotted] (2.1,0) -- (2.1,1.6);
-  \node[font=\small] at (2.95,2.1) {$f$};
+  \node[font=\small] at (2.72,2.2) {$f$};
   \node[font=\small] at (1.6,-0.75) {a Lebesgue point};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[x=1.45cm,y=1.6cm]
@@ -537,6 +541,8 @@ jump of this example.\withnextfigure
   \draw[thick] (-1.7,0) -- (0,0);
   \draw[thick] (0,1) -- (1.7,1);
   \draw[dashed] (-1.7,0.5) -- (1.7,0.5);
+  \foreach \y in {0,1} \draw[fill=white] (0,\y) circle (1.4pt);
+  \fill (0,0.5) circle (1.4pt);
   \node[left,font=\scriptsize] at (-1.7,0.5) {$c=\frac12$};
   \node[above left,font=\scriptsize] at (0,1) {$1$};
   \draw (-0.6,0.05) -- (-0.6,-0.05) node[below,font=\scriptsize] {$-r$};
@@ -551,8 +557,9 @@ near a point $x$ where $f$ is continuous, the area between the graph of
 $f$ and the level $f(x)$ over $(x-r,x+r)$ (blue) is small compared with
 the length $2r$ of the window, so the average of $|f-f(x)|$ tends to $0$.
 Right: the jump $f=\ind_{[0,\infty)}$ of \cref{differentiation:ex:jump} at
-$x=0$, with the value $c=\frac12$ given to $f(0)$. The area between the
-graph and the level $c$ over $(-r,r)$ (red) is $\frac12\cdot2r$, so the
+$x=0$, with the value $c=\frac12$ given to $f(0)$ (black dot). The area
+between the graph and the level $c$ over $(-r,r)$ (red) is
+$\frac12\cdot2r$, so the
 average of $|f-c|$ is $\frac12$ for every $r$.}
 \label{differentiation:fig:lebesgue-point}
 \end{herefigure}
@@ -701,7 +708,7 @@ $\sum_{n>N}|I_n|<\frac\eps5$.
   % I_n
   \draw[bookaccent,line width=2.6pt] (3.4,0) -- (4.6,0);
   \node[bookaccent,below,font=\small] at (4.25,-0.08) {$I_n$};
-  \fill[bookaccent] (4,0) circle (1.5pt);
+  \draw[bookaccent,thick,fill=white] (4,0) circle (1.8pt);
   \node[bookaccent,above,font=\scriptsize] at (4,0.05) {$c_n$};
   % I
   \draw[bookpitfall,line width=2.6pt] (1.7,-0.9) -- (3.7,-0.9);
@@ -1304,7 +1311,8 @@ themselves and the $N+1$ gaps
 $N=3$.
 The interval $[a,c]$ is cut into the chosen intervals $[x_k,x_k+h_k]$
 (blue), on which $F$ is almost flat because $F'=0$ at their left
-endpoints, and the $N+1=4$ gaps between them (red), whose total length is
+endpoints, and the $N+1=4$ gaps before, between and after them (red), whose
+total length is
 less than $\delta$, so that absolute continuity makes the total increment
 of $F$ over the gaps less than $\eps$.}
 \label{differentiation:fig:zero}
@@ -1437,7 +1445,8 @@ one dimension: the one-sided maximal inequality and the rising sun lemma
 (1.6.16, 1.6.17) for the one-dimensional differentiation theorem
 (1.6.11--1.6.12) and for monotone functions (1.6.25, using jump functions
 1.6.30--1.6.31), and a Vitali-type covering lemma (1.6.22) for the maximal
-inequality in $\R^d$ (1.6.19--1.6.20). Bounded variation is
+inequality (1.6.20) and the differentiation theorem (1.6.19) in $\R^d$.
+Bounded variation is
 Definition~1.6.33 (with Proposition~1.6.34 and Corollary~1.6.35), absolute
 continuity Definition~1.6.39, and our fundamental theorem is
 Theorem~1.6.40. The Cantor function is Exercise~1.6.48.
@@ -1445,8 +1454,9 @@ Theorem~1.6.40. The Cantor function is Exercise~1.6.48.
 \textbf{Capi\'nski \& Kopp.} Sections~7.3.2--7.3.3 define absolutely
 continuous functions (Definition~7.5, Proposition~7.12) and functions of
 bounded variation (Definition~7.6, Jordan decomposition Theorem~7.16,
-Proposition~7.17), and the fundamental theorem (7.22) is derived from the
-Radon--Nikodym theorem rather than from covering arguments. The maximal
+Proposition~7.17). The fundamental theorem (Theorem~7.22, in Section~7.3.4)
+is derived from the Radon--Nikodym theorem rather than from covering
+arguments. The maximal
 inequality is not covered.
 \end{sources}
 
