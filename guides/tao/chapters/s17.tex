@@ -22,8 +22,9 @@ Carath\'eodory and Lebesgue measurability agree (Exercise~1.7.2) &
   Definition~\bookref{measure-spaces:def:algebra},
   Theorem~\bookref{measure-spaces:thm:extension} \\
 Uniqueness of the extension (Exercises~1.7.7, 1.7.8) &
-  Theorem~\bookref{measure-spaces:thm:uniqueness},
-  Exercise~\bookref{measure-spaces:exr:not-unique} \\
+  Theorem~\bookref{measure-spaces:thm:uniqueness}, pitfall \emph{The two
+  hypotheses of the uniqueness theorem}
+  (p.~\pageref*{book-measure-spaces:box:uniqueness-hypotheses}) \\
 1.7.3 Lebesgue--Stieltjes measures (Theorem~1.7.9,
   Exercises~1.7.11, 1.7.12) &
   Theorem~\bookref{measure-spaces:thm:stieltjes},
@@ -93,8 +94,8 @@ class lemma (Lemma~1.7.14); the book uses Dynkin's $\pi$-$\lambda$ theorem.
 
 \paragraph{Complete and incomplete Tonelli.} Tao states Tonelli's theorem first
 for $\mathcal B_X\times\mathcal B_Y$-measurable functions, then for functions
-measurable for the completion of the product (Theorem~1.7.18), where the
-sections are measurable only almost everywhere. The book states the second form
+measurable for the completion of the product (Theorem~1.7.18), where only almost
+every section is measurable. The book states the second form
 for Lebesgue measure only (Corollary~\bookref{products:cor:lebesgue}).
 
 \section{Points to watch}
@@ -669,7 +670,8 @@ Tao's hint gives a discrete variant. Cut $(0,1]$ into the intervals
 $J_n=(2^{-n},2^{1-n}]$, and give $f$ the value $x_{n,m}\,2^{n+m}$ on $J_n\times
 J_m$, where $x_{n,m}$ is the double sequence of Remark~0.0.3.}
 
-\taohint{1.7.24}{$f\colon X\to[0,+\infty]$ is measurable if and only if the
+\taohint{1.7.24}{Let $X$ be $\sigma$-finite. A function
+$f\colon X\to[0,+\infty]$ is measurable if and only if the
 region $\{0\le t\le f(x)\}$ is measurable in $X\times\R$, and then the measure
 of the region is $\int f\,d\mu$; the same with $0\le t<f(x)$.}{if $f$ is
 measurable, the region is measurable: see the solution of 1.7.25. By Tonelli's
