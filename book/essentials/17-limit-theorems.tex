@@ -52,7 +52,7 @@ Let $X_n,X$ be random variables on one probability space. \emph{Convergence in
 probability} means $\Prob(|X_n-X|\ge\eps)\to0$ for every $\eps>0$.
 \begin{tight}
   \item Almost sure convergence and convergence in $L^p$, $p\ge1$, each imply
-        convergence in probability.
+        convergence in probability (\bk{convergence:thm:implications}).
   \item Convergence in probability to $X$ implies convergence in distribution to
         $X$.
   \item Convergence in distribution to a \emph{constant} $c$ implies convergence
@@ -151,12 +151,12 @@ convergence in $L^1$.
 \begin{esspitfall}
 \emph{Without a mean, averaging does not help.} Let the $X_k$ be independent
 with the standard Cauchy law: density $\frac1{\pi(1+x^2)}$, characteristic
-function $e^{-|t|}$. Then $S_n/n$ has again the standard Cauchy law, for every
-$n$ (\exr{limit-theorems:exr:cauchy}).
+function $e^{-|t|}$. Then $\frac1n(X_1+\dots+X_n)$ has again the standard Cauchy
+law, for every $n$ (\exr{limit-theorems:exr:cauchy}).
 
 \emph{In the weak law, zero correlation cannot simply be dropped.} If all $X_k$
-are the same fair sign $X$, then $\frac{S_n}n=X$ for every $n$: nothing is
-averaged (Section~\bk{limit-theorems:sec:weak}).
+are the same fair sign $X=\pm1$, then $\frac1n(X_1+\dots+X_n)=X$ for every $n$:
+nothing is averaged (Section~\bk{limit-theorems:sec:weak}).
 \end{esspitfall}
 
 \esssection{The central limit theorem}
@@ -272,14 +272,18 @@ samples.
 
 \begin{esspitfall}
 \emph{The central limit theorem is about laws, not about the variables.} Let
-$T_n$ be the normalised sum $(S_n-n\mu)/(\sigma\sqrt n)$. There is no random
-variable $T$ with $T_n\to T$ in probability or almost surely
-(\bk{limit-theorems:prop:no-limit}). Only probabilities such as $\Prob(a<T_n\le
-b)$ converge, to $\Phi(b)-\Phi(a)$.
+$X_1,X_2,\dots$ be i.i.d.\ with mean $\mu$ and variance
+$\sigma^2\in(0,\infty)$, $S_n=X_1+\dots+X_n$ and
+$T_n=(S_n-n\mu)/(\sigma\sqrt n)$. There is no random variable $T$ with
+$T_n\to T$ in probability or almost surely (\bk{limit-theorems:prop:no-limit}).
+Only probabilities such as $\Prob(a<T_n\le b)$ converge, to
+$\Phi(b)-\Phi(a)$, where $\Phi$ is the distribution function of
+$\mathcal N(0,1)$.
 
-\emph{Without a finite variance the conclusion can fail.} For independent
-standard Cauchy variables there are no numbers $a_n>0$ and $b_n$ such that
-$(S_n-b_n)/a_n$ has a limit law $\mathcal N(c,s^2)$ with $s>0$.
+\emph{Without a finite variance the conclusion can fail.} For the
+sums $S_n$ of independent standard Cauchy variables there are no numbers
+$a_n>0$ and $b_n$ such that $(S_n-b_n)/a_n$ has a limit law
+$\mathcal N(c,s^2)$ with $s>0$.
 
 \emph{There is no rate in the theorem.} How large $n$ must be depends on the law
 of $X_1$ (Section~\bk{limit-theorems:sec:clt}).
@@ -293,22 +297,24 @@ of $X_1$ (Section~\bk{limit-theorems:sec:clt}).
         $X_n=(-1)^nX$ converges in distribution, but not in probability to any
         random variable.
   \item \exr{limit-theorems:exr:cdf-converse} (\stars{1}): if $F_{X_n}(x)\to
-        F_X(x)$ at every continuity point $x$ of $F_X$, then $X_n\Rightarrow X$.
+        F_X(x)$ at every continuity point $x$ of $F_X$, then
+        $X_n\Rightarrow X$ (convergence in distribution).
   \item \exr{limit-theorems:exr:bernstein} (\stars{3}): let $f$ be continuous on
         $[0,1]$ and $S_n$ binomial with parameters $n,p$. By the weak law, the
         Bernstein polynomials $B_n(p)=\E[f(S_n/n)]$ converge to $f(p)$,
         uniformly in $p\in[0,1]$ (Weierstrass approximation theorem).
   \item \exr{limit-theorems:exr:converse} (\stars{2}): for i.i.d.\ $X_k$ with
-        $\E[|X_1|]=\infty$, almost surely $|X_n|>n$ infinitely often, and
-        $S_n/n$ has a finite limit with probability $0$.
+        $\E[|X_1|]=\infty$ and $S_n=X_1+\dots+X_n$, almost surely
+        $|X_n|>n$ infinitely often, and $S_n/n$ has a finite limit with
+        probability $0$.
   \item \exr{limit-theorems:exr:empirical} (\stars{2}): for i.i.d.\ $X_k$ with
         distribution function $F$, let $F_n(x)$ be the proportion of the $k\le
         n$ with $X_k\le x$. For each $x$, $F_n(x)\to F(x)$ almost surely, and
         $\sqrt n\,(F_n(x)-F(x))\Rightarrow\mathcal N\bigl(0,F(x)(1-F(x))\bigr)$
         if $0<F(x)<1$.
-  \item \exr{limit-theorems:exr:cauchy} (\stars{2}): for independent standard
-        Cauchy variables $S_n/n$ is standard Cauchy for every $n$; so $S_n/n$
-        does not converge in probability to a constant, and $S_n/\sqrt n$ does
-        not converge in distribution.
+  \item \exr{limit-theorems:exr:cauchy} (\stars{2}): for the sums $S_n$ of
+        independent standard Cauchy variables, $S_n/n$ is standard Cauchy for
+        every $n$; so $S_n/n$ does not converge in probability to a
+        constant, and $S_n/\sqrt n$ does not converge in distribution.
 \end{tight}
 \end{essexercises}

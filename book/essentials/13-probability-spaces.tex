@@ -282,8 +282,10 @@ numbers. We look for a constant $c_0$ with $\limsup_nX_n/a_n=c_0$ almost surely.
   \item If the series diverges and the $X_n$ are independent, the second lemma
         gives: almost surely $X_n>c\,a_n$ for infinitely many $n$, so
         $\limsup_nX_n/a_n\ge c$.
-  \item Apply steps 2 and 3 to \emph{countably many} values $c$ that tend to the
-        critical value $c_0$: a countable union of null events is null.
+  \item Apply step 2 to \emph{countably many} values $c$ that decrease to the
+        critical value $c_0$, and step 3 to countably many that increase to
+        $c_0$ (or to $c_0$ itself). A countable union of null events is null; so
+        almost surely $\limsup_nX_n/a_n$ is both $\le c_0$ and $\ge c_0$.
 \end{steps}
 \end{essmethod}
 
@@ -300,7 +302,7 @@ lemmas,
   \limsup_{n\to\infty}\frac{X_n}{\log n}=1\qquad\text{almost surely.}
 \]
 
-The sequence $X_n/\log n$ itself does not converge: almost surely its lower
+The sequence $X_n/\log n$, $n\ge2$, does not converge: almost surely its lower
 limit is $0$. But the maximum $M_n=\max(X_1,\dots,X_n)$ satisfies $M_n/\log
 n\to1$ almost surely.
 \end{essex}

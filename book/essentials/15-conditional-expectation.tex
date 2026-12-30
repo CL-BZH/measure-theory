@@ -326,8 +326,8 @@ $Y$.
 \Needspace{25\baselineskip}
 \begin{essexercises}
 \begin{tight}
-  \item \exr{conditional-expectation:exr:one-event} (\stars{1}): for an event
-        $A$ with $0<\Prob(A)<1$,
+  \item \exr{conditional-expectation:exr:one-event} (\stars{1}): for an
+        integrable $X$ and an event $A$ with $0<\Prob(A)<1$,
         $\E[X]=\E[X\mid A]\,\Prob(A)+\E[X\mid A^c]\,\Prob(A^c)$. For a fair die
         and $A=\{X\ge5\}$ the averages are $\frac{11}2$ and $\frac52$, and
         $\frac{11}2\cdot\frac13+\frac52\cdot\frac23=\frac72$.
@@ -346,7 +346,7 @@ $Y$.
         integrable $X_1,\dots,X_n$ with the same law and sum $S$,
         $\E[X_1\mid S]=S/n$.
   \item \exr{conditional-expectation:exr:variance} (\stars{3}): the law of total
-        variance; so $\operatorname{Var}(\E[X\mid\mathcal
+        variance for $X\in L^2$; so $\operatorname{Var}(\E[X\mid\mathcal
         G])\le\operatorname{Var}(X)$. For the number $X$ of heads in $N$ tosses
         of a fair coin, where $N$ is the result of a fair die, $\E[X\mid
         N]=\frac N2$, $\operatorname{Var}(X\mid\sigma(N))=\frac N4$ and

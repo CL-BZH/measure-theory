@@ -343,8 +343,8 @@ $U_n[a,b]$ be the number of upcrossings completed by time $n$. Then
   (b-a)\,\E\bigl[U_n[a,b]\bigr]\le\E[(X_n-a)^+] .
 \]
 \inwords{buy at or below $a$, sell at or above $b$. For the submartingale
-$Y_n=(X_n-a)^+$ each upcrossing gains at least $b-a$. On average this strategy
-gains at most as much as holding all the time, that is,
+$Y_n=(X_n-a)^+$ each completed upcrossing gains at least $b-a$. On average this
+strategy gains at most as much as holding all the time, which gains
 $\E[Y_n-Y_0]\le\E[Y_n]$.}
 
 \emph{Example} (\bk{martingales:def:upcrossings}). The sequence
@@ -422,7 +422,6 @@ integrable random variable $Y$, almost surely and in $L^1$,
   (n\to\infty) .
 \]
 
-
 \emph{Example} (\bk{martingales:ex:digits}). Let $Y(\omega)=\omega$ on $[0,1)$
 with Lebesgue measure, and let $\mathcal F_n$ be the information on the first
 $n$ binary digits. For $\omega=0.7$ the predictions are
@@ -474,7 +473,8 @@ surely, although $\sum_k\frac1k$ diverges.
         non-negative supermartingale with $X_0=1$ and $c>0$,
         $\Prob(\sup_nX_n\ge c)\le\frac1c$. Likelihood ratios are an example.
   \item \exr{martingales:exr:zero-one} (\stars{1}): let $A$ be a tail event of
-        independent variables, and $\mathcal F_n=\sigma(X_1,\dots,X_n)$. Then
+        independent random variables $X_1,X_2,\dots$, and $\mathcal
+        F_n=\sigma(X_1,\dots,X_n)$. Then
         $\Prob(A\mid\mathcal F_n)=\Prob(A)$ for every $n$, and Lévy's upward
         theorem gives $\Prob(A)\in\{0,1\}$.
   \item \exr{martingales:exr:dyadic} (\stars{1}): on $[0,1)$ with Lebesgue

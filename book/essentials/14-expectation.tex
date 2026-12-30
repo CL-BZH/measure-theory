@@ -149,8 +149,8 @@ Let $\varphi$ be convex on an open interval $I$, and $X$ an integrable random
 variable with $X\in I$ almost surely.
 
 \emph{Step 1: $x_0=\E[X]$ is in $I$.} If $I$ has a finite left endpoint $a$,
-then $X-a>0$ almost surely, so $\E[X]-a>0$. The same argument applies to $b-X$
-for a finite right endpoint $b$.
+then $X-a>0$ almost surely, so $\E[X]-a>0$. If $I$ has a finite right endpoint
+$b$, then $b-X>0$ almost surely, so $b-\E[X]>0$.
 
 \emph{Step 2: a supporting line} (\bk{expectation:lem:support}). There is a
 slope $c\in\R$ with
@@ -229,9 +229,11 @@ Let $X$ be a random variable with density $p$, and $g$ a Borel function.
         $\lambda>0$, $-\frac1\lambda\log U$ is exponential with rate $\lambda$:
         its density is $\lambda e^{-\lambda y}$ on $(0,\infty)$.
   \item \emph{Otherwise} compute $\Prob(Y\le y)$, by splitting the domain into
-        pieces on which $g$ is monotone. Then differentiate in $y$. For $Z^2$,
-        start from $\Prob(Z^2\le y)=\Prob(-\sqrt y\le Z\le\sqrt y)$, $y>0$
-        (\exr{expectation:exr:chi-square}).
+        pieces on which $g$ is monotone. If $Y$ has a density, it is the
+        derivative of $y\mapsto\Prob(Y\le y)$ almost everywhere.
+
+        \emph{Example} (\exr{expectation:exr:chi-square}). For $Z^2$, start from
+        $\Prob(Z^2\le y)=\Prob(-\sqrt y\le Z\le\sqrt y)$, $y>0$.
   \item \emph{For a sum of independent variables} convolve the laws or multiply
         the characteristic functions.
 \end{steps}
@@ -364,8 +366,8 @@ differentiable on $(-1,1)$. It determines the law of $X$:
   \Prob(X=k)=\frac{G_X^{(k)}(0)}{k!}\qquad(k\ge0).
 \]
 
-\emph{Moments.} For every integer $j\ge1$, as $s$ increases to $1$, the
-derivative $G_X^{(j)}(s)$ increases to a limit $G_X^{(j)}(1^-)$, and
+\emph{Moments.} For every integer $j\ge1$, the derivative $G_X^{(j)}$ is
+increasing on $[0,1)$. Its limit as $s\to1^-$, written $G_X^{(j)}(1^-)$, is
 \[
   G_X^{(j)}(1^-)=\E\bigl[X(X-1)\cdots(X-j+1)\bigr]\in[0,\infty] .
 \]
