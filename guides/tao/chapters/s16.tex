@@ -18,7 +18,7 @@ Rolle, mean value theorem, the two fundamental theorems for continuous
   1.6.12) &
   Theorem~\bookref{differentiation:thm:ftc1} \\
 Translation is continuous in $L^1$ (Proposition~1.6.13) &
-  \bookref{lp:prop:translation}, for $1\le p<\infty$ \\
+  Proposition~\bookref{lp:prop:translation}, in $L^p$ for $1\le p<\infty$ \\
 Convolution, Steinhaus (Exercises~1.6.7, 1.6.8) &
   Exercises~\bookref{products:exr:convolution} (two integrable functions),
   \bookref{measurable-sets:exr:steinhaus} \\
@@ -92,8 +92,8 @@ it again and again:
         the function;
   \item combine the two.
 \end{itemize}
-The argument is explained before Proposition~1.6.13, and one instance is left to
-the reader (Exercise~1.6.17). The book proves the Lebesgue differentiation
+The argument is explained before Proposition~1.6.13, and several instances are
+left to the reader (Exercises~1.6.17, 1.6.39 and~1.6.47). The book proves the Lebesgue differentiation
 theorem in the same way, without giving a name to the pattern.
 
 \paragraph{The rising sun lemma in one dimension.} In dimension one Tao
@@ -133,8 +133,8 @@ shows one.\withnextfigure
 \end{tikzpicture}
 \caption{The rising sun lemma. The sun shines from the right, and the shaded
 regions are in the shadow of the graph of $F$. The points $x$ in the shadow are
-those for which $F(y)>F(x)$ for some $y>x$; they form the two red intervals. On
-$I_2$ the endpoints are at the same height, $F(a_2)=F(b_2)$. The interval $I_1$
+those for which $F(y)>F(x)$ for some $y>x$; they form the two red open intervals
+$I_1$, $I_2$, together with the point $a$. On $I_2$ the endpoints are at the same height, $F(a_2)=F(b_2)$. The interval $I_1$
 starts at the endpoint $a$ of the domain, and there only $F(b_1)\ge F(a_1)$ is
 true.}
 \label{tao:1.6:fig:sun}
@@ -194,8 +194,20 @@ most $1$, while the right side is $\frac12$. The hint to 1.6.13 below gives a
 correct equality.
 \end{pitfall}
 
+\begin{pitfall}[The point $a$ in the rising sun lemma]
+Lemma~1.6.17(ii) says that $F(y)\le F(x)$ for all $x\le y\le b$ if $x\in[a,b]$
+lies in none of the open intervals $I_n$. This is true for $a<x\le b$, but it
+can fail for $x=a$. For $F(x)=x$ on $[0,1]$ there is one interval,
+$I_1=(0,1)$; the point $0$ is not in $I_1$, and $F(1)>F(0)$.
+
+In the proof, $U$ contains only points of $(a,b)$, so nothing is said about $a$.
+The applications of the lemma are not affected, since one point has measure $0$.
+\end{pitfall}
+
 \begin{pitfall}[Misprints]
 \begin{itemize}
+  \item p.~117: the inequality for $g$ holds when $h$ is sufficiently close to
+        $0$, not to~$x$.
   \item p.~119: the continuity of $F$ is \emph{Exercise}~1.6.5, not
         ``Corollary~1.6.5'' (the mean value theorem).
   \item p.~121 and Exercise~1.6.20: the integral on the right side of the
@@ -209,6 +221,10 @@ correct equality.
   \item Definition~1.6.33, (1.30) and Exercise~1.6.40: the points are
         $x_0<\dots<x_n$, so the sums over the pairs $x_i,x_{i+1}$ run from $i=0$
         to $n-1$, not from $1$ to~$n$.
+  \item Proof of Proposition~1.6.34 (pp.~136--137): the difference of two bounded
+        monotone functions is of bounded \emph{variation}, not only bounded; and
+        the sum in the last line is
+        $\sum_i\max(F(x_{i+1})-F(x_i),0)$, as in~(1.30).
   \item Exercise~1.6.39: read $F(x)=\int_{[-\infty,x]}f(y)\,dy$, with two
         different variables.
   \item p.~141: the function $F$ to which a hypothesis is added is
@@ -501,9 +517,13 @@ $\int_{I_n}f\ge\lambda|I_n|$. Sum over~$n$:
 \]
 
 Now let $a\to-\infty$ and $b\to+\infty$. The sets $U_{a,b}$ increase to
-$\{f^*>\lambda\}$, and the right side converges by dominated convergence. If the
-measure of $\{f^*>\lambda\}$ is infinite, then $\lambda\le0$ by this inequality,
-and there is nothing to prove (with $0\cdot\infty=0$).
+$\{f^*>\lambda\}$, and the right side converges by dominated convergence. This
+gives the claim if the measure of $\{f^*>\lambda\}$ is finite.
+
+If this measure is infinite, then $\lambda\le0$, because the left side stays
+bounded above. For $\lambda<0$ the left side of the claim is $-\infty$. For
+$\lambda=0$ this left side is $0$ (with $0\cdot\infty=0$), and the limit of
+$0\le\int_{U_{a,b}}f$ is the claim.
 
 For Lemma~1.6.16, apply the inequality to $|f|$ and to $\kappa<\lambda$: the set
 of the lemma is contained in $\{|f|^*>\kappa\}$, whose measure is at most
@@ -757,7 +777,8 @@ $x=y-(y-x)\in E-E$.}
 (i) Give a compact $K\subset\R$ with $m(K)>0$ and $m(K\cap I)<|I|$ for
 every interval $I$ of positive length. (ii) Give a measurable
 $E\subset\R$ with $0<m(E\cap I)<|I|$ for every interval $I$ of positive
-length.
+length. (In both parts $I$ is bounded, as all the intervals of
+Definition~1.1.1.)
 \end{taoexercise}
 \solutionhead
 (i) \emph{Construction.} Enumerate $\Q\cap[0,1]$ as $q_1,q_2,\dots$ and let
