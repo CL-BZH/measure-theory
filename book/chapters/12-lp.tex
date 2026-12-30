@@ -1328,6 +1328,15 @@ $\langle f,g-h\rangle=\varphi(f)-\varphi(f)=0$ for all $f\in H$; with
 $f=g-h$ this gives $\|g-h\|^2=0$, so $g=h$.
 \end{proof}
 
+For $H=L^2(\mu)$ the theorem reads: every bounded linear functional on
+$L^2(\mu)$ is $f\mapsto\int fg\,d\mu$ for a unique $g\in L^2(\mu)$. This
+is the case $p=q=2$ of the duality theorem of
+\cref{lp:sec:duality}, obtained here without the Radon--Nikodym theorem
+and without assuming that $\mu$ is $\sigma$-finite.
+
+For instance, on $L^2([0,1])$ the functional
+$\varphi(f)=\int_0^{1/2}f\,dm$ is represented by $g=\ind_{[0,\frac12]}$.
+
 Here are the steps of the proof for $H=\R^2$ and $\varphi(x)=2x_1+x_2$. The
 kernel $V$ is the line $2x_1+x_2=0$. Take
 $f_0=(0,\frac52)$, so $\varphi(f_0)=\frac52$. Its projection on $V$ is
@@ -1369,15 +1378,6 @@ gives $z$ on the line $\varphi=1$ (grey, dashed), and $g=z/\|z\|^2$ (red
 arrow).}
 \label{lp:fig:riesz-rep}
 \end{figure}
-
-For $H=L^2(\mu)$ the theorem reads: every bounded linear functional on
-$L^2(\mu)$ is $f\mapsto\int fg\,d\mu$ for a unique $g\in L^2(\mu)$. This
-is the case $p=q=2$ of the duality theorem of
-\cref{lp:sec:duality}, obtained here without the Radon--Nikodym theorem
-and without assuming that $\mu$ is $\sigma$-finite.
-
-For instance, on $L^2([0,1])$ the functional
-$\varphi(f)=\int_0^{1/2}f\,dm$ is represented by $g=\ind_{[0,\frac12]}$.
 
 \begin{pitfall}[A value at a point is not a bounded functional]
 On $L^2([0,1])$ the value $f(0)$ is not defined, since $f$ is a class. On the
