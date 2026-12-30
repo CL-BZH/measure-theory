@@ -124,7 +124,9 @@ $\R^d\setminus E$ by a closed subset, with Exercise~1.2.7(iv).
         \emph{less than or equal to}~$x$, not ``less than $x$''.
   \item In Definition~1.3.6 read ``absolutely integrable \emph{if}'', not
         ``of''. In the hint of Exercise~1.3.2, the ``second inequality'' to
-        rearrange is an equality.
+        rearrange is an equality. In part~(iii) of the same exercise the set $E$
+        must have finite measure: otherwise $\ind_E$ is not absolutely
+        integrable.
   \item Tao's region in Exercise~1.3.13 is $0\le t\le f(x)$, the book's
         in Theorem~\bookref{products:thm:area} is $0\le t<f(x)$. The two
         regions have the same measure; the solution of 1.3.13 below shows this
@@ -336,8 +338,10 @@ $\varphi=\sup_k\varphi_k$ and $\psi=\inf_k\psi_k$ are measurable, and
 $\varphi\le f\le\psi$.
 
 For $j\ge1$ and every $k$, the set $\{\psi-\varphi>\frac1j\}$ lies in
-$\{\psi_k-\varphi_k>\frac1j\}$, a union of cells of $P_k$, of total length less
-than $\frac jk$, and of points. Let $k\to\infty$: this set is null. Hence
+$\{\psi_k-\varphi_k>\frac1j\}$. This last set is a union of open cells of $P_k$,
+of total length less than $\frac jk$, because
+$\frac1k>U(f,P_k)-L(f,P_k)=\int(\psi_k-\varphi_k)$. Let $k\to\infty$: the set
+$\{\psi-\varphi>\frac1j\}$ is null, for every $j$. Hence
 $\psi=\varphi=f$ a.e., and Exercise~1.3.3(iv) applies.
 (Theorem~\bookref{riemann-lebesgue:thm:agree} of the book.)}
 
@@ -351,7 +355,7 @@ $f$ itself is a candidate in both definitions, and the simple integral is
 monotone. (ii), (iv) A simple function may be changed on a null set.
 
 (iii) For $0<c<\infty$, the map $g\mapsto cg$ sends the simple functions below
-$f$ onto those below $cf$.
+$f$ onto those below $cf$; for $c=0$ both sides are $0$.
 
 (v), (vi) If $g_1\le f$ and $g_2\le g$ are simple, then $g_1+g_2\le f+g$; the
 same with $\ge$.
@@ -364,7 +368,8 @@ $\min(g,n)\le\min(f,n)$, and
 $\sum_i\min(c_i,n)\,m(E_i)\to\sum_ic_i\,m(E_i)$. (ix) The same with
 $g\ind_{\{|x|\le n\}}$ and Exercise~1.2.11.
 
-(x) Let $s=f+g$ be simple, bounded, with a support of finite measure. If
+(x) Let $s=f+g$ be simple, bounded, with a support of finite measure; the claim
+is $\int s=\underline\int f+\overline\int g$. If
 $\varphi\le f$ is simple, then $s-\varphi\ge g$, so
 $\overline\int g\le\int s-\int\varphi$. If $h\ge g$ is simple, then
 $s-\min(h,s)\le f$, so $\int s-\int h\le\underline\int f$.

@@ -247,7 +247,8 @@ translation invariance of Exercise~1.1.6(6), $T$ is Jordan measurable, and
 If $A,B,C$ are on one line, the triangle is a segment or a point, and both
 sides are $0$.
 
-\taohint{1.1.9}{Compact convex polytopes are Jordan measurable.}{the boundary
+\taohint{1.1.9}{Compact convex polytopes are Jordan measurable.}{for $d=1$ the
+polytope is an interval. Let $d\ge2$. The boundary
 of the polytope lies in finitely many hyperplanes. A bounded piece of a
 hyperplane is, after a permutation of the coordinates, contained in the graph
 of an affine function over a closed box, so this piece is Jordan null by
@@ -428,9 +429,9 @@ $m(B_i\setminus A_i)\le\eps\le1$, the right side is at most
 $\eps\,(m(E_1)+1+m(E_2))$.}
 
 \taohint{1.1.17}{Cut a polytope $P$ into finitely many polytopes, move each
-piece by a rotation and a translation, and suppose that the new pieces cover a
-polytope $Q$ and overlap only in their boundaries. Then $P$ and $Q$ have the
-same Jordan measure.}{a rotation has determinant $1$, so moving a piece
+piece by a rotation and a translation, and suppose that the union of the new
+pieces is a polytope $Q$ and that the new pieces overlap only in their
+boundaries. Then $P$ and $Q$ have the same Jordan measure.}{a rotation has determinant $1$, so moving a piece
 preserves its Jordan measure (Exercises~1.1.6(6) and~1.1.11). The overlaps lie
 in the boundaries of the pieces, which are Jordan null
 (Exercises~1.1.9 and~1.1.18(3)). So $m(P)$ and $m(Q)$ are the same sum.}
@@ -544,7 +545,8 @@ of tagged sums) if and only if $f$ is Darboux integrable (piecewise constant
 functions below and above $f$), and that the two integrals are then equal.
 \end{taoexercise}
 \solutionhead
-Let $M=\sup|f|$. For a partition $P=(x_0,\dots,x_n)$ of $[a,b]$, tagged or not,
+If $a=b$, both integrals are $0$. Let $a<b$, and let $M=\sup|f|$. For a
+partition $P=(x_0,\dots,x_n)$ of $[a,b]$, tagged or not,
 put $\delta x_i=x_i-x_{i-1}$ and
 \[
   L(f,P)=\sum_{i=1}^n\delta x_i\inf_{[x_{i-1},x_i]}f,\qquad
@@ -644,7 +646,9 @@ $U(f,P)-L(f,P)\le\eps(b-a)$ for a fine partition $P$
 (Theorem~\bookref{why-measure:thm:continuous} of the book). For a piecewise
 continuous $f$, isolate the finitely many break points in short intervals, whose
 terms contribute little because $f$ is bounded
-(Corollary~\bookref{why-measure:cor:piecewise} of the book).}
+(Corollary~\bookref{why-measure:cor:piecewise} of the book assumes also that
+$f$ has one-sided limits at these points; the present argument does not need
+them, so it covers $x\mapsto\sin\frac1x$ on $(0,1]$, with any value at $0$).}
 
 \taohint{1.1.24}{The Riemann integral on $[a,b]$ is linear and monotone, and
 the integral of $\ind_E$ is $m(E)$ for Jordan measurable $E\subset[a,b]$. No
