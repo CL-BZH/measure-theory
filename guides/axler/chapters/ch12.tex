@@ -238,9 +238,12 @@ $T_m$.
 \]
 The right side tends to $0$ as $N\to\infty$; therefore the left side is $0$.
 
-\axhint{12.9}{Let $C_k=B_1\cap\dots\cap B_k$ and $P(C_n)>0$. Show that
-$P(A\cap C_n)=P(B_1)\,P_{C_1}(B_2)\,P_{C_2}(B_3)\cdots
-P_{C_{n-1}}(B_n)\,P_{C_n}(A)$ for every event $A$.}{$P(C_k)\ge P(C_n)>0$, so all
+\axhint{12.9}{Let $C_k=B_1\cap\dots\cap B_k$ and $P(C_n)>0$. Show that, for
+every event $A$,
+\[
+  P(A\cap C_n)=P(B_1)\cdot P_{C_1}(B_2)\cdot P_{C_2}(B_3)\cdots
+  P_{C_{n-1}}(B_n)\cdot P_{C_n}(A) .
+\]}{$P(C_k)\ge P(C_n)>0$, so all
 the factors are defined. We have $P_{C_{k-1}}(B_k)=\frac{P(C_k)}{P(C_{k-1})}$
 and $P_{C_n}(A)=\frac{P(A\cap C_n)}{P(C_n)}$. In the product all numbers cancel
 except $P(A\cap C_n)$.}
