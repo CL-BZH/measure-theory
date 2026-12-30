@@ -13,9 +13,11 @@ mean: in probability (the weak law) and almost surely (the strong law).
 The \emph{central limit theorem} says how fast: the error is of order
 $\frac1{\sqrt n}$, and after rescaling by $\sqrt n$ its law is
 approximately normal, whatever the law of the summands, as long as it has
-a finite variance. These two theorems are the reason Monte Carlo methods,
-statistics, and empirical risk minimization work. Their proofs use almost
-everything in the book: truncation and Borel--Cantelli for the strong law,
+a finite and non-zero variance. These two theorems are the reason Monte Carlo
+methods,
+statistics, and empirical risk minimization work. Their proofs use a large part
+of the
+book: truncation and Borel--Cantelli for the strong law,
 together with the convergence of $L^2$-bounded martingales; and, for the
 central limit theorem, a new mode of convergence, convergence in
 distribution, which we characterize through characteristic functions by
@@ -70,6 +72,12 @@ because the left side is a Riemann sum of the continuous function $f$ on
 $[0,1]$. So $X_n\Rightarrow U$: a sequence of discrete laws converges to a
 law with a density, and no common probability space is needed.
 
+The law of the limit is unique: if $X_n\Rightarrow X$ and $X_n\Rightarrow
+Y$, then $\E[f(X)]=\E[f(Y)]$ for every bounded continuous $f$, and hence $X$
+and $Y$ have the same law (Step~3 of the proof of
+\cref{expectation:thm:uniqueness}). The limit variable itself is not unique:
+any variable with the same law can replace $X$.
+
 \begin{herefigure}
 \begin{tikzpicture}[x=1cm,y=1cm,
     mode/.style={draw,rounded corners=2pt,inner sep=5pt,font=\small,
@@ -89,10 +97,13 @@ law with a density, and no common probability space is needed.
 \caption{Modes of convergence of random variables. An arrow is
 an implication: almost sure convergence and convergence in $L^p$ each
 imply convergence in probability (\cref{convergence:thm:implications}, on
-a probability space, where $\|\cdot\|_1\le\|\cdot\|_p$), which implies convergence in distribution
+a probability space, where $\|\cdot\|_1\le\|\cdot\|_p$), which implies
+convergence in distribution
 (\cref{limit-theorems:exr:modes}). No arrow can be reversed in general;
-the typewriter of \cref{convergence:ex:bumps} converges in probability
-and in $L^p$ but not almost surely, and for a fair sign $X$ the constant
+of the bumps of \cref{convergence:ex:bumps} on $[0,1]$, the typewriter
+converges in probability and in $L^p$ but not almost surely, and the tall
+bumps $n\ind_{[1/n,2/n]}$ converge to $0$ almost surely but not in $L^p$; for a
+fair sign $X$ the constant
 sequence $X_n=-X$ converges to $X$ in distribution but not in
 probability.}
 \label{limit-theorems:fig:modes}
@@ -101,15 +112,19 @@ probability.}
 Convergence in distribution is
 implied by convergence in probability (proved in
 \cref{limit-theorems:exr:modes}; not used below), hence by the other
-modes (\cref{limit-theorems:fig:modes}). The converse fails: if $X$ is a fair sign, $\Prob(X=1)=
+modes (\cref{limit-theorems:fig:modes}). The converse fails: if $X$ is a fair
+sign, $\Prob(X=1)=
 \Prob(X=-1)=\frac12$, and $X_n=-X$ for every $n$, then $X_n$ has the
 same law as $X$, so $X_n\Rightarrow X$; but $|X_n-X|=2|X|=2$, so
 $\Prob(|X_n-X|\ge1)=1$ for every $n$ and $X_n$ does not converge to $X$ in
-probability. Testing only with continuous $f$ is essential:
+probability.
+
+Testing only with continuous $f$ is essential:
 $X_n=\frac1n$ converges to $0$ in every sense, but for the discontinuous
 $f=\ind_{(-\infty,0]}$,
-$\E[f(X_n)]=\Prob(X_n\le0)=0\not\to1=\Prob(0\le0)$. The next proposition
-says that this is the only kind of exception for distribution functions.
+$\E[f(X_n)]=\Prob(X_n\le0)=0\not\to1=\Prob(0\le0)$. Here the distribution
+function of the limit jumps at $0$. The next proposition says that
+distribution functions can fail to converge only at such points.
 
 \begin{proposition}[Distribution functions]
 \label{limit-theorems:prop:cdf}
@@ -145,7 +160,8 @@ $\ind_{(-\infty,x]}$ and $g$.\withnextfigure
   % g: ramp on [x, x+delta]
   \draw[bookpitfall,thick] (-3.2,1.05) -- (0,1.05) -- (1.2,0.05) -- (3.2,0.05);
   % h: ramp on [x-delta, x]
-  \draw[bookaccent,thick] (-3.2,0.95) -- (-1.2,0.95) -- (0,-0.05) -- (3.2,-0.05);
+  \draw[bookaccent,thick] (-3.2,0.95) -- (-1.2,0.95) -- (0,-0.05) --
+  (3.2,-0.05);
   \foreach \x/\l in {-1.2/{x-\delta},0/{x},1.2/{x+\delta}}
     \draw (\x,0.04) -- (\x,-0.04) node[below,font=\scriptsize] {$\l$};
   \node[bookpitfall,font=\small] at (0.95,0.62) {$g$};
@@ -234,8 +250,9 @@ $n=10\,000$ and $\eps=0.02$, the proportion of heads satisfies
 (The central limit theorem below gives a far smaller approximate value,
 about $6\cdot10^{-5}$: here $0.02$ is four standard deviations
 $\sqrt{C/n}=0.005$, and $2(1-\Phi(4))\approx6.3\cdot10^{-5}$.)
-Independence is not needed, only
-uncorrelatedness; but finite variances are. The strong law removes both
+
+Independence is not needed, only uncorrelatedness; but the proof uses finite
+variances. The strong law removes both
 the variance assumption and the restriction to convergence in probability,
 for i.i.d.\ variables.
 
@@ -271,7 +288,7 @@ $\frac{S_n}n\to\mu$ almost surely (and in $L^1$).
 \end{theorem}
 
 \begin{proof}
-The difficulty is that the $X_k$ may have no variance, so that the
+The difficulty is that the $X_k$ may have infinite variance, so that the
 $L^2$ arguments of the weak law are not available. The plan: replace
 $X_k$ by a bounded variable $Y_k$ (truncation), show that this changes
 only finitely many terms and does not change the limit of the means, bound
@@ -353,7 +370,7 @@ sequences of independent exponential variables.\withnextfigure
 \caption{Five runs of the running average $S_n/n$ of independent
 exponential variables with mean $1$, on a logarithmic $n$-axis (seed $5$,
 \texttt{tools/chapter17\_figures.py}; vertical range $[0.4,1.6]$, values
-outside are cut off). Every run converges to $1$ (strong
+outside are cut off). Almost surely, a run converges to $1$ (strong
 law); the dashed curves $1\pm\frac2{\sqrt n}$, two standard deviations
 $\frac{2\sigma}{\sqrt n}$ with $\sigma=1$, show the size of the
 fluctuations predicted by the central limit theorem. At $n=10\,000$ the five
@@ -365,9 +382,9 @@ $\figval{lln}{max}$.}
 \begin{intuition}
 The strong law says more than the weak law: not only is $S_n/n$ likely to
 be close to $\mu$ for each large $n$, but along almost every sample path
-it actually converges. Integrability is exactly the right hypothesis: if
-$\E[|X_1|]=\infty$, then $|X_n|>n$ infinitely often, almost surely, and
-$S_n/n$ has no finite limit (proved in
+it actually converges. For i.i.d.\ variables, integrability is exactly the
+right hypothesis: if $\E[|X_1|]=\infty$, then, almost surely, $|X_n|>n$
+infinitely often and $S_n/n$ has no finite limit (proved in
 \cref{limit-theorems:exr:converse}).
 \end{intuition}
 
@@ -388,7 +405,8 @@ $x\mapsto\sin(tx)$ are bounded continuous functions, so
 $\E[\cos(tX_n)]\to\E[\cos(tX)]$ and $\E[\sin(tX_n)]\to\E[\sin(tX)]$; hence
 $\varphi_{X_n}(t)=\E[\cos(tX_n)]+i\,\E[\sin(tX_n)]\to\varphi_X(t)$.
 
-($\Leftarrow$) \emph{Step 1: continuous $f$ with bounded support.} As in
+($\Leftarrow$) \emph{Step 1: continuous $f$ with bounded support.} Write
+$\|f\|_\infty=\sup|f|$. As in
 the proof of \cref{expectation:thm:uniqueness}, let $Z$ be standard normal
 and independent of $X_n$ (and of $X$): on each of the probability spaces
 of the $X_n$ and of $X$, enlarged as in that proof. For $\sigma>0$, $X_n+\sigma
@@ -550,6 +568,63 @@ theorem $T_n\Rightarrow Z$, and since $\Phi$ is continuous,
 functions at every $x$.
 \end{proof}
 
+The mode of convergence in this theorem cannot be improved to convergence in
+probability: the sums keep moving.
+
+\begin{proposition}[No limit in probability]
+\label{limit-theorems:prop:no-limit}
+Let $X_1,X_2,\ldots$ be i.i.d.\ with mean $\mu$ and variance
+$\sigma^2\in(0,\infty)$, and $T_n=(S_n-n\mu)/(\sigma\sqrt n)$. There is no
+random variable $T$ with $T_n\to T$ in probability, hence none with
+$T_n\to T$ almost surely.
+\end{proposition}
+
+\begin{proof}
+We may assume $\mu=0$ and $\sigma=1$, as in the previous proof. We compare
+$T_n$ with $T_{2n}$. Let
+\[
+  D_n=T_{2n}-T_n,\qquad
+  \tilde T_n=\frac{X_{n+1}+\dots+X_{2n}}{\sqrt n},\qquad
+  c=1-\frac1{\sqrt2}.
+\]
+
+\emph{Step 1: the law of $D_n$ does not concentrate at $0$.} Since
+$S_{2n}=\sqrt n\,(T_n+\tilde T_n)$,
+\[
+  D_n=\frac{T_n+\tilde T_n}{\sqrt2}-T_n=-c\,T_n+\frac1{\sqrt2}\tilde T_n .
+\]
+The variables $T_n$ and $\tilde T_n$ are independent
+(\cref{probability-spaces:prop:grouping}) and have the same law. Let
+$t\in\R$. By \cref{expectation:prop:cf}(ii) and (iii), and since
+$\varphi_{T_n}(s)\to e^{-s^2/2}$ for every $s$ (proof of
+\cref{limit-theorems:thm:clt}),
+\[
+  \varphi_{D_n}(t)=\varphi_{T_n}(-ct)\,\varphi_{T_n}\Bigl(\frac t{\sqrt2}
+  \Bigr)\to e^{-c^2t^2/2}\,e^{-t^2/4}=e^{-(2-\sqrt2)t^2/2},
+\]
+because $c^2+\frac12=\bigl(1-\sqrt2+\frac12\bigr)+\frac12=2-\sqrt2$. For
+$t=1$ the limit is less than $1$.
+
+\emph{Step 2: a limit in probability would give the limit $1$.} Suppose
+that $T_n\to T$ in probability, and let $\eps>0$. If $|D_n|\ge\eps$, then
+$|T_{2n}-T|\ge\frac\eps2$ or $|T_n-T|\ge\frac\eps2$; hence
+\[
+  \Prob(|D_n|\ge\eps)\le\Prob\Bigl(|T_{2n}-T|\ge\frac\eps2\Bigr)
+  +\Prob\Bigl(|T_n-T|\ge\frac\eps2\Bigr)\to0 .
+\]
+For real $y$, $|e^{iy}-1|=\bigl|\int_0^ye^{is}\,ds\bigr|\le|y|$, and
+$|e^{iy}-1|\le2$. Splitting according to $|D_n|<\eps$ or $|D_n|\ge\eps$,
+\[
+  |\varphi_{D_n}(1)-1|\le\E\bigl[|e^{iD_n}-1|\bigr]
+  \le\eps+2\,\Prob(|D_n|\ge\eps),
+\]
+so $\limsup_n|\varphi_{D_n}(1)-1|\le\eps$ for every $\eps>0$, and
+$\varphi_{D_n}(1)\to1$. This contradicts Step~1; therefore $T_n$ has no limit
+in probability. Almost sure convergence implies convergence in probability
+(\cref{convergence:thm:implications}(iv)), so there is no almost sure limit
+either.
+\end{proof}
+
 \Cref{limit-theorems:fig:cf} shows the convergence of characteristic
 functions on which the proof rests, for uniform variables, and
 \cref{limit-theorems:fig:clt} shows the convergence of distribution
@@ -615,9 +690,10 @@ laws. Data from \texttt{tools/chapters\_02\_17\_figures.py}.}
 $(S_n-np)/\sqrt{np(1-p)}$, $p=0.3$, for $n=4,16,64$, against $\Phi$
 (computed exactly, \texttt{tools/chapter17\_figures.py}). The largest
 vertical distance is $\figval{clt}{d4}$, $\figval{clt}{d16}$ and
-$\figval{clt}{d64}$: it is halved each time
+$\figval{clt}{d64}$: it is about halved each time
 $n$ is multiplied by $4$, a rate $\frac1{\sqrt n}$ (the Berry--Esseen
-theorem, not proved here, guarantees this rate when $\E[|X_1|^3]<\infty$:
+theorem, not proved here, bounds the distance by a constant times
+$\frac1{\sqrt n}$ when $\E[|X_1|^3]<\infty$:
 Durrett, \emph{Probability: Theory and Examples}, 5th ed.,
 Theorem~3.4.17).}
 \label{limit-theorems:fig:clt}
@@ -626,14 +702,24 @@ Theorem~3.4.17).}
 \begin{pitfall}[What the central limit theorem does not say]
 \emph{It is a statement about laws.} The variables
 $T_n=(S_n-n\mu)/(\sigma\sqrt n)$ converge in distribution, not in
-probability or almost surely: no random variable is the limit of
-$T_n(\omega)$. Only probabilities such as $\Prob(a<T_n\le b)$ converge, to
-$\Phi(b)-\Phi(a)$.
+probability or almost surely (\cref{limit-theorems:prop:no-limit}): no
+random variable is the limit of $T_n(\omega)$. What converges is
+probabilities such as $\Prob(a<T_n\le b)$, to $\Phi(b)-\Phi(a)$.
 
-\emph{A finite variance is needed.} For i.i.d.\ Cauchy variables,
-$S_n/n$ has the same Cauchy law for every $n$
-(\cref{limit-theorems:exr:cauchy}): no normalization of the sums gives a
-normal limit.
+\emph{Without a finite variance the conclusion can fail.} For i.i.d.\ Cauchy
+variables, $S_n/n$ has the same Cauchy law for every $n$
+(\cref{limit-theorems:exr:cauchy}), and no choice of numbers $a_n>0$ and
+$b_n$ gives $(S_n-b_n)/a_n$ a limit law $\mathcal N(m,s^2)$ with $s>0$.
+Indeed the characteristic function of $(S_n-b_n)/a_n$ has modulus
+$e^{-n|t|/a_n}$; if it converged to $e^{-s^2t^2/2}$ for every $t$, then $t=1$
+would give $\frac n{a_n}\to\frac{s^2}2$ and $t=2$ would give
+$\frac{2n}{a_n}\to2s^2$, that is $\frac n{a_n}\to s^2\ne\frac{s^2}2$.
+
+But an infinite variance does not always exclude a normal limit, with
+another normalization: if $X_1$ is symmetric with $\Prob(|X_1|>x)=x^{-2}$ for
+$x\ge1$, then $\E[X_1^2]=\infty$ and $S_n/\sqrt{n\log n}\Rightarrow
+\mathcal N(0,1)$ (Durrett, \emph{Probability: Theory and Examples}, 5th ed.,
+Example~3.4.13).
 
 \emph{It gives no rate.} The theorem says nothing about how large $n$ must
 be for the normal approximation to be good; that depends on the law of
@@ -642,12 +728,14 @@ in its caption).
 \end{pitfall}
 
 \begin{keyidea}[What the two theorems say together]
-For i.i.d.\ variables with mean $\mu$ and variance $\sigma^2$,
+For i.i.d.\ variables with mean $\mu$ and variance
+$\sigma^2\in(0,\infty)$, and large $n$,
 \[
-  \frac{S_n}n\approx\mu+\frac\sigma{\sqrt n}Z,\qquad Z\sim\mathcal N(0,1).
+  \frac{S_n}n\approx\mu+\frac\sigma{\sqrt n}Z,\qquad Z\sim\mathcal N(0,1),
 \]
-The strong law gives the first term, the central limit theorem the
-second. The universality is striking: only $\mu$ and $\sigma$ survive in
+where $\approx$ means that the two sides have nearly the same law. The strong
+law gives the first term, the central limit theorem the second. The
+universality is striking: only $\mu$ and $\sigma$ survive in
 the limit; every other feature of the law of $X_1$ is washed out.
 \end{keyidea}
 
@@ -665,16 +753,22 @@ takes integer values) the approximation gives $\figval{clt}{corrected}$.
 \begin{mlthread}[Generalization, Monte Carlo and minibatches]
 The empirical risk $\frac1n\sum_{k\le n}\ell(\theta;x_k)$ of a fixed model
 on i.i.d.\ data converges almost surely to the true risk
-$\E[\ell(\theta;X)]$ by the strong law, with fluctuations of order
-$\frac\sigma{\sqrt n}$ by the central limit theorem; turning this into a
-statement uniform over all models $\theta$ is the subject of
-generalization bounds. Monte Carlo estimates of $\E[g(X)]$ have error
-$\approx\frac\sigma{\sqrt n}Z$, which gives confidence intervals and the
-rule that a tenfold gain in accuracy costs a hundredfold more samples. A
-minibatch gradient is an average of $B$ i.i.d.\ per-example gradients:
-its noise has covariance $\frac1B$ times that of one example and is
-approximately Gaussian, the starting point of stochastic differential
-equation models of SGD.
+$\E[\ell(\theta;X)]$ by the strong law, if the loss $\ell(\theta;X)$ is
+integrable. If the loss has a finite standard deviation $\sigma>0$, the
+fluctuations are of order $\frac\sigma{\sqrt n}$ by the central limit
+theorem. Turning this into a statement uniform over all models $\theta$ is
+the subject of generalization bounds.
+
+Monte Carlo estimates of $\E[g(X)]$ have error
+$\approx\frac\sigma{\sqrt n}Z$ in law, where $\sigma$ is now the standard
+deviation of $g(X)$. This gives confidence intervals and the rule that a
+tenfold gain in accuracy costs a hundred times as many samples.
+
+A minibatch gradient is an average of $B$ per-example gradients, i.i.d.\ when
+the examples are drawn with replacement. If they have finite second moments,
+the noise has covariance $\frac1B$ times that of one example, and for large
+$B$ each of its coordinates is approximately Gaussian: this is the starting
+point of stochastic differential equation models of SGD.
 \end{mlthread}
 
 \begin{sources}
@@ -682,10 +776,13 @@ equation models of SGD.
 Chebyshev's inequality; the strong law and the central limit theorem are
 not treated.
 
-\textbf{Tao.} Not covered.
+\textbf{Tao.} Exercise~1.5.19 introduces convergence in distribution, through
+distribution functions; the laws of large numbers and the central limit
+theorem are not covered.
 
 \textbf{Capi\'nski \& Kopp.} Chapter~8: modes of convergence (8.1),
-convergence in probability (8.2.1), weak laws for i.i.d.\ variables
+convergence in probability (8.2.1), weak laws for independent variables
+with bounded variances (Theorem~8.8) and for i.i.d.\ variables
 (Theorems~8.10, 8.12), the Borel--Cantelli lemmas (8.2.3), strong laws
 (Theorem~8.18 with fourth moments, Kolmogorov's inequality 8.19 and
 Theorem~8.20 for series, and Theorem~8.21 for i.i.d.\ integrable
@@ -704,14 +801,17 @@ price of assuming that the limit is a characteristic function.
         $f$; then distribution functions converge at continuity points of
         the limit (and conversely,
         \cref{limit-theorems:exr:cdf-converse}).
-  \item Weak law: uncorrelated, equal means, bounded variances
-        $\Rightarrow S_n/n\to\mu$ in $L^2$ with error $\le\sqrt{C/n}$.
-  \item Strong law (Kolmogorov): i.i.d.\ integrable $\Rightarrow
-        S_n/n\to\mu$ a.s.\ and in $L^1$; proof by truncation,
+  \item Weak law: if the $X_k$ are uncorrelated, with the same mean $\mu$ and
+        variances at most $C$, then $S_n/n\to\mu$ in $L^2$, with error at
+        most $\sqrt{C/n}$ in the norm of $L^2$.
+  \item Strong law (Kolmogorov): if the $X_k$ are i.i.d.\ and integrable,
+        then $S_n/n\to\mu$ a.s.\ and in $L^1$; proof by truncation,
         Borel--Cantelli, an $L^2$ martingale and Kronecker's lemma.
-  \item Lévy: $\varphi_{X_n}\to\varphi_X$ pointwise $\iff X_n\Rightarrow X$.
-  \item CLT: i.i.d.\ with finite variance $\Rightarrow
-        (S_n-n\mu)/(\sigma\sqrt n)\Rightarrow\mathcal N(0,1)$.
+  \item Lévy: $\varphi_{X_n}\to\varphi_X$ pointwise if and only if
+        $X_n\Rightarrow X$.
+  \item CLT: for i.i.d.\ variables with variance $\sigma^2\in(0,\infty)$,
+        $(S_n-n\mu)/(\sigma\sqrt n)\Rightarrow Z\sim\mathcal N(0,1)$; there
+        is no limit in probability.
 \end{itemize}
 \end{chaptersummary}
 
@@ -723,7 +823,9 @@ price of assuming that the limit is a characteristic function.
 (i) Show that convergence in probability implies convergence in
 distribution. (ii) Show that if $X_n\Rightarrow c$ for a constant $c$,
 then $X_n\to c$ in probability. (iii) Give an example where $X_n\Rightarrow
-X$ but $X_n$ does not converge in probability.
+X$ but $X_n$ does not converge to $X$ in probability, and one where
+$X_n\Rightarrow X$ but $X_n$ does not converge in probability to any random
+variable.
 \end{exercise}
 
 \begin{exercise}[Distribution functions, converse]
@@ -741,7 +843,8 @@ with all $c_j$ continuity points.}
 Let $f$ be continuous on $[0,1]$ and
 \[
   B_n(p)=\sum_{k=0}^{n}f\Bigl(\frac kn\Bigr)\binom nkp^k(1-p)^{n-k}.
-\] Using $B_n(p)=\E[f(S_n/n)]$ for $S_n$ binomial
+\]
+Using $B_n(p)=\E[f(S_n/n)]$ for $S_n$ binomial
 with parameters $n,p$ and the weak law, show that $B_n\to f$ uniformly on
 $[0,1]$. (This proves the Weierstrass approximation theorem.)
 \end{exercise}
@@ -749,8 +852,8 @@ $[0,1]$. (This proves the Weierstrass approximation theorem.)
 \begin{exercise}[Integrability is necessary]
 \label{limit-theorems:exr:converse}
 Let $X_1,X_2,\ldots$ be i.i.d.\ with $\E[|X_1|]=\infty$. Show that
-$\Prob(|X_n|>n\text{ i.o.})=1$, and deduce that $S_n/n$ converges with
-probability $0$.
+$\Prob(|X_n|>n\text{ for infinitely many }n)=1$, and deduce that $S_n/n$
+converges to a finite limit with probability $0$.
 \end{exercise}
 
 \begin{exercise}[Empirical distribution functions]
@@ -765,9 +868,10 @@ surely for each $x$, and that $\sqrt n(F_n(x)-F(x))\Rightarrow
 \label{limit-theorems:exr:cauchy}
 The standard Cauchy law has density $\frac1{\pi(1+x^2)}$ and, as we admit
 (Durrett, \emph{Probability: Theory and Examples}, 5th ed.,
-Example~3.3.16), characteristic function $e^{-|t|}$. Show that it has no mean,
-and that if
+Example~3.3.16), characteristic function $e^{-|t|}$. Show that a variable
+with this law is not integrable, and that if
 $X_1,X_2,\ldots$ are i.i.d.\ Cauchy, $S_n/n$ is again standard Cauchy for
-every $n$: averaging does not help, and neither the law of large numbers
-nor the central limit theorem applies.
+every $n$: averaging does not help. Deduce that $S_n/n$ does not converge
+in probability to a constant, and that $S_n/\sqrt n$ does not converge in
+distribution.
 \end{exercise}

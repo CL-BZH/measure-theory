@@ -1,8 +1,9 @@
 % Essentials of Chapter 17: Limit Theorems
 \esschapter{ch:limit-theorems}{Limit Theorems}{For i.i.d.\ variables,
-$S_n/n\to\mu$ almost surely as soon as the mean exists (strong law), and
-the fluctuations around $n\mu$ are of size $\sigma\sqrt n$ and Gaussian
-(central limit theorem). Characteristic functions are the tool for
+$S_n/n\to\mu$ almost surely as soon as they are integrable (strong law). If
+the variance $\sigma^2$ is finite and not zero, the fluctuations of $S_n$
+around $n\mu$ are of size $\sigma\sqrt n$ and approximately Gaussian (central
+limit theorem). Characteristic functions are the tool for
 convergence in distribution.}
 
 \esssection{Convergence in distribution}
@@ -23,7 +24,8 @@ of the distribution functions at all continuity points of $F_X$ implies
 $X_n\Rightarrow X$ (\exr{limit-theorems:exr:cdf-converse}).
 \end{essthm}
 
-\begin{essthm}[2]{Comparison with the other modes (\exr{limit-theorems:exr:modes})}{}
+\begin{essthm}[2]{Comparison with the other modes
+(\exr{limit-theorems:exr:modes})}{}
 Let $X_n,X$ be random variables on one probability space $(\Omega,\mathcal
 F,\Prob)$. Convergence in probability ($\Prob(|X_n-X|\ge\eps)\to0$ for every
 $\eps>0$) implies convergence in distribution, $X_n\Rightarrow X$. Conversely,
@@ -64,12 +66,14 @@ If $x_1,x_2,\dots$ are real numbers and $\sum_kx_k/k$ converges, then
 $\frac1n\sum_{k\le n}x_k\to0$.
 \end{essthm}
 
-\begin{essthm}[3]{Kolmogorov's strong law of large numbers}{limit-theorems:thm:strong}
+\begin{essthm}[3]{Kolmogorov's strong law of large
+numbers}{limit-theorems:thm:strong}
 Let $X_1,X_2,\dots$ be independent, identically distributed (i.i.d.) random
 variables on a probability space $(\Omega,\mathcal F,\Prob)$, integrable, with
 mean $\mu$, and let $S_n=X_1+\dots+X_n$. Then $\frac{S_n}n\to\mu$ almost
 surely and in $L^1$. Integrability is necessary: if $\E[|X_1|]=\infty$, $S_n/n$
-converges to a finite limit with probability $0$ (\exr{limit-theorems:exr:converse}).
+converges to a finite limit with probability $0$
+(\exr{limit-theorems:exr:converse}).
 \end{essthm}
 
 \begin{essproof}[2]{strong law, the plan}{limit-theorems:thm:strong}
