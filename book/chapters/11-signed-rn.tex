@@ -317,7 +317,7 @@ $\nu(C)\le0$.
   \input{figures/hahn}
   \draw[->] (-0.2,0) -- (8.5,0) node[right] {$x$};
   \draw[->] (0,-1.2) -- (0,2.0);
-  \node[bookaccent,right] at (1.2,1.75) {$h$};
+  \node[bookaccent,above] at (1.33,1.62) {$h$};
   \node[below,font=\scriptsize] at (8,-0.05) {$1$};
 \end{tikzpicture}
 \caption{The signed measure $\nu(A)=\int_Ah\,dm$ on $[0,1]$, with
@@ -1004,11 +1004,12 @@ measure on $[0,1]$ with all three parts.\withnextfigure
   \node[font=\scriptsize,bookpitfall,anchor=west] at (1.11,0.265) {$F_{sc}$};
 \end{tikzpicture}
 \caption{A distribution function with all three parts of
-\cref{signed-rn:prop:three-parts}: $F=F_d+F_{ac}+F_{sc}$, with $F_d$
-(dotted) the atoms of mass $0.2$ at $0.25$ and $0.1$ at $0.7$, $F_{ac}(x)=
-0.4x$ on $[0,1]$ (dashed orange, density $0.4\ind_{[0,1]}$) and $F_{sc}$
-equal to $0.3$ times the Cantor function (dashed red, carried by the
-Cantor set). $F$ jumps at the atoms, has slope $0.4$ at almost every point
+\cref{signed-rn:prop:three-parts}: $F=F_d+F_{ac}+F_{sc}$ (solid blue), with
+$F_d$ (dotted grey) the distribution function of the atoms, of mass $0.2$ at
+$0.25$ and $0.1$ at $0.7$, $F_{ac}(x)=0.4x$ on $[0,1]$ (dashed orange, density
+$0.4\ind_{[0,1]}$) and $F_{sc}$ equal to $0.3$ times the Cantor function
+(dashed red; its measure is carried by the Cantor set). $F$ jumps at the
+atoms, has slope $0.4$ at almost every point
 of $[0,1]$, and the rest of its growth, $0.3$, happens on a null set. For instance
 $F(0.25^-)=0.1+0.3\cdot\frac13=\figval{three-parts}{left}$ and
 $F(0.25)=\figval{three-parts}{at}$. Data from
@@ -1067,8 +1068,9 @@ by numerical integration in \texttt{tools/chapters\_02\_17\_figures.py}.}
 
 \begin{sources}
 \textbf{Axler.} Chapter~9 treats real and complex measures: total
-variation (9A, 9.8--9.18), the Hahn decomposition (9.23, with the same
-proof as ours), singular measures (9.28), the Jordan decomposition (9.30),
+variation (9A, 9.8--9.18), the Hahn decomposition (9.23, with almost the same
+proof as ours: unions of the sets $A_k$ first, then an intersection), singular
+measures (9.28), the Jordan decomposition (9.30),
 absolute continuity (9.32), the Lebesgue decomposition (9.35), and the
 Radon--Nikodym theorem (9.36), proved by von Neumann's Hilbert space
 argument (it needs the Riesz representation of $L^2$, Chapter~8).
