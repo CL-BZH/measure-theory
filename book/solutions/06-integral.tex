@@ -47,9 +47,13 @@ For $k=1,2,4$ the bounds are
 $\frac{0.5}{0.9}\approx0.5556$, $\frac{1/3}{0.81}\approx0.4115$ and
 $\frac{0.2}{0.6561}\approx0.3048$. Higher powers help at first, because
 they weigh large values more. But $(k+1)0.9^k$ is largest when
-$\frac{1}{k+1}=-\log0.9\approx0.1054$, that is $k\approx8.5$: for $k=8$ and
-$k=9$ the bound is $\frac{1}{9\cdot0.9^8}\approx\frac{1}{10\cdot0.9^9}
-\approx0.2581$, and for larger $k$ it grows again (to $+\infty$). The best
+$\frac{1}{k+1}=-\log0.9\approx0.1054$, that is $k\approx8.5$. For the
+integers $k=8$ and $k=9$ on both sides the bound is the same, because
+$10\cdot0.9^9=9\cdot0.9^8$:
+\[
+  \frac{1}{9\cdot0.9^8}=\frac{1}{10\cdot0.9^9}\approx0.2581 .
+\]
+For larger $k$ the bound grows again (to $+\infty$). The best
 of these bounds, about $0.26$, is still far from $0.1$: Markov's inequality
 uses only one number, $\E[U^k]$, about the distribution.
 
@@ -116,7 +120,9 @@ $-\frac{n}{n+1}(1-\frac xn)^{n+1}$, so the integral is
 $\frac{n}{n+1}\bigl(1-(1-\frac1n)^{n+1}\bigr)$. For $n=1$:
 $\frac12(1-0)=0.5$. For $n=10$:
 $\frac{10}{11}(1-0.9^{11})=0.9091\cdot(1-0.3138)\approx0.6238$. The
-approach to $0.6321$ is slow, like $\frac1n$.
+approach to $0.6321$ is slow: the difference is $0.0083$ for $n=10$, and the
+same formula gives $0.0008$ for $n=100$, about ten times less for an $n$ ten
+times larger.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:differentiation}

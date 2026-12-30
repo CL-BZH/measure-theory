@@ -164,16 +164,16 @@ partition of the $x$-axis.
   declare function={f(\x)=0.5+0.35*sin(360*\x)+0.1*\x;}]
   \foreach \y in {0.25,0.5,0.75,1} \draw[black!12] (0,\y) -- (1,\y);
   \draw[thick,bookpitfall!60,domain=0:1,samples=150] plot (\x,{f(\x)});
-  \input{figures/level-sets}
   \draw[->] (0,0) -- (1.05,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,1.05);
+  \input{figures/level-sets}
   \foreach \y/\l in {0.25/\frac14,0.5/\frac12,0.75/\frac34,1/1}
     \node[left] at (0,\y) {$\l$};
   \node[below] at (0,-0.08) {$0$};
   \node[below] at (1,-0.08) {$1$};
-  \node[bookaccent] at (0.42,0.98) {$\frac34$ on a set of length
+  \node[bookaccent,anchor=west] at (0.42,0.87) {$\frac34$ on a set of length
     $\figval{level-sets}{len3}$};
-  \node[bookdef] at (0.83,0.56) {$\frac12$: $\figval{level-sets}{len2}$};
+  \node[bookdef] at (0.82,0.6) {$\frac12$: $\figval{level-sets}{len2}$};
   \node[bookexample] at (0.72,0.14) {$\frac14$:
     $\figval{level-sets}{len1}$};
 \end{tikzpicture}
@@ -181,7 +181,8 @@ partition of the $x$-axis.
 the function $f$ of \cref{measurable-functions:fig:simple} (pale red),
 drawn with one colour per value: $0$ (grey), $\frac14$ (orange), $\frac12$
 (green), $\frac34$ (blue). The thick bars under the axis mark, in the same
-colours, the level sets $\{\varphi_2=c\}$, each a union of intervals. The
+colours, the level sets $\{\varphi_2=c\}$, each a union of intervals; the
+numbers next to the graph are the lengths of these sets. The
 integral adds ``value times length of the level set''. Lengths computed by
 \texttt{tools/chapter6\_figures.py}.}
 \label{integral:fig:level-sets}
@@ -306,8 +307,8 @@ Let $f,g\colon X\to[0,\infty]$ be measurable.
   \foreach \x/\l in {0/0,0.5/\frac12,1/1}
     \node[below,font=\scriptsize] at (\x,0) {$\l$};
   \node[bookpitfall,font=\scriptsize,anchor=west] at (0.2,2.45) {$f$};
-  \node[bookaccent,font=\scriptsize] at (0.25,0.5) {area $t\,\mu(\{f\ge t\})$};
-  \node[bookaccent,font=\scriptsize,anchor=west] at (0.52,0.16)
+  \node[bookaccent,font=\scriptsize] at (0.25,0.5) {area $t\,m(\{f\ge t\})$};
+  \node[bookaccent,font=\scriptsize,below] at (0.25,0)
     {$\{f\ge t\}=[0,\frac12]$};
 \end{tikzpicture}
 \caption{Markov's inequality (\cref{integral:prop:first}(iii))
@@ -476,13 +477,14 @@ $-\ind_{[n,\infty)}$ is $-\infty$, for every $n$.
   \node[font=\scriptsize,bookaccent,anchor=south] at (0.62,2.4)
   {$f_n=\min(f,n)$, $n=1,2,3,4$};
 \end{tikzpicture}
-\caption{Monotone convergence for $f(x)=1/\sqrt x$ on $(0,1]$ and the
-truncations $f_n=\min(f,n)$, which increase to $f$. The truncation is at
-$x=1/n^2$, and
-$\int_0^1f_n\,dm=n\cdot\frac1{n^2}+\int_{1/n^2}^1x^{-1/2}\,dx=2-\frac1n$:
-$\figval{mct-truncation}{int1}$, $\figval{mct-truncation}{int2}$,
-$\figval{mct-truncation}{int3}$, $\figval{mct-truncation}{int4}$ for
-$n=1,\dots,4$, increasing to
+\caption{Monotone convergence for $f(x)=1/\sqrt x$ on $(0,1]$ (red, dashed)
+and the truncations $f_n=\min(f,n)$ (blue), which increase to $f$. The graph
+of $f_n$ is horizontal, at height $n$, up to $x=1/n^2$, and is the graph of
+$f$ from there on. So
+$\int_0^1f_n\,dm=n\cdot\frac1{n^2}+\int_{1/n^2}^1x^{-1/2}\,dx=2-\frac1n$,
+that is, $\figval{mct-truncation}{int1}$, $\figval{mct-truncation}{int2}$,
+$\frac53\approx\figval{mct-truncation}{int3}$ and
+$\figval{mct-truncation}{int4}$ for $n=1,2,3,4$, increasing to
 $\int_0^1f\,dm=2$, although $f$ is unbounded. Data and integrals from
 \texttt{tools/chapters\_02\_17\_figures.py}.}
 \label{integral:fig:mct}
@@ -493,6 +495,7 @@ unbounded, so it is not Riemann integrable, whatever value it is given at
 $0$; monotone convergence computes its integral as the limit of the
 integrals of the bounded functions $\min(f,n)$.
 
+\Needspace{12\baselineskip}
 \begin{corollary}[Consequences of monotone convergence]
 \label{integral:cor:mct}
 Let $f,g,f_1,f_2,\dots\colon X\to[0,\infty]$ be measurable.
@@ -1115,10 +1118,10 @@ and one bound that does not depend on $n$
       \draw[bookaccent,domain=3:6,samples=60]
         plot (\x,{\n*sin(deg(\x/\n))/(\x*(1+\x*\x))});
     \draw[thick,bookpitfall,domain=3:6,samples=60] plot (\x,{1/(1+\x*\x)});
-    \node[bookaccent,font=\tiny,anchor=east] at (2.98,0.0016) {$f_1$};
+    \node[bookaccent,font=\tiny,anchor=east] at (2.98,0.0047) {$f_1$};
     \node[bookaccent,font=\tiny,anchor=east] at (2.98,0.0665) {$f_2$};
-    \node[bookaccent,font=\tiny,anchor=east] at (2.98,0.087) {$f_4$};
-    \node[bookpitfall,font=\tiny,anchor=east] at (2.98,0.104) {$g$};
+    \node[bookaccent,font=\tiny,anchor=east] at (2.98,0.0905) {$f_4$};
+    \node[bookpitfall,font=\tiny,anchor=east] at (2.98,0.1005) {$g$};
     \node[font=\tiny,anchor=south] at (4.5,0.108) {zoom on $[3,6]$};
   \end{scope}
 \end{tikzpicture}
@@ -1127,7 +1130,7 @@ $f_n(x)=\frac{n\sin(x/n)}{x(1+x^2)}$ for $n=1,2,4$ (blue) and the
 dominating function $g(x)=\frac1{1+x^2}$ (red), which is also the
 pointwise limit. Near $0$ the curves cannot be told apart. The zoom on
 $[3,6]$, with the vertical scale enlarged, shows them in the order
-$f_1\le f_2\le f_4\le g$ there; $f_1$ becomes negative after $x=\pi$,
+$f_1\le f_2\le f_4\le g$ there; $f_1$ is negative for $\pi<x<2\pi$,
 which is why the domination is stated for $|f_n|$. In the zoom each
 label is at the left end of its curve.}
 \label{integral:fig:dct-example}
@@ -1196,12 +1199,15 @@ to them.
   at (\x,0) {$\l$};
   \node[font=\scriptsize,bookpitfall,anchor=west] at (0.3,3.4) {$F=\sup_nf_n$};
   \node[font=\scriptsize,bookaccent,anchor=west] at (0.13,8.4) {$f_4$};
-  \node[font=\scriptsize,bookaccent,anchor=west] at (0.52,2.1) {$f_1$};
+  \node[font=\scriptsize,bookaccent,anchor=south] at (0.5,2.05) {$f_1$};
+  \node[font=\scriptsize,bookpitfall,anchor=west] at (0.5,0.5)
+    {$\frac1{4x}$};
 \end{tikzpicture}
 \caption{The tents $f_1,\dots,f_4$ of \cref{why-measure:ex:spike} (blue)
-and their upper envelope $F=\sup_nf_n$ (red, cut off at height $9.5$).
+and their upper envelope $F=\sup_nf_n$ (red, cut off at height $9.5$),
+which covers the upper parts of the tents.
 Every function that dominates all the tents lies above $F$, hence above
-$\frac1{4x}$ on $(0,\frac12]$ (dashed), whose integral over
+$\frac1{4x}$ on $(0,\frac12]$ (red, dashed), whose integral over
 $[a,\frac12]$ is $\frac14\log\frac1{2a}$: $\figval{tent-envelope}{a1}$,
 $\figval{tent-envelope}{a2}$, $\figval{tent-envelope}{a3}$ for
 $a=10^{-1},10^{-2},10^{-3}$, without bound as $a\to0$. Data from
@@ -1266,8 +1272,8 @@ with $|f(\cdot,t)|\le g_W$ almost everywhere for $t\in W$, the theorem
 applied on each $W$ shows that $F$ is continuous on $T$. The same remark
 applies to the next theorem, whose conclusion is local too: it is enough
 to dominate $\partial_tf$ on each subinterval $(a,b)$ with $[a,b]\subset
-I$. A single bound valid for all $t$ at once is often false, as the next
-example shows.
+I$. A single integrable bound valid for all $t$ at once need not exist:
+\cref{integral:ex:gamma} below shows such a case.
 
 \begin{theorem}[Differentiation under the integral sign]
 \label{integral:thm:differentiation}
