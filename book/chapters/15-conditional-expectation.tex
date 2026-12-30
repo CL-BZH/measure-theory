@@ -230,10 +230,10 @@ $4\,\ind_A+3\,\ind_{A^c}$ satisfies both conditions. Each condition excludes a
 candidate:
 \begin{itemize}
   \item $X$ itself satisfies (ii) but not (i): the event $\{X=2\}$ is not in
-        $\mathcal G$. It uses more than the parity.
+        $\mathcal G$. The variable $X$ uses more than the parity.
   \item The constant $\frac72$ satisfies (i) but not (ii): for $G=A$,
-        $\E[\frac72\ind_A]=\frac74$, while $\E[X\ind_A]=2$. It does not use
-        the parity.
+        $\E[\frac72\ind_A]=\frac74$, while $\E[X\ind_A]=2$. A constant
+        ignores the parity.
 \end{itemize}
 
 Is there always such a $Y$, and only one? The proof uses the measure $\Prob$
@@ -512,9 +512,9 @@ $\operatorname{Var}(X)=\E[(X-Y)^2]+\operatorname{Var}(Y)$.}
 
 The projection needs $X\in L^2$. An integrable $X$ with $\E[X^2]=\infty$ is
 not an element of $L^2$, and $\E[(X-Z)^2]=\infty$ for every $Z\in L^2$ (for
-instance for every constant $Z$), so that this distance chooses nothing. The
-conditional expectation of such an $X$ is given by
-\cref{conditional-expectation:thm:existence}.
+instance for every constant $Z$), so that this distance does not single out any
+element of $L^2(\mathcal G)$. The conditional expectation of such an $X$ is
+given by \cref{conditional-expectation:thm:existence}.
 
 \begin{intuition}
 Two views of the same object.
@@ -1121,8 +1121,8 @@ non-Gaussian pair, $X=Y^2+0.5W$; now $\E[X\mid Y]=Y^2$ is not linear, and
 the best linear predictor $a+bY$ (\cref{lp:exr:regression}:
 $b=\operatorname{Cov}(X,Y)/\operatorname{Var}(Y)$, $a=\E[X]-b\E[Y]$) is the
 constant $\E[X]=\E[Y^2]+0.5\E[W]=1$ (green dashed), since
-$\operatorname{Cov}(X,Y)=\E[XY]-\E[X]\,\E[Y]=\E[Y^3]+0.5\E[W]\E[Y]=0$: it
-misses the dependence.
+$\operatorname{Cov}(X,Y)=\E[XY]-\E[X]\,\E[Y]=\E[Y^3]+0.5\E[W]\E[Y]=0$: the
+best linear predictor misses the dependence.
 Data from \texttt{tools/chapters\_02\_17\_figures.py}.}
 \label{conditional-expectation:fig:regression}
 \end{herefigure}
@@ -1133,6 +1133,7 @@ Data from \texttt{tools/chapters\_02\_17\_figures.py}.}
 The prediction error $X-\rho Y=\sqrt{1-\rho^2}\,W$ is independent of
 $Y$, with variance $1-\rho^2$ (\cref{conditional-expectation:exr:gaussian}).
 \end{example}
+\Needspace{15\baselineskip}
 \begin{pitfall}[Conditioning on a null event]
 Since $\E[X\mid Y]$ is only defined up to null sets, $\E[X\mid Y=y]$ for a
 single $y$ with $\Prob(Y=y)=0$ is not well defined without further structure,
