@@ -9,7 +9,9 @@ $x^{-a}\in L^r$ if and only if $ar>1$.
 
 \emph{In $L^p$, not in $L^q$.} If $q<\infty$, let $f=x^{-1/q}$ on $(0,1]$
 and $0$ elsewhere. Then $\frac pq<1$, so $f\in L^p$, but
-$\frac qq=1$, so $f\notin L^q$. If $q=\infty$, take
+$\frac qq=1$, so $f\notin L^q$.
+
+If $q=\infty$, take
 $f=x^{-1/(2p)}\ind_{(0,1]}$, which is in $L^p$ ($\frac p{2p}<1$). For
 $M\ge1$, $f>M$ on $(0,M^{-2p})$, a set of positive measure, so
 $\|f\|_\infty\ge M$ for every $M$: $f\notin L^\infty$.
@@ -21,56 +23,86 @@ $\frac qp>1$ gives $g\in L^q$. But $\frac pp=1$, so $g\notin L^p$.
 % ---------------------------------------------------------------------
 \solution{lp:exr:inclusions}
 If $\|x\|_p=\infty$ there is nothing to prove, and if $\|x\|_p=0$ then
-$x=0$. Otherwise both sides are homogeneous, so we may assume $\|x\|_p=1$. Then
-$|x_n|\le1$ for every $n$, so $|x_n|^q\le|x_n|^p$ and
-$\sum_n|x_n|^q\le\sum_n|x_n|^p=1$: $\|x\|_q\le1$. For $q=\infty$,
-$\sup_n|x_n|\le1$ directly. On $\N$ the inclusions go the other way than
-on finite measure spaces: only decay matters, and smaller $p$ requires
-faster decay.
+$x=0$ and both sides are $0$.
+
+\emph{Reduction to norm $1$.} Let $0<\|x\|_p<\infty$ and $y=x/\|x\|_p$, so
+that $\|y\|_p=1$. If $\|y\|_q\le1$, then
+$\|x\|_q=\|x\|_p\,\|y\|_q\le\|x\|_p$. So it is enough to show $\|y\|_q\le1$.
+
+\emph{The case $\|y\|_p=1$.} For each $n$, $|y_n|^p\le\sum_k|y_k|^p=1$, so
+$|y_n|\le1$. If $q=\infty$, this is $\|y\|_\infty\le1$. If $q<\infty$, then
+$|y_n|^q\le|y_n|^p$, because $q>p$ and $0\le|y_n|\le1$; hence
+\[
+  \sum_n|y_n|^q\le\sum_n|y_n|^p=1,\qquad\text{that is,}\qquad\|y\|_q\le1 .
+\]
+
+On $\N$ the inclusions go the other way than on finite measure spaces: only
+decay matters, and a smaller $p$ requires a faster decay.
 
 % ---------------------------------------------------------------------
 \solution{lp:exr:limit}
 If $\mu(X)=0$ or $\|f\|_\infty=0$, then $f=0$ almost everywhere and all
-norms are $0$. Otherwise, by
-Corollary~\ref*{book-lp:cor:inclusions}, $\|f\|_p\le\mu(X)^{1/p}\|f\|_\infty$,
-and
-$\mu(X)^{1/p}\to1$, so $\limsup_p\|f\|_p\le\|f\|_\infty$. For
-$0\le M<\|f\|_\infty$, the set $A=\{|f|>M\}$ has $\mu(A)>0$, and
-$\|f\|_p\ge\bigl(\int_A|f|^p\bigr)^{1/p}\ge M\mu(A)^{1/p}\to M$. So
-$\liminf_p\|f\|_p\ge M$ for every $M<\|f\|_\infty$, and the limit is
-$\|f\|_\infty$.
+norms are $0$. Let $\mu(X)>0$ and $\|f\|_\infty>0$.
+
+\emph{Upper bound.} By Corollary~\ref*{book-lp:cor:inclusions},
+$\|f\|_p\le\mu(X)^{1/p}\|f\|_\infty$. As $0<\mu(X)<\infty$,
+$\mu(X)^{1/p}\to1$ when $p\to\infty$, so
+$\limsup_{p\to\infty}\|f\|_p\le\|f\|_\infty$.
+
+\emph{Lower bound.} Let $0\le M<\|f\|_\infty$. By the definition of the
+essential supremum, the set $A=\{|f|>M\}$ has $\mu(A)>0$. Hence
+\[
+  \|f\|_p\ge\Bigl(\int_A|f|^p\,d\mu\Bigr)^{1/p}\ge M\,\mu(A)^{1/p}
+  \longrightarrow M\qquad(p\to\infty),
+\]
+so $\liminf_{p\to\infty}\|f\|_p\ge M$. This holds for every
+$M<\|f\|_\infty$; therefore $\liminf_{p\to\infty}\|f\|_p\ge\|f\|_\infty$, and
+the limit is $\|f\|_\infty$.
 
 % ---------------------------------------------------------------------
 \solution{lp:exr:interpolation}
 The exponents $P=\frac p{\theta r}$ and $Q=\frac q{(1-\theta)r}$ satisfy
-$\frac1P+\frac1Q=r\bigl(\frac\theta p+\frac{1-\theta}q\bigr)=1$, so both
-are in $(1,\infty)$ and are dual. By Hölder,
-\[
-  \int|f|^r=\int|f|^{\theta r}|f|^{(1-\theta)r}
-  \le\Bigl(\int|f|^p\Bigr)^{\theta r/p}\Bigl(\int|f|^q\Bigr)^{(1-\theta)r/q}
+$\frac1P+\frac1Q=r\bigl(\frac\theta p+\frac{1-\theta}q\bigr)
+=r\cdot\frac1r=1$, with both terms positive. So $P$ and $Q$ are in
+$(1,\infty)$ and are dual. As $\theta rP=p$ and $(1-\theta)rQ=q$, Hölder's
+inequality for the product $|f|^{\theta r}|f|^{(1-\theta)r}$ gives
+\begin{align*}
+  \int|f|^r\,d\mu
+  &\le\Bigl(\int|f|^{\theta rP}\,d\mu\Bigr)^{1/P}
+  \Bigl(\int|f|^{(1-\theta)rQ}\,d\mu\Bigr)^{1/Q}\\
+  &=\Bigl(\int|f|^p\,d\mu\Bigr)^{\theta r/p}
+  \Bigl(\int|f|^q\,d\mu\Bigr)^{(1-\theta)r/q}
   =\|f\|_p^{\theta r}\|f\|_q^{(1-\theta)r}.
-\]
+\end{align*}
 Taking $r$-th roots gives the inequality. If $f\in L^p\cap L^q$, the
 right side is finite, so $f\in L^r$.
 
 % ---------------------------------------------------------------------
 \solution{lp:exr:infinity}
-Suppose $c=\|\ind_{[0,\infty)}-g\|_\infty<\frac12$ for a continuous $g$.
-Then $|1-g|\le c$ almost everywhere on $(0,\infty)$, so $g\ge1-c$ on a
-dense subset of $(0,\infty)$ (the complement of a null set is dense), and
-by continuity $g(0)\ge1-c$. Likewise $|g|\le c$ almost everywhere on
-$(-\infty,0)$, so $g(0)\le c$. Hence $1-c\le c$, that is $c\ge\frac12$, a
-contradiction. So the ball of radius $\frac12$ around $\ind_{[0,\infty)}$
-in $L^\infty$ contains no continuous function. (The constant $\frac12$
-gives exactly $\frac12$, so the bound is sharp.)
+Let $g$ be continuous and $c=\|\ind_{[0,\infty)}-g\|_\infty$. If $c=\infty$
+there is nothing to prove; let $c<\infty$.
+
+\emph{To the right of $0$.} There $|1-g|\le c$ almost everywhere, so
+$g\ge1-c$ on a dense subset of $(0,\infty)$ (the complement of a null set is
+dense). Points of this subset tend to $0$; by continuity, $g(0)\ge1-c$.
+
+\emph{To the left of $0$.} There $|g|\le c$ almost everywhere, so $g\le c$ on
+a dense subset of $(-\infty,0)$, and by continuity $g(0)\le c$.
+
+Hence $1-c\le g(0)\le c$, which gives $c\ge\frac12$. So the open ball of
+radius $\frac12$ around $\ind_{[0,\infty)}$ in $L^\infty(\R)$ contains no
+continuous function. (The constant function $\frac12$ is at distance exactly
+$\frac12$, so the bound cannot be improved.)
 
 % ---------------------------------------------------------------------
 \solution{lp:exr:regression}
 Let $V=\{a+bX:a,b\in\R\}$. By Step~3 of the proof of
 Theorem~\ref*{book-lp:thm:projection} (which uses Pythagoras only, not the
 closedness of $V$), if $w\in V$ satisfies $Y-w\perp V$, then $w$ is the
-unique closest point of $V$ to $Y$. The condition $Y-a-bX\perp V$ means orthogonality to $1$ and
-to $X$:
+unique closest point of $V$ to $Y$.
+
+\emph{The equations.} The condition $Y-a-bX\perp V$ means orthogonality to
+$1$ and to $X$:
 \[
   \E[Y-a-bX]=0,\qquad \E[(Y-a-bX)X]=0 .
 \]
@@ -80,11 +112,23 @@ The first gives $a=\E[Y]-b\E[X]$. Substituting in the second,
   =\operatorname{Cov}(X,Y)-b\operatorname{Var}(X)=0,
 \]
 so $b=\operatorname{Cov}(X,Y)/\operatorname{Var}(X)$, which is defined
-since $\operatorname{Var}(X)>0$. These $a,b$ solve the normal equations,
-so $a+bX$ minimises $\E[(Y-a-bX)^2]$. The coefficients are unique: let
-$a+bX=c+dX$ a.s. If $b\neq d$, then $X=\frac{c-a}{b-d}$ a.s.\ would be
-constant, contradicting $\operatorname{Var}(X)>0$. So $b=d$, and then
-$a=c$.
+since $\operatorname{Var}(X)>0$. These $a,b$ solve the two equations,
+so $a+bX$ minimises $\E[(Y-a-bX)^2]$.
+
+\emph{Uniqueness of the coefficients.} Let $a+bX=c+dX$ a.s. If $b\neq d$,
+then $X=\frac{c-a}{b-d}$ a.s.\ would be constant, contradicting
+$\operatorname{Var}(X)>0$. So $b=d$, and then $a=c$.
+
+\emph{The numbers.} For $X(\omega)=\omega$ and $Y(\omega)=\omega^2$ on
+$[0,1]$, $\E[X]=\frac12$, $\E[X^2]=\E[Y]=\frac13$ and
+$\E[XY]=\int_0^1\omega^3\,d\omega=\frac14$. So
+\[
+  \operatorname{Var}(X)=\frac13-\frac14=\frac1{12},\qquad
+  \operatorname{Cov}(X,Y)=\frac14-\frac12\cdot\frac13=\frac1{12},
+\]
+hence $b=1$ and $a=\frac13-\frac12=-\frac16$: among the functions
+$\omega\mapsto a+b\omega$, the closest to $\omega\mapsto\omega^2$ in
+$L^2([0,1])$ is $\omega\mapsto\omega-\frac16$.
 
 % ---------------------------------------------------------------------
 \solution{lp:exr:holder-r}
