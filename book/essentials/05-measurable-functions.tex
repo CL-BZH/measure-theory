@@ -1,225 +1,495 @@
 % Essentials of Chapter 5: Measurable Functions
 \esschapter{ch:measurable-functions}{Measurable Functions}{Measurability
-is checked on generators, survives every algebraic operation and every
-pointwise limit, and every non-negative measurable function is an
-increasing limit of simple functions.}
+is checked on generators, and it survives algebraic operations and pointwise
+limits of sequences. Every non-negative measurable function is an increasing
+limit of simple functions.}
 
 \esssection{Definition and criteria}
 
 \begin{essdef}[3]{Measurable map}{measurable-functions:def:map}
 Let $(X,\mathcal A)$ and $(Y,\mathcal C)$ be measurable spaces. A map
-$f\colon X\to Y$ is measurable ($\mathcal A/\mathcal C$-measurable) if
-$f^{-1}(C)\in\mathcal A$ for every $C\in\mathcal C$. For a real-valued
-function on $(X,\mathcal A)$, the target $\R$ always carries the Borel
-$\sigma$-algebra $\mathcal B(\R)$.
+$f\colon X\to Y$ is \emph{measurable} (or $\mathcal A/\mathcal C$-measurable)
+if
+\[
+  f^{-1}(C)=\{x\in X:f(x)\in C\}\in\mathcal A\qquad\text{for every }
+  C\in\mathcal C .
+\]
+
+For a function $f\colon X\to\R$, the target $\R$ carries the Borel
+$\sigma$-algebra $\mathcal B(\R)$. If $X\subset\R^d$ carries the Lebesgue
+measurable sets, $f$ is called \emph{Lebesgue measurable}; if $X$ carries the
+Borel sets, \emph{Borel measurable}.
+
+\emph{Example.} Let $X=\{1,\dots,6\}$ be the faces of a die and $\mathcal
+A=\{\varnothing,\{1,3,5\},\{2,4,6\},X\}$. The function equal to $1$ on the odd
+faces and to $0$ on the even faces is measurable. The function
+$g(\omega)=\omega$ is not: $g^{-1}((5,7))=\{6\}\notin\mathcal A$.
 \end{essdef}
 
-\begin{essthm}[3]{Checking on generators}{measurable-functions:lem:generators}
-Let $(X,\mathcal A)$ and $(Y,\mathcal C)$ be measurable spaces and $f\colon
-X\to Y$ a map, with $\mathcal C=\sigma(\mathcal G)$ for a collection $\mathcal
-G$ of subsets of $Y$. If $f^{-1}(G)\in\mathcal A$ for every $G\in\mathcal G$,
-then $f$ is $\mathcal A/\mathcal C$-measurable.
+\begin{essthm}[2]{Checking on generators}{measurable-functions:lem:generators}
+Let $(X,\mathcal A)$ and $(Y,\mathcal C)$ be measurable spaces, with $\mathcal
+C=\sigma(\mathcal G)$ for a collection $\mathcal G$ of subsets of $Y$, and let
+$f\colon X\to Y$ be a map.
+
+If $f^{-1}(G)\in\mathcal A$ for every $G\in\mathcal G$, then $f$ is $\mathcal
+A/\mathcal C$-measurable.
 \end{essthm}
 
-\begin{essproof}[2]{checking on generators}{measurable-functions:lem:generators}
-In the setting of \bk{measurable-functions:lem:generators}, the collection
-$\{C\subset Y:f^{-1}(C)\in\mathcal A\}$ is a $\sigma$-algebra, because
-preimages commute with complements and unions. It contains $\mathcal G$, hence
-the smallest $\sigma$-algebra containing $\mathcal G$, which is $\mathcal C$.
+\begin{essproof}[2]{checking on
+generators}{measurable-functions:lem:generators}
+Let $(X,\mathcal A)$ be a measurable space, let $\mathcal G$ be a collection of
+subsets of $Y$, and let $f\colon X\to Y$ satisfy $f^{-1}(G)\in\mathcal A$ for
+every $G\in\mathcal G$. We want $f^{-1}(C)\in\mathcal A$ for every
+$C\in\sigma(\mathcal G)$.
+
+\emph{The good sets.} Let $\mathcal S=\{C\subset Y:f^{-1}(C)\in\mathcal A\}$.
+
+\emph{They form a $\sigma$-algebra,} because preimages commute with complements
+and with countable unions:
+\[
+  f^{-1}(Y\setminus C)=X\setminus f^{-1}(C),\qquad
+  f^{-1}\Bigl(\bigcup_nC_n\Bigr)=\bigcup_nf^{-1}(C_n).
+\]
+
+\emph{Conclusion.} The $\sigma$-algebra $\mathcal S$ contains $\mathcal G$;
+therefore it contains $\sigma(\mathcal G)$, the smallest $\sigma$-algebra
+that contains $\mathcal G$.
 \end{essproof}
 
-\begin{essthm}[3]{Level-set criterion}{measurable-functions:prop:criterion}
+\begin{essthm}[3]{The criterion with level
+sets}{measurable-functions:prop:criterion}
 Let $(X,\mathcal A)$ be a measurable space. A function $f\colon X\to\R$ is
-measurable if and only if $\{f>a\}=\{x:f(x)>a\}\in\mathcal A$ for every
-$a\in\R$. Any one of the families $\{f\ge a\}$, $\{f<a\}$, $\{f\le a\}$ can be
-used instead, and $a$ can be restricted to the rationals.
+measurable if and only if
+\[
+  \{f>a\}=\{x\in X:f(x)>a\}\in\mathcal A\qquad\text{for every }a\in\R .
+\]
+
+Each of the families $\{f\ge a\}$, $\{f<a\}$, $\{f\le a\}$ can be used instead
+of the family $\{f>a\}$, and $a$ may be restricted to the rationals.
 \end{essthm}
 
 \begin{essex}[2]{Measurable functions}{measurable-functions:ex:examples}
-On a measurable space $(X,\mathcal A)$, the indicator $\ind_E$ of $E\subset X$
-is measurable exactly when $E\in\mathcal A$. Continuous functions $\R^d\to\R$
-are Borel measurable (preimages of open sets are open). Monotone functions on
-an interval are Borel measurable, since their level sets are intervals
-(\bk{measurable-functions:lem:monotone}).
+\emph{Indicators.} On a measurable space $(X,\mathcal A)$, the indicator
+$\ind_E$ of $E\subset X$ is measurable if and only if $E\in\mathcal A$. So
+Dirichlet's function $\ind_\Q$ is Borel measurable, and $\ind_V$ is not Lebesgue
+measurable when $V$ is a Vitali set.
+
+\emph{Continuous functions.} Every continuous $f\colon\R^d\to\R$ is Borel
+measurable, since $\{f>a\}$ is open.
+
+\emph{Monotone functions.} Every monotone $f\colon I\to\R$ on an interval
+$I\subset\R$ is Borel measurable, since $\{f>a\}$ is the part of $I$ on one side
+of a point (\bk{measurable-functions:lem:monotone}).
 \end{essex}
 
-\esssection{Stability}
+\begin{essex}[1]{Functions measurable for a
+partition}{measurable-functions:ex:partition}
+Let $X=P_1\cup\dots\cup P_k$ be a partition into non-empty sets, and let
+$\mathcal A$ be the $\sigma$-algebra of the unions of some of the $P_i$. A
+function $f\colon X\to\R$ is $\mathcal A$-measurable if and only if $f$ is
+constant on each $P_i$.
 
-\begin{essthm}[3]{Compositions}{measurable-functions:prop:composition}
+For the faces of a die and the partition into odd and even faces, the
+measurable functions are those with one value on $\{1,3,5\}$ and one value on
+$\{2,4,6\}$.
+\end{essex}
+
+\esssection{Compositions, operations and limits}
+
+\begin{essthm}[2]{Compositions}{measurable-functions:prop:composition}
 Let $(X,\mathcal A)$, $(Y,\mathcal C)$ and $(Z,\mathcal D)$ be measurable
 spaces. If $f\colon X\to Y$ is $\mathcal A/\mathcal C$-measurable and $g\colon
 Y\to Z$ is $\mathcal C/\mathcal D$-measurable, then $g\circ f$ is $\mathcal
-A/\mathcal D$-measurable. In particular, if $f\colon X\to\R$ is measurable and
-$g\colon\R\to\R$ is Borel measurable (for example continuous), then $g\circ f$
-is measurable.
-\end{essthm}
+A/\mathcal D$-measurable.
 
-\begin{essthm}[3]{Algebraic operations}{measurable-functions:thm:algebra}
-Let $(X,\mathcal A)$ be a measurable space, $f,g\colon X\to\R$ measurable and
-$c\in\R$. Then $f+g$, $cf$, $fg$, $|f|$, $\max(f,g)$, $\min(f,g)$,
-$f^+=\max(f,0)$, $f^-=\max(-f,0)$ are measurable, and so is $1/f$ if $f$ does
-not vanish. For functions with values in $[-\infty,\infty]$, the target
-carries the $\sigma$-algebra generated by the half-lines $(a,\infty]$; then
-$\max(f,g)$, $\min(f,g)$, $-f$, $f^\pm$ and $|f|$ remain measurable, and so do
-$f+g$ and $cf$ ($c\ge0$) when $f,g\ge0$
-(\bk{measurable-functions:lem:extended},
-\bk{measurable-functions:lem:extended-operations}).
-\end{essthm}
-
-\begin{essthm}[3]{Limits}{measurable-functions:thm:limits}
-Let $(X,\mathcal A)$ be a measurable space and $f_1,f_2,\dots\colon
-X\to[-\infty,\infty]$ measurable. Then $\sup_nf_n$, $\inf_nf_n$,
-$\limsup_nf_n$ and $\liminf_nf_n$ are measurable. If $f_n(x)$ converges for
-every $x$, the limit is measurable; in general, the set of $x$ where
-$(f_n(x))$ converges in $[-\infty,\infty]$ is in $\mathcal A$.
-\end{essthm}
-
-\begin{essproof}[2]{limits}{measurable-functions:thm:limits}
-In the setting of \bk{measurable-functions:thm:limits},
-$\{\sup_nf_n>a\}=\bigcup_n\{f_n>a\}$ is a countable union of measurable sets;
-$\inf_nf_n=-\sup_n(-f_n)$; and $\limsup_nf_n=\inf_k\sup_{n\ge k} f_n$,
-$\liminf_nf_n=\sup_k\inf_{n\ge k}f_n$. The convergence set is
-$\{\limsup_nf_n=\liminf_nf_n\}$.
-\end{essproof}
-
-\begin{essthm}[2]{Almost everywhere, in a complete space}{measurable-functions:lem:ae}
-Let $(X,\mathcal A,\mu)$ be a complete measure space, for example
-$(\R^d,\mathcal L,m)$, and let all functions be defined on $X$ with values in
-$\R$ or $[-\infty,\infty]$. If $f$ is measurable and $g=f$ almost everywhere,
-then $g$ is measurable. If $f_n$ are measurable and $f_n(x)\to f(x)$ for
-almost every $x$, then $f$ is measurable.
-\end{essthm}
-
-\esssection{Simple functions}
-
-\begin{essdef}[3]{Simple function}{measurable-functions:def:simple}
-A simple function on a measurable space $(X,\mathcal A)$ is a measurable
-function $\varphi\colon X\to\R$ that takes finitely many values. Writing
-$a_1,\dots,a_n$ for its distinct values and $E_k=\{\varphi=a_k\}\in\mathcal
-A$, it has the canonical form $\varphi=\sum_ka_k\ind_{E_k}$.
-\end{essdef}
-
-\begin{essthm}[3]{Approximation by simple functions}
-  {measurable-functions:thm:approximation} Let $(X,\mathcal A)$ be a
-measurable space and $f\colon X\to[0,\infty]$ measurable. There are simple
-functions $0\le\varphi_1\le\varphi_2\le\cdots$ with $\varphi_n(x)\to f(x)$ for
-every $x$, and the convergence is uniform on every set where $f$ is bounded.
-\end{essthm}
-
-\begin{essproof}[3]{the staircase}{measurable-functions:thm:approximation}
-For $f\colon X\to[0,\infty]$ measurable on $(X,\mathcal A)$, let
-$\varphi_n(x)=\lfloor2^nf(x)\rfloor/2^n$ if $f(x)<n$ and $\varphi_n(x)=n$ if
-$f(x)\ge n$: round $f$ down on a grid of mesh $2^{-n}$, and cap it at $n$.
-Each $\varphi_n$ is simple and measurable (its level sets are of the form
-$\{k2^{-n}\le f<(k+1)2^{-n}\}$, or $\{f\ge n\}$). The grid of step $2^{-(n+1)}$
-refines that of
-step $2^{-n}$, so $\varphi_n\le\varphi_{n+1}$. Where $f(x)<n$, $0\le
-f(x)-\varphi_n(x)<2^{-n}$; where $f(x)=\infty$, $\varphi_n(x)=n\to\infty$.
-\end{essproof}
-
-\begin{essmethod}[3]{prove a property for every measurable function (the
-standard machine)}
-\begin{steps}
-  \item Prove it for indicators $\ind_E$, $E\in\mathcal A$; often by
-        the good sets principle.
-  \item Extend it to non-negative simple functions by linearity.
-  \item Extend it to measurable $f\ge0$ through the staircase
-        $\varphi_n\uparrow f$ and an increasing limit (monotone
-        convergence, Chapter~\bk{ch:integral}).
-  \item Extend it to general $f$ by writing $f=f^+-f^-$.
-\end{steps}
-The machine is used again for the integral, Fubini's theorem, changes of
-variables and expectations.
-\end{essmethod}
-
-\esssection{Random variables and their laws}
-
-\begin{essdef}[3]{Random variable, generated $\sigma$-algebra}
-  {measurable-functions:def:random-variable} A random variable on a
-probability space $(\Omega,\mathcal F,\Prob)$ is a measurable function
-$X\colon\Omega\to\R$. The $\sigma$-algebra generated by $X$ is
-$\sigma(X)=\{X^{-1}(B):B\in\mathcal B(\R)\}$; it is a $\sigma$-algebra
-contained in $\mathcal F$ (\bk{measurable-functions:lem:generated-rv}).
-\end{essdef}
-
-\begin{essdef}[3]{Push-forward measure, law}{measurable-functions:def:distribution}
-Let $(X,\mathcal A,\mu)$ be a measure space and $f\colon X\to Y$
-measurable into $(Y,\mathcal C)$. Then $f_*\mu(C)=\mu(f^{-1}(C))$ defines
-a measure on $\mathcal C$, the push-forward (image) of $\mu$ by $f$
-(\bk{measurable-functions:lem:pushforward}). The law (distribution) of a
-random variable $X$ on a probability space $(\Omega,\mathcal F,\Prob)$ is
-$\Prob_X=X_*\Prob$, the measure $B\mapsto\Prob(X\in B)$ on $\mathcal B(\R)$;
-its distribution function is $F_X(x)=\Prob(X\le x)$.
-\end{essdef}
-
-\begin{essthm}[2]{Inverse transform sampling}
-  {measurable-functions:prop:inverse-transform} Let $F$ be the distribution
-function of a probability measure on $\mathcal B(\R)$ and
-$G(u)=\inf\{x\in\R:F(x)\ge u\}$ for $0<u<1$ (its generalised inverse). Then,
-for $0<u<1$ and $x\in\R$, $G(u)\le x$ if and only if $u\le F(x)$.
-Consequently, if $U$ is a random variable with the uniform law on $(0,1)$, the
-random variable $G(U)$ has distribution function $F$.
-\end{essthm}
-
-\esssection{Almost uniform convergence}
-
-\begin{essthm}[3]{Egorov}{measurable-functions:thm:egorov}
-Let $(X,\mathcal A,\mu)$ be a measure space with $\mu(X)<\infty$, and let
-$f_n,f\colon X\to\R$ be measurable with $f_n(x)\to f(x)$ for every $x$.
-For every $\eps>0$ there is $E\in\mathcal A$ with $\mu(X\setminus
-E)<\eps$ such that $f_n\to f$ uniformly on $E$.
-
-It is enough that $f_n(x)\to f(x)$ for almost every $x$
-(\bk{measurable-functions:cor:egorov-ae}).
-\end{essthm}
-
-\begin{essthm}[3]{Luzin}{measurable-functions:thm:luzin}
-Let $E\subset\R^d$ be Lebesgue measurable with $m(E)<\infty$, and $f\colon
-E\to\R$ Lebesgue measurable. For every $\eps>0$ there is a closed set
-$F\subset E$ with $m(E\setminus F)<\eps$ such that the restriction $f|_F$ is
-continuous.
+In particular, if $f\colon X\to\R$ is measurable and $g\colon\R\to\R$ is Borel
+measurable (for instance continuous), then $g\circ f$ is measurable. So $e^f$,
+$\sin f$, $f^2$ and $|f|$ are measurable.
 \end{essthm}
 
 \begin{esspitfall}
+\emph{The order of composition matters.} Let $f$ be Lebesgue measurable and $g$
+continuous. Then $g\circ f$ is Lebesgue measurable, but $f\circ g$ need not be.
+
+Take $\psi(x)=x+F(x)$ with $F$ the Cantor function, a continuous bijection of
+$[0,1]$ onto $[0,2]$ with continuous inverse, and a subset $M$ of the Cantor set such that $\psi(M)$ is not
+Lebesgue measurable (\bk{measurable-sets:thm:not-borel}). The function $\ind_M$
+is Lebesgue measurable, because $M$ is null, and $\psi^{-1}$ is continuous; but
+$\ind_M\circ\psi^{-1}=\ind_{\psi(M)}$ is not Lebesgue measurable
+(\exr{measurable-functions:exr:composition}).
+
+\emph{The target carries the Borel sets, not the Lebesgue measurable sets.}
+With Lebesgue measurable sets in the target, some continuous functions would not
+be measurable: for the same $\psi$ and $M$, the set $M$ is Lebesgue measurable
+and its preimage under $\psi^{-1}$, which is $\psi(M)$, is not.
+\end{esspitfall}
+
+\begin{essthm}[2]{Algebraic operations}{measurable-functions:thm:algebra}
+Let $(X,\mathcal A)$ be a measurable space, $f,g\colon X\to\R$ measurable and
+$c\in\R$. Then the functions
+\[
+  f+g,\quad cf,\quad fg,\quad |f|,\quad \max(f,g),\quad \min(f,g),\quad
+  f^+=\max(f,0),\quad f^-=\max(-f,0)
+\]
+are measurable, and so is $1/f$ if $f$ does not vanish.
+\end{essthm}
+
+\Needspace{14\baselineskip}
+\begin{essproof}[1]{sums and
+products}{measurable-functions:thm:algebra}
+Let $f,g\colon X\to\R$ be measurable on a measurable space $(X,\mathcal A)$.
+
+\emph{Sum.} If $f(x)+g(x)>a$, a rational $q$ lies between $a-g(x)$ and $f(x)$;
+therefore
+\[
+  \{f+g>a\}=\bigcup_{q\in\Q}\bigl(\{f>q\}\cap\{g>a-q\}\bigr),
+\]
+a countable union of measurable sets.
+
+\emph{Product.} The square of a measurable function is measurable, as a
+composition with $t\mapsto t^2$, and
+\[
+  fg=\tfrac14\bigl((f+g)^2-(f-g)^2\bigr).
+\]
+\end{essproof}
+
+\begin{essthm}[1]{Functions with infinite
+values}{measurable-functions:lem:extended}
+\emph{Arithmetic of $[-\infty,\infty]$.} By convention $0\cdot(\pm\infty)=0$,
+and $\infty-\infty$ is not defined.
+
+\emph{Measurability.} The Borel sets of $[-\infty,\infty]$ are the sets $B$ with
+$B\cap\R\in\mathcal B(\R)$. They form the $\sigma$-algebra generated by the
+half-lines $(a,\infty]$, $a\in\R$. So a function $f\colon X\to[-\infty,\infty]$
+on a measurable space $(X,\mathcal A)$ is measurable if and only if
+$\{f>a\}\in\mathcal A$ for every $a\in\R$; the families $\{f\ge a\}$,
+$\{f<a\}$, $\{f\le a\}$ can be used instead.
+
+\emph{Operations} (\bk{measurable-functions:lem:extended-operations}). Let
+$f,g\colon X\to[-\infty,\infty]$ be measurable and $E\in\mathcal A$.
 \begin{tight}
-  \item The order of composition matters. If $f$ is Lebesgue measurable and
-        $g$ is Borel, $g\circ f$ is Lebesgue measurable. But $f\circ g$ can
-        fail to be measurable even when $g$ is continuous: with the
-        homeomorphism $\psi(x)=x+F(x)$ of $[0,1]$ onto $[0,2]$ ($F$ the Cantor
-        function) and the Lebesgue measurable, non-Borel subset $M$ of the
-        Cantor set (\bk{measurable-sets:thm:not-borel}),
-        $\ind_M\circ\psi^{-1}$ is not Lebesgue measurable
-        (\exr{measurable-functions:exr:composition}).
-  \item The target carries Borel sets, not Lebesgue sets. If we asked
-        preimages of Lebesgue measurable sets to be Lebesgue measurable,
-        even some continuous functions would fail: for the homeomorphism
-        $\psi$ and the set $M$ of the previous item,
-        $(\psi^{-1})^{-1}(M)=\psi(M)$ is not Lebesgue measurable, although
-        $M$ is.
-  \item $|f|$ measurable does not make $f$ measurable: take
-        $f=\ind_V-\ind_{[0,1]\setminus V}$ on $[0,1]$ with $V$ a Vitali set
-        (\exr{measurable-functions:exr:abs}).
-  \item Egorov's theorem needs $\mu(X)<\infty$: on $\R$ with Lebesgue measure,
-        $f_n=\ind_{[n,n+1]}\to0$ everywhere, but for every $n$, $\sup|f_n|=1$
-        on every set whose complement has measure less than $1$.
-  \item In Luzin's theorem the restriction $f|_F$ is continuous; $f$
-        itself need not be continuous at any point of $F$ ($\ind_\Q$).
+  \item The functions $\max(f,g)$, $\min(f,g)$, $-f$, $f^+$, $f^-$, $|f|$ and
+        $f\ind_E$ are measurable, and the sets $\{f<g\}$, $\{f\le g\}$ and
+        $\{f=g\}$ are in $\mathcal A$.
+  \item If $f,g\ge0$, then $f+g$ and $cf$, for $0\le c<\infty$, are measurable.
+  \item A function $h\colon E\to[-\infty,\infty]$ is measurable for the trace
+        $\sigma$-algebra $\{A\in\mathcal A:A\subset E\}$ if and only if its
+        extension by $0$ to $X$ is measurable on $(X,\mathcal A)$.
 \end{tight}
+\end{essthm}
+
+\begin{essthm}[3]{Limits}{measurable-functions:thm:limits}
+Let $(X,\mathcal A)$ be a measurable space and let $f_1,f_2,\dots\colon
+X\to[-\infty,\infty]$ be measurable. Then the functions
+\[
+  \sup_nf_n,\qquad \inf_nf_n,\qquad \limsup_nf_n,\qquad \liminf_nf_n
+\]
+are measurable.
+
+If $f_n(x)$ converges in $[-\infty,\infty]$ for every $x$, the limit is
+measurable. In general, the set of the points $x$ at which $(f_n(x))$ converges
+in $[-\infty,\infty]$ is in $\mathcal A$.
+
+\emph{Example.} On $[0,1]$ the continuous functions $x\mapsto x^n$ converge
+pointwise to $\ind_{\{1\}}$, which is not continuous, but is measurable.
+\end{essthm}
+
+\Needspace{20\baselineskip}
+\begin{essproof}[2]{limits}{measurable-functions:thm:limits}
+Let $f_1,f_2,\dots\colon X\to[-\infty,\infty]$ be measurable on a measurable
+space $(X,\mathcal A)$.
+
+\emph{Supremum and infimum.} For every $a\in\R$,
+\[
+  \Bigl\{\sup_nf_n>a\Bigr\}=\bigcup_n\{f_n>a\},\qquad
+  \Bigl\{\inf_nf_n<a\Bigr\}=\bigcup_n\{f_n<a\},
+\]
+two countable unions of measurable sets.
+
+\emph{Upper and lower limits.} They are obtained from suprema and infima of
+sequences:
+\[
+  \limsup_nf_n=\inf_{k\ge1}\,\sup_{n\ge k}f_n,\qquad
+  \liminf_nf_n=\sup_{k\ge1}\,\inf_{n\ge k}f_n .
+\]
+
+\emph{Set of convergence.} The sequence $(f_n(x))$ converges in
+$[-\infty,\infty]$ if and only if its upper and lower limits are equal, and
+$\{g=h\}$ is measurable for any two measurable functions $g$ and $h$: its
+complement is the union of $\{g<h\}=\bigcup_{q\in\Q}\{g<q\}\cap\{h>q\}$ and of
+the set $\{h<g\}$, written in the same way.
+\end{essproof}
+
+\begin{esspitfall}
+\emph{Only countably many functions.} Let $V\subset[0,1]$ be a Vitali set. Each
+function $\ind_{\{t\}}$, $t\in V$, is Lebesgue measurable on $\R$, but
+$\sup_{t\in V}\ind_{\{t\}}=\ind_V$ is not.
+
+\emph{$|f|$ measurable does not make $f$ measurable.} For a Vitali set
+$V\subset[0,1]$, let $f=\ind_V-\ind_{[0,1]\setminus V}$ on $[0,1]$. Then
+$|f|=1$ is measurable, and $f$ is not, since $\{f>0\}=V$
+(\exr{measurable-functions:exr:abs}).
+\end{esspitfall}
+
+\begin{essthm}[2]{Almost everywhere, in a complete
+space}{measurable-functions:lem:ae}
+Let $(X,\mathcal A,\mu)$ be a \emph{complete} measure space, for example $\R^d$
+with the Lebesgue measurable sets and Lebesgue measure. Let all functions be
+defined on $X$ with values in $[-\infty,\infty]$.
+\begin{tight}
+  \item If $f$ is measurable and $g=f$ almost everywhere, then $g$ is
+        measurable.
+  \item If the $f_n$ are measurable and $f_n(x)\to f(x)$ for almost every $x$,
+        then $f$ is measurable.
+\end{tight}
+
+\emph{Completeness is needed.} Let $X=\{1,2,3\}$ and $\mathcal
+A=\{\varnothing,\{1\},\{2,3\},X\}$, with a measure for which $\{2,3\}$ is null.
+Then $\ind_{\{2\}}=0$ almost everywhere, but $\ind_{\{2\}}$ is not measurable,
+because $\{2\}\notin\mathcal A$.
+\end{essthm}
+
+\Needspace{20\baselineskip}
+\esssection{Simple functions}
+
+\begin{essdef}[2]{Simple function}{measurable-functions:def:simple}
+A \emph{simple function} on a measurable space $(X,\mathcal A)$ is a measurable
+function $\varphi\colon X\to\R$ that takes finitely many values.
+
+If $c_1,\dots,c_k$ are its distinct values and $A_i=\{\varphi=c_i\}$, then
+\[
+  \varphi=\sum_{i=1}^kc_i\,\ind_{A_i}
+\]
+is the \emph{canonical form} of $\varphi$: the sets $A_i\in\mathcal A$ are
+non-empty and pairwise disjoint, and they cover $X$. Conversely, every finite
+linear combination of indicators of measurable sets is simple, also when the
+sets overlap.
+
+\emph{Example.} On $\R$, $\varphi=2\,\ind_{[0,2]}+3\,\ind_{[1,3]}$ has the
+canonical form
+\[
+  \varphi=0\cdot\ind_{\R\setminus[0,3]}+2\,\ind_{[0,1)}+5\,\ind_{[1,2]}
+  +3\,\ind_{(2,3]} .
+\]
+\end{essdef}
+
+\begin{essthm}[3]{Approximation by simple
+functions}{measurable-functions:thm:approximation}
+Let $(X,\mathcal A)$ be a measurable space and $f\colon X\to[0,\infty]$
+measurable. There are simple functions
+\[
+  0\le\varphi_1\le\varphi_2\le\cdots\qquad\text{with}\qquad
+  \varphi_n(x)\to f(x)\quad\text{for every }x\in X .
+\]
+The convergence is uniform on every set on which $f$ is bounded.
+\end{essthm}
+
+\begin{essproof}[2]{the staircase}{measurable-functions:thm:approximation}
+Let $f\colon X\to[0,\infty]$ be measurable on a measurable space $(X,\mathcal
+A)$.
+
+\emph{Construction.} Round $f$ down to a multiple of $2^{-n}$, and cap the
+result at $n$:
+\[
+  \varphi_n(x)=\frac{\lfloor2^nf(x)\rfloor}{2^n}\ \text{ if }f(x)<n,\qquad
+  \varphi_n(x)=n\ \text{ if }f(x)\ge n .
+\]
+
+\emph{$\varphi_n$ is simple.} It takes finitely many values, on the measurable
+sets $\{\frac j{2^n}\le f<\frac{j+1}{2^n}\}$, $0\le j<n2^n$, and $\{f\ge n\}$.
+
+\emph{The sequence increases.} Every multiple of $2^{-n}$ is a multiple of
+$2^{-(n+1)}$; so, where $f(x)<n$, rounding down on the finer grid gives a value
+at least as large. Where $f(x)\ge n$, $\varphi_{n+1}(x)\ge n=\varphi_n(x)$.
+
+\emph{Convergence.} If $f(x)<n$, then $0\le f(x)-\varphi_n(x)<2^{-n}$. This
+bound is the same for all $x$ in a set where $f\le M$, as soon as $n>M$. If
+$f(x)=\infty$, then $\varphi_n(x)=n\to\infty$.
+\end{essproof}
+
+\Needspace{12\baselineskip}
+\begin{essthm}[1]{Approximation of a function of both
+signs}{measurable-functions:cor:both-signs}
+Let $(X,\mathcal A)$ be a measurable space and $f\colon X\to\R$ measurable.
+There are simple functions $\varphi_1,\varphi_2,\dots$ on $X$ with
+\[
+  \varphi_n(x)\to f(x)\ \text{ for every }x\in X,\qquad
+  |\varphi_n|\le|f|\ \text{ for every }n .
+\]
+The convergence is uniform on every set on which $f$ is bounded.
+
+\emph{Idea.} Take $\varphi_n=\alpha_n-\beta_n$ with simple functions
+$\alpha_n\ge0$ that increase to $f^+$ and $\beta_n\ge0$ that increase to $f^-$.
+\end{essthm}
+
+\esssection{Random variables and their laws}
+
+\begin{essdef}[2]{Random variable, generated
+$\sigma$-algebra}{measurable-functions:def:random-variable}
+A \emph{random variable} on a probability space $(\Omega,\mathcal F,\Prob)$ is a
+measurable function $X\colon\Omega\to\R$.
+
+The $\sigma$-algebra \emph{generated} by $X$ is
+\[
+  \sigma(X)=\{X^{-1}(B):B\in\mathcal B(\R)\} .
+\]
+It is contained in $\mathcal F$, and it is the smallest $\sigma$-algebra on
+$\Omega$ for which $X$ is measurable: the information revealed by observing $X$.
+
+\emph{Example.} For a die, $\Omega=\{1,\dots,6\}$, let $X=1$ on the odd faces
+and $X=0$ on the even faces. Then
+$\sigma(X)=\{\varnothing,\{1,3,5\},\{2,4,6\},\Omega\}$.
+\end{essdef}
+
+\begin{essdef}[3]{Push-forward measure, law, distribution
+function}{measurable-functions:def:distribution}
+\emph{Push-forward.} Let $(X,\mathcal A,\mu)$ be a measure space, $(Y,\mathcal
+C)$ a measurable space and $f\colon X\to Y$ measurable. The \emph{push-forward}
+(or \emph{image}) of $\mu$ by $f$ is the measure $f_*\mu$ on $\mathcal C$ given
+by
+\[
+  f_*\mu(C)=\mu\bigl(f^{-1}(C)\bigr),\qquad C\in\mathcal C .
+\]
+
+\emph{Law.} The \emph{law} (or \emph{distribution}) of a random variable $X$ on
+a probability space $(\Omega,\mathcal F,\Prob)$ is the probability measure
+$\Prob_X=X_*\Prob$ on $\mathcal B(\R)$:
+\[
+  \Prob_X(B)=\Prob(X\in B),\qquad B\in\mathcal B(\R) .
+\]
+
+\emph{Distribution function.} It is $F_X\colon\R\to[0,1]$,
+$F_X(x)=\Prob(X\le x)$. It determines the law $\Prob_X$.
+\end{essdef}
+
+\begin{essex}[1]{A die and a coin}{measurable-functions:ex:die-coin}
+For a fair die let $X=1$ on the odd faces and $X=0$ on the even faces. Then
+\[
+  \Prob_X(\{1\})=\Prob(\{1,3,5\})=\tfrac12,\qquad
+  \Prob_X(\{0\})=\Prob(\{2,4,6\})=\tfrac12,\qquad
+  \Prob_X=\tfrac12\delta_0+\tfrac12\delta_1 .
+\]
+
+For a fair coin let $Y=1$ for heads and $Y=0$ for tails. Then $Y$ has the same
+law as $X$, although $X$ and $Y$ are defined on different probability spaces.
+\end{essex}
+
+\begin{essthm}[2]{Inverse transform
+sampling}{measurable-functions:prop:inverse-transform}
+Let $F$ be the distribution function of a probability measure on $\mathcal
+B(\R)$, and let
+\[
+  G(u)=\inf\{x\in\R:F(x)\ge u\},\qquad 0<u<1,
+\]
+be its \emph{generalised inverse}. For $0<u<1$ and $x\in\R$,
+\[
+  G(u)\le x\quad\text{if and only if}\quad u\le F(x) .
+\]
+
+Consequently, if the random variable $U$ is uniform on $(0,1)$, then $G(U)$ is a
+random variable with distribution function $F$.
+
+\emph{Examples.} For the exponential law with parameter $1$, $F(x)=1-e^{-x}$ for
+$x\ge0$, and $G(u)=-\log(1-u)$. For the fair coin
+$\frac12\delta_0+\frac12\delta_1$, $G(u)=0$ if $u\le\frac12$ and $G(u)=1$ if
+$u>\frac12$.
+\end{essthm}
+
+\esssection{Littlewood's principles: Egorov and Luzin}
+
+\begin{essthm}[3]{Egorov's theorem}{measurable-functions:cor:egorov-ae}
+Let $(X,\mathcal A,\mu)$ be a measure space with $\mu(X)<\infty$, and let
+$f_n,f\colon X\to\R$ be measurable, with $f_n(x)\to f(x)$ for almost every $x$.
+
+For every $\eps>0$ there is $E\in\mathcal A$ with
+\[
+  \mu(X\setminus E)<\eps\qquad\text{and}\qquad
+  f_n\to f\ \text{ uniformly on }E .
+\]
+\end{essthm}
+
+\begin{essproof}[2]{Egorov's theorem}{measurable-functions:thm:egorov}
+Let $\mu(X)<\infty$, let $f_n,f\colon X\to\R$ be measurable with $f_n(x)\to
+f(x)$ for every $x$, and let $\eps>0$.
+
+\emph{Step 1: the bad sets.} For $k,N\ge1$ let
+\[
+  B_{k,N}=\bigcup_{n\ge N}\Bigl\{x:|f_n(x)-f(x)|\ge\frac1k\Bigr\}.
+\]
+For fixed $k$ these sets decrease in $N$, and their intersection is empty,
+because $f_n(x)\to f(x)$ at every $x$. As $\mu(X)<\infty$, continuity from above
+gives $\mu(B_{k,N})\to0$ as $N\to\infty$.
+
+\emph{Step 2: discarding them.} For each $k$ choose $N_k$ with
+$\mu(B_{k,N_k})<\eps2^{-k}$, and let $E=X\setminus\bigcup_kB_{k,N_k}$. Then
+$\mu(X\setminus E)<\sum_{k\ge1}\eps2^{-k}=\eps$.
+
+\emph{Step 3: uniform convergence.} If $x\in E$ and $n\ge N_k$, then
+$|f_n(x)-f(x)|<\frac1k$. The index $N_k$ does not depend on $x$; therefore
+$f_n\to f$ uniformly on $E$.
+
+If $f_n(x)\to f(x)$ only for almost every $x$, first remove from $X$ a null set
+that contains all the other points.
+\end{essproof}
+
+\Needspace{12\baselineskip}
+\begin{essthm}[2]{Luzin's theorem}{measurable-functions:thm:luzin}
+Let $E\subset\R^d$ be Lebesgue measurable with $m(E)<\infty$, and let $f\colon
+E\to\R$ be Lebesgue measurable.
+
+For every $\eps>0$ there is a closed set $F\subset E$ with $m(E\setminus F)<\eps$
+such that the restriction $f|_F$ is continuous.
+
+\emph{Idea.} A simple function becomes continuous when each set on which it is
+constant is replaced by a slightly smaller closed set. In general, take simple
+functions that converge to $f$. By Egorov's theorem they converge uniformly on a
+large set, and uniform limits of continuous functions are continuous.
+\end{essthm}
+
+\begin{esspitfall}
+\emph{Egorov's theorem needs $\mu(X)<\infty$.} On $\R$ with Lebesgue measure,
+$f_n=\ind_{[n,n+1]}\to0$ at every point. If $m(\R\setminus E)<1$, then $E$
+contains a point of every interval $[n,n+1]$; so $\sup_E|f_n|=1$ for every $n$,
+and the convergence is not uniform on $E$.
+
+\emph{The discarded set of Egorov's theorem need not be null.} On $[0,1)$,
+$x^n\to0$ at every point. The convergence is uniform on $[0,1-\delta]$ for each
+$\delta\in(0,1)$. But if $m([0,1)\setminus E)=0$, then $E$ contains points
+arbitrarily close to $1$, so $\sup_{x\in E}x^n=1$ for every $n$.
+
+\emph{Luzin's theorem is about the restriction $f|_F$.} The function $f$ itself
+need not be continuous at any point of $F$. Dirichlet's function $\ind_\Q$ is
+discontinuous at every point of $[0,1]$; but there is a closed set $F$ of
+irrationals with $m([0,1]\setminus F)<\eps$, and on $F$ the function $\ind_\Q$
+is the constant $0$.
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{measurable-functions:exr:square}: for $X$ uniform on
-        $[-1,1]$, $\Prob(X^2\le x)=\Prob(|X|\le\sqrt x)=\sqrt x$ for $0\le
-        x\le1$, so $\Prob(X^2\le\frac14)=\frac12$ (\stars{2}).
-  \item \exr{measurable-functions:exr:sampling}: for $F(x)=1-e^{-\lambda
-        x}$ ($x\ge0$, $\lambda>0$), the generalised inverse is
-        $G(u)=-\frac1\lambda\log(1-u)$; compute samples (\stars{2}).
-  \item \exr{measurable-functions:exr:ae-limit}: on $(\R,\mathcal
-        B,m)$, which is not complete, an a.e.\ limit of Borel functions
-        need not be Borel ($0\to\ind_M$ a.e., $M$ the non-Borel null set of
-        \bk{measurable-sets:thm:not-borel}).
-  \item \exr{measurable-functions:exr:egorov}: Egorov's theorem fails on
-        $(\R,\mathcal L,m)$, a measure space of infinite measure.
+  \item \exr{measurable-functions:exr:abs} (\stars{1}): for a Vitali set
+        $V\subset[0,1]$, the function $\ind_V-\ind_{[0,1]\setminus V}$ is not
+        Lebesgue measurable, and its absolute value is.
+  \item \exr{measurable-functions:exr:composition} (\stars{1}): a Lebesgue
+        measurable function composed with a continuous function in the order
+        $f\circ g$ need not be Lebesgue measurable.
+  \item \exr{measurable-functions:exr:ae-limit} (\stars{1}): on $(\R,\mathcal
+        B(\R),m)$, which is not complete, the constant sequence $f_n=0$
+        converges almost everywhere to $\ind_M$, where $M$ is a subset of the
+        Cantor set that is not a Borel set. So an almost everywhere limit of
+        Borel functions need not be Borel measurable.
+  \item \exr{measurable-functions:exr:square} (\stars{2}): for $X$ uniform on
+        $[-1,1]$, $\Prob(X^2\le t)=\sqrt t$ for $0\le t\le1$; so
+        $\Prob(X^2\le\frac14)=\frac12$.
+  \item \exr{measurable-functions:exr:sampling} (\stars{2}): for
+        $F(x)=1-e^{-\lambda x}$ ($x\ge0$, $\lambda>0$) the generalised inverse
+        is $G(u)=-\frac1\lambda\log(1-u)$; for a law with atoms, each atom
+        becomes a flat stretch of $G$.
+  \item \exr{measurable-functions:exr:egorov}: on $\R$, $f_n(x)=\frac xn\to0$
+        at every point, but the convergence is uniform on no measurable set $E$
+        with $m(\R\setminus E)<\infty$.
+  \item \exr{measurable-functions:exr:luzin-sharp}: in Luzin's theorem
+        $m(E\setminus F)<\eps$ cannot be replaced by $m(E\setminus F)=0$. A
+        closed $F\subset[0,1]$ with $m([0,1]\setminus F)=0$ is $[0,1]$, and
+        $\ind_\Q$ is not continuous on $[0,1]$.
 \end{tight}
 \end{essexercises}
