@@ -23,15 +23,16 @@ text.
 \solution{martingales:exr:doubling}
 $\{\tau\ge k\}$ is the event that the first $k-1$ steps are all $-1$, which
 is in $\mathcal F_{k-1}$: $H$ is predictable, and each $H_k$ is bounded
-(by $2^{k-1}$), which is all the proof of
-Proposition~\ref*{book-martingales:prop:transform} uses. So $H\cdot S$ is a
+(by $2^{k-1}$). So, by
+Proposition~\ref*{book-martingales:prop:transform}, $H\cdot S$ is a
 martingale and $\E[(H\cdot S)_{\tau\wedge n}]=0$ for every $n$
 (Theorem~\ref*{book-martingales:thm:optional}(i)).
 
 $\Prob(\tau>n)=2^{-n}\to0$, so $\tau<\infty$ almost surely. On
 $\{\tau=m\}$ the player loses $1+2+\dots+2^{m-2}=2^{m-1}-1$ in the first
 $m-1$ rounds and wins $2^{m-1}$ in round $m$, so $(H\cdot S)_\tau=1$. On
-$\{\tau>n\}$ the loss is $(H\cdot S)_n=-(2^n-1)$. Check:
+$\{\tau>n\}$ all of the first $n$ rounds are lost:
+$(H\cdot S)_n=-(1+2+\dots+2^{n-1})=-(2^n-1)$, a loss of $2^n-1$. Check:
 $\E[(H\cdot S)_{\tau\wedge n}]=(1-2^{-n})\cdot1-2^{-n}(2^n-1)=0$.
 
 So $\E[(H\cdot S)_\tau]=1\ne0$: optional stopping fails because the
@@ -79,21 +80,25 @@ $\Prob(M_\infty\le a)=a$ for $a\in[0,1]$: $M_\infty$ is uniform.
 
 % ---------------------------------------------------------------------
 \solution{martingales:exr:ville}
-Let $c'\in(0,c]$ and $\tau=\inf\{n:X_n\ge c'\}$. By optional stopping for
+Let $0<b<c$ and $\tau=\inf\{n:X_n\ge b\}$. By optional stopping for
 the supermartingale $X$ at the bounded time $\tau\wedge n$,
-$\E[X_{\tau\wedge n}]\le\E[X_0]=1$. Since $X\ge0$ and $X_\tau\ge c'$ on
-$\{\tau\le n\}$, $X_{\tau\wedge n}\ge c'\ind_{\{\tau\le n\}}$, so
-$c'\Prob(\tau\le n)\le1$; letting $n\to\infty$,
-$\Prob(\tau<\infty)\le\frac1{c'}$. If $\sup_nX_n\ge c$, then $X_n\ge c'$
-for some $n$ whenever $c'<c$; so $\Prob(\sup_nX_n\ge c)\le\frac1{c'}$ for
-every $c'<c$, hence $\le\frac1c$.
+$\E[X_{\tau\wedge n}]\le\E[X_0]=1$. Since $X\ge0$ and $X_\tau\ge b$ on
+$\{\tau\le n\}$, $X_{\tau\wedge n}\ge b\,\ind_{\{\tau\le n\}}$, so
+$b\,\Prob(\tau\le n)\le1$. The events $\{\tau\le n\}$ increase to
+$\{\tau<\infty\}$; hence $\Prob(\tau<\infty)\le\frac1b$.
+
+If $\sup_nX_n\ge c$, then $X_n\ge b$ for some $n$, because $b<c$; so
+$\Prob(\sup_nX_n\ge c)\le\Prob(\tau<\infty)\le\frac1b$. This holds for
+every $b\in(0,c)$; letting $b\uparrow c$,
+$\Prob(\sup_nX_n\ge c)\le\frac1c$.
 
 \emph{Likelihood ratios.} Under $Q$, the $\eta_k=p(x_k)/q(x_k)$ are
 independent and non-negative (defined almost surely, since $q(x_k)>0$
 a.s.), with $\E_Q[\eta_k]=\int_{\{q>0\}}\frac pq\,q=\int_{\{q>0\}}p=1$
 because $p=0$ where $q=0$. By Example~\ref*{book-martingales:ex:examples}(c),
 $L_n=\eta_1\cdots\eta_n$ is a non-negative martingale with mean $1$, and
-Ville's inequality gives $Q(\sup_nL_n\ge\frac1\alpha)\le\alpha$.
+Ville's inequality gives $Q(\sup_nL_n\ge\frac1\alpha)\le\alpha$ for
+$\alpha>0$.
 
 % ---------------------------------------------------------------------
 \solution{martingales:exr:zero-one}
@@ -113,11 +118,23 @@ of generation $n$ is the union of two of generation $n+1$. So
 $\E[f\mid\mathcal G_n]$ is Doob's martingale
 (Example~\ref*{book-martingales:ex:examples}(d)), and by
 Theorem~\ref*{book-martingales:thm:ui} it converges almost surely and in
-$L^1$ to $\E[f\mid\mathcal G_\infty]$. Every open subset of $[0,1)$ is a
-countable union of dyadic intervals (as in
-Lemma~\ref*{book-outer-measure:lem:open-dyadic}), so $\mathcal G_\infty$ is
-the Borel $\sigma$-algebra of $[0,1)$. If $f$ is Borel, then
-$\E[f\mid\mathcal G_\infty]=f$; a Lebesgue measurable $f$ equals a Borel
-function almost everywhere (Lemma~\ref*{book-products:lem:borel-version}),
-which changes nothing. Hence $\E[f\mid\mathcal G_n]\to f$ almost
+$L^1$ to $\E[f\mid\mathcal G_\infty]$, where
+$\mathcal G_\infty=\sigma\bigl(\bigcup_n\mathcal G_n\bigr)$.
+
+\emph{$\mathcal G_\infty$ is the Borel $\sigma$-algebra of $[0,1)$.} The
+dyadic intervals $[j2^{-n},(j+1)2^{-n})$ are Borel sets, so every set of
+$\mathcal G_\infty$ is Borel. Conversely, let $U$ be open in $[0,1)$ and
+$x\in U$. For $n$ large, the dyadic interval of generation $n$ that
+contains $x$, of length $2^{-n}$, is contained in $U$. So $U$ is the union
+of the dyadic intervals contained in $U$, of which there are countably
+many, and $U\in\mathcal G_\infty$. Since the open sets generate the Borel
+$\sigma$-algebra, every Borel set is in $\mathcal G_\infty$.
+
+\emph{The limit is $f$.} If $f$ is Borel, then $f$ is
+$\mathcal G_\infty$-measurable and $\E[f\mid\mathcal G_\infty]=f$. A
+Lebesgue measurable $f$ equals a Borel function $g$ almost everywhere
+(Lemma~\ref*{book-products:lem:borel-version}, for $f$ extended by $0$
+outside $[0,1)$); then $f$ and $g$ have the same conditional expectations,
+and $\E[f\mid\mathcal G_\infty]=g=f$ almost everywhere. Hence $\E[f\mid\mathcal
+G_n]\to f$ almost
 everywhere and in $L^1$.
