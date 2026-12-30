@@ -15,24 +15,29 @@ Axler & The book \\
 \midrule
 Probability spaces, almost surely (12.1--12.5) &
   Section~\bookref{probability-spaces:sec:spaces} \\
-Borel--Cantelli and its converse (12.6, 12.10), independent events
-  (12.7--12.9) &
-  Theorem~\bookref{probability-spaces:thm:borel-cantelli},
-  Definition~\bookref{probability-spaces:def:independence} \\
-Random variables, expectation, independence (12.13--12.17) &
+Borel--Cantelli lemma and its converse (12.6, 12.10) &
+  Theorem~\bookref{probability-spaces:thm:borel-cantelli} \\
+Independent events and random variables (12.7--12.9, 12.14--12.16) &
+  Definition~\bookref{probability-spaces:def:independence},
+  Corollary~\bookref{probability-spaces:cor:rv} \\
+Expectation, product of independent variables (12.13, 12.17) &
   Definition~\bookref{expectation:def:expectation},
-  Corollary~\bookref{probability-spaces:cor:rv},
-  Theorem~\bookref{expectation:thm:independent} \\
-Variance, Chebyshev (12.18--12.22) &
-  Proposition~\bookref{expectation:prop:chebyshev} \\
-Conditional probability, Bayes (12.23--12.25) &
-  Section~\bookref{conditional-expectation:sec:partition} \\
+  Theorem~\bookref{expectation:thm:independent}(i) \\
+Variance (12.18--12.20, 12.22), Chebyshev's inequality (12.21) &
+  Propositions~\bookref{expectation:prop:variance},
+  \bookref{expectation:prop:chebyshev},
+  Theorem~\bookref{expectation:thm:independent}(i) \\
+Conditional probability, Bayes' theorem (12.23--12.25) &
+  Section~\bookref{conditional-expectation:sec:partition},
+  Exercise~\bookref{conditional-expectation:exr:bayes} \\
 Distributions and distribution functions (12.27--12.31) &
+  Definition~\bookref{measurable-functions:def:distribution},
   Corollary~\bookref{measure-spaces:cor:distributions},
   Proposition~\bookref{measurable-functions:prop:inverse-transform} \\
-Densities (12.32--12.34), i.i.d.\ families, decimal digits (12.35--12.37) &
-  Section~\bookref{expectation:sec:densities},
-  Lemma~\bookref{probability-spaces:lem:digits} \\
+Densities (12.32--12.34) &
+  Section~\bookref{expectation:sec:densities} \\
+The decimal digits of a random number (12.36) &
+  Lemma~\bookref{probability-spaces:lem:digits} (binary digits) \\
 Weak law of large numbers (12.38) &
   Theorem~\bookref{limit-theorems:thm:weak} \\
 \bottomrule
@@ -41,197 +46,437 @@ Weak law of large numbers (12.38) &
 
 \section{What Axler does differently}
 
-\paragraph{A short introduction.} Axler's last chapter translates the
-measure theory of the book into the language of probability and stops at
-the weak law of large numbers. The book goes on to the zero--one law,
-characteristic functions, conditional expectation, martingales, the strong
-law and the central limit theorem (\bookch{ch:probability-spaces} to
-\bookch{ch:limit-theorems}).
+\paragraph{A short introduction.} Axler's last chapter translates measure theory
+into the language of probability and stops at the weak law of large numbers. The
+book goes on to the zero--one law, characteristic functions, conditional
+expectation, martingales, the strong law and the central limit theorem
+(\bookch{ch:probability-spaces} to \bookch{ch:limit-theorems}).
 
-\paragraph{Distribution functions.} Axler characterises distribution
-functions (12.29) by constructing, for a given $H$, a random variable on
-$(0,1)$ with Lebesgue measure, $X(\omega)=\sup\{t:H(t)<\omega\}$. This is
-the quantile construction of
-Proposition~\bookref{measurable-functions:prop:inverse-transform} of the
-book; the book also obtains the correspondence from Lebesgue--Stieltjes
-measures (Corollary~\bookref{measure-spaces:cor:distributions}).
+\paragraph{Products of independent variables.} Axler proves
+$E(XY)=E(X)\cdot E(Y)$ for independent $X,Y\in\mathcal L^2(P)$ (12.17), by
+approximation with simple functions. The book proves it for integrable $X$ and
+$Y$ (Theorem~\bookref{expectation:thm:independent}(i)): for independent
+variables the integrability of $XY$ is a part of the conclusion.
 
-\paragraph{Weak law only.} The weak law (12.38) is proved with Chebyshev's
-inequality for i.i.d.\ variables in $L^2$, as in the book
-(Theorem~\bookref{limit-theorems:thm:weak}), which only needs uncorrelated
-variables with bounded variances.
+\paragraph{Distribution functions.} Axler characterises distribution functions
+(12.29). For a given $H$ he constructs a random variable on $(0,1)$ with
+Lebesgue measure,
+\[
+  X(\omega)=\sup\{t\in\R:H(t)<\omega\} .
+\]
+Since $H$ is increasing, this is also $\inf\{t\in\R:H(t)\ge\omega\}$, the
+generalised inverse of
+Proposition~\bookref{measurable-functions:prop:inverse-transform} of the book.
+The book has a second construction, by Lebesgue--Stieltjes measures
+(Corollary~\bookref{measure-spaces:cor:distributions}).
+
+\paragraph{The weak law.} Both texts use Chebyshev's inequality. Axler supposes
+that the variables are i.i.d.\ and in $\mathcal L^2(P)$ (12.38). The book needs
+less: uncorrelated variables with the same mean and bounded variances
+(Theorem~\bookref{limit-theorems:thm:weak}).
 
 \section{Points to watch}
 
+\begin{pitfall}[Chebyshev's inequality and standard deviation $0$]
+\pagelabel{ax:box:chebyshev}
+12.21 states that $P(|X-E(X)|\ge t\sigma(X))\le\frac1{t^2}$ for all $t>0$. This
+is false if $\sigma(X)=0$ and $t>1$. For the constant $X=0$ we have
+$\sigma(X)=0$, and the event is $\{0\ge0\}$, of probability $1>\frac1{t^2}$.
+
+The proof divides by $\sigma^2(X)$; so $\sigma(X)>0$ must be added. In the form
+\[
+  P\bigl(|X-E(X)|\ge c\bigr)\le\frac{\sigma^2(X)}{c^2}\qquad(c>0)
+\]
+the inequality holds in all cases (Exercise~4A.2;
+Proposition~\bookref{expectation:prop:chebyshev} of the book). In the proof of
+12.38 Axler treats the case of standard deviation $0$ separately.
+\end{pitfall}
+
+\begin{pitfall}[Two details in the proofs]
+\begin{itemize}
+  \item In the proof of 12.17 the independence of $f_n\circ X$ and $f_n\circ Y$
+  is justified ``by 12.17''. The result that is used is 12.16.
+  \item In the proof of 12.29 the interval $(0,H(s)]$ stands for the part of it
+  in $\Omega=(0,1)$: if $H(s)=1$, then $\{X\le s\}=(0,1)$.
+\end{itemize}
+\end{pitfall}
+
 \begin{pitfall}[Notation]
 \begin{itemize}
-  \item $\tilde X$ is the distribution function of $X$ (12.27), $P_X$ its
-        law, $P_B(A)=P(A\cap B)/P(B)$ the conditional probability, and
-        $\mathbf1_A$ the indicator of $A$ (Axler's $\chi_A$ in this
-        chapter).
-  \item A family of events is independent if every \emph{finite}
-        subfamily is (12.7), exactly as in the book.
-  \item Chapter~12 has no sections, and its exercises are numbered
-        $1$--$17$; ``Exercise~12.5'' below is Exercise~5 of the chapter,
-        not result 12.5.
-  \item Exercises~12.16 and~12.17 use the Rademacher functions and the
-        trigonometric functions of Example~8.51, from a chapter outside
-        this guide; they are restated below.
+  \item $\tilde X$ is the distribution function of $X$ and $P_X$ its
+  distribution, or law (12.27). The book writes $F_X$ and $\mathbb P_X$.
+  \item $P_B(A)=P(A\cap B)/P(B)$ is the conditional probability of $A$ given $B$
+        (12.23). The book writes $\mathbb P(A\mid B)$.
+  \item $\sigma(X)$ is the standard deviation. In the book $\sigma(X)$ is the
+        $\sigma$-algebra generated by $X$.
+  \item Random variables are real-valued in this chapter, and
+        $\mathcal L^p(P)$ is a space of real functions.
+  \item Chapter~12 has no sections, and its exercises are numbered $1$--$17$:
+        ``Exercise~12.5'' below is Exercise~5 of the chapter, not the item 12.5.
 \end{itemize}
 \end{pitfall}
 
 \section{Exercises}
 
-\axhint{12.1}{$A$ and $\Omega\setminus A$ are independent if and only if
-$P(A)\in\{0,1\}$.}{$P(A\cap(\Omega\setminus A))=0$, so independence says
-$P(A)(1-P(A))=0$.}
+In all exercises $(\Omega,\mathcal F,P)$ is a probability space.
+
+\axhint{12.1}{Show that the events $A$ and $\Omega\setminus A$ are independent
+if and only if $P(A)=0$ or $P(A)=1$.}{$A\cap(\Omega\setminus A)=\varnothing$; so
+independence says $0=P(A)\bigl(1-P(A)\bigr)$.}
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{12.2}{Two disjoint halves, both independent of
-$[0,\frac12]$}
-With Lebesgue measure on $[0,1]$, find disjoint Borel $A,B$ with
-$P(A)=P(B)=\frac12$, each independent of $[0,\frac12]$.
+\begin{axexercise}{12.2}{Two disjoint halves, both independent of $[0,\frac12]$}
+Let $P$ be Lebesgue measure on $[0,1]$. Find disjoint Borel sets
+$A,B\subset[0,1]$ with $P(A)=P(B)=\frac12$ such that $A$ and $[0,\frac12]$ are
+independent, and $B$ and $[0,\frac12]$ are independent.
 \end{axexercise}
 \solutionhead
-$A=[0,\frac14]\cup[\frac12,\frac34]$ and $B=(\frac14,\frac12)\cup
-(\frac34,1]$. Both have measure $\frac12$, and
-$P(A\cap[0,\frac12])=\frac14=P(A)P([0,\frac12])$, and the same for $B$.
-(In terms of binary digits, $A$ and $B$ are decided by the second digit,
-$[0,\frac12]$ by the first.)
+Independence of $A$ and $[0,\frac12]$ says that
+$P(A\cap[0,\frac12])=\frac12\cdot\frac12=\frac14$: half of $A$ must be on the
+left of $\frac12$. So we take half of each half (\cref{ax:fig:halves}):
+\[
+  A=\bigl[0,\tfrac14\bigr]\cup\bigl(\tfrac12,\tfrac34\bigr],\qquad
+  B=\bigl(\tfrac14,\tfrac12\bigr]\cup\bigl(\tfrac34,1\bigr].
+\]
 
-\axhint{12.3}{$A,B$ independent $\iff$ $A,\Omega\setminus B$ $\iff$
-$\Omega\setminus A,B$ $\iff$ $\Omega\setminus A,\Omega\setminus B$.}{$P(A\cap
-(\Omega\setminus B))=P(A)-P(A\cap B)$; apply twice.}
+These sets are disjoint, and each has measure $\frac14+\frac14=\frac12$.
+Moreover
+\[
+  P\bigl(A\cap[0,\tfrac12]\bigr)=P\bigl([0,\tfrac14]\bigr)=\tfrac14,\qquad
+  P\bigl(B\cap[0,\tfrac12]\bigr)=P\bigl((\tfrac14,\tfrac12]\bigr)=\tfrac14 ,
+\]
+as required.
 
-\axhint{12.4}{A family is independent if and only if the family of
-complements is.}{by induction on the number of complemented sets in a
-finite subfamily, using the computation of Exercise~12.3.}
+In terms of the binary digits of a number $\omega$: up to finitely many points,
+$[0,\frac12]$ says that the first digit is $0$, $A$ that the second digit is
+$0$, and $B$ that the second digit is $1$.\withnextfigure
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=8cm,y=0.62cm]
+  \foreach \y/\t in {2/{[0,\frac12]},1/{A},0/{B}} {
+    \draw[black!45] (0,\y) -- (1,\y);
+    \node[left,font=\small] at (-0.02,\y) {$\t$};}
+  \draw[bookpitfall,line width=4pt] (0,2) -- (0.5,2);
+  \draw[bookaccent,line width=4pt] (0,1) -- (0.25,1);
+  \draw[bookaccent,line width=4pt] (0.5,1) -- (0.75,1);
+  \draw[bookdef,line width=4pt] (0.25,0) -- (0.5,0);
+  \draw[bookdef,line width=4pt] (0.75,0) -- (1,0);
+  \foreach \x/\t in {0/0,0.25/{\frac14},0.5/{\frac12},0.75/{\frac34},1/1} {
+    \draw[dotted] (\x,2.4) -- (\x,-0.4);
+    \node[below,font=\scriptsize] at (\x,-0.4) {$\t$};}
+\end{tikzpicture}
+\caption{Exercise~12.2. The set $[0,\frac12]$ (red) contains half of $A$ (blue)
+and half of $B$ (green).}
+\label{ax:fig:halves}
+\end{figure}
+
+\axhint{12.3}{For events $A,B$ show that the independence of any of the pairs
+$A,B$; $A,\Omega\setminus B$; $\Omega\setminus A,B$; $\Omega\setminus
+A,\Omega\setminus B$ implies that of the three others.}{if $A,B$ are
+independent, then $P(A\cap(\Omega\setminus B))=P(A)-P(A\cap
+B)=P(A)\bigl(1-P(B)\bigr)$. So in an independent pair we may replace one event,
+the first or the second, by its complement. Do this once or twice, starting from
+each of the pairs.}
+
+\axhint{12.4}{Show that a family of events is independent if and only if the
+family of their complements is.}{replace the events of a finite independent
+family by their complements one at a time. One such step keeps independence:
+$P(A_1\cap\dots\cap A_{n-1}\cap(\Omega\setminus A_n))
+=P(A_1)\cdots P(A_{n-1})\bigl(1-P(A_n)\bigr)$, and the same for every subfamily.
+The converse is the same statement for the complements.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{12.5}{Independence is not preserved by unions}
-Find events $A,B_1,B_2$ with $A$ independent of $B_1$ and of $B_2$ but not
-of $B_1\cup B_2$.
+Find events $A,B_1,B_2$ such that $A,B_1$ are independent and $A,B_2$ are
+independent, but $A,B_1\cup B_2$ are not independent.
 \end{axexercise}
 \solutionhead
-Take $\Omega=\{1,2,3,4\}$ with each point of probability $\frac14$,
-$A=\{1,2\}$, $B_1=\{1,3\}$, $B_2=\{1,4\}$. Then $P(A\cap B_1)=P(A\cap
-B_2)=\frac14=\frac12\cdot\frac12$, but $B_1\cup B_2=\{1,3,4\}$ has
-probability $\frac34$ and $P(A\cap(B_1\cup B_2))=P(\{1\})=\frac14\ne
-\frac12\cdot\frac34$.
+Let $\Omega=\{1,2,3,4\}$, where each point has the probability $\frac14$, and
+\[
+  A=\{1,2\},\qquad B_1=\{1,3\},\qquad B_2=\{1,4\}.
+\]
+Each event has the probability $\frac12$, and
+$P(A\cap B_1)=P(A\cap B_2)=P(\{1\})=\frac14=\frac12\cdot\frac12$. So $A$ is
+independent of $B_1$ and of $B_2$.
 
-\axhint{12.6}{Pairwise independent but not independent.}{two fair coins;
-``first is heads'', ``second is heads'', ``they agree''
-(p.~\pageref*{book-probability-spaces:box:pairwise} of the book).}
+But $B_1\cup B_2=\{1,3,4\}$ has the probability $\frac34$, and
+$P(A\cap(B_1\cup B_2))=P(\{1\})=\frac14$, while
+$P(A)P(B_1\cup B_2)=\frac12\cdot\frac34=\frac38$.
 
-\axhint{12.7}{If $A$ is independent of each $B_n$ and $B_n\uparrow B$,
-then of $B$.}{continuity from below for $P(A\cap B_n)$ and $P(B_n)$.}
+\axhint{12.6}{Find three events that are independent in pairs but do not form an
+independent family.}{toss two fair coins: ``the first is heads'', ``the second
+is heads'', ``the two agree''. Each pair has an intersection of probability
+$\frac14$; so has the intersection of all three, instead of $\frac18$ (the
+pitfall on p.~\pageref*{book-probability-spaces:box:pairwise} of the book).}
+
+\axhint{12.7}{Let $B_1\subset B_2\subset\cdots$, where each $B_n$ is independent
+of $A$. Show that $A$ and $\bigcup_nB_n$ are independent.}{let $n\to\infty$ in
+$P(A\cap B_n)=P(A)P(B_n)$. Both sides converge by 2.59, because the sets
+$A\cap B_n$ increase to $A\cap\bigcup_nB_n$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{12.8}{Uncountably many independent events}
-If $\{A_t\}_{t\in\R}$ is independent with $P(A_t)<1$ for all $t$, show that
-$P(\bigcap_nA_{t_n})=0$ for some sequence $t_1,t_2,\dots$.
+Let $\{A_t\}_{t\in\R}$ be an independent family of events with $P(A_t)<1$ for
+every $t\in\R$. Show that there are $t_1,t_2,\dots\in\R$ with
+$P\bigl(\bigcap_{n=1}^{\infty}A_{t_n}\bigr)=0$.
 \end{axexercise}
 \solutionhead
-$\R=\bigcup_m\{t:P(A_t)\le1-\frac1m\}$, a countable union, so some set
-$\{t:P(A_t)\le1-\frac1m\}$ is infinite (indeed uncountable). Choose
-distinct $t_1,t_2,\dots$ in it. By independence, for every $N$,
+If the probabilities stay below a fixed number less than $1$, products of many
+of them are small. We find infinitely many such events.
+
+\emph{Step 1: infinitely many events with $P(A_t)\le1-\frac1m$.} For $m\in\Z^+$
+let $T_m=\{t\in\R:P(A_t)\le1-\frac1m\}$. Every $t$ is in some $T_m$, because
+$P(A_t)<1$; so $\R=\bigcup_mT_m$. If every $T_m$ were finite, $\R$ would be
+countable. So some $T_m$ is infinite. Choose distinct $t_1,t_2,\dots$ in this
+$T_m$.
+
+\emph{Step 2: the intersection.} By independence, for every $N\in\Z^+$,
 \[
-  P\Bigl(\bigcap_{n=1}^\infty A_{t_n}\Bigr)\le P\Bigl(\bigcap_{n=1}^N
-  A_{t_n}\Bigr)=\prod_{n=1}^NP(A_{t_n})\le\Bigl(1-\frac1m\Bigr)^N,
+  P\Bigl(\bigcap_{n=1}^{\infty}A_{t_n}\Bigr)
+  \le P\Bigl(\bigcap_{n=1}^{N}A_{t_n}\Bigr)
+  =\prod_{n=1}^{N}P(A_{t_n})\le\Bigl(1-\frac1m\Bigr)^N .
 \]
-which tends to $0$.
+The right side tends to $0$ as $N\to\infty$; therefore the left side is $0$.
 
-\axhint{12.9}{$P(A\cap B_1\cap\dots\cap B_n)=P(B_1)P_{B_1}(B_2)\cdots
-P_{B_1\cap\dots\cap B_n}(A)$.}{the product telescopes:
-$P_{B_1\cap\dots\cap B_{k-1}}(B_k)=\frac{P(B_1\cap\dots\cap B_k)}
-{P(B_1\cap\dots\cap B_{k-1})}$.}
+\axhint{12.9}{Let $C_k=B_1\cap\dots\cap B_k$ and $P(C_n)>0$. Show that
+$P(A\cap C_n)=P(B_1)\,P_{C_1}(B_2)\,P_{C_2}(B_3)\cdots
+P_{C_{n-1}}(B_n)\,P_{C_n}(A)$ for every event $A$.}{$P(C_k)\ge P(C_n)>0$, so all
+the factors are defined. We have $P_{C_{k-1}}(B_k)=\frac{P(C_k)}{P(C_{k-1})}$
+and $P_{C_n}(A)=\frac{P(A\cap C_n)}{P(C_n)}$. In the product all numbers cancel
+except $P(A\cap C_n)$.}
 
-\axhint{12.10}{$P(B)=P_A(B)P(A)+P_{\Omega\setminus A}(B)P(\Omega\setminus
-A)$.}{$B$ is the disjoint union of $B\cap A$ and $B\setminus A$.}
+\axhint{12.10}{For $0<P(A)<1$ show that
+$P(B)=P_A(B)P(A)+P_{\Omega\setminus A}(B)P(\Omega\setminus A)$.}{the right side
+is $P(B\cap A)+P(B\cap(\Omega\setminus A))$.}
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{12.11}{Additive variances without independence}
-Find $X,Y\in L^2(P)$ with $\sigma^2(X+Y)=\sigma^2(X)+\sigma^2(Y)$ that are
-not independent.
+\begin{axexercise}{12.11}{Variances that add without independence}
+Find $X,Y\in\mathcal L^2(P)$ with $\sigma^2(X+Y)=\sigma^2(X)+\sigma^2(Y)$ that
+are not independent.
 \end{axexercise}
 \solutionhead
-Let $X$ take the values $-1,0,1$ with probability $\frac13$ each, and
-$Y=X^2$. Since $\sigma^2(X+Y)=\sigma^2(X)+\sigma^2(Y)+2\operatorname{Cov}
-(X,Y)$, it suffices that $\operatorname{Cov}(X,Y)=E(X^3)-E(X)E(X^2)=0-0=0$.
-But $X$ and $Y$ are not independent: $P(X=0,Y=1)=0\ne\frac13\cdot\frac23$
-(p.~\pageref*{book-expectation:box:without-independence} of the book;
-Exercise~\bookref{expectation:exr:uncorrelated} gives another example).
+\emph{What is needed.} By the variance formula 12.20 for $X+Y$, $X$ and $Y$,
+\begin{align*}
+  \sigma^2(X+Y)&=E\bigl((X+Y)^2\bigr)-\bigl(E(X)+E(Y)\bigr)^2\\
+  &=\sigma^2(X)+\sigma^2(Y)+2\bigl(E(XY)-E(X)E(Y)\bigr).
+\end{align*}
+So the variances add if and only if $E(XY)=E(X)E(Y)$.
 
-\axhint{12.12}{Random variables with the same distribution function have
-the same law.}{$P_X$ and $P'_Y$ agree on the intervals $(-\infty,t]$, a
-$\pi$-system generating $\mathcal B$
-(Theorem~\bookref{measure-spaces:thm:uniqueness}
-of the book; or the monotone class theorem 5.17).}
+\emph{An example.} Let $\Omega=[-1,1]$ with Lebesgue measure divided by $2$,
+$X(\omega)=\omega$ and $Y(\omega)=|\omega|$. Then
+\[
+  E(X)=\frac12\int_{-1}^1\omega\,d\omega=0,\qquad
+  E(XY)=\frac12\int_{-1}^1\omega|\omega|\,d\omega=0 ,
+\]
+because both integrands are odd functions. So $E(XY)=0=E(X)E(Y)$.
 
-\axhint{12.13}{For continuous one-to-one $H\colon\R\to(0,1)$, the $X$ of
-12.29 is $H^{-1}$.}{$H$ is a strictly increasing bijection onto $(0,1)$, and
-$\sup\{t:H(t)<\omega\}=H^{-1}(\omega)$.}
+\emph{$X$ and $Y$ are not independent.} We have $P(X>\frac12)=\frac14$ and
+$P(Y<\frac12)=\frac12$, but the event $\{X>\frac12\}\cap\{Y<\frac12\}$ is empty;
+so its probability is $0\ne\frac14\cdot\frac12$.
 
-\axhint{12.14}{$\tilde X$ continuous $\iff$ uniformly continuous $\iff$
-$P(X=t)=0$ for all $t$ $\iff$ $\tilde X(X)$ is uniform on
-$[0,1]$.}{an increasing function with limits $0$ and $1$ is uniformly
-continuous once continuous; its jumps are the atoms $P(X=t)$; if $\tilde
-X$ is continuous, $P(\tilde X(X)\le s)=s$, and a jump at $t$ makes
-$\tilde X(X)$ avoid the interval $(\tilde X(t-),\tilde X(t))$.}
+The pitfall on p.~\pageref*{book-expectation:box:without-independence} of the
+book and its Exercise~\bookref{expectation:exr:uncorrelated} give examples with
+finitely many values.
+
+\axhint{12.12}{Let $X$ be a random variable on $(\Omega_1,\mathcal F_1,P_1)$ and
+$Y$ one on $(\Omega_2,\mathcal F_2,P_2)$, with the same distribution function.
+Show that $X$ and $Y$ have the same distribution.}{let $\mu,\nu$ be the two
+distributions. They agree on the intervals $(-\infty,s]$, hence on $(s,t]$ and
+$(s,\infty)$, and on finite disjoint unions of such intervals. These unions form
+an algebra that generates $\mathcal B$. The sets $B$ with $\mu(B)=\nu(B)$ form a
+monotone class; use 5.17. Or use Theorem~\bookref{measure-spaces:thm:uniqueness}
+of the book.}
+
+\axhint{12.13}{Let $H\colon\R\to(0,1)$ be continuous and one-to-one, with the
+properties (a)--(d) of 12.29. Show that the function $X$ in the proof of 12.29
+is the inverse function of $H$.}{$H$ is increasing and one-to-one, hence
+strictly increasing. By (b), (c) and the intermediate value theorem its range is
+$(0,1)$. For $\omega=H(s)$ the set $\{t:H(t)<\omega\}$ is $(-\infty,s)$; its
+supremum is $s=H^{-1}(\omega)$.}
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{12.14}{Continuous distribution functions}
+Let $X$ be a random variable with the distribution function $F=\tilde X$. Show
+that the following are equivalent: (a) $F$ is continuous; (b) $F$ is uniformly
+continuous; (c) $P(X=t)=0$ for every $t\in\R$; (d) the random variable $F\circ
+X$ satisfies $P(F\circ X\le s)=s$ for every $s\in[0,1]$.
+\end{axexercise}
+\solutionhead
+By 12.29, $F$ is increasing and right continuous, with the limits $0$ at
+$-\infty$ and $1$ at $\infty$.
+
+\emph{(a) implies (b).} Let $\eps>0$. Choose $M>0$ with $F(-M)<\eps$ and
+$F(M)>1-\eps$. On the closed bounded interval $[-M-1,M+1]$ the continuous
+function $F$ is uniformly continuous: there is $\delta\in(0,1)$ with
+$|F(s)-F(t)|<\eps$ for $s,t$ in this interval with $|s-t|<\delta$.
+
+Let $|s-t|<\delta$, with $s,t$ not both in this interval. Then both are $\ge M$
+or both are $\le-M$. In the first case both values are in $(1-\eps,1]$, in the
+second case in $[0,\eps)$; so $|F(s)-F(t)|<\eps$ again.
+
+\emph{(b) implies (a)}, by definition.
+
+\emph{(a) and (c) are equivalent.} Let $t\in\R$. The events
+$\{t-\frac1n<X\le t\}$ decrease to $\{X=t\}$, so by 2.60
+\[
+  P(X=t)=\lim_{n\to\infty}P\bigl(t-\tfrac1n<X\le t\bigr)
+  =F(t)-\lim_{n\to\infty}F\bigl(t-\tfrac1n\bigr).
+\]
+Since $F$ is increasing, the last limit is the left limit of $F$ at $t$. And $F$
+is right continuous. So $F$ is continuous at $t$ if and only if $P(X=t)=0$.
+
+\emph{(a) implies (d).} Let first $0<s<1$ and $S=\{t\in\R:F(t)\le s\}$. Since
+$F$ is increasing and has the limits $0$ and $1$, $S$ is an interval that is not
+empty and is bounded above, and contains all numbers less than its points. Since
+$F$ is continuous, $S$ is closed. So $S=(-\infty,T]$ for some $T\in\R$.
+
+We have $F(T)\le s$, and $F(t)>s$ for $t>T$, so $F(T)\ge s$ by continuity; thus
+$F(T)=s$. Hence
+\[
+  P(F\circ X\le s)=P(X\in S)=P(X\le T)=F(T)=s .
+\]
+For $s=1$, $P(F\circ X\le1)=1$. For $s=0$,
+$P(F\circ X\le0)\le P(F\circ X\le r)=r$ for every $r\in(0,1)$, so the
+probability is $0$.
+
+\emph{(d) implies (c).} The random variable $Y=F\circ X$ has values in $[0,1]$.
+With (d), its distribution function is $0$ on $(-\infty,0)$, $s\mapsto s$ on
+$[0,1]$ and $1$ on $(1,\infty)$. This function is continuous. Therefore, by the
+equivalence of (a) and (c) for $Y$, $P(Y=r)=0$ for every $r\in\R$.
+
+Let $t\in\R$ and $r=F(t)$. If $X(\omega)=t$, then $Y(\omega)=r$; so
+$P(X=t)\le P(Y=r)=0$.
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{12.15}{A gamma density}
-Let $h(x)=\alpha^2xe^{-\alpha x}$ for $x\ge0$, $0$ otherwise, $P=h\,d\lambda$
-and $X(x)=x$. Check $\int h=1$ and find $\tilde X$, $E(X)$ and $\sigma(X)$.
+Let $\alpha>0$, $h(x)=\alpha^2xe^{-\alpha x}$ for $x\ge0$ and $h(x)=0$ for
+$x<0$. Let $dP=h\,d\lambda$ on $(\R,\mathcal B)$ and $X(x)=x$. (a) Verify that
+$\int h\,d\lambda=1$. Find (b) $\tilde X$, (c) $E(X)$, (d) $\sigma(X)$.
 \end{axexercise}
 \solutionhead
-With $\int_0^\infty x^ne^{-\alpha x}\,dx=\frac{n!}{\alpha^{n+1}}$:
-(a) $\int h=\alpha^2\cdot\frac1{\alpha^2}=1$.
-(b) For $t\ge0$, $\tilde X(t)=\int_0^t\alpha^2xe^{-\alpha x}\,dx=1-(1+\alpha t)
-e^{-\alpha t}$ (integrate by parts), and $\tilde X(t)=0$ for $t<0$.
-(c) $E(X)=\alpha^2\cdot\frac2{\alpha^3}=\frac2\alpha$.
-(d) $E(X^2)=\alpha^2\cdot\frac6{\alpha^4}=\frac6{\alpha^2}$, so
-$\sigma^2(X)=\frac6{\alpha^2}-\frac4{\alpha^2}=\frac2{\alpha^2}$ and
-$\sigma(X)=\frac{\sqrt2}\alpha$. ($X$ is the sum of two independent
-exponential variables with parameter $\alpha$.)
+\emph{Integrals that we need.} Let $I_n=\int_0^\infty x^ne^{-\alpha x}\,dx$.
+Then $I_0=\frac1\alpha$. For $n\ge1$, integration by parts on $[0,t]$ gives
+\[
+  \int_0^tx^ne^{-\alpha x}\,dx=-\frac{t^ne^{-\alpha t}}\alpha
+  +\frac n\alpha\int_0^tx^{n-1}e^{-\alpha x}\,dx .
+\]
+Let $t\to\infty$: $I_n=\frac n\alpha I_{n-1}$. Hence
+$I_1=\frac1{\alpha^2}$, $I_2=\frac2{\alpha^3}$, $I_3=\frac6{\alpha^4}$.
+
+(a) $\int h\,d\lambda=\alpha^2I_1=1$.
+
+(b) For $t<0$, $\tilde X(t)=0$. For $t\ge0$, the formula above with $n=1$ gives
+\[
+  \tilde X(t)=\alpha^2\int_0^txe^{-\alpha x}\,dx
+  =-\alpha te^{-\alpha t}+\alpha\int_0^te^{-\alpha x}\,dx
+  =1-(1+\alpha t)e^{-\alpha t} .
+\]
+
+(c) By 12.33, $E(X)=\int xh(x)\,d\lambda(x)=\alpha^2I_2=\frac2\alpha$.
+
+(d) $E(X^2)=\alpha^2I_3=\frac6{\alpha^2}$; so
+$\sigma^2(X)=\frac6{\alpha^2}-\bigl(\frac2\alpha\bigr)^2=\frac2{\alpha^2}$ and
+$\sigma(X)=\frac{\sqrt2}\alpha$.
+
+Compare with the exponential density of 12.34, whose mean and standard deviation
+are both $\frac1\alpha$. The sum of two independent variables with this density
+has the density $h$: by Theorem~\bookref{expectation:thm:independent}(iii) of
+the book it is $\int_0^x\alpha e^{-\alpha(x-y)}\,\alpha e^{-\alpha
+y}\,dy=\alpha^2xe^{-\alpha x}$ for $x\ge0$. So the mean and the variance are
+twice those of one variable.
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{12.16}{Rademacher functions}
-On $[0,1)$ with Lebesgue measure, let $e_k(x)=1$ if $x\in[\frac{n-1}{2^k},
-\frac n{2^k})$ with $n$ odd and $e_k(x)=-1$ if $n$ is even ($k\ge1$). Show
-that $\{e_k\}_{k\ge1}$ is i.i.d.
+\begin{axexercise}{12.16}{Signs from binary digits}
+Let $P$ be Lebesgue measure on the Borel subsets of $[0,1)$. For $k\in\Z^+$ and
+$x$ in the interval $\bigl[\frac{n-1}{2^k},\frac n{2^k}\bigr)$, $1\le n\le2^k$,
+let $e_k(x)=1$ if $n$ is odd and $e_k(x)=-1$ if $n$ is even (Example~8.51). Show
+that the family $\{e_k\}_{k\in\Z^+}$ is i.i.d.
 \end{axexercise}
 \solutionhead
-$e_k=1-2d_k$, where $d_k(x)$ is the $k$-th binary digit of $x$ (the
-expansion not ending in $1$s): on $[\frac{n-1}{2^k},\frac n{2^k})$ the
-$k$-th digit is $0$ for odd $n$ and $1$ for even $n$. Fix
-$k_1<\dots<k_m$ and signs $s_1,\dots,s_m$. The set
-$\{e_{k_1}=s_1,\dots,e_{k_m}=s_m\}$ prescribes $m$ of the first $K=k_m$
-binary digits, so it is the union of $2^{K-m}$ dyadic intervals of length
-$2^{-K}$, of measure $2^{-m}=\prod_jP(e_{k_j}=s_j)$. For a Borel set $U$,
-$\{e_k\in U\}$ is $\varnothing$, $[0,1)$, $\{e_k=1\}$ or $\{e_k=-1\}$, so
-this is independence in the sense of 12.14; each $e_k$ takes the values $\pm1$
-with
-probability $\frac12$, so it is identically distributed
-(Lemma~\bookref{probability-spaces:lem:digits} of the book).
+\emph{Step 1: binary digits.} Let $x\in[0,1)$ and let $d_1,d_2,\dots$ be the
+digits of $x$ in base $2$, in the expansion that does not end with infinitely
+many $1$s. The interval $\bigl[\frac{n-1}{2^k},\frac n{2^k}\bigr)$ contains the
+$x$ whose first $k$ digits are those of the integer $n-1$ written with $k$
+binary digits: $n-1=d_12^{k-1}+d_22^{k-2}+\dots+d_k$. The last digit $d_k$ is
+$0$ if $n-1$ is even, that is, if $n$ is odd. So
+\[
+  e_k(x)=1\text{ if }d_k=0,\qquad e_k(x)=-1\text{ if }d_k=1 .
+\]
+
+\emph{Step 2: the same distribution.} In $2^k$ intervals of length $2^{-k}$,
+half have an odd $n$. So $P(e_k=1)=P(e_k=-1)=\frac12$ for every $k$; therefore
+all $e_k$ have the same distribution function.
+
+\emph{Step 3: independence for signs.} Let $k_1<\dots<k_m$, let
+$s_1,\dots,s_m\in\{-1,1\}$, and let $K=k_m$. The event
+$\{e_{k_1}=s_1\}\cap\dots\cap\{e_{k_m}=s_m\}$ prescribes $m$ of the first $K$
+digits. The other $K-m$ digits are free. So this event is the union of $2^{K-m}$
+disjoint intervals of length $2^{-K}$, and
+\[
+  P\bigl(e_{k_1}=s_1,\dots,e_{k_m}=s_m\bigr)=2^{K-m}\,2^{-K}=2^{-m}
+  =\prod_{j=1}^{m}P(e_{k_j}=s_j).
+\]
+
+\emph{Step 4: independence for Borel sets.} Let $U_1,\dots,U_m\subset\R$ be
+Borel sets. The event $\{e_{k_j}\in U_j\}$ is the disjoint union of the events
+$\{e_{k_j}=s\}$ with $s\in U_j\cap\{-1,1\}$. Add the equality of Step~3 over all
+$(s_1,\dots,s_m)$ with $s_j\in U_j\cap\{-1,1\}$:
+\[
+  P\bigl(e_{k_1}\in U_1,\dots,e_{k_m}\in U_m\bigr)
+  =\sum_{s_1}\cdots\sum_{s_m}\prod_{j=1}^{m}P(e_{k_j}=s_j)
+  =\prod_{j=1}^{m}P(e_{k_j}\in U_j).
+\]
+This is independence in the sense of 12.14; therefore the family is i.i.d.
+
+(The functions $e_k$ are called Rademacher functions. Compare
+Lemma~\bookref{probability-spaces:lem:digits} of the book.)
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{12.17}{Trigonometric functions}
-On $(-\pi,\pi]$ with Lebesgue measure divided by $2\pi$, let
-$e_k=\frac1{\sqrt\pi}\sin(kt)$ for $k>0$ and $e_k=\frac1{\sqrt\pi}\cos(kt)$
-for $k<0$. (a) The family is not independent. (b) It is identically
-distributed.
+Let $P$ be Lebesgue measure on the Borel subsets of $(-\pi,\pi]$ divided by
+$2\pi$. For $k\in\Z\setminus\{0\}$ let $e_k(t)=\frac1{\sqrt\pi}\sin(kt)$ if
+$k>0$ and $e_k(t)=\frac1{\sqrt\pi}\cos(kt)$ if $k<0$ (Example~8.51). Show that
+the family $\{e_k\}$ is (a) not independent; (b) identically distributed.
 \end{axexercise}
 \solutionhead
-(a) $\pi(e_1^2+e_{-1}^2)=\sin^2t+\cos^2t=1$. Let $U=\{|\sqrt\pi e_1|>
-0.8\}$ and $V=\{|\sqrt\pi e_{-1}|>0.8\}$. Both have positive probability,
-but $U\cap V=\varnothing$ because $0.8^2+0.8^2>1$. So
-$P(U\cap V)=0\ne P(U)P(V)$, and $e_1,e_{-1}$ are not independent.
+(a) The functions $e_1$ and $e_{-1}$ determine each other up to a sign, because
+\[
+  \pi\bigl(e_1(t)^2+e_{-1}(t)^2\bigr)=\sin^2t+\cos^2t=1 .
+\]
+Consider the events
+\[
+  U=\{t:|\sin t|>0.8\},\qquad V=\{t:|\cos t|>0.8\}.
+\]
+They have the form $\{e_1\in B\}$ and $\{e_{-1}\in B\}$ with the Borel set
+$B=\{y:|y|>\frac{0.8}{\sqrt\pi}\}$. Both have positive probability: $U$ contains
+an interval around $\frac\pi2$, $V$ one around $0$. But $U\cap V=\varnothing$,
+since $0.8^2+0.8^2=1.28>1$. So $P(U\cap V)=0\ne P(U)P(V)$: the variables $e_1$
+and $e_{-1}$ are not independent, and neither is the family.
 
-(b) For $k\ne0$, $t\mapsto kt\bmod2\pi$ maps the uniform distribution on
-$(-\pi,\pi]$ to itself (each of the $|k|$ pieces of length
-$\frac{2\pi}{|k|}$ is mapped onto a full period). So $\sin(kt)$ has the
-law of $\sin t$ and $\cos(kt)$ that of $\cos t$; and $\cos t=\sin(t+
-\frac\pi2)$ has the law of $\sin t$ by invariance of the uniform
-distribution under rotation. So all $e_k$ have the law of
-$\frac1{\sqrt\pi}\sin t$.
+(b) \emph{Step 1: periodic functions.} Let $g\colon\R\to\R$ be bounded, Borel
+measurable and periodic with period $2\pi$. The integral of $g$ over every
+interval of length $2\pi$ is the same (Exercise~3A.15(a)). For $k\in\Z^+$, by
+Exercise~3A.15(b),
+\[
+  \frac1{2\pi}\int_{-\pi}^{\pi}g(kt)\,dt=\frac1{2\pi
+  k}\int_{-k\pi}^{k\pi}g(u)\,du =\frac1{2\pi k}\cdot k\int_{-\pi}^{\pi}g(u)\,du
+  =\frac1{2\pi}\int_{-\pi}^{\pi}g(u)\,du ,
+\]
+because $(-k\pi,k\pi]$ consists of $k$ intervals of length $2\pi$.
+
+\emph{Step 2: the sines.} Let $s\in\R$, and let $g(u)=1$ if
+$\frac1{\sqrt\pi}\sin u\le s$ and $g(u)=0$ otherwise. For $k>0$, Step~1 says
+that $P(e_k\le s)=P(e_1\le s)$. So all $e_k$ with $k>0$ have the distribution
+function of $e_1$.
+
+\emph{Step 3: the cosines.} For $k<0$, $\cos(kt)=\cos(|k|t)$; so Step~1, with
+cosine in place of sine, gives $P(e_k\le s)=P(e_{-1}\le s)$.
+
+Finally $\cos t=\sin(t+\frac\pi2)$. With the function $g$ of Step~2,
+\[
+  P(e_{-1}\le s)=\frac1{2\pi}\int_{-\pi}^{\pi}g\bigl(t+\tfrac\pi2\bigr)\,dt
+  =\frac1{2\pi}\int_{-\pi/2}^{3\pi/2}g(u)\,du
+  =\frac1{2\pi}\int_{-\pi}^{\pi}g(u)\,du=P(e_1\le s).
+\]
+Therefore all $e_k$, $k\in\Z\setminus\{0\}$, have the same distribution
+function.
