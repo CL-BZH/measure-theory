@@ -36,7 +36,8 @@ You will learn:
 \end{itemize}
 \prerequisites{\cref{ch:measure-spaces} (null sets, countable subadditivity),
 \cref{ch:measurable-functions} (Egorov's theorem) and \cref{ch:integral}
-(Markov's inequality, Fatou's lemma, dominated convergence).}
+(Markov's inequality, Fatou's lemma, dominated convergence). One example uses
+the Gaussian integral (\cref{products:ex:gaussian}).}
 \end{chapterintro}
 
 % =====================================================================
@@ -88,7 +89,8 @@ them almost everywhere: the exceptional sets are countably many null sets, and
 their union is null.
 \end{intuition}
 
-When do these differences matter? Not on a finite set.
+When do these differences matter? Not on a finite set whose points all have a
+positive and finite measure.
 
 \begin{example}[On a finite set the five modes agree]
 \label{convergence:ex:finite}
@@ -109,8 +111,9 @@ $\int|f_n-f|\,d\mu\le\mu(X)\max_x|f_n(x)-f(x)|\to0$.
 \begin{itemize}
   \item A.e.\ and almost uniformly: the point $x$ has positive measure, so $x$
         is not in a null set, nor in a set of measure less than $\mu(\{x\})$.
-        Hence $f_n(x)\to f(x)$. Uniform convergence is a special case of the
-        second mode.
+        Hence $f_n(x)\to f(x)$.
+  \item Uniformly: this is almost uniform convergence with the set $E=X$ for
+        every $\eps$, so the previous case applies.
   \item In measure: for $\eps>0$ and $n$ large,
         $\mu(\{|f_n-f|\ge\eps\})<\mu(\{x\})$, so $x$ is not in this set, and
         $|f_n(x)-f(x)|<\eps$.
@@ -118,7 +121,8 @@ $\int|f_n-f|\,d\mu\le\mu(X)\max_x|f_n(x)-f(x)|\to0$.
 \end{itemize}
 \end{example}
 
-On infinite spaces the modes differ. The next box shows it on $[0,1]$.
+On infinite spaces the modes can differ. The next box shows this on $[0,1]$ for
+uniform and almost uniform convergence.
 
 \begin{pitfall}[Almost uniform is not ``uniform almost everywhere'']
 In (iii) the discarded set $X\setminus E$ has small measure, but in
@@ -131,14 +135,16 @@ $\sup_{x\in E}|x^n-0|=(1-\frac\eps2)^n\to0$; therefore $f_n\to0$ almost
 uniformly.
 
 \emph{No null set is enough.} Let $N\subset[0,1]$ be
-any null set. For every $r<1$ the interval
+any null set. For every $r\in(0,1)$ the interval
 $(r,1)$ has positive measure, so it is not contained in $N$ and there is a
 point $x_r\in(r,1)\setminus N$. Hence, for every $n$,
 \[
   \sup_{x\in[0,1]\setminus N}|x^n-0|\ \ge\ x_r^{\,n}\ >\ r^n
-  \quad\text{for every }r<1,
-  \qquad\text{so}\qquad
-  \sup_{x\in[0,1]\setminus N}|x^n-0|\ \ge\ \sup_{r<1}r^n=1 .
+  \quad\text{for every }r\in(0,1).
+\]
+Letting $r\to1$, we get
+\[
+  \sup_{x\in[0,1]\setminus N}|x^n-0|\ \ge\ 1\qquad\text{for every }n .
 \]
 Thus the convergence is not uniform on $[0,1]\setminus N$: the
 set $E$ of (iii) has to depend on $\eps$.
@@ -227,8 +233,8 @@ The following four sequences on $\R$ or $[0,1]$, with Lebesgue measure, all
   \end{scope}
 \end{tikzpicture}
 \caption{The four moving bumps of \cref{convergence:ex:bumps}. In (a)--(c)
-the regions under the graphs of three terms are shaded, darker for larger $n$
-and darker still where two of them overlap (in (c) the heights are drawn at half
+the regions under the graphs of three terms are shaded, darker for larger $n$;
+the shades add up where several regions overlap (in (c) the heights are drawn at half
 scale). In (d) each horizontal bar is the
 support of $f_n$, the interval where $f_n=1$, for $n=1,\dots,7$: every
 point of $[0,1]$ is covered at every level, so $f_n(x)=1$ for
@@ -747,7 +753,7 @@ high part vanishes.
   n\,\ind_{[0,1/n]}$: uniformly integrable};
 \end{tikzpicture}
 \caption{The quantity $\sup_n\int_{\{f_n\ge M\}}f_n$ of
-\cref{convergence:def:ui} on $[0,1]$, as a function of $M$, for two
+\cref{convergence:def:ui} on $[0,1]$, as a function of $M>1$, for two
 sequences of bumps that both converge to $0$ in measure. For the tall
 bumps it is $1$ for every $M$ (for $n\ge M$ the bump $f_n$ has all its mass on
 the set $\{f_n\ge M\}$). For $\sqrt n\,\ind_{[0,1/n]}$, the bumps that reach
@@ -1090,7 +1096,7 @@ Therefore $\int|f_n-f|\,d\mu\to0$.
 
 For example, let $a_n\to0$ in $\R$, and let
 $f_n(x)=\frac1{\sqrt{2\pi}}e^{-(x-a_n)^2/2}$ be the density of the normal law
-centred at $a_n$. At every $x$, $f_n(x)\to f(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}$,
+with mean $a_n$ and variance $1$. At every $x$, $f_n(x)\to f(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}$,
 and all these functions have integral $1$ (\cref{products:ex:gaussian} and the
 translation invariance of $m$).
 Therefore, by Scheff\'e's lemma, $\int|f_n-f|\to0$; no dominating function has
@@ -1119,7 +1125,7 @@ if the convergence is almost sure.
 Neither implies that the bias
 $\E[\hat\theta_n]-\theta$ or the mean squared error
 $\E[(\hat\theta_n-\theta)^2]$ goes to $0$: that is convergence of expectations.
-It follows from uniform integrability (of
+For a consistent estimator it follows from uniform integrability (of
 $\hat\theta_n$ for the bias, of $(\hat\theta_n-\theta)^2$ for the mean
 squared error), typically from a bound on $\E[|\hat\theta_n|^p]$ that does
 not depend on $n$, with $p>1$, respectively $p>2$
