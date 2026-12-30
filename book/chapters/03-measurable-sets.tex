@@ -219,7 +219,7 @@ We now show that $\mathcal L(\R^d)$ is a $\sigma$-algebra. The path is the
 following. Countable unions are easy, with the $\eps/2^k$ trick. Next come
 the compact sets, where the work is, then the closed sets, which are
 countable unions of compact sets. Complements come last: the complement of a
-measurable set is a union of closed sets, up to a null set.
+measurable set is a countable union of closed sets, up to a null set.
 
 \begin{lemma}[Countable unions]
 \label{measurable-sets:lem:unions}
@@ -283,10 +283,10 @@ open, hence measurable), and let $\eps>0$. Outer regularity gives an open
 $U\supset K$ with $\mout(U)\le\mout(K)+\eps$. This says that two
 \emph{numbers} are close; we need the \emph{set} $U\setminus K$ to be small.
 
-The set $U\setminus K$ is open, so it is a union of cubes. Finitely many of
-these cubes are at positive distance from $K$, and there outer measure is
-additive: what the cubes cost comes on top of $\mout(K)$, and so it is at
-most $\eps$.
+The set $U\setminus K$ is open, so it is a union of cubes. The union of any
+finite number of these cubes is at positive distance from $K$, and for sets at
+positive distance outer measure is additive: what the cubes cost comes on top
+of $\mout(K)$, and so it is at most $\eps$.
 
 \emph{Finitely many cubes.} By \cref{outer-measure:lem:open-dyadic} the open
 set $U\setminus K$ is the union of
@@ -314,8 +314,9 @@ radius $\frac12$ (green) in the open disk $U$ of radius $1$ (dashed orange
 circle). The open set $U\setminus K$ is filled by almost disjoint dyadic
 squares $Q_1,Q_2,\dots$; the $\figval{compact-cubes}{count}$ squares of side
 at least $\frac1{32}$ are drawn (blue). Each square is closed and disjoint
-from $K$, so finitely many of them are at positive distance from $K$. (In the
-proof the measure of $U$ is much closer to that of $K$ than in the drawing.)}
+from $K$, so the union of any finite number of them is at positive distance
+from $K$. (In the proof the measure of $U$ is much closer to that of $K$ than
+in the drawing.)}
 \label{measurable-sets:fig:compact-cubes}
 \end{figure}
 
@@ -1091,13 +1092,15 @@ $V$ is not measurable.
 \end{proof}
 
 \paragraph{How much choice is needed.} The construction uses the axiom of
-choice, and countable choice would not be enough. Solovay
-showed (R.~M. Solovay, ``A model of set-theory in which every set of reals
-is Lebesgue measurable'', \emph{Ann.\ of Math.}\ 92, 1970) that, assuming the
-consistency of an inaccessible
-cardinal, it is consistent with the other axioms of set theory
-(including the axiom of dependent choice, enough for analysis) that every
-subset of $\R$ is Lebesgue measurable.
+choice for all the equivalence classes at once, and these are uncountably
+many. Is countable choice enough to find a non-measurable set?
+
+Solovay showed (R.~M. Solovay, ``A model of set-theory in which every set of
+reals is Lebesgue measurable'', \emph{Ann.\ of Math.}\ 92, 1970) that,
+assuming the consistency of an inaccessible cardinal, it is consistent with
+the other axioms of set theory, together with the axiom of dependent choice,
+that every subset of $\R$ is Lebesgue measurable. Dependent choice implies
+countable choice; so, under this assumption, countable choice is not enough.
 
 We draw three consequences of the theorem: about measures on all subsets of
 $\R$, about outer measure, and about the subsets of a set of positive outer
@@ -1711,9 +1714,10 @@ Appendix. See the reading guide, Chapter~2.
   \item A Vitali set is not measurable; outer measure is not additive;
         every subset of $\R$ of positive outer measure contains a
         non-measurable set.
-  \item The inner measure $m_*(E)$ approximates $E$ from inside by closed
-        sets; a set $E$ of finite outer measure is measurable if and only if
-        $m_*(E)=\mout(E)$. A Vitali set has inner measure $0$.
+  \item The inner measure $m_*(E)$ is the supremum of the measures of the
+        closed subsets of $E$; a set $E$ of finite outer measure is
+        measurable if and only if $m_*(E)=\mout(E)$. A Vitali set has inner
+        measure $0$.
   \item The Cantor function is continuous, increasing from $0$ to $1$ and
         constant on each interval removed in the construction of the
         Cantor set; $x\mapsto x+F(x)$ maps the null set
@@ -1733,6 +1737,7 @@ $m(E)=\sup\{m(K):K\subset E\text{ compact}\}$.
 $E\cap[-n,n]^d$.}
 \end{exercise}
 
+\Needspace{6\baselineskip}
 \begin{exercise}[Inner measure]
 \label{measurable-sets:exr:inner-measure}
 \begin{enumerate}[label=(\alph*)]
