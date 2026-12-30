@@ -77,8 +77,8 @@ can follow either route.
 
 \paragraph{Hypotheses.} Axler's Lebesgue decomposition (9.35) holds for every
 positive measure $\mu$ and every complex measure $\nu$. In the book $\mu$ is
-$\sigma$-finite and the theorem gives the density of the absolutely continuous
-part at the same time.
+$\sigma$-finite, $\nu$ is a finite positive measure, and the theorem gives the
+density of the absolutely continuous part at the same time.
 
 The Radon--Nikodym theorem needs a hypothesis such as $\mu$ $\sigma$-finite
 (Exercise~9B.13). The duality theorem 9.42 holds for every measure if
@@ -94,11 +94,12 @@ $\sigma$-finiteness for all $1\le p<\infty$ (Theorem~\bookref{lp:thm:duality}).
         measure $\mu$ is a real measure if and only if $\mu(X)<\infty$.
   \item $d\nu=h\,d\mu$ means $\nu(E)=\int_Eh\,d\mu$ for every $E\in\mathcal S$
         (9.6, 9.10). The book writes $\nu=h\mu$ too.
-  \item Two families of sets describe singular measures. Axler's $A$ and $B$ in
+  \item One set is enough to describe singular measures. Axler's $A$ and $B$ in
         9.28 are disjoint with the union $X$, $\nu$ lives on $A$ and $\mu$ lives
-        on $B$. We use this in the solutions: $\nu\perp\mu$ says that there is
-        $A\in\mathcal S$ such that $\mu$ is $0$ on every measurable subset of
-        $A$, and $\nu$ is $0$ on every measurable subset of $X\setminus A$.
+        on $B$; so $B=X\setminus A$. We use the condition in the following form:
+        $\nu\perp\mu$ says that there is $A\in\mathcal S$ such that $\mu$ is $0$
+        on every measurable subset of $A$, and $\nu$ is $0$ on every measurable
+        subset of $X\setminus A$.
 \end{itemize}
 \end{pitfall}
 
@@ -322,8 +323,8 @@ measure $\nu$. Show that $|\nu|$ is $0$ on $A\setminus C$, $C\setminus A$,
 $B\setminus D$ and $D\setminus B$.}{let $E\subset A\setminus C$ be measurable.
 Then $E\subset A$, so $\nu(E)\ge0$; and $E\subset D$, so $\nu(E)\le0$. Hence
 $\nu(E)=0$ for all such $E$, that is, $|\nu|(A\setminus C)=0$. Moreover
-$A\setminus C=D\setminus B$. See Exercise~\bookref{signed-rn:exr:hahn-unique} of
-the book.}
+$A\setminus C=D\setminus B$. Exchange the two decompositions for the other two
+sets. See Exercise~\bookref{signed-rn:exr:hahn-unique} of the book.}
 
 \axhint{9B.2}{For $g,h\in\mathcal L^1(\mu)$, show that $g\,d\mu\perp h\,d\mu$ if
 and only if $gh=0$ almost everywhere.}{if $gh=0$ almost everywhere, let
@@ -496,8 +497,9 @@ with $|\nu|(E)$ in place of $|\nu(E)|$.}{(a) implies (c): by 9.36 and 9.10,
 $d\nu=h\,d\mu$ and $|\nu|(E)=\int_E|h|\,d\mu$ with $h\in\mathcal L^1(\mu)$; use
 3.28. (c) implies (b), because $|\nu(E)|\le|\nu|(E)$. (b) implies (a): if
 $\mu(E)=0$, then $|\nu(E)|<\eps$ for every $\eps>0$.
-Exercise~\bookref{signed-rn:exr:eps-delta} of the book proves the equivalence
-without the $\sigma$-finiteness of $\mu$.}
+Exercise~\bookref{signed-rn:exr:eps-delta} of the book proves that (a) implies
+(c) for a finite positive $\nu$ without the $\sigma$-finiteness of $\mu$; for a
+complex $\nu$ apply it to $|\nu|$ (Exercise~9B.10).}
 
 \axhint{9B.15}{Prove 9.42 for $p=1$ and a $\sigma$-finite $\mu$.}{the norm and
 the injectivity are Exercise~7B.14(b). Let $\varphi\in(L^1(\mu))'$, and first
