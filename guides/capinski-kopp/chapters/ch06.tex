@@ -12,42 +12,47 @@
 Capi\'nski \& Kopp & The book \\
 \midrule
 6.1 Lebesgue measure on $\R^n$, sketched by analogy with Chapter~2 &
-  \bookch{ch:outer-measure}, \bookch{ch:measurable-sets} (built in
-  $\R^d$ from the start); Examples~\bookref{outer-measure:ex:hyperplane},
-  \bookref{outer-measure:ex:graph} \\
-6.2 Product $\sigma$-field (Definition~6.1), cylinders and projections
-  (Theorem~6.1), Borel rectangles (Proposition~6.2) &
+  \bookch{ch:outer-measure} and \bookch{ch:measurable-sets} (built in
+  $\R^d$ from the start); Examples~\bookref{outer-measure:ex:hyperplane} and
+  \bookref{outer-measure:ex:graph} (null sets) \\
+6.2 Product $\sigma$-field (Definition~6.1, Theorem~6.1), Borel sets of the
+  plane (Proposition~6.2) &
   Definition~\bookref{products:def:product},
   Proposition~\bookref{products:prop:borel} \\
-6.3 Sections (Theorem~6.3), section measures (Theorem~6.4), monotone
-  class theorem (Lemma~6.5), product measure (Theorem~6.6) &
+6.3 Sections (Theorem~6.3), measures of sections (Theorem~6.4), product
+  measure (Theorem~6.6) &
   Lemma~\bookref{products:lem:sections},
-  Theorem~\bookref{products:thm:product};
-  Theorems~\bookref{measure-spaces:thm:pi-lambda},
+  Theorem~\bookref{products:thm:product} \\
+6.3 Monotone class theorem (Lemma~6.5) &
+  the $\pi$-$\lambda$ theorem has this role:
+  Theorems~\bookref{measure-spaces:thm:pi-lambda} and
   \bookref{measure-spaces:thm:uniqueness} \\
-6.4 Tonelli (Theorem~6.7, Corollary~6.8, Theorem~6.9), Fubini
-  (Theorem~6.10), Example~6.1, area under the graph
-  (Proposition~6.11) &
-  Theorems~\bookref{products:thm:tonelli}, \bookref{products:thm:fubini},
-  \bookref{products:thm:area};
-  Example~\bookref{products:ex:no-integrability} \\
-6.5.1 Joint distributions, marginals, density of a sum
-  (Theorem~6.12) &
-  Proposition~\bookref{expectation:prop:joint};
-  Exercise~\bookref{products:exr:convolution} \\
-6.5.2 Independence and product laws (Theorems~6.13--6.14,
-  Corollary~6.15, Proposition~6.16) &
+6.3 $m_2$ is the completion of $m\times m$ (text after Remark~6.1) &
+  Proposition~\bookref{products:prop:lebesgue} \\
+6.4 Non-negative functions (Theorem~6.7, Corollary~6.8, Theorem~6.9), Fubini
+  (Theorem~6.10), Example~6.1 &
+  Theorems~\bookref{products:thm:tonelli} (Tonelli) and
+  \bookref{products:thm:fubini};
+  Example~\bookref{products:ex:no-integrability} (another example) \\
+6.4 Area under the graph (Proposition~6.11) &
+  Theorem~\bookref{products:thm:area} \\
+6.5.1 Joint densities and marginals; density of a sum (Theorem~6.12) &
+  Proposition~\bookref{expectation:prop:marginal};
+  Theorem~\bookref{expectation:thm:independent}(iii) for independent
+  variables \\
+6.5.2 Independence and product laws (Theorems~6.13 and 6.14,
+  Proposition~6.16) &
   Corollary~\bookref{probability-spaces:cor:rv},
   Proposition~\bookref{expectation:prop:joint},
-  Theorem~\bookref{expectation:thm:independent} \\
+  Theorem~\bookref{expectation:thm:independent}(iii) \\
 6.5.3 Conditional densities &
-  Proposition~\bookref{conditional-expectation:prop:density} \\
-6.5.4 Inversion formula (Theorem~6.17), uniqueness
-  (Corollary~6.18), integrable characteristic functions
+  Proposition~\bookref{conditional-expectation:prop:density},
+  Definition~\bookref{conditional-expectation:def:conditional-density} \\
+6.5.4 Uniqueness (Corollary~6.18), integrable characteristic functions
   (Theorem~6.19) &
   Theorem~\bookref{expectation:thm:uniqueness};
   Exercise~\bookref{expectation:exr:inversion} \\
-6.5.5 Portfolio returns &
+6.5.4 Inversion formula (Theorem~6.17); 6.5.5 Portfolio returns &
   not in the book \\
 \bottomrule
 \end{tabularx}
@@ -56,356 +61,505 @@ Capi\'nski \& Kopp & The book \\
 \section{What Capi\'nski \& Kopp do differently}
 
 \paragraph{Finite measures and the monotone class theorem.} Capi\'nski \&
-Kopp build the product of two \emph{finite} measures only. Measurability
-of $\omega_2\mapsto P_1(A_{\omega_2})$ and the identity (6.3) are checked
-on finite unions of rectangles, which form a field, and extended to the
-product $\sigma$-field by the monotone class theorem (Lemma~6.5). The
-extension to $\sigma$-finite measures is announced as ``a routine limit
-passage'' and not carried out. The book works with $\sigma$-finite
-measures from the start and uses the $\pi$-$\lambda$ theorem
-(Theorem~\bookref{measure-spaces:thm:pi-lambda}) in place of monotone
-classes (Theorem~\bookref{products:thm:product}). The two tools do the same
-job: monotone classes need a \emph{field} of generators, Dynkin systems
-only a $\pi$-system.
+Kopp build the product of two \emph{finite} measures. That
+$\omega_2\mapsto P_1(A_{\omega_2})$ is measurable, and the identity (6.3), are
+first checked for finite unions of disjoint rectangles, which form a field. The
+monotone class theorem (Lemma~6.5) extends them to the product $\sigma$-field.
+The extension to $\sigma$-finite measures is announced as ``a routine limit
+passage'' and not carried out.
+
+The book works with $\sigma$-finite measures from the start
+(Theorem~\bookref{products:thm:product}) and uses the $\pi$-$\lambda$ theorem
+(Theorem~\bookref{measure-spaces:thm:pi-lambda}) in place of monotone classes.
+The two tools do the same job. The monotone class theorem needs a \emph{field}
+of generators, the $\pi$-$\lambda$ theorem only a $\pi$-system, such as the
+rectangles themselves.
 
 \paragraph{Lebesgue measure in the plane.} Section~6.1 says that the
 construction of Chapter~2 ``goes through without change'' with rectangles
-in place of intervals, and Remark~6.2 identifies the result with the
-completed product $m\times m$. The book does the $d$-dimensional
+in place of intervals. The text after Remark~6.1 sketches why the result $m_2$
+is the completion of $m\times m$, and Remark~6.2 mentions $n$ factors.
+
+The book does the $d$-dimensional
 construction in full (\bookch{ch:outer-measure}) and proves the
-identification (Proposition~\bookref{products:prop:lebesgue},
-Corollary~\bookref{products:cor:lebesgue}).
+identification (Proposition~\bookref{products:prop:lebesgue}). It adds the form
+of Fubini's theorem for Lebesgue measurable functions
+(Corollary~\bookref{products:cor:lebesgue}).
 
 \paragraph{Inversion versus smoothing.} Capi\'nski \& Kopp prove the
-inversion formula $F_X(b)-F_X(a)=\lim_{c\to\infty}\frac1{2\pi}\int_{-c}^c
-\frac{e^{-iua}-e^{-iub}}{iu}\varphi_X(u)\,du$ (Theorem~6.17) and deduce
-that the characteristic function determines the law (Corollary~6.18). The
-book proves uniqueness directly by adding a small independent Gaussian
-(Theorem~\bookref{expectation:thm:uniqueness}), which avoids the improper
-integral $\int\frac{\sin y}y\,dy$. The density formula of Theorem~6.19 is
+inversion formula
+\[
+  F_X(b)-F_X(a)=\lim_{c\to\infty}\frac1{2\pi}\int_{-c}^c
+  \frac{e^{-iua}-e^{-iub}}{iu}\,\varphi_X(u)\,du
+\]
+(Theorem~6.17, for continuity points $a<b$ of $F_X$), and deduce that the
+characteristic function determines the law (Corollary~6.18).
+
+The book proves uniqueness by adding a small independent Gaussian variable
+(Theorem~\bookref{expectation:thm:uniqueness}). This avoids the improper
+integral of $\frac{\sin y}y$. The density formula of Theorem~6.19 is
 Exercise~\bookref{expectation:exr:inversion} of the book.
 
 \paragraph{Conditional densities before conditional expectation.}
-Section~6.5.3 defines $h(y\mid a)=f_{(X,Y)}(a,y)/f_X(a)$ and
-$E(Y\mid X=a)=\int yh(y\mid a)\,dy$, and checks by Fubini that
-$\int_AE(Y\mid X)\,dP=\int_AY\,dP$ for $A\in\sigma(X)$. The book goes the
-other way: it defines $\E[Y\mid\mathcal G]$ in general first and then
-computes it from a joint density
+Section~6.5.3 defines
+\[
+  h(y\mid a)=\frac{f_{(X,Y)}(a,y)}{f_X(a)},\qquad
+  E(Y\mid X=a)=\int y\,h(y\mid a)\,dy ,
+\]
+and checks with Fubini's theorem that $\int_AE(Y\mid X)\,dP=\int_AY\,dP$ for
+every $A$ in the $\sigma$-field generated by $X$.
+
+The book goes the other way: it first defines the conditional expectation given
+a $\sigma$-algebra in general, and then computes it from a joint density
 (Proposition~\bookref{conditional-expectation:prop:density}).
 
-\paragraph{The Gaussian density in the plane.} Capi\'nski \& Kopp write
-down the bivariate normal density (6.5) and, in Section~6.5.5, the
-characteristic function (6.8) of a Gaussian vector, both without proof.
-The book builds correlated Gaussians as $X=\rho Y+\sqrt{1-\rho^2}\,W$ from
-independent ones (Example~\bookref{conditional-expectation:ex:gaussian}),
-which needs no density in $\R^2$.
+\paragraph{The Gaussian density in the plane.} Capi\'nski \& Kopp start from the
+bivariate normal density (6.5). They state without proof that $\rho$ is the
+correlation, and, in Section~6.5.5, the characteristic function (6.8).
+
+The book builds correlated Gaussians from two independent ones, $Y$ and $W$, as
+$X=\rho Y+\sqrt{1-\rho^2}\,W$
+(Example~\bookref{conditional-expectation:ex:gaussian}). This needs no density
+in $\R^2$, and it includes the cases $\rho=\pm1$, in which there is none.
 
 \section{Points to watch}
 
 \begin{pitfall}[Remark 6.1: agreeing on generators is not enough]
-Remark~6.1 says that two measures which coincide on the generating sets of
-a $\sigma$-field coincide on the whole $\sigma$-field. That needs two
-extra hypotheses: the generators must be closed under finite intersections
-(a $\pi$-system) and the measures must be finite, or at least finite on an
-increasing sequence of generators exhausting the space
-(Theorem~\bookref{measure-spaces:thm:uniqueness}). Rectangles qualify on
-both counts in Theorem~6.6. Without them the claim fails:
+Remark~6.1 says that two measures that coincide on the generating sets of
+a $\sigma$-field coincide on the whole $\sigma$-field. This needs two
+extra hypotheses (Theorem~\bookref{measure-spaces:thm:uniqueness} of the book):
+the generators are closed under finite intersections (a $\pi$-system), and
+the measures are finite on an increasing sequence of generators whose union is
+the whole space.
+
+The rectangles satisfy both conditions in Theorem~6.6. Without one of them the
+claim may fail.
 \begin{itemize}
-  \item On $\Omega=\{1,2,3,4\}$ the sets $\{1,2\}$ and $\{2,3\}$
-        generate the power set, and $\mu=\delta_1+\delta_3$,
-        $\nu=\delta_2+\delta_4$ both give them measure~$1$, yet
-        $\mu(\{2\})=0\ne1=\nu(\{2\})$.
-  \item On $\N$ the $\pi$-system of tails $\{n,n+1,\dots\}$ generates the
-        power set, and counting measure and twice counting measure agree
-        (both are $\infty$) on every tail.
+  \item \emph{No $\pi$-system.} On $\Omega=\{1,2,3,4\}$ the sets $\{1,2\}$ and
+        $\{2,3\}$ generate the power set. The measures $\mu=\delta_1+\delta_3$
+        and $\nu=\delta_2+\delta_4$ both give them measure~$1$, and
+        $\mu(\Omega)=\nu(\Omega)=2$. But $\mu(\{2\})=0$ and $\nu(\{2\})=1$.
+  \item \emph{Infinite measures.} On $\N$ the sets $\{n,n+1,\dots\}$ form a
+        $\pi$-system that generates the power set. Counting measure and twice
+        counting measure agree on them (both are $\infty$), but not on
+        $\{1\}$.
 \end{itemize}
 \end{pitfall}
 
 \begin{pitfall}[Where finiteness is used, and where it is missing]
 \begin{itemize}
-  \item In the proof of Theorem~6.4, the step for \emph{decreasing}
-        sequences cites the monotone convergence theorem. Decreasing limits
-        need dominated convergence instead, with the dominating constant
-        $P_1(\Omega_1)$, integrable because $P_2$ is finite. This is the
-        place where finiteness of the measures enters. (The step for
-        general finite unions of rectangles, and the fact that these form
-        a field, are also left to the reader.)
-  \item The product of two $\sigma$-finite measures is announced but not
-        constructed, yet it is used right away: Remark~6.2 and
+  \item \emph{Theorem~6.4, decreasing sequences.} The proof cites the monotone
+        convergence theorem. That theorem is for increasing sequences. For
+        decreasing sets one uses dominated convergence with the constant
+        $P_1(\Omega_1)$, which is integrable because $P_2$ is finite. The
+        continuity from above of $P_1$ also needs that $P_1$ is finite.
+  \item \emph{$\sigma$-finite measures.} Their product is announced but not
+        constructed. It is used soon after: the text after Remark~6.1 and
         Proposition~6.11 involve $m\times m$, and $m$ is not finite. The
-        argument ``$m_2$ and $m\times m$ agree on rectangles, hence on Borel
-        sets'' is the uniqueness theorem with an exhausting sequence of
-        squares $[-n,n]^2$ (Theorem~\bookref{measure-spaces:thm:uniqueness}).
-        The book's Theorem~\bookref{products:thm:product} covers the
-        $\sigma$-finite case.
-  \item Section~6.1 says $m_2$ is ``defined on the $\sigma$-field
-        generated by the rectangles'', then that $A\times\{a\}$ is
-        Lebesgue measurable for every $A\subset\R$. Both cannot hold: for
-        non-measurable $A$ this set is not Borel. Lebesgue measure lives on
-        the \emph{completion} of the Borel $\sigma$-field, as Remark~6.2
-        says.
+        book's Theorem~\bookref{products:thm:product} covers this case.
+  \item \emph{$m_2=m\times m$ on Borel sets.} The two measures agree on
+        rectangles. To conclude, one needs the uniqueness theorem with an
+        exhausting sequence, here the squares $[-n,n]^2$
+        (Theorem~\bookref{measure-spaces:thm:uniqueness}).
 \end{itemize}
 \end{pitfall}
 
+\begin{pitfall}[The domain of Lebesgue measure on the plane]
+Section~6.1 says that $m_2$ is defined ``on the $\sigma$-field generated by
+the rectangles'', and then that $A\times\{a\}$ is Lebesgue measurable for every
+$A\subset\R$, even a non-measurable one. Both cannot hold.
+
+The rectangles generate the Borel $\sigma$-field $\mathcal B^2$. If
+$A\times\{a\}$ were in $\mathcal B^2$, its section $A$ would be a Borel set
+(Theorem~6.3). For a non-measurable $A$ this is false.
+
+Lebesgue measure is defined on the \emph{completion} of $\mathcal B^2$, as the
+text after Remark~6.1 says.
+\end{pitfall}
+
 \begin{pitfall}[Fubini holds almost everywhere]
-Theorem~6.10 says that if $f\in L^1(\Omega_1\times\Omega_2)$ then ``the
-sections are integrable''. They are integrable only for almost every
-$\omega_1$ (and almost every $\omega_2$); the function
-$\omega_1\mapsto\int f(\omega_1,\omega_2)\,dP_2(\omega_2)$ is defined only
-almost everywhere (where $\int f^+$ and $\int f^-$ are not both infinite)
-and is in $L^1(\Omega_1)$ after it is given any value on the exceptional
-null set. Compare Theorem~\bookref{products:thm:fubini}. Example~6.1 and
-Exercise~6.1 show what goes wrong without integrability: both iterated
-integrals exist and differ.
+Theorem~6.10 says that for $f\in L^1(\Omega_1\times\Omega_2)$ ``the
+sections are integrable''. They are integrable for almost every $\omega_1$ (and
+almost every $\omega_2$), not for all of them.
+
+\emph{Example.} On $[0,1]^2$ let $f(x,y)=\frac1y$ if $x=0$ and $0<y\le1$, and
+$f=0$ elsewhere. As $f=0$ outside the null set $\{0\}\times[0,1]$, $f$ is
+integrable. But its section at $x=0$ is $y\mapsto\frac1y$, which is not
+integrable on $(0,1]$.
+
+So the function
+\[
+  \omega_1\mapsto\int_{\Omega_2}f(\omega_1,\omega_2)\,dP_2(\omega_2)
+\]
+is defined almost everywhere only. It is in $L^1(\Omega_1)$ once it is given,
+for instance, the value $0$ on the exceptional null set. Compare
+Theorem~\bookref{products:thm:fubini} of the book.
 \end{pitfall}
 
 \begin{pitfall}[Corollary 6.15 needs a joint Gaussian law]
 Corollary~6.15 says that orthogonal Gaussian random variables are
-independent. This is true when $(X,Y)$ has the joint density (6.5), as the
-proof assumes, but false for two random variables that are only
-\emph{separately} Gaussian. Let $X$ be standard normal and $S=\pm1$ with
-probability $\frac12$ each, independent of $X$, and $Y=SX$. Then $Y$ is
-standard normal (by symmetry of $X$), $E(XY)=E(S)E(X^2)=0$, but $|X|=|Y|$,
-so $X$ and $Y$ are not independent: $P(|X|\le1,|Y|>1)=0\ne
-P(|X|\le1)P(|Y|>1)$. (The pair $(X,Y)$ lives on the two diagonals and has
-no joint density.)
+independent. The proof assumes that $(X,Y)$ has the joint density (6.5). For two
+variables that are only \emph{separately} Gaussian the claim is false.
+
+\emph{Counterexample.} Let $X$ be standard normal, let $S=\pm1$ with
+probability $\frac12$ each be independent of $X$, and let $Y=SX$. As
+$X$ and $-X$ have the same law,
+\[
+  P(Y\le y)=\tfrac12P(X\le y)+\tfrac12P(-X\le y)=P(X\le y),
+\]
+so $Y$ is standard normal. Moreover $E(XY)=E(SX^2)=E(S)\,E(X^2)=0$.
+
+But $|Y|=|X|$. Hence
+\[
+  P(|X|\le1,\ |Y|>1)=0\ne P(|X|\le1)\,P(|Y|>1),
+\]
+and $X$ and $Y$ are not independent. The point $(X,Y)$ lies on one of the two
+diagonals $y=\pm x$, a null set of the plane; so there is no joint density.
 \end{pitfall}
 
 \begin{pitfall}[Densities are determined almost everywhere]
 \begin{itemize}
-  \item In Theorem~6.14, (6.7) holds $m_2$-almost everywhere, not at every
-        point, and passing from ``equal integrals over rectangles'' to
-        ``equal functions'' takes two steps: the two measures agree on the
-        $\pi$-system of rectangles, hence on all Borel sets (uniqueness);
-        then their densities agree almost everywhere
-        (Lemma~\bookref{signed-rn:lem:unique}).
-  \item The proof of Theorem~6.12 ends ``by differentiation''. No
-        differentiation is needed, and it would only give the formula
-        almost everywhere: the identity
-        $F_{X+Y}(z)=\int_{-\infty}^zg(y')\,dy'$ for all $z$, with $g$ the
-        right-hand side of (6.6), already says that $g$ is a density of
-        $X+Y$.
+  \item \emph{Theorem~6.14.} The equality (6.7) holds $m_2$-almost everywhere,
+        not at every point. The proof goes from equal integrals over all
+        rectangles to equal functions; this takes two steps. The two measures
+        agree on the $\pi$-system of rectangles, hence on all Borel sets
+        (uniqueness of measures). Then their densities agree almost everywhere
+        (Lemma~\bookref{signed-rn:lem:unique} of the book).
+  \item \emph{Theorem~6.12.} The proof ends ``by differentiation''. None is
+        needed. Let $g$ be the right side of (6.6). The proof shows that
+        $F_{X+Y}(z)=\int_{-\infty}^zg\,dm$ for every $z$, and this already says
+        that $g$ is a density of $X+Y$.
 \end{itemize}
 \end{pitfall}
 
 \begin{pitfall}[Exercises 6.4 and 6.7: the square has area 2]
 The square with corners $(0,1)$, $(1,0)$, $(2,1)$, $(1,2)$ has diagonals of
-length $2$, hence area $2$, so $\ind_A$ is not a probability density. The
-intended density is $\frac12\ind_A$, and the answer printed in Chapter~9
-(the triangle density $f_X(x)=x$ on $[0,1]$, $2-x$ on $[1,2]$) is the one
-for $\frac12\ind_A$, although the solution writes $f_X(x)=m(A_x)$, which is
-$2x$ on $[0,1]$. We solve the normalised version.
+length $2$, hence area $\frac{2\cdot2}2=2$. So $\ind_A$ is not a probability
+density. The intended density is $\frac12\ind_A$.
+
+The answer printed in Chapter~9, $f_X(x)=x$ on $[0,1]$ and $2-x$ on $(1,2]$, is
+the one for $\frac12\ind_A$. But the solution writes $f_X(x)=m(A_x)$, and
+$m(A_x)=2x$ on $[0,1]$. We solve the normalised version.
 \end{pitfall}
 
-\begin{pitfall}[The inversion formula]
+\begin{pitfall}[The proof of the inversion formula]
 \begin{itemize}
-  \item The ``elementary fact'' $\int_s^t\frac{\sin y}y\,dy\to\pi$ as
-        $t\to\infty$, $s\to-\infty$ is about an improper Riemann integral:
-        $\frac{\sin y}y$ is not Lebesgue integrable on $\R$.
-  \item The appeal to dominated convergence needs a bound on $I(x,c)$
-        uniform in $x$ and $c$. It exists, since
-        $\sup_{s<t}\bigl|\int_s^t\frac{\sin y}y\,dy\bigr|<\infty$ (a
-        consequence of the same convergence), but the proof does not
-        mention it.
-  \item In Theorem~6.19, $f_X$ is defined as a complex integral. It is
-        continuous (dominated convergence, $|\varphi_X|$ integrable), and
-        $\int_a^bf_X=F_X(b)-F_X(a)$ is real and non-negative for all $a<b$;
-        continuity then gives that $f_X$ is real and $f_X\ge0$.
+  \item The ``elementary fact'' that $\int_s^t\frac{\sin y}y\,dy\to\pi$ as
+        $t\to\infty$ and $s\to-\infty$ concerns an improper Riemann integral:
+        the function $y\mapsto\frac{\sin y}y$ is not Lebesgue integrable on
+        $\R$.
+  \item Dominated convergence needs a bound on $I(x,c)$ that does not depend on
+        $x$ or $c$. The proof does not mention it. It exists: the function
+        $t\mapsto\int_0^t\frac{\sin y}y\,dy$ is continuous on $\R$ and has
+        finite limits at $\pm\infty$, so it is bounded, say by $K$. Hence
+        $|I_1|$ and $|I_2|$ are at most $\frac{2K}{2\pi}$, and
+        $|I(x,c)|\le\frac{2K}\pi$.
+  \item In Theorem~6.19, $f_X$ is defined as a complex integral. It is a
+        continuous function of $x$, by dominated convergence with the bound
+        $|\varphi_X|$. As $\int_a^bf_X\,dm=F_X(b)-F_X(a)$ is a real number
+        $\ge0$ for all $a<b$, continuity gives that $f_X$ is real and
+        $f_X\ge0$.
 \end{itemize}
 \end{pitfall}
 
-\begin{pitfall}[Smaller points]
+\begin{pitfall}[Small slips]
 \begin{itemize}
-  \item Theorem~6.20: once the characteristic function (6.8) of the vector
-        $(k_1,k_2)$ is admitted, only the one-dimensional
-        Corollary~6.18 is needed: $\varphi_w$ is the characteristic function
-        of $\mathcal N(\mu_w,\sigma_w^2)$, so $k_w$ has that law. The
-        multi-dimensional uniqueness theorem taken for granted in the text
-        is not used.
-  \item Example~6.4 writes ``the expected return is
-        $k_w=w_1\mu_1+w_2r$''; that is $\mu_w$, the expectation of the
-        random return $k_w$.
-  \item Section~6.5.3 needs $E(|Y|)<\infty$ for $E(Y\mid X)$ to be defined.
-        Exercise~6.9 writes $h(y,x)$ for the text's $h(y\mid x)$, and
-        Exercise~6.10 asks for $E(X\mid Y=y)$ ``for each $y\in\R$'', which
-        is meaningful only where $f_Y(y)>0$.
-  \item The proof of Proposition~6.11 (Section~6.6) speaks of ``a $y$
-        section'' of $A_f$; it is the section at fixed $x$, the interval
-        $[0,f(x))$.
+  \item Definition of a field before Definition~6.2: add that the whole space is
+        in $\mathcal A$. The family $\mathcal A=\{\varnothing\}$ is closed under
+        unions and differences. It is a monotone class, and the $\sigma$-field
+        that it generates is $\{\varnothing,\Omega\}$; so Lemma~6.5 would be
+        false.
+  \item (6.3): the integral with $dP_2(\omega_2)$ is over $\Omega_2$, the one
+        with $dP_1(\omega_1)$ over $\Omega_1$; the printed domains are
+        exchanged.
+  \item Proof of Theorem~6.7: with cells of length $\frac1n$ the sequence $f_n$
+        does not increase. For $f=\frac12$, $f_2=\frac12$ and $f_3=\frac13$.
+        Cells of length $2^{-n}$ give an increasing sequence, which the
+        monotone convergence theorem needs in Corollary~6.8.
+  \item Proof of Proposition~6.11 (Section~6.6): the rectangles must be
+        $A_k\times[0,c_k)$. With $[0,c_k]$ the points $(x,f(x))$ may be in the
+        union, and they are not in $A_f$. The ``$y$ section'' of $A_f$ is the
+        section at a fixed $x$, the interval $[0,f(x))$.
+  \item Section~6.5.3 needs $E(|Y|)<\infty$ for $E(Y\mid X)$. In its
+        last computation $\ind_A(X)$ should be $\ind_B(X)$.
+  \item Theorem~6.20: one admits (6.8), and then only the one-dimensional
+        Corollary~6.18 is needed. Indeed $\varphi_w$ is the characteristic
+        function of $\mathcal N(\mu_w,\sigma_w^2)$; therefore $k_w$ has this
+        law. The multi-dimensional uniqueness theorem is not used.
+  \item Example~6.4: ``the expected return is $k_w=w_1\mu_1+w_2r$'' should have
+        $\mu_w$, the expectation of the random return $k_w$.
+  \item Exercise~6.8 in Chapter~9: $\int_2^3\frac12(3-z)\,dz=\frac14$, not
+        $\frac13$. The answer $\frac34$ is right.
+  \item Exercise~6.9 writes $h(y,x)$ for $h(y\mid x)$. Exercise~6.10 asks for
+        $E(X\mid Y=y)$ for every $y\in\R$; this has a meaning only where
+        $f_Y(y)>0$.
 \end{itemize}
 \end{pitfall}
 
+\Needspace{16\baselineskip}
 \section{Exercises}
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{6.1}{Unequal iterated integrals}
 Let $g(x,y)=\frac1{x^2}$ if $0<y<x<1$, $g(x,y)=-\frac1{y^2}$ if
-$0<x<y<1$, and $g=0$ otherwise. Show that
-$\int_0^1\bigl(\int_0^1g(x,y)\,dx\bigr)dy=-1$ and
-$\int_0^1\bigl(\int_0^1g(x,y)\,dy\bigr)dx=1$.
+$0<x<y<1$, and $g=0$ otherwise. Verify that
+\[
+  \int_0^1\Bigl(\int_0^1g(x,y)\,dx\Bigr)dy=-1,\qquad
+  \int_0^1\Bigl(\int_0^1g(x,y)\,dy\Bigr)dx=1 .
+\]
 \end{ckexercise}
 \solutionhead
-Fix $y\in(0,1)$. The section $x\mapsto g(x,y)$ is $\frac1{x^2}$ on
-$(y,1)$ and $-\frac1{y^2}$ on $(0,y)$, so
+\emph{First in $x$.} Fix $y\in(0,1)$. The section $x\mapsto g(x,y)$ is
+$-\frac1{y^2}$ on $(0,y)$ and $\frac1{x^2}$ on $(y,1)$. So
 \[
-  \int_0^1g(x,y)\,dx=\int_y^1\frac{dx}{x^2}-\int_0^y\frac{dx}{y^2}
-  =\Bigl(\frac1y-1\Bigr)-\frac1y=-1,
+  \int_0^1g(x,y)\,dx=-\int_0^y\frac{dx}{y^2}+\int_y^1\frac{dx}{x^2}
+  =-\frac1y+\Bigl(\frac1y-1\Bigr)=-1 .
 \]
-and integrating in $y$ gives $-1$. Fix $x\in(0,1)$. The section
-$y\mapsto g(x,y)$ is $\frac1{x^2}$ on $(0,x)$ and $-\frac1{y^2}$ on
-$(x,1)$, so
+The integral over $y\in(0,1)$ is $-1$.
+
+\emph{First in $y$.} Fix $x\in(0,1)$. The section $y\mapsto g(x,y)$ is
+$\frac1{x^2}$ on $(0,x)$ and $-\frac1{y^2}$ on $(x,1)$. So
 \[
   \int_0^1g(x,y)\,dy=\int_0^x\frac{dy}{x^2}-\int_x^1\frac{dy}{y^2}
-  =\frac1x-\Bigl(\frac1x-1\Bigr)=1,
+  =\frac1x-\Bigl(\frac1x-1\Bigr)=1 .
 \]
-and integrating in $x$ gives $1$. Every section is integrable, but $g$ is
-not: by Tonelli, $\int g^+\,dm_2=\int_0^1\frac x{x^2}\,dx=\infty$, and
-likewise $\int g^-\,dm_2=\infty$. Each iterated integral hides a different
-way of cancelling $\infty-\infty$, so Fubini's theorem does not apply.
+The integral over $x\in(0,1)$ is $1$.
+
+\emph{Why this does not contradict Fubini's theorem.} The function $g$ is not
+integrable. By Theorem~6.9 for the non-negative function $g^+$,
+\[
+  \int g^+\,dm_2=\int_0^1\Bigl(\int_0^x\frac{dy}{x^2}\Bigr)dx
+  =\int_0^1\frac{dx}x=\infty .
+\]
+As $g(y,x)=-g(x,y)$, also $\int g^-\,dm_2=\infty$. So Theorem~6.10 does not
+apply.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{6.2}{A product integral}
-Compute $\int_{[0,3]\times[-1,2]}x^2y\,dm_2$.
+Find $\int_Rx^2y\,dm_2(x,y)$ for the rectangle $R=[0,3]\times[-1,2]$.
 \end{ckexercise}
 \solutionhead
-The function is continuous on a compact rectangle, hence bounded and
-integrable, and it is a product. By Fubini,
+The function $(x,y)\mapsto x^2y$ is continuous on the compact rectangle $R$.
+So it is bounded and integrable there, and Fubini's theorem applies:
 \[
-  \int_{[0,3]\times[-1,2]}x^2y\,dm_2=\int_0^3x^2\,dx\int_{-1}^2y\,dy
-  =9\cdot\frac32=\frac{27}2 .
+  \int_Rx^2y\,dm_2=\int_{-1}^2y\Bigl(\int_0^3x^2\,dx\Bigr)dy
+  =\int_{-1}^29y\,dy=9\cdot\frac{4-1}2=\frac{27}2 .
 \]
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{6.3}{Area of an ellipse}
-Compute the area of the region inside the ellipse
-$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ ($a,b>0$).
+Let $a,b>0$. Find the area of the region
+$E=\bigl\{(x,y):\frac{x^2}{a^2}+\frac{y^2}{b^2}\le1\bigr\}$ bounded by an
+ellipse.
 \end{ckexercise}
 \solutionhead
-The section of the region $E$ at $x\in[-a,a]$ is the interval
-$|y|\le b\sqrt{1-x^2/a^2}$, of length $2b\sqrt{1-x^2/a^2}$; for $|x|>a$
-it is empty. By Tonelli applied to $\ind_E$,
+\emph{The sections.} For $|x|>a$ the section $E_x$ is empty. For $|x|\le a$ it
+is the interval of all $y$ with $|y|\le b\sqrt{1-x^2/a^2}$, of length
+$2b\sqrt{1-x^2/a^2}$.
+
+\emph{The area.} The set $E$ is closed, hence measurable. By
+Theorem~6.9 for $\ind_E$, and with $x=at$,
 \[
   m_2(E)=\int_{-a}^a2b\sqrt{1-\frac{x^2}{a^2}}\,dx
-  =2ab\int_{-1}^1\sqrt{1-t^2}\,dt=2ab\cdot\frac\pi2=\pi ab,
+  =2ab\int_{-1}^1\sqrt{1-t^2}\,dt .
 \]
-with $x=at$, and then $t=\sin\theta$:
-$\int_{-1}^1\sqrt{1-t^2}\,dt=\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta
-=\frac\pi2$.
+
+\emph{The last integral.} With $t=\sin\theta$,
+$-\frac\pi2\le\theta\le\frac\pi2$, we have $\sqrt{1-t^2}=\cos\theta$ and
+\[
+  \int_{-1}^1\sqrt{1-t^2}\,dt=\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta
+  =\int_{-\pi/2}^{\pi/2}\frac{1+\cos2\theta}2\,d\theta=\frac\pi2 .
+\]
+Therefore $m_2(E)=2ab\cdot\frac\pi2=\pi ab$.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{6.4}{Marginals of a uniform law on a square}
 Let $A$ be the square with corners $(0,1)$, $(1,0)$, $(2,1)$, $(1,2)$.
-Find the marginal densities of the uniform density on $A$.
+Find the marginal densities of the uniform law on $A$.
 \end{ckexercise}
 \solutionhead
-The square is $A=\{(x,y):|x-1|+|y-1|\le1\}$, of area $2$, so the uniform
-density is $f=\frac12\ind_A$ (see the points to watch). For
-$x\in[0,2]$ the section $A_x$ is the interval $|y-1|\le1-|x-1|$, of length
-$2(1-|x-1|)$, and it is empty otherwise. Hence
+The square is $A=\{(x,y):|x-1|+|y-1|\le1\}$ (\cref{ck:fig:rotated}). Its area is
+$2$, so the uniform law has the density $f=\frac12\ind_A$ (see the pitfall on
+this exercise).\withnextfigure
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.9]
+  \fill[bookaccent!15] (0,1) -- (1,0) -- (2,1) -- (1,2) -- cycle;
+  \draw[bookaccent,thick] (0,1) -- (1,0) -- (2,1) -- (1,2) -- cycle;
+  \fill[bookpitfall!30] (0,0) rectangle (0.5,0.5);
+  \draw[->] (-0.2,0) -- (2.5,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,2.4) node[above] {$y$};
+  \foreach \v in {1,2} {
+    \draw (\v,0.04) -- (\v,-0.04) node[below] {$\v$};
+    \draw (0.04,\v) -- (-0.04,\v) node[left] {$\v$};
+  }
+  \draw[bookexample,very thick] (0.6,0.4) -- (0.6,1.6);
+  \draw[dotted] (0.6,0.4) -- (0.6,0) node[below] {$0.6$};
+  \node[bookexample,right] at (0.6,1.2) {$A_{0.6}$};
+  \node at (1.4,0.8) {$A$};
+\end{tikzpicture}
+\caption{The square $A$ of Exercises~6.4 and 6.7 (blue). Its section at $x=0.6$
+(orange) goes from $y=0.4$ to $y=1.6$ and has length $1.2=2\cdot0.6$. The small
+square $(0,\frac12)^2$ (red) does not meet $A$; it is used in Exercise~6.7.}
+\label{ck:fig:rotated}
+\end{figure}
+
+\emph{The density of $X$.} For $0\le x\le2$ the section $A_x$ is the interval
+$|y-1|\le1-|x-1|$, of length $2(1-|x-1|)$. For the other $x$ it is empty. Hence
 \[
   f_X(x)=\int\tfrac12\ind_A(x,y)\,dy=\tfrac12m(A_x)=
-  \begin{cases}1-|x-1|,&0\le x\le2,\\0,&\text{otherwise,}\end{cases}
+  \begin{cases}1-|x-1|&\text{if }0\le x\le2,\\0&\text{otherwise.}\end{cases}
 \]
-the triangular density: $x$ on $[0,1]$, $2-x$ on $[1,2]$. The square is
-symmetric under $(x,y)\mapsto(y,x)$, so $f_Y$ is the same function.
+This is the triangular density: $x$ on $[0,1]$ and $2-x$ on $[1,2]$.
+
+\emph{The density of $Y$.} The square is symmetric under
+$(x,y)\mapsto(y,x)$, so $f_Y=f_X$.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{6.5}{Two probabilities from a joint density}
-Let $f_{X,Y}(x,y)=\frac1{50}(x^2+y^2)$ for $0<x<2$, $1<y<4$, and $0$
-otherwise. Find $P(X+Y>4)$ and $P(Y>X)$.
+The pair $(X,Y)$ has the joint density $f(x,y)=\frac1{50}(x^2+y^2)$ on
+$(0,2)\times(1,4)$, and $0$ elsewhere. Find $P(X+Y>4)$ and $P(Y>X)$.
 \end{ckexercise}
 \solutionhead
-(It is a density: $\frac1{50}\bigl(3\cdot\frac83+2\cdot\frac{63}3\bigr)
-=\frac{8+42}{50}=1$.) For $0<x<2$ the condition $y>4-x$ already forces
-$y>2>1$, so by Fubini
+\emph{$f$ is a density:}
+$\int f\,dm_2=\frac1{50}\bigl(3\int_0^2x^2\,dx+2\int_1^4y^2\,dy\bigr)
+=\frac1{50}\bigl(3\cdot\frac83+2\cdot21\bigr)=\frac{8+42}{50}=1$.
+
+\emph{$P(X+Y>4)$.} For $0<x<2$ the condition is $y>4-x$. As $4-x>2$, it implies
+$y>1$. So
 \[
-  P(X+Y>4)=\frac1{50}\int_0^2\int_{4-x}^4(x^2+y^2)\,dy\,dx
+  P(X+Y>4)=\frac1{50}\int_0^2\Bigl(\int_{4-x}^4(x^2+y^2)\,dy\Bigr)dx
   =\frac1{50}\int_0^2\Bigl(x^3+\frac{64-(4-x)^3}3\Bigr)dx .
 \]
-Here $\int_0^2x^3\,dx=4$ and
-$\int_0^2\bigl(64-(4-x)^3\bigr)dx=128-\int_2^4u^3\,du=128-60=68$, so
-$P(X+Y>4)=\frac1{50}\bigl(4+\frac{68}3\bigr)=\frac{80}{150}=\frac8{15}$.
-
-For the second, the complement $\{Y\le X\}$ is the small triangle
-$1<y\le x<2$:
+The two parts are $\int_0^2x^3\,dx=4$ and, with $u=4-x$,
 \[
-  P(Y\le X)=\frac1{50}\int_1^2\int_1^x(x^2+y^2)\,dy\,dx
-  =\frac1{50}\int_1^2\Bigl(\frac43x^3-x^2-\frac13\Bigr)dx
-  =\frac1{50}\Bigl(5-\frac73-\frac13\Bigr)=\frac7{150},
+  \int_0^2\bigl(64-(4-x)^3\bigr)dx=128-\int_2^4u^3\,du
+  =128-\frac{256-16}4=68 .
 \]
-so $P(Y>X)=\frac{143}{150}$.
+Hence
+\[
+  P(X+Y>4)=\frac1{50}\Bigl(4+\frac{68}3\Bigr)=\frac1{50}\cdot\frac{80}3
+  =\frac8{15}.
+\]
+
+\emph{$P(Y>X)$.} The complement is simpler: $\{Y\le X\}$ corresponds to the
+triangle $1<y\le x<2$. For $1<x<2$,
+\[
+  \int_1^x(x^2+y^2)\,dy=x^2(x-1)+\frac{x^3-1}3=\frac43x^3-x^2-\frac13 .
+\]
+Hence
+\[
+  P(Y\le X)=\frac1{50}\int_1^2\Bigl(\frac43x^3-x^2-\frac13\Bigr)dx
+  =\frac1{50}\Bigl(5-\frac73-\frac13\Bigr)=\frac1{50}\cdot\frac73
+  =\frac7{150},
+\]
+and $P(Y>X)=1-\frac7{150}=\frac{143}{150}$.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{6.6}{Sum of two coordinates of a uniform point}
-Find $f_{X+Y}$ if $f_{X,Y}=\ind_{[0,1]\times[0,1]}$.
+The pair $(X,Y)$ is uniform on $[0,1]\times[0,1]$. Find the density of $X+Y$.
 \end{ckexercise}
 \solutionhead
-By (6.6), $f_{X+Y}(z)=\int\ind_{[0,1]}(x)\ind_{[0,1]}(z-x)\,dx$ is the
-length of $[0,1]\cap[z-1,z]=[\max(0,z-1),\min(1,z)]$:
+By (6.6),
 \[
-  f_{X+Y}(z)=\begin{cases}z,&0\le z\le1,\\2-z,&1\le z\le2,\\
-  0,&\text{otherwise,}\end{cases}
+  f_{X+Y}(z)=\int\ind_{[0,1]}(x)\,\ind_{[0,1]}(z-x)\,dx .
 \]
-the triangular density on $[0,2]$, as in
-Example~\bookref{expectation:ex:uniforms}.
+The condition $0\le z-x\le1$ means $z-1\le x\le z$. So $f_{X+Y}(z)$ is the
+length of $[0,1]\cap[z-1,z]$.
+\begin{itemize}
+  \item For $0\le z\le1$ the intersection is $[0,z]$, of length $z$.
+  \item For $1\le z\le2$ it is $[z-1,1]$, of length $2-z$.
+  \item For $z<0$ and for $z>2$ it is empty.
+\end{itemize}
+Hence $f_{X+Y}(z)=z$ on $[0,1]$, $2-z$ on $[1,2]$, and $0$ elsewhere: the
+triangular density of Exercise~6.4. See also
+Example~\bookref{expectation:ex:uniforms} of the book.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{6.7}{Independence on a rotated square}
-If $(X,Y)$ is uniform on the square $A$ of Exercise~6.4, are $X$ and $Y$
+The pair $(X,Y)$ is uniform on the square $A$ of Exercise~6.4. Are $X$ and $Y$
 independent?
 \end{ckexercise}
 \solutionhead
-No. The open square $(0,\frac12)^2$ lies outside $A$ (there
-$|x-1|+|y-1|=2-x-y>1$), so $P(X<\frac12,Y<\frac12)=0$. By Exercise~6.4,
+No. For $0<x<\frac12$ and $0<y<\frac12$ we have
+$|x-1|+|y-1|=2-x-y>1$. So the square $(0,\frac12)^2$ does not meet $A$
+(\cref{ck:fig:rotated}), and
+\[
+  P\bigl(X<\tfrac12,\ Y<\tfrac12\bigr)=0 .
+\]
+By Exercise~6.4,
 $P(X<\frac12)=P(Y<\frac12)=\int_0^{1/2}x\,dx=\frac18$, and
-$\frac18\cdot\frac18\ne0$. Equivalently, $f_{X,Y}=0$ and
-$f_X(x)f_Y(y)=xy>0$ on a set of positive measure, so (6.7) fails.
+$\frac18\cdot\frac18\ne0$. Therefore $X$ and $Y$ are not independent.
+
+In terms of Theorem~6.14: on $(0,\frac12)^2$, a set of positive measure,
+$f_{(X,Y)}=0$ while $f_X(x)f_Y(y)=xy>0$.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{6.8}{Two independent uniforms}
-Let $X,Y$ be independent with $f_X=\ind_{[0,1]}$ and
-$f_Y=\frac12\ind_{[0,2]}$. Find $P(Y>X)$ and $P(X+Y>1)$.
+Let $X$ and $Y$ be independent, $X$ uniform on $[0,1]$ and $Y$ uniform on
+$[0,2]$. Find $P(Y>X)$ and $P(X+Y>1)$.
 \end{ckexercise}
 \solutionhead
-The joint density is $f_X(x)f_Y(y)$ (Theorem~6.14). Integrate first in
-$y$:
+By Theorem~6.14 the joint density is
+$(x,y)\mapsto\ind_{[0,1]}(x)\cdot\frac12\ind_{[0,2]}(y)$. We compute the
+probabilities of the complements and integrate first in $y$. For $0\le x\le1$,
+the numbers $x$ and $1-x$ are in $[0,2]$, so
 \begin{align*}
-  P(Y\le X)&=\int_0^1P(Y\le x)\,dx=\int_0^1\frac x2\,dx=\frac14,\\
-  P(X+Y\le1)&=\int_0^1P(Y\le1-x)\,dx=\int_0^1\frac{1-x}2\,dx=\frac14 .
+  P(Y\le X)&=\int_0^1\Bigl(\int_0^x\tfrac12\,dy\Bigr)dx
+  =\int_0^1\frac x2\,dx=\frac14,\\
+  P(X+Y\le1)&=\int_0^1\Bigl(\int_0^{1-x}\tfrac12\,dy\Bigr)dx
+  =\int_0^1\frac{1-x}2\,dx=\frac14 .
 \end{align*}
-Hence $P(Y>X)=P(X+Y>1)=\frac34$. (Through Proposition~6.16 instead:
-$f_{X+Y}(z)$ equals $\frac z2$ on $[0,1]$, $\frac12$ on $[1,2]$,
-$\frac{3-z}2$ on $[2,3]$, and $\int_1^3f_{X+Y}=\frac12+\frac14$.)
+Hence $P(Y>X)=P(X+Y>1)=\frac34$.
+
+\emph{Check with Proposition~6.16.} By this proposition,
+$f_{X+Y}(z)=\frac12m([0,1]\cap[z-2,z])$: it equals $\frac z2$ on $[0,1]$,
+$\frac12$ on $[1,2]$ and $\frac{3-z}2$ on $[2,3]$. So
+$P(X+Y>1)=\int_1^2\frac12\,dz+\int_2^3\frac{3-z}2\,dz=\frac12+\frac14$.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{6.9}{Uniform law on a triangle}
-Let $f_{X,Y}=\ind_A$, where $A$ is the triangle with corners $(0,0)$,
-$(2,0)$, $(0,1)$. Find the conditional density $h(y\mid x)$ and
+Let $(X,Y)$ have the joint density $\ind_A$, where $A$ is the triangle with
+corners $(0,0)$, $(2,0)$, $(0,1)$. Find the conditional density $h(y\mid x)$ and
 $E(Y\mid X=1)$.
 \end{ckexercise}
 \solutionhead
-$A=\{x\ge0,\ y\ge0,\ \frac x2+y\le1\}$ has area $1$. For $0\le x<2$,
-$f_X(x)=\int_0^{1-x/2}dy=1-\frac x2$, so
+The triangle is $A=\{(x,y):x\ge0,\ 0\le y\le1-\frac x2\}$, and its area is
+$\frac12\cdot2\cdot1=1$. For $0\le x<2$ the section at $x$ is the interval
+$[0,1-\frac x2]$, so $f_X(x)=1-\frac x2>0$ and
 \[
-  h(y\mid x)=\frac{\ind_A(x,y)}{1-x/2}=\frac{\ind_{[0,1-x/2]}(y)}{1-x/2}:
+  h(y\mid x)=\frac{\ind_A(x,y)}{f_X(x)}
+  =\frac{\ind_{[0,1-x/2]}(y)}{1-x/2}.
 \]
-given $X=x$, $Y$ is uniform on $[0,1-\frac x2]$. Hence
-$E(Y\mid X=x)=\frac12(1-\frac x2)$, that is $E(Y\mid X)=\frac{2-X}4$, and
-$E(Y\mid X=1)=\frac14$.
+Given $X=x$, the variable $Y$ is uniform on $[0,1-\frac x2]$. Its conditional
+expectation is the midpoint:
+\[
+  E(Y\mid X=x)=\int y\,h(y\mid x)\,dy
+  =\frac1{1-x/2}\cdot\frac{(1-x/2)^2}2=\frac12-\frac x4 .
+\]
+In particular $E(Y\mid X=1)=\frac14$.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{6.10}{A linear joint density}
-Let $f_{X,Y}(x,y)=(x+y)\ind_{[0,1]^2}(x,y)$. Find $E(X\mid Y=y)$.
+Let $f_{(X,Y)}(x,y)=x+y$ on $[0,1]\times[0,1]$, and $0$ elsewhere. Find
+$E(X\mid Y=y)$.
 \end{ckexercise}
 \solutionhead
-For $0\le y\le1$, $f_Y(y)=\int_0^1(x+y)\,dx=\frac12+y$, so
-$h(x\mid y)=\frac{x+y}{1/2+y}$ on $[0,1]$ and
+For $0\le y\le1$, $f_Y(y)=\int_0^1(x+y)\,dx=\frac12+y>0$. So
+$h(x\mid y)=\frac{x+y}{\frac12+y}$ for $0\le x\le1$, and
 \[
   E(X\mid Y=y)=\frac{\int_0^1x(x+y)\,dx}{\frac12+y}
   =\frac{\frac13+\frac y2}{\frac12+y}=\frac{2+3y}{3+6y}.
 \]
-It decreases from $\frac23$ at $y=0$ to $\frac59$ at $y=1$. For
-$y\notin[0,1]$, $f_Y(y)=0$: the event $\{Y\notin[0,1]\}$ is null and
-$E(X\mid Y=y)$ may be given any value there. Check:
-$E\bigl(E(X\mid Y)\bigr)=\int_0^1\frac{2+3y}6\,dy=\frac7{12}
-=\int_0^1x\bigl(x+\frac12\bigr)dx=E(X)$.
+For $y\notin[0,1]$, $f_Y(y)=0$, and $h(x\mid y)$ is not defined. The event
+$\{Y\notin[0,1]\}$ has probability $0$, so any value may be chosen there.
+
+The value of $E(X\mid Y=y)$ goes down from $\frac23$ at $y=0$ to $\frac59$ at
+$y=1$: a large value of $Y$ makes the density less steep in $x$.
+
+As a check, the mean of $E(X\mid Y)$ must be $E(X)$. The mean is
+\[
+  \int_0^1\frac{\frac13+\frac y2}{\frac12+y}\Bigl(\frac12+y\Bigr)dy
+  =\frac13+\frac14=\frac7{12},
+\]
+and $E(X)=\int_0^1x\bigl(x+\frac12\bigr)dx=\frac13+\frac14=\frac7{12}$ too.
