@@ -660,7 +660,7 @@ hitting time.\withnextfigure
   \fill[bookpitfall] (6,2) circle (2.4pt);
   \node[bookpitfall,above,font=\small] at (6,2.05) {$\tau=6$};
   \node[bookaccent,above,font=\small] at (8.6,2.05) {$S^\tau_n$};
-  \node[black!70,right,font=\small] at (8.6,0.35) {$S_n$};
+  \node[black!70,right,font=\small] at (8.75,0.3) {$S_n$};
 \end{tikzpicture}
 \caption{A path of the simple random walk $S$ and the hitting time
 $\tau=\inf\{n:S_n=2\}$, equal to $6$ on this path (red). The stopped path
@@ -697,8 +697,9 @@ one non-zero term. The partial sums of this series are measurable, and so is
 their pointwise limit.
 \end{proof}
 
-Can a player gain on average by a good choice of the stopping time? Under each
-of three conditions, the answer is no.
+Can a player gain on average by a good choice of the stopping time? The answer
+is no if the game also ends at a fixed time $n$; without such an end, it is no
+under a condition on $\tau$ or on the stopped process.
 
 \begin{theorem}[Optional stopping]
 \label{martingales:thm:optional}
@@ -1217,7 +1218,7 @@ If $X$ is a submartingale, then for all real $a<b$ and all $n\ge0$,
 
 The proof reads $X$ as a price. A trader buys one unit when the price is at or
 below $a$ and sells it when the price is at or above $b$. Each completed
-upcrossing brings at least $b-a$, so the trader's gain is at least
+upcrossing brings at least $b-a$, so together they bring at least
 $(b-a)U_n[a,b]$. On the other hand, no strategy of this kind can bring more on
 average than holding the unit all the time, because a submartingale does not go
 down on average while the trader is out of the market.
@@ -1258,7 +1259,8 @@ and the rounds in which $H_k=1$.\withnextfigure
 \end{tikzpicture}
 \caption{Upcrossings of $[a,b]=[-1,2]$ by a simulated simple random walk
 (a martingale) up to time $n=60$. The times $s_j$ (red: first time
-at or below $a$) and $t_j$ (green: first later time at or above $b$) give
+at or below $a$, for $j\ge2$ after $t_{j-1}$) and $t_j$ (green: first time
+after $s_j$ at or above $b$) give
 $U_{60}[-1,2]=3$ completed upcrossings and a fourth in progress. The
 shaded stretches are the times when the trader of
 Step~2 holds the unit. Each completed stretch gains at least
@@ -1557,9 +1559,9 @@ here $X_\infty=Y$, in agreement with Lévy's theorem.
 \end{example}
 
 The limit is not always $Y$: it is the best prediction with everything that the
-filtration will ever reveal. If $Y=\xi_1+\xi_2$ for two fair signs, and
-$\mathcal F_n=\sigma(\xi_1)$ for every $n$, then $X_n=\xi_1$ for every $n$, and
-$X_\infty=\xi_1\ne Y$.
+filtration will ever reveal. If $Y=\xi_1+\xi_2$ for two
+independent fair signs, and $\mathcal F_n=\sigma(\xi_1)$ for every $n$, then
+$X_n=\xi_1$ for every $n$, and $X_\infty=\xi_1\ne Y$.
 
 For $p=2$ the picture is geometric. The increments of a martingale are
 orthogonal in $L^2$, so the squares of their norms add up, as in Pythagoras'
