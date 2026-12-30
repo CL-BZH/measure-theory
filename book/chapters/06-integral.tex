@@ -204,7 +204,8 @@ let $\varphi_2=\lfloor4f\rfloor/4$ be the simple function that rounds $f$
 down to a multiple of $\frac14$
 (\cref{measurable-functions:thm:approximation,measurable-functions:fig:simple}).
 It takes the values $0,\frac14,\frac12,\frac34$, and its level sets
-$\{\varphi_2=c\}$ are unions of intervals. Their lengths, computed numerically to
+$\{\varphi_2=c\}$ are unions of intervals. Their lengths, computed numerically
+to
 four decimals, are $\figval{level-sets}{len0}$,
 $\figval{level-sets}{len1}$, $\figval{level-sets}{len2}$ and
 $\figval{level-sets}{len3}$ (they add up to $1$, the length of $[0,1]$, up
@@ -863,8 +864,7 @@ the second case,
 
 \begin{keyidea}[The standard machine]
 The last two proofs have the same shape, which returns throughout the
-book. To prove that a formula between integrals holds for every
-non-negative measurable function, and then for every integrable one:
+book. To prove a formula between integrals:
 \begin{enumerate}
   \item prove it for indicator functions $\ind_E$, $E\in\mathcal A$,
         where it is a statement about sets;
@@ -877,10 +877,8 @@ non-negative measurable function, and then for every integrable one:
   \item extend it to integrable $f$ by writing $f=f^+-f^-$
         (\cref{integral:sec:integrable}).
 \end{enumerate}
-The same steps prove the change of variables for image measures
-(\cref{integral:thm:pushforward}), Tonelli's and Fubini's theorems
-(\cref{ch:products}) and the formulas for expectations
-(\cref{ch:expectation}).
+This proves also \cref{integral:thm:pushforward}, the theorems of
+\cref{ch:products} and the formulas for expectations of \cref{ch:expectation}.
 \end{keyidea}
 
 \begin{example}[The integral through level sets]
@@ -1305,7 +1303,8 @@ $\int f=0$: the mass concentrates near $0$ and is lost in the limit. For the
 functions $\ind_{[n,n+1]}$ it is lost at infinity.
 
 Both accidents are excluded if the graphs of all the functions $|f_n|$ stay
-below the graph of one function $g$ with a finite integral: then only the finite mass $\int g$ is
+below the graph of one function $g$ with a finite integral: then only the finite
+mass $\int g$ is
 available, and there is no room for a mass that moves away for ever. The limit
 and the integral may then be exchanged, for functions of any sign.
 
@@ -1523,7 +1522,9 @@ $f_n(x)=4n^2x$ for $0\le x\le\frac1{2n}$. Let $F=\sup_nf_n$. If a function
 $g$ satisfies $f_n\le g$ almost everywhere, for every $n$, then $g\ge F$
 almost everywhere, because a countable union of null sets is null.
 
-\emph{A bound from below for $F$.} We show that $F(x)\ge\frac1{4x}$ for
+\emph{A bound from below for $F$.} This is the bound of
+\cref{why-measure:exr:dominate}; we prove it here again, so that the whole
+argument can be read in one place. We show that $F(x)\ge\frac1{4x}$ for
 $0<x\le\frac12$. Fix such an $x$ and choose the tent
 $n=\lfloor\frac1{2x}\rfloor$. This integer satisfies $n\ge1$ and
 $n\le\frac1{2x}$, that is, $x\le\frac1{2n}$; so $f_n(x)=4n^2x$.
@@ -1915,7 +1916,7 @@ $|f|\le M$. As $f$ is measurable, $\int_{[a,b]}|f|\,dm\le M(b-a)<\infty$:
 $f$ is Lebesgue integrable on $[a,b]$.
 
 \emph{Darboux sums are integrals of step functions.} Let
-$P=\{a=x_0<x_1<\dots<x_n=b\}$ be a partition of $[a,b]$, with
+$P=(x_0,x_1,\dots,x_n)$ be a partition of $[a,b]$, with
 $\Delta x_j=x_j-x_{j-1}$, and let $m_j$ and $M_j$ be the infimum and the
 supremum of $f$ on $[x_{j-1},x_j]$, so that
 $L(f,P)=\sum_jm_j\Delta x_j$ and $U(f,P)=\sum_jM_j\Delta x_j$

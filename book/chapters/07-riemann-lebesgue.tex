@@ -93,7 +93,7 @@ equals a measurable function almost everywhere.\withnextfigure
 \end{tikzpicture}
 \caption{Step~1 of the proof of \cref{riemann-lebesgue:thm:agree}
 for $f(x)=x^2$ on $[0,1]$ (black) and the partition
-$P=\{0,\frac14,\frac12,\frac34,1\}$. On each cell the lower step function
+$P=(0,\frac14,\frac12,\frac34,1)$. On each cell the lower step function
 $s$ (blue) is the infimum of $f$ and the upper step function $S$ (orange)
 is the supremum, so $s\le f\le S$. Their integrals are the Darboux sums
 $L(f,P)=\frac14\cdot\frac{0+1+4+9}{16}=\frac{14}{64}$ and
@@ -389,7 +389,7 @@ $\eps$.
 \emph{Notation.} Let $|f|\le M$, and let
 $D_\eps=\{x\in[a,b]:\omega_f(x)\ge\eps\}$ as in
 \cref{riemann-lebesgue:lem:closed}. As usual, for a partition
-$P=\{a=x_0<\dots<x_n=b\}$ we write $\Delta x_j=x_j-x_{j-1}$ and $m_j$, $M_j$
+$P=(x_0,\dots,x_n)$ we write $\Delta x_j=x_j-x_{j-1}$ and $m_j$, $M_j$
 for the infimum and the supremum of $f$
 on the cell $[x_{j-1},x_j]$, so that $U(f,P)-L(f,P)=\sum_j(M_j-m_j)\Delta
 x_j$.
@@ -536,7 +536,8 @@ $U(f,P)-L(f,P)<\eps^2$. Keeping only the large cells in the sum,
 \]
 therefore $\ell<\eps$.
 
-Conversely, suppose that the condition holds, and take $P$ with $\ell<\eps$.
+Conversely, suppose that the condition holds, and take $P$ with $\ell<\eps$. We
+conclude as in Step~4 of the proof of Lebesgue's criterion.
 On the large cells $M_j-m_j\le2M$; on the other cells $M_j-m_j<\eps$, and
 their total length is at most $b-a$. Hence
 \[
@@ -698,7 +699,8 @@ $x\in(a,b]$ is in $[c_n,b]$ for all large $n$; so
 $f\ind_{[c_n,b]}\to f\ind_{(a,b]}$ pointwise, and $f\ind_{(a,b]}$ is
 measurable.
 
-\emph{Left endpoint: (i).} Let $f\ge0$ and $c_n\downarrow a$. The functions
+\emph{Left endpoint: (i).} Let $f\ge0$ and $c_n\downarrow a$ with $a<c_n<b$. The
+functions
 $f\ind_{[c_n,b]}$ increase to $f\ind_{(a,b]}$; by monotone convergence,
 \[
   \int_{(a,b]}f\,dm=\lim_n\int_{[c_n,b]}f\,dm=\lim_n\int_{c_n}^bf .
@@ -711,14 +713,16 @@ when this limit is finite, that is, when $f$ is Lebesgue integrable on $(a,b]$.
 \emph{Left endpoint: (ii).} If the improper integral of $|f|$ converges, then
 $\int_{(a,b]}|f|\,dm<\infty$ by (i) for $|f|$. For every sequence $c_n\to a$
 with $a<c_n<b$, the functions $f\ind_{[c_n,b]}$ are dominated by
-$|f|\ind_{(a,b]}$; by dominated convergence,
-$\int_{c_n}^bf\to\int_{(a,b]}f\,dm$. Therefore
+$|f|\ind_{(a,b]}$; so $f$ is integrable on $(a,b]$ and, by dominated
+convergence, $\int_{c_n}^bf\to\int_{(a,b]}f\,dm$. Therefore
 $\int_a^bf=\lim_{c\to a^+}\int_c^bf=\int_{(a,b]}f\,dm$.
 
 \emph{Left endpoint: (iii).} As $c\to a^+$,
 $\int_c^bf^\pm=\frac12\bigl(\int_c^b|f|\pm\int_c^bf\bigr)\to\infty$, since
 $\int_c^b|f|\to\infty$ and $\int_c^bf$ has a finite limit. By (i) for $f^+$ and
-$f^-$, $\int_{(a,b]}f^+\,dm=\int_{(a,b]}f^-\,dm=\infty$.
+$f^-$, $\int_{(a,b]}f^+\,dm=\int_{(a,b]}f^-\,dm=\infty$; so $f$ is not Lebesgue
+integrable on $(a,b]$. The last formula is the definition of the improper
+integral, together with $\int_c^bf=\int_{[c,b]}f\,dm$.
 \end{proof}
 
 In case (iii) the improper integral exists only because the positive and
@@ -768,7 +772,7 @@ Riemann integrable on no $[0,c]$ with $0<c<1$ (B.~Candelpergher,
 \label{riemann-lebesgue:sec:approximation}
 % =====================================================================
 
-A \emph{step function} on $\R$ is a finite linear combination of
+We recall that a \emph{step function} on $\R$ is a finite linear combination of
 indicators of bounded intervals. We write $C_c(\R)$ for the continuous
 functions $\R\to\R$ that vanish outside a bounded interval (continuous
 functions with \emph{compact support}), and $\mathcal L^1(\R)$ for
@@ -794,28 +798,24 @@ continuous function. ``Close'' always means that $\int|\cdot-\cdot|$ is
 small, and the three errors, each less than $\eps/3$, are added with the
 triangle inequality.
 
-\emph{Step 1: from $f$ to a simple function $\psi$.} Write $f=f^+-f^-$. By
-\cref{measurable-functions:thm:approximation} there are simple functions
-$0\le\psi_n\uparrow f^+$. As $0\le\psi_n\le f^+$, monotone convergence
-gives
+\emph{Step 1: from $f$ to a simple function $\psi$.} The function $f$ is finite
+almost everywhere (\cref{integral:prop:first}(v)); setting $f=0$ on a null set
+changes no integral, so we may assume that $f$ is real-valued.
+
+By \cref{measurable-functions:cor:both-signs} there are simple functions
+$\psi_n$ with $\psi_n(x)\to f(x)$ for every $x$ and $|\psi_n|\le|f|$. So
+$|f-\psi_n|\to0$ at every point and $|f-\psi_n|\le2|f|$, an integrable function;
+by dominated convergence,
 \[
-  \int|f^+-\psi_n|\,dm=\int f^+\,dm-\int\psi_n\,dm\longrightarrow0
+  \int|f-\psi_n|\,dm\longrightarrow0 .
 \]
-(the subtraction is allowed because both integrals are at most
-$\int|f|<\infty$). In the same way there are simple functions
-$0\le\chi_n\uparrow f^-$ with $\int|f^--\chi_n|\to0$. Choose $n$ with
-both integrals less than $\eps/6$ and let $\psi=\psi_n-\chi_n$, a simple
-function. Then
-\[
-  \int|f-\psi|\le\int|f^+-\psi_n|+\int|f^--\chi_n|<\frac\eps6+\frac\eps6
-  =\frac\eps3 .
-\]
+Choose $n$ with $\int|f-\psi_n|\,dm<\frac\eps3$ and let $\psi=\psi_n$.
 
 If $\psi=0$, take $\varphi=0$ and $g=0$: then $\int|f-\varphi|=\int|f-g|
 <\frac\eps3$, and the proof is finished. Otherwise write
 $\psi=\sum_{i=1}^{k}c_i\ind_{A_i}$ with $k\ge1$, keeping from the canonical
-form only the terms with $c_i\neq0$. Since $|\psi|\le\psi_n+\chi_n\le
-f^++f^-=|f|$, the function $\psi$ is integrable; so
+form only the terms with $c_i\neq0$. Since $|\psi|\le|f|$, the function $\psi$
+is integrable; so
 $|c_i|\,m(A_i)\le\int|\psi|<\infty$, and $m(A_i)<\infty$ for every $i$.
 
 \emph{Step 2: from $\psi$ to a step function $\varphi$.} By Littlewood's

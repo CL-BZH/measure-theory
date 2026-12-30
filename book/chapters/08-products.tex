@@ -140,9 +140,10 @@ $\mathcal C$-measurable and every $f^y$ is $\mathcal A$-measurable.
 \end{lemma}
 
 \begin{proof}
-\emph{Sets.} Fix $x\in X$. The idea is that the sets whose section
-at $x$ is measurable form a $\sigma$-algebra that contains the rectangles;
-such a $\sigma$-algebra contains $\mathcal A\otimes\mathcal C$. Let
+\emph{Sets.} Fix $x\in X$. We use the good sets principle
+(p.~\pageref{measurable-sets:box:good-sets}): the good sets are those whose
+section at $x$ is measurable; we show that they form a $\sigma$-algebra that
+contains the rectangles. Let
 \[
   \mathcal S=\{E\subset X\times Y:E_x\in\mathcal C\}.
 \]
@@ -259,8 +260,9 @@ let $\Delta=\{(x,x):x\in\R\}$. Every section of $\Delta$ is one point,
 $\Delta_x=\{x\}$ and $\Delta^y=\{y\}$; so all sections of $\Delta$ are in
 $\mathcal A$. We show that $\Delta\notin\mathcal A\otimes\mathcal A$.
 
-\emph{Good sets.} Let $\mathcal S$ be the collection of the sets
-$E\subset\R^2$ for which there is a countable set $Z\subset\R$ such that the
+\emph{Good sets.} We use the good sets principle again. Let $\mathcal S$ be the
+collection of the sets $E\subset\R^2$ for which there is a countable set
+$Z\subset\R$ such that the
 square $(\R\setminus Z)^2$ is contained in $E$ or disjoint from $E$.
 
 \emph{$\mathcal S$ contains the measurable rectangles $A\times C$.} If $A$ or
@@ -1279,7 +1281,10 @@ faces $j+1,\dots,6$, so
 The first formula closes the loop with \cref{ch:why-measure}: the integral
 of a non-negative function is the measure of the region under its graph,
 now for every measurable function, not only for those whose region is
-Jordan measurable.
+Jordan measurable. (The region $G_f$ leaves out the graph of $f$, which the
+region $\Omega_f$ of \cref{why-measure:thm:jordan-riemann} contains; this
+changes
+each vertical section by at most one point.)
 
 The second formula, the \emph{layer-cake} formula, is
 exactly Lebesgue's idea of slicing the range
@@ -1304,7 +1309,8 @@ and
 
 \begin{proof}
 \emph{Measurability.} For $s<t$ we have $\{f>t\}\subset\{f>s\}$, so the
-function $t\mapsto\mu(\{f>t\})$ is non-increasing. For every $a\in\R$ the set
+function $t\mapsto\mu(\{f>t\})$ is decreasing (in the wide sense). For every
+$a\in\R$ the set
 of the $t>0$ with $\mu(\{f>t\})>a$ is therefore an interval with left endpoint
 $0$, or empty; so the function is Borel measurable.
 
@@ -1417,7 +1423,9 @@ for all $B\in\mathcal B(\R^n)$ and $x\in\R^n$, and $c=\nu([0,1)^n)<\infty$.
 Then $\nu=c\,m$ on $\mathcal B(\R^n)$.
 \end{lemma}
 
-The hypothesis $c<\infty$ cannot be dropped. Counting measure on $\mathcal
+For $n=1$ this is \cref{measure-spaces:exr:translation}: with $c<\infty$,
+translation invariance makes $\nu$ finite on every bounded set. The hypothesis
+$c<\infty$ cannot be dropped. Counting measure on $\mathcal
 B(\R^n)$ is translation invariant with $c=\infty$, and it is not a multiple of
 $m$: it gives a point the measure $1$, and $m$ gives a point the measure $0$.
 
@@ -1717,7 +1725,8 @@ $(f\circ\varphi)\,|\det D\varphi|$ is Lebesgue measurable on $U$, and
 \[
   \int_Vf(y)\,dy=\int_Uf(\varphi(u))\,|\det D\varphi(u)|\,du .
 \]
-A Lebesgue measurable $f\colon V\to[-\infty,\infty]$ is integrable on $V$ if and only if
+A Lebesgue measurable $f\colon V\to[-\infty,\infty]$ is integrable on $V$ if and
+only if
 $(f\circ\varphi)\,|\det D\varphi|$ is integrable on $U$, and the formula
 then holds.
 \end{theorem}
