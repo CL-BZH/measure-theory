@@ -117,6 +117,33 @@ def eps_trick():
 
 
 # ---------------------------------------------------------------- Chapter 3
+@figure("compact-cubes")
+def compact_cubes(max_gen=5):
+    """Maximal dyadic squares of generation <= max_gen contained in U minus K,
+    U the open unit disk, K the closed disk of radius 1/2.  The coordinates
+    are multiples of 2**-5, exact in floating point."""
+    found = []
+
+    def rec(x, y, h, g):
+        far = max(abs(x), abs(x + h)) ** 2 + max(abs(y), abs(y + h)) ** 2
+        near = min(max(0, x), x + h) ** 2 + min(max(0, y), y + h) ** 2
+        if far < 1 and near > 0.25:
+            found.append((x, y, h))
+        elif g < max_gen and near < 1 and far > 0.25:
+            for a in (x, x + h / 2):
+                for b in (y, y + h / 2):
+                    rec(a, b, h / 2, g + 1)
+
+    for x in (-1.0, 0.0):
+        for y in (-1.0, 0.0):
+            rec(x, y, 1.0, 0)
+    write("compact-cubes", [
+        f"\\filldraw[fill=bookaccent!30,draw=bookaccent!80,line width=0.2pt] "
+        f"({x:.5f},{y:.5f}) rectangle ({x+h:.5f},{y+h:.5f});"
+        for x, y, h in found])
+    values("compact-cubes", {"count": len(found)}, SCRIPT)
+
+
 @figure("littlewood")
 def littlewood():
     """Unit disc E and A = union of the squares of side 1/4 of the grid whose

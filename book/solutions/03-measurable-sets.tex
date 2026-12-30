@@ -47,13 +47,17 @@ $m_*(E)\ge1-\mout(G)-\eps$ for every $\eps>0$.
 A point $x$ belongs to infinitely many $E_n$ if and only if for every $N$
 there is $n\ge N$ with $x\in E_n$, that is, $x\in\bigcup_{n\ge N}E_n$ for
 every $N$. This is the identity $E^*=\bigcap_N\bigcup_{n\ge N}E_n$, which
-also shows that $E^*$ is measurable. For every $N$, by monotonicity and
+also shows that $E^*$ is measurable.
+
+For every $N$, by monotonicity and
 countable subadditivity,
 \[
   m(E^*)\le m\Bigl(\bigcup_{n\ge N}E_n\Bigr)\le\sum_{n\ge N}m(E_n),
 \]
 the tail of a convergent series, which tends to $0$ as $N\to\infty$. So
-$m(E^*)=0$: almost every point lies in only finitely many $E_n$. This is
+$m(E^*)=0$: almost every point lies in only finitely many $E_n$.
+
+This is
 the first Borel--Cantelli lemma; its probabilistic form is in
 Chapter~\ref*{book-ch:probability-spaces}.
 
@@ -61,34 +65,40 @@ Chapter~\ref*{book-ch:probability-spaces}.
 \solution{measurable-sets:exr:boundary}
 All the sets involved are bounded, so all measures below are finite.
 
-\emph{$\Jout(E)=m(\cl E)$.} Let $B\supset E$ be elementary. Write it as a
+\emph{$m(\cl E)\le\Jout(E)$.} Let $B\supset E$ be elementary. Write it as a
 disjoint union of non-empty boxes; the union $\cl B$ of their closures is
 a closed elementary set containing $E$, hence containing $\cl E$, and
 $\mel(\cl B)\le\mel(B)$ by subadditivity (closures have the same
 volumes). So $m(\cl E)\le\mel(\cl B)\le\mel(B)$, and taking the infimum,
-$m(\cl E)\le\Jout(E)$. Conversely let $\eps>0$. By
+$m(\cl E)\le\Jout(E)$.
+
+\emph{$\Jout(E)\le m(\cl E)$.} Let $\eps>0$. By
 Lemma~\ref*{book-outer-measure:lem:open-boxes}, $\cl E$ is covered by open
 boxes $U_k$ with $\sum_k\vol{U_k}\le m(\cl E)+\eps$. Since $\cl E$ is
 compact, finitely many of them, $U_1,\dots,U_N$, cover it. Their union is
 an elementary set containing $E$, so
-$\Jout(E)\le\sum_{k\le N}\vol{U_k}\le m(\cl E)+\eps$.
+$\Jout(E)\le\sum_{k\le N}\vol{U_k}\le m(\cl E)+\eps$, for every $\eps>0$.
+Therefore $\Jout(E)=m(\cl E)$.
 
-\emph{$\Jin(E)=m(\interior E)$.} If $A\subset E$ is elementary, its
+\emph{$\Jin(E)\le m(\interior E)$.} If $A\subset E$ is elementary, its
 interior $\interior A$ is contained in $\interior E$. Write
 $A=B_1\cup\dots\cup B_n$ with boxes $B_i$. Since
 $\interior{B_i}\subset\interior A$ for every $i$, the set
 $A\setminus\interior A$ is contained in the union of the sets
 $B_i\setminus\interior{B_i}$, which are null
 (Lemma~\ref*{book-outer-measure:lem:interior-box}). So
-$\mel(A)=m(A)=m(\interior A)\le m(\interior E)$, and
-$\Jin(E)\le m(\interior E)$. Conversely the open set $\interior E$ is a
+$\mel(A)=m(A)=m(\interior A)\le m(\interior E)$. Taking the supremum over $A$,
+$\Jin(E)\le m(\interior E)$.
+
+\emph{$\Jin(E)\ge m(\interior E)$.} The open set $\interior E$ is a
 countable union of almost disjoint closed dyadic cubes $Q_k$ with
 $\sum_k\vol{Q_k}=m(\interior E)$
 (Lemma~\ref*{book-outer-measure:lem:open-dyadic}). For each $N$,
 $Q_1\cup\dots\cup Q_N$ is an elementary subset of $E$ of elementary measure
 $\sum_{k\le N}\vol{Q_k}$ (Lemma~\ref*{book-outer-measure:lem:almost-disjoint}
 and Theorem~\ref*{book-outer-measure:thm:elementary}), so
-$\Jin(E)\ge\sum_{k\le N}\vol{Q_k}\to m(\interior E)$.
+$\Jin(E)\ge\sum_{k\le N}\vol{Q_k}$. Letting $N\to\infty$ gives
+$\Jin(E)\ge m(\interior E)$; therefore $\Jin(E)=m(\interior E)$.
 
 \emph{Conclusion.} $E$ is Jordan measurable if and only if
 $m(\cl E)=m(\interior E)$, that is (as $\interior E\subset\cl E$ have finite
@@ -102,13 +112,19 @@ Jordan measurable.
 
 % ---------------------------------------------------------------------
 \solution{measurable-sets:exr:steinhaus}
-\emph{(a)} The sets $E\cap[-n,n]$ increase to $E$, so by continuity from
-below $m(E\cap[-n,n])>0$ for some $n$; replacing $E$ by $E\cap[-n,n]$
-(which does not enlarge $E-E$), we may assume $0<m(E)<\infty$. By outer
+\emph{(a) Reduction.} The sets $E\cap[-n,n]$ increase to $E$, so by
+continuity from below $m(E\cap[-n,n])>0$ for some $n$. An interval that
+answers (a) for $E\cap[-n,n]$ also answers it for $E$; so we may assume
+$0<m(E)<\infty$.
+
+\emph{The interval.} The idea is that an open set $U$ slightly larger than $E$
+is made of intervals, and $E$ cannot be thin in all of them. By outer
 regularity there is an open $U\supset E$ with
 $m(U)<\frac43m(E)$. By Lemma~\ref*{book-outer-measure:lem:open-dyadic},
 $U$ is the union of almost disjoint closed intervals $Q_k$ with
-$\sum_k\vol{Q_k}=m(U)$. If $m(E\cap Q_k)\le\frac34\vol{Q_k}$ for every
+$\sum_k\vol{Q_k}=m(U)$.
+
+If $m(E\cap Q_k)\le\frac34\vol{Q_k}$ for every
 $k$, then, as the $Q_k$ cover $E$,
 \[
   m(E)\le\sum_km(E\cap Q_k)\le\frac34\sum_k\vol{Q_k}=\frac34m(U)<m(E),
@@ -116,14 +132,17 @@ $k$, then, as the $Q_k$ cover $E$,
 a contradiction. So some interval $I=Q_k$ has
 $m(E\cap I)>\frac34\vol I$.
 
-\emph{(b)} Let $E_I=E\cap I$ and let $|t|<\frac12\vol I$. Both $E_I$ and
+\emph{(b)} Let $I$ be the interval of (a), $E_I=E\cap I$ and
+$|t|<\frac12\vol I$. We show that $E_I$ and $E_I+t$ meet. Both $E_I$ and
 $E_I+t$ lie in $I\cup(I+t)$, which, as $|t|<\vol I$, is an interval of
 length $\vol I+|t|<\frac32\vol I$. If they were disjoint, by additivity and
 translation invariance
 \[
   2m(E_I)=m(E_I)+m(E_I+t)\le m(I\cup(I+t))<\tfrac32\vol I,
 \]
-contradicting $m(E_I)>\frac34\vol I$. So there is $x\in E_I\cap(E_I+t)$,
+contradicting $m(E_I)>\frac34\vol I$.
+
+So there is $x\in E_I\cap(E_I+t)$,
 that is $x\in E$ and $x=y+t$ with $y\in E$, and $t=x-y\in E-E$. Hence
 $E-E\supset(-\frac12\vol I,\frac12\vol I)$.
 
@@ -144,9 +163,13 @@ $F(\frac34)=\frac12+\frac12F(\frac14)$. Substituting,
 $2$ by $1$ and reading in base $2$ gives $0.0101\ldots_2=\frac13$. The Cantor
 function acts in this way on every point $x=\sum_{k\ge1}a_k3^{-k}$ with
 $a_k\in\{0,2\}$. Let $x_n=\sum_{k\ge1}a_{n+k}3^{-k}$ for $n\ge0$, so that
-$x_0=x$. If $a_1=0$, then $x\le\frac13$ and $3x=x_1$; if $a_1=2$, then
+$x_0=x$.
+
+If $a_1=0$, then $x\le\frac13$ and $3x=x_1$; if $a_1=2$, then
 $x\ge\frac23$ and $3x-2=x_1$. In both cases the two relations give
-$F(x)=\frac{a_1}2\cdot\frac12+\frac12F(x_1)$. Repeating this for
+$F(x)=\frac{a_1}2\cdot\frac12+\frac12F(x_1)$.
+
+Repeating this for
 $x_1,\dots,x_{n-1}$,
 \[
   F(x)=\sum_{k=1}^{n}\frac{a_k}2\cdot\frac1{2^k}+\frac1{2^n}F(x_n),
@@ -157,10 +180,14 @@ $F(x)=\sum_{k\ge1}\frac{a_k}2\,2^{-k}$.
 % ---------------------------------------------------------------------
 \solution{measurable-sets:exr:fat}
 $K$ is closed (Exercise~\ref*{book-outer-measure:exr:fat-cantor}), hence
-measurable. The open intervals removed in its construction are pairwise
+measurable.
+
+\emph{The measure.} The open intervals removed in its construction are pairwise
 disjoint: an interval removed at step $n$ lies in $K_{n-1}$, which is
 disjoint from the intervals removed earlier, and two intervals removed at
-step $n$ lie in different intervals of $K_{n-1}$. Their union is
+step $n$ lie in different intervals of $K_{n-1}$.
+
+Their union is
 $[0,1]\setminus K$ (the points $0$ and $1$ are never removed), and their
 lengths add up to
 $\sum_{n\ge1}2^{n-1}4^{-n}=\frac12$. By countable additivity
@@ -168,7 +195,8 @@ $m([0,1]\setminus K)=\frac12$, and then
 $m(K)=m([0,1])-m([0,1]\setminus K)=\frac12$
 (Corollary~\ref*{book-measurable-sets:cor:rules}).
 
-$[0,1]\setminus K$ is a union of open intervals, hence open. It is dense in
+\emph{Open and dense.} $[0,1]\setminus K$ is a union of open intervals, hence
+open. It is dense in
 $[0,1]$: if an open interval meets $[0,1]$, its intersection with $[0,1]$ is
 an interval of positive length, which cannot lie in $K$
 (Exercise~\ref*{book-outer-measure:exr:fat-cantor}(c)); so the open interval
@@ -176,7 +204,9 @@ meets $[0,1]\setminus K$.
 
 So an open dense subset of $[0,1]$ can have measure $\frac12$. It can even
 have measure as small as we like: for $0<\eps\le1$, remove at step $n$
-intervals of length $\eps\,4^{-n}$ instead of $4^{-n}$. The intervals that
+intervals of length $\eps\,4^{-n}$ instead of $4^{-n}$.
+
+The intervals that
 remain are at least as long as before, so the construction is possible. After
 $n$ steps there are $2^n$ of them, of the same length, which is at most
 $2^{-n}$, so the final set contains no interval of positive length; and the
