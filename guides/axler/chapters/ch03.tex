@@ -104,10 +104,6 @@ proved here, with the lower and upper envelopes $f^L$ and $f^U$ of $f$
         $\|\cdot\|_1$ is only a seminorm on it: $\|f\|_1=0$ whenever $f=0$
         almost everywhere. The space $L^1(\mu)$, in which functions that are
         equal almost everywhere are identified, comes in Section~7B.
-  \item In the printing of 2020, Exercise~3A.15(b) defines $f_t$ for every
-        $t\ne0$, but ends with ``for all $t>0$''. The equality holds for every
-        $t\ne0$, as the factor $\frac1{|t|}$ suggests, and we prove it in this
-        form.
 \end{itemize}
 \end{pitfall}
 
@@ -196,7 +192,8 @@ of the sets $B$ of $Q$ that it contains (leave out empty sets), and
 $\inf_Af\le\inf_Bf$ for each of them.}
 
 \axhint{3A.7}{Let $w\colon X\to[0,\infty]$ and $\mu(E)=\sum_{x\in E}w(x)$ for
-every $E\subset X$. Then $\int f\,d\mu=\sum_{x\in X}w(x)f(x)$ for every
+every $E\subset X$, where a sum over an infinite set is the supremum of the sums
+over its finite subsets. Then $\int f\,d\mu=\sum_{x\in X}w(x)f(x)$ for every
 $f\colon X\to[0,\infty]$.}{for every set $A$ of a partition,
 $\mu(A)\inf_Af\le\sum_{x\in A}w(x)f(x)$; so every lower sum is at most the sum.
 For a finite set $D\subset X$, the partition into the sets $\{x\}$, $x\in D$,
@@ -550,10 +547,10 @@ u}u\,du$, and the same relation holds between the positive parts and between the
 negative parts. So everything follows from Exercise~3B.14(c).}
 
 \axhint{3B.8}{Verify 3.38: $f^U(x)\ne f^L(x)$ exactly at the points $x$ where
-$f$ is not continuous.}{with the corrected definition of $g_n$ and $h_n$, these
-are at $x$ the infimum and the supremum of $f$ over the union of the
-subintervals of $P_n$ that contain $x$. This union contains all points of
-$[a,b]$ close to $x$, and its length is at most $2(b-a)2^{-n}$. So
+$f$ is not continuous.}{use the final definition of $g_n$ and $h_n$, which Axler
+gives after 3.36: $g_n(x)$ and $h_n(x)$ are the infimum and the supremum of $f$
+over the union of the subintervals of $P_n$ that contain $x$. This union contains
+all points of $[a,b]$ close to $x$, and its length is at most $2(b-a)2^{-n}$. So
 $f^U(x)-f^L(x)=0$ says that $f$ varies as little as we like near $x$.}
 
 \axhint{3B.9}{Verify Example~3.41: for disjoint $E_1,\dots,E_n$ and distinct
@@ -713,7 +710,8 @@ from $f$.
 
 We also use Exercise~3A.15, which is stated for Borel measurable functions. It
 holds for Lebesgue measurable functions too: by 2.95 such a function is equal to
-a Borel measurable one outside a set of measure $0$.
+a Borel measurable one outside a set of measure $0$, and translations and
+dilations map sets of measure $0$ to sets of measure $0$ (2.7, Exercise~2A.2).
 
 (a) \emph{Step 1: from $f$ to $g$.} By Exercise~3A.15(a), applied to $|f-g|$,
 $\|f_t-g_t\|_1=\|f-g\|_1<\eps$. By the triangle inequality (3.43),
