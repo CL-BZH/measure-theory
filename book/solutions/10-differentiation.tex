@@ -6,11 +6,11 @@
 In $\R$, $B(x,r)=(x-r,x+r)$ and $m(B(x,r))=2r$. Let $x\ge1$ and
 $a(r)=m([0,1]\cap(x-r,x+r))/(2r)$.
 \begin{itemize}
-  \item If $r\le x-1$, the interval misses $[0,1]$ (except perhaps the
-        point $1$) and $a(r)=0$.
+  \item If $0<r\le x-1$, then $x-r\ge1$, so the open interval
+        $(x-r,x+r)$ misses $[0,1]$ and $a(r)=0$.
   \item If $x-1<r\le x$, then $[0,1]\cap(x-r,x+r)=(x-r,1]$ and
-        $a(r)=\frac{r-(x-1)}{2r}=\frac12-\frac{x-1}{2r}$, which increases
-        with $r$ up to $a(x)=\frac1{2x}$.
+        $a(r)=\frac{r-(x-1)}{2r}=\frac12-\frac{x-1}{2r}$, a non-decreasing
+        function of $r$ whose value at $r=x$ is $a(x)=\frac1{2x}$.
   \item If $r>x$, then $a(r)\le\frac1{2r}<\frac1{2x}$.
 \end{itemize}
 So $Mf(x)=\frac1{2x}$ for $x\ge1$, and
@@ -34,7 +34,8 @@ point. This is a contradiction.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:lipschitz}
-\emph{Absolute continuity.} Given $\eps$, take $\delta=\eps/L$: if
+\emph{Absolute continuity.} We may take $L>0$. Given $\eps>0$, take
+$\delta=\eps/L$: if
 $\sum_k(y_k-x_k)<\delta$, then
 $\sum_k|F(y_k)-F(x_k)|\le L\sum_k(y_k-x_k)<\eps$.
 
@@ -109,7 +110,8 @@ absolute continuity fails for $\eps=1$.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:parts}
-$F$ and $G$ are continuous on $[a,b]$, hence bounded, say by $K$. For
+$F$ and $G$ are continuous on $[a,b]$, hence bounded: there is $K>0$ with
+$|F|\le K$ and $|G|\le K$. For
 $x<y$,
 \begin{align*}
   |F(y)G(y)-F(x)G(x)|&\le|F(y)|\,|G(y)-G(x)|+|G(x)|\,|F(y)-F(x)|\\
@@ -117,7 +119,8 @@ $x<y$,
 \end{align*}
 Given $\eps$, take $\delta$ that works for $\frac\eps{2K}$ for both $F$
 and $G$; then for disjoint intervals of total length less than $\delta$
-the sum of the increases of $FG$ is less than $\eps$. So $FG$ is
+the sum of the numbers $|F(y)G(y)-F(x)G(x)|$ is less than
+$K(\frac\eps{2K}+\frac\eps{2K})=\eps$. So $FG$ is
 absolutely continuous.
 
 At every point where $F$ and $G$ are both differentiable, which is almost

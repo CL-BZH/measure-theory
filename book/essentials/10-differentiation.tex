@@ -27,7 +27,7 @@ locally integrable $f$ is
 \[
   Mf(x)=\sup_{r>0}\frac1{m(B(x,r))}\int_{B(x,r)}|f|\,dm ,
 \]
-the largest average of $|f|$ over balls centred at $x$, with values in
+the supremum of the averages of $|f|$ over balls centred at $x$, with values in
 $[0,\infty]$. For every $f\in L^1_{\mathrm{loc}}(\R^d)$ and every $t\ge0$, the set
 $\{Mf>t\}$ is open; consequently $Mf\colon\R^d\to[0,\infty]$ is Borel
 measurable (\bk{differentiation:lem:open}).
@@ -37,7 +37,7 @@ measurable (\bk{differentiation:lem:open}).
 Let $f\in\mathcal L^1(\R^d)$ for Lebesgue measure $m$, with maximal function
 $Mf$ (\bk{differentiation:def:maximal}). For every $t>0$,
 $m(\{Mf>t\})\le\frac{3^d}t\int|f|\,dm$. \inwords{a Markov inequality for $Mf$,
-although $Mf$ itself is usually not integrable.}
+although $Mf$ itself need not be integrable.}
 \end{essthm}
 
 \begin{essproof}[2]{maximal inequality}{differentiation:thm:maximal}
@@ -148,13 +148,13 @@ continuous. A Lipschitz function is absolutely continuous
 \begin{essthm}[3]{Fundamental theorem of calculus}{differentiation:thm:ftc}
 For $F\colon[a,b]\to\R$ the following are equivalent (integrals are Lebesgue
 integrals, and absolute continuity is that of \bk{differentiation:def:ac}):
-\begin{tight}
+\begin{enumerate}[label=(\alph*),nosep,itemsep=3pt]
   \item $F$ is absolutely continuous;
   \item $F$ is differentiable almost everywhere, $F'\in\mathcal
         L^1([a,b])$, and $F(x)=F(a)+\int_a^xF'$ for every $x\in[a,b]$;
   \item $F(x)=F(a)+\int_a^xf$ for some $f\in\mathcal L^1([a,b])$ and
         every $x\in[a,b]$.
-\end{tight}
+\end{enumerate}
 In (c), $f=F'$ almost everywhere.
 \end{essthm}
 
@@ -192,7 +192,7 @@ $G=G(a)=F(a)$.
   \item A function differentiable at every point need not have an
         integrable derivative: $G(x)=x^2\sin\frac1{x^2}$, $G(0)=0$, on
         $[0,1]$ (\exr{differentiation:exr:not-bv}).
-  \item The maximal function of an integrable function is usually not
+  \item The maximal function of an integrable function need not be
         integrable: for $f=\ind_{[0,1]}$ on $\R$, $Mf(x)=\frac1{2x}$ for
         $x\ge1$ (\exr{differentiation:exr:maximal-indicator}). Only the
         weak bound of the maximal inequality holds.
