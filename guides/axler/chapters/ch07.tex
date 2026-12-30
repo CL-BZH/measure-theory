@@ -11,19 +11,26 @@
 \toprule
 Axler & The book \\
 \midrule
-7A $\|f\|_p$, essential supremum, $\mathcal L^p(\mu)$ for
-  $0<p\le\infty$ (7.1--7.5) &
-  Definition~\bookref{lp:def:lp}, Example~\bookref{lp:ex:ellp} \\
-7A Young, H\"older, Minkowski (7.8, 7.9, 7.14) &
+7A $\|f\|_p$, essential supremum, $\mathcal L^p(\mu)$, $\ell^p$ (7.1--7.5) &
+  Definition~\bookref{lp:def:lp}, Lemma~\bookref{lp:lem:classes},
+  Example~\bookref{lp:ex:ellp} \\
+7A Young, H\"older and Minkowski inequalities (7.8, 7.9, 7.14) &
   Lemma~\bookref{lp:lem:young},
   Theorems~\bookref{lp:thm:holder}, \bookref{lp:thm:minkowski} \\
-7A Inclusions on finite measure spaces (7.10), the norming formula
-  (7.12) &
+7A Inclusions on finite measure spaces (7.10) &
   Corollary~\bookref{lp:cor:inclusions} \\
-7B $L^p(\mu)$ as a quotient, completeness (7.15--7.24) &
+7A Formula for $\|f\|_p$ (7.12) &
+  Theorem~\bookref{lp:thm:duality}, Step~1 of the proof \\
+7A Approximation in $\mathcal L^p$ (Exercises~7A.17--7A.19) &
+  Proposition~\bookref{lp:prop:dense} \\
+7B $L^p(\mu)$, a space of classes (7.15--7.18) &
+  Definition~\bookref{lp:def:lp}, Lemma~\bookref{lp:lem:classes},
+  Theorem~\bookref{lp:thm:minkowski} \\
+7B Completeness, subsequences that converge almost everywhere
+  (7.20--7.24) &
   Lemma~\bookref{lp:lem:series},
   Theorem~\bookref{lp:thm:riesz-fischer} \\
-7B $L^{p'}$ in the dual of $L^p$ (7.25), dual of $\ell^p$ (7.26) &
+7B $L^{p'}(\mu)$ in the dual of $L^p(\mu)$ (7.25), dual of $\ell^p$ (7.26) &
   Theorem~\bookref{lp:thm:duality} \\
 \bottomrule
 \end{tabularx}
@@ -32,41 +39,63 @@ Axler & The book \\
 \section{What Axler does differently}
 
 \paragraph{All exponents $0<p\le\infty$.} Axler defines $\|f\|_p$ and
-$\mathcal L^p(\mu)$ for every $p>0$, notes that $\|\cdot\|_p$ is not a
-norm for $p<1$ (Exercise~7B.1), and proves the theorems for $p\ge1$. The
-book restricts to $1\le p\le\infty$ from the start.
+$\mathcal L^p(\mu)$ for every $p>0$. For $p<1$ the function $\|\cdot\|_p$ is not
+a norm (Exercise~7B.1), and the main theorems are stated for $p\ge1$. The book
+supposes $1\le p\le\infty$ from the start.
 
-\paragraph{Functions first, classes second.} Section~7A works with the
-space $\mathcal L^p(\mu)$ of functions, on which $\|\cdot\|_p$ is a
-seminorm; Section~7B passes to $L^p(\mu)=\mathcal L^p(\mu)/\mathcal Z(\mu)$
-(7.15--7.17). Completeness (7.20) is proved with a fast Cauchy
-subsequence, which also gives the a.e.\ convergent subsequence (7.23).
+\paragraph{Functions first, classes second.} Section~7A works with the space
+$\mathcal L^p(\mu)$ of functions. Section~7B passes to $L^p(\mu)$, whose
+elements are the classes $\tilde f=\{f+z:z\in\mathcal Z(\mu)\}$, where $\mathcal
+Z(\mu)$ is the set of the measurable functions that are $0$ almost everywhere
+(7.15--7.17).
 
-\paragraph{Duality in two steps.} 7.25 shows that $h\mapsto\int\cdot\,h$
-embeds $L^{p'}$ isometrically in $(L^p)'$ (for $1<p\le\infty$, any
-measure), and 7.26 identifies the dual of $\ell^p$, $1\le p<\infty$. The
-general $(L^p)'=L^{p'}$ needs the Radon--Nikodym theorem and comes in
-Chapter~9. The book proves it there too
-(Theorem~\bookref{lp:thm:duality}), for $\sigma$-finite measures.
+\paragraph{Minkowski's inequality by duality.} Axler first proves the formula
+7.12: for $1\le p<\infty$,
+\[
+  \|f\|_p=\sup\Bigl\{\Bigl|\int fh\,d\mu\Bigr|:h\in\mathcal L^{p'}(\mu),\
+  \|h\|_{p'}\le1\Bigr\}.
+\]
+Then Minkowski's inequality follows because the integral is linear in $f$
+(7.14). The book splits $|f+g|^p=|f+g|\,|f+g|^{p-1}$ and applies H\"older's
+inequality to the two products (Theorem~\bookref{lp:thm:minkowski}).
 
-\paragraph{No Hilbert space here.} The Hilbert space structure of $L^2$,
-which the book treats in the same chapter
-(Section~\bookref{lp:sec:hilbert}), is Axler's Chapter~8, outside the
-scope of this guide.
+\paragraph{Completeness.} Axler takes a subsequence for which the norms of the
+successive differences have a finite sum, proves that it converges almost
+everywhere, and concludes with Fatou's lemma (7.20). The same subsequence gives
+7.23. The book proves the convergence of absolutely convergent series and uses
+Lemma~\bookref{lp:lem:series}.
+
+\paragraph{Duality in two steps.} By 7.25, the map that sends $h$ to the
+functional $f\mapsto\int fh\,d\mu$ is linear and preserves norms from
+$L^{p'}(\mu)$ to $(L^p(\mu))'$, for $1<p\le\infty$ and every measure. By 7.26 it
+is onto for $\ell^p$ with $1\le p<\infty$.
+
+For general measures the proof needs the Radon--Nikodym theorem and comes in
+Chapter~9 (9.42). The book has one theorem for $1\le p<\infty$ and
+$\sigma$-finite measures (Theorem~\bookref{lp:thm:duality}).
+
+\paragraph{No Hilbert space here.} The Hilbert space $L^2$, which the book
+treats in the same chapter (Section~\bookref{lp:sec:hilbert}), is Axler's
+Chapter~8, outside the scope of this guide.
 
 \section{Points to watch}
 
-\begin{pitfall}[Conventions]
+\begin{pitfall}[Notation]
+Axler writes $p'$ for the dual exponent: $\frac1p+\frac1{p'}=1$, with
+$1'=\infty$ and $\infty'=1$ (7.6). In this chapter of the guide the prime has
+this meaning, and $V'$ is the dual space of $V$ (6.71). The book writes $q$ for
+the dual exponent and $V^*$ for the dual space.
+\end{pitfall}
+
+\begin{pitfall}[Limit cases of the exponent]
 \begin{itemize}
-  \item $p'$ is the dual exponent, $\frac1p+\frac1{p'}=1$, with
-        $1'=\infty$ and $\infty'=1$ (7.6).
-  \item $\|f\|_\infty=\inf\{t>0:\mu(\{|f|>t\})=0\}$ is defined for every
-        measurable $f$ and may be $\infty$ (7.1).
-  \item Exercises~7A.11--7A.13 are about $\bigcap_{p>1}\ell^p$,
-        $\bigcap_{p<\infty}L^p([0,1])$ and $\bigcup_{p>1}L^p([0,1])$.
-  \item In Exercise~7A.21 with complex scalars, the condition is
-        $f(x)\overline{g(x)}\ge0$ (real and non-negative) for almost every
-        $x$.
+  \item 7.12 can fail for $p=\infty$: in Example~7.13 the space has one point,
+  of infinite measure. It holds for $p=\infty$ if $\mu$ is $\sigma$-finite
+        (Exercise~7A.9).
+  \item For the same reason 7.25 is stated for $p>1$ only. For $p=1$ it holds if
+        $\mu$ is $\sigma$-finite (Exercise~7B.14).
+  \item 7.26 does not hold for $p=\infty$: the dual of $\ell^\infty$ contains
+        functionals that do not come from $\ell^1$ (Exercise~7B.20).
 \end{itemize}
 \end{pitfall}
 
@@ -74,350 +103,721 @@ scope of this guide.
 
 \subsection*{Section 7A}
 
-\axhint{7A.1}{$\|\cdot\|_\infty$ satisfies the triangle inequality and is
-homogeneous; $\mathcal L^\infty(\mu)$ is a vector space.}{$|f+g|\le\|f\|_\infty
-+\|g\|_\infty$ off the union of two null sets.}
+\axhint{7A.1}{Show that $\|f+g\|_\infty\le\|f\|_\infty+\|g\|_\infty$ and
+$\|\alpha f\|_\infty=|\alpha|\,\|f\|_\infty$, and that $\mathcal L^\infty(\mu)$
+is a vector space.}{first show that $|f|\le\|f\|_\infty$ almost everywhere: the
+set $\{|f|>\|f\|_\infty\}$ is the union of the null sets
+$\{|f|>\|f\|_\infty+\frac1k\}$. Outside the union of two null sets,
+$|f+g|\le\|f\|_\infty+\|g\|_\infty$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{7A.2}{Equality in Young's inequality}
-For $a,b\ge0$ and $1<p<\infty$, show that $ab=\frac{a^p}p+\frac{b^{p'}}{p'}$
+Let $a,b\ge0$ and $1<p<\infty$. Show that $ab=\frac{a^p}p+\frac{b^{p'}}{p'}$
 if and only if $a^p=b^{p'}$.
 \end{axexercise}
 \solutionhead
-If $a=0$, the equation reads $0=\frac{b^{p'}}{p'}$, i.e.\ $b=0$, i.e.\
-$a^p=b^{p'}$; likewise if $b=0$. Let $a,b>0$. Since $\log$ is strictly
-concave and $\frac1p+\frac1{p'}=1$,
+\emph{Case $b=0$.} The equation says $0=\frac{a^p}p$, that is, $a=0$, that is,
+$a^p=0=b^{p'}$.
+
+\emph{Case $a=0$.} The equation says $0=\frac{b^{p'}}{p'}$, that is, $b=0$, that
+is, $a^p=b^{p'}$.
+
+\emph{Case $a,b>0$.} As in the proof of 7.8, let
+$\phi(x)=\frac{x^p}p+\frac{b^{p'}}{p'}-xb$ for $x>0$. The derivative is
+$x^{p-1}-b$. So $\phi$ is strictly decreasing on $(0,x_0]$ and strictly
+increasing on $[x_0,\infty)$, where $x_0=b^{1/(p-1)}$, and $\phi(x_0)=0$. Hence
+$\phi(a)=0$ if and only if $a=x_0$, that is,
 \[
-  \log\Bigl(\frac1pa^p+\frac1{p'}b^{p'}\Bigr)\ge\frac1p\log a^p+
-  \frac1{p'}\log b^{p'}=\log(ab),
+  a^{p-1}=b .
 \]
-with equality if and only if the two points $a^p$ and $b^{p'}$ coincide.
-Exponentiating gives the claim.
+Since $(p-1)p'=p$, raising both sides to the power $p'$ gives the equivalent
+equation $a^p=b^{p'}$.
 
-\axhint{7A.3}{$(a_1+\dots+a_n)^5\le n^4(a_1^5+\dots+a_n^5)$.}{H\"older for
-counting measure with $p=5$, $p'=\frac54$, applied to $(a_k)$ and
-$(1,\dots,1)$.}
+\axhint{7A.3}{For $a_1,\dots,a_n\ge0$ show that
+$(a_1+\dots+a_n)^5\le n^4(a_1^5+\dots+a_n^5)$.}{H\"older's inequality for
+counting measure on $\{1,\dots,n\}$ with $p=5$ and $p'=\frac54$, for $(a_k)$ and
+$(1,\dots,1)$: $\sum_ka_k\le\bigl(\sum_ka_k^5\bigr)^{1/5}n^{4/5}$.}
 
-\axhint{7A.4}{H\"older for $p=1$ and $p=\infty$.}{$|fh|\le|f|\|h\|_\infty$
-almost everywhere.}
+\axhint{7A.4}{Prove H\"older's inequality for $p=1$ and $p=\infty$.}{let $p=1$
+and $\|h\|_\infty<\infty$. Then $|fh|\le|f|\,\|h\|_\infty$ almost everywhere;
+integrate. If $\|h\|_\infty=\infty$ and $\|f\|_1=0$, both sides are $0$. For
+$p=\infty$ exchange $f$ and $h$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{7A.5}{Equality in H\"older's inequality}
-For $1<p<\infty$, $f\in\mathcal L^p$, $h\in\mathcal L^{p'}$, show that
-$\|fh\|_1=\|f\|_p\|h\|_{p'}$ if and only if $a|f|^p=b|h|^{p'}$ almost
-everywhere for some $a,b\ge0$, not both $0$.
+Let $1<p<\infty$, $f\in\mathcal L^p(\mu)$ and $h\in\mathcal L^{p'}(\mu)$. Show
+that $\|fh\|_1=\|f\|_p\|h\|_{p'}$ if and only if there are $a,b\ge0$, not both
+$0$, with $a|f|^p=b|h|^{p'}$ almost everywhere.
 \end{axexercise}
 \solutionhead
-If $\|f\|_p=0$, both sides of the H\"older equality are $0$ and
-$a=1$, $b=0$ works; similarly if $\|h\|_{p'}=0$. Conversely, in that case
-the condition holds trivially. So let both norms be positive, and put
-$F=|f|/\|f\|_p$, $H=|h|/\|h\|_{p'}$, with $\int F^p=\int H^{p'}=1$. By
-Young's inequality,
-\[
-  \int FH\,d\mu\le\int\Bigl(\frac{F^p}p+\frac{H^{p'}}{p'}\Bigr)d\mu=1,
-\]
-and H\"older is an equality if and only if $\int FH=1$, i.e.\ if and only if
-the non-negative function $\frac{F^p}p+\frac{H^{p'}}{p'}-FH$ has integral
-$0$, i.e.\ vanishes a.e., i.e.\ (Exercise~7A.2) $F^p=H^{p'}$ a.e. This is
-$a|f|^p=b|h|^{p'}$ with $a=\|f\|_p^{-p}$, $b=\|h\|_{p'}^{-p'}$. Conversely,
-if $a|f|^p=b|h|^{p'}$ a.e.\ with $a,b$ not both $0$, then both are
-positive (if $a=0$, then $h=0$ a.e.), and integrating gives
-$a\|f\|_p^p=b\|h\|_{p'}^{p'}$, so $F^p=H^{p'}$ a.e.
+\emph{Step 1: one of the norms is $0$.} If $\|f\|_p=0$, then $f=0$ almost
+everywhere. Both sides of the equality are $0$, and the second condition holds
+with $a=1$, $b=0$. So both statements are true. If $\|h\|_{p'}=0$, take $a=0$,
+$b=1$.
 
-\axhint{7A.6}{$\|fh\|_1=\|f\|_1\|h\|_\infty$ if and only if
-$|h|=\|h\|_\infty$ a.e.\ on $\{f\ne0\}$.}{the difference is
-$\int|f|(\|h\|_\infty-|h|)$, a non-negative integrand.}
+\emph{Step 2: normalisation.} Let both norms be positive, and let
+\[
+  F=\frac{|f|}{\|f\|_p},\qquad H=\frac{|h|}{\|h\|_{p'}},\qquad\text{so that}
+  \qquad \int F^p\,d\mu=\int H^{p'}\,d\mu=1 .
+\]
+Equality in H\"older's inequality says that $\int FH\,d\mu=1$.
+
+\emph{Step 3: equality means $F^p=H^{p'}$.} By Young's inequality the function
+\[
+  D=\frac{F^p}p+\frac{H^{p'}}{p'}-FH
+\]
+is non-negative, and
+$\int D\,d\mu=\frac1p+\frac1{p'}-\int FH\,d\mu=1-\int FH\,d\mu$. So
+$\int FH\,d\mu=1$ if and only if $\int D\,d\mu=0$, if and only if $D=0$ almost
+everywhere (Exercise~3A.3). By Exercise~7A.2 this says that $F^p=H^{p'}$ almost
+everywhere.
+
+\emph{Step 4: the condition on $f$ and $h$.} If $F^p=H^{p'}$ almost everywhere,
+then $a|f|^p=b|h|^{p'}$ almost everywhere with $a=\|f\|_p^{-p}$ and
+$b=\|h\|_{p'}^{-p'}$.
+
+Conversely, let $a|f|^p=b|h|^{p'}$ almost everywhere with $a,b$ not both $0$.
+Integrate: $a\|f\|_p^p=b\|h\|_{p'}^{p'}$. Both norms are positive, so $a$ and
+$b$ are both positive. Divide the first equation by the second:
+\[
+  \frac{|f|^p}{\|f\|_p^p}=\frac{|h|^{p'}}{\|h\|_{p'}^{p'}}\quad\text{almost
+  everywhere},\qquad\text{that is,}\qquad F^p=H^{p'} .
+\]
+
+\axhint{7A.6}{For $f\in\mathcal L^1(\mu)$ and $h\in\mathcal L^\infty(\mu)$ show
+that $\|fh\|_1=\|f\|_1\|h\|_\infty$ if and only if $|h|=\|h\|_\infty$ almost
+everywhere on $\{f\ne0\}$.}{the difference of the two sides is
+$\int|f|\bigl(\|h\|_\infty-|h|\bigr)\,d\mu$, and the integrand is $\ge0$ almost
+everywhere.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{7A.7}{H\"older with three exponents}
-Show that $\|fh\|_r\le\|f\|_p\|h\|_q$ whenever $p,q,r>0$ and
-$\frac1p+\frac1q=\frac1r$.
+Let $p,q,r>0$ with $\frac1p+\frac1q=\frac1r$. Show that
+$\|fh\|_r\le\|f\|_p\|h\|_q$ for measurable $f,h$.
 \end{axexercise}
 \solutionhead
-Since $\frac rp+\frac rq=1$, the exponents $\frac pr$ and $\frac qr$ are
-dual, both $>1$. H\"older applied to $|f|^r$ and $|h|^r$ gives
+Multiply $\frac1p+\frac1q=\frac1r$ by $r$: $\frac rp+\frac rq=1$. So the numbers
+$\frac pr$ and $\frac qr$ are greater than $1$, and they are dual exponents.
+H\"older's inequality (7.9) for $|f|^r$ and $|h|^r$ with these exponents gives
 \[
-  \int|f|^r|h|^r\,d\mu\le\Bigl(\int|f|^p\Bigr)^{r/p}\Bigl(\int|h|^q
-  \Bigr)^{r/q},
+  \int|f|^r|h|^r\,d\mu
+  \le\Bigl(\int\bigl(|f|^r\bigr)^{p/r}d\mu\Bigr)^{r/p}
+  \Bigl(\int\bigl(|h|^r\bigr)^{q/r}d\mu\Bigr)^{r/q}
+  =\|f\|_p^r\,\|h\|_q^r .
 \]
-and taking $r$-th roots gives the claim (both sides may be infinite).
+Take $r$-th roots. The numbers may be infinite, as in 7.9; $0\cdot\infty$ is
+$0$.
 
-\axhint{7A.8}{$\|f_1\cdots f_n\|_1\le\prod\|f_k\|_{p_k}$ when
-$\sum\frac1{p_k}=1$.}{induction with Exercise~7A.7: with
-$\frac1r=\sum_{k<n}\frac1{p_k}$, $\|f_1\cdots f_n\|_1\le\|f_1\cdots
-f_{n-1}\|_r\|f_n\|_{p_n}$, and rescale the first factor.}
+\axhint{7A.8}{Show that $\|f_1f_2\cdots
+f_n\|_1\le\|f_1\|_{p_1}\cdots\|f_n\|_{p_n}$ if $p_k>0$ and
+$\sum_k\frac1{p_k}=1$.}{show by induction on $n$, for all positive
+$p_1,\dots,p_n$ and $r$ with $\frac1r=\sum_k\frac1{p_k}$, that $\|f_1\cdots
+f_n\|_r\le\prod_k\|f_k\|_{p_k}$. The step from $n-1$ to $n$ is Exercise~7A.7 for
+$f_1\cdots f_{n-1}$ and $f_n$. The case $r=1$ is the claim.}
 
-\axhint{7A.9}{7.12 holds for $p=\infty$ if $\mu$ is $\sigma$-finite.}{for
-$t<\|f\|_\infty$ find $F\subset\{|f|>t\}$ with $0<\mu(F)<\infty$, and use
-$h=\chi_F\overline{\operatorname{sgn}f}/\mu(F)$.}
+\axhint{7A.9}{Show that 7.12 holds for $p=\infty$ if $\mu$ is
+$\sigma$-finite.}{one inequality is H\"older's. For the other let
+$0<t<\|f\|_\infty$. The set $\{|f|>t\}$ has positive measure and is the union of
+its intersections with an increasing sequence of sets of finite measure; so it
+contains $F$ with $0<\mu(F)<\infty$. Let $h=\frac{\bar f}{|f|\,\mu(F)}$ on $F$
+and $h=0$ elsewhere. Then $\|h\|_1=1$ and $\int fh\,d\mu\ge t$.}
 
-\axhint{7A.10}{$\ell^p\subset\ell^q$ and $\|a\|_q\le\|a\|_p$ for
-$p<q$.}{normalise $\|a\|_p=1$; then $|a_k|\le1$ and $|a_k|^q\le|a_k|^p$
-(Exercise~\bookref{lp:exr:inclusions} of the book).}
+\axhint{7A.10}{For $0<p<q\le\infty$ show that $\ell^p\subset\ell^q$ and
+$\|a\|_q\le\|a\|_p$.}{if $\|a\|_p$ is $0$ or $\infty$, this is clear from the
+definitions. Otherwise divide $a$ by $\|a\|_p$, so that $\|a\|_p=1$. Then
+$|a_k|\le1$ for every $k$; so $|a_k|^q\le|a_k|^p$ and $\sum|a_k|^q\le1$ if
+$q<\infty$. See Exercise~\bookref{lp:exr:inclusions} of the book for $p\ge1$.}
 
-\axhint{7A.11}{$\bigcap_{p>1}\ell^p\ne\ell^1$.}{$a_k=\frac1k$.}
+\axhint{7A.11}{Show that $\bigcap_{p>1}\ell^p\ne\ell^1$.}{$a_k=\frac1k$:
+$\sum_kk^{-p}<\infty$ for every $p>1$, but not for $p=1$.}
+
+The next solutions compare logarithms with powers. For $s>0$ we have $\log s<s$.
+With $s=x^{-\eps}$ this gives
+\begin{equation}\label{ax:eq:log}
+  \log\frac1x\le\frac1\eps\,x^{-\eps}\qquad\text{for }x>0\text{ and }\eps>0 .
+\end{equation}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{7A.12}{All finite exponents, but not $\infty$}
 Show that $\bigcap_{p<\infty}\mathcal L^p([0,1])\ne\mathcal L^\infty([0,1])$.
 \end{axexercise}
 \solutionhead
-Let $f(x)=\log\frac1x$ on $(0,1]$. It is unbounded, so not in
-$\mathcal L^\infty$. With $x=e^{-u}$,
-$\int_0^1|\log x|^p\,dx=\int_0^\infty u^pe^{-u}\,du=\Gamma(p+1)<\infty$ for
-every $p\in(0,\infty)$.
+Let $f(x)=\log\frac1x$ for $0<x\le1$ and $f(0)=0$.
+
+\emph{$f\notin\mathcal L^\infty([0,1])$.} For every $t>0$ the set
+$\{f>t\}=(0,e^{-t})$ has positive measure; so $\|f\|_\infty=\infty$.
+
+\emph{$f\in\mathcal L^p([0,1])$ for $0<p<\infty$.} By \eqref{ax:eq:log} with
+$\eps=\frac1{2p}$, for $0<x\le1$,
+\[
+  0\le f(x)^p\le\bigl(2p\,x^{-1/(2p)}\bigr)^p=(2p)^px^{-1/2} ,
+\]
+and $\int_0^1x^{-1/2}\,dx=2$ (Exercise~3B.14(a)). So
+$\int_0^1f^p\le2(2p)^p<\infty$.
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{7A.13}{Integrable, but in no higher $L^p$}
+\begin{axexercise}{7A.13}{Integrable, but in no higher $\mathcal L^p$}
 Show that $\bigcup_{p>1}\mathcal L^p([0,1])\ne\mathcal L^1([0,1])$.
 \end{axexercise}
 \solutionhead
-Let $f(x)=\frac1{x\log^2x}$ for $0<x<\frac12$ and $f=0$ elsewhere on
-$[0,1]$. Since $\frac d{dx}\frac{-1}{\log x}=\frac1{x\log^2x}$,
-$\int_0^{1/2}f=\frac1{\log2}<\infty$. For $p>1$, choose $\alpha$ with
-$1<\alpha<p$; as $x\to0$, $x^{-p}|\log x|^{-2p}\ge x^{-\alpha}$, which is
-not integrable near $0$. So $f\in\mathcal L^1\setminus\bigcup_{p>1}
-\mathcal L^p$.
+On a space of measure $1$ each $\mathcal L^p$ with $p>1$ is contained in
+$\mathcal L^1$ (7.10). We need a function in $\mathcal L^1([0,1])$ that is in
+none of them. Let
+\[
+  f(x)=\frac1{x(\log x)^2}\quad\text{for }0<x\le\tfrac12,\qquad
+  f(x)=0\quad\text{elsewhere on }[0,1].
+\]
 
-\axhint{7A.14}{For $p\ne q$ neither of $\mathcal L^p(\R)$, $\mathcal L^q(\R)$
-contains the other.}{for $p<q$: $x^{-\alpha}\chi_{(0,1)}$ with
-$\frac1q\le\alpha<\frac1p$ is in $\mathcal L^p$ only; $x^{-\beta}
-\chi_{(1,\infty)}$ with $\frac1q<\beta\le\frac1p$ is in $\mathcal L^q$ only
-(for $q=\infty$: the constant $1$). See Exercise~\bookref{lp:exr:powers}
-of the book.}
+\emph{$f\in\mathcal L^1([0,1])$.} The function $G(x)=-\frac1{\log x}$ has the
+derivative $\frac1{x(\log x)^2}$ on $(0,1)$. By monotone convergence,
+\[
+  \int_0^1f=\lim_{\delta\downarrow0}\int_\delta^{1/2}f
+  =\lim_{\delta\downarrow0}\bigl(G(\tfrac12)-G(\delta)\bigr)=\frac1{\log2} ,
+\]
+since $G(\delta)\to0$.
+
+\emph{$f\notin\mathcal L^p([0,1])$ for $p>1$.} By \eqref{ax:eq:log},
+$|\log x|\le\frac1\eps x^{-\eps}$ for $0<x\le\frac12$. Take
+$\eps=\frac{p-1}{2p}$. Then $|\log x|^{2p}\le\eps^{-2p}x^{-(p-1)}$, so
+\[
+  f(x)^p=\frac1{x^p|\log x|^{2p}}\ge\frac{\eps^{2p}\,x^{p-1}}{x^p}
+  =\frac{\eps^{2p}}x ,
+\]
+and $\int_0^{1/2}\frac{dx}x=\infty$. Therefore $\int_0^1f^p=\infty$.
+
+\axhint{7A.14}{For $p\ne q$ in $(0,\infty]$, show that neither of
+$\mathcal L^p(\R)$, $\mathcal L^q(\R)$ contains the other.}{let $p<q$ and choose
+$\gamma$ with $\frac1q<\gamma<\frac1p$ (where $\frac1\infty=0$). The function
+$x^{-\gamma}\chi_{(0,1)}$ is in $\mathcal L^p(\R)$ but not in $\mathcal
+L^q(\R)$, and $x^{-\gamma}\chi_{(1,\infty)}$ is in $\mathcal L^q(\R)$ but not in
+$\mathcal L^p(\R)$. See Exercise~\bookref{lp:exr:powers} of the book.}
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{7A.15}{In $L^2$ and in no other $L^p$}
+\begin{axexercise}{7A.15}{In $\mathcal L^2$ and in no other $\mathcal L^p$}
 Find $f\in\mathcal L^2(\R)$ with $f\notin\mathcal L^p(\R)$ for every
 $p\in(0,\infty]\setminus\{2\}$.
 \end{axexercise}
 \solutionhead
-Let $f(x)=\frac{|x|^{-1/2}}{1+|\log|x||}$ for $x\ne0$. It is unbounded,
-so $f\notin\mathcal L^\infty$. With $u=\log|x|$, $dx=|x|\,du$,
+The function $|x|^{-1/2}$ is on the border of $\mathcal L^2$ near $0$ and near
+$\infty$. A logarithm makes the integral of its square finite. Let
 \[
-  \int_\R|f|^p\,dx=2\int_{-\infty}^\infty\frac{e^{(1-p/2)u}}{(1+|u|)^p}
-  \,du .
+  f(x)=\frac{|x|^{-1/2}}{1+|\log|x||}\quad\text{for }x\ne0,\qquad f(0)=0 .
 \]
-For $p=2$ this is $2\int\frac{du}{(1+|u|)^2}=4<\infty$. For $p<2$ the
-integrand grows exponentially as $u\to+\infty$ (large $|x|$), and for
-$p>2$ as $u\to-\infty$ (small $|x|$); either way the integral is infinite.
+Since $f(-x)=f(x)$, we integrate over $(0,\infty)$.
 
-\axhint{7A.16}{$\|f\|_p\to\|f\|_\infty$ on a finite measure
-space.}{$\|f\|_p\le\|f\|_\infty\mu(X)^{1/p}$; for $t<\|f\|_\infty$,
-$\|f\|_p\ge t\mu(\{|f|>t\})^{1/p}\to t$ (Exercise~\bookref{lp:exr:limit}
-of the book).}
+\emph{$p=2$.} On $[1,\infty)$ we have $f(x)^2=\frac1{x(1+\log x)^2}$, the
+derivative of $-\frac1{1+\log x}$. On $(0,1]$ we have
+$f(x)^2=\frac1{x(1-\log x)^2}$, the derivative of $\frac1{1-\log x}$. Hence
+\[
+  \int_1^\infty f^2=0-(-1)=1,\qquad\int_0^1f^2=1-0=1,\qquad
+  \int_{-\infty}^\infty f^2=2(1+1)=4<\infty .
+\]
 
-\axhint{7A.17}{Simple functions are dense in $\mathcal L^p$,
-$0<p\le\infty$.}{the
-approximations of 2.89 satisfy $|f-f_k|^p\le2^p|f|^p$: dominated
-convergence for $p<\infty$; for $p=\infty$ they converge uniformly where
-$|f|\le\|f\|_\infty$.}
+\emph{$0<p<2$: the integral is infinite at $\infty$.} Let
+$\eps=\frac{2-p}{2p}>0$. By \eqref{ax:eq:log} applied to $\frac1x$, for $x\ge1$
+we have $1+\log x\le x^\eps+\frac1\eps x^\eps=Cx^\eps$ with $C=1+\frac1\eps$. So
+\[
+  f(x)^p\ge C^{-p}x^{-p/2-\eps p}=\frac{C^{-p}}x\qquad(x\ge1),
+\]
+because $\frac p2+\eps p=\frac p2+\frac{2-p}2=1$. Therefore
+$\int_1^\infty f^p=\infty$.
 
-\axhint{7A.18}{Step functions are dense in $\mathcal L^p(\R)$,
-$p<\infty$.}{by 7A.17 approximate $\chi_E$ with $|E|<\infty$, and $E$ by a
-finite union of intervals (Exercise~2D.6).}
+\emph{$2<p<\infty$: the integral is infinite at $0$.} Let
+$\eps=\frac{p-2}{2p}>0$. In the same way $1+\log\frac1x\le Cx^{-\eps}$ for
+$0<x\le1$, with $C=1+\frac1\eps$. So
+\[
+  f(x)^p\ge C^{-p}x^{-p/2+\eps p}=\frac{C^{-p}}x\qquad(0<x\le1),
+\]
+because $-\frac p2+\frac{p-2}2=-1$. Therefore $\int_0^1f^p=\infty$.
 
-\axhint{7A.19}{Continuous functions with bounded support are dense in
-$\mathcal L^p(\R)$, $p<\infty$.}{approximate the indicator of an interval
-by a trapezoid, then use 7A.18.}
+\emph{$p=\infty$.} The last inequality for $1+\log\frac1x$ with $\eps=\frac14$
+gives $f(x)\ge\frac15x^{-1/4}$ on $(0,1]$. This tends to $\infty$ as
+$x\downarrow0$; so $\|f\|_\infty=\infty$.
 
-\axhint{7A.20}{Equality in Minkowski's inequality ($1<p<\infty$).}{in the
-proof of 7.14 equality forces equality in H\"older (7A.5) and
-$|f+g|=|f|+|g|$ a.e.; combine.}
+\axhint{7A.16}{Let $\mu(X)<\infty$ and $f$ be measurable. Show that
+$\|f\|_p\to\|f\|_\infty$ as $p\to\infty$.}{if $\|f\|_\infty<\infty$, then
+$\|f\|_p\le\|f\|_\infty\,\mu(X)^{1/p}$. For $0<t<\|f\|_\infty$ the set
+$\{|f|>t\}$ has a measure in $(0,\infty)$, and $\|f\|_p\ge
+t\,\mu(\{|f|>t\})^{1/p}\to t$. This second bound also covers
+$\|f\|_\infty=\infty$. See Exercise~\bookref{lp:exr:limit} of the book.}
+
+\axhint{7A.17}{Let $0<p\le\infty$ and $f\in\mathcal L^p(\mu)$. Show that for
+every $\eps>0$ there is a simple $g\in\mathcal L^p(\mu)$ with
+$\|f-g\|_p<\eps$.}{treat the real and imaginary parts separately; so let $f$ be
+real. Let $f_k$ be the simple functions of 2.89. For $p<\infty$,
+$|f-f_k|^p\le2^p|f|^p$, and dominated convergence applies. For $p=\infty$ first
+replace $f$ by $0$ on the null set $\{|f|>\|f\|_\infty\}$; the function is then
+bounded, and $f_k\to f$ uniformly.}
+
+\axhint{7A.18}{Let $0<p<\infty$ and $f\in\mathcal L^p(\R)$. Show that for every
+$\eps>0$ there is a step function $g\in\mathcal L^p(\R)$ with
+$\|f-g\|_p<\eps$.}{by Exercise~7A.17 it is enough to approximate $\chi_E$ with
+$|E|<\infty$. By Exercise~2D.6 there is a finite union $G$ of bounded intervals
+such that $\|\chi_E-\chi_G\|_p^p=|E\setminus G|+|G\setminus E|$ is small. Add
+the errors with 7.14, or with 7.5(a) if $p<1$.}
+
+\axhint{7A.19}{The same with a continuous $g$ that is $0$ outside a bounded
+set.}{by Exercise~7A.18 it is enough to approximate $\chi_{[a,b]}$. Take the
+continuous function that is $1$ on $[a,b]$, $0$ outside $[a-\delta,b+\delta]$
+and linear in between; the $p$-th power of the error has an integral at most
+$2\delta$.}
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{7A.21}{Equality in the triangle inequality for $L^1$}
-Show that $\|f+g\|_1=\|f\|_1+\|g\|_1$ if and only if $f\bar g\ge0$
-almost everywhere.
+\begin{axexercise}{7A.20}{Equality in Minkowski's inequality}
+Let $1<p<\infty$ and $f,g\in\mathcal L^p(\mu)$. Show that
+$\|f+g\|_p=\|f\|_p+\|g\|_p$ if and only if there are $a,b\ge0$, not both $0$,
+with $af=bg$ almost everywhere.
 \end{axexercise}
 \solutionhead
-$|f|+|g|-|f+g|\ge0$ everywhere, and its integral is
-$\|f\|_1+\|g\|_1-\|f+g\|_1$. So equality holds if and only if
-$|f(x)+g(x)|=|f(x)|+|g(x)|$ for almost every $x$. For complex numbers,
-$|w+z|^2=|w|^2+|z|^2+2\Re(w\bar z)$ and $(|w|+|z|)^2=|w|^2+|z|^2+2|w\bar
-z|$, so $|w+z|=|w|+|z|$ if and only if $\Re(w\bar z)=|w\bar z|$, i.e.\
-$w\bar z\ge0$.
+\emph{``If''.} Let $af=bg$ almost everywhere with, say, $a>0$. Then $f=cg$
+almost everywhere with $c=\frac ba\ge0$, and
+$\|f+g\|_p=(c+1)\|g\|_p=\|f\|_p+\|g\|_p$. If $a=0$, then $b>0$; exchange $f$ and
+$g$.
 
-\axhint{7A.22}{Cross sections of $f\in\mathcal L^p(\mu\times\nu)$ are in
-$\mathcal L^p$ a.e.}{Tonelli applied to $|f|^p$: $\int\bigl(\int
-|f(x,y)|^p\,d\nu(y)\bigr)d\mu(x)<\infty$.}
+\emph{``Only if''.} Let $\|f+g\|_p=\|f\|_p+\|g\|_p$ and $S=f+g$. If $\|S\|_p=0$,
+then $\|f\|_p=\|g\|_p=0$; so $f=g=0$ almost everywhere, and $a=b=1$ works. Let
+$\|S\|_p>0$, and let $k=|S|^{p-1}$.
 
-\axhint{7A.23}{$t\mapsto\|f-f(\cdot-t)\|_p$ is bounded and uniformly
-continuous; $\|f-f(t\cdot)\|_p\to0$ as $t\to1$.}{bounded by $2\|f\|_p$;
-$\bigl|\|f-f_t\|_p-\|f-f_s\|_p\bigr|\le\|f_t-f_s\|_p=\|f-f_{t-s}\|_p$;
-continuity at $0$ as in Exercise~3B.16, using 7A.19.}
+\emph{Step 1: a chain of inequalities.} Since $(p-1)p'=p$, $\int
+k^{p'}=\int|S|^p$, so $k\in\mathcal L^{p'}(\mu)$ and
+$\|k\|_{p'}=\|S\|_p^{p/p'}=\|S\|_p^{p-1}$. By the triangle inequality in
+$\mathbb F$ and H\"older's inequality,
+\[
+  \|S\|_p^p=\int|f+g|\,k\le\int|f|\,k+\int|g|\,k
+  \le\bigl(\|f\|_p+\|g\|_p\bigr)\|k\|_{p'}
+  =\|S\|_p\cdot\|S\|_p^{p-1} .
+\]
+The two ends are equal; so both inequalities are equalities.
 
-\axhint{7A.24}{$\frac1{2t}\int_{b-t}^{b+t}|f-f(b)|^p\to0$ a.e.\ for
-$f\in\mathcal L^p(\R)$.}{as in Exercise~4B.3, with $|u+v|^p\le
-2^{p-1}(|u|^p+|v|^p)$ and rational $q$.}
+\emph{Step 2: equality in H\"older's inequality.} We have
+$\int|f|k=\|f\|_p\|k\|_{p'}$. By Exercise~7A.5 there are $\alpha,\beta\ge0$, not
+both $0$, with $\alpha|f|^p=\beta k^{p'}=\beta|S|^p$ almost everywhere. Here
+$\alpha\ne0$, because $S$ is not $0$ almost everywhere. So $|f|=c_1|S|$ almost
+everywhere, for a number $c_1\ge0$. In the same way $|g|=c_2|S|$ almost
+everywhere, with $c_2\ge0$.
+
+\emph{Step 3: equality in the triangle inequality.} The first inequality of
+Step~1 is an equality, so $|f+g|=|f|+|g|$ almost everywhere on $\{S\ne0\}$. At
+such a point $|S|=c_1|S|+c_2|S|$; hence $c_1+c_2=1$. And two numbers $w,z$ with
+$|w+z|=|w|+|z|\ne0$ are non-negative multiples of $w+z$ (Exercise~7A.21); so
+\[
+  f=|f|\,\frac S{|S|}=c_1S,\qquad g=c_2S\qquad\text{almost everywhere on }
+  \{S\ne0\}.
+\]
+On $\{S=0\}$ we have $|f|=|g|=0$ almost everywhere, and the same formulas hold.
+
+\emph{Conclusion.} $c_2f=c_1c_2S=c_1g$ almost everywhere, and $c_1,c_2\ge0$ are
+not both $0$.
+
+% ---------------------------------------------------------------------
+\begin{axexercise}{7A.21}{Equality in the triangle inequality for $\mathcal
+L^1$} Let $f,g\in\mathcal L^1(\mu)$. Show that $\|f+g\|_1=\|f\|_1+\|g\|_1$ if
+and only if $f(x)\overline{g(x)}\ge0$ for almost every $x$.
+\end{axexercise}
+\solutionhead
+\emph{Step 1: from integrals to values.} The function $|f|+|g|-|f+g|$ is
+non-negative, and its integral is $\|f\|_1+\|g\|_1-\|f+g\|_1$. This integral is
+$0$ if and only if the function is $0$ almost everywhere. So the equality of
+norms holds if and only if
+\[
+  |f(x)+g(x)|=|f(x)|+|g(x)|\qquad\text{for almost every }x .
+\]
+
+\emph{Step 2: two numbers.} Let $w,z\in\mathbb F$. We have
+\[
+  |w+z|^2=|w|^2+|z|^2+2\Re(w\bar z),\qquad
+  (|w|+|z|)^2=|w|^2+|z|^2+2|w\bar z| .
+\]
+So $|w+z|=|w|+|z|$ if and only if $\Re(w\bar z)=|w\bar z|$. A complex number $u$
+satisfies $\Re u=|u|$ if and only if $u$ is real and $u\ge0$. Therefore
+$|w+z|=|w|+|z|$ if and only if $w\bar z\ge0$. With $w=f(x)$ and $z=g(x)$ this is
+the claim.
+
+\emph{Remark, used in Exercise~7A.20.} Let $w\bar z\ge0$ and $s=w+z\ne0$. Then
+$w\bar s=|w|^2+w\bar z\ge0$, so $w=\frac{w\bar s}{|s|^2}\,s$ is a non-negative
+multiple of $s$; and so is $z$.
+
+\axhint{7A.22}{Let $\mu,\nu$ be $\sigma$-finite, $0<p<\infty$ and
+$f\in\mathcal L^p(\mu\times\nu)$. Show that almost all cross sections of $f$ are
+in $\mathcal L^p(\nu)$, respectively $\mathcal L^p(\mu)$.}{by Tonelli's theorem
+(5.28) for $|f|^p$, $\int\bigl(\int|f(x,y)|^p\,d\nu(y)\bigr)\,d\mu(x)<\infty$;
+so the inner integral is finite for almost every $x$. The same with the other
+order.}
+
+\axhint{7A.23}{Let $1\le p<\infty$ and $f\in\mathcal L^p(\R)$. (a) With
+$f_t(x)=f(x-t)$, show that $t\mapsto\|f-f_t\|_p$ is bounded and uniformly
+continuous on $\R$. (b) With $f_t(x)=f(tx)$, show that $\|f-f_t\|_p\to0$ as
+$t\to1$.}{first show that $\|f-f_t\|_p\to0$ as $t\to0$ in (a) and as $t\to1$ in
+(b), as in Exercise~3B.16, with the continuous function of Exercise~7A.19. For
+(a), $\|f-f_t\|_p\le2\|f\|_p$, and
+$\bigl|\|f-f_t\|_p-\|f-f_s\|_p\bigr|\le\|f_t-f_s\|_p=\|f-f_{t-s}\|_p$ by
+translation.}
+
+\axhint{7A.24}{Let $1\le p<\infty$ and $f\in\mathcal L^p(\R)$. Show that
+$\frac1{2t}\int_{b-t}^{b+t}|f-f(b)|^p\to0$ as $t\downarrow0$, for almost every
+$b$.}{follow Exercise~4B.3, with $|u+v|^p\le2^{p-1}(|u|^p+|v|^p)$ in place of
+the inequality for squares, and numbers $q$ with rational real and imaginary
+parts.}
 
 \subsection*{Section 7B}
 
-\axhint{7B.1}{$(\sum|a_k|^p)^{1/p}$ is not a norm for $0<p<1$,
-$n>1$.}{$\|e_1+e_2\|=2^{1/p}>2$.}
+In these exercises an element of $L^p(\mu)$ is written as a function, as Axler
+does from 7.25 on.
+
+\axhint{7B.1}{Let $n>1$ and $0<p<1$. Show that $\bigl(\sum_k|a_k|^p\bigr)^{1/p}$
+is not a norm on $\mathbb F^n$.}{for two elements $e_1,e_2$ of the standard
+basis, $\|e_1\|=\|e_2\|=1$ but $\|e_1+e_2\|=2^{1/p}>2$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{7B.2}{Separability of $\ell^p$}
-(a) $\ell^p$, $1\le p<\infty$, has a countable dense subset. (b) $\ell^\infty$
-has none.
+Show that (a) $\ell^p$ has a countable dense subset if $1\le p<\infty$; (b)
+$\ell^\infty$ has none.
 \end{axexercise}
 \solutionhead
-(a) Let $D$ be the countable set of finitely supported sequences with
-rational (or, over $\C$, rational complex) entries. Given $a\in\ell^p$
-and $\eps>0$, choose $n$ with $\sum_{k>n}|a_k|^p<\eps^p$ and rationals
-$r_k$, $k\le n$, with $\sum_{k\le n}|a_k-r_k|^p<\eps^p$; then
-$r=(r_1,\dots,r_n,0,\dots)\in D$ and $\|a-r\|_p<2^{1/p}\eps$.
+(a) Call a number \emph{rational} if it is in $\Q$ (for $\mathbb F=\R$), or if
+its real and imaginary parts are in $\Q$ (for $\mathbb F=\C$). Let $D$ be the
+set of the sequences with rational terms of which only finitely many are not
+$0$. $D$ is countable, as a countable union of the countable sets of those with
+$a_k=0$ for $k>n$.
 
-(b) The sequences with entries in $\{0,1\}$ form an uncountable set whose
-elements are at distance $1$ from each other. The balls of radius
-$\frac12$ around them are disjoint, and a dense set would need a point in
-each.
+Let $a\in\ell^p$ and $\eps>0$. Choose $n$ with
+$\sum_{k>n}|a_k|^p<\frac{\eps^p}2$, and rational $r_1,\dots,r_n$ with
+$\sum_{k\le n}|a_k-r_k|^p<\frac{\eps^p}2$. Then $r=(r_1,\dots,r_n,0,0,\dots)\in
+D$ and
+\[
+  \|a-r\|_p^p=\sum_{k\le n}|a_k-r_k|^p+\sum_{k>n}|a_k|^p<\eps^p .
+\]
+Therefore $D$ is dense.
 
-\axhint{7B.3}{$L^p(\R)$ is separable for $p<\infty$, $L^\infty(\R)$ is
-not.}{(a) step functions with rational endpoints and values (7A.18); (b)
-the functions $\chi_{(0,t)}$, $t>0$, are at mutual distance $1$.}
+(b) Let $S$ be the set of the sequences with terms $0$ and $1$. It is
+uncountable, and two different elements of $S$ are at the distance $1$ in
+$\ell^\infty$. So the balls $B(s,\frac12)$, $s\in S$, are pairwise disjoint. A
+dense set has a point in each of them; therefore it is uncountable.
+
+\axhint{7B.3}{Show that (a) $L^p(\R)$ has a countable dense subset if
+$1\le p<\infty$; (b) $L^\infty(\R)$ has none.}{(a) the step functions with
+rational values and intervals with rational endpoints: start from Exercise~7A.18
+and move the endpoints and the values a little. (b) The functions
+$\chi_{(0,t)}$, $t>0$, are at the distance $1$ from each other; conclude as in
+Exercise~7B.2(b).}
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{7B.4}{A converse to H\"older}
-Let $\mu$ be $\sigma$-finite and $1\le p\le\infty$. If $fh\in\mathcal L^1$
-for every $h\in\mathcal L^{p'}$, show that $f\in\mathcal L^p$.
+\begin{axexercise}{7B.4}{A converse to H\"older's inequality}
+Let $\mu$ be $\sigma$-finite and $1\le p\le\infty$. Let $f$ be a measurable
+function such that $fh\in\mathcal L^1(\mu)$ for every $h\in\mathcal
+L^{p'}(\mu)$. Show that $f\in\mathcal L^p(\mu)$.
 \end{axexercise}
 \solutionhead
-Let $X_n\uparrow X$ with $\mu(X_n)<\infty$ and $f_n=f\chi_{X_n\cap\{|f|\le
-n\}}$, a bounded function supported on a set of finite measure, so
-$f_n\in\mathcal L^p$. The functionals $\varphi_n(h)=\int f_nh\,d\mu$ on the
-Banach space $L^{p'}(\mu)$ are bounded with $\|\varphi_n\|=\|f_n\|_p$ (7.12;
-for $p=\infty$, Exercise~7A.9). For each $h$,
-$|\varphi_n(h)|\le\int|fh|\,d\mu<\infty$, uniformly in $n$. By the
-principle of uniform boundedness (6.86), $C=\sup_n\|f_n\|_p<\infty$. Since
-$|f_n|\uparrow|f|$, monotone convergence gives $\|f\|_p\le C$ (for
-$p=\infty$: $|f|\le C$ a.e.\ on each $X_n\cap\{|f|\le n\}$).
+We cannot use the functional $h\mapsto\int fh\,d\mu$ directly, because we do not
+know that it is bounded. We cut $f$ to functions $f_n$ in $\mathcal L^p(\mu)$
+and use the principle of uniform boundedness.
+
+\emph{Step 1: the functions $f_n$.} Let $X_1\subset X_2\subset\cdots$ have the
+union $X$, with $\mu(X_n)<\infty$, and let
+\[
+  E_n=X_n\cap\{|f|\le n\},\qquad f_n=f\chi_{E_n}.
+\]
+The function $f_n$ is bounded and is $0$ outside a set of finite measure; so
+$f_n\in\mathcal L^p(\mu)$. The sets $E_n$ increase to $X$, so $|f_n|$ increases
+to $|f|$.
+
+\emph{Step 2: functionals.} Let $\varphi_n(h)=\int f_nh\,d\mu$ for
+$h\in L^{p'}(\mu)$. By 7.12 (Exercise~7A.9 for $p=\infty$), $\varphi_n$ is a
+bounded linear functional on $L^{p'}(\mu)$ and $\|\varphi_n\|=\|f_n\|_p$.
+
+\emph{Step 3: a uniform bound.} For each $h\in L^{p'}(\mu)$,
+\[
+  |\varphi_n(h)|\le\int|f_nh|\,d\mu\le\int|fh|\,d\mu<\infty\qquad\text{for every
+  }n .
+\]
+The space $L^{p'}(\mu)$ is a Banach space (7.24). Therefore, by the principle of
+uniform boundedness (6.86), $C=\sup_n\|\varphi_n\|=\sup_n\|f_n\|_p<\infty$.
+
+\emph{Step 4: the function $f$.} If $p<\infty$, monotone convergence gives
+$\int|f|^p\,d\mu=\lim_n\int|f_n|^p\,d\mu\le C^p$. If $p=\infty$, then $|f|\le C$
+almost everywhere on each $E_n$, hence almost everywhere on $X=\bigcup_nE_n$. In
+both cases $f\in\mathcal L^p(\mu)$.
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{7B.5}{Strict convexity of $L^p$}
-(a) For $1<p<\infty$, if $\|f\|_p=\|g\|_p=\|\frac{f+g}2\|_p$ then $f=g$.
-(b), (c) This fails for $p=1$ and $p=\infty$.
+(a) Let $1<p<\infty$ and $f,g\in L^p(\mu)$ with
+$\|f\|_p=\|g\|_p=\bigl\|\frac{f+g}2\bigr\|_p$. Show that $f=g$. Show by examples
+that this can fail (b) for $p=1$ and (c) for $p=\infty$.
 \end{axexercise}
 \solutionhead
-(a) If the common value is $0$, $f=g=0$. Otherwise $\|f+g\|_p=\|f\|_p+
-\|g\|_p$, so by Exercise~7A.20 $af=bg$ a.e.\ with $a,b\ge0$ not both $0$.
-Neither is $0$ (if $a=0$, then $g=0$), so $f=\frac bag$, and $\|f\|_p=
-\|g\|_p\ne0$ gives $\frac ba=1$.
+In words: the midpoint of two different points of a sphere with centre $0$ is
+strictly inside the ball, if $1<p<\infty$. \Cref{ax:fig:unit-circles} shows this
+for $\R^2$, that is, for counting measure on two points.\withnextfigure
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.35]
+  \draw[->] (-1.35,0) -- (1.5,0);
+  \draw[->] (0,-1.35) -- (0,1.5);
+  \draw[bookaccent,thick] (1,0) -- (0,1) -- (-1,0) -- (0,-1) -- cycle;
+  \fill (1,0) circle (1.3pt) node[above right,font=\scriptsize,inner sep=1.5pt]
+  {$f$}; \fill (0,1) circle (1.3pt) node[above right,font=\scriptsize,inner
+  sep=1.5pt] {$g$}; \fill[bookpitfall] (0.5,0.5) circle (1.5pt)
+    node[above right,font=\scriptsize,inner sep=1.5pt] {$\frac{f+g}2$};
+  \node[font=\small] at (0,-1.7) {$p=1$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=1.35]
+  \draw[->] (-1.35,0) -- (1.5,0);
+  \draw[->] (0,-1.35) -- (0,1.5);
+  \draw[bookaccent,thick] (0,0) circle (1);
+  \draw[dashed] (1,0) -- (0,1);
+  \fill (1,0) circle (1.3pt) node[above right,font=\scriptsize,inner sep=1.5pt]
+  {$f$}; \fill (0,1) circle (1.3pt) node[above right,font=\scriptsize,inner
+  sep=1.5pt] {$g$}; \fill[bookpitfall] (0.5,0.5) circle (1.5pt)
+    node[below left,font=\scriptsize,inner sep=1.5pt] {$\frac{f+g}2$};
+  \node[font=\small] at (0,-1.7) {$p=2$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=1.35]
+  \draw[->] (-1.35,0) -- (1.5,0);
+  \draw[->] (0,-1.35) -- (0,1.5);
+  \draw[bookaccent,thick] (-1,-1) rectangle (1,1);
+  \fill (1,1) circle (1.3pt) node[above right,font=\scriptsize,inner sep=1.5pt]
+  {$f$}; \fill (1,-1) circle (1.3pt)
+    node[below right,font=\scriptsize,inner sep=1.5pt] {$g$};
+  \fill[bookpitfall] (1,0) circle (1.5pt)
+    node[above left,font=\scriptsize,inner sep=2pt] {$\frac{f+g}2$};
+  \node[font=\small] at (0,-1.7) {$p=\infty$};
+\end{tikzpicture}
+\caption{The points of $\R^2$ of norm $1$ (blue) for $\|\cdot\|_1$,
+$\|\cdot\|_2$ and $\|\cdot\|_\infty$, two of them $f$ and $g$ (black), and their
+midpoint (red). For $p=1$ and $p=\infty$ the set contains segments, and the
+midpoint still has norm $1$. For $p=2$ the midpoint has the norm
+$\frac1{\sqrt2}<1$.} \label{ax:fig:unit-circles}
+\end{figure}
 
-(b) In $L^1(\R)$, $f=\chi_{[0,1]}$ and $g=\chi_{[1,2]}$ have norms $1$
-and $\|\frac{f+g}2\|_1=1$.
+(a) Let $c$ be the common value of the three norms. If $c=0$, then $f=g=0$. Let
+$c>0$. Then
+\[
+  \|f+g\|_p=2c=\|f\|_p+\|g\|_p ,
+\]
+which is equality in Minkowski's inequality. By Exercise~7A.20, $af=bg$ almost
+everywhere, with $a,b\ge0$ not both $0$. Taking norms, $ac=bc$; so $a=b$. This
+number is not $0$; therefore $f=g$ almost everywhere, that is, $f=g$ in
+$L^p(\mu)$.
 
-(c) In $\ell^\infty$ (or $\mathbb F^2$ with the max norm), $f=(1,0)$,
-$g=(1,1)$ have norms $1$ and $\frac{f+g}2=(1,\frac12)$ has norm $1$.
+(b) In $\R^2$ with $\|\cdot\|_1$ let $f=(1,0)$ and $g=(0,1)$. Then
+$\|f\|_1=\|g\|_1=1$ and $\frac{f+g}2=(\frac12,\frac12)$ has the norm $1$.
 
-\axhint{7B.6}{$\|f+g\|_p^p\le\|f\|_p^p+\|g\|_p^p$ for $0<p<1$.}{$t\mapsto
-t^p$ is concave with value $0$ at $0$, so $(s+t)^p\le s^p+t^p$; apply it
-pointwise and integrate.}
+(c) In $\R^2$ with $\|\cdot\|_\infty$ let $f=(1,1)$ and $g=(1,-1)$. Then
+$\|f\|_\infty=\|g\|_\infty=1$ and $\frac{f+g}2=(1,0)$ has the norm $1$.
 
-\axhint{7B.7}{Prove 7.18.}{the operations and $\|\cdot\|_p$ do not depend on
-the representatives, since they change only on null sets; Minkowski gives
-the triangle inequality.}
+\axhint{7B.6}{For $0<p<1$ show that $\|f+g\|_p^p\le\|f\|_p^p+\|g\|_p^p$.}{for
+$s,t\ge0$, not both $0$, the number $\lambda=\frac s{s+t}$ is in $[0,1]$, so
+$\lambda^p\ge\lambda$ and $(1-\lambda)^p\ge1-\lambda$. Add:
+$s^p+t^p\ge(s+t)^p$. Use this with $s=|f(x)|$, $t=|g(x)|$ and integrate.}
 
-\axhint{7B.8}{7.20 for $p=\infty$.}{off the countable union of the null
-sets where $|f_j-f_k|>\|f_j-f_k\|_\infty$, the sequence is uniformly
-Cauchy.}
+\axhint{7B.7}{Prove 7.18: for $1\le p\le\infty$, $L^p(\mu)$ with $\|\cdot\|_p$
+is a normed vector space.}{if $f$ and $g$ change on null sets only, so do $f+g$,
+$\alpha f$ and $|f|^p$; so the operations and the norm are well defined on
+classes. The triangle inequality is Minkowski's inequality (Exercise~7A.1 for
+$p=\infty$). And $\|f\|_p=0$ means $f=0$ almost everywhere, that is, $\tilde
+f=\tilde 0$.}
 
-\axhint{7B.9}{7.20 for $0<p<1$.}{$d(f,g)=\|f-g\|_p^p$ satisfies the
-triangle inequality (7B.6); run the proof of 7.20 with a subsequence such
-that $\sum d(f_{k_j},f_{k_{j+1}})<\infty$.}
+\axhint{7B.8}{Prove 7.20 for $p=\infty$.}{for each pair $j,k$ the set where
+$|f_j-f_k|>\|f_j-f_k\|_\infty$ is null. Outside the union of these countably
+many sets the sequence is uniformly Cauchy; so it converges uniformly there, to
+a bounded function. Let $f$ be this limit, and $0$ on the union.}
 
-\axhint{7B.10}{7.23 for $0<p<1$.}{same modification.}
+\axhint{7B.9}{Prove 7.20 for $0<p<1$.}{replace norms by $\|\cdot\|_p^p$, for
+which the triangle inequality is Exercise~7B.6. Choose a subsequence with
+$\sum_k\|f_k-f_{k-1}\|_p^p<\infty$ and let $g=\sum_k|f_k-f_{k-1}|$. Then
+$\int g^p\,d\mu\le\sum_k\|f_k-f_{k-1}\|_p^p$. The rest of the proof does not
+change.}
+
+\axhint{7B.10}{Prove 7.23 for $0<p<1$.}{choose a subsequence with
+$\sum_m\|f_{k_m}-f_{k_{m-1}}\|_p^p<\infty$. By Exercise~7B.9 it converges almost
+everywhere, to a function $g$. By Fatou's lemma $\|g-f\|_p=0$.}
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{7B.11}{Nowhere-vanishing sequences}
-For $1\le p\le\infty$, show that $\{a\in\ell^p:a_k\ne0\text{ for all }k\}$
-is not open.
+\begin{axexercise}{7B.11}{Sequences without a zero term}
+Let $1\le p\le\infty$. Show that $\{a\in\ell^p:a_k\ne0\text{ for every
+}k\in\Z^+\}$ is not an open subset of $\ell^p$.
 \end{axexercise}
 \solutionhead
-Let $a=(2^{-k})_k$, which lies in $\ell^p$ for every $p$ and has no zero
-term. Let
-$a^{(n)}$ be $a$ with its $n$-th term replaced by $0$; it is not in the
-set, and $\|a-a^{(n)}\|_p=|a_n|\to0$. So no ball around $a$ is contained
-in the set.
+Let $U$ be this set. The sequence $a=(\frac12,\frac14,\frac18,\dots)$ is in
+$\ell^p$ for every $p$, and has no zero term; so $a\in U$.
 
-\axhint{7B.12}{$\|f_k\|_1\to0$ but $\sup_kf_k=\infty$ everywhere on
-$[0,1]$.}{the moving dyadic bumps of height $n$ of Exercise~3B.13.}
+For $n\in\Z^+$ let $a^{(n)}$ be the sequence $a$ with its $n$-th term replaced
+by $0$. Then $a^{(n)}\in\ell^p\setminus U$, and
+\[
+  \|a-a^{(n)}\|_p=|a_n|=2^{-n}\to0 .
+\]
+So every ball with centre $a$ contains points outside $U$; therefore $U$ is not
+open.
 
-\axhint{7B.13}{If $f_k\to f$ in $L^p$ and $f_k\to g$ a.e., then $f=g$
-a.e.}{a subsequence converges to $f$ a.e.\ (7.23).}
+\emph{Remark.} For $p<\infty$ the terms of every $a\in U$ tend to $0$, so the
+same argument shows that $U$ contains no ball at all. For $p=\infty$ some balls
+lie in $U$: if $\|a-(1,1,1,\dots)\|_\infty<1$, then $a_k\ne0$ for every $k$.
+
+\axhint{7B.12}{Find $f_1,f_2,\dots\in\mathcal L^1([0,1])$ with $\|f_k\|_1\to0$
+and $\sup_kf_k(x)=\infty$ for every $x\in[0,1]$.}{for each $n$ take the $2^n$
+functions equal to $n$ on one of the intervals $[\frac{j-1}{2^n},\frac j{2^n}]$
+and to $0$ elsewhere, one after the other. The norms are $\frac n{2^n}$, and
+every $x$ has $f_k(x)=n$ for some $k$, for each $n$. See Exercise~3B.13.}
+
+\axhint{7B.13}{Let $f_k\to f$ in $L^p(\mu)$, $1\le p\le\infty$, and
+$f_k(x)\to g(x)$ for almost every $x$. Show that $f=g$ almost everywhere.}{by
+7.23 a subsequence converges to $f$ almost everywhere. It also converges to $g$
+almost everywhere.}
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{7B.14}{The map $L^\infty\to(L^1)'$}
-(a) Find a measure for which $h\mapsto\varphi_h$ does not preserve norms
-for $p=1$ (from $L^\infty$ to $(L^1)'$). (b) Show that it does if $\mu$ is
-$\sigma$-finite.
+\begin{axexercise}{7B.14}{The map from $L^\infty$ to the dual of $L^1$}
+(a) Find a measure for which 7.25 fails for $p=1$. (b) Show that 7.25 holds for
+$p=1$ if $\mu$ is $\sigma$-finite.
 \end{axexercise}
 \solutionhead
-(a) Let $X=\{x\}$ with $\mu(\{x\})=\infty$. An integrable function must
-vanish at $x$, so $L^1(\mu)=\{0\}$ and every $\varphi_h$ is $0$. But
-$h=1$ has $\|h\|_\infty=1$.
+For $p=1$, 7.25 speaks of the map that sends $h\in L^\infty(\mu)$ to the
+functional $\varphi_h(f)=\int fh\,d\mu$ on $L^1(\mu)$: this map is linear and
+injective, and $\|\varphi_h\|=\|h\|_\infty$.
 
-(b) $\|\varphi_h\|\le\|h\|_\infty$ by H\"older. Let $0<t<\|h\|_\infty$.
-Then $E=\{|h|>t\}$ has positive measure, and with $X_n\uparrow X$ of
-finite measure, $F=E\cap X_n$ has $0<\mu(F)<\infty$ for some $n$. For
-$f=\chi_F\frac{\bar h}{|h|}$, $\|f\|_1=\mu(F)$ and $\varphi_h(f)=
-\int_F|h|\ge t\mu(F)$. So $\|\varphi_h\|\ge t$ for all $t<\|h\|_\infty$.
+(a) Let $X=\{x\}$ with $\mu(\{x\})=\infty$, as in Example~7.13. If $f(x)\ne0$,
+then $\int|f|\,d\mu=\infty$. So $L^1(\mu)=\{0\}$, and $\varphi_h=0$ for every
+$h$. But the constant function $h=1$ has $\|h\|_\infty=1$. The map is not
+injective and does not preserve norms.
+
+(b) By H\"older's inequality $\|\varphi_h\|\le\|h\|_\infty$. For the converse we
+test $\varphi_h$ on functions that live where $|h|$ is large. If
+$\|h\|_\infty=0$ there is nothing to prove. Let $0<t<\|h\|_\infty$ and
+$E=\{|h|>t\}$; so $\mu(E)>0$.
+
+Let $X_1\subset X_2\subset\cdots$ have finite measures and the union $X$. Since
+$\mu(E\cap X_n)\to\mu(E)>0$, there is $n$ such that $F=E\cap X_n$ satisfies
+$0<\mu(F)<\infty$. Let
+\[
+  f=\chi_F\,\frac{\bar h}{|h|} .
+\]
+Then $\|f\|_1=\mu(F)$ and $\varphi_h(f)=\int_F|h|\,d\mu\ge t\,\mu(F)=t\|f\|_1$.
+So $\|\varphi_h\|\ge t$, for every $t<\|h\|_\infty$; therefore
+$\|\varphi_h\|=\|h\|_\infty$.
+
+\emph{Injective.} The map is linear. If $\varphi_h=0$, then
+$\|h\|_\infty=\|\varphi_h\|=0$, so $h=0$.
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{7B.15}{The space $c_0$}
-Let $c_0\subset\ell^\infty$ be the sequences tending to $0$, with the
-supremum norm. (a) $c_0$ is a Banach space. (b) $c_0'$ is $\ell^1$.
+Let $c_0$ be the space of the sequences that tend to $0$, with the norm
+$\|\cdot\|_\infty$ of $\ell^\infty$. Show that (a) $c_0$ is a Banach space; (b)
+its dual space can be identified with $\ell^1$.
 \end{axexercise}
 \solutionhead
-(a) It suffices that $c_0$ is closed in the Banach space $\ell^\infty$.
-If $a^{(n)}\to a$ in sup norm with $a^{(n)}\in c_0$, take $n$ with
-$\|a-a^{(n)}\|_\infty<\eps$; then $|a_k|<\eps+|a^{(n)}_k|<2\eps$ for large
-$k$. So $a\in c_0$.
+(a) By 6.16(b) it is enough to show that $c_0$ is closed in the Banach space
+$\ell^\infty$. Let $a^{(n)}\in c_0$ with $\|a^{(n)}-a\|_\infty\to0$, and let
+$\eps>0$. Take $n$ with $\|a-a^{(n)}\|_\infty<\eps$. For all large $k$ we have
+$|a^{(n)}_k|<\eps$, hence
+\[
+  |a_k|\le|a_k-a^{(n)}_k|+|a^{(n)}_k|<2\eps .
+\]
+So $a_k\to0$, that is, $a\in c_0$.
 
-(b) For $b\in\ell^1$ let $\varphi_b(a)=\sum_ka_kb_k$; then
-$|\varphi_b(a)|\le\|a\|_\infty\|b\|_1$, and the finitely supported $a$
-with $a_k=\overline{\operatorname{sgn}b_k}$ for $k\le n$ show
-$\|\varphi_b\|\ge\sum_{k\le n}|b_k|$ for all $n$: so $\|\varphi_b\|=\|b\|_1$
-and $b\mapsto\varphi_b$ is injective. It is onto: given $\varphi\in c_0'$, let
-$b_k=\varphi(e_k)$. Applying $\varphi$ to the same finitely supported
-sequences gives $\sum_{k\le n}|b_k|\le\|\varphi\|$, so $b\in\ell^1$. For
-$a\in c_0$, $\bigl\|a-\sum_{k\le n}a_ke_k\bigr\|_\infty=\sup_{k>n}|a_k|\to
-0$, so by continuity $\varphi(a)=\sum_ka_kb_k=\varphi_b(a)$.
+(b) For $b\in\ell^1$ and $a\in c_0$ let $\varphi_b(a)=\sum_ka_kb_k$. We show
+that $b\mapsto\varphi_b$ is a linear bijection of $\ell^1$ onto $c_0'$ with
+$\|\varphi_b\|=\|b\|_1$.
 
-\axhint{7B.16}{Clarkson's inequalities for $1\le p\le2$.}{(a) the left
-inequality: by the power mean inequality and $|w+z|^2+|w-z|^2=2|w|^2+
-2|z|^2$, $\frac{|w+z|^p+|w-z|^p}2\le(|w|^2+|z|^2)^{p/2}\le|w|^p+|z|^p$
-(as $\frac p2\le1$). The right inequality is the left one applied to $w+z$
-and $w-z$. (b) Integrate (a).}
+\emph{Step 1: $\|\varphi_b\|\le\|b\|_1$.} Indeed
+$|\varphi_b(a)|\le\sum_k|a_k||b_k|\le\|a\|_\infty\|b\|_1$.
 
-\axhint{7B.17}{Clarkson's inequalities for $2\le p<\infty$.}{(a) now
-$|w|^p+|z|^p\le(|w|^2+|z|^2)^{p/2}=\bigl(\frac{|w+z|^2+|w-z|^2}2\bigr)^{p/2}
-\le\frac{|w+z|^p+|w-z|^p}2$ (as $\frac p2\ge1$); the other inequality by
-the same substitution. (b) Integrate.}
+\emph{Step 2: test sequences.} For a sequence $b$ of scalars and $n\in\Z^+$ let
+$u^{(n)}$ be the sequence with
+\[
+  u^{(n)}_k=\frac{\overline{b_k}}{|b_k|}\ \text{ if }k\le n\text{ and }b_k\ne0,
+  \qquad u^{(n)}_k=0\ \text{ otherwise.}
+\]
+Then $u^{(n)}\in c_0$, $\|u^{(n)}\|_\infty\le1$ and
+$\sum_ku^{(n)}_kb_k=\sum_{k\le n}|b_k|$.
 
-\axhint{7B.18}{If $hf\in L^q$ for all $f\in L^p$, then $f\mapsto hf$ is
-continuous.}{closed graph theorem (6.85): if $f_n\to f$ in $L^p$ and
-$hf_n\to g$ in $L^q$, subsequences converge a.e.\ (7.23), so $g=hf$.}
+\emph{Step 3: $\|\varphi_b\|\ge\|b\|_1$.} For every $n$,
+$\|\varphi_b\|\ge\varphi_b(u^{(n)})=\sum_{k\le n}|b_k|$. Let $n\to\infty$. With
+Step~1, $\|\varphi_b\|=\|b\|_1$; so the linear map $b\mapsto\varphi_b$ is
+injective.
 
-\axhint{7B.19}{$\ell^p$ is reflexive for $1<p<\infty$.}{identify
-$(\ell^p)'$ with $\ell^{p'}$ and $(\ell^{p'})'$ with $\ell^p$ (7.26);
-under these identifications the canonical map is the identity.}
+\emph{Step 4: every functional is some $\varphi_b$.} Let $\varphi\in c_0'$, and
+let $b_k=\varphi(e_k)$, where $e_k$ is the sequence with the $k$-th term $1$ and
+all others $0$. The sequence $u^{(n)}$ is a finite combination of the $e_k$; so
+\[
+  \sum_{k\le n}|b_k|=\sum_{k\le
+  n}u^{(n)}_k\varphi(e_k)=\varphi(u^{(n)})\le\|\varphi\| \qquad\text{for every
+  }n .
+\]
+Therefore $b\in\ell^1$.
+
+Let $a\in c_0$. Then
+$\bigl\|a-\sum_{k\le n}a_ke_k\bigr\|_\infty=\sup_{k>n}|a_k|\to0$. Since
+$\varphi$ is continuous,
+\[
+  \varphi(a)=\lim_{n\to\infty}\sum_{k\le
+  n}a_k\varphi(e_k)=\sum_ka_kb_k=\varphi_b(a).
+\]
+
+\axhint{7B.16}{(Clarkson) Let $1\le p\le2$. For $w,z\in\C$ show that
+$\frac{|w+z|^p+|w-z|^p}2\le|w|^p+|z|^p\le\frac{|w+z|^p+|w-z|^p}{2^{p-1}}$, and
+deduce the same inequalities for functions, with $\|\cdot\|_p^p$ in place of
+$|\cdot|^p$.}{put $A=|w+z|^2$ and $B=|w-z|^2$; then $\frac{A+B}2=|w|^2+|z|^2$.
+Since $t\mapsto t^{p/2}$ is concave,
+$\frac{A^{p/2}+B^{p/2}}2\le\bigl(\frac{A+B}2\bigr)^{p/2}=(|w|^2+|z|^2)^{p/2}$,
+and this is at most $|w|^p+|z|^p$ by the inequality of Exercise~7B.6 with
+exponent $\frac p2\le1$. The second inequality is the first one for $w+z$ and
+$w-z$ in place of $w$ and $z$. For functions, integrate.}
+
+\axhint{7B.17}{(Clarkson) Let $2\le p<\infty$. For $w,z\in\C$ show that
+$\frac{|w+z|^p+|w-z|^p}{2^{p-1}}\le|w|^p+|z|^p\le\frac{|w+z|^p+|w-z|^p}2$, and
+deduce the same inequalities for functions.}{now $\frac p2\ge1$, and the two
+inequalities of Exercise~7B.16 are reversed:
+$|w|^p+|z|^p\le(|w|^2+|z|^2)^{p/2}=\bigl(\frac{A+B}2\bigr)^{p/2}
+\le\frac{A^{p/2}+B^{p/2}}2$. The other inequality follows from this one for
+$w+z$ and $w-z$.}
+
+\axhint{7B.18}{Let $1\le p,q\le\infty$ and let $h$ be measurable with
+$hf\in\mathcal L^q(\mu)$ for every $f\in\mathcal L^p(\mu)$. Show that $f\mapsto
+hf$ is a continuous linear map from $L^p(\mu)$ to $L^q(\mu)$.}{use the closed
+graph theorem (6.85). Let $f_n\to f$ in $L^p(\mu)$ and $hf_n\to g$ in
+$L^q(\mu)$. By 7.23, used twice, a subsequence has $f_n\to f$ and $hf_n\to g$
+almost everywhere. So $g=hf$.}
+
+\axhint{7B.19}{Show that $\ell^p$ is reflexive if $1<p<\infty$.}{let
+$\Psi\in(\ell^p)''$. By 7.26 each $b\in\ell^{p'}$ gives $\varphi_b\in(\ell^p)'$,
+and $b\mapsto\Psi(\varphi_b)$ is a bounded linear functional on $\ell^{p'}$. By
+7.26 for $p'$, whose dual exponent is $p$, there is $a\in\ell^p$ with
+$\Psi(\varphi_b)=\sum_ka_kb_k=\varphi_b(a)$ for all $b$. So $\Psi$ is the image
+of $a$ under the canonical isometry.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{7B.20}{$\ell^1$ is not reflexive}
-Show that the canonical isometry $\ell^1\to(\ell^1)''$ is not onto.
+Show that the canonical isometry $\Phi\colon\ell^1\to(\ell^1)''$ is not onto.
 \end{axexercise}
 \solutionhead
-By 7.26, $(\ell^1)'$ is $\ell^\infty$, acting by $b\mapsto\sum a_kb_k$.
-Let $\psi\in(\ell^\infty)'$ be a Banach limit (Exercise~6D.14). If
-$\psi=\Phi a$ for some $a\in\ell^1$, then $\psi(b)=\sum_ka_kb_k$ for every
-$b\in\ell^\infty$. Taking $b=e_k$ (whose limit is $0$) gives $a_k=0$ for
-all $k$, so $\psi=0$; but $\psi(1,1,1,\dots)=1$. So $\psi\notin\Phi(\ell^1)$.
+By 7.26 for $p=1$, the map $b\mapsto\varphi_b$, with
+$\varphi_b(a)=\sum_ka_kb_k$, is a norm-preserving linear bijection of
+$\ell^\infty$ onto $(\ell^1)'$. So a bounded linear functional $\psi$ on
+$\ell^\infty$ defines an element $\Psi$ of $(\ell^1)''$ by
+\[
+  \Psi(\varphi_b)=\psi(b)\qquad(b\in\ell^\infty).
+\]
 
-\axhint{7B.21}{The canonical map of $c_0$ into $c_0''$ is the inclusion
-$c_0\subset\ell^\infty$.}{$c_0'=\ell^1$ (7B.15) and $(\ell^1)'=\ell^\infty$;
-$(\Phi a)(b)=\sum a_kb_k$.}
+Let $\psi$ be the functional of Exercise~6D.14: $\psi(b)=\lim_kb_k$ for every
+convergent sequence $b$. Suppose that $\Psi=\Phi a$ for some $a\in\ell^1$. Then,
+for every $b\in\ell^\infty$,
+\[
+  \psi(b)=(\Phi a)(\varphi_b)=\varphi_b(a)=\sum_ka_kb_k .
+\]
 
-\axhint{7B.22}{$V\times W$ with $(\|f\|^p+\|g\|^p)^{1/p}$ is
-Banach.}{Minkowski for counting measure on two points gives the triangle
-inequality; Cauchy sequences have Cauchy coordinates.}
+For $b=e_n$, the sequence with the $n$-th term $1$ and all others $0$, this
+gives $a_n=\psi(e_n)=\lim_k(e_n)_k=0$. This holds for every $n$; so $a=0$, and
+$\psi=0$. But $\psi(1,1,1,\dots)=1$, a contradiction. Therefore $\Psi$ is not in
+the range of $\Phi$.
+
+\axhint{7B.21}{Show that, with the natural identifications, the canonical
+isometry of $c_0$ into $c_0''$ is the inclusion of $c_0$ in
+$\ell^\infty$.}{$c_0'$ is $\ell^1$ (Exercise~7B.15) and $(\ell^1)'$ is
+$\ell^\infty$ (7.26). For $a\in c_0$ and $b\in\ell^1$, $(\Phi
+a)(\varphi_b)=\varphi_b(a)=\sum_ka_kb_k$, which is the functional on $\ell^1$
+that corresponds to $a\in\ell^\infty$.}
+
+\axhint{7B.22}{Let $1\le p<\infty$ and let $V,W$ be Banach spaces. Show that
+$V\times W$ with the norm $(\|f\|^p+\|g\|^p)^{1/p}$ is a Banach space.}{the
+triangle inequality is that of $V$ and $W$ followed by Minkowski's inequality in
+$\R^2$. A sequence of pairs converges, or is Cauchy, if and only if its two
+components do, as in Exercise~6E.15.}
