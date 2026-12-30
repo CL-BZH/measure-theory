@@ -69,9 +69,10 @@ $0\le f_n\le f_1$),
   f_1-\int f,
 \]
 and subtracting the finite number $\int f_1$ gives $\int f_n\to\int f$.
-This is continuity from above for the measures of
-Corollary~\ref*{book-integral:cor:mct}(v), and like it, it needs the
-finiteness assumption.
+
+This result contains continuity from above: for sets $E_n\downarrow E$ with
+$\mu(E_1)<\infty$, take $f_n=\ind_{E_n}$. The example at the beginning
+shows that the finiteness assumption cannot be omitted.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:series}
@@ -138,17 +139,22 @@ $F'(t)=\frac{t\cos t-\sin t}{t^2}$, and $F'(\pi)=\frac{\pi\cdot(-1)-0}{\pi^2}
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:expectation}
-\emph{$\E[U^2]$.} Take $\Omega=[0,1)$ with Lebesgue measure and
-$U(\omega)=\omega$; then $\Prob_U(B)=m(B\cap[0,1))$ for Borel $B$, that is
-$\Prob_U=m_{[0,1)}$. By Theorem~\ref*{book-integral:thm:pushforward} with
+\emph{$\E[U^2]$.} The law $\Prob_U$ and the restriction
+$m_{[0,1)}(B)=m(B\cap[0,1))$ are probability measures on $\mathcal B(\R)$
+with the same distribution function: $0$ for $t<0$, $t$ for $0\le t<1$ and
+$1$ for $t\ge1$. So $\Prob_U=m_{[0,1)}$, by
+Corollary~\ref*{book-measure-spaces:cor:distributions}. By
+Theorem~\ref*{book-integral:thm:pushforward} with
 $g(x)=x^2$, Lemma~\ref*{book-integral:lem:restriction} and
 Proposition~\ref*{book-integral:prop:riemann} (the point $1$ is null),
 \[
   \E[U^2]=\int_\Omega U^2\,d\Prob=\int_\R x^2\,d\Prob_U(x)
   =\int_{[0,1)}x^2\,dm(x)=\int_0^1x^2\,dx=\frac13 .
 \]
-\emph{$\E[X]$.} $X=-\log(1-U)$ is non-negative and finite on $[0,1)$,
-and $\E[X]=\int_{[0,1)}-\log(1-u)\,dm(u)$. The functions
+\emph{$\E[X]$.} Let $g(u)=-\log(1-u)$ for $u\in[0,1)$ and $g(u)=0$ for the
+other $u\in\R$: a non-negative Borel function, with $X=g(U)$. By the same
+theorem and lemma, $\E[X]=\int_\R g\,d\Prob_U=\int_{[0,1)}g\,dm=
+\int_{[0,1)}\bigl(-\log(1-u)\bigr)\,dm(u)$. The functions
 $h_n=-\log(1-u)\,\ind_{[0,1-1/n]}(u)$ increase to $-\log(1-u)$ on $[0,1)$.
 Each is continuous on $[0,1-\frac1n]$, where
 $\frac{d}{du}\bigl[(1-u)\log(1-u)-(1-u)\bigr]=-\log(1-u)$, so

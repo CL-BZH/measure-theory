@@ -87,6 +87,10 @@ X\to[0,\infty]$ measurable.
 \begin{essthm}[3]{Fatou's lemma}{integral:thm:fatou}
 Let $(X,\mathcal A,\mu)$ be a measure space. For measurable $f_n\colon
 X\to[0,\infty]$, $\int\liminf_nf_n\,d\mu\le\liminf_n\int f_n\,d\mu$.
+
+Consequence (\bk{integral:cor:fatou-bound}): if moreover $f\colon
+X\to[0,\infty]$ is measurable, $f_n\to f$ almost everywhere and $\int
+f_n\,d\mu\le M$ for every $n$, then $\int f\,d\mu\le M$.
 \end{essthm}
 
 \begin{essproof}[3]{Fatou's lemma}{integral:thm:fatou}
@@ -132,9 +136,9 @@ $\int2g$ is finite, it can be cancelled: $\limsup_n\int|f_n-f|\le0$.
 \begin{essthm}[2]{Bounded convergence}{integral:cor:bounded}
 Let $(X,\mathcal A,\mu)$ be a measure space with $\mu(X)<\infty$. If the $f_n$
 and $f$ are measurable functions on $X$, $f_n\to f$ almost everywhere, and
-$|f_n|\le M$ for all $n$ and a constant $M$, then $\int f_n\,d\mu\to\int
-f\,d\mu$ (dominate by the constant $M$, which is integrable on a finite
-measure space).
+$|f_n|\le M$ for all $n$ and a constant $M<\infty$, then
+$\int|f_n-f|\,d\mu\to0$ and $\int f_n\,d\mu\to\int f\,d\mu$ (dominate by the
+constant $M$, which is integrable on a finite measure space).
 \end{essthm}
 
 \begin{essmethod}[3]{pass a limit under the integral}
@@ -182,7 +186,8 @@ bounded by $g$; apply dominated convergence along any sequence $h_n\to0$.}
 \begin{essex}[2]{The Gamma function is infinitely differentiable}
   {integral:ex:gamma} For $x>0$,
 $\Gamma(x)=\int_{(0,\infty)}t^{x-1}e^{-t}\,dt$ (a Lebesgue integral). No
-single function dominates the integrand for all $x>0$, but on each $(a,b)$
+single integrable function dominates the integrand for all $x>0$, but on
+each $(a,b)$
 with $0<a<b$, $|(\log t)^kt^{x-1}e^{-t}|\le|\log t|^k(t^{a-1}+t^{b-1})e^{-t}$,
 which is integrable. Hence $\Gamma$ is continuous and infinitely
 differentiable, with $\Gamma^{(k)}(x)=\int(\log t)^kt^{x-1}e^{-t}\,dt$; in
@@ -219,14 +224,14 @@ $g\colon X\to[0,\infty]$, $\int g\,d\mu_A=\int_Ag\,d\mu$
 (\bk{integral:lem:restriction}).
 \end{essthm}
 
-\begin{essthm}[2]{Sums are integrals for counting measure}{integral:rem:families}
+\begin{essthm}[2]{Sums are integrals for counting measure}{integral:prop:counting}
 For counting measure $\#$ on $\N$ (every subset measurable) and
 $f\colon\N\to[0,\infty]$, $\int f\,d\#=\sum_{n\ge1}f(n)$. A function
 $f\colon\N\to\R$ is integrable for $\#$ if and only if
 $\sum_n|f(n)|<\infty$, and then $\int f\,d\#=\sum_nf(n)$. For a countable
 index set $I$, the integral of $a\ge0$ for counting measure is
 $\sup\{\sum_{i\in J}a_i:J\subset I\text{ finite}\}$, independent of any
-ordering of $I$.
+ordering of $I$ (\bk{integral:rem:families}).
 \end{essthm}
 
 \begin{esspitfall}
@@ -242,7 +247,13 @@ ordering of $I$.
   \item Dominated convergence needs a single $g$ that works for all $n$:
         the tents of \bk{why-measure:ex:spike} tend to $0$ with integrals
         $1$, and $\sup_nf_n\ge\frac1{4x}$ on $(0,\frac12]$ is not
-        integrable.
+        integrable. (Domination is sufficient, not necessary.)
+  \item To differentiate under the integral, the set of $x$ where
+        $\partial_tf(x,t)$ does not exist must be contained in one null
+        set for all $t$. For $f(x,t)=1$ if $x\le t$ and $0$ if $x>t$, with
+        $x\in[0,1]$ and $0<t<1$, $\partial_tf(x,t)=0$ for every $x\ne t$,
+        but $\int_{[0,1]}f(x,t)\,dx=t$ has derivative $1$
+        (p.~\pageref*{book-integral:pitfall:exceptional-set}).
   \item Integrability requires $f$ to be measurable, not only
         $\int|f|<\infty$: $f=\ind_V-\ind_{[0,1]\setminus V}$, $V$ a Vitali
         set, has $|f|=\ind_{[0,1]}$ but is not measurable. And $\int f$ is

@@ -117,11 +117,12 @@ group the $\epsilon$ according to the value $v_\epsilon$:
 \end{align*}
 \end{proof}
 
+\Needspace{6\baselineskip}
 \begin{definition}[Integral of a non-negative simple function]
 \label{integral:def:simple}
 For a simple function $\varphi=\sum_ia_i\ind_{B_i}\ge0$ (any
-representation with $a_i\ge0$; the value below does not depend on it, by
-\cref{integral:lem:representation}),
+representation with $a_i\ge0$ and $B_i\in\mathcal A$; the value below does
+not depend on it, by \cref{integral:lem:representation}),
 \[
   \int\varphi\,d\mu=\sum_ia_i\,\mu(B_i)\in[0,+\infty].
 \]
@@ -147,7 +148,8 @@ $\{\varphi_2=c\}$ are unions of intervals
 (\cref{integral:fig:level-sets}). Their lengths, computed numerically to
 four decimals, are $\figval{level-sets}{len0}$,
 $\figval{level-sets}{len1}$, $\figval{level-sets}{len2}$ and
-$\figval{level-sets}{len3}$ (they add up to $1$, the length of $[0,1]$).
+$\figval{level-sets}{len3}$ (they add up to $1$, the length of $[0,1]$, up
+to the rounding).
 By \cref{integral:def:simple},
 \[
   \int\varphi_2\,dm=0\cdot\figval{level-sets}{len0}+
@@ -172,7 +174,7 @@ partition of the $x$-axis.
   \node[bookaccent] at (0.42,0.98) {$\frac34$ on a set of length
     $\figval{level-sets}{len3}$};
   \node[bookdef] at (0.83,0.56) {$\frac12$: $\figval{level-sets}{len2}$};
-  \node[bookexample] at (0.72,0.19) {$\frac14$:
+  \node[bookexample] at (0.72,0.14) {$\frac14$:
     $\figval{level-sets}{len1}$};
 \end{tikzpicture}
 \caption{The simple function $\varphi_2=\lfloor4f\rfloor/4$ of
@@ -271,6 +273,7 @@ integral. This is enough because, as
 \cref{measurable-functions:thm:approximation} showed, simple functions
 approach any measurable $f\ge0$ from below.
 
+\Needspace{8\baselineskip}
 \begin{proposition}[First properties]
 \label{integral:prop:first}
 Let $f,g\colon X\to[0,\infty]$ be measurable.
@@ -334,9 +337,10 @@ $f\ind_E\le f\ind_F$, and the first part gives $\int_Ef\le\int_Ff$.
 (ii) For $c=0$, $cf=0$ and both sides are $0$ (also when $\int f=\infty$,
 by the convention $0\cdot\infty=0$). Let $c>0$. A simple $\varphi$ is
 below $f$ if and only if the simple function $c\varphi$ is below $cf$, and
-$\int c\varphi=c\int\varphi$ (\cref{integral:prop:simple}(i)). So the
-numbers whose supremum is $\int cf$ are $c$ times the numbers whose
-supremum is $\int f$, and $\int cf=c\int f$.
+$\int c\varphi=c\int\varphi$ (\cref{integral:prop:simple}(i)). Moreover
+every simple $\psi$ below $cf$ is of the form $c\varphi$, with
+$\varphi=\frac1c\psi$. So the numbers whose supremum is $\int cf$ are $c$
+times the numbers whose supremum is $\int f$, and $\int cf=c\int f$.
 
 (iii) Let $E_t=\{f\ge t\}$, a measurable set. The simple function
 $t\ind_{E_t}$ is below $f$: on $E_t$ its value $t$ is at most $f$, and
@@ -363,10 +367,11 @@ $\mu(\{f=\infty\})\le\frac1n\int f$. As $\int f<\infty$, the right side
 tends to $0$; hence $\mu(\{f=\infty\})=0$.
 \end{proof}
 
-Neither (iv) nor (v) says more than it states. In (v) the converse fails:
-$f(x)=\frac1x$ on $(0,1]$ is finite at every point and has $\int
-f\,dm=\infty$ (\cref{integral:exr:series} gives a similar function). And
-by (iv) and (vi), sets of measure zero are invisible to the integral:
+In (v) the converse fails: $f(x)=\frac1x$ on $(0,1]$ is finite at every
+point and has $\int f\,dm=\infty$ (\cref{integral:exr:series} proves it for
+a smaller function).
+
+By (iv) and (vi), sets of measure zero are invisible to the integral:
 \cref{integral:cor:mct}(iv) below makes this precise.
 
 % =====================================================================
@@ -434,8 +439,10 @@ with $0\le\varphi\le f$; taking the supremum over $\varphi$, $L\ge\int f$.
 
 \begin{intuition}
 The theorem says that the integral is continuous along increasing
-sequences, with no other hypothesis: no domination, no finiteness, no
-uniformity. The trick of the proof is the factor $t<1$: it leaves room for
+sequences of non-negative measurable functions, with no other hypothesis:
+no domination, no finiteness, no uniformity.
+
+The trick of the proof is the factor $t<1$: it leaves room for
 $f_n$ to catch up with $\varphi$ on a set that grows to all of $X$.
 Without it the sets need not grow to $X$: for $f_n=1-\frac1n$ (constant)
 on $[0,1]$ and $\varphi=f=1$, the set $\{f_n\ge\varphi\}$ is empty for
@@ -444,10 +451,13 @@ every $n$, whereas $\{f_n\ge t\varphi\}=[0,1]$ as soon as $1-\frac1n\ge t$.
 
 Both hypotheses matter. For a \emph{decreasing} sequence the conclusion
 can fail: $f_n=\ind_{[n,\infty)}$ decreases to $0$ on $\R$, with $\int
-f_n\,dm=\infty$ for every $n$ (\cref{integral:exr:decreasing}). And the
-functions must be non-negative for their integrals to be defined at this
-stage; \cref{integral:exr:fatou-sign} shows what goes wrong with negative
-functions.
+f_n\,dm=\infty$ for every $n$ (\cref{integral:exr:decreasing}).
+
+The functions must be non-negative for their integrals to be defined at
+this stage. For negative functions the conclusion can fail too, whatever
+definition is chosen: $-\ind_{[n,\infty)}$ \emph{increases} to $0$, whose
+integral is $0$, while the only reasonable value for the integral of
+$-\ind_{[n,\infty)}$ is $-\infty$, for every $n$.
 
 \begin{herefigure}
 \begin{tikzpicture}[x=7cm,y=0.85cm]
@@ -474,14 +484,14 @@ $\figval{mct-truncation}{int1}$, $\figval{mct-truncation}{int2}$,
 $\figval{mct-truncation}{int3}$, $\figval{mct-truncation}{int4}$ for
 $n=1,\dots,4$, increasing to
 $\int_0^1f\,dm=2$, although $f$ is unbounded. Data and integrals from
-\texttt{tools/review\_figures.py}.}
+\texttt{tools/chapters\_02\_17\_figures.py}.}
 \label{integral:fig:mct}
 \end{herefigure}
 
 In \cref{integral:fig:mct} the limit function $f(x)=1/\sqrt x$ is
-unbounded, and no Riemann sum can handle it directly; monotone convergence
-computes its integral as the limit of the integrals of the bounded
-functions $\min(f,n)$.
+unbounded, so it is not Riemann integrable, whatever value it is given at
+$0$; monotone convergence computes its integral as the limit of the
+integrals of the bounded functions $\min(f,n)$.
 
 \begin{corollary}[Consequences of monotone convergence]
 \label{integral:cor:mct}
@@ -545,12 +555,23 @@ So $\nu$ is a measure. If $\mu(E)=0$, then $\nu(E)=\int_Ef=0$ by
 \end{proof}
 
 In (v), $f$ is called a \emph{density} of $\nu$ with respect to $\mu$. For
-$f=\ind_A$ the measure $\nu$ is the restriction $E\mapsto\mu(E\cap A)$.
-On $\R$ with Lebesgue measure and $f(x)=e^{-x}\ind_{[0,\infty)}(x)$, one
-finds $\nu((-\infty,x])=\int_{[0,x]}e^{-s}\,dm(s)=1-e^{-x}$ for $x\ge0$
-(by \cref{integral:prop:riemann} below): $\nu$ is the exponential
-distribution of \cref{measurable-functions:ex:exponential}.
-\Cref{ch:signed-rn} characterises the measures that have a density.
+$f=\ind_A$, with $A\in\mathcal A$, the measure $\nu$ is the restriction
+$E\mapsto\mu(E\cap A)$.
+
+For example, on $\mathcal B(\R)$ with $\mu=m$, take
+$f(x)=e^{-x}\ind_{[0,\infty)}(x)$. Then $\nu((-\infty,x])=0$ for $x<0$ and,
+by \cref{integral:prop:riemann} below,
+\[
+  \nu((-\infty,x])=\int_{[0,x]}e^{-s}\,dm(s)=1-e^{-x}
+  \qquad\text{for }x\ge0 .
+\]
+Letting $x\to\infty$, $\nu(\R)=1$. So $\nu$ is a probability measure with
+the distribution function of the exponential distribution of
+\cref{measurable-functions:ex:exponential}; therefore, by
+\cref{measure-spaces:cor:distributions}, $\nu$ is this distribution.
+
+\Cref{ch:signed-rn} characterises the finite measures that have a density
+with respect to a given $\sigma$-finite measure.
 
 \begin{lemma}[Integrals for a restricted measure]
 \label{integral:lem:restriction}
@@ -613,7 +634,8 @@ $\int h_y=\lim_n\int(\varphi_n)_y=\lim_n\int\varphi_n=\int h$.
 
 \begin{keyidea}[The standard machine]
 The last two proofs have the same shape, which returns throughout the
-book. To prove that a formula holds for every measurable function:
+book. To prove that a formula between integrals holds for every
+non-negative measurable function, and then for every integrable one:
 \begin{enumerate}
   \item prove it for indicator functions $\ind_E$, $E\in\mathcal A$,
         where it is a statement about sets;
@@ -626,9 +648,10 @@ book. To prove that a formula holds for every measurable function:
   \item extend it to integrable $f$ by writing $f=f^+-f^-$
         (\cref{integral:sec:integrable}).
 \end{enumerate}
-The same steps prove the change of variables for image measures (\cref{integral:thm:pushforward}), Tonelli's
-and Fubini's theorems (\cref{ch:products}) and the formulas for
-expectations (\cref{ch:expectation}).
+The same steps prove the change of variables for image measures
+(\cref{integral:thm:pushforward}), Tonelli's and Fubini's theorems
+(\cref{ch:products}) and the formulas for expectations
+(\cref{ch:expectation}).
 \end{keyidea}
 
 \begin{example}[The integral through level sets]
@@ -638,7 +661,7 @@ Let $f(x)=0.5+0.35\sin(2\pi x)+0.1x$ on $[0,1]$ and $\varphi_n=\lfloor
 \cref{integral:sec:simple} the integral of $\varphi_2$ was computed from
 the lengths of its four level sets (\cref{integral:fig:level-sets}):
 $\int\varphi_2\,dm\approx\figval{level-sets}{int2}$. The same computation,
-with $2^n$ level sets, gives
+with one level set for each value of $\varphi_n$, gives
 $\int\varphi_3\approx\figval{level-sets}{int3}$,
 $\int\varphi_6\approx\figval{level-sets}{int6}$ and
 $\int\varphi_{10}\approx\figval{level-sets}{int10}$. Since
@@ -722,18 +745,32 @@ $k\to\infty$,
 Unlike monotone convergence, Fatou's lemma asks nothing of the sequence
 except non-negativity; the price is an inequality instead of an equality.
 
-\paragraph{The form used most often.} If $f_n\ge0$ are measurable,
-$f_n\to f$ almost everywhere, and $\int f_n\,d\mu\le M$ for every $n$,
-then
+The lemma is often used in the following form.
+
+\begin{corollary}[A bound on the integrals passes to the limit]
+\label{integral:cor:fatou-bound}
+Let $f_n,f\colon X\to[0,\infty]$ be measurable, with $f_n\to f$ almost
+everywhere, and suppose that $\int f_n\,d\mu\le M$ for every $n$, with a
+constant $M<\infty$. Then $\int f\,d\mu\le M$; in particular $f$ is finite
+almost everywhere.
+\end{corollary}
+
+\begin{proof}
+Let $N$ be a null set such that $f_n(x)\to f(x)$ for every $x\notin N$.
+Then $f=\liminf_nf_n$ outside $N$. By \cref{integral:cor:mct}(iv), then
+Fatou's lemma,
 \[
-  \int f\,d\mu\le M .
+  \int f\,d\mu=\int\liminf_{n\to\infty}f_n\,d\mu
+  \le\liminf_{n\to\infty}\int f_n\,d\mu\le M .
 \]
-Indeed, if $f_n\to f$ outside a null set $N$, then $f=\liminf_nf_n$
-outside $N$, so by \cref{integral:cor:mct}(iv) and Fatou's lemma
-$\int f=\int\liminf_nf_n\le\liminf_n\int f_n\le M$. (Here $f$ is assumed
-measurable and non-negative; this is automatic if the convergence holds
-everywhere.) A bound on the integrals of the $f_n$ passes to the limit,
-even when the integrals themselves do not converge to $\int f$.
+So $\int f<\infty$; hence, by \cref{integral:prop:first}(v), $f<\infty$
+almost everywhere.
+\end{proof}
+
+If the convergence holds at every point, there is no need to assume that
+$f$ is measurable and non-negative: both follow from the same properties of
+the $f_n$. The integrals $\int f_n$ need not converge to $\int f$, as the
+next example shows.
 
 \begin{example}[Fatou's inequality can be strict]
 \label{integral:ex:fatou-strict}
@@ -744,7 +781,10 @@ They satisfy $f_n(x)\to0$ for every $x$ (for $x>0$, $f_n(x)=0$ as soon as
 $\frac1n\le x$) and $\int f_n\,dm=\frac12\cdot\frac1n\cdot2n=1$
 (\cref{integral:prop:riemann}). So $\int\liminf_nf_n=0$ and
 $\liminf_n\int f_n=1$: Fatou's inequality reads $0\le1$, and is strict.
-Mass can disappear in the limit, but not appear. On $\R$, the functions
+For non-negative functions, mass can disappear in the limit, but not
+appear.
+
+On $\R$, the functions
 $\ind_{[n,n+1]}$ do the same by escaping to infinity: they tend to $0$ at
 every point and each has integral $1$. For functions of both signs the
 inequality can fail (\cref{integral:exr:fatou-sign}).
@@ -771,6 +811,7 @@ $0\le f^\pm\le|f|$, so $\int f^\pm\le\int|f|<\infty$ by monotonicity
 (\cref{integral:prop:first}(i)).
 \end{proof}
 
+\Needspace{8\baselineskip}
 \begin{definition}[Integrable function, integral]
 \label{integral:def:integrable}
 A measurable $f\colon X\to[-\infty,\infty]$ is \emph{integrable} if
@@ -796,10 +837,18 @@ the restriction to $E$ of a measurable $f$ on $X$, then $\tilde h=
 f\ind_E$, so this is the integral $\int_Ef\,d\mu$ defined above.
 \end{definition}
 
+So $\int f\,d\mu$ has a meaning in two cases: $f\ge0$, with a value in
+$[0,\infty]$, or $f$ integrable, with a value in $\R$. When exactly one of
+$\int f^+$ and $\int f^-$ is infinite, some books (Axler,
+Definition~3.18) set $\int f=+\infty$ or $-\infty$; for a function of both
+signs we do not use this extension.
+
 \pagelabel{integral:par:translation-integrable}For instance, translation
-invariance (\cref{integral:lem:translation}) extends to integrable $h$ on $\R^d$: the positive and negative parts of
-$h(\cdot+y)$ are $h^+(\cdot+y)$ and $h^-(\cdot+y)$, whose integrals are
-those of $h^+$ and $h^-$, so $\int h(x+y)\,dx=\int h(x)\,dx$.
+invariance (\cref{integral:lem:translation}) extends to integrable $h$ on
+$\R^d$. The positive and negative parts of $h(\cdot+y)$ are
+$h^+(\cdot+y)$ and $h^-(\cdot+y)$, which are measurable and whose integrals
+are those of $h^+$ and $h^-$, hence finite. So $h(\cdot+y)$ is integrable,
+and $\int h(x+y)\,dx=\int h(x)\,dx$.
 
 An integrable function is finite almost everywhere
 (\cref{integral:prop:first}(v)); changing it on a null set, in a way that
@@ -890,12 +939,16 @@ $(0,1]$ is measurable and not integrable, since $\int|f|\,dm=\infty$.
 $|f|$ can be measurable when $f$ is not
 (\cref{measurable-functions:exr:abs}), so ``$\int|f|<\infty$'' alone does
 not make $f$ integrable: measurability of $f$ is part of the definition.
+
 And $\int f$ is not defined when $\int f^+=\int f^-=\infty$, even though
-it might be tempting to cancel: $\frac{\sin x}{x}$ on $[0,\infty)$ is such
-a function (the pitfall \emph{Conditional convergence},
-p.~\pageref{why-measure:pitfall:sinc}).
+it might be tempting to cancel. The function $f(x)=\frac{\sin x}{x}$ on
+$(0,\infty)$ is of this kind. Indeed (the pitfall \emph{Conditional
+convergence}, p.~\pageref{why-measure:pitfall:sinc}), as $c\to\infty$ the
+sum of $\int_{(0,c]}f^+$ and $\int_{(0,c]}f^-$ tends to $\infty$, while
+their difference has a finite limit; so both tend to $\infty$.
 \end{pitfall}
 
+\Needspace{14\baselineskip}
 % =====================================================================
 \section{The dominated convergence theorem}
 \label{integral:sec:dct}
@@ -903,14 +956,19 @@ p.~\pageref{why-measure:pitfall:sinc}).
 
 \begin{theorem}[Dominated convergence]
 \label{integral:thm:dct}
-Let $f_n,f$ be measurable, with $f_n\to f$ almost everywhere, and suppose
-there is an integrable $g$ with $|f_n|\le g$ almost everywhere, for every
-$n$. Then $f$ is integrable,
+Let $f_n,f\colon X\to[-\infty,\infty]$ be measurable, with $f_n\to f$
+almost everywhere, and suppose there is an integrable $g$ with
+$|f_n|\le g$ almost everywhere, for every $n$. Then $f$ is integrable,
 \[
   \int|f_n-f|\,d\mu\to0,\qquad\text{and}\qquad\int f_n\,d\mu\to\int
   f\,d\mu .
 \]
 \end{theorem}
+
+The functions $f_n$ and $f$ are finite almost everywhere, because $g$ is
+(\cref{integral:prop:first}(v)). In $\int|f_n-f|\,d\mu$ the function
+$f_n-f$ is given the value $0$ on the null set where $f_n$ or $f$ is
+infinite, and $\infty-\infty$ does not occur.
 
 \begin{proof}
 \emph{Step 1: removing the exceptional sets.} There are countably many
@@ -951,8 +1009,8 @@ Since $\int2g<\infty$, it can be subtracted from both sides:
 $\limsup_n\int|f_n-f|\le0$. As these integrals are non-negative,
 $\int|f_n-f|\,d\mu\to0$.
 
-\emph{Step 4: the integrals converge.} By linearity and
-\cref{integral:thm:linearity},
+\emph{Step 4: the integrals converge.} By linearity and the inequality
+$|\int h|\le\int|h|$ (\cref{integral:thm:linearity}),
 \[
   \Bigl|\int f_n-\int f\Bigr|=\Bigl|\int(f_n-f)\Bigr|\le\int|f_n-f|\to0 .
   \qedhere
@@ -1031,8 +1089,7 @@ dominated convergence,
 \]
 No antiderivative of $f_n$ was needed: only the limit of the integrands
 and one bound that does not depend on $n$
-(\cref{integral:fig:dct-example}).
-
+(\cref{integral:fig:dct-example}).\withnextfigure
 \begin{herefigure}
 \begin{tikzpicture}[x=1.5cm,y=4cm]
   \draw[->] (0,0) -- (8.4,0) node[right] {$x$};
@@ -1080,25 +1137,32 @@ label is at the left end of its curve.}
 \begin{keyidea}[Three convergence theorems]
 \begin{itemize}
   \item \emph{Monotone convergence}: increasing, non-negative; no other
-        condition; the limit integral may be $+\infty$.
+        condition; the integral of the limit may be $+\infty$.
   \item \emph{Fatou}: non-negative; only an inequality, mass can be lost
         but not created.
   \item \emph{Dominated convergence}: any sign, pointwise a.e.; one
         integrable function above all $|f_n|$.
 \end{itemize}
-The tents of \cref{why-measure:ex:spike} have no integrable dominating
-function: $\sup_nf_n\ge\frac1{4x}$ on $(0,\frac12]$, which is not
-integrable (\cref{integral:fig:envelope}), which is why their integrals do
-not follow their limit.
-\end{keyidea}
+The last condition cannot be dropped. The tents $f_n$ of
+\cref{why-measure:ex:spike} tend to $0$ with integrals $1$; no integrable
+function dominates them, since $\sup_nf_n(x)\ge\frac1{4x}$ on
+$(0,\frac12]$ and $x\mapsto\frac1{4x}$ is not integrable there
+(\cref{integral:fig:envelope}).
 
+Domination is a sufficient condition, not a necessary one:
+$\int|f_n-f|\to0$ can hold for a sequence that no integrable function
+dominates (\cref{convergence:exr:ui-not-dominated}).
+\end{keyidea}
 
 \begin{example*}[No integrable function dominates the tents]
 \pagelabel{integral:box:envelope}
 Recall that the tents $f_n$ of \cref{why-measure:ex:spike} satisfy
-$f_n(x)=4n^2x$ for $0\le x\le\frac1{2n}$. Let $F=\sup_nf_n$; a function
-$g$ with $f_n\le g$ for every $n$ satisfies $g\ge F$. We show that
-$F(x)\ge\frac1{4x}$ for $0<x\le\frac12$. Fix such an $x$ and let
+$f_n(x)=4n^2x$ for $0\le x\le\frac1{2n}$. Let $F=\sup_nf_n$. If a function
+$g$ satisfies $f_n\le g$ almost everywhere, for every $n$, then $g\ge F$
+almost everywhere, because a countable union of null sets is null.
+
+We show that $F(x)\ge\frac1{4x}$ for $0<x\le\frac12$. Fix such an $x$ and
+let
 $n=\lfloor\frac1{2x}\rfloor$, an integer with $n\ge1$ and $n\le\frac1{2x}$,
 that is, $x\le\frac1{2n}$. Then $f_n(x)=4n^2x$. Moreover $n\ge\frac1{4x}$:
 if $x\le\frac14$, then $n>\frac1{2x}-1\ge\frac1{2x}-\frac1{4x}=\frac1{4x}$
@@ -1108,13 +1172,13 @@ $n=1>\frac1{4x}$. Hence
   F(x)\ge f_n(x)=4n^2x=n\cdot4nx\ge n\cdot4\cdot\frac1{4x}\cdot x=n
   \ge\frac1{4x} .
 \]
-The function $\frac1{4x}$ is not integrable on $(0,\frac12]$: by
+The function $x\mapsto\frac1{4x}$ is not integrable on $(0,\frac12]$: by
 monotonicity and \cref{integral:prop:riemann}, for $0<a<\frac12$,
 \[
   \int_{(0,1/2]}\frac{dm(x)}{4x}\ge\int_a^{1/2}\frac{dx}{4x}
   =\frac14\log\frac1{2a}\longrightarrow+\infty\quad\text{as }a\to0 .
 \]
-So $\int g\,dm=\infty$ for every $g$ that dominates all the tents
+So $\int g\,dm=\infty$ for every measurable $g$ that dominates all the tents
 (\cref{integral:fig:envelope}), and dominated convergence does not apply
 to them.
 
@@ -1141,7 +1205,7 @@ $\frac1{4x}$ on $(0,\frac12]$ (dashed), whose integral over
 $[a,\frac12]$ is $\frac14\log\frac1{2a}$: $\figval{tent-envelope}{a1}$,
 $\figval{tent-envelope}{a2}$, $\figval{tent-envelope}{a3}$ for
 $a=10^{-1},10^{-2},10^{-3}$, without bound as $a\to0$. Data from
-\texttt{tools/review\_figures.py}.}
+\texttt{tools/chapters\_02\_17\_figures.py}.}
 \label{integral:fig:envelope}
 \end{herefigure}
 \end{example*}
@@ -1149,7 +1213,8 @@ $a=10^{-1},10^{-2},10^{-3}$, without bound as $a\to0$. Data from
 \begin{corollary}[Bounded convergence]
 \label{integral:cor:bounded}
 If $\mu(X)<\infty$, $f_n$ and $f$ are measurable, $f_n\to f$ almost
-everywhere and $|f_n|\le M$ for all $n$, then $\int f_n\to\int f$.
+everywhere and $|f_n|\le M$ for all $n$, with a constant $M<\infty$, then
+$f$ is integrable, $\int|f_n-f|\to0$ and $\int f_n\to\int f$.
 \end{corollary}
 
 \begin{proof}
@@ -1158,9 +1223,9 @@ $\int M\,d\mu=M\mu(X)<\infty$. It dominates every $|f_n|$, so
 \cref{integral:thm:dct} applies.
 \end{proof}
 
-On a space of infinite measure a constant is not integrable, and the
-corollary fails: on $\R$, $f_n=\ind_{[n,n+1]}$ is bounded by $1$ and tends
-to $0$ at every point, with $\int f_n\,dm=1$.
+On a space of infinite measure a constant $M>0$ is not integrable, and the
+conclusion can fail: on $\R$, $f_n=\ind_{[n,n+1]}$ is bounded by $1$ and
+tends to $0$ at every point, with $\int f_n\,dm=1$.
 
 \begin{theorem}[Continuity of integrals depending on a parameter]
 \label{integral:thm:continuity}
@@ -1244,6 +1309,32 @@ Since this holds for every sequence $t_n\to t$ in $I\setminus\{t\}$, $F$
 is differentiable at $t$ with the stated derivative.
 \end{proof}
 
+\begin{pitfall}[The exceptional set must not depend on the parameter]
+\pagelabel{integral:pitfall:exceptional-set}
+\Cref{integral:thm:differentiation} remains true if its hypotheses on
+$\partial_tf$ hold only for $x$ outside one null set $N$, the same for all
+$t$: replacing $f$ by $0$ on $N\times I$ changes no integral, and the new
+function satisfies the hypotheses for every $x$.
+
+It is not enough that, for each $t$, the derivative $\partial_tf(x,t)$
+exists for almost every $x$. On $X=[0,1]$ with Lebesgue measure and
+$I=(0,1)$, let $f(x,t)=1$ if $x\le t$ and $f(x,t)=0$ if $x>t$. For each $t$
+and each $x\ne t$, the function $s\mapsto f(x,s)$ is constant near $t$, so
+$\partial_tf(x,t)=0$: the derivative exists for almost every $x$, and is
+bounded by $g=0$. But
+\[
+  F(t)=m([0,t])=t,\qquad F'(t)=1\ne0=\int_{[0,1]}\partial_tf(x,t)\,dm(x).
+\]
+The exceptional set $\{t\}$ is null for each $t$, but moves with $t$, and
+these sets together cover $(0,1)$. The step of the proof that fails is the
+mean value theorem: $s\mapsto f(x,s)$ jumps at $s=x$.
+
+For continuity there is no such danger: in \cref{integral:thm:continuity}
+the exceptional sets may depend on $t$ and on $t_0$. For the function $f$
+above, $t\mapsto f(x,t)$ is continuous at $t_0$ for every $x\ne t_0$, and
+$F(t)=t$ is indeed continuous.
+\end{pitfall}
+
 \begin{example}[The Gamma function is infinitely differentiable]
 \label{integral:ex:gamma}
 For $x>0$ let
@@ -1268,8 +1359,10 @@ and $t^{x-1}\le t^{b-1}$ if $t\ge1$, so
   \bigl|(\log t)^kt^{x-1}e^{-t}\bigr|\le g_k(t),\qquad
   g_k(t)=|\log t|^k\bigl(t^{a-1}+t^{b-1}\bigr)e^{-t}.
 \]
-No single function works for all $x>0$: as $x\to0$ the integrand blows up
-near $t=0$, and as $x\to\infty$ it grows like $t^{x-1}$ for large $t$.
+No single integrable function works for all $x>0$: a function that is at
+least $t^{x-1}e^{-t}$ for every $x>0$ is, letting $x\to0$, at least
+$t^{-1}e^{-t}\ge e^{-1}t^{-1}$ on $(0,1)$, which is not integrable there
+(and, letting $x\to\infty$, it is infinite for every $t>1$).
 
 \emph{Step 2: $g_k$ is integrable.} The function $g_k$ is continuous on
 $(0,\infty)$, hence measurable. We bound it separately on $(0,1]$ and on
@@ -1277,11 +1370,11 @@ $[1,\infty)$.
 
 \emph{On $(0,1]$.} The continuous function $t^{a/2}|\log t|^k$ tends to
 $0$ as $t\to0^+$ (a power beats a logarithm), so it is bounded on $(0,1]$,
-by $C$ say. For $0<t\le1$ we have $t^{b-1}\le t^{a-1}$ (as $b>a$) and
+by $C_1$ say. For $0<t\le1$ we have $t^{b-1}\le t^{a-1}$ (as $b>a$) and
 $e^{-t}\le1$, so
 \[
   g_k(t)\le|\log t|^k\cdot2t^{a-1}
-  =2\bigl(t^{a/2}|\log t|^k\bigr)\,t^{a/2-1}\le2C\,t^{a/2-1} .
+  =2\bigl(t^{a/2}|\log t|^k\bigr)\,t^{a/2-1}\le2C_1\,t^{a/2-1} .
 \]
 By monotone convergence and \cref{integral:prop:riemann},
 \[
@@ -1292,13 +1385,13 @@ By monotone convergence and \cref{integral:prop:riemann},
 \emph{On $[1,\infty)$.} Here $0\le\log t\le t$ and $t^{a-1}\le t^{b-1}$,
 so $g_k(t)\le t^k\cdot2t^{b-1}e^{-t}=2t^{k+b-1}e^{-t}$. The continuous
 function $t^{k+b+1}e^{-t}$ tends to $0$ at infinity (an exponential beats
-a power), so it is bounded on $[1,\infty)$, by $C'$ say. Then
+a power), so it is bounded on $[1,\infty)$, by $C_2$ say. Then
 \begin{gather*}
-  g_k(t)\le2\bigl(t^{k+b+1}e^{-t}\bigr)\,t^{-2}\le2C'\,t^{-2},\\
+  g_k(t)\le2\bigl(t^{k+b+1}e^{-t}\bigr)\,t^{-2}\le2C_2\,t^{-2},\\
   \int_{[1,\infty)}t^{-2}\,dm(t)=\lim_{n\to\infty}\int_1^nt^{-2}\,dt
   =\lim_{n\to\infty}\Bigl(1-\frac1n\Bigr)=1 .
 \end{gather*}
-Adding the two parts, $\int_{(0,\infty)}g_k\,dm\le2C\cdot\frac2a+2C'<
+Adding the two parts, $\int_{(0,\infty)}g_k\,dm\le2C_1\cdot\frac2a+2C_2<
 \infty$.
 
 \emph{Step 3: continuity and derivatives.} Let $f_k(t,x)=(\log
@@ -1321,13 +1414,31 @@ non-negative function with integral $0$ vanishes almost everywhere
 \end{example}
 
 \begin{mlthread}[Gradients of expectations, justified]
-\Cref{integral:thm:differentiation}, applied coordinate by coordinate, is
-the precise form of the exchange $\nabla_\theta\E[\ell(Z,\theta)]=
-\E[\nabla_\theta\ell(Z,\theta)]$ mentioned in \cref{ch:why-measure}: it is
-valid when the partial derivatives of the loss are bounded, uniformly in
-$\theta$ on a neighbourhood, by an integrable function of the data $Z$.
-For a loss with bounded gradients (as for many classification losses with
-bounded inputs) this is automatic.
+\Cref{integral:thm:differentiation}, applied to one coordinate of $\theta$
+at a time, is the precise form of the exchange
+$\nabla_\theta\E[\ell(Z,\theta)]=\E[\nabla_\theta\ell(Z,\theta)]$
+mentioned in \cref{ch:why-measure}. The exchange is valid when
+\begin{itemize}
+  \item $\ell(Z,\theta)$ is integrable for every $\theta$;
+  \item the partial derivatives of $\theta\mapsto\ell(z,\theta)$ exist for
+        every $z$ and every $\theta$;
+  \item near each $\theta$, they are bounded by an integrable function of
+        the data $Z$, the same for all parameters in a neighbourhood of
+        $\theta$.
+\end{itemize}
+For the logistic loss of a linear model with bounded inputs, the gradients
+are bounded by a constant, and the last condition is automatic: a constant
+is integrable on a probability space.
+
+A loss with kinks (the hinge loss, a network with ReLU units) does not
+satisfy the second condition: at each $\theta$ the derivative may fail to
+exist for some $z$, and this set moves with $\theta$ (the pitfall \emph{The
+exceptional set must not depend on the parameter},
+p.~\pageref{integral:pitfall:exceptional-set}). If the difference quotients
+of $\theta\mapsto\ell(z,\theta)$ are bounded by an integrable $L(z)$, that
+is, if the loss is Lipschitz in $\theta$ with constant $L(z)$, dominated
+convergence applies to them directly, and the exchange holds at each
+$\theta$ where the gradient exists for almost every $z$.
 \end{mlthread}
 
 % =====================================================================
@@ -1335,8 +1446,9 @@ bounded inputs) this is automatic.
 \label{integral:sec:special}
 % =====================================================================
 
-\paragraph{The Riemann integral.} The new integral agrees with the old one
-wherever the old one is defined.
+\paragraph{The Riemann integral.} The new integral agrees with the Riemann
+integral on a closed bounded interval $[a,b]$. (Improper integrals are
+compared in \cref{ch:riemann-lebesgue}.)
 
 \begin{proposition}[Riemann and Lebesgue integrals agree]
 \label{integral:prop:riemann}
@@ -1381,30 +1493,56 @@ $\int_{[a,b]}f\,dm=\int_a^bf$.
 \Cref{ch:riemann-lebesgue} shows that the measurability assumption is
 automatic: every Riemann integrable function is Lebesgue measurable.
 
-\paragraph{Sums.} For counting measure on $\N$, every function is
-measurable, and for $f\colon\N\to[0,\infty]$,
+\paragraph{Sums.} The counting measure $\#$ on $\N$ is defined on all the
+subsets of $\N$ (\cref{measure-spaces:ex:measures}), so every function on
+$\N$ is measurable.
+
+\Needspace{8\baselineskip}
+\begin{proposition}[Sums are integrals for counting measure]
+\label{integral:prop:counting}
+Let $\#$ be the counting measure on $\N$.
+\begin{enumerate}
+  \item For every $f\colon\N\to[0,\infty]$,
 \begin{equation}
 \label{integral:eq:counting}
   \int f\,d\#=\sum_{n=1}^{\infty}f(n).
 \end{equation}
-Indeed $f=\sum_nf(n)\ind_{\{n\}}$, so by the series form of monotone
-convergence (\cref{integral:cor:mct}(iii)) it suffices that
-$\int c\ind_{\{n\}}\,d\#=c$ for $c\in[0,\infty]$. For finite $c$ this is
-the integral of a simple function, $c\,\#(\{n\})=c$; for $c=\infty$, the
-simple functions $k\ind_{\{n\}}\le\infty\ind_{\{n\}}$ give
-$\int\infty\ind_{\{n\}}\,d\#\ge k$ for every $k$. Applied to $|f|$, this
-shows that a function $f\colon\N\to\R$ is integrable for counting measure
-exactly when $\sum_n|f(n)|<\infty$; and then, applied to $f^+$ and $f^-$,
-$\int f\,d\#=\sum_nf^+(n)-\sum_nf^-(n)=\sum_nf(n)$, the difference of two
-convergent series being the sum of the absolutely convergent series. So the
-theory of absolutely convergent series is a
-special case of integration, and the convergence theorems become theorems
-about series.
+  \item A function $f\colon\N\to\R$ is integrable for $\#$ if and only if
+        $\sum_n|f(n)|<\infty$, and then
+        $\int f\,d\#=\sum_{n=1}^{\infty}f(n)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Since $f=\sum_nf(n)\ind_{\{n\}}$, the series form of monotone
+convergence (\cref{integral:cor:mct}(iii)) gives
+$\int f\,d\#=\sum_n\int f(n)\ind_{\{n\}}\,d\#$. It remains to prove that
+$\int c\ind_{\{n\}}\,d\#=c$ for $n\in\N$ and $c\in[0,\infty]$.
+
+For finite $c$ this is the integral of a simple function,
+$c\,\#(\{n\})=c$. For $c=\infty$, the simple functions
+$k\ind_{\{n\}}\le\infty\ind_{\{n\}}$ give
+$\int\infty\ind_{\{n\}}\,d\#\ge k$ for every $k\in\N$, so this integral is
+$\infty$.
+
+(ii) By (i) applied to $|f|$, $\int|f|\,d\#=\sum_n|f(n)|$; so $f$ is
+integrable if and only if $\sum_n|f(n)|<\infty$. In this case, by (i)
+applied to $f^+$ and $f^-$,
+\[
+  \int f\,d\#=\sum_{n=1}^{\infty}f^+(n)-\sum_{n=1}^{\infty}f^-(n)
+  =\sum_{n=1}^{\infty}\bigl(f^+(n)-f^-(n)\bigr)=\sum_{n=1}^{\infty}f(n),
+\]
+where the two series converge, their terms being at most $|f(n)|$.
+\end{proof}
+
+So the theory of absolutely convergent series is a special case of
+integration, and the convergence theorems become theorems about series.
 
 \begin{remark}[Summable families and series]
 \label{integral:rem:families}
-Let $I$ be a countable set with counting measure $\#$ on $\Pow(I)$. A
-family $(a_i)_{i\in I}$ of real numbers is a function $a\colon I\to\R$.
+Let $I$ be a countable set, finite or infinite, with counting measure $\#$
+on $\Pow(I)$. A family $(a_i)_{i\in I}$ of real numbers is a function
+$a\colon I\to\R$.
 If $a_i\ge0$ for all $i$, then
 \[
   \int_Ia\,d\#=\sup\Bigl\{\sum_{i\in J}a_i:J\subset I\text{ finite}\Bigr\},
@@ -1413,11 +1551,14 @@ the sum of a non-negative family. Indeed, for finite $J$,
 $\sum_{i\in J}a_i=\int a\ind_J\,d\#\le\int a\,d\#$ by monotonicity;
 conversely, if $i_1,i_2,\dots$ is an enumeration of $I$, then
 $a=\sum_ka_{i_k}\ind_{\{i_k\}}$, and as for \eqref{integral:eq:counting},
-$\int a\,d\#=\lim_N\sum_{k\le N}a_{i_k}$, a limit of sums over finite sets.
-In particular the sum does not depend on any ordering of $I$. A family is
-\emph{summable} when $\sum_{i\in I}|a_i|<\infty$, that is, when $a$ is
-integrable for $\#$, and its sum is then $\int a\,d\#$. The theory of
-summable families is the Lebesgue integral for counting measure:
+$\int a\,d\#=\lim_N\sum_{k\le N}a_{i_k}$, a limit of sums over finite sets
+(for a finite set $I$, this is the finite sum).
+In particular the sum does not depend on any ordering of $I$.
+
+A family is \emph{summable} when $\sum_{i\in I}|a_i|<\infty$, that is, when
+$a$ is integrable for $\#$, and its sum is then $\int a\,d\#$. The theory
+of countable summable families is the Lebesgue integral for counting
+measure:
 \begin{center}
 \small
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X
@@ -1449,8 +1590,8 @@ Riemann's rearrangement theorem
 \bottomrule
 \end{tabularx}
 \end{center}
-A series is not a family: its sum depends on the order of $\N$, and it
-plays the role of the improper integral. A series that converges but not
+A series is not a family: its sum is a limit taken in the order of $\N$,
+and it plays the role of the improper integral. A series that converges but not
 absolutely, such as $\sum_n(-1)^{n+1}/n$, is in the position of
 $\int_0^\infty\frac{\sin x}{x}\,dx$ (the pitfall \emph{Conditional convergence},
 p.~\pageref{why-measure:pitfall:sinc}): it
@@ -1461,8 +1602,8 @@ Theorem~4.24) is the
 counterpart of the fact that such an integral depends on how $[0,\infty)$
 is exhausted. In particular, a real series whose sum is the same in every
 order converges absolutely: for real families, ``independent of the
-order'' and ``absolutely summable'' mean the same. In
-infinite-dimensional Banach spaces they do not (A.~Dvoretzky and
+order'' and ``absolutely summable'' mean the same. In an
+infinite-dimensional Banach space they never do (A.~Dvoretzky and
 C.~A. Rogers, ``Absolute and unconditional convergence in normed linear
 spaces'', \emph{Proc.\ Nat.\ Acad.\ Sci.\ USA} 36, 1950), which is one of the
 difficulties of integrating vector-valued
@@ -1474,8 +1615,9 @@ any measure theory, for index sets of any size (Chapter~4, section
 series, monotone convergence and Tannery's theorem as exercises), and its
 Chapter~8 (section \emph{Series, summable families and the Lebesgue
 integral}) shows that a series is literally the improper Riemann integral of
-the step function $x\mapsto a_{\lfloor x\rfloor}$, which turns the last two
-rows of the table into identities.
+the step function $x\mapsto a_{\lfloor x\rfloor}$ on $[0,\infty)$ (for a
+series $\sum_{n\ge0}a_n$), which turns the row of the table on series into
+an identity.
 \end{remark}
 
 \paragraph{Push-forward.} If $T\colon X\to Y$ is measurable, integrals
@@ -1528,10 +1670,13 @@ So $g\circ T\in\mathcal L^1(\mu)$, and subtracting the equality for $g^-$
 from the equality for $g^+$ gives the formula for $g$.
 \end{proof}
 
-For a random variable $X$ with law $\Prob_X$, this says
+For a random variable $X$ with law $\Prob_X$ and a Borel function
+$g\colon\R\to\R$, non-negative or integrable for $\Prob_X$, this says
 $\int_\Omega g(X)\,d\Prob=\int_\R g\,d\Prob_X$: the expectation of
 $g(X)$ can be computed on $\R$ from the distribution alone
-(\cref{ch:expectation}). For the die of
+(\cref{ch:expectation}).
+
+For the die of
 \cref{measurable-functions:sec:random}, with $X=1$ on odd faces and $0$
 on even faces, $\Prob_X=\frac12\delta_0+\frac12\delta_1$, and for
 $g(x)=x^2$ the two sides are
@@ -1565,12 +1710,13 @@ in 4.7.
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item $\int\sum c_i\ind_{A_i}=\sum c_i\mu(A_i)$ for simple
-        $\varphi\ge0$, independently of the representation;
+  \item $\int\sum_ia_i\ind_{B_i}\,d\mu=\sum_ia_i\mu(B_i)$ for $a_i\ge0$ and
+        $B_i\in\mathcal A$, independently of the representation;
         $\int f=\sup\{\int\varphi:0\le\varphi\le f\}$ for measurable
         $f\ge0$; $\int f=\int f^+-\int f^-$ when $\int|f|<\infty$.
   \item Null sets do not matter; Markov's inequality
-        $\mu(f\ge t)\le\frac1t\int f$; $\int f=0$ iff $f=0$ a.e.
+        $\mu(\{f\ge t\})\le\frac1t\int f$ for $f\ge0$ and $t>0$; for
+        $f\ge0$, $\int f=0$ if and only if $f=0$ a.e.
   \item Monotone convergence: $0\le f_n\uparrow f$ implies
         $\int f_n\uparrow\int f$. Hence additivity, series of non-negative
         functions, and measures with densities.
@@ -1581,8 +1727,8 @@ in 4.7.
         function needed only locally in the parameter ($\Gamma$ is
         infinitely differentiable).
   \item The integral agrees with the Riemann integral on Riemann
-        integrable measurable functions, is a sum for counting measure,
-        and transforms by $\int g\,d(T_*\mu)=\int g\circ T\,d\mu$.
+        integrable measurable functions on $[a,b]$, is a sum for counting
+        measure, and transforms by $\int g\,d(T_*\mu)=\int g\circ T\,d\mu$.
 \end{itemize}
 \end{chaptersummary}
 
@@ -1608,8 +1754,9 @@ power grows?
 \begin{exercise}[Monotone convergence needs increasing sequences]
 \label{integral:exr:decreasing}
 Let $f_n=\ind_{[n,\infty)}$ on $\R$. Show that $f_n\downarrow0$ but
-$\int f_n\,dm=\infty$ for all $n$. Show that for decreasing
-$f_n\ge0$ with $\int f_1<\infty$, $\int f_n\to\int\lim_nf_n$.
+$\int f_n\,dm=\infty$ for all $n$. Show that for a decreasing sequence of
+measurable functions $f_n\ge0$ with $\int f_1<\infty$,
+$\int f_n\to\int\lim_nf_n$.
 \end{exercise}
 
 \begin{exercise}[A function that is finite a.e.\ with infinite integral]
@@ -1643,7 +1790,7 @@ closed form $F(t)=\frac{\sin t}{t}$ ($t\neq0$).
 Let $U$ be uniform on $[0,1)$ and $X=-\log(1-U)$
 (\cref{measurable-functions:ex:exponential}). Compute $\E[U^2]=\int U^2\,
 d\Prob$ using \cref{integral:thm:pushforward}, and compute $\E[X]$ as
-$\int_{[0,1)}-\log(1-u)\,du$, justifying each step.
+$\int_{[0,1)}\bigl(-\log(1-u)\bigr)\,dm(u)$, justifying each step.
 \end{exercise}
 
 \begin{exercise}[A logarithm as a parameter integral]
