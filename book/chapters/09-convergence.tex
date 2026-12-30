@@ -135,7 +135,9 @@ The following four sequences on $\R$ or $[0,1]$, with Lebesgue measure, all
     \foreach \n in {1,2,3}
       \node[font=\scriptsize,above] at (\n+0.5,1) {$f_{\n}$};
     \node[left,font=\scriptsize] at (0,1) {$1$};
-    \node[font=\small] at (2.2,-0.65) {(a) horizontal infinity};
+    \foreach \x in {1,2,3,4}
+      \draw (\x,0.08) -- (\x,-0.08) node[below,font=\scriptsize] {$\x$};
+    \node[font=\small] at (2.2,-0.8) {(a) horizontal infinity};
   \end{scope}
   % (b) width infinity
   \begin{scope}[xshift=6cm]
@@ -146,7 +148,9 @@ The following four sequences on $\R$ or $[0,1]$, with Lebesgue measure, all
     \node[font=\scriptsize,right] at (2,0.6) {$f_2$};
     \node[font=\scriptsize,above] at (3.5,0.25) {$f_4$};
     \node[left,font=\scriptsize] at (0,1) {$1$};
-    \node[font=\small] at (2.2,-0.65) {(b) width infinity};
+    \foreach \x in {1,2,4}
+      \draw (\x,0.08) -- (\x,-0.08) node[below,font=\scriptsize] {$\x$};
+    \node[font=\small] at (2.2,-0.8) {(b) width infinity};
   \end{scope}
   % (c) vertical infinity
   \begin{scope}[yshift=-3.6cm]
@@ -157,7 +161,7 @@ The following four sequences on $\R$ or $[0,1]$, with Lebesgue measure, all
     \node[font=\scriptsize,above] at (2.35,1.5) {$f_3$};
     \node[font=\scriptsize,above] at (1.5,2.0) {$f_4$};
     \draw (4,0.08) -- (4,-0.08) node[below,font=\scriptsize] {$1$};
-    \node[font=\small] at (2.2,-0.65) {(c) vertical infinity};
+    \node[font=\small] at (2.2,-0.8) {(c) vertical infinity};
   \end{scope}
   % (d) typewriter: supports against n
   \begin{scope}[xshift=6cm,yshift=-3.6cm]
@@ -168,12 +172,13 @@ The following four sequences on $\R$ or $[0,1]$, with Lebesgue measure, all
       \node[left,font=\tiny] at (0,0.3*\n) {$\n$};
     }
     \draw (4,0.08) -- (4,-0.08) node[below,font=\scriptsize] {$1$};
-    \node[font=\small] at (2.2,-0.65) {(d) typewriter};
+    \node[font=\small] at (2.2,-0.8) {(d) typewriter};
   \end{scope}
 \end{tikzpicture}
 \caption{The four moving bumps of \cref{convergence:ex:bumps}. In (a)--(c)
-the graphs of three terms are drawn, darker for larger $n$ (in (c) the
-heights are drawn at half scale). In (d) each horizontal bar is the
+the regions under the graphs of three terms are shaded, darker for larger $n$
+and darker still where two of them overlap (in (c) the heights are drawn at half
+scale). In (d) each horizontal bar is the
 support of $f_n$, the interval where $f_n=1$, for $n=1,\dots,7$: every
 point of $[0,1]$ is covered at every level, so $f_n(x)=1$ for
 infinitely many $n$, although the bars shrink. Supports and heights are
@@ -542,15 +547,15 @@ every $f_{2^k}$ with $k\ge k_0$ is $0$
   \foreach \x/\l in {0/0,0.5/\frac18,1/\frac14,2/\frac12,4/1}
     {\draw (\x,0.25) -- (\x,-0.25);
      \node[below,font=\scriptsize] at (\x,-0.2) {$\l$};}
-  \node[bookpitfall,font=\scriptsize,anchor=west] at (4.05,1) {$f_1$};
+  \node[bookpitfall,font=\scriptsize,anchor=west] at (4.05,1.6) {$f_1$};
   \node[bookpitfall,font=\scriptsize,anchor=west] at (2.05,2) {$f_2$};
   \node[bookpitfall,font=\scriptsize,anchor=west] at (1.05,4) {$f_4$};
   \node[bookpitfall,font=\scriptsize,anchor=west] at (0.55,8) {$f_8$};
 \end{tikzpicture}
 \caption{The typewriter of \cref{convergence:ex:bumps}(d) and Riesz's
 theorem. Each horizontal bar, at height $n$, is the interval where $f_n=1$,
-for $n=1,\dots,15$. The grey bars sweep across $[0,1]$ at every level, so
-the whole sequence converges at no point. The red bars are the
+for $n=1,\dots,15$. The bars of each level, red and grey together, cover
+$[0,1]$, so the whole sequence converges at no point. The red bars are the
 subsequence $f_1,f_2,f_4,f_8$, that is, $f_{2^k}=\ind_{[0,2^{-k}]}$: they
 shrink towards $0$ and never come back, so $f_{2^k}(x)\to0$ for every
 $x>0$, uniformly on $(2^{-k_0},1]$ for each $k_0$ (the dashed line marks
@@ -619,11 +624,11 @@ for every $M$ (upper curve of \cref{convergence:fig:ui}).
 \caption{The quantity $\sup_n\int_{\{f_n\ge M\}}f_n$ of
 \cref{convergence:def:ui} on $[0,1]$, as a function of $M$, for two
 sequences of bumps that both converge to $0$ in measure. For the tall
-bumps it is $1$ for every $M$ (the bump with $n\ge M$ carries all its mass
-above $M$). For $\sqrt n\,\ind_{[0,1/n]}$, the bumps that reach $M$ are
+bumps it is $1$ for every $M$ (for $n\ge M$ the bump $f_n$ has all its mass on the
+set $\{f_n\ge M\}$). For $\sqrt n\,\ind_{[0,1/n]}$, the bumps that reach $M$ are
 those with $n\ge M^2$, of mass $1/\sqrt n\le1/M$: the curve is a
 staircase, at most $1/M$ ($\figval{ui-tails}{M2}$, $\figval{ui-tails}{M5}$,
-$\figval{ui-tails}{M10}$ at $M=2,5,10$), and tends to
+$\figval{ui-tails}{M10}$ at $M=2,5,10$, equal to $1/M$ there), and tends to
 $0$, as \cref{convergence:prop:ui}(iv) with $p=2$ predicts
 ($\int f_n^2=1$). Data from
 \texttt{tools/chapters\_02\_17\_figures.py}.}
@@ -690,8 +695,9 @@ the brace. On
 the part of $E$ where $|g|<M$ (blue), the area under the graph lies inside
 the dashed rectangle of height $M$ over $E$, of area $M\mu(E)$: small when
 $\mu(E)$ is small. On the part of $E$ where $|g|\ge M$ (red), the area
-under the graph is at most $T(M)$, the mass that a function of the family
-can carry above the level $M$: small when $M$ is large, uniformly in $g$.}
+under the graph is at most $T(M)$, the supremum over all functions $u$ of the
+family of the integral of $|u|$ on the set $\{|u|\ge M\}$: small when $M$ is
+large, uniformly in $g$.}
 \label{convergence:fig:split}
 \end{herefigure}
 
@@ -897,8 +903,9 @@ $(f-f_n)^+\le|f|+|f_n|$ are integrable, integration gives
     {$(f_n-f)^+$:\\not controlled by $f$};
   \draw[bookpitfall,->] (Rd.west) -- (1.15,0.42);
 \end{tikzpicture}
-\caption{The proof of Scheff\'e's lemma for two densities, $f$
-(solid) and $f_n$ (dashed), both of integral $1$ here. The area between the
+\caption{The proof of Scheff\'e's lemma for two densities,
+$f(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}$ (solid) and
+$f_n(x)=\frac1{0.7\sqrt{2\pi}}e^{-(x-0.9)^2/0.98}$ (dashed), both of integral $1$. The area between the
 graphs is $\int|f_n-f|$. Its blue part, $\int(f-f_n)^+$, lies below the
 graph of $f$, so dominated convergence applies to it. Its red part,
 $\int(f_n-f)^+$, need not lie below an integrable function that is the same
@@ -971,8 +978,9 @@ convergence.
 a.e.\ and $L^p$ convergence (Definition~8.1, Theorem~8.1, with the
 typewriter in the proof, and Example~8.1 for $x^n$). Section~8.2.1
 introduces convergence in probability (Definition~8.3, Theorem~8.3, the
-metric of Proposition~8.4), and Theorem~8.15 is our Riesz theorem, proved
-with the Borel--Cantelli lemma.
+metric of Proposition~8.4). Theorem~8.15, in Section~8.2.3, is our Riesz
+theorem with almost sure convergence of the subsequence, proved with the
+Borel--Cantelli lemma.
 \end{sources}
 
 \begin{chaptersummary}
