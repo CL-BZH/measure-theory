@@ -43,7 +43,7 @@ def main() -> None:
         (fig / f"simple-approx-{n}.tex").write_text("\n".join(lines) + "\n")
     x0 = 0.3
     print(f"f({x0}) = {f(x0):.4f}")
-    vals = {"f": f"{f(x0):.4f}"}
+    vals = {"f": f"{f(x0):.5f}"}
     for n in (1, 2, 3, 4):
         print(n, floor(2 ** n * f(x0)) / 2 ** n)
         scaled = 2 ** n * f(x0)

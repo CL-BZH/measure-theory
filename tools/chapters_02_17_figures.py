@@ -212,8 +212,8 @@ def egorov():
         pts = [(i / 200, (i / 200) ** n) for i in range(201)]
         lines.append("\\draw[bookaccent,thick] plot coordinates {" + coords(pts) + "};")
         if n <= 4:
-            y = {1: 0.75, 2: 0.5, 4: 0.25}[n]
-            lines.append(f"\\node[font=\\scriptsize,bookaccent,anchor=east,inner sep=1.5pt] at "
+            y = {1: 0.7, 2: 0.4, 4: 0.2}[n]
+            lines.append(f"\\node[font=\\scriptsize,bookaccent,anchor=south east,inner sep=2pt] at "
                          f"({y ** (1 / n):.4f},{y}) {{$n={n}$}};")
     write("egorov", lines)
     d = 0.1

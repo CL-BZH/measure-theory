@@ -731,7 +731,8 @@ expressions.\withnextfigure
   \draw[very thick,bookpitfall] (2,3) -- (3,3);
   \fill[bookpitfall] (0,2) circle (1.6pt) (1,5) circle (1.6pt)
     (2,5) circle (1.6pt) (3,3) circle (1.6pt);
-  \draw[bookpitfall,fill=white] (1,2) circle (1.6pt) (2,3) circle (1.6pt);
+  \draw[bookpitfall,fill=white] (0,0) circle (1.6pt) (1,2) circle (1.6pt)
+    (2,3) circle (1.6pt) (3,0) circle (1.6pt);
   \node[bookpitfall,font=\scriptsize,above] at (0.5,2) {$[0,1)$};
   \node[bookpitfall,font=\scriptsize,above] at (1.5,5) {$[1,2]$};
   \node[bookpitfall,font=\scriptsize,above] at (2.5,3) {$(2,3]$};
@@ -770,10 +771,10 @@ $\varphi_n$ that the proof constructs, for one function $f$.\withnextfigure
   \foreach \n/\shift/\lab in {1/0/\frac12,2/5.2/\frac14,3/10.4/\frac18} {
     \begin{scope}[xshift=\shift cm]
       \foreach \y in {0.25,0.5,0.75,1} \draw[black!12] (0,\y) -- (1,\y);
-      \input{figures/simple-approx-\n}
-      \draw[thick,bookpitfall,domain=0:1,samples=150] plot (\x,{f(\x)});
       \draw[->] (0,0) -- (1.06,0);
       \draw[->] (0,0) -- (0,1.08);
+      \draw[thick,bookpitfall,domain=0:1,samples=150] plot (\x,{f(\x)});
+      \input{figures/simple-approx-\n}
       \node[below] at (0,0) {$0$};
       \node[below] at (1,0) {$1$};
       \node[above] at (0.5,1.08) {$\varphi_{\n}$: multiples of $\lab$};
@@ -782,12 +783,14 @@ $\varphi_n$ that the proof constructs, for one function $f$.\withnextfigure
   \foreach \y/\l in {0.25/\frac14,0.5/\frac12,0.75/\frac34,1/1}
     \node[left] at (0,\y) {$\l$};
 \end{tikzpicture}
-\caption{A function $f$ (red) and, from left to right, the simple
+\caption{The function $f(x)=0.5+0.35\sin(2\pi x)+0.1x$ on $[0,1]$ (red) and,
+from left to right, the simple
 functions $\varphi_1$, $\varphi_2$, $\varphi_3$ (blue) of
 \cref{measurable-functions:thm:approximation}. Each $\varphi_n$ rounds $f$
 down to a multiple of $2^{-n}$ (grid lines at multiples of $\frac14$), so
-the approximations increase with $n$, stay below $f$, and are within
-$2^{-n}$ of it. The sets on which $\varphi_n$ is constant are cut out by
+the approximations increase with $n$, satisfy $\varphi_n\le f$, and are within
+$2^{-n}$ of $f$ (here $f<1$, so no value is capped). At the crest,
+$f\ge\frac78$ on a short interval, where $\varphi_3=\frac78$. The sets on which $\varphi_n$ is constant are cut out by
 the \emph{values} of $f$, not by a partition of the $x$-axis given in
 advance. The steps are computed by \texttt{tools/chapter5\_figures.py}.}
 \label{measurable-functions:fig:simple}
@@ -1005,9 +1008,10 @@ and define its \emph{generalised inverse}
 \]
 The set is non-empty (since $F(x)\to1>u$ as $x\to+\infty$) and bounded
 below (since $F(x)\to0<u$ as $x\to-\infty$, and $F$ is increasing), so
-$G(u)$ is a real number. When $F$ is continuous and strictly increasing,
-$G$ is the inverse function of $F$; for $F(x)=1-e^{-x}$ ($x\ge0$), solving
-$1-e^{-x}=u$ gives $G(u)=-\log(1-u)$, the function of
+$G(u)$ is a real number. When $F$ is continuous, and strictly increasing on
+the interval where $0<F<1$, $G$ is the inverse function of the restriction of
+$F$ to this interval. For $F(x)=1-e^{-x}$ ($x\ge0$) and $F(x)=0$ ($x<0$), this
+interval is $(0,\infty)$, and solving $1-e^{-x}=u$ gives $G(u)=-\log(1-u)$, the function of
 \cref{measurable-functions:ex:exponential}.
 
 A random variable $U$ is \emph{uniform on $(0,1)$} if it takes its values in $(0,1)$ and
@@ -1017,6 +1021,7 @@ $((0,1),\mathcal B((0,1)),m)$.
 The definition of $G$ with an infimum also covers jumps and flat stretches of
 $F$ (\cref{measurable-functions:fig:inverse-transform}).\withnextfigure
 \begin{herefigure}
+\noindent
 \begin{tikzpicture}[x=1.15cm,y=3cm]
   \draw[->] (-0.6,0) -- (3.6,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,1.12);
@@ -1033,20 +1038,23 @@ $F$ (\cref{measurable-functions:fig:inverse-transform}).\withnextfigure
   \draw[bookaccent,fill=white] (1,0.3) circle (1.5pt);
   \fill[bookaccent] (1,0.5) circle (1.5pt);
   \node[bookaccent] at (3.1,1.07) {$F$};
-  \begin{scope}[xshift=6.2cm,x=4cm,y=0.95cm]
-    \draw[->] (0,0) -- (1.1,0) node[right] {$u$};
-    \draw[->] (0,0) -- (0,3.4);
-    \foreach \x in {0.3,0.4,0.5,0.75,1} \draw (\x,0.06) -- (\x,-0.06);
-    \foreach \x in {0.3,0.5,1} \node[below,font=\scriptsize] at (\x,0) {$\x$};
-    \foreach \y in {1,2,3} \node[left,font=\scriptsize] at (0,\y) {$\y$};
-    \foreach \y in {1,2,3} \draw (0.012,\y) -- (-0.012,\y);
-    \draw[dashed,bookexample] (0.4,0) -- (0.4,1) -- (0,1);
-    \draw[dashed,bookexample] (0.75,0) -- (0.75,2.5) -- (0,2.5);
-    \input{figures/inverse-transform-G}
-    \fill[bookpitfall] (0.5,1) circle (1.5pt);
-    \draw[bookpitfall,fill=white] (0.5,2) circle (1.5pt);
-    \node[bookpitfall] at (0.9,3.3) {$G$};
-  \end{scope}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=4.6cm,y=0.95cm]
+  \draw[->] (0,0) -- (1.1,0) node[right] {$u$};
+  \draw[->] (0,0) -- (0,3.4);
+  \foreach \x in {0.3,0.4,0.5,0.75,1} \draw (\x,0.06) -- (\x,-0.06);
+  \foreach \x in {0.3,0.5,1} \node[below,font=\scriptsize] at (\x,0) {$\x$};
+  \foreach \x in {0.4,0.75}
+    \node[below=7pt,font=\scriptsize,bookexample] at (\x,0) {$\x$};
+  \node[left,font=\scriptsize,bookexample] at (0,2.5) {$2.5$};
+  \foreach \y in {1,2,3} \node[left,font=\scriptsize] at (0,\y) {$\y$};
+  \foreach \y in {1,2,3} \draw (0.012,\y) -- (-0.012,\y);
+  \draw[dashed,bookexample] (0.4,0) -- (0.4,1) -- (0,1);
+  \draw[dashed,bookexample] (0.75,0) -- (0.75,2.5) -- (0,2.5);
+  \input{figures/inverse-transform-G}
+  \fill[bookpitfall] (0.5,1) circle (1.5pt);
+  \draw[bookpitfall,fill=white] (0.5,2) circle (1.5pt);
+  \node[bookpitfall] at (0.9,3.3) {$G$};
 \end{tikzpicture}
 \caption{\Cref{measurable-functions:prop:inverse-transform} for a
 distribution function $F$ (left) with an atom of mass $0.2$ at $1$ and no
@@ -1056,7 +1064,7 @@ $\Prob(G(U)=1)=0.2$; the flat stretch of $F$ becomes the jump of $G$ at
 $u=0.5$, so $G(U)$ never takes a value in $(1,2)$. Dashed:
 $G(0.4)=\figval{inverse-transform}{G04}$ and
 $G(0.75)=\figval{inverse-transform}{G075}$, read off $F$ by going right at
-height $u$ until the graph of $F$ is reached. Data from
+height $u$ until the graph of $F$, or the gap of a jump, is reached. Data from
 \texttt{tools/chapters\_02\_17\_figures.py}.}
 \label{measurable-functions:fig:inverse-transform}
 \end{herefigure}
@@ -1204,7 +1212,8 @@ $(1-\delta,1)$ has measure $\delta$
   \draw (0.01,1) -- (-0.01,1);
   \input{figures/egorov}
   \node[font=\scriptsize,bookpitfall,align=center] at (0.95,1.16) {discarded};
-  \node[font=\scriptsize,bookexample] at (0.45,0.92) {$E=[0,0.9]$};
+  \draw[<->,bookexample] (0,-0.17) -- (0.9,-0.17)
+    node[midway,below,font=\scriptsize] {$E=[0,0.9]$};
 \end{tikzpicture}
 \caption{Egorov's theorem for $f_n(x)=x^n$ on $[0,1)$, $n=1,2,4,8,16,32$
 (steeper as $n$ grows). On $E=[0,0.9]$ the largest value of $x^n$ is
@@ -1394,7 +1403,7 @@ Luzin's theorem (2.91, 2.93); he also defines Lebesgue measurable functions
 (2.94). Random variables and distributions are in his Chapter~12.
 
 \textbf{Tao.} Measurable functions appear first on $\R^d$ (Section~1.3.2,
-with unsigned functions and simple functions in 1.3.1), then on measure
+after simple functions in 1.3.1), then on measure
 spaces (1.4.4). Egorov's and Luzin's theorems are in Section~1.3.5
 (Littlewood's three principles); probability spaces and random variables
 are in Section~2.3.
