@@ -663,7 +663,7 @@ def regression():
     lines, slopes = [], []
     panels = [
         (0.0, lambda y, w: rho * y + math.sqrt(1 - rho * rho) * w, lambda y: rho * y),
-        (7.5, lambda y, w: y * y + 0.5 * w, lambda y: y * y),
+        (11.5, lambda y, w: y * y + 0.5 * w, lambda y: y * y),
     ]
     for shift, gen, reg in panels:
         pts = [(y, gen(y, w)) for y, w in ((rng.gauss(0, 1), rng.gauss(0, 1)) for _ in range(N))]
