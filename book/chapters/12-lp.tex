@@ -197,7 +197,8 @@ but $\|f\|_\infty=1$:
   \draw (0.5,0.1) -- (0.5,-0.1);
 \end{tikzpicture}
 \caption{The essential supremum ignores the single value
-$f(\frac12)=5$ (blue dot): $\|f\|_\infty=1$ (red dashed line). For a level
+$f(\frac12)=5$ (blue dot; the white dot is the point missing on the line):
+$\|f\|_\infty=1$ (red dashed line). For a level
 $M<1$, here $M=0.7$ (dotted), $|f|>M$ on the interval $(M,1]$ (green), of
 measure $1-M>0$, and at $\frac12$, so $M$ is too small. For $M\ge1$ the set
 $\{|f|>M\}$ contains at most the point $\frac12$.}
@@ -546,9 +547,11 @@ $\|f\|_p=\bigl(\int_0^1x^p\,dx\bigr)^{1/p}=(p+1)^{-1/p}$, so
   \|f\|_1=\tfrac12,\qquad\|f\|_2=\tfrac1{\sqrt3}\approx0.577,\qquad
   \|f\|_4=5^{-1/4}\approx0.669,\qquad\|f\|_\infty=1 :
 \]
-on a probability space the norms increase with $p$. The factor
-$\mu(X)^{1/p-1/q}$ is needed when $\mu(X)\ne1$. On $[0,4]$ the constant
-function $1$ has $\|1\|_1=4$ and $\|1\|_2=2$, and the corollary is an
+these norms increase with $p$, as the corollary allows on a probability space
+(for a constant function they would all be equal).
+
+The factor $\mu(X)^{1/p-1/q}$ is needed when $\mu(X)\ne1$. On $[0,4]$ the
+constant function $1$ has $\|1\|_1=4$ and $\|1\|_2=2$, and the corollary is an
 equality: $4=4^{1-1/2}\cdot2$.
 
 \begin{keyidea}[Which $L^p$ is bigger?]
@@ -1359,22 +1362,22 @@ The points of this computation are drawn in
   \draw[bookaccent,thick] (-1.5,3) -- (0.5,-1);
   \node[bookaccent,font=\small,left] at (-1.47,2.8) {$V$: $\varphi=0$};
   \draw[black!55,dashed] (-0.95,2.9) -- (0.95,-0.9);
-  \node[black!70,font=\scriptsize,right] at (0.85,-0.7) {$\varphi=1$};
+  \node[black!70,font=\scriptsize,right] at (0.92,-0.7) {$\varphi=1$};
   \draw[bookpitfall,dashed] (-1,2) -- (0,2.5);
   \draw[->,bookpitfall,thick] (0,0) -- (2,1);
   \fill (-1,2) circle (1.5pt) node[left] {$Pf_0$};
   \fill (0,2.5) circle (1.5pt) node[right] {$f_0$};
   \draw (-0.955,1.91) -- (-0.865,1.955) -- (-0.91,2.045);
   \fill[bookpitfall] (0.4,0.2) circle (1.5pt);
-  \node[bookpitfall,above] at (0.42,0.24) {$z$};
+  \node[bookpitfall] at (0.65,0.12) {$z$};
   \fill[bookpitfall] (1,0.5) circle (1.5pt) node[above] {$z_0$};
   \node[bookpitfall,right] at (2,1) {$g$};
   \fill (0,0) circle (1.2pt) node[below left] {$0$};
 \end{tikzpicture}
 \caption{The proof of \cref{lp:thm:riesz-rep} for $\varphi(x)=2x_1+x_2$ on
 $\R^2$. The remainder $z_0=f_0-Pf_0$ (red: dashed between $Pf_0$ and $f_0$,
-and marked as a point on the arrow from $0$) is orthogonal to the kernel $V$ (blue). Scaling
-gives $z$ on the line $\varphi=1$ (grey, dashed), and $g=z/\|z\|^2$ (red
+and marked as a point on the arrow from $0$) is orthogonal to the kernel $V$
+(blue). Scaling gives $z$ on the line $\varphi=1$ (grey, dashed), and $g=z/\|z\|^2$ (red
 arrow).}
 \label{lp:fig:riesz-rep}
 \end{figure}
@@ -1717,17 +1720,20 @@ integrable by Hölder's inequality. Hence $\varphi(f)=\int fg\,d\mu
 
 \begin{keyidea}[The shape of the proof]
 \begin{itemize}
-  \item A functional $\varphi$ is first read on indicators, where it defines a
-        set function $\nu(A)=\varphi(\ind_A)$.
+  \item On a finite measure space, a functional $\varphi$ is first read on
+        indicators, where it defines a set function $\nu(A)=\varphi(\ind_A)$.
   \item Continuity of $\varphi$ in $L^p$, $p<\infty$, makes $\nu$ countably
         additive and absolutely continuous.
   \item The Radon--Nikodym theorem turns $\nu$ into a density $g$.
-  \item Testing $\varphi$ on the functions $\operatorname{sign}(g)|g|^{q-1}$
-        (for $p>1$, truncated so that they are bounded) shows $g\in L^q$.
-        Without the truncation, these are the functions for which Hölder's
-        inequality is an equality.
+  \item Testing $\varphi$ on well-chosen functions shows $g\in L^q$. For
+        $p>1$ they are the functions $\operatorname{sign}(g)|g|^{q-1}$,
+        truncated so that they are bounded; without the truncation, Hölder's
+        inequality is an equality for them. For $p=1$ it is the function
+        $\operatorname{sign}(g)$ on the set where $|g|$ is too large.
   \item Density of the simple functions carries $\varphi(f)=\int fg\,d\mu$
         from indicators to all of $L^p$.
+  \item A $\sigma$-finite space is exhausted by sets of finite measure, and
+        the densities found on them are glued together.
 \end{itemize}
 \end{keyidea}
 
@@ -1746,14 +1752,13 @@ to $0$, so $g_n=\varphi(e_n)=0$. This holds for every $n$, so $\varphi=0$,
 while $\varphi(1,1,\dots)=1$: a contradiction.
 
 \emph{What fails in the proof} is the countable additivity of $\nu$ in Step~3,
-which
-used $p<\infty$. Step~3 is about a finite measure: give the point $n$ the
+which used $p<\infty$. Step~3 is about a finite measure: give the point $n$ the
 mass $2^{-n}$ instead of $1$. The only null set is still $\varnothing$, so
 $L^\infty$ and its norm do not change, and $\nu(A)=\varphi(\ind_A)$ has
 $\nu(\N)=1$, while $\nu(\{n\})=0$ for every $n$.
 \end{pitfall}
 
-\begin{pitfall}[For $p=1$ the measure must be $\sigma$-finite]
+\begin{pitfall}[For $p=1$, $\sigma$-finiteness cannot be dropped]
 \pagelabel{lp:box:dual-sigma-finite}
 Let $X=\{a\}$ be a single point with $\mu(\{a\})=\infty$, a measure that is
 not $\sigma$-finite. A function with $f(a)\ne0$ has $\|f\|_1=\infty$, so
@@ -1762,6 +1767,14 @@ $L^1(\mu)=\{0\}$, and its dual space is $\{0\}$ too.
 But $\|g\|_\infty=|g(a)|$ is finite for every $g$, so $L^\infty(\mu)$ contains
 $g\ne0$, for which $\varphi_g=0$: the map $g\mapsto\varphi_g$ is not
 injective, and $\|\varphi_g\|=0<\|g\|_\infty$.
+
+The hypothesis is sufficient, not necessary. Take counting measure on an
+uncountable set $X$, which is not $\sigma$-finite, with all subsets
+measurable. For $\varphi\in(L^1)^*$ let $g(x)=\varphi(\ind_{\{x\}})$. Then
+$|g(x)|\le\|\varphi\|\,\|\ind_{\{x\}}\|_1=\|\varphi\|$, so $g\in L^\infty$. The
+functionals $\varphi$ and $\varphi_g$ agree on the functions that are non-zero
+at finitely many points only; these are dense in $L^1$
+(\cref{lp:prop:dense}(i)), and hence $\varphi=\varphi_g$.
 
 For $1<p<\infty$ the theorem is true for every measure; Axler proves this
 extension in 9.42.
