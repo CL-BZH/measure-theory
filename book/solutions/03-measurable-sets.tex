@@ -66,7 +66,7 @@ disjoint union of non-empty boxes; the union $\cl B$ of their closures is
 a closed elementary set containing $E$, hence containing $\cl E$, and
 $\mel(\cl B)\le\mel(B)$ by subadditivity (closures have the same
 volumes). So $m(\cl E)\le\mel(\cl B)\le\mel(B)$, and taking the infimum,
-$m(\cl E)\le\Jout(E)$. Conversely let $\eps>0$. By outer regularity and
+$m(\cl E)\le\Jout(E)$. Conversely let $\eps>0$. By
 Lemma~\ref*{book-outer-measure:lem:open-boxes}, $\cl E$ is covered by open
 boxes $U_k$ with $\sum_k\vol{U_k}\le m(\cl E)+\eps$. Since $\cl E$ is
 compact, finitely many of them, $U_1,\dots,U_N$, cover it. Their union is
@@ -74,9 +74,13 @@ an elementary set containing $E$, so
 $\Jout(E)\le\sum_{k\le N}\vol{U_k}\le m(\cl E)+\eps$.
 
 \emph{$\Jin(E)=m(\interior E)$.} If $A\subset E$ is elementary, its
-interior $\interior A$ is contained in $\interior E$, and $A$ differs from
-$\interior A$ by a subset of the boundaries of finitely many boxes, a null
-set; so $\mel(A)=m(\interior A)\le m(\interior E)$, and
+interior $\interior A$ is contained in $\interior E$. Write
+$A=B_1\cup\dots\cup B_n$ with boxes $B_i$. Since
+$\interior{B_i}\subset\interior A$ for every $i$, the set
+$A\setminus\interior A$ is contained in the union of the sets
+$B_i\setminus\interior{B_i}$, which are null
+(Lemma~\ref*{book-outer-measure:lem:interior-box}). So
+$\mel(A)=m(A)=m(\interior A)\le m(\interior E)$, and
 $\Jin(E)\le m(\interior E)$. Conversely the open set $\interior E$ is a
 countable union of almost disjoint closed dyadic cubes $Q_k$ with
 $\sum_k\vol{Q_k}=m(\interior E)$
@@ -93,7 +97,8 @@ measure), if and only if $m(\partial E)=m(\cl E)-m(\interior E)=0$.
 \emph{Examples.} $\Q\cap[0,1]$ has boundary $[0,1]$, of measure $1$: not
 Jordan measurable. The open set $U$ of
 Exercise~\ref*{book-outer-measure:exr:open-not-jordan} has
-$\cl U=[0,1]$ and $\interior U=U$, so $m(\partial U)=1-m(U)\ge\frac13$.
+$\cl U=[0,1]$ and $\interior U=U$, so $m(\partial U)=1-m(U)\ge\frac13$: not
+Jordan measurable.
 
 % ---------------------------------------------------------------------
 \solution{measurable-sets:exr:steinhaus}
@@ -134,9 +139,20 @@ $F(\frac34)=\frac12+\frac12F(\frac14)$. Substituting,
   \qquad\text{so}\qquad\tfrac34F\bigl(\tfrac14\bigr)=\tfrac14,
   \quad F\bigl(\tfrac14\bigr)=\tfrac13 .
 \]
-(In ternary $\frac14=0.0202\ldots_3$; replacing the digits $2$ by $1$ and
-reading in binary gives $0.0101\ldots_2=\frac13$, which is how the Cantor
-function acts on the Cantor set.)
+
+\emph{Remark.} In base $3$, $\frac14=0.0202\ldots_3$; replacing the digits
+$2$ by $1$ and reading in base $2$ gives $0.0101\ldots_2=\frac13$. The Cantor
+function acts in this way on every point $x=\sum_{k\ge1}a_k3^{-k}$ with
+$a_k\in\{0,2\}$. Let $x_n=\sum_{k\ge1}a_{n+k}3^{-k}$ for $n\ge0$, so that
+$x_0=x$. If $a_1=0$, then $x\le\frac13$ and $3x=x_1$; if $a_1=2$, then
+$x\ge\frac23$ and $3x-2=x_1$. In both cases the two relations give
+$F(x)=\frac{a_1}2\cdot\frac12+\frac12F(x_1)$. Repeating this for
+$x_1,\dots,x_{n-1}$,
+\[
+  F(x)=\sum_{k=1}^{n}\frac{a_k}2\cdot\frac1{2^k}+\frac1{2^n}F(x_n),
+\]
+and $0\le F(x_n)\le1$; therefore, letting $n\to\infty$,
+$F(x)=\sum_{k\ge1}\frac{a_k}2\,2^{-k}$.
 
 % ---------------------------------------------------------------------
 \solution{measurable-sets:exr:fat}
@@ -153,8 +169,16 @@ $m(K)=m([0,1])-m([0,1]\setminus K)=\frac12$
 (Corollary~\ref*{book-measurable-sets:cor:rules}).
 
 $[0,1]\setminus K$ is a union of open intervals, hence open. It is dense in
-$[0,1]$: an open interval meeting $[0,1]$ cannot lie in $K$, which
-contains no interval of positive length, so it meets $[0,1]\setminus K$.
-An open dense subset of $[0,1]$ can thus have measure as small as
-$\frac12$, and indeed as small as we like (remove intervals of lengths
-$\eps\,4^{-n}$ instead).
+$[0,1]$: if an open interval meets $[0,1]$, its intersection with $[0,1]$ is
+an interval of positive length, which cannot lie in $K$
+(Exercise~\ref*{book-outer-measure:exr:fat-cantor}(c)); so the open interval
+meets $[0,1]\setminus K$.
+
+So an open dense subset of $[0,1]$ can have measure $\frac12$. It can even
+have measure as small as we like: for $0<\eps\le1$, remove at step $n$
+intervals of length $\eps\,4^{-n}$ instead of $4^{-n}$. The intervals that
+remain are at least as long as before, so the construction is possible. After
+$n$ steps there are $2^n$ of them, of the same length, which is at most
+$2^{-n}$, so the final set contains no interval of positive length; and the
+removed set has measure
+$\sum_{n\ge1}2^{n-1}\eps4^{-n}=\frac\eps2$.

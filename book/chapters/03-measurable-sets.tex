@@ -7,9 +7,9 @@
 \begin{chapterintro}
 Lebesgue outer measure is defined for every subset of $\R^d$ but is only
 subadditive. This chapter singles out the sets on which it behaves well.
-Following Tao, a set is \emph{Lebesgue measurable} when it can be
-approximated from outside by open sets up to arbitrarily small outer
-measure. These sets form a $\sigma$-algebra containing all open and closed
+Following Tao, a set $E$ is \emph{Lebesgue measurable} when there are open
+sets $U\supset E$ whose difference $U\setminus E$ has arbitrarily small
+outer measure. These sets form a $\sigma$-algebra containing all open and closed
 sets, and on it outer measure is countably additive: it is
 \emph{Lebesgue measure}, the solution of the problem of measure of
 \cref{ch:why-measure}. We then show that the definitions used by
@@ -29,13 +29,18 @@ You will learn:
   \item four equivalent descriptions of measurable sets, including
         Carath\'eodory's criterion;
   \item Vitali's non-measurable set, why outer measure is not additive,
-        and why every set of positive measure contains a non-measurable
-        set;
+        and why every subset of $\R$ of positive outer measure contains a
+        non-measurable set;
   \item the Cantor function, and a Lebesgue measurable set that is not a
         Borel set.
 \end{itemize}
-\prerequisites{\cref{ch:outer-measure}; compact sets in $\R^d$; the axiom
-of choice (used only in \cref{measurable-sets:sec:vitali}).}
+\prerequisites{\cref{ch:outer-measure}; compact sets in $\R^d$, and the
+extreme value theorem (\topobook{}, Corollary~11.9: a continuous real
+function on a non-empty compact set attains its minimum and its maximum);
+the axiom of choice. Its countable form is used throughout, as in
+\cref{ch:outer-measure}; more is needed only for the Vitali set of
+\cref{measurable-sets:sec:vitali} and for the results that use a
+non-measurable set.}
 \end{chapterintro}
 
 % =====================================================================
@@ -45,7 +50,8 @@ of choice (used only in \cref{measurable-sets:sec:vitali}).}
 
 By outer regularity (\cref{outer-measure:prop:outer-regular}), every set
 $E$ is contained in open sets $U$ with $\mout(U)$ as close to $\mout(E)$ as
-we like. That does not mean that $U$ is close to $E$: the difference
+we like. That does not mean that $U$ is close to $E$: even when $\mout(E)$ is
+finite, the difference
 $U\setminus E$ may still be large in outer measure, because $\mout$ is not
 additive. The measurable sets are those for which the difference itself
 can be made small.
@@ -181,17 +187,26 @@ $\mout(U\setminus E)\le\sum_n\eps2^{-n}=\eps$.
 
 \begin{lemma}[Disjoint compact sets are separated]
 \label{measurable-sets:lem:compact-distance}
-If $K$ is compact, $F$ is closed, both are non-empty and
+Let $K,F\subset\R^d$. If $K$ is compact, $F$ is closed, both are non-empty and
 $K\cap F=\varnothing$, then $\operatorname{dist}(K,F)>0$.
 \end{lemma}
 
 \begin{proof}
-The function $g(x)=\operatorname{dist}(\{x\},F)=\inf_{y\in F}|x-y|$
-satisfies $|g(x)-g(x')|\le|x-x'|$ (from $|x-y|\le|x-x'|+|x'-y|$), so it is
-continuous. It is positive on $K$: if $g(x)=0$, there are points of $F$
+Let $g\colon\R^d\to\R$,
+$g(x)=\operatorname{dist}(\{x\},F)=\inf_{y\in F}|x-y|$.
+
+\emph{$g$ is continuous.} Let $x,z\in\R^d$. For every $y\in F$,
+$g(x)\le|x-y|\le|x-z|+|z-y|$; taking the infimum over $y$ gives
+$g(x)\le|x-z|+g(z)$. Exchanging $x$ and $z$ gives $g(z)\le|x-z|+g(x)$.
+Hence $|g(x)-g(z)|\le|x-z|$.
+
+\emph{$g$ is positive on $K$.} If $g(x)=0$, there are points of $F$
 arbitrarily close to $x$, so $x\in F$ since $F$ is closed, and then
-$x\notin K$. A continuous positive function on a compact set attains a
-positive minimum, and $\operatorname{dist}(K,F)=\min_Kg>0$.
+$x\notin K$.
+
+By the extreme value theorem, the continuous function $g$ attains its minimum
+on the non-empty compact set $K$ at a point $x_0\in K$; therefore
+$\operatorname{dist}(K,F)=\inf_{x\in K}g(x)=g(x_0)>0$.
 \end{proof}
 
 \begin{lemma}[Closed sets are measurable]
@@ -206,8 +221,8 @@ Every closed set $F\subset\R^d$ is measurable.
 measurable.
 
 \emph{Compact sets.} Let $K$ be compact and $\eps>0$. Then
-$\mout(K)<\infty$ (it lies in a box), and by outer regularity there is an
-open $U\supset K$ with $\mout(U)\le\mout(K)+\eps$. The set $U\setminus K$
+$\mout(K)<\infty$ (since $K$ lies in a box), and by outer regularity there is
+an open $U\supset K$ with $\mout(U)\le\mout(K)+\eps$. The set $U\setminus K$
 is open, so by \cref{outer-measure:lem:open-dyadic} it is the union of
 countably many almost disjoint closed cubes $Q_1,Q_2,\dots$, and
 $\mout(U\setminus K)=\sum_n\vol{Q_n}$. Fix $N$. The set
@@ -274,7 +289,7 @@ $\sigma$-algebra on $X$ that contains $\mathcal C$.
 \end{lemma}
 
 \begin{proof}
-The family of $\sigma$-algebras containing $\mathcal C$ is not empty: it
+The family of $\sigma$-algebras on $X$ containing $\mathcal C$ is not empty: it
 contains the collection of all subsets of $X$. Every set of $\mathcal C$
 lies in each member of the family, hence in their intersection
 $\sigma(\mathcal C)$; and $\sigma(\mathcal C)$ is contained in each member
@@ -314,16 +329,14 @@ measurable sets are measurable.
 \begin{proof}
 $\mathcal L(\R^d)$ is a $\sigma$-algebra containing the open sets, and
 $\mathcal B(\R^d)$ is the smallest one, so it is contained in
-$\mathcal L(\R^d)$. A box $B=\prod_iI_i$, with $I_i$ of endpoints
-$a_i\le b_i$, differs from its interior, which is open, by a subset of
-$\bar B\setminus\interior B$, where $\bar B=\prod_i[a_i,b_i]$ and
-$\interior B=\prod_i(a_i,b_i)$. A point of $\bar B$ outside $\interior B$
-has some coordinate $x_i\in\{a_i,b_i\}$, so it lies in one of the $2d$
-boxes obtained from $\bar B$ by replacing $[a_i,b_i]$ by $\{a_i\}$ or by
-$\{b_i\}$. These boxes have a side of length $0$, hence volume $0$, and
-are null; so $B\setminus\interior B$ is null. So $B$ is the union of an open set
-and a
-null set, and is measurable; elementary sets are finite unions of boxes.
+$\mathcal L(\R^d)$.
+
+A box $B$ is the union of its interior $\interior B$, which is open, and of
+$B\setminus\interior B$, which is null
+(\cref{outer-measure:lem:interior-box}); therefore, by
+\cref{measurable-sets:thm:sigma}, $B$ is measurable. Elementary sets are
+finite unions of boxes, hence measurable.
+
 If $E$ is Jordan measurable, choose by \cref{why-measure:prop:squeeze}
 elementary sets $A_n\subset E\subset B_n$ with $\mel(B_n\setminus
 A_n)\le\frac1n$. Then $A=\bigcup_nA_n$ is measurable, $A\subset E$, and
@@ -381,15 +394,15 @@ increasing generality.
 \emph{Step 1: compact sets.} If $K_1,\dots,K_N$ are pairwise disjoint
 compact sets, then $m(K_1\cup\dots\cup K_N)=\sum_{n\le N}m(K_n)$. We
 argue by induction on $N$; for $N=1$ there is nothing to prove. For
-$N\ge2$, the set $K'=K_1\cup\dots\cup K_{N-1}$ is compact and disjoint
+$N\ge2$, the set $L=K_1\cup\dots\cup K_{N-1}$ is compact and disjoint
 from the closed set $K_N$. If $K_N$ is empty, the formula for $N$ is the
-induction hypothesis; if $K'$ is empty, both sides equal $m(K_N)$.
-Otherwise $\operatorname{dist}(K',K_N)>0$ by
+induction hypothesis; if $L$ is empty, both sides equal $m(K_N)$.
+Otherwise $\operatorname{dist}(L,K_N)>0$ by
 \cref{measurable-sets:lem:compact-distance}; therefore, by additivity for
 separated sets (\cref{outer-measure:lem:separated}) and the induction
 hypothesis,
 \[
-  m(K'\cup K_N)=m(K')+m(K_N)=\sum_{n=1}^{N-1}m(K_n)+m(K_N).
+  m(L\cup K_N)=m(L)+m(K_N)=\sum_{n=1}^{N-1}m(K_n)+m(K_N).
 \]
 
 \emph{Step 2: bounded sets.} Suppose each $E_n$ is bounded, and let
@@ -461,7 +474,7 @@ $m(E\symdiff A)\le m(U\setminus E)+\sum_{k>N}\vol{Q_k}\le2\eps$.
 \end{proof}
 
 \Cref{measurable-sets:fig:littlewood} shows such an elementary set $A$ for
-the unit disc.\withnextfigure
+the unit disk.\withnextfigure
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.6]
@@ -471,13 +484,13 @@ the unit disc.\withnextfigure
   \node[bookaccent,font=\small] at (0,0) {$A$};
 \end{tikzpicture}
 \caption{Littlewood's first principle (\cref{measurable-sets:lem:littlewood})
-for the unit disc $E$ (red circle), with $m(E)=\pi\approx3.1416$. The
+for the unit disk $E$ (red circle), with $m(E)=\pi\approx3.1416$. The
 elementary set $A$ (shaded) is the union of the $\figval{littlewood}{squares}$
 squares of side
 $\frac14$ of the grid whose centres lie in $E$, so
 $m(A)=\figval{littlewood}{mA}$. The symmetric
 difference consists of the bits of squares outside the circle and the bits of
-the disc outside the squares; its measure is about $\figval{littlewood}{diff}$.
+the disk outside the squares; its measure is about $\figval{littlewood}{diff}$.
 Smaller squares
 make it as small as we like.}
 \label{measurable-sets:fig:littlewood}
@@ -490,7 +503,7 @@ properties \ref{why-measure:M1}--\ref{why-measure:M3} asked for in
 (\cref{outer-measure:thm:elementary}), it is countably additive
 (\cref{measurable-sets:thm:additivity}), and it is translation invariant
 (\cref{measurable-sets:lem:invariance}). By
-\cref{measurable-sets:cor:no-measure}, it cannot be extended to all
+\cref{measurable-sets:cor:no-measure}, for $d=1$ it cannot be extended to all
 subsets of $\R$ with these properties.
 \end{keyidea}
 
@@ -711,7 +724,7 @@ $E=\bigcup_nE_n$ is measurable.
 Each characterisation says the same thing from a different side: a
 measurable set is \emph{almost open} (i), \emph{almost closed} (ii), a
 Borel set \emph{up to a null set} (iii)--(iv), and a set that \emph{splits
-every other set additively} (v). The last one looks the least natural, but
+every set additively} (v). The last one looks the least natural, but
 it uses only outer measure, not the topology of $\R^d$, which is why it is
 the definition that generalises to abstract spaces
 (\cref{ch:measure-spaces}).
@@ -738,7 +751,8 @@ sets.
 \label{measurable-sets:sec:vitali}
 % =====================================================================
 
-The construction uses the axiom of choice, and cannot avoid it: Solovay
+The construction uses the axiom of choice, and countable choice would not be
+enough: Solovay
 showed (R.~M. Solovay, ``A model of set-theory in which every set of reals
 is Lebesgue measurable'', \emph{Ann.\ of Math.}\ 92, 1970) that, assuming the
 consistency of an inaccessible
@@ -801,8 +815,9 @@ $V+q_k$ (\cref{measurable-sets:fig:vitali}).\withnextfigure
     {$\bigcup_k(V+q_k)\subset[-1,2]$};
 \end{tikzpicture}
 \caption{The translates $V+q$ of a Vitali set $V$ by the rationals
-$q\in[-1,1]$ (three are shown as bands; each $V+q$ is in fact a scattered
-set, drawn here only by the interval it lies in). They are pairwise
+$q\in[-1,1]$ (three are shown as bands; only an interval in which $V+q$ lies is drawn. The set $V+q$ itself
+contains no interval of positive length: such an interval has two different
+points with a rational difference, and $V+q$ has none). They are pairwise
 disjoint, they cover $[0,1]$, and they stay inside $[-1,2]$. If $V$ had a
 measure, countably many copies of it would have total measure between $1$
 and $3$, which no number $m(V)$ allows.}
@@ -827,8 +842,8 @@ $m(V+q_k)=m(V)$, and by countable additivity and monotonicity
   1=m([0,1])\le m\Bigl(\bigcup_k(V+q_k)\Bigr)=\sum_{k=1}^{\infty}m(V)
   \le m([-1,2])=3 .
 \]
-The series $\sum_km(V)$ is $0$ if $m(V)=0$ and $+\infty$ otherwise; it
-cannot lie between $1$ and $3$. This contradiction shows that $V$ is not
+The sum $\sum_{k=1}^{\infty}m(V)$ is $0$ if $m(V)=0$ and $+\infty$ if
+$m(V)>0$; it cannot lie between $1$ and $3$. This contradiction shows that $V$ is not
 measurable.
 \end{proof}
 
@@ -840,9 +855,13 @@ its length.
 \end{corollary}
 
 \begin{proof}
-Suppose such a $\mu$ exists. It is monotone: if $E\subset F$, then
-additivity for the disjoint sets $E$ and $F\setminus E$ (and empty sets)
-gives $\mu(F)=\mu(E)+\mu(F\setminus E)\ge\mu(E)$. Let $V$ be a Vitali set
+Suppose such a $\mu$ exists. The empty set is the interval $(0,0)$, of length
+$0$, so $\mu(\varnothing)=0$. And $\mu$ is monotone: if $E\subset F$, then
+countable additivity for the disjoint sets
+$E,F\setminus E,\varnothing,\varnothing,\dots$
+gives $\mu(F)=\mu(E)+\mu(F\setminus E)\ge\mu(E)$.
+
+Let $V$ be a Vitali set
 and $q_1,q_2,\dots$ a list of $\Q\cap[-1,1]$. The three facts about the
 translates $V+q_k$ in the proof of \cref{measurable-sets:thm:vitali} are
 about sets only, not about $m$. Now $\mu(V)$ is defined, since $\mu$ is
@@ -852,7 +871,8 @@ so, by monotonicity and countable additivity,
   1=\mu([0,1])\le\mu\Bigl(\bigcup_k(V+q_k)\Bigr)=\sum_{k=1}^{\infty}\mu(V)
   \le\mu([-1,2])=3 ,
 \]
-which is impossible, as in that proof: the series is $0$ or $+\infty$.
+which is impossible, as in that proof: the sum is $0$ if $\mu(V)=0$ and
+$+\infty$ if $\mu(V)>0$.
 \end{proof}
 
 \begin{corollary}[Outer measure is not additive]
@@ -883,7 +903,29 @@ situation announced in the pitfall \emph{Two ways of being close}
 (p.~\pageref{measurable-sets:box:two-ways}): the hull $G$ has the same outer
 measure as $V$, and still the difference $G\setminus V$ is not null.
 
-The same idea shows that non-measurable sets are everywhere.
+The translates of a Vitali set also show that every subset of $\R$ of positive
+outer measure contains a non-measurable set. The reason is that a Vitali set
+has no measurable subset of positive measure.
+
+\begin{lemma}[Measurable subsets of a Vitali set]
+\label{measurable-sets:lem:vitali-subsets}
+Let $V$ be a Vitali set and $q\in\Q$. Every measurable subset of $V+q$ is
+null.
+\end{lemma}
+
+\begin{proof}
+Let $W\subset V+q$ be measurable. By \cref{measurable-sets:lem:invariance},
+the set $W-q\subset V$ is measurable, with $m(W-q)=m(W)$, and so is every
+translate $(W-q)+r$, $r\in\Q\cap[-1,1]$, with the same measure $m(W)$.
+
+Since $(W-q)+r\subset V+r$, these translates are pairwise disjoint subsets of
+$[-1,2]$, by the first and the third fact in the proof of
+\cref{measurable-sets:thm:vitali}. By countable additivity and monotonicity,
+\[
+  \sum_{r\in\Q\cap[-1,1]}m(W)\le m([-1,2])=3 .
+\]
+The sum has infinitely many terms, all equal to $m(W)$; therefore $m(W)=0$.
+\end{proof}
 
 \begin{proposition}[Non-measurable subsets]
 \label{measurable-sets:prop:nonmeasurable-subset}
@@ -892,18 +934,12 @@ Every set $E\subset\R$ with $\mout(E)>0$ contains a non-measurable set.
 
 \begin{proof}
 Let $V$ be a Vitali set. Every real number is equivalent to an element of
-$V$, so $\R=\bigcup_{q\in\Q}(V+q)$, a countable union.
+$V$, so $\R=\bigcup_{q\in\Q}(V+q)$, a countable union, and
+$E=\bigcup_{q\in\Q}\bigl(E\cap(V+q)\bigr)$.
 
-\emph{A measurable subset of a translate of $V$ is null.} Let $W\subset V+q$
-be measurable. Then $W'=W-q\subset V$ is measurable, with $m(W')=m(W)$,
-and its translates
-$W'+r$, $r\in\Q\cap[-1,1]$, are pairwise disjoint subsets of $[-1,2]$ (as
-in the proof of \cref{measurable-sets:thm:vitali}), measurable with
-measure $m(W')$ (\cref{measurable-sets:lem:invariance}). By countable
-additivity $\sum_rm(W')\le3$, which forces $m(W)=m(W')=0$.
-
-\emph{Conclusion.} $E=\bigcup_{q\in\Q}\bigl(E\cap(V+q)\bigr)$. If every
-$E\cap(V+q)$ were measurable, each would be null, and $E$, a countable
+If every
+$E\cap(V+q)$ were measurable, each would be null by
+\cref{measurable-sets:lem:vitali-subsets}, and $E$, a countable
 union of null sets, would be null. Since $\mout(E)>0$, some $E\cap(V+q)$ is
 not measurable.
 \end{proof}
@@ -913,10 +949,13 @@ not measurable.
 \label{measurable-sets:sec:inner}
 % =====================================================================
 
-Lebesgue's own definition of measurability (1902) compared the outer
-measure with an \emph{inner} measure, obtained by approximating from
-inside, as Jordan does with elementary sets
-(\cref{why-measure:def:jordan-inner-outer}).
+Lebesgue's own definition of measurability (1902) compared, for a bounded set,
+the outer measure with an \emph{inner} measure, which he defined through the
+outer measure of the complement in an interval. We define the inner measure
+by approximating from inside, as Jordan does with elementary sets
+(\cref{why-measure:def:jordan-inner-outer}); for subsets of $[0,1]$,
+\cref{measurable-sets:exr:inner-measure}(b) shows that Lebesgue's formula
+gives the same number.
 
 \begin{definition}[Lebesgue inner measure]
 \label{measurable-sets:def:inner}
@@ -953,8 +992,7 @@ $\mout(E\setminus F)=\mout(E)-m(F)<\eps$, the subtraction being allowed
 because $\mout(E)$ is finite. This is
 \cref{measurable-sets:thm:equivalent}(ii), so $E$ is measurable.
 
-(iii) By the first step of the proof of
-\cref{measurable-sets:prop:nonmeasurable-subset} (with $q=0$), every
+(iii) By \cref{measurable-sets:lem:vitali-subsets} (with $q=0$), every
 measurable subset of $V$ is null; closed subsets are measurable, so
 $m_*(V)=0$. If $\mout(V)$ were $0$, $V$ would be null, hence measurable
 (\cref{measurable-sets:cor:complete}), contradicting
@@ -1040,20 +1078,33 @@ construction of the Cantor set.
 \end{proposition}
 
 \begin{proof}
-\emph{Uniform convergence.} Let $\delta_n=\sup_{[0,1]}|F_{n+1}-F_n|$. On
+\emph{Uniform convergence.} Let $\delta_n=\sup_{[0,1]}|F_{n+1}-F_n|$, and let
+$n\ge1$. On
 $[0,\frac13]$, $|F_{n+1}(x)-F_n(x)|=\frac12|F_n(3x)-F_{n-1}(3x)|\le
-\frac12\delta_{n-1}$ (for $n\ge1$); on $[\frac13,\frac23]$ both equal
+\frac12\delta_{n-1}$; on $[\frac13,\frac23]$ both functions equal
 $\frac12$; on $[\frac23,1]$,
 $|F_{n+1}(x)-F_n(x)|=\frac12|F_n(3x-2)-F_{n-1}(3x-2)|\le
 \frac12\delta_{n-1}$. So $\delta_n\le\frac12\delta_{n-1}$ for $n\ge1$.
-Since $F_1(x)-x$ vanishes at $0$ and $1$, is linear on each third, and
+
+The function $x\mapsto F_1(x)-x$ vanishes at $0$ and $1$, is affine on each
+third of $[0,1]$, and
 equals $\frac12-\frac13=\frac16$ at $\frac13$ and $\frac12-\frac23=
--\frac16$ at $\frac23$, we get $\delta_0=\frac16$ and
-$\delta_n\le\frac16\cdot2^{-n}$. Hence for $m>n$,
-$\sup|F_m-F_n|\le\sum_{k\ge n}\delta_k\le\frac13\cdot2^{-n}$: the sequence
-is uniformly Cauchy, and converges uniformly to some $F$. A uniform limit
-of continuous functions is continuous; increasing functions converge to an
-increasing function; and $F(0)=0$, $F(1)=1$ pass to the limit.
+-\frac16$ at $\frac23$; so $\delta_0=\frac16$, and by induction
+$\delta_n\le\frac16\cdot2^{-n}$. Hence, for $m>n$ and $x\in[0,1]$,
+\[
+  |F_m(x)-F_n(x)|\le\sum_{k=n}^{m-1}\delta_k
+  \le\frac16\sum_{k=n}^{\infty}2^{-k}=\frac13\cdot2^{-n}.
+\]
+So for each $x$ the sequence $(F_n(x))$ is a Cauchy sequence of real numbers;
+let $F(x)$ be its limit. Letting $m\to\infty$ gives
+$|F(x)-F_n(x)|\le\frac13\cdot2^{-n}$ for every $x\in[0,1]$; therefore
+$F_n\to F$ uniformly on $[0,1]$.
+
+\emph{Properties of $F$.} A uniform limit
+of continuous functions is continuous (\realanbook{}, Theorem~9.5); hence $F$
+is continuous. If $x\le y$, then $F_n(x)\le F_n(y)$ for every $n$, and in the
+limit $F(x)\le F(y)$; so $F$ is increasing. Finally $F_n(0)=0$ and $F_n(1)=1$
+for every $n$, so $F(0)=0$ and $F(1)=1$.
 
 \emph{Constant on removed intervals.} We show by induction on $k$ that, for
 every $n\ge k$, $F_n$ is constant on each open interval removed at step $k$
@@ -1070,8 +1121,8 @@ from $J_{a_2\dots a_k}$; or in $[\frac23,1]$, the image of such an $I$
 under $x\mapsto(x+2)/3$. In the first case
 $F_{n+1}(x)=\frac12F_n(3x)$ with $3x\in I$, constant for $n\ge k$ by the
 induction hypothesis. In the second case
-$F_{n+1}(x)=\frac12+\frac12F_n(3x-2)$ with $3x-2\in I$, constant for
-$n\ge k$ for the same reason. So $F_m$ is constant on the interval for
+$F_{n+1}(x)=\frac12+\frac12F_n(3x-2)$ with $3x-2\in I$, again constant for
+$n\ge k$ by the induction hypothesis. So $F_m$ is constant on the interval for
 every $m\ge k+1$. Passing to the limit,
 $F$ is constant on every removed interval.
 \end{proof}
@@ -1104,13 +1155,19 @@ $B\subset J$ is Borel, then $g^{-1}(B)$ is Borel.
 
 \begin{proof}
 Let $\mathcal D$ be the collection of sets $B\subset\R$ such that
-$g^{-1}(B\cap J)$ is Borel. It is a $\sigma$-algebra, because preimages
+$g^{-1}(B\cap J)$ is Borel. This collection is a $\sigma$-algebra on $\R$:
+it contains $\varnothing$, and preimages
 commute with complements and countable unions:
 $g^{-1}((\R\setminus B)\cap J)=I\setminus g^{-1}(B\cap J)$ and
 $g^{-1}(\bigcup_nB_n\cap J)=\bigcup_ng^{-1}(B_n\cap J)$ ($I$ is closed,
 hence Borel). It contains the open sets: if $O$ is open, $g^{-1}(O\cap J)
-=g^{-1}(O)$ is open relative to $I$, that is, of the form $O'\cap I$ with
-$O'$ open, hence Borel. So $\mathcal D$ contains $\mathcal B(\R)$.
+=g^{-1}(O)$ is open relative to $I$, that is, of the form $\tilde O\cap I$
+with $\tilde O$ open, hence Borel.
+
+So $\mathcal D$ is a $\sigma$-algebra that contains the open sets; therefore,
+by \cref{measurable-sets:lem:generated}, $\mathcal D\supset\mathcal B(\R)$. If
+$B\subset J$ is Borel, then $B\in\mathcal D$ and $B\cap J=B$; hence
+$g^{-1}(B)$ is Borel.
 \end{proof}
 
 \begin{theorem}[A measurable set that is not Borel]
@@ -1134,12 +1191,15 @@ continuous strictly increasing function on an interval has a continuous
 inverse).
 
 (ii) $\psi(C)$ is the continuous
-image of a compact set, hence compact, and measurable. On an open interval $(a,b)$ removed from $[0,1]$ in the
+image of a compact set, hence compact, and measurable.
+
+On an open interval $(a,b)$ removed from $[0,1]$ in the
 construction of $C$, $F$ is constant, say equal to $c$, so $\psi$ maps
 $(a,b)$ onto $(a+c,b+c)$, an interval of the same length. The removed
 intervals are pairwise disjoint with union $[0,1]\setminus C$
 (\cref{outer-measure:lem:removed}); so their images are pairwise disjoint
-($\psi$ is injective), and their union is $\psi([0,1]\setminus C)$. By countable
+($\psi$ is injective), and their union is $\psi([0,1]\setminus C)$, which is
+therefore open. By countable
 additivity and
 \cref{measurable-sets:ex:compute}(b),
 $m\bigl(\psi([0,1]\setminus C)\bigr)=m([0,1]\setminus C)=1$. Since
@@ -1205,12 +1265,16 @@ $\psi^{-1}\colon[0,2]\to[0,1]$, hence measurable: a contradiction.
 
 \begin{pitfall}[Continuous images of measurable sets]
 \pagelabel{measurable-sets:box:continuous-images}
-The proof shows two things that are easy to get wrong. A continuous
+The proof corrects three beliefs about continuous functions that are easy to
+have. A continuous
 function can map a null set ($C$) onto a set of positive measure
-($\psi(C)$), so continuous images of measurable sets need not be
-measurable ($\psi(M)=W$). And while preimages of \emph{Borel} sets under
-continuous maps are Borel, preimages of \emph{Lebesgue measurable} sets
-need not be measurable: $W$ is not measurable, yet it is the preimage of
+($\psi(C)$). And the continuous image of a measurable set need not be
+measurable: $M$ is null, and $\psi(M)=W$ is not measurable.
+
+Finally, preimages of \emph{Borel} sets under continuous maps are Borel
+(\cref{measurable-sets:lem:continuous-borel} proves this for maps between
+closed intervals), but preimages of \emph{Lebesgue measurable} sets need not
+be measurable: $W$ is not measurable, yet it is the preimage of
 the measurable set $M$ under the continuous map $\psi^{-1}$. This is why,
 in \cref{ch:measurable-functions}, measurability of functions is defined
 with Borel sets in the target.
@@ -1221,11 +1285,12 @@ with Borel sets in the target.
 disjoint Borel sets, defines Lebesgue measure on $\mathcal B(\R)$
 (Definition~2.69), and only then defines a Lebesgue measurable set as one
 containing a Borel set with null difference (Definition~2.70), proving
-the other characterisations in Result~2.71, our
-\cref{measurable-sets:thm:equivalent}. $\sigma$-algebras and Borel sets
-are in Section~2B (Definitions~2.23 and 2.29). The Cantor set and the
+the characterisations by open, closed and Borel sets in Result~2.71, our
+\cref{measurable-sets:thm:equivalent}(i)--(iv). $\sigma$-algebras and Borel
+sets are in Section~2B (Definitions~2.23 and 2.29). The Cantor set and the
 Cantor function are at the end of 2D (2.74--2.79), with the Cantor
-function defined by its values on the removed intervals. Vitali's
+function defined by changing base~3 digits into base~2 digits
+(Definition~2.77). Vitali's
 argument is Result~2.18 in Section~2A, in the form ``outer measure is not
 additive''.
 
@@ -1233,17 +1298,20 @@ additive''.
 existence of measurable sets (Lemma~1.2.13, our
 \cref{measurable-sets:thm:sigma}), countable additivity (Lemma~1.2.15),
 the monotone convergence properties (Exercise~1.2.11) and the
-characterisations (Exercise~1.2.7; Carath\'eodory is Exercise~1.2.17).
-Section~1.2.3 is the Vitali set (Proposition~1.2.18). Tao does not
-construct a measurable non-Borel set.
+characterisations (Exercise~1.2.7; Carath\'eodory's criterion, tested on
+elementary sets or boxes $A$ only, is Exercise~1.2.17).
+Section~1.2.3 is the Vitali set (Proposition~1.2.18). That there are
+measurable sets that are not Borel is proved by counting, without
+constructing one, in Exercise~1.4.16.
 
 \textbf{Capi\'nski \& Kopp.} Sections~2.3--2.5 start from
 Carath\'eodory's criterion (Definition~2.3) and prove that the measurable
-sets form a $\sigma$-field (Theorem~2.8), countable additivity
-(Theorem~2.9), approximation by open and closed sets (Theorem~2.12,
+sets form a $\sigma$-field on which outer measure is countably additive
+(Theorem~2.8), approximation by open and closed sets (Theorem~2.12,
 Exercise~2.8), monotone continuity (Theorem~2.13), and that Borel sets are
-measurable (Section~2.5). The Cantor function is their Exercise~2.3,
-defined with ternary digits; the non-measurable set is in their Appendix.
+measurable (Section~2.5). The Cantor function is defined with ternary digits
+in Section~2.1, and its continuity is Exercise~2.3; a non-measurable set and a
+measurable set that is not Borel are in their Appendix.
 See the reading guide, Chapter~2.
 \end{sources}
 
@@ -1254,15 +1322,16 @@ See the reading guide, Chapter~2.
         Borel and Jordan measurable sets are measurable, and the
         measurable sets form a $\sigma$-algebra.
   \item On measurable sets, $m=\mout$ is countably additive, continuous
-        from below, and continuous from above when the measures are
-        finite.
+        from below, and continuous from above when the first set has finite
+        measure.
   \item Measurable sets are almost open, almost closed, Borel up to null
         sets, and exactly the sets that satisfy Carath\'eodory's
         criterion; subsets of null sets are measurable.
   \item A Vitali set is not measurable; outer measure is not additive;
-        every set of positive outer measure contains a non-measurable set.
+        every subset of $\R$ of positive outer measure contains a
+        non-measurable set.
   \item The inner measure $m_*(E)$ approximates $E$ from inside by closed
-        sets; a set of finite outer measure is measurable iff
+        sets; a set $E$ of finite outer measure is measurable if and only if
         $m_*(E)=\mout(E)$. A Vitali set has inner measure $0$.
   \item The Cantor function is continuous, increasing from $0$ to $1$ and
         constant on each interval removed in the construction of the
