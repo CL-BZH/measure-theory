@@ -101,27 +101,27 @@ two iterated integrals $1$ and $0$.
 
 \begin{pitfall}[Polar coordinates in the proof of 5.44]
 Axler computes an integral over the unit disk with polar coordinates ``that you
-learned about in calculus''; the change of variables for the Lebesgue integral is
-not proved in his chapter. The book proves it
+learned about in calculus''; the change of variables for the Lebesgue integral
+is not proved in his chapter. The book proves it
 (Corollary~\bookref{products:cor:polar}).
 \end{pitfall}
 
 \begin{pitfall}[Exercise 5B.4: one direction is hard]
 In the printing of 2020 the exercise says that the graph of $f\colon X\to\R$ is
-in $\mathcal S\otimes\mathcal B$ ``if and only if'' $f$ is $\mathcal S$-measurable.
-Only ``if'' follows from the results of the chapter, and we treat this direction
-only.
+in $\mathcal S\otimes\mathcal B$ ``if and only if'' $f$ is $\mathcal
+S$-measurable. Only ``if'' follows from the results of the chapter, and we treat
+this direction only.
 
 For ``only if'' one would like to write
 \[
   f^{-1}(B)=\{x\in X:(x,y)\in\mathrm{graph}(f)\text{ for some }y\in B\},
 \]
 the projection on $X$ of the set $\mathrm{graph}(f)\cap(X\times B)$. But the
-projection of a set of $\mathcal S\otimes\mathcal B$ need not be in $\mathcal S$:
-cross sections of measurable sets are measurable (5.6), projections are another
-matter. When $X$ is a Borel subset of $\R$ with its Borel sets, ``only if'' is
-true, but it is a theorem of descriptive set theory (Kechris, \emph{Classical
-Descriptive Set Theory}, Theorem~14.12).
+projection of a set of $\mathcal S\otimes\mathcal B$ need not be in $\mathcal
+S$: cross sections of measurable sets are measurable (5.6), projections are
+another matter. When $X$ is a Borel subset of $\R$ with its Borel sets, ``only
+if'' is true, but it is a theorem of descriptive set theory (Kechris,
+\emph{Classical Descriptive Set Theory}, Theorem~14.12).
 \end{pitfall}
 
 \section{Exercises}
@@ -151,8 +151,8 @@ $\mathcal S\otimes\mathcal T$ for every $B\subset Y$, measurable or not.
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{5A.2}{The diagonal map}
-Let $(X,\mathcal S)$ be a measurable space and $E\in\mathcal S\otimes\mathcal S$.
-Show that $\{x\in X:(x,x)\in E\}\in\mathcal S$.
+Let $(X,\mathcal S)$ be a measurable space and $E\in\mathcal S\otimes\mathcal
+S$. Show that $\{x\in X:(x,x)\in E\}\in\mathcal S$.
 \end{axexercise}
 \solutionhead
 Let $\varphi\colon X\to X\times X$ be the map $\varphi(x)=(x,x)$. The set in
@@ -166,26 +166,27 @@ rectangles.
 \emph{$\mathcal E$ is a $\sigma$-algebra.} It contains $\varnothing$. If
 $E,E_1,E_2,\dots\in\mathcal E$, then by 2.33
 \[
-  \varphi^{-1}\bigl((X\times X)\setminus E\bigr)=X\setminus\varphi^{-1}(E),\qquad
+  \varphi^{-1}\bigl((X\times X)\setminus
+  E\bigr)=X\setminus\varphi^{-1}(E),\qquad
   \varphi^{-1}\Bigl(\bigcup_{k=1}^{\infty}E_k\Bigr)
   =\bigcup_{k=1}^{\infty}\varphi^{-1}(E_k)
 \]
 are in $\mathcal S$.
 
-\emph{Rectangles.} For $A,B\in\mathcal S$ the point $(x,x)$ is in $A\times B$ if and
-only if $x\in A$ and $x\in B$. So $\varphi^{-1}(A\times B)=A\cap B\in\mathcal S$, and
-$A\times B\in\mathcal E$.
+\emph{Rectangles.} For $A,B\in\mathcal S$ the point $(x,x)$ is in $A\times B$ if
+and only if $x\in A$ and $x\in B$. So $\varphi^{-1}(A\times B)=A\cap
+B\in\mathcal S$, and $A\times B\in\mathcal E$.
 
 \emph{Conclusion.} The smallest $\sigma$-algebra that contains the measurable
 rectangles is $\mathcal S\otimes\mathcal S$; therefore
-$\mathcal S\otimes\mathcal S\subset\mathcal E$, that is, $\varphi^{-1}(E)\in\mathcal S$
-for every $E\in\mathcal S\otimes\mathcal S$.
+$\mathcal S\otimes\mathcal S\subset\mathcal E$, that is,
+$\varphi^{-1}(E)\in\mathcal S$ for every $E\in\mathcal S\otimes\mathcal S$.
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{5A.3}{Measurable cross sections do not suffice}
-Let $\mathcal B$ be the $\sigma$-algebra of the Borel subsets of $\R$. Find a set
-$E\subset\R\times\R$ such that $[E]_a\in\mathcal B$ and $[E]^a\in\mathcal B$ for every
-$a\in\R$, but $E\notin\mathcal B\otimes\mathcal B$.
+Let $\mathcal B$ be the $\sigma$-algebra of the Borel subsets of $\R$. Find a
+set $E\subset\R\times\R$ such that $[E]_a\in\mathcal B$ and $[E]^a\in\mathcal B$
+for every $a\in\R$, but $E\notin\mathcal B\otimes\mathcal B$.
 \end{axexercise}
 \solutionhead
 Let $D\subset\R$ be a set that is not Borel (2.67), and let
@@ -194,77 +195,86 @@ Let $D\subset\R$ be a set that is not Borel (2.67), and let
 \]
 a part of the diagonal.
 
-\emph{Cross sections.} If $a\in D$, then $[E]_a=[E]^a=\{a\}$. If $a\notin D$, both
-cross sections are empty. In all cases they are Borel sets.
+\emph{Cross sections.} If $a\in D$, then $[E]_a=[E]^a=\{a\}$. If $a\notin D$,
+both cross sections are empty. In all cases they are Borel sets.
 
-\emph{$E$ is not in $\mathcal B\otimes\mathcal B$.} Otherwise Exercise~5A.2 would show that
-$\{x:(x,x)\in E\}=D$ is a Borel set, which is false.
+\emph{$E$ is not in $\mathcal B\otimes\mathcal B$.} Otherwise Exercise~5A.2
+would show that $\{x:(x,x)\in E\}=D$ is a Borel set, which is false.
 
-\axhint{5A.4}{If $f\colon X\to\R$ is $\mathcal S$-measurable and $g\colon Y\to\R$ is
-$\mathcal T$-measurable, then $h(x,y)=f(x)g(y)$ is
-$\mathcal S\otimes\mathcal T$-measurable.}{the function $F(x,y)=f(x)$ is measurable,
-because $F^{-1}(B)=f^{-1}(B)\times Y$; so is $(x,y)\mapsto g(y)$. Then use 2.46.}
+\axhint{5A.4}{If $f\colon X\to\R$ is $\mathcal S$-measurable and $g\colon
+Y\to\R$ is $\mathcal T$-measurable, then $h(x,y)=f(x)g(y)$ is
+$\mathcal S\otimes\mathcal T$-measurable.}{the function $F(x,y)=f(x)$ is
+measurable, because $F^{-1}(B)=f^{-1}(B)\times Y$; so is $(x,y)\mapsto g(y)$.
+Then use 2.46.}
 
-\axhint{5A.5}{The complement of a finite union of intervals of $\R$ is a finite union
-of intervals.}{the complement of one interval is a union of at most two intervals. The
-complement of the union is the intersection of the complements, and the intersection of two
-finite unions of intervals is a finite union of intersections of two intervals.}
+\axhint{5A.5}{The complement of a finite union of intervals of $\R$ is a finite
+union of intervals.}{the complement of one interval is a union of at most two
+intervals. The complement of the union is the intersection of the complements,
+and the intersection of two finite unions of intervals is a finite union of
+intersections of two intervals.}
 
-\axhint{5A.6}{The collection of the countable unions of intervals of $\R$ is not closed under
-complements.}{let $C$ be the Cantor set. Its complement is a countable union of open
-intervals. If $C$ were a countable union of intervals, each of them would have at most one
-point (2.76(c)), and $C$ would be countable, against 2.80.}
+\axhint{5A.6}{The collection of the countable unions of intervals of $\R$ is not
+closed under complements.}{let $C$ be the Cantor set. Its complement is a
+countable union of open intervals. If $C$ were a countable union of intervals,
+each of them would have at most one point (2.76(c)), and $C$ would be countable,
+against 2.80.}
 
-\axhint{5A.7}{A non-empty collection $\mathcal A$ of subsets of $W$ is an algebra if and only if
-it is closed under finite intersections and complements.}{use
-$A\cap B=W\setminus\bigl((W\setminus A)\cup(W\setminus B)\bigr)$ and the same formula with
-$\cap$ and $\cup$ exchanged. For ``if'', $\varnothing=A\cap(W\setminus A)$ for any
-$A\in\mathcal A$.}
+\axhint{5A.7}{A non-empty collection $\mathcal A$ of subsets of $W$ is an
+algebra if and only if it is closed under finite intersections and
+complements.}{use $A\cap B=W\setminus\bigl((W\setminus A)\cup(W\setminus
+B)\bigr)$ and the same formula with $\cap$ and $\cup$ exchanged. For ``if'',
+$\varnothing=A\cap(W\setminus A)$ for any $A\in\mathcal A$.}
 
-\axhint{5A.8}{Show that the following are equivalent for a measure on $X$: (a) it is
-$\sigma$-finite; (b) $X$ is the union of an increasing sequence of measurable sets of finite
-measure; (c) $X$ is the union of a disjoint sequence of such sets.}{from sets $X_k$ as in (a)
-form $X_1\cup\dots\cup X_k$, which gives (b). From an increasing sequence form the differences
-$X_k\setminus X_{k-1}$, which gives (c). And (c) implies (a).}
+\axhint{5A.8}{Show that the following are equivalent for a measure on $X$: (a)
+it is $\sigma$-finite; (b) $X$ is the union of an increasing sequence of
+measurable sets of finite measure; (c) $X$ is the union of a disjoint sequence
+of such sets.}{from sets $X_k$ as in (a) form $X_1\cup\dots\cup X_k$, which
+gives (b). From an increasing sequence form the differences $X_k\setminus
+X_{k-1}$, which gives (c). And (c) implies (a).}
 
 \axhint{5A.9}{If $\mu$ and $\nu$ are $\sigma$-finite, then $\mu\times\nu$ is
-$\sigma$-finite.}{by Exercise~5A.8 there are increasing sequences with $X=\bigcup_kX_k$,
-$Y=\bigcup_kY_k$ and finite measures. Then $X\times Y=\bigcup_k(X_k\times Y_k)$, and
-$(\mu\times\nu)(X_k\times Y_k)=\mu(X_k)\nu(Y_k)<\infty$ (5.26).}
+$\sigma$-finite.}{by Exercise~5A.8 there are increasing sequences with
+$X=\bigcup_kX_k$, $Y=\bigcup_kY_k$ and finite measures. Then $X\times
+Y=\bigcup_k(X_k\times Y_k)$, and $(\mu\times\nu)(X_k\times
+Y_k)=\mu(X_k)\nu(Y_k)<\infty$ (5.26).}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{5A.10}{Uniqueness of the product measure}
-Let $(X,\mathcal S,\mu)$ and $(Y,\mathcal T,\nu)$ be $\sigma$-finite, and let $\omega$ be a
-measure on $\mathcal S\otimes\mathcal T$ with $\omega(A\times B)=\mu(A)\nu(B)$ for all
-$A\in\mathcal S$, $B\in\mathcal T$. Show that $\omega=\mu\times\nu$.
+Let $(X,\mathcal S,\mu)$ and $(Y,\mathcal T,\nu)$ be $\sigma$-finite, and let
+$\omega$ be a measure on $\mathcal S\otimes\mathcal T$ with $\omega(A\times
+B)=\mu(A)\nu(B)$ for all $A\in\mathcal S$, $B\in\mathcal T$. Show that
+$\omega=\mu\times\nu$.
 \end{axexercise}
 \solutionhead
-\emph{Step 1: finite measures.} Let $\mu(X)<\infty$ and $\nu(Y)<\infty$. Let $\mathcal A$ be
-the collection of the finite unions of measurable rectangles, and
+\emph{Step 1: finite measures.} Let $\mu(X)<\infty$ and $\nu(Y)<\infty$. Let
+$\mathcal A$ be the collection of the finite unions of measurable rectangles,
+and
 \[
   \mathcal M=\{E\in\mathcal S\otimes\mathcal T:\omega(E)=(\mu\times\nu)(E)\}.
 \]
 
-\emph{$\mathcal A\subset\mathcal M$.} By 5.13(b) every set of $\mathcal A$ is a finite disjoint
-union of measurable rectangles. On rectangles the two measures are equal, by hypothesis and
-by 5.26. By finite additivity they are equal on $\mathcal A$.
+\emph{$\mathcal A\subset\mathcal M$.} By 5.13(b) every set of $\mathcal A$ is a
+finite disjoint union of measurable rectangles. On rectangles the two measures
+are equal, by hypothesis and by 5.26. By finite additivity they are equal on
+$\mathcal A$.
 
-\emph{$\mathcal M$ is a monotone class.} Let $E_1\subset E_2\subset\cdots$ be in $\mathcal M$.
-By 2.59, for both measures,
+\emph{$\mathcal M$ is a monotone class.} Let $E_1\subset E_2\subset\cdots$ be in
+$\mathcal M$. By 2.59, for both measures,
 \[
   \omega\Bigl(\bigcup_kE_k\Bigr)=\lim_{k\to\infty}\omega(E_k)
   =\lim_{k\to\infty}(\mu\times\nu)(E_k)=(\mu\times\nu)\Bigl(\bigcup_kE_k\Bigr).
 \]
-For a decreasing sequence use 2.60. This result needs a set of finite measure, and indeed
-$\omega(X\times Y)=(\mu\times\nu)(X\times Y)=\mu(X)\nu(Y)<\infty$.
+For a decreasing sequence use 2.60. This result needs a set of finite measure,
+and indeed $\omega(X\times Y)=(\mu\times\nu)(X\times Y)=\mu(X)\nu(Y)<\infty$.
 
-\emph{Conclusion of Step 1.} By 5.13(a), $\mathcal A$ is an algebra, and the smallest
-$\sigma$-algebra that contains it is $\mathcal S\otimes\mathcal T$. By the monotone class theorem
-(5.17), $\mathcal M\supset\mathcal S\otimes\mathcal T$; therefore $\omega=\mu\times\nu$.
+\emph{Conclusion of Step 1.} By 5.13(a), $\mathcal A$ is an algebra, and the
+smallest $\sigma$-algebra that contains it is $\mathcal S\otimes\mathcal T$. By
+the monotone class theorem (5.17), $\mathcal M\supset\mathcal S\otimes\mathcal
+T$; therefore $\omega=\mu\times\nu$.
 
-\emph{Step 2: the general case.} By Exercise~5A.8 there are increasing sequences of
-measurable sets $X_k$ with union $X$ and $Y_k$ with union $Y$, all of finite measure. Fix $k$,
-and for $E\in\mathcal S\otimes\mathcal T$ let
+\emph{Step 2: the general case.} By Exercise~5A.8 there are increasing sequences
+of measurable sets $X_k$ with union $X$ and $Y_k$ with union $Y$, all of finite
+measure. Fix $k$, and for $E\in\mathcal S\otimes\mathcal T$ let
 \[
   \omega_k(E)=\omega\bigl(E\cap(X_k\times Y_k)\bigr),\qquad
   \pi_k(E)=(\mu\times\nu)\bigl(E\cap(X_k\times Y_k)\bigr).
@@ -274,25 +284,25 @@ $\mu(A\cap X_k)\,\nu(B\cap Y_k)$, because
 \[
   (A\times B)\cap(X_k\times Y_k)=(A\cap X_k)\times(B\cap Y_k).
 \]
-And both are finite. The argument of Step~1, applied to $\omega_k$ and $\pi_k$, shows that
-$\omega_k=\pi_k$.
+And both are finite. The argument of Step~1, applied to $\omega_k$ and $\pi_k$,
+shows that $\omega_k=\pi_k$.
 
-\emph{Step 3: $k\to\infty$.} For every $E\in\mathcal S\otimes\mathcal T$ the sets
-$E\cap(X_k\times Y_k)$ increase to $E$. By 2.59,
+\emph{Step 3: $k\to\infty$.} For every $E\in\mathcal S\otimes\mathcal T$ the
+sets $E\cap(X_k\times Y_k)$ increase to $E$. By 2.59,
 \[
   \omega(E)=\lim_{k\to\infty}\omega_k(E)=\lim_{k\to\infty}\pi_k(E)=(\mu\times\nu)(E).
 \]
 
-With the tools of the book one step is enough: the intersection of two measurable rectangles
-is a measurable rectangle, so the rectangles form a $\pi$-system, and
-Theorem~\bookref{measure-spaces:thm:uniqueness} applies.
+With the tools of the book one step is enough: the intersection of two
+measurable rectangles is a measurable rectangle, so the rectangles form a
+$\pi$-system, and Theorem~\bookref{measure-spaces:thm:uniqueness} applies.
 
 \subsection*{Section 5B}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{5B.1}{Two iterated integrals of one function}
-Let $f(x,y)=\dfrac{x^2-y^2}{(x^2+y^2)^2}$ on $[0,1]\times[0,1]$ (with any value at
-$(0,0)$). (a) Show that
+Let $f(x,y)=\dfrac{x^2-y^2}{(x^2+y^2)^2}$ on $[0,1]\times[0,1]$ (with any value
+at $(0,0)$). (a) Show that
 \[
   \int_{[0,1]}\int_{[0,1]}f(x,y)\,d\lambda(y)\,d\lambda(x)=\frac\pi4,\qquad
   \int_{[0,1]}\int_{[0,1]}f(x,y)\,d\lambda(x)\,d\lambda(y)=-\frac\pi4 .
@@ -313,17 +323,19 @@ The function $y\mapsto f(x,y)$ is continuous on $[0,1]$, so
 Hence the first iterated integral is
 $\int_0^1\frac{dx}{1+x^2}=\arctan1=\frac\pi4$.
 
-\emph{The other order.} We have $f(x,y)=-f(y,x)$. Exchanging the names of the variables,
+\emph{The other order.} We have $f(x,y)=-f(y,x)$. Exchanging the names of the
+variables,
 \[
   \int_{[0,1]}\int_{[0,1]}f(x,y)\,d\lambda(x)\,d\lambda(y)
   =-\int_{[0,1]}\int_{[0,1]}f(y,x)\,d\lambda(x)\,d\lambda(y)=-\frac\pi4 .
 \]
 
-(b) Tonelli's theorem is about functions with values in $[0,\infty]$; $f$ also has negative
-values.
+(b) Tonelli's theorem is about functions with values in $[0,\infty]$; $f$ also
+has negative values.
 
-Fubini's theorem requires $\int|f|\,d(\lambda\times\lambda)<\infty$. This does not hold. Indeed
-$f^+=f$ where $y<x$, and $f^+=0$ where $y\ge x$. By Tonelli's theorem, applied to $f^+$,
+Fubini's theorem requires $\int|f|\,d(\lambda\times\lambda)<\infty$. This does
+not hold. Indeed $f^+=f$ where $y<x$, and $f^+=0$ where $y\ge x$. By Tonelli's
+theorem, applied to $f^+$,
 \[
   \int f^+\,d(\lambda\times\lambda)
   =\int_0^1\Bigl(\int_0^xf(x,y)\,dy\Bigr)dx
@@ -342,8 +354,9 @@ Exercise~\bookref{products:exr:classic} of the book.)
 (b) Explain why this contradicts neither Tonelli's theorem nor Fubini's theorem.
 \end{axexercise}
 \solutionhead
-(a) Let $x_{m,m}=m$, $x_{m,m+1}=-m$, and $x_{m,n}=0$ for all other pairs. The upper left
-corner of the array, with $m$ as row number and $n$ as column number, is
+(a) Let $x_{m,m}=m$, $x_{m,m+1}=-m$, and $x_{m,n}=0$ for all other pairs. The
+upper left corner of the array, with $m$ as row number and $n$ as column number,
+is
 \[
   \begin{array}{c|ccccc}
     &n=1&2&3&4&\cdots\\\hline
@@ -355,136 +368,144 @@ corner of the array, with $m$ as row number and $n$ as column number, is
 
 \emph{Rows.} The sum of row $m$ is $m-m=0$. So the first double sum is $0$.
 
-\emph{Columns.} The sum of column $1$ is $x_{1,1}=1$. For $n\ge2$, the sum of column $n$ is
-$x_{n-1,n}+x_{n,n}=-(n-1)+n=1$. So the second double sum is $1+1+1+\dots=\infty$.
+\emph{Columns.} The sum of column $1$ is $x_{1,1}=1$. For $n\ge2$, the sum of
+column $n$ is $x_{n-1,n}+x_{n,n}=-(n-1)+n=1$. So the second double sum is
+$1+1+1+\dots=\infty$.
 
-(b) A double sum is an iterated integral with respect to counting measure on $\Z^+$, as in the
-proof of 5.31. The product of the two counting measures is counting measure on
-$\Z^+\times\Z^+$.
+(b) A double sum is an iterated integral with respect to counting measure on
+$\Z^+$, as in the proof of 5.31. The product of the two counting measures is
+counting measure on $\Z^+\times\Z^+$.
 
-Tonelli's theorem does not apply, because some terms are negative. Fubini's theorem does not
-apply, because the integral of $|x|$ is the sum of all the numbers $|x_{m,n}|$, which is
-$\sum_{m=1}^{\infty}2m=\infty$.
+Tonelli's theorem does not apply, because some terms are negative. Fubini's
+theorem does not apply, because the integral of $|x|$ is the sum of all the
+numbers $|x_{m,n}|$, which is $\sum_{m=1}^{\infty}2m=\infty$.
 
-\axhint{5B.3}{Let $f\colon X\to[0,\infty]$, and let $\mathcal B$ be the $\sigma$-algebra of the
-Borel subsets of $(0,\infty)$. Then $U_f\in\mathcal S\otimes\mathcal B$ if and only if $f$ is
-$\mathcal S$-measurable.}{``if'' is part of 5.35; its proof does not use $\mu$. Another way:
-$U_f$ is the union of the sets $\{f>r\}\times(0,r)$ over the rational numbers $r>0$. ``Only
-if'': for $t>0$ the cross section $[U_f]^t$ is $\{f>t\}$ (5.6). For $t=0$ take the union of the
-sets $\{f>\frac1n\}$; for $t<0$, $\{f>t\}=X$.}
+\axhint{5B.3}{Let $f\colon X\to[0,\infty]$, and let $\mathcal B$ be the
+$\sigma$-algebra of the Borel subsets of $(0,\infty)$. Then $U_f\in\mathcal
+S\otimes\mathcal B$ if and only if $f$ is $\mathcal S$-measurable.}{``if'' is
+part of 5.35; its proof does not use $\mu$. Another way: $U_f$ is the union of
+the sets $\{f>r\}\times(0,r)$ over the rational numbers $r>0$. ``Only if'': for
+$t>0$ the cross section $[U_f]^t$ is $\{f>t\}$ (5.6). For $t=0$ take the union
+of the sets $\{f>\frac1n\}$; for $t<0$, $\{f>t\}=X$.}
 
-\axhint{5B.4}{If $f\colon X\to\R$ is $\mathcal S$-measurable, then the graph of $f$ is in
-$\mathcal S\otimes\mathcal B$, where $\mathcal B$ is the $\sigma$-algebra of the Borel subsets of
-$\R$. (For the converse see the points to watch.)}{the graph is the set where the function
-$(x,y)\mapsto f(x)-y$ is $0$, and this function is measurable, as in Exercise~5A.4.}
+\axhint{5B.4}{If $f\colon X\to\R$ is $\mathcal S$-measurable, then the graph of
+$f$ is in $\mathcal S\otimes\mathcal B$, where $\mathcal B$ is the
+$\sigma$-algebra of the Borel subsets of $\R$. (For the converse see the points
+to watch.)}{the graph is the set where the function $(x,y)\mapsto f(x)-y$ is
+$0$, and this function is measurable, as in Exercise~5A.4.}
 
 \subsection*{Section 5C}
 
-\axhint{5C.1}{$G\subset\R^n$ is open if and only if for every $b\in G$ there is $r>0$ such that
-the points at Euclidean distance less than $r$ from $b$ belong to $G$.}{the ball of radius $r$
-around $b$ is contained in the open cube $B(b,r)$, and the cube $B(b,r)$ is contained in the
-ball of radius $r\sqrt n$, because $\max_j|x_j|\le\bigl(\sum_jx_j^2\bigr)^{1/2}
-\le\sqrt n\,\max_j|x_j|$.}
+\axhint{5C.1}{$G\subset\R^n$ is open if and only if for every $b\in G$ there is
+$r>0$ such that the points at Euclidean distance less than $r$ from $b$ belong
+to $G$.}{the ball of radius $r$ around $b$ is contained in the open cube
+$B(b,r)$, and the cube $B(b,r)$ is contained in the ball of radius $r\sqrt n$,
+because $\max_j|x_j|\le\bigl(\sum_jx_j^2\bigr)^{1/2} \le\sqrt n\,\max_j|x_j|$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{5C.2}{Open cross sections, but not a Borel set}
-Find a set $E\subset\R^2$ such that $[E]_a$ and $[E]^a$ are open subsets of $\R$ for every
-$a\in\R$, but $E\notin\mathcal B_2$.
+Find a set $E\subset\R^2$ such that $[E]_a$ and $[E]^a$ are open subsets of $\R$
+for every $a\in\R$, but $E\notin\mathcal B_2$.
 \end{axexercise}
 \solutionhead
-We take the complement of the example of Exercise~5A.3. Let $D\subset\R$ be a set that is not
-Borel (2.67), and
+We take the complement of the example of Exercise~5A.3. Let $D\subset\R$ be a
+set that is not Borel (2.67), and
 \[
   E=\R^2\setminus\{(x,x):x\in D\}.
 \]
 
-\emph{Cross sections.} If $a\in D$, then $[E]_a=[E]^a=\R\setminus\{a\}$. If $a\notin D$, both cross
-sections are $\R$. All these sets are open.
+\emph{Cross sections.} If $a\in D$, then $[E]_a=[E]^a=\R\setminus\{a\}$. If
+$a\notin D$, both cross sections are $\R$. All these sets are open.
 
 \emph{$E$ is not a Borel set.} Suppose $E\in\mathcal B_2$. Then its complement
-$\{(x,x):x\in D\}$ is in $\mathcal B_2=\mathcal B_1\otimes\mathcal B_1$ (5.39), and
-Exercise~5A.2 shows that $D$ is a Borel set, a contradiction.
+$\{(x,x):x\in D\}$ is in $\mathcal B_2=\mathcal B_1\otimes\mathcal B_1$ (5.39),
+and Exercise~5A.2 shows that $D$ is a Borel set, a contradiction.
 
-\axhint{5C.3}{Let $\mathcal S\otimes\mathcal T\otimes\mathcal U$ be the smallest $\sigma$-algebra on
-$X\times Y\times Z$ that contains the sets $A\times B\times C$ with $A\in\mathcal S$,
-$B\in\mathcal T$, $C\in\mathcal U$. Then it is equal to
-$(\mathcal S\otimes\mathcal T)\otimes\mathcal U$ and to
+\axhint{5C.3}{Let $\mathcal S\otimes\mathcal T\otimes\mathcal U$ be the smallest
+$\sigma$-algebra on $X\times Y\times Z$ that contains the sets $A\times B\times
+C$ with $A\in\mathcal S$, $B\in\mathcal T$, $C\in\mathcal U$. Then it is equal
+to $(\mathcal S\otimes\mathcal T)\otimes\mathcal U$ and to
 $\mathcal S\otimes(\mathcal T\otimes\mathcal U)$.}{``$\subset$'':
-$A\times B\times C=(A\times B)\times C$. ``$\supset$'': fix $C\in\mathcal U$. The sets
-$D\in\mathcal S\otimes\mathcal T$ with
-$D\times C\in\mathcal S\otimes\mathcal T\otimes\mathcal U$ form a $\sigma$-algebra on
-$X\times Y$ that contains the rectangles, so all $D\in\mathcal S\otimes\mathcal T$ have this
-property.}
+$A\times B\times C=(A\times B)\times C$. ``$\supset$'': fix $C\in\mathcal U$.
+The sets $D\in\mathcal S\otimes\mathcal T$ with
+$D\times C\in\mathcal S\otimes\mathcal T\otimes\mathcal U$ form a
+$\sigma$-algebra on $X\times Y$ that contains the rectangles, so all
+$D\in\mathcal S\otimes\mathcal T$ have this property.}
 
 \axhint{5C.4}{For $E\in\mathcal B_n$ and $a\in\R^n$, $a+E\in\mathcal B_n$ and
-$\lambda_n(a+E)=\lambda_n(E)$.}{measurability as in Exercise~2B.7. For the measure use
-induction on $n$. Write $a=(b,c)$ with $b\in\R^{n-1}$ and $c\in\R$. The measure
-$\omega(E)=\lambda_n(a+E)$ satisfies
-$\omega(A\times B)=\lambda_{n-1}(b+A)\,\lambda_1(c+B)=\lambda_{n-1}(A)\,\lambda_1(B)$; therefore
+$\lambda_n(a+E)=\lambda_n(E)$.}{measurability as in Exercise~2B.7. For the
+measure use induction on $n$. Write $a=(b,c)$ with $b\in\R^{n-1}$ and $c\in\R$.
+The measure $\omega(E)=\lambda_n(a+E)$ satisfies
+$\omega(A\times
+B)=\lambda_{n-1}(b+A)\,\lambda_1(c+B)=\lambda_{n-1}(A)\,\lambda_1(B)$; therefore
 $\omega=\lambda_{n-1}\times\lambda_1=\lambda_n$ by Exercise~5A.10.}
 
-\axhint{5C.5}{Let $f\colon\R^n\to\R$ be Borel measurable, $t\ne0$ and $f_t(x)=f(tx)$. (a) $f_t$ is
-Borel measurable. (b) If $\int f\,d\lambda_n$ is defined, then
-$\int f_t\,d\lambda_n=\frac1{|t|^n}\int f\,d\lambda_n$.}{follow the steps of
-Exercise~3A.15. For $f=\chi_E$ one needs $\lambda_n(\frac1tE)=\frac1{|t|^n}\lambda_n(E)$: this is
-5.41 for $t>0$. For $t<0$ use also $\lambda_n(-E)=\lambda_n(E)$, which follows from
-Exercise~5A.10 as in Exercise~5C.4.}
+\axhint{5C.5}{Let $f\colon\R^n\to\R$ be Borel measurable, $t\ne0$ and
+$f_t(x)=f(tx)$. (a) $f_t$ is Borel measurable. (b) If $\int f\,d\lambda_n$ is
+defined, then $\int f_t\,d\lambda_n=\frac1{|t|^n}\int f\,d\lambda_n$.}{follow
+the steps of Exercise~3A.15. For $f=\chi_E$ one needs
+$\lambda_n(\frac1tE)=\frac1{|t|^n}\lambda_n(E)$: this is 5.41 for $t>0$. For
+$t<0$ use also $\lambda_n(-E)=\lambda_n(E)$, which follows from Exercise~5A.10
+as in Exercise~5C.4.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{5C.6}{The product of complete measures need not be complete}
-Let $\mathcal L$ be the $\sigma$-algebra of the Lebesgue measurable subsets of $\R$, and
-$\lambda$ Lebesgue measure on $\mathcal L$. Find sets $E\subset F\subset\R^2$ with
-$F\in\mathcal L\otimes\mathcal L$, $(\lambda\times\lambda)(F)=0$ and
-$E\notin\mathcal L\otimes\mathcal L$.
+Let $\mathcal L$ be the $\sigma$-algebra of the Lebesgue measurable subsets of
+$\R$, and $\lambda$ Lebesgue measure on $\mathcal L$. Find sets $E\subset
+F\subset\R^2$ with $F\in\mathcal L\otimes\mathcal L$,
+$(\lambda\times\lambda)(F)=0$ and $E\notin\mathcal L\otimes\mathcal L$.
 \end{axexercise}
 \solutionhead
-\emph{The set $F$.} Let $F=\{0\}\times\R$, a vertical line. It is a measurable rectangle, and by
-5.26
+\emph{The set $F$.} Let $F=\{0\}\times\R$, a vertical line. It is a measurable
+rectangle, and by 5.26
 \[
   (\lambda\times\lambda)(F)=\lambda(\{0\})\,\lambda(\R)=0\cdot\infty=0 .
 \]
 
-\emph{The set $E$.} Let $D\subset\R$ be a set that is not Lebesgue measurable (it exists by the
-remark after 2.72), and $E=\{0\}\times D\subset F$.
+\emph{The set $E$.} Let $D\subset\R$ be a set that is not Lebesgue measurable
+(it exists by the remark after 2.72), and $E=\{0\}\times D\subset F$.
 
-The cross section $[E]_0=D$ is not in $\mathcal L$. If $E$ were in $\mathcal L\otimes\mathcal L$, all
-its cross sections would be in $\mathcal L$ (5.6). Therefore
-$E\notin\mathcal L\otimes\mathcal L$.
+The cross section $[E]_0=D$ is not in $\mathcal L$. If $E$ were in $\mathcal
+L\otimes\mathcal L$, all its cross sections would be in $\mathcal L$ (5.6).
+Therefore $E\notin\mathcal L\otimes\mathcal L$.
 
-(Proposition~\bookref{products:prop:lebesgue-product} of the book shows the same in every
-dimension. The set $E$ is a subset of a null set, so it is Lebesgue measurable as a subset of
-$\R^2$ in the sense of the book.)
+(Proposition~\bookref{products:prop:lebesgue-product} of the book shows the same
+in every dimension. The set $E$ is a subset of a null set, so it is Lebesgue
+measurable as a subset of $\R^2$ in the sense of the book.)
 
-\axhint{5C.7}{Let $t>0$ and let $C_m$ be the open cube in the proof of 5.41. The collection
-$\mathcal E_m$ of the Borel sets $E\subset C_m$ with $\lambda_n(tE)=t^n\lambda_n(E)$ is a monotone
-class.}{if the $E_k$ increase, so do the sets $tE_k$; use 2.59 on both sides. If the $E_k$
-decrease, use 2.60 on both sides: all the sets lie in $C_m$ and in $tC_m$, which have finite
-measure.}
+\axhint{5C.7}{Let $t>0$ and let $C_m$ be the open cube in the proof of 5.41. The
+collection $\mathcal E_m$ of the Borel sets $E\subset C_m$ with
+$\lambda_n(tE)=t^n\lambda_n(E)$ is a monotone class.}{if the $E_k$ increase, so
+do the sets $tE_k$; use 2.59 on both sides. If the $E_k$ decrease, use 2.60 on
+both sides: all the sets lie in $C_m$ and in $tC_m$, which have finite measure.}
 
-\axhint{5C.8}{The open unit ball of $\R^n$ is an open subset of $\R^n$.}{if $x$ has Euclidean norm
-$|x|<1$, the points at distance less than $1-|x|$ from $x$ have norm less than $1$, by the
-triangle inequality. Then use Exercise~5C.1.}
+\axhint{5C.8}{The open unit ball of $\R^n$ is an open subset of $\R^n$.}{if $x$
+has Euclidean norm $|x|<1$, the points at distance less than $1-|x|$ from $x$
+have norm less than $1$, by the triangle inequality. Then use Exercise~5C.1.}
 
-\axhint{5C.9}{For non-empty $G_1\subset\R^m$ and $G_2\subset\R^n$, $G_1\times G_2$ is open if and
-only if $G_1$ and $G_2$ are open.}{``if'' is 5.36. ``Only if'': let $x\in G_1$, and choose
-$y\in G_2$. Some cube $B\bigl((x,y),\delta\bigr)=B(x,\delta)\times B(y,\delta)$ is contained in
+\axhint{5C.9}{For non-empty $G_1\subset\R^m$ and $G_2\subset\R^n$, $G_1\times
+G_2$ is open if and only if $G_1$ and $G_2$ are open.}{``if'' is 5.36. ``Only
+if'': let $x\in G_1$, and choose $y\in G_2$. Some cube
+$B\bigl((x,y),\delta\bigr)=B(x,\delta)\times B(y,\delta)$ is contained in
 $G_1\times G_2$; so $B(x,\delta)\subset G_1$.}
 
-\axhint{5C.10}{For non-empty $F_1\subset\R^m$ and $F_2\subset\R^n$, $F_1\times F_2$ is closed if and
-only if $F_1$ and $F_2$ are closed.}{``if'': the complement of $F_1\times F_2$ is
-$\bigl((\R^m\setminus F_1)\times\R^n\bigr)\cup\bigl(\R^m\times(\R^n\setminus F_2)\bigr)$, a union of
-two open sets (5.36). ``Only if'': let $x\notin F_1$, and choose $y\in F_2$. Some cube
-$B(x,\delta)\times B(y,\delta)$ does not meet $F_1\times F_2$; so $B(x,\delta)$ does not meet
-$F_1$.}
+\axhint{5C.10}{For non-empty $F_1\subset\R^m$ and $F_2\subset\R^n$, $F_1\times
+F_2$ is closed if and only if $F_1$ and $F_2$ are closed.}{``if'': the
+complement of $F_1\times F_2$ is $\bigl((\R^m\setminus
+F_1)\times\R^n\bigr)\cup\bigl(\R^m\times(\R^n\setminus F_2)\bigr)$, a union of
+two open sets (5.36). ``Only if'': let $x\notin F_1$, and choose $y\in F_2$.
+Some cube $B(x,\delta)\times B(y,\delta)$ does not meet $F_1\times F_2$; so
+$B(x,\delta)$ does not meet $F_1$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{5C.11}{Projections}
-Let $E\subset\R^m\times\R^n$, and let $A$ be the set of the $x\in\R^m$ for which some
-$y\in\R^n$ satisfies $(x,y)\in E$. (a) Show that $A$ is open if $E$ is open. (b) If $E$ is
-closed, must $A$ be closed?
+Let $E\subset\R^m\times\R^n$, and let $A$ be the set of the $x\in\R^m$ for which
+some $y\in\R^n$ satisfies $(x,y)\in E$. (a) Show that $A$ is open if $E$ is
+open. (b) If $E$ is closed, must $A$ be closed?
 \end{axexercise}
 \solutionhead
-(a) Let $x\in A$, and choose $y$ with $(x,y)\in E$. As $E$ is open, there is $\delta>0$ with
+(a) Let $x\in A$, and choose $y$ with $(x,y)\in E$. As $E$ is open, there is
+$\delta>0$ with
 \[
   B(x,\delta)\times B(y,\delta)=B\bigl((x,y),\delta\bigr)\subset E .
 \]
@@ -493,10 +514,12 @@ $B(x,\delta)\subset A$; therefore $A$ is open.
 
 (b) No. Let $m=n=1$ and $E=\{(x,y)\in\R^2:xy=1\}$, a hyperbola.
 
-This set is closed: it is the set where the continuous function $(x,y)\mapsto xy-1$ is $0$.
+This set is closed: it is the set where the continuous function $(x,y)\mapsto
+xy-1$ is $0$.
 
-Its projection is $A=\R\setminus\{0\}$, because for $x\ne0$ the point $(x,\frac1x)$ is in $E$, and
-no point $(0,y)$ is in $E$. The set $A$ is not closed: its complement $\{0\}$ is not open.
+Its projection is $A=\R\setminus\{0\}$, because for $x\ne0$ the point
+$(x,\frac1x)$ is in $E$, and no point $(0,y)$ is in $E$. The set $A$ is not
+closed: its complement $\{0\}$ is not open.
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{5C.12}{Volumes of unit balls}
@@ -507,7 +530,8 @@ $\lambda_n(\mathbf B_n)$ is largest.
 \solutionhead
 Write $v_n=\lambda_n(\mathbf B_n)$.
 
-\emph{A recurrence.} The proof of 5.44 gives $v_n=\frac{2\pi}n\,v_{n-2}$ for $n\ge3$, that is,
+\emph{A recurrence.} The proof of 5.44 gives $v_n=\frac{2\pi}n\,v_{n-2}$ for
+$n\ge3$, that is,
 \[
   v_{n+2}=\frac{2\pi}{n+2}\,v_n\qquad(n\ge1).
 \]
@@ -531,8 +555,9 @@ The largest value is $v_5$ or $v_6$. By 5.44,
 \[
   v_5=\frac{8\pi^2}{15}\approx5.26,\qquad v_6=\frac{\pi^3}6\approx5.17 .
 \]
-(Without decimals: $v_5>v_6$ says $48>15\pi$, which is true because $15\pi<15\cdot3.15=47.25$.)
-Therefore the volume is largest for $n=5$, and only there. The first values are
+(Without decimals: $v_5>v_6$ says $48>15\pi$, which is true because
+$15\pi<15\cdot3.15=47.25$.) Therefore the volume is largest for $n=5$, and only
+there. The first values are
 \[
   \begin{array}{c|ccccccc}
   n&1&2&3&4&5&6&7\\\hline
@@ -542,23 +567,25 @@ Therefore the volume is largest for $n=5$, and only there. The first values are
   \end{array}
 \]
 
-\axhint{5C.13}{$\lambda_n(\mathbf B_n)=\frac{\pi^{n/2}}{\Gamma(\frac n2+1)}$ for every
-$n\ge1$.}{use $\Gamma(s+1)=s\,\Gamma(s)$, $\Gamma(1)=1$ and
+\axhint{5C.13}{$\lambda_n(\mathbf B_n)=\frac{\pi^{n/2}}{\Gamma(\frac n2+1)}$ for
+every $n\ge1$.}{use $\Gamma(s+1)=s\,\Gamma(s)$, $\Gamma(1)=1$ and
 $\Gamma(\frac12)=\sqrt\pi$. For $n=2k$, $\Gamma(k+1)=k!$. For $n=2k+1$,
-$\Gamma(k+\frac32)=\frac{1\cdot3\cdots(2k+1)}{2^{k+1}}\sqrt\pi$. Compare with 5.44.}
+$\Gamma(k+\frac32)=\frac{1\cdot3\cdots(2k+1)}{2^{k+1}}\sqrt\pi$. Compare with
+5.44.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{5C.14}{Unequal mixed partial derivatives}
-Let $f(x,y)=\dfrac{xy(x^2-y^2)}{x^2+y^2}$ for $(x,y)\ne(0,0)$, and $f(0,0)=0$. (a) Show
-that $D_1(D_2f)$ and $D_2(D_1f)$ exist at every point of $\R^2$. (b) Show that they are
-different at $(0,0)$. (c) Explain why this does not contradict 5.48.
+Let $f(x,y)=\dfrac{xy(x^2-y^2)}{x^2+y^2}$ for $(x,y)\ne(0,0)$, and $f(0,0)=0$.
+(a) Show that $D_1(D_2f)$ and $D_2(D_1f)$ exist at every point of $\R^2$. (b)
+Show that they are different at $(0,0)$. (c) Explain why this does not
+contradict 5.48.
 \end{axexercise}
 \solutionhead
-(a) \emph{Away from the origin.} There $f$ is a quotient of polynomials whose denominator is
-not $0$. So all partial derivatives of all orders exist there.
+(a) \emph{Away from the origin.} There $f$ is a quotient of polynomials whose
+denominator is not $0$. So all partial derivatives of all orders exist there.
 
-\emph{The first derivatives on the axes.} We need $D_1f$ on the $y$-axis and $D_2f$ on the
-$x$-axis. For $y\ne0$, since $f(0,y)=0$,
+\emph{The first derivatives on the axes.} We need $D_1f$ on the $y$-axis and
+$D_2f$ on the $x$-axis. For $y\ne0$, since $f(0,y)=0$,
 \[
   D_1f(0,y)=\lim_{h\to0}\frac{f(h,y)-f(0,y)}h
   =\lim_{h\to0}\frac{y(h^2-y^2)}{h^2+y^2}=-y .
@@ -572,8 +599,8 @@ Since $f(y,x)=-f(x,y)$, exchanging the roles of the two variables gives
   D_2f(x,0)=x\qquad\text{for every }x\in\R .
 \]
 
-\emph{The second derivatives at the origin.} We differentiate these two functions of one
-variable:
+\emph{The second derivatives at the origin.} We differentiate these two
+functions of one variable:
 \[
   D_2(D_1f)(0,0)=\frac d{dy}(-y)\Big|_{y=0}=-1,\qquad
   D_1(D_2f)(0,0)=\frac d{dx}\,x\Big|_{x=0}=1 .
@@ -582,12 +609,12 @@ So both mixed derivatives exist at the origin too, hence everywhere.
 
 (b) We have just found $D_1(D_2f)(0,0)=1\ne-1=D_2(D_1f)(0,0)$.
 
-(c) 5.48 supposes that the mixed derivatives are continuous. Here $D_1(D_2f)$ is not
-continuous at the origin. Away from the origin, differentiation gives
+(c) 5.48 supposes that the mixed derivatives are continuous. Here $D_1(D_2f)$ is
+not continuous at the origin. Away from the origin, differentiation gives
 \[
   D_1(D_2f)(x,y)=D_2(D_1f)(x,y)
   =\frac{x^6+9x^4y^2-9x^2y^4-y^6}{(x^2+y^2)^3}.
 \]
-This is $1$ at every point $(x,0)$ with $x\ne0$ and $-1$ at every point $(0,y)$ with $y\ne0$.
-Both kinds of points occur arbitrarily close to $(0,0)$; therefore the mixed derivatives have
-no limit there, and 5.48 does not apply.
+This is $1$ at every point $(x,0)$ with $x\ne0$ and $-1$ at every point $(0,y)$
+with $y\ne0$. Both kinds of points occur arbitrarily close to $(0,0)$; therefore
+the mixed derivatives have no limit there, and 5.48 does not apply.
