@@ -5,65 +5,91 @@
 \solution{measure-spaces:exr:finite}
 \emph{The sets $P(x)$ are in $\mathcal A$.} $P(x)$ is the intersection of
 the sets of $\mathcal A$ containing $x$; there are finitely many, so
-$P(x)\in\mathcal A$, and it is the smallest set of $\mathcal A$ containing
-$x$.
+$P(x)\in\mathcal A$. It is the smallest set of $\mathcal A$ containing
+$x$: every $A\in\mathcal A$ with $x\in A$ satisfies $P(x)\subset A$.
 
-\emph{They form a partition.} Each $P(x)$ contains $x$, so they cover $X$.
-First, if $y\in P(x)$ then $P(y)=P(x)$. Indeed $P(x)$ is a set of
-$\mathcal A$ containing $y$, so $P(y)\subset P(x)$. If $x$ were not in
-$P(y)$, then $P(x)\setminus P(y)$ would be a set of $\mathcal A$
-containing $x$, hence containing $P(x)$, so $P(x)\cap P(y)=\varnothing$,
-which is false since $y$ lies in both. So $x\in P(y)$, and
-$P(x)\subset P(y)$. Now if $P(x)$ and $P(y)$ have a common point $z$, then
-$P(x)=P(z)=P(y)$. So two of these sets are equal or disjoint.
+\emph{If $y\in P(x)$, then $P(y)=P(x)$.} The set $P(x)$ is a set of
+$\mathcal A$ containing $y$; therefore $P(y)\subset P(x)$.
 
-\emph{Every set of $\mathcal A$ is a union of them.} If $A\in\mathcal A$
-and $x\in A$, then $P(x)\subset A$. So $A=\bigcup_{x\in A}P(x)$.
+Suppose that $x\notin P(y)$. Then $P(x)\setminus P(y)$ is a set of
+$\mathcal A$ containing $x$, so it contains $P(x)$, and
+$P(x)\cap P(y)=\varnothing$. This is false, since $y$ lies in both sets. Hence
+$x\in P(y)$, and therefore $P(x)\subset P(y)$.
 
-\emph{Counting.} Let $P_1,\dots,P_k$ be the distinct sets $P(x)$; there are
-finitely many since each is in the finite $\mathcal A$. The map sending a
-subset $S\subset\{1,\dots,k\}$ to $\bigcup_{i\in S}P_i$ is onto
-$\mathcal A$ by the previous step, and injective because the $P_i$ are
-disjoint and non-empty. So $\mathcal A$ has $2^k$ elements.
+\emph{They form a partition.} Each $P(x)$ contains $x$, so these sets are
+non-empty and cover $X$. If $P(x)$ and $P(y)$ have a common point $z$, then
+$P(x)=P(z)=P(y)$ by the previous step. Therefore two of these sets are equal
+or disjoint. There are finitely many distinct ones, since each is an element
+of the finite collection $\mathcal A$; call them $P_1,\dots,P_k$.
+
+\emph{Every set of $\mathcal A$ is a union of them.} Let $A\in\mathcal A$. For
+$x\in A$, $P(x)\subset A$; therefore $A=\bigcup_{x\in A}P(x)$.
+
+\emph{Counting.} Consider the map that sends a subset
+$S\subset\{1,\dots,k\}$ to $\bigcup_{i\in S}P_i$. Its values are in
+$\mathcal A$. By the previous step it is onto $\mathcal A$. It is injective,
+because the $P_i$ are disjoint and non-empty: $i\in S$ if and only if $P_i$ is
+contained in the union. Therefore $\mathcal A$ has as many elements as there
+are subsets of $\{1,\dots,k\}$, that is $2^k$.
 
 % ---------------------------------------------------------------------
 \solution{measure-spaces:exr:cocountable}
 \emph{$\sigma$-algebra.} $\varnothing$ is countable. The condition is
 symmetric in $E$ and $\R\setminus E$, so $\mathcal A$ is closed under
-complements. If $E_n\in\mathcal A$ and all $E_n$ are countable, so is
-their union; if some $E_{n_0}$ has countable complement, then
-$\R\setminus\bigcup_nE_n\subset\R\setminus E_{n_0}$ is countable. Either
-way $\bigcup_nE_n\in\mathcal A$.
+complements.
 
-\emph{Measure.} $\mu$ is well defined because $E$ and $\R\setminus E$
-cannot both be countable ($\R$ is uncountable). Let $E_n\in\mathcal A$ be
-pairwise disjoint. At most one $E_n$ has countable complement: two such
-sets would intersect, since the union of their complements is countable
-and cannot be all of $\R$. If none has, all are countable, so is the union,
-and both sides of countable additivity are $0$. If $E_{n_0}$ has, the union
-has countable complement too, and both sides equal $1$.
+Let $E_1,E_2,\dots\in\mathcal A$. If all $E_n$ are countable, so is their
+union. If some $E_{n_0}$ has a countable complement, then
+$\R\setminus\bigcup_nE_n\subset\R\setminus E_{n_0}$ is countable. In both
+cases $\bigcup_nE_n\in\mathcal A$.
 
-\emph{Not the Borel sets.} $[0,1]$ is Borel, but neither it nor its
-complement is countable, so $[0,1]\notin\mathcal A$; hence
-$\mathcal A\neq\mathcal B(\R)$. (And $\mathcal A\subset\mathcal B(\R)$,
-since countable sets and their complements are Borel.)
+\emph{The function $\mu$ is well defined}, because $E$ and $\R\setminus E$
+cannot both be countable: $\R$ is uncountable.
+
+\emph{Countable additivity.} Let $E_1,E_2,\dots\in\mathcal A$ be pairwise
+disjoint. At most one $E_n$ has a countable complement. Indeed, if $E_i$ and
+$E_j$ both had one, the complement of $E_i\cap E_j$, which is the union of the
+two complements, would be countable. This complement would not be all of $\R$,
+which is uncountable; so $E_i\cap E_j$ would not be empty.
+\begin{itemize}
+  \item If no $E_n$ has a countable complement, all $E_n$ are countable and so
+        is their union: both sides of the additivity formula are $0$.
+  \item If $E_{n_0}$ has a countable complement, so has the union, and the
+        other $E_n$ are countable: both sides are $1$.
+\end{itemize}
+Since also $\mu(\varnothing)=0$, $\mu$ is a measure.
+
+\emph{Not the Borel sets.} $[0,1]$ is Borel, but neither $[0,1]$ nor its
+complement is countable, so $[0,1]\notin\mathcal A$. Hence
+$\mathcal A\neq\mathcal B(\R)$. (The inclusion
+$\mathcal A\subset\mathcal B(\R)$ holds, since countable sets and their
+complements are Borel.)
 
 % ---------------------------------------------------------------------
 \solution{measure-spaces:exr:counting}
 Each $E_n$ is infinite, so $\#(E_n)=\infty$ and $\lim_n\#(E_n)=\infty$.
-But no integer lies in every $E_n$ (the integer $k$ is not in $E_{k+1}$),
-so $\bigcap_nE_n=\varnothing$ and $\#(\bigcap_nE_n)=0$. Continuity from
-above fails because $\#(E_1)=\infty$; this is the counting-measure version
+But no integer lies in every $E_n$, since the integer $k$ is not in
+$E_{k+1}$. So $\bigcap_nE_n=\varnothing$ and $\#(\bigcap_nE_n)=0$.
+
+Continuity from above fails here because all the $E_n$, and in particular
+$E_1$, have infinite measure. This is the counting-measure version
 of Example~\ref*{book-measurable-sets:ex:above}.
 
 % ---------------------------------------------------------------------
 \solution{measure-spaces:exr:not-unique}
-$\mu(\{1,2\})=1=\nu(\{1,2\})$, $\mu(\{2,3\})=1=\nu(\{2,3\})$, and
-$\mu(X)=2=\nu(X)$. The $\sigma$-algebra $\sigma(\mathcal C)$ contains
-$\{1,2\}\cap\{2,3\}=\{2\}$, then $\{1\}=\{1,2\}\setminus\{2\}$,
-$\{3\}=\{2,3\}\setminus\{2\}$ and $\{4\}=X\setminus\{1,2,3\}$; it contains
-all singletons, hence all subsets of $X$. But $\mu(\{1\})=1\neq0=
-\nu(\{1\})$. The hypothesis that fails is that $\mathcal C$ is a
+\emph{Agreement on $\mathcal C$.} $\mu(\{1,2\})=1=\nu(\{1,2\})$,
+$\mu(\{2,3\})=1=\nu(\{2,3\})$, and $\mu(X)=2=\nu(X)$.
+
+\emph{The generated $\sigma$-algebra.} $\sigma(\mathcal C)$ contains
+\[
+  \{2\}=\{1,2\}\cap\{2,3\},\quad \{1\}=\{1,2\}\setminus\{2\},\quad
+  \{3\}=\{2,3\}\setminus\{2\},\quad \{4\}=X\setminus\{1,2,3\}.
+\]
+It contains all the singletons, hence all subsets of $X$.
+
+\emph{The measures are different:} $\mu(\{1\})=1\neq0=\nu(\{1\})$.
+
+\emph{The hypothesis that fails} is that $\mathcal C$ is a
 $\pi$-system: $\{1,2\}\cap\{2,3\}=\{2\}\notin\mathcal C$, and indeed
 $\mu(\{2\})=0\neq1=\nu(\{2\})$. The other hypothesis holds, with $X_n=X$ for
 every $n$: $X\in\mathcal C$ and $\mu(X)=2<\infty$. Adding $\{2\}$ to
@@ -73,12 +99,16 @@ $\mathcal C$ gives a $\pi$-system on which $\mu$ and $\nu$ no longer agree.
 \solution{measure-spaces:exr:translation}
 Let $c=\mu((0,1])<\infty$.
 
-\emph{Rational intervals.} $(0,1]$ is the disjoint union of the $n$
-translates $(\frac{i-1}{n},\frac in]=(0,\frac1n]+\frac{i-1}{n}$, so
-$c=n\,\mu((0,\frac1n])$ and $\mu((0,\frac1n])=\frac cn$. Then for integers
-$p\ge0$, $(0,\frac pn]$ is the disjoint union of $p$ translates of
-$(0,\frac1n]$, so $\mu((0,\frac pn])=c\frac pn$, and by translation
-invariance $\mu((a,b])=c(b-a)$ whenever $a<b$ and $b-a$ is rational.
+\emph{Rational lengths.} Let $n\ge1$. The interval $(0,1]$ is the disjoint
+union of the $n$ translates
+$(\frac{i-1}{n},\frac in]=(0,\frac1n]+\frac{i-1}{n}$, $i=1,\dots,n$; therefore
+\[
+  c=n\,\mu\bigl((0,\tfrac1n]\bigr),\qquad\text{that is,}\qquad
+  \mu\bigl((0,\tfrac1n]\bigr)=\frac cn .
+\]
+For an integer $p\ge1$, $(0,\frac pn]$ is the disjoint union of $p$ translates
+of $(0,\frac1n]$, so $\mu((0,\frac pn])=c\,\frac pn$. By translation
+invariance, $\mu((a,b])=c(b-a)$ whenever $a<b$ and $b-a$ is rational.
 
 \emph{All intervals.} For real $a<b$, choose rationals $r_n\downarrow b-a$.
 Then $(a,a+r_n]\downarrow(a,b]$, all of finite measure, so by continuity
@@ -94,18 +124,26 @@ $\mu=0$.)
 % ---------------------------------------------------------------------
 \solution{measure-spaces:exr:atoms}
 Fix integers $n,k\ge1$. Let $x_1<\dots<x_j$ be points of $(-n,n]$ where $F$
-jumps by at least $\frac1k$, that is $F(x_i)-F(x_i^-)\ge\frac1k$. The
-intervals $(x_{i-1},x_i]$ (with $x_0=-n$) are disjoint subsets of
-$(-n,n]$, and $F(x_i)-F(x_{i-1})\ge F(x_i)-F(x_i^-)\ge\frac1k$ since $F$ is
-increasing. Adding,
+jumps by at least $\frac1k$, that is $F(x_i)-F(x_i^-)\ge\frac1k$. We bound
+their number $j$.
+
+Put $x_0=-n$. For $i=1,\dots,j$, $x_{i-1}<x_i$ and $F$ is increasing, so
+$F(x_{i-1})\le F(x_i^-)$, and
+\[
+  F(x_i)-F(x_{i-1})\ge F(x_i)-F(x_i^-)\ge\frac1k .
+\]
+Adding these $j$ inequalities,
 \[
   \frac jk\le\sum_{i=1}^{j}\bigl(F(x_i)-F(x_{i-1})\bigr)=F(x_j)-F(-n)
   \le F(n)-F(-n),
 \]
-so $j\le k(F(n)-F(-n))$: there are finitely many such points. The set of
-all jumps is the union over $n,k\ge1$ of these finite sets, hence
-countable. By Proposition~\ref*{book-measure-spaces:prop:atoms}, these are
-exactly the atoms of $\mu_F$.
+so $j\le k(F(n)-F(-n))$: there are finitely many such points.
+
+Every jump has a size at least $\frac1k$ for some $k$, and lies in $(-n,n]$
+for some $n$. So the set of all jumps is the union over $n,k\ge1$ of these
+finite sets, hence countable. By
+Proposition~\ref*{book-measure-spaces:prop:atoms}, the points where $F$ jumps
+are exactly the atoms of $\mu_F$.
 
 % ---------------------------------------------------------------------
 \solution{measure-spaces:exr:compute}
@@ -128,26 +166,40 @@ value.
 \solution{measure-spaces:exr:cantor}
 \emph{Mass of the intervals of $C_n$.} We show by induction on $n$ that
 $F(c+3^{-n})-F(c)=2^{-n}$ for every interval $J=[c,c+3^{-n}]$ of $C_n$.
-For $n=0$, $F(1)-F(0)=1$. For $n\ge1$, by the description of the intervals
-$J_{a_1\dots a_n}$ in Proposition~\ref*{book-outer-measure:prop:cantor},
-an interval of $C_n$ in $[0,\frac13]$ is $\{x/3:x\in\tilde J\}$ for an
-interval $\tilde J=[\tilde c,\tilde c+3^{-n+1}]$ of $C_{n-1}$ (drop the first
-digit $a_1=0$), and one in $[\frac23,1]$ is $\{(x+2)/3:x\in\tilde J\}$ (drop
-$a_1=2$). By the
-self-similarity relations of
-Example~\ref*{book-measurable-sets:ex:cantor-values}, in the first case
-\[
-  F\bigl(\tfrac{\tilde c+3^{-n+1}}{3}\bigr)-F\bigl(\tfrac{\tilde c}{3}\bigr)
-  =\tfrac12\bigl(F(\tilde c+3^{-n+1})-F(\tilde c)\bigr)=\tfrac12\cdot2^{-n+1}=2^{-n},
-\]
-and in the second case the constant $\frac12$ cancels and the same
-computation applies. Since $F$ is continuous, $\mu(J)=F(c+3^{-n})-F(c)=
-2^{-n}$ (Proposition~\ref*{book-measure-spaces:prop:atoms}).
+For $n=0$, $F(1)-F(0)=1$.
 
-\emph{Disjoint supports.} Take $S=C$, the Cantor set, a Borel (closed) set.
+Let $n\ge1$. By the description of the intervals $J_{a_1\dots a_n}$ in
+Proposition~\ref*{book-outer-measure:prop:cantor}, each interval $J$ of $C_n$
+is obtained from an interval
+$\tilde J=[\tilde c,\tilde c+3^{-n+1}]$ of $C_{n-1}$:
+\begin{itemize}
+  \item if $J\subset[0,\frac13]$ (first digit $a_1=0$), then
+        $J=\{x/3:x\in\tilde J\}$;
+  \item if $J\subset[\frac23,1]$ (first digit $a_1=2$), then
+        $J=\{(x+2)/3:x\in\tilde J\}$.
+\end{itemize}
+By Example~\ref*{book-measurable-sets:ex:cantor-values},
+$F(\frac x3)=\frac12F(x)$ and $F(\frac{x+2}3)=\frac12+\frac12F(x)$ for
+$x\in[0,1]$. In the first case, with the induction hypothesis for $\tilde J$,
+\[
+  F(c+3^{-n})-F(c)
+  =F\bigl(\tfrac{\tilde c+3^{-n+1}}{3}\bigr)-F\bigl(\tfrac{\tilde c}{3}\bigr)
+  =\tfrac12\bigl(F(\tilde c+3^{-n+1})-F(\tilde c)\bigr)
+  =\tfrac12\cdot2^{-n+1}=2^{-n}.
+\]
+In the second case the two constants $\frac12$ cancel in the difference
+$F(c+3^{-n})-F(c)$, which is again
+$\frac12\bigl(F(\tilde c+3^{-n+1})-F(\tilde c)\bigr)=2^{-n}$.
+
+Since $F$ is continuous, $\mu(J)=F(c+3^{-n})-F(c)=2^{-n}$
+(Proposition~\ref*{book-measure-spaces:prop:atoms}).
+
+\emph{Disjoint sets.} Take $S=C$, the Cantor set, a Borel (closed) set.
 By Example~\ref*{book-measure-spaces:ex:cantor-measure}, $\mu(C)=1$, and
 $m(C)=0$ by Proposition~\ref*{book-outer-measure:prop:cantor}. So $\mu$ is
-carried by $C$ and $m_{[0,1]}$ by $[0,1]\setminus C$. Such measures are
-called \emph{mutually singular}; Chapter~\ref*{book-ch:signed-rn} shows
+carried by $C$ and $m_{[0,1]}$ by $[0,1]\setminus C$.
+
+Such measures are
+called \emph{mutually singular}. Chapter~\ref*{book-ch:signed-rn} shows
 that every finite measure on $\mathcal B(\R)$ splits into a part with a
 density and a part singular to Lebesgue measure.

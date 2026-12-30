@@ -8,16 +8,18 @@ Lebesgue measure was built from the volume of boxes, using the geometry of
 $\R^d$: open sets, compactness, cubes. Most of what followed used only two
 things: a $\sigma$-algebra of sets, and a countably additive function on
 it. This chapter takes those two things as the definition of a
-\emph{measure space}. It covers probability measures, counting measures,
-point masses and the measures given by distribution functions. It then
-abstracts the construction of \cref{ch:outer-measure,ch:measurable-sets}:
-any outer measure yields a measure through Carath\'eodory's criterion, and
-any countably additive function on an algebra of sets extends to a
-measure. The $\pi$-$\lambda$ theorem gives a condition under which the
-extension is unique.
-Applied to $F(b)-F(a)$, these results give one Borel measure on $\R$ for
-each increasing right-continuous function $F$, the
-\emph{Lebesgue--Stieltjes measures}, which include every probability
+\emph{measure space}. Probability measures, counting measures, point masses
+and the measures given by distribution functions are all examples.
+
+The chapter then abstracts the construction of
+\cref{ch:outer-measure,ch:measurable-sets}. Any outer measure yields a
+measure through Carath\'eodory's criterion, and any countably additive
+function on an algebra of sets extends to a measure. The $\pi$-$\lambda$
+theorem gives a condition under which the extension is unique.
+
+Applied to the increments $F(b)-F(a)$ of a function, these results give one
+Borel measure on $\R$ for each increasing right-continuous function $F$.
+These \emph{Lebesgue--Stieltjes measures} include every probability
 distribution on $\R$.
 
 You will learn:
@@ -33,7 +35,11 @@ You will learn:
         the Cantor distribution;
   \item probability spaces as measure spaces of total mass one.
 \end{itemize}
-\prerequisites{\cref{ch:outer-measure,ch:measurable-sets}.}
+\prerequisites{\cref{ch:outer-measure,ch:measurable-sets}; the limits of
+increasing functions (\realanbook{}, Propositions~6.31 and~6.32: an
+increasing function on $\R$ has a limit from the left and a limit from the
+right at every point, and limits at $-\infty$ and $+\infty$, possibly
+infinite).}
 \end{chapterintro}
 
 % =====================================================================
@@ -42,12 +48,21 @@ You will learn:
 % =====================================================================
 
 $\sigma$-algebras were defined in \cref{measurable-sets:def:sigma}: a
-collection of subsets of a set $X$ that contains $\varnothing$ and is
-closed under complements and countable unions. Recall also that the
-intersection of any non-empty family of $\sigma$-algebras on $X$ is a
-$\sigma$-algebra, so that every collection $\mathcal C$ of subsets of $X$
-generates a smallest $\sigma$-algebra $\sigma(\mathcal C)$ containing it
-(\cref{measurable-sets:lem:generated}).
+$\sigma$-algebra on a set $X$ is a collection of subsets of $X$ that contains
+$\varnothing$ and is closed under complements and countable unions.
+
+Recall also that the intersection of any non-empty family of
+$\sigma$-algebras on $X$ is a $\sigma$-algebra. So every collection
+$\mathcal C$ of subsets of $X$ generates a smallest $\sigma$-algebra
+$\sigma(\mathcal C)$ containing it (\cref{measurable-sets:lem:generated}).
+
+For example, let $X=\{1,2,3\}$ and $\mathcal C=\{\{1\}\}$. A $\sigma$-algebra
+that contains $\{1\}$ also contains its complement $\{2,3\}$, and
+$\varnothing$ and $X$. These four sets already form a $\sigma$-algebra;
+therefore
+\[
+  \sigma(\mathcal C)=\{\varnothing,\{1\},\{2,3\},X\}.
+\]
 
 \begin{definition}[Measurable space]
 \label{measure-spaces:def:measurable-space}
@@ -63,14 +78,17 @@ $\sigma$-algebra $\mathcal A$ on $X$. The elements of $\mathcal A$ are the
         trivial $\sigma$-algebra $\{\varnothing,X\}$.
   \item $\mathcal L(\R^d)$ and $\mathcal B(\R^d)$
         (\cref{ch:measurable-sets}).
-  \item \emph{Partitions.} If $X=P_1\cup\dots\cup P_k$ with pairwise
-        disjoint non-empty $P_i$, the unions of some of the $P_i$ (the
-        empty set is the union of none of them) form a
-        $\sigma$-algebra with $2^k$ elements (one for each choice of which
-        $P_i$ to take). For $X=\{1,\dots,6\}$, the faces of a die, and the
-        partition into odd and even faces, it is
+  \item \emph{Partitions.} Let $X=P_1\cup\dots\cup P_k$ with pairwise
+        disjoint non-empty $P_i$. The unions of some of the $P_i$ (the
+        empty set is the union of none of them) form a $\sigma$-algebra
+        with $2^k$ elements, one for each choice of which $P_i$ to take.
+
+        For $X=\{1,\dots,6\}$, the faces of a die, and the partition into
+        odd and even faces, this $\sigma$-algebra is
         $\{\varnothing,\{1,3,5\},\{2,4,6\},X\}$: the information ``is the
-        result odd?''. Every finite $\sigma$-algebra is of this form
+        result odd?''.
+
+        Every finite $\sigma$-algebra is of this form
         (\cref{measure-spaces:exr:finite}).
 \end{enumerate}
 \end{example}
@@ -83,11 +101,18 @@ $Y\in\mathcal A$, then $\mathcal A_Y=\{A\in\mathcal A:A\subset Y\}$.
 \end{lemma}
 
 \begin{proof}
-$\mathcal A_Y$ contains $\varnothing=\varnothing\cap Y$; for $A\in\mathcal
-A$, $Y\setminus(A\cap Y)=(X\setminus A)\cap Y$; and
-$\bigcup_n(A_n\cap Y)=(\bigcup_nA_n)\cap Y$. If $Y\in\mathcal A$, each
-$A\cap Y$ is in $\mathcal A$ and contained in $Y$; conversely a set
-$A\in\mathcal A$ with $A\subset Y$ is $A\cap Y$.
+$\mathcal A_Y$ contains $\varnothing=\varnothing\cap Y$. It is closed under
+complements in $Y$ and under countable unions, because for
+$A,A_1,A_2,\dots\in\mathcal A$
+\[
+  Y\setminus(A\cap Y)=(X\setminus A)\cap Y,\qquad
+  \bigcup_n(A_n\cap Y)=\Bigl(\bigcup_nA_n\Bigr)\cap Y,
+\]
+where $X\setminus A$ and $\bigcup_nA_n$ are in $\mathcal A$.
+
+Suppose now that $Y\in\mathcal A$. For $A\in\mathcal A$, the set $A\cap Y$ is
+in $\mathcal A$ and contained in $Y$. Conversely, a set $A\in\mathcal A$ with
+$A\subset Y$ is $A\cap Y$, hence in $\mathcal A_Y$.
 \end{proof}
 
 \begin{definition}[Trace $\sigma$-algebra]
@@ -97,6 +122,16 @@ the \emph{trace} of $\mathcal A$ on $Y$. For $Y\subset\R^d$, $\mathcal
 B(Y)$ and $\mathcal L(Y)$ are the traces of $\mathcal B(\R^d)$ and
 $\mathcal L(\R^d)$ on $Y$; for instance $\mathcal B([0,1])$.
 \end{definition}
+
+For the die and the $\sigma$-algebra
+$\mathcal A=\{\varnothing,\{1,3,5\},\{2,4,6\},X\}$, the trace on
+$Y=\{1,2,3\}$ is
+\[
+  \mathcal A_Y=\{\varnothing,\{1,3\},\{2\},Y\}.
+\]
+Here $Y\notin\mathcal A$, and the sets $\{1,3\}$ and $\{2\}$ of
+$\mathcal A_Y$ are not in $\mathcal A$: the last sentence of the lemma needs
+$Y\in\mathcal A$.
 
 In probability, a $\sigma$-algebra describes \emph{information}: the
 events whose occurrence can be decided.
@@ -122,29 +157,46 @@ the endpoints can moreover be taken rational.
 \end{proposition}
 
 \begin{proof}
-We use repeatedly that if every set of a family $\mathcal C$ lies in
+We use one remark repeatedly: if every set of a family $\mathcal C$ lies in
 $\sigma(\mathcal D)$, then $\sigma(\mathcal C)\subset\sigma(\mathcal D)$,
 because $\sigma(\mathcal D)$ is a $\sigma$-algebra containing
-$\mathcal C$.
+$\mathcal C$. So two families generate the same $\sigma$-algebra as soon as
+each set of one is obtained from sets of the other by countable set
+operations.
 
-(i) Open intervals are open, so they generate a $\sigma$-algebra contained
-in $\mathcal B(\R)$. Conversely every open $U\subset\R$ is a countable
-union of open intervals: it is the union of the intervals $(p,q)\subset U$
-with $p,q$ rational, since every $x\in U$ lies in such an interval.
+(i) Open intervals are open, so the $\sigma$-algebra they generate is
+contained in $\mathcal B(\R)$.
 
-(ii) $(a,b]=\bigcap_n(a,b+\frac1n)$ is in the $\sigma$-algebra generated
-by open intervals; and $(a,b)=\bigcup_n(a,b-\frac1n]$ (over $n>1/(b-a)$)
-is in the $\sigma$-algebra generated by half-open intervals.
+Conversely, let $U\subset\R$ be open. Every $x\in U$ lies in an interval
+$(p,q)\subset U$ with $p,q$ rational: choose $\delta>0$ with
+$(x-\delta,x+\delta)\subset U$, then rationals $p\in(x-\delta,x)$ and
+$q\in(x,x+\delta)$. So $U$ is the union of the intervals $(p,q)\subset U$
+with $p,q$ rational. There are countably many of them; therefore $U$ is in
+the $\sigma$-algebra generated by the open intervals, and so is every Borel
+set.
 
-(iii) $(a,b]=(-\infty,b]\setminus(-\infty,a]$, and
-$(-\infty,b]=\bigcup_n(b-n,b]$.
+(ii) The intervals $(a,b]$ and the open intervals are obtained from each
+other:
+\[
+  (a,b]=\bigcap_{n\ge1}\Bigl(a,b+\frac1n\Bigr),\qquad
+  (a,b)=\bigcup_{n>1/(b-a)}\Bigl(a,b-\frac1n\Bigr].
+\]
+Therefore they generate the same $\sigma$-algebra, which is $\mathcal B(\R)$
+by (i).
 
-Rational endpoints: $(-\infty,b]=\bigcap_n(-\infty,q_n]$ for rationals
-$q_n\downarrow b$, so the half-lines with rational endpoints generate
-$\mathcal B(\R)$; and for rational $q$,
-$(-\infty,q]=\bigcup_n(q-n,q]$ is a countable union of half-open
-intervals with rational endpoints, so these intervals generate the
-rational half-lines, hence $\mathcal B(\R)$ too.
+(iii) The half-lines and the intervals $(a,b]$ are obtained from each other:
+\[
+  (a,b]=(-\infty,b]\setminus(-\infty,a],\qquad
+  (-\infty,b]=\bigcup_{n\ge1}(b-n,b].
+\]
+Therefore the half-lines generate $\mathcal B(\R)$, by (ii).
+
+\emph{Rational endpoints.} Let $b\in\R$ and choose rationals
+$q_n\downarrow b$. Then $(-\infty,b]=\bigcap_n(-\infty,q_n]$, so the
+half-lines with rational endpoints generate all the half-lines, hence
+$\mathcal B(\R)$. And for rational $q$, $(-\infty,q]=\bigcup_n(q-n,q]$ is a
+countable union of half-open intervals with rational endpoints. Thus these
+intervals generate the rational half-lines, hence $\mathcal B(\R)$ too.
 \end{proof}
 
 % =====================================================================
@@ -173,15 +225,18 @@ $X_n\in\mathcal A$ and $\mu(X_n)<\infty$.
   \item \emph{Lebesgue measure} $m$ on $\mathcal L(\R^d)$, or on
         $\mathcal B(\R^d)$; it is $\sigma$-finite but not finite.
   \item \emph{Counting measure} on $\Pow(X)$: $\#(E)$ is the number of
-        elements of $E$, or $+\infty$ if $E$ is infinite. Countable
-        additivity holds because the number of elements of a disjoint union
-        is the sum of the numbers of elements: if the union is finite, only
-        finitely many $E_n$ are non-empty and all are finite; if it is
+        elements of $E$, or $+\infty$ if $E$ is infinite.
+
+        \emph{Countable additivity.} Let $E_1,E_2,\dots$ be pairwise
+        disjoint. If their union is finite, only finitely many $E_n$ are
+        non-empty and all are finite, and the number of elements of the
+        union is the sum of the numbers of elements. If the union is
         infinite, either some $E_n$ is infinite or infinitely many $E_n$ are
-        non-empty, and in both cases the sum is $+\infty$. On $\N$ it is
-        $\sigma$-finite ($\N$ is the union of the finite sets
-        $\{1,\dots,n\}$); on $\R$ it is not, since a countable union of
-        sets of finite counting measure, that is of finite sets, is
+        non-empty; in both cases the sum is $+\infty$.
+
+        On $\N$, counting measure is $\sigma$-finite: $\N$ is the union of
+        the finite sets $\{1,\dots,n\}$. On $\R$ it is not: a countable union
+        of sets of finite counting measure, that is of finite sets, is
         countable, while $\R$ is not (\cref{outer-measure:cor:uncountable}).
   \item \emph{Point mass.} For $x\in X$, the \emph{Dirac measure} on
         $\Pow(X)$ is $\delta_x(E)=1$ if $x\in E$ and $0$ otherwise. It is
@@ -191,30 +246,61 @@ $X_n\in\mathcal A$ and $\mu(X_n)<\infty$.
         $p_1,p_2,\dots\ge0$, then $\mu=\sum_kp_k\delta_{x_k}$, that is
         $\mu(E)=\sum_{k:\,x_k\in E}p_k$, is a measure on $\Pow(X)$
         (countable additivity follows from
-        \eqref{outer-measure:eq:tonelli-series}). With $\sum_kp_k=1$ it is
-        a \emph{discrete probability distribution}; for instance the
-        geometric distribution, $x_k=k$ and $p_k=2^{-k}$ for $k\ge1$, the
-        number of tosses of a fair coin up to the first head.
+        \eqref{outer-measure:eq:tonelli-series}).
+
+        With $\sum_kp_k=1$ it is a \emph{discrete probability distribution}.
+        For instance $x_k=k$ and $p_k=2^{-k}$ for $k\ge1$ give the geometric
+        distribution, the law of the number of tosses of a fair coin up to
+        the first head.
   \item \emph{Restriction.} If $\mu$ is a measure on $\mathcal A$ and
         $A\in\mathcal A$, then $\mu_A(E)=\mu(E\cap A)$ is a measure on
-        $\mathcal A$: $\mu_A(\varnothing)=0$, and if the $E_n$ are pairwise
-        disjoint, so are the $E_n\cap A$, with union
-        $\bigl(\bigcup_nE_n\bigr)\cap A$, so countable additivity of $\mu$
-        gives that of $\mu_A$. For example $m_{[0,1]}$ is the uniform
-        distribution
-        on $[0,1]$.
+        $\mathcal A$: we have $\mu_A(\varnothing)=0$, and if the $E_n$ are
+        pairwise disjoint, so are the $E_n\cap A$, with union
+        $\bigl(\bigcup_nE_n\bigr)\cap A$; so countable additivity of $\mu$
+        gives that of $\mu_A$.
+
+        For example $m_{[0,1]}$ is the uniform distribution on $[0,1]$.
 \end{enumerate}
+\end{example}
+
+\Needspace{15\baselineskip}
+\begin{example}[One set, several measures]
+\label{measure-spaces:ex:die}
+Let $X=\{1,\dots,6\}$, the faces of a die, and $\mathcal A=\Pow(X)$. We
+measure two sets, $E=\{2,4,6\}$ and $G=\{1,2\}$:
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+measure & description & $E=\{2,4,6\}$ & $G=\{1,2\}$\\
+\midrule
+$\#$ & number of faces & $3$ & $2$\\
+$\delta_2$ & point mass at $2$ & $1$ & $1$\\
+$\delta_1$ & point mass at $1$ & $0$ & $1$\\
+$\frac16\sum_{k=1}^{6}\delta_k$ & fair die & $\frac12$ & $\frac13$\\[2pt]
+$\frac1{10}\sum_{k=1}^{5}\delta_k+\frac12\delta_6$ & loaded die &
+  $\frac7{10}$ & $\frac15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the loaded die, the face $6$ has mass $\frac12$ and each other face
+$\frac1{10}$; so $E$ has mass $\frac1{10}+\frac1{10}+\frac12=\frac7{10}$. The
+$\sigma$-algebra is the same for all five measures; a measure is an
+additional choice.
 \end{example}
 
 \begin{pitfall}[Why countable: not less, not more]
 \emph{Finite additivity is strictly weaker.} On $\Pow(\N)$ let
 $\nu(E)=0$ if $E$ is finite and $\nu(E)=+\infty$ if $E$ is infinite. If
 $E$ and $F$ are disjoint, $E\cup F$ is finite exactly when both are, so
-$\nu(E\cup F)=\nu(E)+\nu(F)$: $\nu$ is finitely additive. But $\N$ is the
-disjoint union of the singletons $\{n\}$, and
-$\nu(\N)=+\infty\neq0=\sum_n\nu(\{n\})$: $\nu$ is not a measure. It also
-violates continuity from below: $\{1,\dots,n\}\uparrow\N$ while
-$\nu(\{1,\dots,n\})=0$ does not tend to $\nu(\N)$.
+$\nu(E\cup F)=\nu(E)+\nu(F)$: $\nu$ is finitely additive.
+
+But $\N$ is the disjoint union of the singletons $\{n\}$, and
+\[
+  \nu(\N)=+\infty\neq0=\sum_{n=1}^{\infty}\nu(\{n\}).
+\]
+So $\nu$ is not a measure. It also violates continuity from below
+(\cref{measure-spaces:prop:rules}(iii)): the sets $\{1,\dots,n\}$ increase to
+$\N$, while $\nu(\{1,\dots,n\})=0$ does not tend to $\nu(\N)$.
 
 \emph{Additivity over uncountable families would be too much.} The
 interval $[0,1]$ is the disjoint union of its points, and
@@ -227,20 +313,22 @@ asked for.
 \begin{mlthread}[Empirical measures]
 A data set $x_1,\dots,x_n$ defines the probability measure
 $\hat\mu_n=\frac1n\sum_{i=1}^{n}\delta_{x_i}$, the \emph{empirical
-measure}: $\hat\mu_n(E)$ is the fraction of the data in $E$. The average
-loss of a model on the training data is the integral of the loss against
-$\hat\mu_n$ (integrals against a measure are the subject of
-\cref{ch:integral}), and the
-quantity one really wants to make small is the integral against the
-unknown distribution $\mu$ of the data. That both are integrals, one
-against a discrete measure and one against a measure that may have a
-density, is what the abstract theory makes possible.
+measure}: $\hat\mu_n(E)$ is the fraction of the data in $E$.
+
+The average loss of a model on the training data is the integral of the loss
+against $\hat\mu_n$ (integrals against a measure are the subject of
+\cref{ch:integral}). The quantity one really wants to make small is the
+integral against the unknown distribution $\mu$ of the data.
+
+One of these integrals is against a discrete measure, the other against a
+measure that need not be discrete. The abstract theory treats both at once.
 \end{mlthread}
 
 The rules proved for Lebesgue measure in \cref{measurable-sets:cor:rules}
 used only countable additivity, so they hold in every measure space. We
 state them once more, with proofs written for a general $\mu$.
 
+\Needspace{14\baselineskip}
 \begin{proposition}[Rules in a measure space]
 \label{measure-spaces:prop:rules}
 Let $(X,\mathcal A,\mu)$ be a measure space and $E,F,E_1,E_2,\dots\in
@@ -260,26 +348,33 @@ Let $(X,\mathcal A,\mu)$ be a measure space and $E,F,E_1,E_2,\dots\in
 \end{proposition}
 
 \begin{proof}
-A measure is also \emph{finitely additive}: for pairwise disjoint
-$E_1,\dots,E_k\in\mathcal A$, countable additivity applied to
+A measure is also \emph{finitely additive}. For pairwise disjoint
+$E_1,\dots,E_k\in\mathcal A$, countable additivity applied to the sequence
 $E_1,\dots,E_k,\varnothing,\varnothing,\dots$ and $\mu(\varnothing)=0$ give
-$\mu(E_1\cup\dots\cup E_k)=\mu(E_1)+\dots+\mu(E_k)$.
+\[
+  \mu(E_1\cup\dots\cup E_k)=\mu(E_1)+\dots+\mu(E_k).
+\]
 
 (i) $F$ is the disjoint union of $E$ and $F\setminus E$, so
-$\mu(F)=\mu(E)+\mu(F\setminus E)\ge\mu(E)$; if $\mu(E)<\infty$,
-subtracting $\mu(E)$ from both sides gives
-$\mu(F\setminus E)=\mu(F)-\mu(E)$.
+\[
+  \mu(F)=\mu(E)+\mu(F\setminus E)\ge\mu(E).
+\]
+If $\mu(E)<\infty$, subtracting $\mu(E)$ from both sides of the equality
+gives $\mu(F\setminus E)=\mu(F)-\mu(E)$.
 
-(ii) The sets
-$D_n=E_n\setminus(E_1\cup\dots\cup E_{n-1})$ are in $\mathcal A$, pairwise
-disjoint, $D_n\subset E_n$, and $\bigcup_nD_n=\bigcup_nE_n$; so
-$\mu(\bigcup_nE_n)=\sum_n\mu(D_n)\le\sum_n\mu(E_n)$, the inequality by
-(i).
+(ii) We replace the $E_n$ by disjoint sets with the same union. Let
+$D_n=E_n\setminus(E_1\cup\dots\cup E_{n-1})$, the set of points that lie in
+$E_n$ and in none of the sets before it. Then $D_n\in\mathcal A$,
+$D_n\subset E_n$, and the $D_n$ are pairwise disjoint. Moreover
+$\bigcup_nD_n=\bigcup_nE_n$: a point $x$ of $\bigcup_nE_n$ is in $D_n$ for the
+smallest $n$ with $x\in E_n$. By countable additivity and (i),
+\[
+  \mu\Bigl(\bigcup_nE_n\Bigr)=\sum_n\mu(D_n)\le\sum_n\mu(E_n).
+\]
 
-(iii) Put $D_1=E_1$ and $D_n=E_n\setminus E_{n-1}$ for $n\ge2$. They
-are in $\mathcal A$, pairwise disjoint, $E_N=D_1\cup\dots\cup D_N$ and
-$E=\bigcup_nD_n$, so by countable additivity
-$\mu(E)=\sum_n\mu(D_n)=\lim_N\sum_{n\le N}\mu(D_n)=\lim_N\mu(E_N)$
+(iii) Put $D_1=E_1$ and $D_n=E_n\setminus E_{n-1}$ for $n\ge2$. These sets
+are in $\mathcal A$ and pairwise disjoint, with
+$E_N=D_1\cup\dots\cup D_N$ for every $N$, and $E=\bigcup_nD_n$
 (\cref{measure-spaces:fig:below}).\withnextfigure
 \begin{figure}[H]
 \centering
@@ -306,11 +401,28 @@ turns $\mu(E)=\sum_n\mu(D_n)$ into $\mu(E)=\lim_N\mu(E_N)$.}
 \label{measure-spaces:fig:below}
 \end{figure}
 
-(iv) The sets $E_1\setminus E_n$ increase to $E_1\setminus E$. By (iii)
-and (i), all the measures involved being at most $\mu(E_1)<\infty$,
-$\mu(E_1)-\mu(E)=\mu(E_1\setminus E)=\lim_n\mu(E_1\setminus E_n)
-=\mu(E_1)-\lim_n\mu(E_n)$, and $\mu(E_1)$ can be subtracted.
+By countable additivity for the first equality, and finite additivity for the
+last,
+\[
+  \mu(E)=\sum_{n=1}^{\infty}\mu(D_n)=\lim_{N\to\infty}\sum_{n=1}^{N}\mu(D_n)
+  =\lim_{N\to\infty}\mu(E_N).
+\]
+
+(iv) The sets $E_1\setminus E_n$ increase to $E_1\setminus E$, so (iii)
+applies to them. All the measures involved are at most $\mu(E_1)<\infty$; so
+(i) gives the first and the last equality in
+\[
+  \mu(E_1)-\mu(E)=\mu(E_1\setminus E)=\lim_n\mu(E_1\setminus E_n)
+  =\mu(E_1)-\lim_n\mu(E_n).
+\]
+Subtracting the finite number $\mu(E_1)$ gives $\mu(E)=\lim_n\mu(E_n)$.
 \end{proof}
+
+In (iv) it is enough that \emph{one} of the sets $E_k$ has finite measure:
+apply (iv) to the sequence $E_k,E_{k+1},\dots$, which has the same
+intersection and the same limit. If all the $E_n$ have infinite measure, the
+conclusion can fail (\cref{measurable-sets:ex:above} for Lebesgue measure,
+\cref{measure-spaces:exr:counting} for counting measure).
 
 % =====================================================================
 \section{Null sets and completion}
@@ -329,8 +441,27 @@ space is \emph{complete} if every subset of a null set is in $\mathcal A$
 $(\R^d,\mathcal L,m)$ is complete (\cref{measurable-sets:cor:complete}),
 but $(\R,\mathcal B,m)$ is not: the set $M$ of
 \cref{measurable-sets:thm:not-borel} is a subset of the null Borel set $C$
-that is not Borel. Every measure space can be completed, by adding the
-subsets of null sets.
+that is not Borel.
+
+\begin{example}[A measure space with three points that is not complete]
+\label{measure-spaces:ex:completion}
+Let $X=\{1,2,3\}$ and $\mathcal A=\{\varnothing,\{1\},\{2,3\},X\}$, with
+$\mu(\{1\})=1$ and $\mu(\{2,3\})=0$, hence $\mu(X)=1$. The set $\{2,3\}$ is
+null, but its subset $\{2\}$ is not in $\mathcal A$: the measure space is not
+complete.
+
+Let us add the missing sets. The subsets of $\{2,3\}$ are
+$\varnothing,\{2\},\{3\},\{2,3\}$, and each of them should have measure $0$.
+Their unions with the sets of $\mathcal A$ are the four sets themselves and
+\[
+  \{1\},\quad\{1,2\},\quad\{1,3\},\quad\{1,2,3\},
+\]
+which should have the same measure as $\{1\}$, that is $1$. Together these are
+all $8$ subsets of $X$, and the measure obtained on $\Pow(X)$ is $\delta_1$.
+\end{example}
+
+In the same way every measure space can be completed, by adding the subsets of
+null sets.
 
 \begin{theorem}[Completion]
 \label{measure-spaces:thm:completion}
@@ -345,37 +476,82 @@ $(X,\mathcal A,\mu)$.
 \end{theorem}
 
 \begin{proof}
-\emph{$\sigma$-algebra.} $\mathcal A\subset\bar{\mathcal A}$ (take
-$Z=\varnothing$). Countable unions: if $E_n\cup Z_n$ with $Z_n\subset N_n$,
-then $\bigcup_n(E_n\cup Z_n)=\bigl(\bigcup_nE_n\bigr)\cup\bigl(\bigcup_n
-Z_n\bigr)$, and $\bigcup_nZ_n\subset\bigcup_nN_n$, a null set by
-subadditivity. Complements: if $Z\subset N$, then
+\emph{$\sigma$-algebra.} Taking $Z=\varnothing$ shows that
+$\mathcal A\subset\bar{\mathcal A}$; in particular
+$\varnothing\in\bar{\mathcal A}$.
+
+Countable unions. Let $E_n\in\mathcal A$ and $Z_n\subset N_n$ with $N_n$ null.
+Then
+\[
+  \bigcup_n(E_n\cup Z_n)=\Bigl(\bigcup_nE_n\Bigr)\cup\Bigl(\bigcup_n
+  Z_n\Bigr),\qquad \bigcup_nZ_n\subset\bigcup_nN_n,
+\]
+and $\bigcup_nN_n$ is a null set by countable subadditivity.
+
+Complements. Let $E\in\mathcal A$ and $Z\subset N$ with $N$ null. A point
+outside $E\cup Z$ is either outside $E\cup N$, or in $N$:
 \[
   X\setminus(E\cup Z)=\bigl(X\setminus(E\cup N)\bigr)\cup
-  \bigl(N\setminus(E\cup Z)\bigr),
+  \bigl(N\setminus(E\cup Z)\bigr).
 \]
-where the first set is in $\mathcal A$ and the second is a subset of $N$.
+The first set is in $\mathcal A$ and the second is a subset of
+$N$ (\cref{measure-spaces:fig:completion}); therefore the complement of
+$E\cup Z$ is in $\bar{\mathcal A}$.\withnextfigure
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \fill[bookaccent!18] (-3.6,-1.75) rectangle (4.4,1.75);
+  \fill[bookexample!40] (1.5,0) ellipse (1.7 and 1.05);
+  \fill[white] (-1.1,0) ellipse (1.8 and 1.25);
+  \fill[white] (1.95,-0.05) ellipse (0.65 and 0.45);
+  \draw[thick] (-3.6,-1.75) rectangle (4.4,1.75);
+  \draw[thick,bookaccent] (-1.1,0) ellipse (1.8 and 1.25);
+  \draw[thick,bookexample!80!black] (1.5,0) ellipse (1.7 and 1.05);
+  \draw[thick,densely dashed] (1.95,-0.05) ellipse (0.65 and 0.45);
+  \node at (-1.3,0) {$E$};
+  \node at (1.95,-0.05) {$Z$};
+  \node[bookexample!80!black] at (3.05,0.98) {$N$};
+  \node at (-3.3,1.45) {$X$};
+\end{tikzpicture}
+\caption{The complement of $E\cup Z$ (coloured) in the proof of
+\cref{measure-spaces:thm:completion}. The blue part $X\setminus(E\cup N)$ is
+in $\mathcal A$; the orange part $N\setminus(E\cup Z)$ is a subset of the null
+set $N$ (orange border). The white part is $E\cup Z$; $Z$ has a dashed
+border.}
+\label{measure-spaces:fig:completion}
+\end{figure}
 
-\emph{Well defined.} If $E_1\cup Z_1=E_2\cup Z_2$ with $Z_1\subset N_1$ and
-$Z_2\subset N_2$, then $E_1\subset E_2\cup N_2$, so
-$\mu(E_1)\le\mu(E_2)+\mu(N_2)=\mu(E_2)$. Exchanging the roles of the two
-decompositions, $E_2\subset E_1\cup N_1$, so
-$\mu(E_2)\le\mu(E_1)+\mu(N_1)=\mu(E_1)$.
+\emph{Well defined.} Let $E_1\cup Z_1=E_2\cup Z_2$ with $Z_1\subset N_1$ and
+$Z_2\subset N_2$. Then $E_1\subset E_2\cup N_2$, so
+\[
+  \mu(E_1)\le\mu(E_2)+\mu(N_2)=\mu(E_2).
+\]
+Also $E_2\subset E_1\cup N_1$, so $\mu(E_2)\le\mu(E_1)+\mu(N_1)=\mu(E_1)$.
 Therefore $\mu(E_1)=\mu(E_2)$.
 
-\emph{Measure.} $\bar\mu(\varnothing)=\mu(\varnothing)=0$. If the sets
-$E_n\cup Z_n$ are pairwise disjoint, so are the $E_n$. Their union is
-$(\bigcup_nE_n)\cup(\bigcup_nZ_n)$, with $\bigcup_nE_n\in\mathcal A$ and
-$\bigcup_nZ_n$ inside the null set $\bigcup_nN_n$, so
-$\bar\mu(\bigcup_n(E_n\cup Z_n))=\mu(\bigcup_nE_n)=\sum_n\mu(E_n)
-=\sum_n\bar\mu(E_n\cup Z_n)$.
+\emph{Measure.} $\bar\mu(\varnothing)=\mu(\varnothing)=0$. Let the sets
+$E_n\cup Z_n$ be pairwise disjoint; then so are the $E_n$. As we saw, the union
+of the sets $E_n\cup Z_n$ is $(\bigcup_nE_n)\cup(\bigcup_nZ_n)$, where
+$\bigcup_nE_n\in\mathcal A$ and $\bigcup_nZ_n$ lies in a null set. By the
+definition of $\bar\mu$ and the countable additivity of $\mu$,
+\[
+  \bar\mu\Bigl(\bigcup_n(E_n\cup Z_n)\Bigr)=\mu\Bigl(\bigcup_nE_n\Bigr)
+  =\sum_n\mu(E_n)=\sum_n\bar\mu(E_n\cup Z_n).
+\]
 
-\emph{Complete.} If $\bar\mu(E\cup Z)=0$ with $Z\subset N$, then
-$\mu(E)=0$, so $E\cup N$ is a $\mu$-null set containing $E\cup Z$. A
-subset $Y$ of $E\cup Z$ is then $\varnothing\cup Y$ with $Y\subset E\cup N$,
-so $Y\in\bar{\mathcal A}$.
+\emph{Complete.} Let $\bar\mu(E\cup Z)=0$ with $Z\subset N$, and let
+$Y\subset E\cup Z$. Then $\mu(E)=0$, so $E\cup N$ is a $\mu$-null set, and
+$Y\subset E\cup N$. Writing $Y=\varnothing\cup Y$, we see that
+$Y\in\bar{\mathcal A}$.
 \end{proof}
 
+The value of $\bar\mu$ was not a choice. A measure $\nu$ on
+$\bar{\mathcal A}$ that extends $\mu$ satisfies, by monotonicity,
+\[
+  \mu(E)=\nu(E)\le\nu(E\cup Z)\le\nu(E\cup N)=\mu(E\cup N)\le\mu(E)+\mu(N)
+  =\mu(E),
+\]
+so $\nu=\bar\mu$.
 \begin{corollary}
 \label{measure-spaces:cor:lebesgue-completion}
 $(\R^d,\mathcal L(\R^d),m)$ is the completion of
@@ -383,14 +559,20 @@ $(\R^d,\mathcal B(\R^d),m)$.
 \end{corollary}
 
 \begin{proof}
-By \cref{measurable-sets:thm:equivalent}(iv), every Lebesgue measurable set
-is $H\cup N$ with $H$ Borel and $N$ null. A null set $N$ is contained in a
-null Borel set, namely a $G_\delta$ hull of it
-(\cref{measurable-sets:lem:hull}). So $\mathcal L$ is contained in the
-completion of $\mathcal B$. Conversely the completion consists of sets
-$H\cup Z$ with $H$ Borel and $Z$ a subset of a Borel null set, which are
-Lebesgue measurable (\cref{measurable-sets:cor:complete}). The measures
-agree, since $m(H\cup Z)=m(H)$ in both.
+\emph{$\mathcal L$ is contained in the completion of $\mathcal B$.} By
+\cref{measurable-sets:thm:equivalent}(iv), every Lebesgue measurable set
+is $H\cup N$ with $H$ Borel and $N$ null. The null set $N$ is contained in a
+null Borel set, namely in a $G_\delta$ set $G\supset N$ with $m(G)=m(N)=0$
+(\cref{measurable-sets:lem:hull}). So $H\cup N$ is in the completion of
+$\mathcal B$.
+
+\emph{Conversely}, the completion of $\mathcal B$ consists of the sets
+$H\cup Z$ with $H$ Borel and $Z$ a subset of a Borel null set. The set $Z$ is
+Lebesgue measurable (\cref{measurable-sets:cor:complete}); therefore
+$H\cup Z$ is Lebesgue measurable.
+
+\emph{The measures agree}, since $m(H\cup Z)=m(H)$, which is also the value
+given to $H\cup Z$ by the completion.
 \end{proof}
 
 % =====================================================================
@@ -420,11 +602,16 @@ is \emph{$\mu^*$-measurable} (in the sense of Carath\'eodory) if
 Lebesgue outer measure is an outer measure
 (\cref{outer-measure:prop:properties}), and by
 \cref{measurable-sets:thm:equivalent} its Carath\'eodory measurable sets
-are the Lebesgue measurable sets. An outer measure is also finitely
-subadditive (take $E_n=\varnothing$ for large $n$ and use
-$\mu^*(\varnothing)=0$); therefore the
-inequality $\le$ in \eqref{measure-spaces:eq:caratheodory} always holds,
-and only $\ge$ needs checking; and it needs checking only when
+are the Lebesgue measurable sets.
+
+Only one half of \eqref{measure-spaces:eq:caratheodory} needs checking. An
+outer measure is also finitely subadditive: take $E_n=\varnothing$ for large
+$n$ and use $\mu^*(\varnothing)=0$. Since $A$ is the union of $A\cap E$ and
+$A\setminus E$, the inequality
+\[
+  \mu^*(A)\le\mu^*(A\cap E)+\mu^*(A\setminus E)
+\]
+always holds. What has to be checked is $\ge$, and only when
 $\mu^*(A)<\infty$.
 
 \Cref{measure-spaces:fig:caratheodory} shows a test set $A$ cut into two
@@ -456,6 +643,37 @@ subadditivity gives $\le$.}
 \label{measure-spaces:fig:caratheodory}
 \end{figure}
 
+\begin{example}[Two outer measures on three points]
+\label{measure-spaces:ex:outer}
+Let $X=\{1,2,3\}$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Every set is measurable.} Counting measure $\#$ is an outer
+        measure on $X$, and $\#(A)=\#(A\cap E)+\#(A\setminus E)$ for all
+        $A,E\subset X$. So every $E\subset X$ is measurable.
+  \item \emph{Almost no set is measurable.} Let $\mu^*(\varnothing)=0$,
+        $\mu^*(E)=1$ if $E$ has one or two elements, and $\mu^*(X)=2$. This
+        function is monotone. It is countably subadditive: if
+        $\bigcup_nE_n=X$, then either some $E_n$ is $X$ or at least two $E_n$
+        are non-empty, and in both cases $\sum_n\mu^*(E_n)\ge2$; if the union
+        has one or two elements, at least one $E_n$ is non-empty and
+        $\sum_n\mu^*(E_n)\ge1$.
+
+        The set $\{1\}$ is not measurable. With the test set $A=\{1,2\}$,
+        \[
+          \mu^*(A)=1,\qquad
+          \mu^*(A\cap\{1\})+\mu^*(A\setminus\{1\})
+          =\mu^*(\{1\})+\mu^*(\{2\})=1+1=2.
+        \]
+        The same test works for every $E$ other than $\varnothing$ and $X$:
+        take $x\in E$, $y\notin E$ and $A=\{x,y\}$. Then $\mu^*(A)=1$, while
+        the two pieces $\{x\}$ and $\{y\}$ cost $2$. Therefore only
+        $\varnothing$ and $X$ are measurable.
+\end{enumerate}
+\end{example}
+
+In both cases the measurable sets form a $\sigma$-algebra, $\Pow(X)$ in (a)
+and $\{\varnothing,X\}$ in (b), and the outer measure is additive on it. This
+holds for every outer measure.
 \begin{theorem}[Carath\'eodory]
 \label{measure-spaces:thm:caratheodory}
 Let $\mu^*$ be an outer measure on $X$ and $\mathcal M$ the collection of
@@ -465,28 +683,77 @@ $(X,\mathcal M,\mu^*)$ is complete.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: $\mathcal M$ is closed under complements and contains every
-set $N$ with $\mu^*(N)=0$.} Condition
-\eqref{measure-spaces:eq:caratheodory} is symmetric in $E$ and $X\setminus
-E$. If $\mu^*(N)=0$, then for every $A$,
-$\mu^*(A\cap N)+\mu^*(A\setminus N)\le0+\mu^*(A)$ by monotonicity. In
-particular $\varnothing\in\mathcal M$. And if $Z\subset N$ with
-$N\in\mathcal M$ and $\mu^*(N)=0$, then $\mu^*(Z)\le\mu^*(N)=0$ by
-monotonicity, so $Z\in\mathcal M$: this is the final completeness
-statement.
+The path is this. We show that $\mathcal M$ is closed under complements
+(Step~1) and finite unions (Step~2), then that $\mu^*$ is additive on
+finitely many disjoint sets of $\mathcal M$, even inside a test set (Step~3).
+Letting the number of sets tend to infinity gives countable unions (Step~4)
+and countable additivity (Step~5).
 
-\emph{Step 2: finite unions.} Let $E,F\in\mathcal M$ and $A\subset X$.
-Apply \eqref{measure-spaces:eq:caratheodory} for $E$ with test set $A$,
-then for $F$ with test set $A\setminus E$:
+\emph{Step 1: complements, and sets of outer measure $0$.} For $E\subset X$,
+$A\setminus(X\setminus E)=A\cap E$ and $A\cap(X\setminus E)=A\setminus E$. So
+condition \eqref{measure-spaces:eq:caratheodory} is the same for $E$ and for
+$X\setminus E$, and $\mathcal M$ is closed under complements.
+
+Let $\mu^*(N)=0$. For every $A\subset X$, by monotonicity,
 \[
-  \mu^*(A)=\mu^*(A\cap E)+\mu^*\bigl((A\setminus E)\cap F\bigr)
+  \mu^*(A\cap N)+\mu^*(A\setminus N)\le\mu^*(N)+\mu^*(A)=\mu^*(A).
+\]
+Therefore $N\in\mathcal M$. In particular $\varnothing\in\mathcal M$.
+
+This gives the last statement of the theorem, completeness. If $Z\subset N$
+with $N\in\mathcal M$ and $\mu^*(N)=0$, then $\mu^*(Z)\le\mu^*(N)=0$ by
+monotonicity; therefore $Z\in\mathcal M$.
+
+\emph{Step 2: finite unions.} Let $E,F\in\mathcal M$ and $A\subset X$. The
+set $E$ cuts $A$ into two pieces, and $F$ cuts the piece $A\setminus E$ again
+(\cref{measure-spaces:fig:three-pieces}).\withnextfigure
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \begin{scope}
+    \clip[rounded corners=14pt] (-3.7,-1.75) rectangle (3.9,1.5);
+    \fill[bookexample!28] (-4,-2) rectangle (4,2);
+    \fill[bookdef!35] (1.3,0.2) ellipse (2.0 and 1.0);
+    \fill[bookaccent!30] (-1.3,0.2) ellipse (1.95 and 1.0);
+  \end{scope}
+  \draw[thick,rounded corners=14pt] (-3.7,-1.75) rectangle (3.9,1.5);
+  \draw[thick,bookdef] (1.3,0.2) ellipse (2.0 and 1.0);
+  \draw[thick,bookaccent] (-1.3,0.2) ellipse (1.95 and 1.0);
+  \node[font=\small] at (-1.6,0.2) {$A\cap E$};
+  \node[font=\small] at (1.95,0.2) {$(A\setminus E)\cap F$};
+  \node[font=\small] at (0.1,-1.3) {$A\setminus(E\cup F)$};
+  \node at (4.2,1.2) {$A$};
+  \node[bookaccent] at (-3.0,1.1) {$E$};
+  \node[bookdef] at (3.1,1.1) {$F$};
+\end{tikzpicture}
+\caption{Step~2 of the proof of \cref{measure-spaces:thm:caratheodory}. The
+test set $A$ is cut first by $E$ (blue border), then the piece $A\setminus E$
+by $F$ (green border). The three pieces are blue, green and orange; the blue
+and the green piece together are $A\cap(E\cup F)$.}
+\label{measure-spaces:fig:three-pieces}
+\end{figure}
+
+Condition \eqref{measure-spaces:eq:caratheodory} for $E$ with the test set
+$A$, then for $F$ with the test set $A\setminus E$, gives
+\begin{align*}
+  \mu^*(A)&=\mu^*(A\cap E)+\mu^*(A\setminus E)\\
+  &=\mu^*(A\cap E)+\mu^*\bigl((A\setminus E)\cap F\bigr)
+   +\mu^*\bigl(A\setminus(E\cup F)\bigr).
+\end{align*}
+Since $A\cap(E\cup F)=(A\cap E)\cup\bigl((A\setminus E)\cap F\bigr)$,
+subadditivity bounds the sum of the first two terms from below:
+\[
+  \mu^*(A)\ge\mu^*\bigl(A\cap(E\cup F)\bigr)
   +\mu^*\bigl(A\setminus(E\cup F)\bigr).
 \]
-Since $A\cap(E\cup F)=(A\cap E)\cup\bigl((A\setminus E)\cap F\bigr)$, the
-first two terms are at least $\mu^*(A\cap(E\cup F))$ by subadditivity. So
-$\mu^*(A)\ge\mu^*(A\cap(E\cup F))+\mu^*(A\setminus(E\cup F))$, and
-$E\cup F\in\mathcal M$. With Step~1, $\mathcal M$ is closed under finite
-unions, intersections and differences.
+Therefore $E\cup F\in\mathcal M$. Intersections and differences are obtained
+from unions and complements,
+\[
+  E\cap F=X\setminus\bigl((X\setminus E)\cup(X\setminus F)\bigr),\qquad
+  E\setminus F=E\cap(X\setminus F);
+\]
+therefore, by Step~1, $\mathcal M$ is closed under finite unions, finite
+intersections and differences.
 
 \emph{Step 3: additivity inside any test set.} If $E_1,\dots,E_n\in
 \mathcal M$ are pairwise disjoint and $A\subset X$, then
@@ -494,53 +761,68 @@ unions, intersections and differences.
 \label{measure-spaces:eq:split}
   \mu^*\Bigl(A\cap\bigcup_{i=1}^{n}E_i\Bigr)=\sum_{i=1}^{n}\mu^*(A\cap E_i).
 \end{equation}
-We argue by induction on $n$; for $n=1$ there is nothing to prove. For
-$n\ge2$, apply \eqref{measure-spaces:eq:caratheodory} for the measurable
-set $E_n$ with the test set $T=A\cap(E_1\cup\dots\cup E_n)$. By
-disjointness, the part of $T$ in $E_n$ is $T\cap E_n=A\cap E_n$ and the
-part outside $E_n$ is $T\setminus E_n=A\cap(E_1\cup\dots\cup E_{n-1})$;
-therefore, with the induction hypothesis for the last term,
+We argue by induction on $n$; for $n=1$ both sides are $\mu^*(A\cap E_1)$.
+
+Let $n\ge2$. Apply \eqref{measure-spaces:eq:caratheodory} for the measurable
+set $E_n$ with the test set $T=A\cap(E_1\cup\dots\cup E_n)$. As the $E_i$ are
+disjoint, the two pieces of $T$ are
+\[
+  T\cap E_n=A\cap E_n,\qquad
+  T\setminus E_n=A\cap(E_1\cup\dots\cup E_{n-1}).
+\]
+Therefore, with the induction hypothesis for the last term,
 \[
   \mu^*\Bigl(A\cap\bigcup_{i=1}^{n}E_i\Bigr)
   =\mu^*(A\cap E_n)+\mu^*\Bigl(A\cap\bigcup_{i=1}^{n-1}E_i\Bigr)
   =\mu^*(A\cap E_n)+\sum_{i=1}^{n-1}\mu^*(A\cap E_i).
 \]
 
-\emph{Step 4: countable unions.} Let $E_1,E_2,\dots\in\mathcal M$. By
-Step~2 the sets $D_n=E_n\setminus(E_1\cup\dots\cup E_{n-1})$ are in
-$\mathcal M$; they are pairwise disjoint with the same union $E$, so we may
-assume the $E_n$ disjoint. Let $S_n=E_1\cup\dots\cup E_n\in\mathcal M$
-and $A\subset X$. Since $A\setminus S_n\supset A\setminus E$, by
-\eqref{measure-spaces:eq:caratheodory} for $S_n$ and by
-\eqref{measure-spaces:eq:split},
+\emph{Step 4: countable unions.} Let $E$ be the union of a sequence of sets
+of $\mathcal M$. We may assume that these sets are pairwise disjoint:
+otherwise replace the $n$-th set by its points that lie in none of the
+previous ones, which is in $\mathcal M$ by Step~2 and does not change the
+union. So let $E=\bigcup_iE_i$ with $E_1,E_2,\dots\in\mathcal M$ pairwise
+disjoint, and let $A\subset X$.
+
+The finite union $S_n=E_1\cup\dots\cup E_n$ is in $\mathcal M$ by Step~2.
+Since $S_n\subset E$, $A\setminus S_n\supset A\setminus E$. By
+\eqref{measure-spaces:eq:caratheodory} for $S_n$, then
+\eqref{measure-spaces:eq:split} and monotonicity,
 \[
   \mu^*(A)=\mu^*(A\cap S_n)+\mu^*(A\setminus S_n)
   \ge\sum_{i=1}^{n}\mu^*(A\cap E_i)+\mu^*(A\setminus E).
 \]
-Letting $n\to\infty$ in the right-hand side, and then using countable
-subadditivity for $A\cap E=\bigcup_i(A\cap E_i)$,
+The left-hand side does not depend on $n$. Let $n\to\infty$, then use
+countable subadditivity for $A\cap E=\bigcup_i(A\cap E_i)$:
 \begin{equation}
 \label{measure-spaces:eq:countable}
   \mu^*(A)\ge\sum_{i=1}^{\infty}\mu^*(A\cap E_i)+\mu^*(A\setminus E)
   \ge\mu^*(A\cap E)+\mu^*(A\setminus E).
 \end{equation}
-So $E\in\mathcal M$, and $\mathcal M$ is a $\sigma$-algebra.
+Therefore $E\in\mathcal M$, and $\mathcal M$ is a $\sigma$-algebra.
 
 \emph{Step 5: countable additivity.} Let $E_1,E_2,\dots\in\mathcal M$ be
 pairwise disjoint, with union $E$. Take $A=E$ in
-\eqref{measure-spaces:eq:countable}: since $E\cap E_i=E_i$ and
-$E\setminus E=\varnothing$, $\mu^*(E)\ge\sum_i\mu^*(E_i)$, and
-countable subadditivity gives the reverse inequality.
+\eqref{measure-spaces:eq:countable}. Since $E\cap E_i=E_i$ and
+$E\setminus E=\varnothing$,
+\[
+  \mu^*(E)\ge\sum_{i=1}^{\infty}\mu^*(E_i).
+\]
+Countable subadditivity gives the reverse inequality; therefore $\mu^*$ is
+countably additive on $\mathcal M$.
 \end{proof}
 
+\Needspace{9\baselineskip}
 \begin{intuition}
 Carath\'eodory's criterion asks a set $E$ to cut every set $A$ cleanly:
 whatever $A$ is, the outer measure of $A$ is the sum of the outer measures
 of its two pieces. A set that fails cuts some $A$ ``raggedly'', so that the
 pieces cost more to cover separately than together; the Vitali set does
-this (\cref{measurable-sets:cor:not-additive}). The theorem says that the
-sets that cut cleanly are closed under all countable operations and that
-outer measure is countably additive on them, with no topology involved.
+this (\cref{measurable-sets:cor:not-additive}).
+
+The theorem says that the sets that cut cleanly are closed under all
+countable operations and that outer measure is countably additive on them,
+with no topology involved.
 \end{intuition}
 
 % =====================================================================
@@ -566,12 +848,45 @@ $\mu_0(A)=\sum_n\mu_0(A_n)$.
 The elementary subsets of $\R^d$ are closed under finite unions and
 differences (\cref{why-measure:lem:boolean}), but they do not form an
 algebra, since $\R^d$ is not elementary. An algebra on $\R$ of the same
-kind is constructed in \cref{measure-spaces:lem:stieltjes-algebra}. A
-premeasure is
-in particular finitely additive (take $A_n=\varnothing$ for large $n$),
-hence monotone on $\mathcal A_0$: if $A\subset B$ then
-$\mu_0(B)=\mu_0(A)+\mu_0(B\setminus A)\ge\mu_0(A)$.
+kind is constructed in \cref{measure-spaces:lem:stieltjes-algebra}.
 
+A premeasure is in particular finitely additive: take $A_n=\varnothing$ for
+large $n$. Hence it is monotone on $\mathcal A_0$: if $A\subset B$, then
+\[
+  \mu_0(B)=\mu_0(A)+\mu_0(B\setminus A)\ge\mu_0(A).
+\]
+
+\begin{example}[Finite sets and their complements]
+\label{measure-spaces:ex:cofinite}
+Let $\mathcal A_0$ be the collection of the subsets of $\N$ that are finite or
+have a finite complement. It is an algebra. It contains $\varnothing$; the
+condition is the same for a set and its complement; the union of two finite
+sets is finite, and if one of two sets has a finite complement, so has their
+union.
+
+It is not a $\sigma$-algebra: the set of even numbers is a countable union of
+one-point sets, but neither this set nor its complement is finite.
+
+\begin{enumerate}[label=(\alph*)]
+  \item $\mu_0(E)=\sum_{k\in E}2^{-k}$ is a premeasure on $\mathcal A_0$: it is
+        the restriction to $\mathcal A_0$ of a measure on $\Pow(\N)$, the
+        geometric distribution of \cref{measure-spaces:ex:measures}(d).
+  \item Let $\nu_0(E)=0$ if $E$ is finite and $\nu_0(E)=1$ if its complement
+        is finite. Two disjoint sets cannot both have a finite complement,
+        because each lies in the complement of the other and $\N$ is
+        infinite. So $\nu_0$ is finitely additive. But $\N$ is the disjoint
+        union of the sets $\{n\}$, and
+        \[
+          \nu_0(\N)=1\neq0=\sum_{n=1}^{\infty}\nu_0(\{n\}).
+        \]
+        Hence $\nu_0$ is not a premeasure, and no measure extends it.
+\end{enumerate}
+\end{example}
+
+The next theorem says that being a premeasure, which every restriction of a
+measure to an algebra must be, is also enough for an extension to exist.
+
+\Needspace{11\baselineskip}
 \begin{theorem}[Carath\'eodory's extension theorem]
 \label{measure-spaces:thm:extension}
 Let $\mu_0$ be a premeasure on an algebra $\mathcal A_0$ of subsets of
@@ -587,51 +902,94 @@ $\mu_0$.
 \end{theorem}
 
 \begin{proof}
-\emph{Outer measure.} This is the proof of
+\emph{$\mu^*$ is an outer measure.} We follow the proof of
 \cref{outer-measure:prop:properties}(i)--(iii), with sets of
 $\mathcal A_0$ in place of boxes and $\mu_0$ in place of volume. Every
-$E\subset X$ has a cover, since $X\in\mathcal A_0$.
-$\mu^*(\varnothing)=0$, using the cover $\varnothing,\varnothing,\dots$.
-If $E\subset F$, every cover of $F$ covers $E$, so $\mu^*(E)\le\mu^*(F)$.
+$E\subset X$ has a cover, since $X\in\mathcal A_0$. The cover
+$\varnothing,\varnothing,\dots$ gives $\mu^*(\varnothing)=0$. If
+$E\subset F$, every cover of $F$ covers $E$, so $\mu^*(E)\le\mu^*(F)$.
 
 For countable subadditivity let $E=\bigcup_nE_n$. If
 $\sum_n\mu^*(E_n)=\infty$ there is nothing to prove. Otherwise let $\eps>0$
-and choose covers $(A_{n,k})_k$ of the $E_n$ with
-$\sum_k\mu_0(A_{n,k})\le\mu^*(E_n)+\eps2^{-n}$. Together they form a
-countable cover of $E$ of cost at most $\sum_n\mu^*(E_n)+\eps$; as $\eps$ is
+and, for each $n$, choose a cover $(A_{n,k})_k$ of $E_n$ with
+\[
+  \sum_k\mu_0(A_{n,k})\le\mu^*(E_n)+\frac{\eps}{2^n}.
+\]
+All the sets $A_{n,k}$ together form a countable cover of $E$, of cost at most
+$\sum_n\mu^*(E_n)+\sum_n\eps2^{-n}=\sum_n\mu^*(E_n)+\eps$. As $\eps$ is
 arbitrary, $\mu^*(E)\le\sum_n\mu^*(E_n)$.
 
-\emph{$\mu^*=\mu_0$ on $\mathcal A_0$.} For $A\in\mathcal A_0$, the cover
-$A,\varnothing,\varnothing,\dots$ gives $\mu^*(A)\le\mu_0(A)$. Conversely
-let $A\subset\bigcup_kA_k$ with $A_k\in\mathcal A_0$. The sets
-$B_k=(A\cap A_k)\setminus(A_1\cup\dots\cup A_{k-1})$ are in $\mathcal A_0$,
-pairwise disjoint, with union $A\in\mathcal A_0$, and $B_k\subset A_k$. As
-$\mu_0$ is a premeasure and monotone,
-$\mu_0(A)=\sum_k\mu_0(B_k)\le\sum_k\mu_0(A_k)$. Taking the infimum over
-covers, $\mu_0(A)\le\mu^*(A)$. (This is where countable additivity of
-$\mu_0$ is used; it is the analogue of
+\emph{$\mu^*=\mu_0$ on $\mathcal A_0$.} Let $A\in\mathcal A_0$. The cover
+$A,\varnothing,\varnothing,\dots$ gives $\mu^*(A)\le\mu_0(A)$.
+
+For the reverse inequality let $A\subset\bigcup_kA_k$ with
+$A_k\in\mathcal A_0$; we show that this cover costs at least $\mu_0(A)$. We
+cut $A$ into disjoint pieces, one in each $A_k$:
+\[
+  B_k=(A\cap A_k)\setminus(A_1\cup\dots\cup A_{k-1})\subset A_k .
+\]
+The $B_k$ are in $\mathcal A_0$ and pairwise disjoint, and their union is $A$,
+which is in $\mathcal A_0$. As $\mu_0$ is a premeasure, and monotone,
+\[
+  \mu_0(A)=\sum_k\mu_0(B_k)\le\sum_k\mu_0(A_k).
+\]
+Taking the infimum over the covers, $\mu_0(A)\le\mu^*(A)$. (This is where
+countable additivity of $\mu_0$ is used; this inequality is the analogue of
 \cref{outer-measure:thm:elementary}.)
 
 \emph{Sets of $\mathcal A_0$ are measurable.} Let $A\in\mathcal A_0$,
-$E\subset X$ with $\mu^*(E)<\infty$, and $\eps>0$. Choose a cover of $E$ by
-sets $A_k\in\mathcal A_0$ with $\sum_k\mu_0(A_k)\le\mu^*(E)+\eps$. The sets
+$E\subset X$ with $\mu^*(E)<\infty$, and $\eps>0$. Here $E$ is the test set.
+Choose a cover of $E$ by sets $A_k\in\mathcal A_0$ with
+\[
+  \sum_k\mu_0(A_k)\le\mu^*(E)+\eps .
+\]
+The set $A$ cuts this cover into two covers: the sets
 $A_k\cap A$ cover $E\cap A$, the sets $A_k\setminus A$ cover $E\setminus A$,
-and they are all in $\mathcal A_0$. By the definition of $\mu^*$ for the
-inequality, and finite additivity of $\mu_0$
-($\mu_0(A_k)=\mu_0(A_k\cap A)+\mu_0(A_k\setminus A)$) for the equality,
+and they are all in $\mathcal A_0$. By the definition of $\mu^*$,
 \[
   \mu^*(E\cap A)+\mu^*(E\setminus A)\le\sum_k\mu_0(A_k\cap A)
-  +\sum_k\mu_0(A_k\setminus A)=\sum_k\mu_0(A_k)\le\mu^*(E)+\eps .
+  +\sum_k\mu_0(A_k\setminus A).
 \]
-As $\eps>0$ is arbitrary, $\mu^*(E\cap A)+\mu^*(E\setminus A)\le\mu^*(E)$;
-this inequality holds also when $\mu^*(E)=\infty$, its right side being
-$\infty$, and the reverse inequality is subadditivity. Therefore $A$ satisfies
+By finite additivity, $\mu_0(A_k\cap A)+\mu_0(A_k\setminus A)=\mu_0(A_k)$, so
+the right-hand side is $\sum_k\mu_0(A_k)\le\mu^*(E)+\eps$. As $\eps>0$ is
+arbitrary,
+\[
+  \mu^*(E\cap A)+\mu^*(E\setminus A)\le\mu^*(E).
+\]
+This inequality holds also when $\mu^*(E)=\infty$, and the reverse inequality
+is subadditivity. Therefore $A$ satisfies
 \eqref{measure-spaces:eq:caratheodory} for every test set $E$.
 
 \emph{Conclusion.} By \cref{measure-spaces:thm:caratheodory} the
 $\mu^*$-measurable sets form a $\sigma$-algebra on which $\mu^*$ is a
-measure; it contains $\mathcal A_0$, hence $\sigma(\mathcal A_0)$.
+measure. This $\sigma$-algebra contains $\mathcal A_0$; hence it contains
+$\sigma(\mathcal A_0)$.
 \end{proof}
+
+\begin{example}[Odd or even]
+\label{measure-spaces:ex:odd-even}
+Let $X=\{1,\dots,6\}$, $O=\{1,3,5\}$, $V=\{2,4,6\}$ and
+$\mathcal A_0=\{\varnothing,O,V,X\}$, with $\mu_0(O)=\mu_0(V)=\frac12$ and
+$\mu_0(X)=1$. All we know is that a throw is odd or even with the same
+probability.
+
+The outer measure of a set $E$ is the cost of the cheapest cover by $O$, $V$
+or both:
+\[
+  \mu^*(\{1\})=\mu_0(O)=\tfrac12,\qquad \mu^*(\{1,3\})=\tfrac12,\qquad
+  \mu^*(\{1,2\})=\mu_0(O)+\mu_0(V)=1 .
+\]
+The set $\{1\}$ is not measurable: the test set $A=\{1,3\}$ has outer measure
+$\frac12$, while its pieces $\{1\}$ and $\{3\}$ have outer measure $\frac12$
+each. In the same way a set $E$ that contains one element $x$ of $O$ (or of
+$V$) but not another one $y$ fails with the test set $\{x,y\}$. So the
+measurable sets are exactly the four sets of $\mathcal A_0$.
+
+This is as it should be: the data do not say how the mass $\frac12$ of $O$ is
+shared between $1$, $3$ and $5$. The fair die and
+$\frac12\delta_1+\frac12\delta_2$ are two different measures on $\Pow(X)$ that
+extend $\mu_0$; on $\sigma(\mathcal A_0)=\mathcal A_0$ they agree.
+\end{example}
 
 \begin{keyidea}[Building measures]
 To define a measure, specify it on an algebra of simple sets and check
@@ -651,11 +1009,30 @@ theorem}
 % =====================================================================
 
 Two measures that agree on a generating family need not agree on the
-$\sigma$-algebra it generates (\cref{measure-spaces:exr:not-unique}). They
-do if the family is closed under intersections and the measures are
-finite on a sequence of sets of the family exhausting $X$. The tool is a
-theorem about families of sets.
+$\sigma$-algebra it generates (\cref{measure-spaces:exr:not-unique}). What is
+missing? Let $\mu$ and $\nu$ be two measures on a $\sigma$-algebra
+$\mathcal A$ on $X$ with $\mu(X)=\nu(X)<\infty$, and look at the family of all
+the sets on which they agree,
+\[
+  \mathcal D=\{A\in\mathcal A:\ \mu(A)=\nu(A)\}.
+\]
+Three properties hold without any other assumption:
+\begin{itemize}
+  \item $X\in\mathcal D$;
+  \item if $A\subset B$ are in $\mathcal D$, then $B\setminus A\in\mathcal D$,
+        since $\mu(B\setminus A)=\mu(B)-\mu(A)=\nu(B)-\nu(A)
+        =\nu(B\setminus A)$, all these values being finite;
+  \item if $A_1\subset A_2\subset\dots$ are in $\mathcal D$, then
+        $\bigcup_nA_n\in\mathcal D$, by continuity from below.
+\end{itemize}
+But if $A$ and $B$ are in $\mathcal D$, the values $\mu(A)=\nu(A)$ and
+$\mu(B)=\nu(B)$ do not determine $\mu(A\cap B)$. So $\mathcal D$ is in general
+not closed under intersections, and need not be a $\sigma$-algebra.
 
+Closure under intersections has to come from the generating family. The two
+kinds of families have names.
+
+\Needspace{11\baselineskip}
 \begin{definition}[$\pi$-system, $\lambda$-system]
 \label{measure-spaces:def:pi-lambda}
 A non-empty collection $\mathcal P$ of subsets of $X$ is a
@@ -672,12 +1049,48 @@ $A,B\in\mathcal P$. A collection $\mathcal L_\lambda$ is a
 \end{definition}
 
 The intervals $(a,b]$ of $\R$, together with $\varnothing$, form a
-$\pi$-system, and so do the half-lines $(-\infty,b]$. A $\lambda$-system is
-what one gets from ``the sets on which two finite measures agree'': this
-family contains $X$ (if the total masses agree), is closed under proper
-differences (subtract), and under increasing unions (continuity from
-below), but in general not under intersections
-(\cref{measure-spaces:exr:not-unique}).
+$\pi$-system, and so do the half-lines $(-\infty,b]$. In $\R^2$ the boxes form
+a $\pi$-system, the disks do not
+(\cref{measure-spaces:fig:pi-system}).\withnextfigure
+\begin{figure}[H]
+\noindent
+\begin{minipage}[t]{0.47\linewidth}
+\begin{tikzpicture}[scale=0.95]
+  \fill[bookaccent!18] (0,0) rectangle (3.2,1.7);
+  \fill[bookdef!18] (1.9,0.7) rectangle (5.2,2.5);
+  \fill[bookexample!45] (1.9,0.7) rectangle (3.2,1.7);
+  \draw[thick,bookaccent] (0,0) rectangle (3.2,1.7);
+  \draw[thick,bookdef] (1.9,0.7) rectangle (5.2,2.5);
+  \node at (0.9,0.85) {$A$};
+  \node at (4.3,1.6) {$B$};
+  \node at (2.55,1.2) {$A\cap B$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\raggedleft
+\begin{tikzpicture}[scale=0.95]
+  \fill[bookaccent!18] (0,0) circle (1.3);
+  \fill[bookdef!18] (1.5,0) circle (1.3);
+  \begin{scope}
+    \clip (0,0) circle (1.3);
+    \fill[bookexample!45] (1.5,0) circle (1.3);
+  \end{scope}
+  \draw[thick,bookaccent] (0,0) circle (1.3);
+  \draw[thick,bookdef] (1.5,0) circle (1.3);
+  \node at (-0.6,0) {$A$};
+  \node at (2.1,0) {$B$};
+  \node[font=\small] at (0.75,0) {$A\cap B$};
+\end{tikzpicture}
+\end{minipage}
+\caption{Left: the intersection (orange) of two boxes $A$ and $B$ is a box, or
+empty; the boxes of $\R^2$, with $\varnothing$, form a $\pi$-system. Right:
+the intersection of two disks need not be a disk; the disks do not form a
+$\pi$-system.}
+\label{measure-spaces:fig:pi-system}
+\end{figure}
+
+A $\lambda$-system has the three properties found above for the family of the
+sets on which two finite measures with the same total mass agree.
 
 \begin{pitfall}[A $\lambda$-system need not be a $\sigma$-algebra]
 \pagelabel{measure-spaces:box:lambda-not-sigma}
@@ -692,13 +1105,14 @@ unions:
   \{1,2\}\cap\{2,3\}=\{2\}\notin\mathcal D,\qquad
   \{1,2\}\cup\{2,3\}=\{1,2,3\}\notin\mathcal D .
 \]
-So a $\lambda$-system need not be a $\sigma$-algebra, and the hypothesis
-that $\mathcal P$ is a $\pi$-system cannot be dropped from the theorem
-below: the family $\mathcal C=\{\{1,2\},\{2,3\},X\}$ lies in the
-$\lambda$-system $\mathcal D$, while $\sigma(\mathcal C)=\Pow(X)$ is not
-contained in $\mathcal D$ (\cref{measure-spaces:exr:not-unique} computes
-$\sigma(\mathcal C)$ and gives two measures that agree on $\mathcal C$
-but are different).
+So a $\lambda$-system need not be a $\sigma$-algebra.
+
+For the same reason the hypothesis that $\mathcal P$ is a $\pi$-system cannot
+be dropped from the theorem below. The family
+$\mathcal C=\{\{1,2\},\{2,3\},X\}$ lies in the $\lambda$-system $\mathcal D$,
+while $\sigma(\mathcal C)=\Pow(X)$ is not contained in $\mathcal D$.
+(\cref{measure-spaces:exr:not-unique} computes $\sigma(\mathcal C)$ and gives
+two measures that agree on $\mathcal C$ but are different.)
 \end{pitfall}
 
 \begin{theorem}[Dynkin's $\pi$-$\lambda$ theorem]
@@ -710,54 +1124,91 @@ $\sigma(\mathcal P)\subset\mathcal L_\lambda$.
 \end{theorem}
 
 \begin{proof}
-The intersection of any non-empty family of $\lambda$-systems on $X$ is a $\lambda$-system
-(each of the defining conditions holds in every member, hence in the
-intersection, as in \cref{measurable-sets:lem:generated}), and $\Pow(X)$
-is a $\lambda$-system containing $\mathcal P$. Let $\ell(\mathcal P)$ be
-the intersection of all $\lambda$-systems containing $\mathcal P$, the
-smallest one, so $\ell(\mathcal P)\subset\mathcal L_\lambda$. We show that
-$\ell(\mathcal P)$ is a $\sigma$-algebra; then
-$\sigma(\mathcal P)\subset\ell(\mathcal P)\subset\mathcal L_\lambda$.
+\emph{The path.} We take the smallest $\lambda$-system
+$\ell(\mathcal P)$ that contains $\mathcal P$ and show that it is a
+$\sigma$-algebra. For this it is enough that $\ell(\mathcal P)$ is closed
+under intersections (Steps~1 and~2). This property is given only for the sets
+of $\mathcal P$; Step~3 passes it on to all the sets of $\ell(\mathcal P)$,
+first for one of the two sets, then for the other.
 
-\emph{Step 1: a $\lambda$-system that is a $\pi$-system is a
-$\sigma$-algebra.} It contains $X$, and $X\setminus A$ by (ii). It is
-closed under finite unions, since $A\cup B=X\setminus\bigl((X\setminus
-A)\cap(X\setminus B)\bigr)$, and then under countable unions, which are
-increasing unions of finite unions, by (iii). And $\varnothing=X\setminus
-X$.
+\emph{Step 1: the smallest $\lambda$-system.} The intersection of any
+non-empty family of $\lambda$-systems on $X$ is a $\lambda$-system: each of
+the three conditions holds in every member, hence in the intersection (as in
+\cref{measurable-sets:lem:generated}). Moreover $\Pow(X)$ is a
+$\lambda$-system containing $\mathcal P$. Let $\ell(\mathcal P)$ be the
+intersection of all the $\lambda$-systems containing $\mathcal P$. Then
+$\ell(\mathcal P)$ is a $\lambda$-system, it contains $\mathcal P$, and it is
+contained in every $\lambda$-system that contains $\mathcal P$; in particular
+$\ell(\mathcal P)\subset\mathcal L_\lambda$.
 
-\emph{Step 2: $\ell(\mathcal P)$ is a $\pi$-system.} For a set $A$ let
-$\mathcal L_A=\{B\subset X:\ A\cap B\in\ell(\mathcal P)\}$. If
-$A\in\ell(\mathcal P)$, then $\mathcal L_A$ is a $\lambda$-system:
-$A\cap X=A\in\ell(\mathcal P)$; if $B\subset D$ are in $\mathcal L_A$,
-then $A\cap B\subset A\cap D$ are in $\ell(\mathcal P)$, hence so is their
-difference $(A\cap D)\setminus(A\cap B)=A\cap(D\setminus B)$;
-and if $B_1\subset B_2\subset\dots$ are in $\mathcal L_A$, then
-$A\cap\bigcup_nB_n=\bigcup_n(A\cap B_n)$ is an increasing union of sets
-of $\ell(\mathcal P)$, hence in $\ell(\mathcal P)$. The goal is
-$A\cap B\in\ell(\mathcal P)$ for all $A,B\in\ell(\mathcal P)$. We reach
-it in two rounds, first with one of the two sets in $\mathcal P$, then in
-general.
+If $\ell(\mathcal P)$ is a $\sigma$-algebra, the theorem follows, because
+$\sigma(\mathcal P)$ is the smallest $\sigma$-algebra containing $\mathcal P$:
+\[
+  \sigma(\mathcal P)\subset\ell(\mathcal P)\subset\mathcal L_\lambda .
+\]
+
+\emph{Step 2: a $\lambda$-system $\mathcal D$ that is closed under
+intersections is a $\sigma$-algebra.} It contains $X$, hence
+$X\setminus A$ for every $A\in\mathcal D$, by (ii) with $B=X$. In particular
+$\varnothing=X\setminus X\in\mathcal D$. It is closed under finite unions,
+since
+\[
+  A\cup B=X\setminus\bigl((X\setminus A)\cap(X\setminus B)\bigr).
+\]
+Finally let $A_1,A_2,\dots\in\mathcal D$. The finite unions
+$A_1\cup\dots\cup A_n$ are in $\mathcal D$ and increase with $n$; therefore,
+by (iii), their union $\bigcup_nA_n$ is in $\mathcal D$.
+
+\emph{Step 3: $\ell(\mathcal P)$ is closed under intersections.} For a set
+$A\in\ell(\mathcal P)$ consider the sets whose intersection with $A$ is in
+$\ell(\mathcal P)$:
+\[
+  \mathcal L_A=\{B\subset X:\ A\cap B\in\ell(\mathcal P)\}.
+\]
+We have to show that $\ell(\mathcal P)\subset\mathcal L_A$.
+
+\emph{$\mathcal L_A$ is a $\lambda$-system.} The three conditions for
+$\mathcal L_A$ follow from those for $\ell(\mathcal P)$:
 \begin{itemize}
-  \item \emph{First round: $A\in\mathcal P$.} For every $B\in\mathcal P$,
-        $A\cap B\in\mathcal P\subset\ell(\mathcal P)$, as $\mathcal P$ is
-        a $\pi$-system; that is, $\mathcal P\subset\mathcal L_A$. Since
-        $\mathcal L_A$ is a $\lambda$-system containing $\mathcal P$, and
-        $\ell(\mathcal P)$ is the smallest one,
-        $\ell(\mathcal P)\subset\mathcal L_A$. In other words:
-        $A\cap B\in\ell(\mathcal P)$ for all $A\in\mathcal P$ and
-        $B\in\ell(\mathcal P)$.
-  \item \emph{Second round: $B\in\ell(\mathcal P)$.} The first round, read
-        with $B$ fixed and $A$ varying in $\mathcal P$, says that
-        $B\cap A\in\ell(\mathcal P)$ for every $A\in\mathcal P$; that is,
-        $\mathcal P\subset\mathcal L_B$. Since $\mathcal L_B$ is a
-        $\lambda$-system containing $\mathcal P$,
-        $\ell(\mathcal P)\subset\mathcal L_B$. In other words:
-        $A\cap B\in\ell(\mathcal P)$ for all $A,B\in\ell(\mathcal P)$.
+  \item $A\cap X=A\in\ell(\mathcal P)$, so $X\in\mathcal L_A$.
+  \item If $B\subset D$ are in $\mathcal L_A$, then $A\cap B\subset A\cap D$
+        are in $\ell(\mathcal P)$, and so is their difference
+        $(A\cap D)\setminus(A\cap B)=A\cap(D\setminus B)$. Therefore
+        $D\setminus B\in\mathcal L_A$.
+  \item If $B_1\subset B_2\subset\dots$ are in $\mathcal L_A$, then
+        $A\cap\bigcup_nB_n=\bigcup_n(A\cap B_n)$ is an increasing union of
+        sets of $\ell(\mathcal P)$, hence in $\ell(\mathcal P)$. Therefore
+        $\bigcup_nB_n\in\mathcal L_A$.
 \end{itemize}
-By Step~1, $\ell(\mathcal P)$ is a $\sigma$-algebra.
+So as soon as $\mathcal P\subset\mathcal L_A$, the $\lambda$-system
+$\mathcal L_A$ contains the smallest one, $\ell(\mathcal P)$. We use this
+twice.
+
+\emph{First round: $A\in\mathcal P$.} For every $B\in\mathcal P$,
+$A\cap B\in\mathcal P\subset\ell(\mathcal P)$, as $\mathcal P$ is a
+$\pi$-system. So $\mathcal P\subset\mathcal L_A$, and therefore
+$\ell(\mathcal P)\subset\mathcal L_A$. In other words,
+\[
+  A\cap B\in\ell(\mathcal P)\qquad\text{for all }A\in\mathcal P\text{ and }
+  B\in\ell(\mathcal P).
+\]
+
+\emph{Second round: $A\in\ell(\mathcal P)$.} For every $B\in\mathcal P$, the
+first round, with the roles of the two sets exchanged, says that
+$B\cap A\in\ell(\mathcal P)$. So again $\mathcal P\subset\mathcal L_A$, and
+therefore $\ell(\mathcal P)\subset\mathcal L_A$. In other words,
+\[
+  A\cap B\in\ell(\mathcal P)\qquad\text{for all }A,B\in\ell(\mathcal P).
+\]
+Thus $\ell(\mathcal P)$ is a $\lambda$-system closed under intersections; by
+Step~2, $\ell(\mathcal P)$ is a $\sigma$-algebra.
 \end{proof}
 
+The theorem is used as follows. To show that all the sets of
+$\sigma(\mathcal P)$ have a certain property, show that the sets with this
+property form a $\lambda$-system, and check the property on the $\pi$-system
+$\mathcal P$. Here is the first use.
+\Needspace{7\baselineskip}
 \begin{theorem}[Uniqueness of measures]
 \label{measure-spaces:thm:uniqueness}
 Let $\mathcal P$ be a $\pi$-system on $X$, and $\mu,\nu$ measures on
@@ -767,26 +1218,39 @@ $\mu(X_n)<\infty$. Then $\mu=\nu$ on $\sigma(\mathcal P)$.
 \end{theorem}
 
 \begin{proof}
-Fix $n$ and let $\mathcal L_n=\{A\in\sigma(\mathcal P):\ \mu(A\cap X_n)
-=\nu(A\cap X_n)\}$. It contains $\mathcal P$, because $A\cap X_n\in
-\mathcal P$ for $A\in\mathcal P$. It is a $\lambda$-system: $X\in
-\mathcal L_n$ since $X_n\in\mathcal P$; if $A\subset B$ are in
-$\mathcal L_n$, then, all values being at most $\mu(X_n)=\nu(X_n)<\infty$,
+\emph{Step 1: the sets on which the measures agree inside $X_n$.} Fix $n$ and
+let
+\[
+  \mathcal L_n=\{A\in\sigma(\mathcal P):\ \mu(A\cap X_n)=\nu(A\cap X_n)\}.
+\]
+It contains $\mathcal P$: if $A\in\mathcal P$, then $A\cap X_n\in\mathcal P$,
+where $\mu$ and $\nu$ agree. We show that $\mathcal L_n$ is a
+$\lambda$-system.
+
+First, $X\in\mathcal L_n$, since $X\cap X_n=X_n\in\mathcal P$.
+
+Next, let $A\subset B$ be in $\mathcal L_n$. All the values below are at most
+$\mu(X_n)=\nu(X_n)<\infty$, so they can be subtracted:
 \[
   \mu((B\setminus A)\cap X_n)=\mu(B\cap X_n)-\mu(A\cap X_n)
-  =\nu(B\cap X_n)-\nu(A\cap X_n)=\nu((B\setminus A)\cap X_n);
+  =\nu(B\cap X_n)-\nu(A\cap X_n)=\nu((B\setminus A)\cap X_n).
 \]
-and if $A_1\subset A_2\subset\dots$ are in $\mathcal L_n$ with union $A$,
-then $A_k\cap X_n\uparrow A\cap X_n$, so by continuity from below
+
+Finally, let $A_1\subset A_2\subset\dots$ be in $\mathcal L_n$ with union $A$.
+Then $A_k\cap X_n\uparrow A\cap X_n$, so by continuity from below
 (\cref{measure-spaces:prop:rules}(iii))
 \[
   \mu(A\cap X_n)=\lim_k\mu(A_k\cap X_n)=\lim_k\nu(A_k\cap X_n)
   =\nu(A\cap X_n).
 \]
-By the $\pi$-$\lambda$ theorem, $\sigma(\mathcal P)\subset\mathcal L_n$,
-that is, $\mathcal L_n=\sigma(\mathcal P)$. Finally, for
-$A\in\sigma(\mathcal P)$, $A\cap X_n\uparrow A$, and continuity from below
-gives $\mu(A)=\lim_n\mu(A\cap X_n)=\lim_n\nu(A\cap X_n)=\nu(A)$.
+By the $\pi$-$\lambda$ theorem, $\sigma(\mathcal P)\subset\mathcal L_n$: for
+every $A\in\sigma(\mathcal P)$ and every $n$, $\mu(A\cap X_n)=\nu(A\cap X_n)$.
+
+\emph{Step 2: let $n\to\infty$.} Let $A\in\sigma(\mathcal P)$. Since
+$X_n\uparrow X$, $A\cap X_n\uparrow A$, and continuity from below gives
+\[
+  \mu(A)=\lim_n\mu(A\cap X_n)=\lim_n\nu(A\cap X_n)=\nu(A). \qedhere
+\]
 \end{proof}
 
 \begin{pitfall}[The two hypotheses of the uniqueness theorem]
@@ -807,33 +1271,39 @@ needs finite values, is not available.
 
 \emph{The sets $X_n$ must belong to $\mathcal P$.} It is not enough that the
 measures are $\sigma$-finite. On $\mathcal B(\R)$ let $\mu(E)=\#(E\cap\Q)$,
-the number of rational points of $E$, and $\nu=2\mu$. Both are
-$\sigma$-finite: $\R$ is the union of $\R\setminus\Q$, of measure $0$, and of
-the countably many singletons $\{q\}$, $q\in\Q$, of measure $1$ for $\mu$ and
-$2$ for $\nu$. Every non-empty interval $(a,b]$ contains infinitely many
-rationals, so again $\mu((a,b])=\nu((a,b])=+\infty$ on the $\pi$-system of
-the intervals $(a,b]$, and $\mu(\{0\})=1\neq2=\nu(\{0\})$.
+the number of rational points of $E$, and $\nu=2\mu$.
+
+Both are $\sigma$-finite: $\R$ is the union of $\R\setminus\Q$, of measure
+$0$, and of the countably many singletons $\{q\}$, $q\in\Q$, of measure $1$
+for $\mu$ and $2$ for $\nu$. Every non-empty interval $(a,b]$ contains
+infinitely many rationals, so again $\mu((a,b])=\nu((a,b])=+\infty$ on the
+$\pi$-system of the intervals $(a,b]$, and $\mu(\{0\})=1\neq2=\nu(\{0\})$.
 \end{pitfall}
 
 \begin{corollary}[Lebesgue measure is determined by lengths]
 \label{measure-spaces:cor:lebesgue-unique}
 Lebesgue measure is the only measure $\mu$ on $\mathcal B(\R)$ with
-$\mu((a,b])=b-a$ for all $a<b$. The extension in
-\cref{measure-spaces:thm:extension} is unique on $\sigma(\mathcal A_0)$
-whenever $X$ is the union of an increasing sequence of sets of
-$\mathcal A_0$ of finite $\mu_0$-measure.
+$\mu((a,b])=b-a$ for all $a<b$.
+
+The extension in \cref{measure-spaces:thm:extension} is unique on
+$\sigma(\mathcal A_0)$ whenever $X$ is the union of an increasing sequence of
+sets of $\mathcal A_0$ of finite $\mu_0$-measure.
 \end{corollary}
 
 \begin{proof}
 The intervals $(a,b]$ together with $\varnothing$ form a $\pi$-system,
 since the intersection of two such intervals is such an interval or empty;
-it generates $\mathcal B(\R)$ (\cref{measure-spaces:prop:borel-generators}).
-Two measures with $\mu((a,b])=b-a$ agree on it, and $X_n=(-n,n]$ increases
-to $\R$ with finite measure, so they are equal by
-\cref{measure-spaces:thm:uniqueness}. For the second statement, an algebra
-is a $\pi$-system, and two measures on $\sigma(\mathcal A_0)$ extending
-$\mu_0$ agree on it; \cref{measure-spaces:thm:uniqueness} applies with the
-given increasing sets of finite measure.
+this $\pi$-system generates $\mathcal B(\R)$
+(\cref{measure-spaces:prop:borel-generators}). Two measures with
+$\mu((a,b])=b-a$ agree on it, and $X_n=(-n,n]$ increases to $\R$ with finite
+measure $2n$. So the two measures are equal by
+\cref{measure-spaces:thm:uniqueness}.
+
+For the second statement, an algebra is a $\pi$-system: it is closed under
+complements and finite unions, hence under intersections. Two measures on
+$\sigma(\mathcal A_0)$ extending $\mu_0$ agree on $\mathcal A_0$;
+\cref{measure-spaces:thm:uniqueness} applies with the given increasing sets
+of finite measure.
 \end{proof}
 
 % =====================================================================
@@ -843,26 +1313,66 @@ given increasing sets of finite measure.
 
 A Borel measure $\mu$ on $\R$ that is finite on bounded sets is determined
 by its values $\mu((a,b])$ on the intervals with real endpoints
-(\cref{measure-spaces:thm:uniqueness}, with $X_n=(-n,n]$), and these values
-are the increments $F(b)-F(a)$ of one function $F$.
+(\cref{measure-spaces:thm:uniqueness}, with $X_n=(-n,n]$). These values
+are the increments $F(b)-F(a)$ of one function $F$
+(\cref{measure-spaces:fig:increment}).\withnextfigure
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=2.6cm,
+  declare function={G(\x)=1/(1+exp(-\x));}]
+  \draw[->] (-4,0) -- (4.2,0) node[right] {$x$};
+  \draw[->] (-4,0) -- (-4,1.15) node[above] {$F(x)$};
+  \draw[thick,bookaccent,domain=-4:4,samples=120] plot (\x,{G(\x)});
+  \draw[densely dashed,black!55] (-0.7,0) -- (-0.7,{G(-0.7)})
+    -- (-4,{G(-0.7)});
+  \draw[densely dashed,black!55] (1.3,0) -- (1.3,{G(1.3)}) -- (-4,{G(1.3)});
+  \draw[line width=2.4pt,bookexample] (-0.7,0) -- (1.3,0);
+  \draw[line width=2.4pt,bookexample] (-4,{G(-0.7)}) -- (-4,{G(1.3)});
+  \node[below] at (-0.7,-0.02) {$a$};
+  \node[below] at (1.3,-0.02) {$b$};
+  \node[bookexample!80!black,below] at (0.3,-0.02) {$(a,b]$};
+  \node[left] at (-4.03,{G(-0.7)}) {$F(a)$};
+  \node[left] at (-4.03,{G(1.3)}) {$F(b)$};
+  \node[bookexample!80!black,right] at (-3.95,{(G(-0.7)+G(1.3))/2})
+    {$\mu((a,b])=F(b)-F(a)$};
+\end{tikzpicture}
+\caption{The mass of an interval $(a,b]$ (orange, on the horizontal axis) is
+the height that $F$ climbs between $a$ and $b$ (orange, on the vertical axis).
+The function drawn is $F(x)=1/(1+e^{-x})$, for $-4\le x\le4$, with $a=-0.7$
+and $b=1.3$.}
+\label{measure-spaces:fig:increment}
+\end{figure}
 
 If $\mu$ is a probability measure, the natural choice is
 $F(x)=\mu((-\infty,x])$, the \emph{distribution function} of $\mu$. Then
-$\mu((a,b])=F(b)-F(a)$, $F$ is increasing, and it is right-continuous by
-continuity from above ($(-\infty,x+\frac1n]\downarrow(-\infty,x]$). The
-other measures are treated in \cref{measure-spaces:prop:all-stieltjes}.
+$\mu((a,b])=F(b)-F(a)$ because $(-\infty,b]$ is the disjoint union of
+$(-\infty,a]$ and $(a,b]$, and $F$ is increasing. It is also
+right-continuous, by continuity from above:
+$(-\infty,x+\frac1n]\downarrow(-\infty,x]$. The other measures are treated in
+\cref{measure-spaces:prop:all-stieltjes}.
 
-Conversely, every increasing right-continuous function gives a measure: this
-is the main theorem of the section.
+Conversely, every increasing right-continuous function gives a measure. This
+is the main theorem of the section. The proof follows the pattern of the
+previous sections: define a function $\mu_0$ on an algebra of simple sets,
+prove that it is a premeasure, extend it.
 
 Throughout, $F\colon\R\to\R$ is increasing (that is, non-decreasing) and
-right-continuous, and we write $F(+\infty)=\lim_{x\to+\infty}F(x)$ and
-$F(-\infty)=\lim_{x\to-\infty}F(x)$, limits in $[-\infty,+\infty]$, and
-$(a,+\infty]$ for $(a,+\infty)$. Let $\mathcal A_0$ be the collection of
-finite disjoint unions of intervals $(a,b]$ with
-$-\infty\le a\le b\le+\infty$. For such an interval put
-$\mu_0((a,b])=F(b)-F(a)\in[0,+\infty]$ if $a<b$, and
-$\mu_0(\varnothing)=0$ (this avoids $\infty-\infty$ when $a=b=\pm\infty$).
+right-continuous. We write
+\[
+  F(+\infty)=\lim_{x\to+\infty}F(x),\qquad
+  F(-\infty)=\lim_{x\to-\infty}F(x),
+\]
+limits in $[-\infty,+\infty]$. We also write $(a,+\infty]$ for
+$(a,+\infty)$, so that every interval below has the form $(a,b]$.
+
+Let $\mathcal A_0$ be the collection of finite disjoint unions of intervals
+$(a,b]$ with $-\infty\le a\le b\le+\infty$. For such an interval put
+\[
+  \mu_0((a,b])=F(b)-F(a)\in[0,+\infty]\ \text{ if }a<b,\qquad
+  \mu_0(\varnothing)=0 .
+\]
+The empty intervals are treated apart to avoid $\infty-\infty$ when
+$a=b=\pm\infty$.
 
 \begin{lemma}[The algebra $\mathcal A_0$]
 \label{measure-spaces:lem:stieltjes-algebra}
@@ -879,36 +1389,88 @@ $\mu_0(\varnothing)=0$ (this avoids $\infty-\infty$ when $a=b=\pm\infty$).
 
 \begin{proof}
 (i) $\R=(-\infty,+\infty]$ and $\varnothing$ are in $\mathcal A_0$. The
-intersection of two intervals is an interval:
-$(a,b]\cap(c,d]=(\max(a,c),\min(b,d)]$, empty if $\max(a,c)\ge
-\min(b,d)$. So the intersection of two finite disjoint unions of
-intervals is the finite disjoint union of the pairwise intersections: it
-is in $\mathcal A_0$. The complement of $(a,b]$ is the disjoint union
-$(-\infty,a]\cup(b,+\infty]$, so the complement of a finite disjoint
-union of intervals, the intersection of their complements, is in
-$\mathcal A_0$. Finally $A\cup B=\R\setminus\bigl((\R\setminus A)\cap
-(\R\setminus B)\bigr)$.
+intersection of two intervals is an interval,
+\[
+  (a,b]\cap(c,d]=\bigl(\max(a,c),\min(b,d)\bigr],
+\]
+empty if $\max(a,c)\ge\min(b,d)$. So the intersection of two finite disjoint
+unions of intervals is the finite disjoint union of the pairwise
+intersections, which is in $\mathcal A_0$.
 
-(ii) Let $A=\bigcup_i(a_i,b_i]=\bigcup_j(c_j,d_j]$, both disjoint unions
-of non-empty intervals. Each $(a_i,b_i]$ is the disjoint union of the
-non-empty intervals $(a_i,b_i]\cap(c_j,d_j]$, which, ordered from left to
-right, are consecutive: if the right end $t$ of one were smaller than the
-left end $s$ of the next, the points of $(t,s]$ would lie in
-$(a_i,b_i]$ but in none of the pieces. In the same way the leftmost
-piece starts at $a_i$ (otherwise the points of $(a_i,s]$, with $s$ its
-left end, would lie in no piece), and the rightmost piece ends at $b_i$
-(otherwise the points of $(t,b_i]$, with $t$ its right end, would lie in no
-piece). Their sum of
-$F(\text{right end})-F(\text{left end})$ therefore telescopes to
-$F(b_i)-F(a_i)$:
-all the intermediate endpoints are real, so the cancelling values of $F$
-are finite. Hence the first sum equals the sum over all non-empty
-intersections $(a_i,b_i]\cap(c_j,d_j]$, and by symmetry so does the
-second.
+The complement of $(a,b]$ is the disjoint union
+$(-\infty,a]\cup(b,+\infty]$, which is in $\mathcal A_0$. The complement of a
+finite disjoint union of intervals is the intersection of their complements;
+therefore this complement is in $\mathcal A_0$.
 
-(iii) If $A,B\in\mathcal A_0$ are disjoint, concatenating decompositions
-of $A$ and of $B$ gives one of $A\cup B$, so by (ii)
-$\mu_0(A\cup B)=\mu_0(A)+\mu_0(B)$. The case of $n$ sets follows by
+Finally $A\cup B=\R\setminus\bigl((\R\setminus A)\cap(\R\setminus B)\bigr)$;
+therefore $\mathcal A_0$ is closed under finite unions.
+
+(ii) Let
+\[
+  A=\bigcup_{i=1}^{p}(a_i,b_i]=\bigcup_{j=1}^{q}(c_j,d_j]
+\]
+be two decompositions of $A$ into disjoint non-empty intervals. We compare
+both with their \emph{common refinement}, which consists of the non-empty
+intersections $(a_i,b_i]\cap(c_j,d_j]$
+(\cref{measure-spaces:fig:refinement}).\withnextfigure
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.55cm,y=1cm]
+  \foreach \t in {0,1,3,4} \draw[densely dotted,black!50]
+    (\t,-0.1) -- (\t,2.55);
+  \foreach \u/\v/\c in {0/1/bookaccent,1/4/bookaccent} {
+    \draw[line width=1.6pt,\c] (\u+0.09,2.2) -- (\v,2.2);
+    \draw[\c,fill=white,thick] (\u+0.09,2.2) circle (1.9pt);
+    \fill[\c] (\v,2.2) circle (2.1pt);}
+  \foreach \u/\v/\c in {0/3/bookdef,3/4/bookdef} {
+    \draw[line width=1.6pt,\c] (\u+0.09,1.3) -- (\v,1.3);
+    \draw[\c,fill=white,thick] (\u+0.09,1.3) circle (1.9pt);
+    \fill[\c] (\v,1.3) circle (2.1pt);}
+  \foreach \u/\v/\c in {0/1/bookexample,1/3/bookexample,3/4/bookexample} {
+    \draw[line width=1.6pt,\c] (\u+0.09,0.4) -- (\v,0.4);
+    \draw[\c,fill=white,thick] (\u+0.09,0.4) circle (1.9pt);
+    \fill[\c] (\v,0.4) circle (2.1pt);}
+  \foreach \t in {0,1,3,4} \node[below,font=\small] at (\t,-0.1) {$\t$};
+  \node[anchor=west,font=\small] at (4.3,2.2)
+    {$\bigl(F(1)-F(0)\bigr)+\bigl(F(4)-F(1)\bigr)$};
+  \node[anchor=west,font=\small] at (4.3,1.3)
+    {$\bigl(F(3)-F(0)\bigr)+\bigl(F(4)-F(3)\bigr)$};
+  \node[anchor=west,font=\small] at (4.3,0.4)
+    {$\bigl(F(1)-F(0)\bigr)+\bigl(F(3)-F(1)\bigr)+\bigl(F(4)-F(3)\bigr)$};
+\end{tikzpicture}
+\caption{\cref{measure-spaces:lem:stieltjes-algebra}~(ii) for $A=(0,4]$. Two
+decompositions, $(0,1]\cup(1,4]$ (blue) and $(0,3]\cup(3,4]$ (green), and
+their common refinement $(0,1]\cup(1,3]\cup(3,4]$ (orange). In each sum the
+values of $F$ at the intermediate points cancel, and $F(4)-F(0)$ remains.}
+\label{measure-spaces:fig:refinement}
+\end{figure}
+
+Fix $i$. The interval $(a_i,b_i]$ is the disjoint union of its non-empty
+intersections with the $(c_j,d_j]$. Let these pieces be, from left to right,
+$(s_1,t_1],\dots,(s_r,t_r]$. We claim that they are consecutive:
+\[
+  s_1=a_i,\qquad t_l=s_{l+1}\ \text{ for }1\le l<r,\qquad t_r=b_i .
+\]
+Since the pieces are disjoint subintervals of $(a_i,b_i]$, we have
+$a_i\le s_1$, $t_l\le s_{l+1}$ and $t_r\le b_i$. If one of these inequalities
+were strict, the points of $(a_i,s_1]$, of $(t_l,s_{l+1}]$ or of $(t_r,b_i]$
+would lie in $(a_i,b_i]$ and in none of the pieces, which is impossible.
+
+The sum over the pieces therefore telescopes:
+\[
+  \sum_{l=1}^{r}\bigl(F(t_l)-F(s_l)\bigr)=F(t_r)-F(s_1)=F(b_i)-F(a_i).
+\]
+The values of $F$ that cancel are taken at the points $t_1,\dots,t_{r-1}$,
+which are real, so these values are finite.
+
+Adding over $i$, we see that $\sum_i\mu_0((a_i,b_i])$ is the sum of $\mu_0$
+over all the intervals of the common refinement. The same computation with the
+two decompositions exchanged shows that $\sum_j\mu_0((c_j,d_j])$ is also this
+sum. Therefore the two sums are equal.
+
+(iii) If $A,B\in\mathcal A_0$ are disjoint, a decomposition of $A$ and a
+decomposition of $B$ together form a decomposition of $A\cup B$; therefore,
+by (ii), $\mu_0(A\cup B)=\mu_0(A)+\mu_0(B)$. The case of $n$ sets follows by
 induction on $n$.
 \end{proof}
 
@@ -920,21 +1482,61 @@ $\alpha_k<\beta_k$ real, then $F(d)-F(c)\le\sum_{k=1}^{N}
 \end{lemma}
 
 \begin{proof}
-By induction on $N$. Some interval contains $d$, say
-$\alpha_N<d<\beta_N$ (renumber the intervals). If $\alpha_N<c$, then
-$\alpha_N<c<d<\beta_N$ and
-$F(d)-F(c)\le F(\beta_N)-F(\alpha_N)$ since $F$ is increasing; for $N=1$
-this is the only possible case, because the single interval must also
-contain $c$. Otherwise
-$c\le\alpha_N$ and $N\ge2$; the points of $[c,\alpha_N]$ are not in
-$(\alpha_N,\beta_N)$, so they are covered by the other $N-1$ intervals.
-If $c<\alpha_N$, the induction hypothesis gives
-$F(\alpha_N)-F(c)\le\sum_{k<N}(F(\beta_k)-F(\alpha_k))$; if
-$c=\alpha_N$, the same inequality holds because its left side is $0$ and
-every term of the sum is $\ge0$. Adding
-$F(d)-F(\alpha_N)\le F(\beta_N)-F(\alpha_N)$ gives the claim.
+The proof is by induction on $N$: we use one interval that contains $d$, and
+cover what is left with the others (\cref{measure-spaces:fig:finite-cover}).
+Renumber the intervals so that $\alpha_N<d<\beta_N$. The terms of the sum are
+all $\ge0$, since $F$ is increasing.
+
+\emph{Case 1: $\alpha_N<c$.} Then $\alpha_N<c<d<\beta_N$, and
+\[
+  F(d)-F(c)\le F(\beta_N)-F(\alpha_N)\le\sum_{k=1}^{N}
+  \bigl(F(\beta_k)-F(\alpha_k)\bigr).
+\]
+For $N=1$ this is the only possible case, because the single interval must
+also contain $c$.
+
+\emph{Case 2: $c\le\alpha_N$}, hence $N\ge2$. The points of $[c,\alpha_N]$ are
+not in $(\alpha_N,\beta_N)$, so they are covered by the other $N-1$
+intervals.\withnextfigure
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1cm]
+  \draw[line width=2pt,bookaccent] (0,0) -- (6,0);
+  \draw[thick,bookaccent] (0,-0.13) -- (0,0.13) (6,-0.13) -- (6,0.13);
+  \node[below] at (0,-0.12) {$c$};
+  \node[below] at (6,-0.12) {$d$};
+  \draw[line width=1.4pt,bookexample] (3.8,0.75) -- (7.1,0.75);
+  \node[bookexample!80!black] at (3.8,0.75) {$($};
+  \node[bookexample!80!black] at (7.1,0.75) {$)$};
+  \node[above] at (7.15,0.85) {$\beta_N$};
+  \draw[densely dotted,black!60] (3.8,0.6) -- (3.8,-0.1);
+  \node[below] at (3.8,-0.12) {$\alpha_N$};
+  \foreach \u/\v/\h in {-0.7/1.9/0.75,1.4/4.4/1.15} {
+    \draw[line width=1.4pt,bookdef] (\u,\h) -- (\v,\h);
+    \node[bookdef] at (\u,\h) {$($};
+    \node[bookdef] at (\v,\h) {$)$};}
+\end{tikzpicture}
+\caption{Case~2 of the proof of \cref{measure-spaces:lem:finite-cover}. The
+interval $(\alpha_N,\beta_N)$ (orange) contains $d$. The rest $[c,\alpha_N]$
+of the interval $[c,d]$ (blue) is covered by the other intervals (green), and
+the induction hypothesis applies to it.}
+\label{measure-spaces:fig:finite-cover}
+\end{figure}
+
+If $c<\alpha_N$, the induction hypothesis for $[c,\alpha_N]$ gives
+\[
+  F(\alpha_N)-F(c)\le\sum_{k=1}^{N-1}\bigl(F(\beta_k)-F(\alpha_k)\bigr).
+\]
+If $c=\alpha_N$, the same inequality holds, because its left side is $0$. Since
+$d<\beta_N$ and $F$ is increasing,
+$F(d)-F(\alpha_N)\le F(\beta_N)-F(\alpha_N)$. Adding the two inequalities,
+\[
+  F(d)-F(c)=\bigl(F(\alpha_N)-F(c)\bigr)+\bigl(F(d)-F(\alpha_N)\bigr)
+  \le\sum_{k=1}^{N}\bigl(F(\beta_k)-F(\alpha_k)\bigr). \qedhere
+\]
 \end{proof}
 
+\Needspace{10\baselineskip}
 \begin{theorem}[Lebesgue--Stieltjes measures]
 \label{measure-spaces:thm:stieltjes}
 There is a unique measure $\mu_F$ on $\mathcal B(\R)$ with
@@ -947,25 +1549,36 @@ $(a,+\infty]=(a,+\infty)$: $\mu_F$ agrees with $\mu_0$ on $\mathcal A_0$.
 
 \begin{proof}
 Let $\mu_0$ be the finitely additive function on the algebra
-$\mathcal A_0$ given by \cref{measure-spaces:lem:stieltjes-algebra}.
+$\mathcal A_0$ given by \cref{measure-spaces:lem:stieltjes-algebra}. We show
+that $\mu_0$ is countably additive, first for one interval cut into intervals
+(Step~1), then for all the sets of $\mathcal A_0$ (Step~2). The extension
+theorem and the uniqueness theorem finish the proof (Step~3).
 
 \emph{Step 1: countable additivity on an interval.} Let the non-empty
 interval $(a,b]$, $-\infty\le a<b\le+\infty$, be the disjoint union of
 intervals $(a_k,b_k]$, $k\ge1$, some of which may be empty. We show that
-$\mu_0((a,b])=\sum_k\mu_0((a_k,b_k])$, first $\ge$, then $\le$.
+\[
+  \mu_0((a,b])=\sum_k\mu_0((a_k,b_k]),
+\]
+first $\ge$, then $\le$.
 
 \emph{The inequality $\ge$.} If $\mu_0((a,b])=+\infty$ there is nothing to
 prove; otherwise $F(a)$ and $F(b)$ are finite, hence so are all the values
-below. For every $N$, the non-empty
-intervals among $(a_k,b_k]$, $k\le N$, are disjoint subintervals of
-$(a,b]$. If there are none, their sum is $0\le\mu_0((a,b])$. Otherwise relabel
-them in increasing order as $(s_1,t_1],\dots,(s_p,t_p]$,
-so that $a\le s_1<t_1\le s_2<t_2\le\dots\le s_p<t_p\le b$. Then
+below.
+
+Fix $N$. If the intervals $(a_k,b_k]$, $k\le N$, are all empty, their sum is
+$0\le\mu_0((a,b])$. Otherwise relabel the non-empty ones in increasing order
+as $(s_1,t_1],\dots,(s_p,t_p]$. They are disjoint subintervals of $(a,b]$, so
+\[
+  a\le s_1<t_1\le s_2<t_2\le\dots\le s_p<t_p\le b .
+\]
+The increment $F(b)-F(a)$ is the sum of the increments over these intervals
+and over the gaps between them:
 \[
   F(b)-F(a)=\bigl(F(s_1)-F(a)\bigr)+\sum_{i=1}^{p}\bigl(F(t_i)-F(s_i)\bigr)
-  +\sum_{i=1}^{p-1}\bigl(F(s_{i+1})-F(t_i)\bigr)+\bigl(F(b)-F(t_p)\bigr),
+  +\sum_{i=1}^{p-1}\bigl(F(s_{i+1})-F(t_i)\bigr)+\bigl(F(b)-F(t_p)\bigr).
 \]
-and the terms for the gaps are $\ge0$ since $F$ is increasing; so
+The terms for the gaps are $\ge0$, since $F$ is increasing; therefore
 $\sum_{k\le N}\mu_0((a_k,b_k])\le\mu_0((a,b])$. Letting $N\to\infty$,
 $\sum_k\mu_0((a_k,b_k])\le\mu_0((a,b])$.
 
@@ -973,21 +1586,29 @@ $\sum_k\mu_0((a_k,b_k])\le\mu_0((a,b])$.
 the endpoints of the others are real. The idea is the
 compactness argument of \cref{outer-measure:thm:elementary}
 (\cref{outer-measure:fig:compactness}): shrink the interval $(a,b]$ to a
-compact one, and enlarge the pieces to open ones; right-continuity of $F$ is
+compact one, and enlarge the pieces to open ones. Right-continuity of $F$ is
 what makes both changes cost at most $\eps$.
 
-Let $\eps>0$. By right-continuity choose $\tilde a\in(a,b)$ with
-$F(\tilde a)\le F(a)+\eps$ and, for each $k$, a number $\tilde b_k>b_k$ with
-$F(\tilde b_k)\le F(b_k)+\eps2^{-k}$. The compact interval $[\tilde a,b]$ is
-covered by the open intervals $(a_k,\tilde b_k)$, since
-$(a_k,b_k]\subset(a_k,\tilde b_k)$; hence finitely many of them cover it, and
-\cref{measure-spaces:lem:finite-cover} applies to these. The terms left out
-of the finite sum are $\ge0$, so
+Let $\eps>0$. By right-continuity of $F$ at $a$ and at the points $b_k$, choose
+$\tilde a\in(a,b)$ and, for each $k$, a real number $\tilde b_k>b_k$ with
 \[
-  F(b)-F(a)\le\eps+F(b)-F(\tilde a)
-  \le\eps+\sum_k\bigl(F(\tilde b_k)-F(a_k)\bigr)
-  \le2\eps+\sum_k\bigl(F(b_k)-F(a_k)\bigr).
+  F(\tilde a)\le F(a)+\eps,\qquad F(\tilde b_k)\le F(b_k)+\frac{\eps}{2^k}.
 \]
+The intervals $(a_k,b_k]$ cover $(a,b]$, which contains $[\tilde a,b]$; so the
+open intervals $(a_k,\tilde b_k)\supset(a_k,b_k]$ cover the compact interval
+$[\tilde a,b]$. Hence finitely many of them cover it, and
+\cref{measure-spaces:lem:finite-cover} applies to these. The terms left out
+of the finite sum are $\ge0$; therefore
+\[
+  F(b)-F(\tilde a)\le\sum_k\bigl(F(\tilde b_k)-F(a_k)\bigr).
+\]
+Now return to the original endpoints. By the choice of $\tilde a$ and of the
+$\tilde b_k$, and since $\sum_k\eps2^{-k}\le\eps$,
+\begin{align*}
+  F(b)-F(a)&\le\eps+F(b)-F(\tilde a)\\*
+  &\le\eps+\sum_k\bigl(F(\tilde b_k)-F(a_k)\bigr)\\*
+  &\le2\eps+\sum_k\bigl(F(b_k)-F(a_k)\bigr).
+\end{align*}
 As $\eps>0$ is arbitrary, $\mu_0((a,b])\le\sum_k\mu_0((a_k,b_k])$.
 
 \emph{The inequality $\le$, for $a$ or $b$ infinite.} Let $M>0$ be so large
@@ -1002,22 +1623,28 @@ endpoints,
 \[
   F(\min(b,M))-F(\max(a,-M))\le\sum_k\mu_0((a_k,b_k]).
 \]
-When $M\to\infty$, the left side tends to $F(b)-F(a)=\mu_0((a,b])$.
+When $M\to\infty$, $\min(b,M)$ tends to $b$ (and is equal to $b$ for large $M$
+if $b$ is real), and $\max(a,-M)$ tends to $a$ in the same way. So the left
+side tends to $F(b)-F(a)=\mu_0((a,b])$; therefore
+$\mu_0((a,b])\le\sum_k\mu_0((a_k,b_k])$.
 
-\emph{Step 2: $\mu_0$ is a premeasure.} Let $A\in\mathcal A_0$ be a countable disjoint union
-of sets $A_n\in\mathcal A_0$. Write $A$ and each $A_n$ as finite disjoint
+\emph{Step 2: $\mu_0$ is a premeasure.} Let $A\in\mathcal A_0$ be a countable
+disjoint union of sets $A_n\in\mathcal A_0$. Write $A$ and each $A_n$ as
+finite disjoint
 unions of intervals of the form $(a,b]$:
 \[
   A=\bigcup_{i=1}^{p}I_i,\qquad A_n=\bigcup_{j=1}^{q_n}J_{n,j}.
 \]
 Each $I_i$ is the disjoint union of the countably many intervals
-$I_i\cap J_{n,j}$ (over all $n$ and $j$), so by Step~1
-$\mu_0(I_i)=\sum_{n,j}\mu_0(I_i\cap J_{n,j})$. Each $J_{n,j}$, being
-contained in $A$, is the disjoint union of the finitely many intervals
-$I_i\cap J_{n,j}$, $i=1,\dots,p$, so by finite additivity
-(\cref{measure-spaces:lem:stieltjes-algebra}(iii))
-$\mu_0(J_{n,j})=\sum_i\mu_0(I_i\cap J_{n,j})$. The terms are non-negative,
-so the sums can be taken in any order
+$I_i\cap J_{n,j}$ (over all $n$ and $j$); therefore, by Step~1,
+$\mu_0(I_i)=\sum_{n,j}\mu_0(I_i\cap J_{n,j})$.
+
+Each $J_{n,j}$, being contained in $A$, is the disjoint union of the finitely
+many intervals $I_i\cap J_{n,j}$, $i=1,\dots,p$; therefore, by finite
+additivity (\cref{measure-spaces:lem:stieltjes-algebra}(iii)),
+$\mu_0(J_{n,j})=\sum_i\mu_0(I_i\cap J_{n,j})$.
+
+The terms are non-negative, so the sums can be taken in any order
 \eqref{outer-measure:eq:tonelli-series}:
 \[
   \mu_0(A)=\sum_{i}\mu_0(I_i)
@@ -1027,30 +1654,63 @@ so the sums can be taken in any order
 \]
 
 \emph{Step 3: existence and uniqueness.} By
-\cref{measure-spaces:thm:extension},
-$\mu_0$ extends to a measure $\mu_F$ on $\sigma(\mathcal A_0)$, which
-agrees with $\mu_0$ on all of $\mathcal A_0$; this gives the formula for
-bounded and unbounded intervals. And $\sigma(\mathcal A_0)=\mathcal B(\R)$:
-$\mathcal A_0$ contains the intervals $(a,b]$ with $a<b$ real, which
-generate $\mathcal B(\R)$ (\cref{measure-spaces:prop:borel-generators}),
-and all its sets are Borel. Two measures with the stated values agree on
-the $\pi$-system of the intervals $(a,b]$, $a\le b$ real (with
-$\varnothing$), which generates $\mathcal B(\R)$ and contains the sets
-$(-n,n]\uparrow\R$ of finite measure $F(n)-F(-n)$; they are equal by
+\cref{measure-spaces:thm:extension}, $\mu_0$ extends to a measure $\mu_F$ on
+$\sigma(\mathcal A_0)$. This measure agrees with $\mu_0$ on all of
+$\mathcal A_0$, which gives the formula for bounded and unbounded intervals.
+
+Moreover $\sigma(\mathcal A_0)=\mathcal B(\R)$: $\mathcal A_0$ contains the
+intervals $(a,b]$ with $a<b$ real, which generate $\mathcal B(\R)$
+(\cref{measure-spaces:prop:borel-generators}), and all its sets are Borel.
+
+Two measures with the stated values agree on the $\pi$-system of the intervals
+$(a,b]$, $a\le b$ real (the empty set is among them). This $\pi$-system
+generates $\mathcal B(\R)$ and contains the sets $(-n,n]\uparrow\R$, of finite
+measure $F(n)-F(-n)$; therefore the two measures are equal by
 \cref{measure-spaces:thm:uniqueness}.
 \end{proof}
+
+\Needspace{16\baselineskip}
+\begin{example}[Three functions, three measures]
+\label{measure-spaces:ex:stieltjes}
+\begin{enumerate}[label=(\alph*)]
+  \item $F(x)=x$ gives $\mu_F((a,b])=b-a$: by
+        \cref{measure-spaces:cor:lebesgue-unique}, $\mu_F$ is Lebesgue measure
+        on $\mathcal B(\R)$.
+  \item $F(x)=\lfloor x\rfloor$, the largest integer $\le x$, is increasing
+        and right-continuous, and $\lfloor b\rfloor-\lfloor a\rfloor$ is the
+        number of integers in $(a,b]$. For instance
+        \[
+          \mu_F((-1,2.5])=\lfloor2.5\rfloor-\lfloor-1\rfloor=2-(-1)=3,
+        \]
+        for the integers $0,1,2$. So $\mu_F$ and the measure
+        $E\mapsto\#(E\cap\Z)$ agree on the intervals $(a,b]$; therefore, by
+        uniqueness, $\mu_F(E)=\#(E\cap\Z)$ for every Borel set $E$. All the
+        mass sits on the points where $F$ jumps.
+  \item Let $F(x)=0$ for $x<0$ and $F(x)=x^2$ for $x\ge0$. Then
+        \[
+          \mu_F((-1,0])=0-0=0,\qquad\mu_F((0,1])=1-0=1,\qquad
+          \mu_F((1,2])=4-1=3 .
+        \]
+        The three intervals have the same length, but the mass is larger where
+        $F$ is steeper. For $x\ge0$ and small $h>0$,
+        $\mu_F((x,x+h])=(x+h)^2-x^2=h(2x+h)$: the mass per unit of length near
+        $x$ is close to $2x=F'(x)$.
+\end{enumerate}
+\end{example}
 
 \begin{pitfall}[Why right-continuous]
 Right-continuity is forced by the choice of the intervals $(a,b]$, closed
 on the right. If $\mu$ is a measure with $\mu((a,b])=F(b)-F(a)$ finite,
 then $(a,a+\frac1n]\downarrow\varnothing$, and continuity from above
-gives $F(a+\frac1n)-F(a)=\mu((a,a+\frac1n])\to0$. So for an increasing
-$F$ that is \emph{not} right-continuous at some $a$, for instance
-$F=\ind_{(0,\infty)}$ at $a=0$, where $F(\frac1n)-F(0)=1$ for every $n$,
-no measure satisfies the formula of the theorem. For this $F$ the
-function $\mu_0$ is still finitely additive on $\mathcal A_0$
-(\cref{measure-spaces:lem:stieltjes-algebra} does not use
-right-continuity), but it is not a premeasure: $(0,1]$ is the disjoint
+gives $F(a+\frac1n)-F(a)=\mu((a,a+\frac1n])\to0$.
+
+So for an increasing $F$ that is \emph{not} right-continuous at some $a$, no
+measure satisfies the formula of the theorem. An example is
+$F=\ind_{(0,\infty)}$ at $a=0$, where $F(\frac1n)-F(0)=1$ for every $n$.
+
+For this $F$ the function $\mu_0$ is still finitely additive on
+$\mathcal A_0$ (\cref{measure-spaces:lem:stieltjes-algebra} does not use
+right-continuity), but it is not a premeasure. Indeed $(0,1]$ is the disjoint
 union of the intervals $(\frac1{n+1},\frac1n]$, $n\ge1$, each of which has
 $\mu_0=1-1=0$, while $\mu_0((0,1])=1-0=1$. This also shows that finite
 additivity on the algebra is not enough in
@@ -1088,9 +1748,13 @@ measures below are finite.
 \end{itemize}
 Since $\mu((a,b])\ge0$, $G$ is increasing. For $x\in\R$,
 $(x,x+\frac1n]\downarrow\varnothing$ and $\mu((x,x+1])<\infty$, so by
-continuity from above $G(x+\frac1n)-G(x)=\mu((x,x+\frac1n])\to0$; as $G$ is
-increasing, $G$ is therefore right-continuous at $x$. Hence $\mu_G$ exists,
-and by the uniqueness in \cref{measure-spaces:thm:stieltjes}, $\mu=\mu_G$.
+continuity from above
+\[
+  G\bigl(x+\tfrac1n\bigr)-G(x)=\mu\bigl((x,x+\tfrac1n]\bigr)\to0 .
+\]
+As $G$ is increasing, $G$ is therefore right-continuous at $x$. Hence $\mu_G$
+exists, and by the uniqueness in \cref{measure-spaces:thm:stieltjes},
+$\mu=\mu_G$.
 
 (ii) If $F-G$ is constant, then $F(b)-F(a)=G(b)-G(a)$ for all real
 $a\le b$, so $\mu_F=\mu_G=\mu$ by uniqueness. Conversely, if $\mu_F=\mu$,
@@ -1102,23 +1766,31 @@ For Lebesgue measure $G(x)=x$, and for a probability measure with
 distribution function $F$, $G=F-F(0)$. Counting measure on $\mathcal B(\R)$
 is not finite on $(-1,1]$, and is not a measure $\mu_F$.
 
-In
-general $\mu_F$ puts mass where $F$ increases, and point masses where $F$
+In general $\mu_F$ puts mass where $F$ increases, and point masses where $F$
 jumps.
 
 \begin{proposition}[Atoms and jumps]
 \label{measure-spaces:prop:atoms}
-For every $x\in\R$, $\mu_F(\{x\})=F(x)-F(x^-)$, where
-$F(x^-)=\lim_{t\uparrow x}F(t)$. Consequently $\mu_F([a,b])=F(b)-F(a^-)$
-for real $a\le b$, $\mu_F((a,b))=F(b^-)-F(a)$ for real $a<b$, and $\mu_F$
-gives positive mass to a point exactly when $F$ jumps there.
+For $x\in\R$ let $F(x^-)=\lim_{t\uparrow x}F(t)$, the limit from the left. Then
+\[
+  \mu_F(\{x\})=F(x)-F(x^-);
+\]
+so $\mu_F$ gives positive mass to a point exactly when $F$ jumps there.
+Consequently
+\begin{align*}
+  \mu_F([a,b])&=F(b)-F(a^-)&&\text{for real }a\le b,\\
+  \mu_F((a,b))&=F(b^-)-F(a)&&\text{for real }a<b .
+\end{align*}
 \end{proposition}
 
 \begin{proof}
 $(x-\frac1n,x]\downarrow\{x\}$ and $\mu_F((x-1,x])<\infty$, so by
-continuity from above $\mu_F(\{x\})=\lim_n(F(x)-F(x-\frac1n))=F(x)-F(x^-)$.
-Adding the endpoint $a\notin(a,b]$, and removing the endpoint $b$,
-which lies in $(a,b]$ when $a<b$,
+continuity from above
+\[
+  \mu_F(\{x\})=\lim_n\bigl(F(x)-F(x-\tfrac1n)\bigr)=F(x)-F(x^-).
+\]
+For the closed interval, add the endpoint $a\notin(a,b]$; for the open one,
+remove the endpoint $b$, which lies in $(a,b]$ when $a<b$:
 \[
   \mu_F([a,b])=\mu_F(\{a\})+\mu_F((a,b])=F(a)-F(a^-)+F(b)-F(a)
   =F(b)-F(a^-),
@@ -1146,22 +1818,32 @@ right-continuous, with $F(-\infty)=0$ and $F(+\infty)=1$.
 \end{corollary}
 
 \begin{proof}
-$F_\mu$ has these properties: increasing by monotonicity, right-continuous
-by continuity from above, and the limits by continuity from above and
-below ($(-\infty,-n]\downarrow\varnothing$, $(-\infty,n]\uparrow\R$).
-Conversely, for such an $F$, $\mu_F$ satisfies
-$\mu_F(\R)=F(+\infty)-F(-\infty)=1$ and
-$\mu_F((-\infty,x])=F(x)-F(-\infty)=F(x)$. Injectivity: if
-$F_\mu=F_\nu$, then $\mu$ and $\nu$ agree on the $\pi$-system of
-half-lines $(-\infty,x]$, which generates $\mathcal B(\R)$, so $\mu=\nu$ by
-\cref{measure-spaces:thm:uniqueness} (with $X_n=(-\infty,n]$).
+\emph{$F_\mu$ has these properties.} It is increasing by monotonicity, and
+right-continuous by continuity from above. For the limits,
+$(-\infty,-n]\downarrow\varnothing$ and $(-\infty,n]\uparrow\R$, so by
+continuity from above and from below $F_\mu(-n)\to0$ and
+$F_\mu(n)\to\mu(\R)=1$; as $F_\mu$ is increasing, these are its limits at
+$-\infty$ and $+\infty$.
+
+\emph{Every such $F$ is obtained.} By \cref{measure-spaces:thm:stieltjes},
+\[
+  \mu_F(\R)=F(+\infty)-F(-\infty)=1,\qquad
+  \mu_F((-\infty,x])=F(x)-F(-\infty)=F(x).
+\]
+So $\mu_F$ is a probability measure with distribution function $F$.
+
+\emph{Two different measures have different distribution functions.} If
+$F_\mu=F_\nu$, then $\mu$ and $\nu$ agree on the $\pi$-system of the
+half-lines $(-\infty,x]$, which generates $\mathcal B(\R)$; therefore
+$\mu=\nu$ by \cref{measure-spaces:thm:uniqueness} (with
+$X_n=(-\infty,n]$).
 \end{proof}
 
 \begin{example}[A mixed distribution]
 \label{measure-spaces:ex:mixed}
 Let $F(x)=0$ for $x<0$, $F(x)=0.3+0.5x$ for $0\le x<1$, and $F(x)=1$ for
-$x\ge1$ (\cref{measure-spaces:fig:mixed}). It is increasing,
-right-continuous, with limits $0$ and $1$, so it is the distribution
+$x\ge1$ (\cref{measure-spaces:fig:mixed}). The function $F$ is increasing and
+right-continuous, with limits $0$ and $1$, so $F$ is the distribution
 function of a probability measure $\mu$.\withnextfigure
 \begin{herefigure}
 \begin{tikzpicture}[x=3.4cm,y=3.4cm]
@@ -1191,31 +1873,44 @@ By \cref{measure-spaces:prop:atoms}:
   \item $\mu((0,1))=F(1^-)-F(0)=0.8-0.3=0.5$, and every single point of
         $(0,1)$ has mass $0$.
 \end{itemize}
-Such distributions are common: the output of a rectified linear unit
-$\max(0,Z)$ with $Z$ standard normal has an atom of mass $\frac12$ at $0$
-and a density on $(0,\infty)$. A distribution function handles atoms and
-densities in one formula.
+
+Such distributions are common. The output of a rectified linear unit
+$\max(0,Z)$, with $Z$ a standard normal variable, is $0$ with probability
+$\frac12$: its distribution has an atom of mass $\frac12$ at $0$, and the other
+half of the mass is spread over $(0,\infty)$. A distribution function handles
+both kinds of mass in one formula.
 \end{example}
 
 \begin{example}[The Cantor distribution]
 \label{measure-spaces:ex:cantor-measure}
 Extend the Cantor function $F$ of
-\cref{measurable-sets:prop:cantor-function} by $0$ on $(-\infty,0)$ and
-$1$ on $(1,\infty)$. It is continuous and increasing, so $\mu_F$ is a
-probability measure with no atoms. On each open interval $(a,b)$ removed
-in the construction of the Cantor set $C$, $F$ is constant, hence also on
-$[a,b]$ by continuity, so $\mu_F((a,b))=F(b^-)-F(a)=0$. The removed intervals are countably many,
-pairwise disjoint, with union $[0,1]\setminus C$
-(\cref{outer-measure:lem:removed}); adding over them,
-$\mu_F([0,1]\setminus C)=0$, and $\mu_F(\R\setminus[0,1])=0$; so
-$\mu_F(C)=1$ although $m(C)=0$. For instance
-$\mu_F([0,\frac13])=F(\frac13)-F(0)=\frac12$ and
-$\mu_F([\frac29,\frac13])=\frac12-\frac14=\frac14$. The Cantor
-distribution is the law of $\sum_{k\ge1}2\xi_k3^{-k}$ with independent fair
-coin tosses $\xi_k\in\{0,1\}$ (\cref{probability-spaces:ex:cantor-law}); it
-has
-neither atoms nor a density (\cref{ch:signed-rn}), a third kind of
-behaviour beside the two of \cref{measure-spaces:ex:mixed}.
+\cref{measurable-sets:prop:cantor-function} (drawn in
+\cref{measurable-sets:fig:cantor-function}) by $0$ on $(-\infty,0)$ and
+$1$ on $(1,\infty)$. The extended function is continuous and increasing, so
+$\mu_F$ is a probability measure with no atoms.
+
+\emph{All the mass is on the Cantor set $C$.} On each open interval $(a,b)$
+removed in the construction of $C$, $F$ is constant, hence also on
+$[a,b]$ by continuity; so $\mu_F((a,b))=F(b^-)-F(a)=0$. The removed intervals
+are countably many, pairwise disjoint, with union $[0,1]\setminus C$
+(\cref{outer-measure:lem:removed}); by countable additivity,
+$\mu_F([0,1]\setminus C)=0$. Also $\mu_F(\R\setminus[0,1])=0$. Therefore
+\[
+  \mu_F(C)=1\qquad\text{although}\qquad m(C)=0 .
+\]
+
+\emph{Two values.} Since $F(0)=0$, $F(\frac29)=\frac14$ and
+$F(\frac13)=\frac12$,
+\[
+  \mu_F([0,\tfrac13])=F(\tfrac13)-F(0)=\tfrac12,\qquad
+  \mu_F([\tfrac29,\tfrac13])=\tfrac12-\tfrac14=\tfrac14 .
+\]
+
+\emph{A third kind of behaviour.} In \cref{measure-spaces:ex:mixed} the mass
+was either concentrated in atoms or spread with a density. The Cantor
+distribution has neither atoms nor a density (\cref{ch:signed-rn}). It is the
+law of $\sum_{k\ge1}2\xi_k3^{-k}$ with independent fair coin tosses
+$\xi_k\in\{0,1\}$ (\cref{probability-spaces:ex:cantor-law}).
 \end{example}
 
 % =====================================================================
@@ -1232,14 +1927,18 @@ property that holds outside a null event holds \emph{almost surely}
 (a.s.).
 \end{definition}
 
-The dictionary is short: the rules of
-\cref{measure-spaces:prop:rules} become the rules of probability, for
-instance $\Prob(\Omega\setminus A)=1-\Prob(A)$ and
-$\Prob(A\cup B)=\Prob(A)+\Prob(B)-\Prob(A\cap B)$ (since $A\cup B$ is
-the disjoint union of $A$ and $B\setminus(A\cap B)$, and
+The rules of \cref{measure-spaces:prop:rules} become the rules of
+probability. For instance, for events $A$ and $B$,
+\[
+  \Prob(\Omega\setminus A)=1-\Prob(A),\qquad
+  \Prob(A\cup B)=\Prob(A)+\Prob(B)-\Prob(A\cap B).
+\]
+The first is \cref{measure-spaces:prop:rules}(i) with $F=\Omega$. For the
+second, $A\cup B$ is the disjoint union of $A$ and $B\setminus(A\cap B)$, and
 $\Prob(B\setminus(A\cap B))=\Prob(B)-\Prob(A\cap B)$ by
-\cref{measure-spaces:prop:rules}(i)). The
-examples so far fit:
+\cref{measure-spaces:prop:rules}(i).
+
+The examples so far fit:
 \begin{itemize}
   \item a finite experiment: $\Omega$ finite, $\mathcal F=\Pow(\Omega)$,
         $\Prob=\sum_\omega p_\omega\delta_\omega$ with $p_\omega\ge0$ and
@@ -1316,6 +2015,8 @@ $P(x)$ be the intersection of all sets of $\mathcal A$ containing $x$.
 Show that the distinct sets $P(x)$ form a finite partition of $X$, that
 every set of $\mathcal A$ is a union of some of them, and deduce that
 $\mathcal A$ has $2^k$ elements for some $k$.
+\hint{show first that $y\in P(x)$ implies $P(y)=P(x)$: if $x\notin P(y)$,
+the set $P(x)\setminus P(y)$ is in $\mathcal A$ and contains $x$.}
 \end{exercise}
 
 \begin{exercise}[Countable and co-countable sets]
@@ -1325,6 +2026,7 @@ or $\R\setminus E$ is countable. Show that $\mathcal A$ is a
 $\sigma$-algebra, and that $\mu(E)=0$ if $E$ is countable, $\mu(E)=1$ if
 $\R\setminus E$ is countable, defines a measure on $\mathcal A$. Is
 $\mathcal A=\mathcal B(\R)$?
+\hint{two subsets of $\R$ with countable complements always intersect.}
 \end{exercise}
 
 \begin{exercise}[Continuity from above needs finiteness]
@@ -1348,8 +2050,8 @@ $\mathcal C$, that $\sigma(\mathcal C)=
 Let $\mu$ be a measure on $\mathcal B(\R)$, finite on bounded sets and
 translation invariant ($\mu(E+x)=\mu(E)$). Show that $\mu=c\,m$ with
 $c=\mu((0,1])$.
-\hint{compute $\mu((0,\frac1n])$, then $\mu((a,b])$ for rational
-$a<b$; use \cref{measure-spaces:thm:uniqueness} and
+\hint{compute $\mu((0,\frac1n])$, then $\mu((a,b])$ when
+$b-a$ is rational, then for all $a<b$; use \cref{measure-spaces:thm:uniqueness} and
 \cref{measure-spaces:prop:borel-generators}.}
 \end{exercise}
 
@@ -1375,4 +2077,7 @@ Let $\mu$ be the Cantor distribution of
 each of the $2^n$ intervals $J$ of $C_n$. Show also that $\mu$ and the
 uniform distribution $m_{[0,1]}$ live on disjoint sets: there is a
 Borel set $S$ with $\mu(S)=1$ and $m(S)=0$.
+\hint{for the first part, use induction on $n$ and the relations
+$F(x)=\frac12F(3x)$ on $[0,\frac13]$ and $F(x)=\frac12+\frac12F(3x-2)$ on
+$[\frac23,1]$ (\cref{measurable-sets:ex:cantor-values}).}
 \end{exercise}
