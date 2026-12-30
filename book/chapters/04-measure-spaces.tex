@@ -284,23 +284,24 @@ $\mu(E)=\sum_n\mu(D_n)=\lim_N\sum_{n\le N}\mu(D_n)=\lim_N\mu(E_N)$
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.05]
-  \foreach \r/\c in {2.0/12,1.55/24,1.1/38,0.65/55} {\fill[bookaccent!\c] (0,0)
+  \foreach \r/\c in {2.0/12,1.63/24,1.26/38,0.84/55} {\fill[bookaccent!\c] (0,0)
   circle (\r);}
-  \foreach \r in {2.0,1.55,1.1,0.65} {\draw[bookaccent] (0,0) circle (\r);}
+  \foreach \r in {2.0,1.63,1.26,0.84} {\draw[bookaccent] (0,0) circle (\r);}
   \node[font=\small] at (0,0) {$D_1=E_1$};
-  \node[font=\small] at (0,0.88) {$D_2$};
-  \node[font=\small] at (0,1.33) {$D_3$};
-  \node[font=\small] at (0,1.78) {$D_4$};
+  \node[font=\small] at (0,1.05) {$D_2$};
+  \node[font=\small] at (0,1.445) {$D_3$};
+  \node[font=\small] at (0,1.815) {$D_4$};
   \draw[bookaccent,dashed] (0,0) circle (2.35);
   \node[bookaccent,font=\small,anchor=west] at (1.75,1.75) {$E=\bigcup_nE_n$};
-  \draw[->,bookaccent] (2.3,-1.6) -- (1.29,-0.88);
+  \draw[->,bookaccent] (2.3,-1.6) -- (1.338,-0.931);
   \node[font=\small,anchor=north west] at (2.2,-1.55) {$E_3$: inside this
   circle};
 \end{tikzpicture}
 \caption{Continuity from below (\cref{measure-spaces:prop:rules}~(iii)): the
-increasing sets $E_1\subset E_2\subset\cdots$ (discs) are cut into the
-disjoint rings $D_1=E_1$ and $D_n=E_n\setminus E_{n-1}$. Then
-$E_N=D_1\cup\dots\cup D_N$ and $E=\bigcup_nD_n$, and countable additivity
+increasing sets $E_1\subset E_2\subset\cdots$ (disks, the first four are
+drawn) are cut into disjoint pieces, the disk $D_1=E_1$ and the rings
+$D_n=E_n\setminus E_{n-1}$, $n\ge2$; the dashed circle bounds the union $E$.
+Then $E_N=D_1\cup\dots\cup D_N$ and $E=\bigcup_nD_n$, and countable additivity
 turns $\mu(E)=\sum_n\mu(D_n)$ into $\mu(E)=\lim_N\mu(E_N)$.}
 \label{measure-spaces:fig:below}
 \end{figure}
@@ -448,7 +449,8 @@ pieces by a set $E$.\withnextfigure
 \end{tikzpicture}
 \caption{Carath\'eodory's criterion \eqref{measure-spaces:eq:caratheodory}: a
 set $E$ (here the half-plane to the right of the green line) is measurable
-when it cuts every test set $A$ into two pieces whose outer measures add up:
+when it cuts every test set $A$ into two pieces, $A\cap E$ (green) and
+$A\setminus E$ (orange), whose outer measures add up:
 $\mu^*(A)=\mu^*(A\cap E)+\mu^*(A\setminus E)$. Only $\ge$ needs checking, as
 subadditivity gives $\le$.}
 \label{measure-spaces:fig:caratheodory}
@@ -1173,7 +1175,8 @@ function of a probability measure $\mu$.\withnextfigure
 \caption{The distribution function of \cref{measure-spaces:ex:mixed}: a
 mass $0.3$ at $0$ (jump of $F$ at $0$), mass $0.5$ spread uniformly on
 $(0,1)$ (slope $0.5$), and a mass $0.2$ at $1$ (jump at $1$). Filled dots
-are the values of $F$, which is right-continuous. Jumps and slope are
+are the values of $F$ at $0$ and $1$, open dots the left limits $F(0^-)=0$
+and $F(1^-)=0.8$: $F$ is right-continuous, not left-continuous. Jumps and slope are
 computed from $F$ by \texttt{tools/chapters\_02\_17\_figures.py}. The size of
 each jump is the mass of the point (\cref{measure-spaces:prop:atoms}).}
 \label{measure-spaces:fig:mixed}
@@ -1269,8 +1272,9 @@ extension theorem), premeasures and the Hahn--Kolmogorov theorem
 Lebesgue--Stieltjes measures (1.7.3).
 
 \textbf{Capi\'nski \& Kopp.} Section~2.6.1 defines probability spaces;
-Section~7.3.1 constructs Lebesgue--Stieltjes measures; distribution
-functions appear in Section~3.5.3. For uniqueness questions they use the
+Section~7.3.1 constructs Lebesgue--Stieltjes measures. The distribution of a
+random variable, a measure on $\R$, is defined in Section~3.5.3, and its
+distribution function in Section~4.7.2 (Proposition~4.30). For uniqueness questions they use the
 monotone class theorem (their Lemma~6.5, in Chapter~6) where this chapter
 uses the $\pi$-$\lambda$ theorem.
 \end{sources}
