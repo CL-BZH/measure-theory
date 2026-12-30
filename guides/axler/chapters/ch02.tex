@@ -727,8 +727,8 @@ $f(\R)$ is a Borel set.
 $[-\infty,\infty]$. As $f$ is strictly increasing, it has no smallest and no
 largest value, so $f(\R)\subset(a,b)$. For $x\in\R$ let
 \[
-  f(x-)=\sup_{t<x}f(t),\qquad f(x+)=\inf_{t>x}f(t),\qquad
-  J_x=\bigl[f(x-),f(x+)\bigr].
+  f(x^-)=\sup_{t<x}f(t),\qquad f(x^+)=\inf_{t>x}f(t),\qquad
+  J_x=\bigl[f(x^-),f(x^+)\bigr].
 \]
 Then $f(x)\in J_x$, and $J_x=\{f(x)\}$ if $f$ is continuous at $x$. Let $D$ be
 the set of the points at which $f$ is not continuous; it is countable
@@ -742,8 +742,8 @@ The right-hand side is an interval minus countably many Borel sets; so the claim
 shows that $f(\R)$ is a Borel set.
 
 ``$\subset$'': let $x\in D$. If $t<x$, take $s$ with $t<s<x$; then
-$f(t)<f(s)\le f(x-)$, so $f(t)\notin J_x$. If $t>x$, take $s$ with $x<s<t$; then
-$f(t)>f(s)\ge f(x+)$, so $f(t)\notin J_x$. Hence the only value of $f$ in $J_x$
+$f(t)<f(s)\le f(x^-)$, so $f(t)\notin J_x$. If $t>x$, take $s$ with $x<s<t$; then
+$f(t)>f(s)\ge f(x^+)$, so $f(t)\notin J_x$. Hence the only value of $f$ in $J_x$
 is $f(x)$.
 
 ``$\supset$'': let $y$ be in the set on the right. As $a<y<b$, the set
