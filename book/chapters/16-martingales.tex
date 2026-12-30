@@ -1035,9 +1035,9 @@ Taking expectations and exchanging the order of integration (Tonelli),
 \]
 Tonelli's theorem needs the set
 $\{(\omega,\lambda):0\le\lambda\le X_n^*(\omega)\}$ to be measurable for
-$\mathcal F\otimes\mathcal B$. It is the intersection over $j\ge1$ of the sets
-$\{(\omega,\lambda):0\le\lambda<X_n^*(\omega)+\frac1j\}$, which are measurable
-by \cref{products:thm:area}.
+$\mathcal F\otimes\mathcal B([0,\infty))$. It is the intersection over $j\ge1$
+of the sets $\{(\omega,\lambda):0\le\lambda<X_n^*(\omega)+\frac1j\}$, which are
+measurable by \cref{products:thm:area}.
 
 \emph{Step 3: the maximal inequality.} For each $\lambda>0$,
 \cref{martingales:thm:maximal} gives
@@ -1054,7 +1054,7 @@ Since $p>1$, the inner integral is $\frac p{p-1}(X_n^*)^{p-1}$. We have shown
   \E[(X_n^*)^p]\le\frac p{p-1}\,\E\bigl[X_n(X_n^*)^{p-1}\bigr].
 \]
 
-\emph{Step 4: Hölder.} The conjugate exponent of $p$ is $q=\frac p{p-1}$, and
+\emph{Step 4: Hölder.} The dual exponent of $p$ is $q=\frac p{p-1}$, and
 $\bigl((X_n^*)^{p-1}\bigr)^q=(X_n^*)^p$. So
 \[
   \E[(X_n^*)^p]\le\frac p{p-1}\,\|X_n\|_p\,\E[(X_n^*)^p]^{(p-1)/p}.
@@ -1638,14 +1638,14 @@ $\operatorname{Var}(X_\infty)$.
 
 \begin{example}[Random signs]
 \label{martingales:ex:signs}
-Let $\eps_1,\eps_2,\ldots$ be independent fair signs $\pm1$ and
-$(a_k)$ real with $\sum_ka_k^2<\infty$. Then $X_n=\sum_{k\le n}\eps_ka_k$ is
+Let $\xi_1,\xi_2,\ldots$ be independent fair signs $\pm1$ and
+$(a_k)$ real with $\sum_ka_k^2<\infty$. Then $X_n=\sum_{k\le n}\xi_ka_k$ is
 a martingale (\cref{martingales:ex:examples}(a)). Each $X_n$ is bounded, so by
 \eqref{martingales:eq:pythagoras}
 \[
   \E[X_n^2]=\sum_{k\le n}a_k^2\le\sum_ka_k^2<\infty .
 \]
-Therefore, by \cref{martingales:thm:l2}, the random series $\sum_k\eps_ka_k$
+Therefore, by \cref{martingales:thm:l2}, the random series $\sum_k\xi_ka_k$
 converges almost surely, and the variance of its sum is $\sum_ka_k^2$.
 
 \emph{With $a_k=\frac1k$}, $\sum_k\frac1{k^2}<\infty$, and we obtain
@@ -1654,9 +1654,9 @@ converges almost surely, although $\sum_k\frac1k$ diverges.
 
 \emph{With $a_k=2^{-k}$} the variance is
 $\sum_k4^{-k}=\frac{1/4}{1-1/4}=\frac13$. This can be checked directly. The
-variables $\xi_k=\frac{1+\eps_k}2$ are independent, equal to $0$ or $1$ with
-probability $\frac12$, so $V=\sum_k\xi_k2^{-k}$ is uniform on $[0,1]$
-(\cref{probability-spaces:lem:digits}). Since $\eps_k=2\xi_k-1$ and
+variables $d_k=\frac{1+\xi_k}2$ are independent, equal to $0$ or $1$ with
+probability $\frac12$, so $V=\sum_kd_k2^{-k}$ is uniform on $[0,1]$
+(\cref{probability-spaces:lem:digits}). Since $\xi_k=2d_k-1$ and
 $\sum_k2^{-k}=1$, the sum of the series is $2V-1$, uniform on $[-1,1]$, with
 variance $\frac12\int_{-1}^1x^2\,dx=\frac13$.
 \end{example}

@@ -66,9 +66,8 @@ sum is close to a normal law. No normal variable is given on the same space. We
 need a mode of convergence that looks at laws only.
 
 A law on $\R$ is known when the expectations $\E[f(X)]$ are known for all
-bounded continuous functions $f$ (Step~3 of the proof of
-\cref{expectation:thm:uniqueness}). It is natural to ask that these numbers
-converge.
+bounded continuous functions $f$ (\cref{expectation:lem:continuous-functions}).
+It is natural to ask that these numbers converge.
 
 \begin{definition}[Convergence in distribution]
 \label{limit-theorems:def:distribution}
@@ -84,6 +83,9 @@ Convergence in distribution depends only on the laws $\Prob_{X_n}$ and
 $\Prob_X$, since $\E[f(X_n)]=\int_\R f\,d\Prob_{X_n}$ for bounded Borel $f$
 by the transfer formula (\cref{expectation:prop:transfer}). It is also
 called \emph{weak convergence} of these laws.
+
+Between random variables the arrow $\Rightarrow$ has this meaning; between two
+statements it means ``implies'', as in the other chapters.
 
 \begin{example}[From $n$ points to the uniform law]
 \label{limit-theorems:ex:uniform-points}
@@ -119,8 +121,8 @@ probability space is needed.
 
 \begin{proof}
 (i) For every bounded continuous $f$, the sequence $\E[f(X_n)]$ has only one
-limit, so $\E[f(X)]=\E[f(Y)]$. By Step~3 of the proof of
-\cref{expectation:thm:uniqueness}, $X$ and $Y$ have the same law.
+limit, so $\E[f(X)]=\E[f(Y)]$. By \cref{expectation:lem:continuous-functions},
+$X$ and $Y$ have the same law.
 
 (ii) If $f$ is bounded and continuous, so is $f\circ g$. Hence
 $\E[f(g(X_n))]\to\E[f(g(X))]$.
@@ -878,8 +880,8 @@ $\varphi_{S_n}=\varphi^n$. Hence
 \emph{Step 2: expansion of $\varphi$ at $0$.} We show that
 \begin{equation}
 \label{limit-theorems:eq:expansion}
-  \Bigl|\varphi(u)-1+\frac{u^2}2\Bigr|\le u^2\,\eps(u)\qquad(u\in\R),
-  \qquad\text{with }\eps(u)\to0\text{ as }u\to0 .
+  \Bigl|\varphi(u)-1+\frac{u^2}2\Bigr|\le u^2\,r(u)\qquad(u\in\R),
+  \qquad\text{with }r(u)\to0\text{ as }u\to0 .
 \end{equation}
 Since $\E[X_1]=0$ and $\E[X_1^2]=1$,
 \[
@@ -889,12 +891,12 @@ Since $\E[X_1]=0$ and $\E[X_1^2]=1$,
 By \cref{limit-theorems:lem:taylor} with $x=uX_1$,
 \[
   \Bigl|\varphi(u)-1+\frac{u^2}2\Bigr|\le\E\Bigl[\min\Bigl(
-  \frac{|u|^3|X_1|^3}6,u^2X_1^2\Bigr)\Bigr]=u^2\,\eps(u),
-  \quad\eps(u)=\E\Bigl[\min\Bigl(\frac{|u||X_1|^3}6,X_1^2\Bigr)\Bigr].
+  \frac{|u|^3|X_1|^3}6,u^2X_1^2\Bigr)\Bigr]=u^2\,r(u),
+  \quad r(u)=\E\Bigl[\min\Bigl(\frac{|u||X_1|^3}6,X_1^2\Bigr)\Bigr].
 \]
 As $u\to0$ the variable in the last expectation tends to $0$, by the first
 member of the minimum. By the second member, it is at most $X_1^2$, which is
-integrable. Therefore, by dominated convergence, $\eps(u)\to0$.
+integrable. Therefore, by dominated convergence, $r(u)\to0$.
 
 \emph{Step 3: the $n$-th power.} Fix $t$ and let $n\ge\frac{t^2}2$, so that
 $\bigl|1-\frac{t^2}{2n}\bigr|\le1$. By \cref{limit-theorems:lem:products}(i),
@@ -904,8 +906,8 @@ $u=\frac t{\sqrt n}$,
 \[
   \Bigl|\varphi\Bigl(\frac t{\sqrt n}\Bigr)^n-\Bigl(1-\frac{t^2}{2n}
   \Bigr)^n\Bigr|\le n\Bigl|\varphi\Bigl(\frac t{\sqrt n}\Bigr)-1+
-  \frac{t^2}{2n}\Bigr|\le n\cdot\frac{t^2}n\,\eps\Bigl(\frac t{\sqrt n}\Bigr)
-  =t^2\eps\Bigl(\frac t{\sqrt n}\Bigr)\to0 .
+  \frac{t^2}{2n}\Bigr|\le n\cdot\frac{t^2}n\,r\Bigl(\frac t{\sqrt n}\Bigr)
+  =t^2\,r\Bigl(\frac t{\sqrt n}\Bigr)\to0 .
 \]
 By \cref{limit-theorems:lem:products}(ii),
 $\bigl(1-\frac{t^2}{2n}\bigr)^n\to e^{-t^2/2}$; hence
@@ -1086,7 +1088,7 @@ probabilities such as $\Prob(a<T_n\le b)$, to $\Phi(b)-\Phi(a)$.
 variables, which do not even have a mean, $\frac{S_n}n$ has the same Cauchy law
 for every $n$ (\cref{limit-theorems:exr:cauchy}). No other normalisation helps:
 there are no numbers $a_n>0$ and $b_n$ such that $(S_n-b_n)/a_n$ has a limit law
-$\mathcal N(m,s^2)$ with $s>0$.
+$\mathcal N(c,s^2)$ with $s>0$.
 
 Indeed the characteristic function of $(S_n-b_n)/a_n$ has modulus
 $e^{-n|t|/a_n}$. If it converged to $e^{-s^2t^2/2}$ for every $t$, then $t=1$
@@ -1198,13 +1200,15 @@ price of assuming that the limit is a characteristic function.
         distribution.
   \item Show that if $X_n\Rightarrow c$ for a constant $c$,
         then $X_n\to c$ in probability.
-  \item Give an example where $X_n\Rightarrow X$ but $X_n$ does not converge to
-        $X$ in probability, and one where $X_n\Rightarrow X$ but $X_n$ does not
+  \item For a fair sign $X$, the sequence $X_n=-X$ converges to $X$ in
+        distribution but not in probability, as shown after
+        \cref{limit-theorems:prop:first}. It does converge in probability, to
+        $-X$. Give an example where $X_n\Rightarrow X$ but $X_n$ does not
         converge in probability to any random variable.
 \end{enumerate}
 \hint{for (i), argue by contradiction with an almost surely convergent
 subsequence; for (ii), compare $\ind_{\{|x-c|\ge\eps\}}$ with the continuous
-function $\min(1,|x-c|/\eps)$; for (iii), use one fair sign.}
+function $\min(1,|x-c|/\eps)$; for (iii), use one fair sign again.}
 \end{exercise}
 
 \begin{exercise}[Distribution functions, converse]
@@ -1243,7 +1247,7 @@ write $\frac{X_n}n$ in terms of $\frac{S_n}n$ and $\frac{S_{n-1}}{n-1}$.}
 \begin{exercise}[Empirical distribution functions]
 \label{limit-theorems:exr:empirical}
 Let $X_1,X_2,\ldots$ be i.i.d.\ with distribution function $F$, and
-$F_n(x)=\frac1n\#\{k\le n:X_k\le x\}$. Show that $F_n(x)\to F(x)$ almost
+$F_n(x)=\frac1n\#(\{k\le n:X_k\le x\})$. Show that $F_n(x)\to F(x)$ almost
 surely for each $x$, and that
 \[
   \sqrt n\,(F_n(x)-F(x))\Rightarrow\mathcal N\bigl(0,F(x)(1-F(x))\bigr)
@@ -1253,18 +1257,21 @@ surely for each $x$, and that
 $\ind_{\{X_k\le x\}}$.}
 \end{exercise}
 
+\Needspace{16\baselineskip}
 \begin{exercise}[Averages of Cauchy variables]
 \label{limit-theorems:exr:cauchy}
 The standard Cauchy law has density $\frac1{\pi(1+x^2)}$ and, as we admit
 (Durrett, \emph{Probability: Theory and Examples}, 5th ed.,
-Example~3.3.16), characteristic function $e^{-|t|}$.
+Example~3.3.16), characteristic function $e^{-|t|}$. A variable with this law is
+not integrable (the pitfall \emph{An expectation need not exist},
+p.~\pageref{expectation:box:no-expectation}), so the laws of large numbers of
+this chapter do not apply.
 \begin{enumerate}
-  \item Show that a variable with this law is not integrable.
   \item Show that if $X_1,X_2,\ldots$ are i.i.d.\ standard Cauchy, then $S_n/n$
         is again standard Cauchy for every $n$: averaging does not help.
   \item Deduce that $S_n/n$ does not converge in probability to a constant.
   \item Show that $S_n/\sqrt n$ does not converge in distribution.
 \end{enumerate}
-\hint{for (ii), compute the characteristic function of $S_n/n$; for (iv), use
+\hint{for (i), compute the characteristic function of $S_n/n$; for (iii), use
 \cref{limit-theorems:thm:levy} and the continuity of characteristic functions.}
 \end{exercise}

@@ -25,24 +25,17 @@ $\ind_{\{|x-c|\ge\eps\}}\le g(x)$ for every $x$, and
   \Prob(|X_n-c|\ge\eps)\le\E[g(X_n)]\to g(c)=0 .
 \]
 
-(iii) \emph{First example.} Let $X$ take the values $\pm1$ with probability
-$\frac12$ and $X_n=-X$ for all $n$. Then $X_n$ has the law of $X$, so
-$\E[f(X_n)]=\E[f(X)]$ for every bounded continuous $f$ and $X_n\Rightarrow X$.
-But $|X_n-X|=2|X|=2$, so $X_n$ does not converge to $X$ in probability.
+(iii) Let $X$ be a fair sign and $X_n=(-1)^nX$. Every
+$X_n$ has the law of $X$, so $X_n\Rightarrow X$.
 
-This sequence has a limit in probability, the variable $-X$. Convergence in
-distribution says nothing about the joint behaviour of $X_n$ and $X$.
-
-\emph{Second example.} Let $\tilde X_n=(-1)^nX$ with the same $X$. Every
-$\tilde X_n$ has the law of $X$, so $\tilde X_n\Rightarrow X$.
-
-Suppose that $\tilde X_n\to Y$ in probability for some random variable $Y$.
-Since $2=|\tilde X_{n+1}-\tilde X_n|\le|\tilde X_{n+1}-Y|+|\tilde X_n-Y|$, one
+Suppose that $X_n\to Y$ in probability for some random variable $Y$.
+Since $2=|X_{n+1}-X_n|\le|X_{n+1}-Y|+|X_n-Y|$, one
 of the two terms is at least $1$, so
 \[
-  1\le\Prob(|\tilde X_{n+1}-Y|\ge1)+\Prob(|\tilde X_n-Y|\ge1)\to0,
+  1\le\Prob(|X_{n+1}-Y|\ge1)+\Prob(|X_n-Y|\ge1)\to0,
 \]
-a contradiction. So $\tilde X_n$ has no limit in probability.
+a contradiction. So $X_n$ has no limit in probability. Convergence in
+distribution says nothing about the joint behaviour of the $X_n$ and $X$.
 
 % ---------------------------------------------------------------------
 \solution{limit-theorems:exr:cdf-converse}
@@ -52,8 +45,9 @@ continuity points of $F$; for such a function the expectations are combinations
 of values of the distribution functions.
 
 \emph{Continuity points are dense.} Let $D$ be the set of discontinuity points
-of $F$. As $F$ increases from $0$ to $1$, for every $k\ge1$ it has fewer than
-$k$ jumps of size $>\frac1k$. So $D$ is countable, and $\R\setminus D$ is
+of $F$, that is, of the atoms of $\Prob_X$
+(Proposition~\ref*{book-measure-spaces:prop:atoms}). This set is countable
+(Proposition~\ref*{book-signed-rn:prop:three-parts}), so $\R\setminus D$ is
 dense.
 
 \emph{A large interval.} Choose $a<b$ in $\R\setminus D$ with $F(a)<\eps$ and
@@ -172,15 +166,7 @@ Theorem~2.4.9).
 
 % ---------------------------------------------------------------------
 \solution{limit-theorems:exr:cauchy}
-(i) Let $X$ have this law. For $x\ge1$ we have $1+x^2\le2x^2$. So
-\[
-  \E[|X|]=\int_\R\frac{|x|}{\pi(1+x^2)}\,dx
-  \ge\int_1^\infty\frac x{\pi\cdot2x^2}\,dx
-  =\frac1{2\pi}\int_1^\infty\frac{dx}x=\infty ,
-\]
-and $X$ is not integrable.
-
-(ii) Let $\varphi(t)=e^{-|t|}$ be the common characteristic function of the
+(i) Let $\varphi(t)=e^{-|t|}$ be the common characteristic function of the
 $X_k$. The variables $S_{k-1}$ and $X_k$ are independent (grouping), so
 Proposition~\ref*{book-expectation:prop:cf}(iii), applied $n-1$ times, gives
 $\varphi_{S_n}=\varphi^n$. By part (ii) of the same proposition, with
@@ -192,10 +178,10 @@ $a=\frac1n$ and $b=0$,
 Therefore, by uniqueness (Theorem~\ref*{book-expectation:thm:uniqueness}),
 $S_n/n$ is standard Cauchy for every $n$.
 
-(iii) Suppose that $S_n/n\to c$ in probability for a constant $c$. Then
+(ii) Suppose that $S_n/n\to c$ in probability for a constant $c$. Then
 $S_n/n\Rightarrow c$ (Exercise~\ref*{book-limit-theorems:exr:modes}(i)). Let
 $Z$ be standard Cauchy. For every bounded continuous $f$,
-$\E[f(S_n/n)]=\E[f(Z)]$ for all $n$ by (ii), so the limit gives
+$\E[f(S_n/n)]=\E[f(Z)]$ for all $n$ by (i), so the limit gives
 $\E[f(Z)]=f(c)$.
 
 Take $f(x)=\min(1,|x-c|)$. The right side is $f(c)=0$. The left side is
@@ -203,7 +189,7 @@ positive: $f>0$ outside the one point $c$, and $\Prob(Z=c)=0$ because $Z$ has a
 density. This is a contradiction. So no law of large numbers holds for these
 variables.
 
-(iv) By the same computation with $a=\frac1{\sqrt n}$,
+(iii) By the same computation with $a=\frac1{\sqrt n}$,
 \[
   \varphi_{S_n/\sqrt n}(t)=\varphi\Bigl(\frac t{\sqrt n}\Bigr)^n
   =e^{-\sqrt n\,|t|}\to\ind_{\{0\}}(t).

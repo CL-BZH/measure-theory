@@ -111,9 +111,9 @@ and let $\varphi$ be the characteristic function of $X_1$. Then $T_n=S_n/\sqrt
 n$ has characteristic function $\varphi(t/\sqrt n)^n$. The Taylor bound
 $|e^{ix}-1-ix+\frac{x^2}2|\le \min(\frac{|x|^3}6,x^2)$
 (\bk{limit-theorems:lem:taylor}) and dominated convergence give
-$\varphi(u)=1-\frac{u^2}2+u^2\eps(u)$ with $\eps(u)\to0$. Since $|\prod
+$\varphi(u)=1-\frac{u^2}2+u^2r(u)$ with $r(u)\to0$. Since $|\prod
 a_k-\prod b_k|\le\sum|a_k-b_k|$ for complex numbers of modulus at most $1$,
-$\varphi(t/\sqrt n)^n$ is within $t^2\eps(t/\sqrt n)$ of
+$\varphi(t/\sqrt n)^n$ is within $t^2\,r(t/\sqrt n)$ of
 $(1-\frac{t^2}{2n})^n\to e^{-t^2/2}$. Conclude by Lévy's continuity theorem
 (\bk{limit-theorems:thm:levy}).
 \end{essproof}
@@ -175,7 +175,7 @@ $\mu$ and $\sigma$ survive in the limit.
         weak law (Weierstrass's theorem) (\stars{3}).
   \item \exr{limit-theorems:exr:empirical}: for i.i.d.\ $X_k$ with
         distribution function $F$, the empirical distribution functions
-        $F_n(x)=\frac1n\#\{k\le n:X_k\le x\}$ converge to $F(x)$ almost surely
+        $F_n(x)=\frac1n\#(\{k\le n:X_k\le x\})$ converge to $F(x)$ almost surely
         for each $x$, and $\sqrt n(F_n(x)-F(x))\Rightarrow
         \mathcal N(0,F(x)(1-F(x)))$ when $0<F(x)<1$ (\stars{2}).
   \item \exr{limit-theorems:exr:converse}: if $X_1,X_2,\dots$ are i.i.d.\ with
