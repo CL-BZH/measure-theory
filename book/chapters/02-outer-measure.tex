@@ -59,8 +59,9 @@ is a countable union of single points, each of measure $0$. We now allow
 covers by countably many boxes, and ask: how small can the total volume of
 such a cover be?
 
-This total volume is a sum of infinitely many non-negative terms, some of
-which may be $+\infty$ in later chapters, so we first recall the conventions.
+This total volume is a sum of infinitely many non-negative terms. Later we
+also add outer measures, which may be $+\infty$, so we first recall the
+conventions.
 A series $\sum_kx_k$ with $x_k\in[0,+\infty]$
 always has a sum in $[0,+\infty]$, the supremum of its partial sums; this
 sum does not depend on the order of the terms.
@@ -247,7 +248,10 @@ $\mout(E)\le\mout_{o}(E)$. For the converse inequality we may assume
 $\mout(E)<\infty$.
 
 \emph{One box.} Every box $B$ is contained in an open box of
-volume arbitrarily close to $\vol B$. For $B=[0,1]$ in $\R$, for instance,
+volume arbitrarily close to $\vol B$. If $B=\varnothing$, take $B$ itself,
+which is open.
+
+Let $B$ be non-empty. For $B=[0,1]$ in $\R$, for instance,
 the open interval $(-\delta,1+\delta)$ has length $1+2\delta$. In general, if
 $B$ has sides of lengths $\ell_1,\dots,\ell_d$, enlarging each side by
 $\delta>0$ at both ends gives an open box $B^\delta\supset B$ with
@@ -448,8 +452,8 @@ $\mel(K)\le\vol{U_1}+\dots+\vol{U_N}$.}
 boxes $B_1,\dots,B_n$, and let $\eps>0$. For each $i$ we find a closed set
 $K_i\subset B_i$ that is a box with $\vol{K_i}\ge\vol{B_i}-\eps/n$.
 
-If $B_i$ has a side of length $0$, then $\vol{B_i}=0$, and we take
-$K_i=\varnothing$.
+If $\vol{B_i}=0$, that is, if $B_i$ is empty or has a side of length $0$, we
+take $K_i=\varnothing$.
 
 Otherwise the sides of $B_i$ have endpoints $a_j<b_j$, $1\le j\le d$. For
 $0<\delta<\frac12\min_j(b_j-a_j)$ let
@@ -556,6 +560,7 @@ Jordan measurable, where $\mout(E)$ is a single number between $\Jin(E)$
 and $\Jout(E)$. That number can be either end of the interval
 $[\Jin(E),\Jout(E)]$, or lie strictly inside.
 
+\Needspace{7\baselineskip}
 \begin{example}[The rationals and the irrationals of {$[0,1]$}]
 \label{outer-measure:ex:irrationals}
 \pagelabel{outer-measure:par:either-end}%
@@ -1162,14 +1167,15 @@ interiors, which is impossible; therefore $Q$ and $R$ are almost
 disjoint.
 \end{proof}
 
+\Needspace{9\baselineskip}
 Which dyadic cubes should be chosen to fill an open set? The largest ones
 first.
 
 \begin{example}[An open interval, cut into dyadic intervals]
 \label{outer-measure:ex:dyadic-interval}
 Let $U=(0,1)\subset\R$. No dyadic interval of generation $0$ or $1$ lies in
-$U$: $[0,\frac12]$ contains the point $0$, which is not in $U$, and
-$[\frac12,1]$ contains the point $1$.
+$U$. Those contained in $[0,1]$ are $[0,1]$, $[0,\frac12]$ and
+$[\frac12,1]$, and each of them contains $0$ or $1$, which are not in $U$.
 
 Of generation $2$, the intervals $[\frac14,\frac12]$ and
 $[\frac12,\frac34]$ lie in $U$; we take them. Of generation $3$, six
@@ -1378,10 +1384,10 @@ $U_\eps=\bigcup_k(r_k-\eps2^{-k-1},r_k+\eps2^{-k-1})$ of the $\eps/2^k$
 trick (\cref{outer-measure:ex:countable}), where $r_1,r_2,\dots$ is a list
 of $E$: they satisfy $\mout(U_\eps)\le\eps$.
 
-A set with the same outer measure as $E$ does exist if countable
-intersections of open sets are allowed instead of open sets
-(\cref{outer-measure:exr:gdelta}); such an intersection is in general no
-longer open.
+If countable intersections of open sets are allowed instead of open sets,
+the infimum is attained: there is always such an intersection $G\supset E$
+with $\mout(G)=\mout(E)$ (\cref{outer-measure:exr:gdelta}). The set $G$ is in
+general no longer open.
 \end{remark}
 
 \begin{keyidea}[What we know, and what is missing]
@@ -1390,8 +1396,9 @@ boxes and with Jordan measure on Jordan measurable sets, is countably
 subadditive and translation invariant, and is additive on separated sets
 and on almost disjoint boxes.
 
-Every set can be approximated from outside by
-open sets, and open sets are countable unions of almost disjoint cubes.
+The outer measure of every set is the infimum of the outer measures of the
+open sets that contain it, and open sets are countable unions of almost
+disjoint cubes.
 
 What is missing is additivity for disjoint sets in general.
 \Cref{ch:measurable-sets} restricts $\mout$ to the sets that are well
