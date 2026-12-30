@@ -9,11 +9,12 @@ of Chapter~1 of the book.
 \emph{Idea.} For an increasing function the infimum and supremum on a cell
 are the values at its endpoints, so $U-L$ telescopes.
 
-Let $P_n$ be the partition of $[a,b]$ into $n$ cells of length $(b-a)/n$,
-with points $x_j=a+j(b-a)/n$. Since $f$ is increasing, on
+We use Riemann's criterion: for each $\eps>0$ we look for one partition with
+$U-L<\eps$. Let $P_n$ be the partition of $[a,b]$ into $n$ cells of length
+$(b-a)/n$, with points $x_j=a+j(b-a)/n$. Since $f$ is increasing, on
 $[x_{j-1},x_j]$ we have $f(x_{j-1})\le f(x)\le f(x_j)$, so
 $m_j=f(x_{j-1})$ and $M_j=f(x_j)$ (both are attained). In particular $f$ is
-bounded, by $f(a)$ and $f(b)$. Then
+bounded, since $f(a)\le f\le f(b)$. Then
 \[
   U(f,P_n)-L(f,P_n)
   =\sum_{j=1}^{n}\bigl(f(x_j)-f(x_{j-1})\bigr)\frac{b-a}{n}
@@ -32,9 +33,13 @@ small.
 Let $D=\{y_1,\dots,y_k\}$ be the points where $g\neq f$ (if there are none,
 $g=f$ and there is nothing to prove) and let
 $C=\max_i|g(y_i)-f(y_i)|$. Then $g$ is bounded, and $|g-f|\le C$ everywhere
-with $g=f$ outside $D$. Let $P$ be a partition all of whose cells have
+with $g=f$ outside $D$.
+
+\emph{Comparison of the sums.} Let $P$ be a partition all of whose cells have
 length at most $\delta$. A point $y_i$ lies in at most two cells, so at most
-$2k$ cells meet $D$. On a cell that does not meet $D$, $g=f$, so the
+$2k$ cells meet $D$.
+
+On a cell that does not meet $D$, $g=f$, so the
 infima and suprema of $f$ and $g$ are equal. On a cell that meets $D$,
 $f-C\le g\le f+C$, so $\sup g\le\sup f+C$ and $\inf g\ge\inf f-C$. Adding
 over the cells,
@@ -42,27 +47,35 @@ over the cells,
 \label{sol:why-measure:finite}
   U(g,P)\le U(f,P)+2kC\delta,\qquad L(g,P)\ge L(f,P)-2kC\delta .
 \end{equation}
-Let $\eps>0$. By Riemann's criterion there is a partition $Q$ with
-$U(f,Q)-L(f,Q)<\eps$; adding points to $Q$ we get a partition $P$ with
+\emph{Integrability of $g$.} Let $\eps>0$. By Riemann's criterion
+(Proposition~\ref*{book-why-measure:prop:criterion}) there is a partition $Q$
+with $U(f,Q)-L(f,Q)<\eps$. Adding points to $Q$ we get a partition $P$ with
 cells of length at most $\delta=\eps/(4kC+1)$, and by
-Lemma~\ref*{book-why-measure:lem:refine} still $U(f,P)-L(f,P)<\eps$. By
-\eqref{sol:why-measure:finite},
+Lemma~\ref*{book-why-measure:lem:refine} still $U(f,P)-L(f,P)<\eps$. The choice
+of $\delta$ gives $4kC\delta<\eps$. By \eqref{sol:why-measure:finite},
 \[
-  U(g,P)-L(g,P)<\eps+4kC\delta<2\eps,
+  U(g,P)-L(g,P)\le U(f,P)-L(f,P)+4kC\delta<\eps+\eps=2\eps ;
 \]
-so $g$ is Riemann integrable. Moreover
-$\int_a^bg\le U(g,P)\le U(f,P)+2kC\delta<\int_a^bf+\eps+\eps$, where
-$U(f,P)<L(f,P)+\eps\le\int_a^bf+\eps$; in the same way, using
-$L(g,P)\ge L(f,P)-2kC\delta$ and $L(f,P)>U(f,P)-\eps\ge\int_a^bf-\eps$,
-$\int_a^bg>\int_a^bf-2\eps$. As $\eps$ is arbitrary,
-$\int_a^bg=\int_a^bf$.
+therefore, by Riemann's criterion, $g$ is Riemann integrable.
+
+\emph{The integral of $g$.} With the same partition $P$,
+$U(f,P)<L(f,P)+\eps\le\int_a^bf+\eps$, so
+\[
+  \int_a^bg\le U(g,P)\le U(f,P)+2kC\delta<\int_a^bf+2\eps .
+\]
+On the other side, $L(f,P)>U(f,P)-\eps\ge\int_a^bf-\eps$, so
+\[
+  \int_a^bg\ge L(g,P)\ge L(f,P)-2kC\delta>\int_a^bf-2\eps .
+\]
+As $\eps$ is arbitrary, $\int_a^bg=\int_a^bf$.
 
 % ---------------------------------------------------------------------
 \solution{why-measure:exr:thomae}
 \emph{Idea.} For each $\eps>0$ the set $S_\eps=\{x\in[0,1]:f(x)\ge\eps\}$
-is finite: $f(x)\ge\eps$ forces $x=p/q$ with $q\le1/\eps$, and for each
+is finite. Indeed $f(x)\ge\eps$ forces $x=p/q$ with $q\le1/\eps$, and for each
 such $q$ there are at most $q+1$ fractions $p/q$ in $[0,1]$. Away from a
-finite set, $f$ is small.
+finite set, $f$ is small. For example, for $\eps=\frac13$ only $q=1,2,3$ are
+possible, and $S_{1/3}=\{0,\frac13,\frac12,\frac23,1\}$.
 
 \emph{Discontinuity at rationals.} Let $x_0=p/q\in[0,1]$. Then
 $f(x_0)=1/q>0$, but every interval around $x_0$ contains irrational points
@@ -76,7 +89,9 @@ $S_\eps$ is empty). For $|x-x_0|<\delta$, $x\notin S_\eps$, so
 $0\le f(x)<\eps$, that is $|f(x)-f(x_0)|<\eps$.
 
 \emph{Integrability.} Every cell of positive length contains irrational
-points, so $m_j=0$ and $L(f,P)=0$ for every partition $P$. Let $\eps>0$,
+points, so $m_j=0$ and $L(f,P)=0$ for every partition $P$.
+
+Let $\eps>0$,
 let $N$ be the number of points of $S_\eps$, and let $P_n$ be the partition
 into $n$ equal cells. At most $2N$ cells meet $S_\eps$; on them $M_j\le1$.
 On the other cells $f<\eps$, so $M_j\le\eps$. Hence
@@ -90,11 +105,11 @@ $\int_0^1f=0$.
 
 \emph{Remark.} Thomae's function is discontinuous on a dense set and still
 Riemann integrable. The obstruction to Riemann integrability is not the
-number of discontinuities but their ``size'': Lebesgue's criterion
+number of discontinuities but their ``size''. Lebesgue's criterion
 (Chapter~\ref*{book-ch:riemann-lebesgue}) says that a bounded function is
 Riemann integrable exactly when its set of discontinuities has Lebesgue
-measure $0$. Here it is $\Q\cap[0,1]$, which has measure $0$; for
-Dirichlet's function it is all of $[0,1]$.
+measure $0$. For Thomae's function this set is $\Q\cap[0,1]$, which has measure
+$0$; for Dirichlet's function it is all of $[0,1]$.
 
 % ---------------------------------------------------------------------
 \solution{why-measure:exr:dominate}
@@ -114,27 +129,29 @@ hand $\frac1{4x}<\frac{2(n+1)}{4}=\frac{n+1}{2}\le n$. So
 $F(x)>\frac1{4x}$.
 
 \emph{No dominating function.} Let $g$ be as in the statement and
-$0<a<\frac12$. Then $g\ge f_n\ge0$ on $(0,1]$ for all $n$, so $g\ge F$, and
-by the lower bound $g(x)\ge h(x)=\frac{1}{4x}$ on $[a,\frac12]$. The
-integral is monotone (Lemma~\ref*{book-why-measure:lem:properties}(i)).
-Since $h$ is continuous on
-$[a,\frac12]$ and $g\ge0$ on $[\frac12,1]$, and since $g$, integrable on
-$[a,1]$, is integrable on $[a,\frac12]$ and on $[\frac12,1]$ with
-$\int_a^1g=\int_a^{1/2}g+\int_{1/2}^1g$
-(Lemma~\ref*{book-why-measure:lem:properties}),
+$0<a<\frac12$. Then $g\ge f_n\ge0$ on $(0,1]$ for all $n$, so $g\ge F$. By the
+lower bound, $g(x)\ge\frac{1}{4x}$ for $a\le x\le\frac12$. By
+Lemma~\ref*{book-why-measure:lem:properties}(ii), then (i) with $g\ge0$ on
+$[\frac12,1]$,
 \[
-  \int_a^1g\ \ge\ \int_a^{1/2}\frac{dx}{4x}
+  \int_a^1g=\int_a^{1/2}g+\int_{1/2}^1g\ \ge\ \int_a^{1/2}\frac{dx}{4x}
   =\frac14\Bigl[\log x\Bigr]_a^{1/2}=\frac14\log\frac{1}{2a}
   \;\xrightarrow[a\to0]{}\;+\infty
 \]
-(here and throughout, $\log$ is the natural logarithm). So no such function $g$, larger than all the tents, has a convergent improper
-integral on $(0,1]$. The Lebesgue integral gives the same lower bound
+(here and throughout, $\log$ is the natural logarithm). So no function $g$
+that is at least equal to every tent has a convergent improper
+integral on $(0,1]$.
+
+The Lebesgue integral gives the same lower bound
 $\frac14\log\frac1{2a}$ for every measurable $g$ with $g\ge f_n$ for all
 $n$: this is why the dominated convergence theorem
 (Chapter~\ref*{book-ch:integral}) does not apply to the tents.
 
 % ---------------------------------------------------------------------
 \solution{why-measure:exr:abel}
+\emph{Idea.} The integrals of $g$ stay bounded. Integration by parts moves the
+derivative onto $f$, whose total decrease from $c$ on is at most $f(c)$.
+
 \emph{(a)} Fix $c\ge a$ and put $G(x)=\int_c^xg$ for $x\ge c$; by
 hypothesis $|G(x)|\le M$, and $G'=g$ by the fundamental theorem of
 calculus (Remark~\ref*{book-why-measure:rem:calculus}(ii), $g$ being
@@ -143,25 +160,32 @@ using $G(c)=0$,
 \[
   \int_c^dfg=f(d)G(d)+\int_c^d(-f')G .
 \]
-As $f$ is decreasing, $-f'\ge0$, so
-$\bigl|\int_c^d(-f')G\bigr|\le M\int_c^d(-f')=M\bigl(f(c)-f(d)\bigr)$
-(monotonicity and linearity,
-Lemma~\ref*{book-why-measure:lem:properties}(i),(iii)), and $|f(d)G(d)|\le
-Mf(d)$ as
-$f\ge0$. Adding, $\bigl|\int_c^dfg\bigr|\le Mf(c)$.
+We bound the two terms. As $f\ge0$, $|f(d)G(d)|\le Mf(d)$. As $f$ is
+decreasing, $-f'\ge0$, so by monotonicity and linearity
+(Lemma~\ref*{book-why-measure:lem:properties}(i),(iii))
+\[
+  \Bigl|\int_c^d(-f')G\Bigr|\le M\int_c^d(-f')=M\bigl(f(c)-f(d)\bigr) .
+\]
+Adding, $\bigl|\int_c^dfg\bigr|\le Mf(d)+M\bigl(f(c)-f(d)\bigr)=Mf(c)$.
 
-Put $F(x)=\int_a^xfg$. For $a\le c\le d$, $F(d)-F(c)=\int_c^dfg$
+\emph{Convergence.} Put $F(x)=\int_a^xfg$. For $a\le c\le d$,
+$F(d)-F(c)=\int_c^dfg$
 (Lemma~\ref*{book-why-measure:lem:properties}(ii)), so $|F(d)-F(c)|\le Mf(c)$.
-Given
-$\eps>0$, choose $c_0$ with $Mf(c_0)<\eps$; as $f$ is decreasing,
-$|F(d)-F(c)|<\eps$ for all $d\ge c\ge c_0$. From here the argument is the
-one in the proof of Proposition~\ref*{book-why-measure:prop:abs-conv}: for
+Given $\eps>0$, choose $c_0$ with $Mf(c_0)<\eps$; as $f$ is decreasing,
+$|F(d)-F(c)|<\eps$ for all $d\ge c\ge c_0$.
+
+From here the argument is the
+one of Steps~3 and~4 in the proof of
+Proposition~\ref*{book-why-measure:prop:abs-conv}. For
 a sequence $c_n\to\infty$, $(F(c_n))$ is a Cauchy sequence, so it converges
-to some $L\in\R$; and for $c\ge c_0$ and $n$ large,
-$|F(c)-L|\le|F(c)-F(c_n)|+|F(c_n)-L|<\eps+|F(c_n)-L|$, which gives
-$|F(c)-L|\le\eps$ on letting $n\to\infty$. So $F(x)\to L$ as $x\to\infty$:
-the improper integral converges. Letting $d\to\infty$ in
-$\bigl|\int_c^dfg\bigr|\le Mf(c)$ gives
+to some $L\in\R$. For $c\ge c_0$ and $n$ large,
+\[
+  |F(c)-L|\le|F(c)-F(c_n)|+|F(c_n)-L|<\eps+|F(c_n)-L| .
+\]
+Letting $n\to\infty$ gives $|F(c)-L|\le\eps$ for every $c\ge c_0$. So
+$F(x)\to L$ as $x\to\infty$: the improper integral converges.
+
+Letting $d\to\infty$ in $\bigl|\int_c^dfg\bigr|\le Mf(c)$ gives
 $\bigl|\int_c^\infty fg\bigr|\le Mf(c)$.
 
 \emph{(b)} Take $f(x)=\frac1x$, which is continuously differentiable,
@@ -182,6 +206,7 @@ $\bigl|\int_c^d\cos u\,du\bigr|=|\sin d-\sin c|\le2$: the right side has a
 finite limit as $c^2\to\infty$, hence so has the left side as
 $c\to\infty$. So the improper integral converges, and moreover
 $\bigl|\int_c^\infty\cos(x^2)\,dx\bigr|\le2\cdot\frac1{2c}=\frac1c$.
+
 Yet $\cos(x^2)=1$ at $x=\sqrt{2k\pi}$ for every integer $k\ge1$, so
 $\cos(x^2)$ does not tend to $0$: unlike the terms of a convergent series,
 the integrand of a convergent improper integral need not tend to $0$.
@@ -232,13 +257,16 @@ Let $E=[0,1]\setminus\Q$.
 \emph{$\Jin(E)=0$.} An elementary $A\subset E$ is a finite union of
 intervals contained in the irrationals. An interval with distinct
 endpoints contains a rational number, so each of these intervals is a single
-point or empty, of length $0$; by subadditivity $\mel(A)=0$.
+point or empty, of length $0$. By subadditivity $\mel(A)=0$; hence
+$\Jin(E)=0$.
 
 \emph{$\Jout(E)=1$.} The irrationals are dense, so $\cl E=[0,1]$, and
 Exercise~\ref*{book-why-measure:exr:closure} gives
 $\Jout(E)=\Jout([0,1])=1$.
 
-So $\Jin(E)=0<1=\Jout(E)$ and $E$ is not Jordan measurable. Note that $E$
+So $\Jin(E)=0<1=\Jout(E)$ and $E$ is not Jordan measurable.
+
+Note that $E$
 and $\Q\cap[0,1]$ are disjoint with union $[0,1]$: Jordan measure cannot
 split the unit interval into its rational and irrational parts, while
 Lebesgue measure will give them measures $0$ and $1$.
@@ -255,11 +283,13 @@ and $\mu(F)=\mu(E)+\mu(F\setminus E)\ge\mu(E)$.
 \emph{Step 1: rational lengths.} For $n\ge1$, $[0,1)$ is the disjoint union
 of the $n$ translates $[\frac{i}{n},\frac{i+1}{n})=[0,\frac1n)+\frac in$,
 $i=0,\dots,n-1$. By additivity and invariance,
-$1=n\,\mu([0,\frac1n))$, so $\mu([0,\frac1n))=\frac1n$. Likewise
+$1=n\,\mu([0,\frac1n))$, so $\mu([0,\frac1n))=\frac1n$. The interval
 $[0,\frac pn)$ is the disjoint union of $p$ translates of $[0,\frac1n)$,
-so $\mu([0,\frac pn))=\frac pn$. By invariance,
-$\mu([c,c+r))=r$ for every $c\in\R$ and every rational $r>0$; also for
-$r=0$, since $[c,c)=\varnothing$ and additivity gives
+so $\mu([0,\frac pn))=\frac pn$. For example,
+$\mu([0,\frac32))=3\,\mu([0,\frac12))=\frac32$. By invariance,
+$\mu([c,c+r))=r$ for every $c\in\R$ and every rational $r>0$.
+
+This also holds for $r=0$: $[c,c)=\varnothing$, and additivity gives
 $\mu(\varnothing)=\mu(\varnothing\cup\varnothing)=2\mu(\varnothing)$, so
 $\mu(\varnothing)=0$.
 
@@ -282,8 +312,9 @@ $I_1,\dots,I_k$. Then $\mu(E)=\sum_i\mu(I_i)=\sum_i\vol{I_i}=\mel(E)$.
 $\mu/c$ satisfies the hypotheses of the exercise, so $\mu=c\,\mel$. If
 $c=0$, every elementary set $E$ is contained in a finite union of disjoint
 translates $[j,j+1)$ of $[0,1)$, $j\in\Z$, each with $\mu([j,j+1))=0$; by
-additivity and Step~0, $\mu(E)=0$, so again $\mu=c\,\mel$. This is what
-``up to a constant'' means in the text of the book.
+additivity and Step~0, $\mu(E)=0$, so again $\mu=c\,\mel$. So a finitely
+additive and translation invariant $\mu\colon\Elem(\R)\to[0,\infty)$ is always
+a multiple of $\mel$, as the book announces.
 
 % ---------------------------------------------------------------------
 \solution{why-measure:exr:digits}
@@ -294,7 +325,10 @@ digits are in $\{0,\dots,9\}\setminus\{7\}$ and
 \]
 an interval of length $10^{-n}$. There are $9^n$ possible blocks
 $d_1\dots d_n$, so $E$ is covered by $9^n$ intervals of total length
-$9^n\cdot10^{-n}=0.9^n$. Since $0.9^n\to0$, for every $\eps>0$ some $n$
+$9^n\cdot10^{-n}=0.9^n$. For $n=1$ these are the nine intervals
+$[0,0.1),\dots,[0.9,1)$ without $[0.7,0.8)$.
+
+Since $0.9^n\to0$, for every $\eps>0$ some $n$
 gives a cover of total length less than $\eps$, and $E$ is Jordan null
 (Exercise~\ref*{book-why-measure:exr:null}). For example, $n=22$ already
 gives total length $0.9^{22}\approx0.098<0.1$.
@@ -310,10 +344,14 @@ uncountable.
 \emph{Interpretation.} A Jordan null set has probability $0$ for a number
 $X$ chosen uniformly in $[0,1)$, by the same squeeze as for intervals:
 $\Prob(X\in E)\le0.9^n$ for every $n$. So a random number contains the digit
-$7$ with probability one. The same count, with another digit in place of $7$,
+$7$ with probability one.
+
+The same count, with another digit in place of $7$,
 shows that for each of the ten digits the numbers without this digit have
 probability $0$; by finite additivity, a random number contains all ten
-digits with probability one. Like the Cantor set
+digits with probability one.
+
+Like the Cantor set
 (Chapter~\ref*{book-ch:outer-measure}), $E$ shows that a set can be
 uncountable and still negligible.
 
@@ -323,10 +361,12 @@ Let $P=(x_0,\dots,x_n)$. For the indicator function, $m_j\in\{0,1\}$ and
 $m_j=1$ exactly when the cell $[x_{j-1},x_j]$ is contained in $E$;
 $M_j\in\{0,1\}$ and $M_j=1$ exactly when the cell meets $E$.
 
-\emph{Lower sums.} Let $A$ be the union of the cells contained in $E$. It
-is an elementary subset of $E$. The closed cells overlap at their
+\emph{Lower sums.} Let $A$ be the union of the cells contained in $E$. The set
+$A$ is an elementary subset of $E$. The closed cells overlap at their
 endpoints, so we bound $\mel(A)$ from both sides
-(Proposition~\ref*{book-why-measure:prop:elementary}). By subadditivity,
+(Proposition~\ref*{book-why-measure:prop:elementary}).
+
+By subadditivity,
 $\mel(A)\le\sum_{j:\,m_j=1}\Delta x_j$. Conversely, $A$ contains the open
 intervals $(x_{j-1},x_j)$ with $m_j=1$, which are pairwise disjoint and of
 lengths $\Delta x_j$; so, by monotonicity and finite additivity,
@@ -343,6 +383,7 @@ subadditivity,
 \[
   \Jout(E)\le\mel(B)\le\sum_{j:\,M_j=1}\Delta x_j=U(\ind_E,P).
 \]
+
 \emph{Conclusion.} Taking the supremum and infimum over $P$,
 $\lowint_a^b\ind_E\le\Jin(E)\le\Jout(E)\le\upint_a^b\ind_E$. If $\ind_E$ is
 Riemann integrable, the two ends are equal to $\int_a^b\ind_E$, so $E$ is
@@ -364,6 +405,8 @@ $I_1,\dots,I_l$. On $[a,b]$, $\ind_E\le\sum_i\ind_{I_i}$, so by the same lemma
   \upint_a^b\ind_E\le\sum_{i=1}^l\upint_a^b\ind_{I_i}
   =\sum_{i=1}^l\vol{I_i\cap[a,b]}\le\sum_{i=1}^l\vol{I_i}=\mel(B) ;
 \]
-taking the infimum over $B$, $\upint_a^b\ind_E\le\Jout(E)$. If $E$ is Jordan
+taking the infimum over $B$, $\upint_a^b\ind_E\le\Jout(E)$.
+
+If $E$ is Jordan
 measurable, then $\upint_a^b\ind_E\le\Jout(E)=\Jin(E)\le\lowint_a^b\ind_E$;
 therefore $\ind_E$ is Riemann integrable.
