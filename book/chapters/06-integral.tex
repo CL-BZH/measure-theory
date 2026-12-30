@@ -7,17 +7,19 @@
 
 \begin{chapterintro}
 With measurable sets and measurable functions in hand, the integral is
-built in three steps, each a direct translation of ``value times
-measure'': first for non-negative simple functions, then for non-negative
-measurable functions, by approximation from below, then for functions of
-both signs, by splitting into positive and negative parts. Everything takes
-place on an arbitrary measure space $(X,\mathcal A,\mu)$, so the same
-integral is a Lebesgue integral on $\R^d$, a sum for counting measure, and
-an expectation on a probability space. The chapter's main results are the
-three convergence theorems, monotone convergence, Fatou's lemma and
-dominated convergence, which give clean conditions for exchanging limits
-and integrals, and which repair the failures of the Riemann integral
-listed in \cref{ch:why-measure}.
+built in three steps. For non-negative simple functions it is a finite sum
+of terms ``value times measure''. For non-negative measurable functions it is
+obtained by approximation from below. Functions of both signs are split into
+their positive and negative parts.
+
+Everything takes place on an arbitrary measure space $(X,\mathcal A,\mu)$.
+So the same integral is a Lebesgue integral on $\R^d$, a sum for counting
+measure, and an expectation on a probability space.
+
+The main results of the chapter are the three convergence theorems:
+monotone convergence, Fatou's lemma and dominated convergence. They give
+clean conditions for exchanging limits and integrals, and they repair the
+failures of the Riemann integral listed in \cref{ch:why-measure}.
 
 You will learn:
 \begin{itemize}
@@ -35,7 +37,11 @@ You will learn:
         continuous functions, sums series for counting measure, and
         transforms under push-forward.
 \end{itemize}
-\prerequisites{\cref{ch:measure-spaces,ch:measurable-functions}.}
+\prerequisites{\cref{ch:measure-spaces,ch:measurable-functions}; the examples
+of \cref{ch:why-measure} (Dirichlet's function, the tents) and its Darboux
+sums; translates of Lebesgue measurable sets (\cref{ch:measurable-sets}); the
+mean value theorem, series and the Gamma function (\realanbook{},
+Chapters~4, 7 and~13).}
 \end{chapterintro}
 
 Throughout, $(X,\mathcal A,\mu)$ is a measure space, ``measurable'' means
@@ -51,21 +57,60 @@ A non-negative simple function has a canonical form
 $\varphi=\sum_{i=1}^{k}c_i\ind_{A_i}$, with distinct values $c_i\ge0$ and
 $A_i=\{\varphi=c_i\}$ (\cref{measurable-functions:eq:canonical}). Its
 integral should be the sum of the areas ``height $c_i$ times width
-$\mu(A_i)$''. A simple function can also be written as a combination of
-indicators of overlapping sets, and the answer must not depend on how it is
-written; this comes first.
+$\mu(A_i)$''.
 
-For the function $\varphi=2\,\ind_{[0,2]}+3\,\ind_{[1,3]}$ of
-\cref{measurable-functions:fig:canonical}, on $\R$ with Lebesgue measure,
-the two ways of computing agree. From the expression with overlapping
-sets, ``coefficient times measure'' gives $2\cdot m([0,2])+3\cdot
-m([1,3])=2\cdot2+3\cdot2=10$. From the canonical form
-$0\cdot\ind_{\R\setminus[0,3]}+2\,\ind_{[0,1)}+5\,\ind_{[1,2]}
-+3\,\ind_{(2,3]}$, it gives $0\cdot\infty+2\cdot1+5\cdot1+3\cdot1=10$,
-with the convention $0\cdot\infty=0$ for the set where $\varphi=0$. The
-lemma says that this always happens; its proof cuts $X$ into the pieces
-on which all the indicators are constant (here $[0,1)$, $[1,2]$, $(2,3]$
-and the complement of $[0,3]$).
+A simple function can also be written as a combination of indicators of
+overlapping sets. The answer must not depend on how the function is written;
+this comes first.
+
+Take the function $\varphi=2\,\ind_{[0,2]}+3\,\ind_{[1,3]}$ of
+\cref{measurable-functions:fig:canonical}, on $\R$ with Lebesgue measure.
+From this expression, whose two sets overlap, ``coefficient times measure''
+gives
+\[
+  2\cdot m([0,2])+3\cdot m([1,3])=2\cdot2+3\cdot2=10 .
+\]
+The canonical form is $\varphi=0\cdot\ind_{\R\setminus[0,3]}
++2\,\ind_{[0,1)}+5\,\ind_{[1,2]}+3\,\ind_{(2,3]}$. From this form we get
+\[
+  0\cdot\infty+2\cdot1+5\cdot1+3\cdot1=10,
+\]
+with the convention $0\cdot\infty=0$ for the set where $\varphi=0$. The two
+results agree.
+
+The lemma says that this always happens. Its proof cuts $X$ into the pieces
+on which all the indicators are constant.
+\Cref{integral:fig:pieces} shows these pieces in the
+example.\withnextfigure
+\begin{herefigure}
+\begin{tikzpicture}[x=2.1cm,y=0.75cm]
+  \foreach \x in {0,1,2,3} \draw[dotted] (\x,2.45) -- (\x,-1.55);
+  \draw[line width=4pt,bookaccent] (0,2) -- (2,2);
+  \draw[line width=4pt,bookexample] (1,1.2) -- (3,1.2);
+  \node[bookaccent,font=\scriptsize,anchor=east] at (-0.08,2)
+    {$B_1=[0,2]$, $a_1=2$};
+  \node[bookexample,font=\scriptsize,anchor=west] at (3.08,1.2)
+    {$B_2=[1,3]$, $a_2=3$};
+  \draw[->] (-1.3,0.4) -- (4.4,0.4) node[right] {$x$};
+  \foreach \x in {0,1,2,3} \node[font=\scriptsize,fill=white,inner sep=1pt]
+    at (\x,0.05) {$\x$};
+  \foreach \x/\e/\v in {-0.65/{(0,0)}/0,0.5/{(1,0)}/2,1.5/{(1,1)}/5,
+                        2.5/{(0,1)}/3,3.65/{(0,0)}/0} {
+    \node[font=\scriptsize] at (\x,-0.55) {$\e$};
+    \node[font=\scriptsize,bookpitfall] at (\x,-1.2) {$\v$};}
+  \node[font=\scriptsize,anchor=east] at (-1.4,-0.55) {$\epsilon$};
+  \node[font=\scriptsize,bookpitfall,anchor=east] at (-1.4,-1.2)
+    {$v_\epsilon$};
+\end{tikzpicture}
+\caption{The pieces of the proof of \cref{integral:lem:representation} for
+$\varphi=2\,\ind_{[0,2]}+3\,\ind_{[1,3]}$. The sets $B_1$ (blue) and $B_2$
+(orange) cut $\R$ into four pieces. The pair
+$\epsilon=(\epsilon_1,\epsilon_2)$ says whether the points of the piece are in
+$B_1$ and in $B_2$ ($1$ for yes, $0$ for no). The number in red is the value
+$v_\epsilon=2\epsilon_1+3\epsilon_2$ of $\varphi$ on the piece. The piece with
+$\epsilon=(0,0)$ is the complement of $[0,3]$, drawn on both sides.}
+\label{integral:fig:pieces}
+\end{herefigure}
 
 \begin{lemma}[Independence of the representation]
 \label{integral:lem:representation}
@@ -75,8 +120,8 @@ $\sum_ic_i\ind_{A_i}$ is the canonical form of $\varphi$.
 \end{lemma}
 
 \begin{proof}
-\emph{Step 1: the pieces.} A point $x\in X$ is in some of the sets
-$B_1,\dots,B_m$ and not in the others. Record this by
+\emph{Step 1: the pieces} (\cref{integral:fig:pieces})\emph{.} A point $x\in
+X$ is in some of the sets $B_1,\dots,B_m$ and not in the others. Record this by
 $\epsilon=(\epsilon_1,\dots,\epsilon_m)\in\{0,1\}^m$, with $\epsilon_j=1$
 if $x\in B_j$ and $\epsilon_j=0$ if not, and let $D_\epsilon$ be the set
 of the points with record $\epsilon$:
@@ -84,8 +129,8 @@ of the points with record $\epsilon$:
   D_\epsilon=\bigcap_{j=1}^{m}B_j^{\epsilon_j},\qquad\text{where }B^1=B
   \text{ and }B^0=X\setminus B .
 \]
-These $2^m$ sets are measurable (finite intersections of sets of
-$\mathcal A$), pairwise disjoint and cover $X$, since each point has
+These $2^m$ sets are measurable, as finite intersections of sets of
+$\mathcal A$. They are pairwise disjoint and cover $X$, since each point has
 exactly one record. Some of them may be empty.
 
 \emph{Step 2: what the pieces say.}
@@ -105,8 +150,8 @@ exactly one record. Some of them may be empty.
 
 \emph{Step 3: the computation.} All terms are in $[0,\infty]$, so the
 finite sums can be rearranged freely. In the first line we replace
-$\mu(B_j)$ by its expression and exchange the two sums; in the second we
-group the $\epsilon$ according to the value $v_\epsilon$:
+$\mu(B_j)$ by the sum of Step~2 and exchange the two sums. In the second line
+we group the $\epsilon$ according to the value $v_\epsilon$:
 \begin{align*}
   \sum_ja_j\mu(B_j)&=\sum_ja_j\sum_{\epsilon:\,\epsilon_j=1}
     \mu(D_\epsilon)
@@ -131,10 +176,25 @@ For $E\in\mathcal A$, $\int_E\varphi\,d\mu=\int\varphi\ind_E\,d\mu$.
 
 For example, $\int\ind_E\,d\mu=\mu(E)$ for every $E\in\mathcal A$: the
 integral extends the measure. Dirichlet's function has
-$\int\ind_\Q\,dm=m(\Q)=0$. The value $+\infty$ occurs: $\int\ind_{[0,\infty)}
-\,dm=\infty$. And $\varphi\ind_E=\sum_ia_i\ind_{B_i\cap E}$ is again a
-non-negative simple function, so $\int_E\varphi\,d\mu=\sum_ia_i\,\mu(B_i\cap
-E)$.
+$\int\ind_\Q\,dm=m(\Q)=0$. The value $+\infty$ occurs:
+$\int\ind_{[0,\infty)}\,dm=\infty$.
+
+On a finite set the integral is a weighted sum. For a die,
+$X=\{1,\dots,6\}$ with $\Prob(\{k\})=\frac16$ for each $k$, the function
+$\varphi(k)=k$ is simple, and
+\[
+  \int\varphi\,d\Prob=\sum_{k=1}^{6}k\cdot\tfrac16=\tfrac{21}6=3.5,
+\]
+the mean number of points.
+
+The integral over a set $E\in\mathcal A$ is computed in the same way: the
+function $\varphi\ind_E=\sum_ia_i\ind_{B_i\cap E}$ is again a non-negative
+simple function, so
+\[
+  \int_E\varphi\,d\mu=\sum_ia_i\,\mu(B_i\cap E) .
+\]
+For the die and $E=\{5,6\}$, $\int_E\varphi\,d\Prob=5\cdot\frac16
++6\cdot\frac16=\frac{11}6$.
 
 \begin{example*}[Value times length of the level set]
 \pagelabel{integral:box:level-sets}
@@ -144,8 +204,7 @@ let $\varphi_2=\lfloor4f\rfloor/4$ be the simple function that rounds $f$
 down to a multiple of $\frac14$
 (\cref{measurable-functions:thm:approximation,measurable-functions:fig:simple}).
 It takes the values $0,\frac14,\frac12,\frac34$, and its level sets
-$\{\varphi_2=c\}$ are unions of intervals
-(\cref{integral:fig:level-sets}). Their lengths, computed numerically to
+$\{\varphi_2=c\}$ are unions of intervals. Their lengths, computed numerically to
 four decimals, are $\figval{level-sets}{len0}$,
 $\figval{level-sets}{len1}$, $\figval{level-sets}{len2}$ and
 $\figval{level-sets}{len3}$ (they add up to $1$, the length of $[0,1]$, up
@@ -157,8 +216,7 @@ By \cref{integral:def:simple},
   +\tfrac34\cdot\figval{level-sets}{len3}\approx\figval{level-sets}{int2} .
 \]
 The integral is organised by the \emph{values} of the function, not by a
-partition of the $x$-axis.
-
+partition of the $x$-axis (\cref{integral:fig:level-sets}).\withnextfigure
 \begin{herefigure}
 \begin{tikzpicture}[x=10cm,y=5cm,
   declare function={f(\x)=0.5+0.35*sin(360*\x)+0.1*\x;}]
@@ -220,10 +278,15 @@ $\int\psi=\int\varphi+\int(\psi-\varphi)\ge\int\varphi$, since
 $\int(\psi-\varphi)\ge0$.
 
 (iii) Write $\nu(E)=\int_E\varphi\,d\mu$, and let
-$\varphi=\sum_ic_i\ind_{A_i}$. As $\varphi\ind_E=\sum_ic_i\ind_{A_i\cap
-E}$, we have $\nu(E)=\sum_ic_i\,\mu(A_i\cap E)$. First
-$\nu(\varnothing)=\sum_ic_i\mu(\varnothing)=0$. Let $E_1,E_2,\dots\in
-\mathcal A$ be pairwise disjoint with union $E$. For each $i$, the sets
+$\varphi=\sum_ic_i\ind_{A_i}$ be the canonical form of $\varphi$. As
+$\varphi\ind_E=\sum_ic_i\ind_{A_i\cap E}$, we have
+\[
+  \nu(E)=\sum_ic_i\,\mu(A_i\cap E)\qquad\text{for }E\in\mathcal A .
+\]
+In particular $\nu(\varnothing)=\sum_ic_i\mu(\varnothing)=0$.
+
+Let $E_1,E_2,\dots\in\mathcal A$ be pairwise disjoint with union $E$. For
+each $i$, the sets
 $A_i\cap E_n$ are pairwise disjoint with union $A_i\cap E$, so
 $\mu(A_i\cap E)=\sum_n\mu(A_i\cap E_n)$ by countable additivity of $\mu$.
 Therefore
@@ -235,10 +298,21 @@ where the finite sum over $i$ and the series over $n$ are exchanged
 because all terms are non-negative. So $\nu$ is a measure.
 \end{proof}
 
+Part (iii) reads $\varphi$ as the height of a layer of mass spread over $X$:
+$\nu(E)$ is the mass above $E$. For
+$\varphi=2\,\ind_{[0,2]}+3\,\ind_{[1,3]}$ and $\mu=m$, the interval $[1,2]$
+receives the mass $5\cdot1=5$, half of the total mass $\nu(\R)=10$.
+
 % =====================================================================
 \section{Non-negative measurable functions}
 \label{integral:sec:nonnegative}
 % =====================================================================
+
+A measurable function $f\ge0$ may take infinitely many values, and the finite
+sum of \cref{integral:def:simple} has no meaning for $f$. But every simple
+function $\varphi$ with $0\le\varphi\le f$ has an integral, and the integral
+of $f$ should be at least $\int\varphi$. We take the smallest number with this
+property.
 
 \begin{definition}[Integral of a non-negative measurable function]
 \label{integral:def:nonnegative}
@@ -274,10 +348,77 @@ integral. This is enough because, as
 \cref{measurable-functions:thm:approximation} showed, simple functions
 approach any measurable $f\ge0$ from below.
 
+\begin{example}[An integral computed from the definition]
+\label{integral:ex:identity}
+Let $f(x)=x$ on $[0,1]$, with Lebesgue measure. We show that
+$\int f\,dm=\frac12$, using only the definition.
+
+\emph{At least $\frac12$.} For $n\ge1$ let $\varphi_n(x)$ be the largest
+multiple of $2^{-n}$ that is at most $x$. The function $\varphi_n$ is simple,
+$0\le\varphi_n\le f$, and $\varphi_n=j2^{-n}$ on the interval
+$[j2^{-n},(j+1)2^{-n})$, for $j=0,\dots,2^n-1$; at $x=1$ its value is $1$, on
+a set of measure $0$. Hence
+\[
+  \int\varphi_n\,dm=\sum_{j=0}^{2^n-1}\frac j{2^n}\cdot\frac1{2^n}
+  =\frac1{4^n}\cdot\frac{(2^n-1)2^n}2=\frac12\Bigl(1-\frac1{2^n}\Bigr) .
+\]
+So $\int f\,dm\ge\frac12(1-2^{-n})$ for every $n$, and therefore
+$\int f\,dm\ge\frac12$.
+
+\emph{At most $\frac12$.} Let $\varphi$ be \emph{any} simple function with
+$0\le\varphi\le f$. The simple function $\psi_n=\varphi_n+2^{-n}$ lies above
+$f$, so $\varphi\le f\le\psi_n$. By \cref{integral:prop:simple},
+\[
+  \int\varphi\,dm\le\int\psi_n\,dm=\int\varphi_n\,dm+\frac1{2^n}
+  =\frac12+\frac1{2^{n+1}}\qquad\text{for every }n .
+\]
+Letting $n\to\infty$, $\int\varphi\,dm\le\frac12$. Taking the supremum over
+$\varphi$, $\int f\,dm\le\frac12$.
+
+\Cref{integral:fig:identity} shows the functions $\varphi_n$, $f$ and $\psi_n$
+for $n=2$.\withnextfigure
+\begin{herefigure}
+\begin{tikzpicture}[x=5.6cm,y=3.6cm]
+  \foreach \j in {0,1,2,3}
+    \fill[bookaccent!18] (\j/4,0) rectangle (\j/4+0.25,\j/4);
+  \draw[->] (0,0) -- (1.1,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.4);
+  \draw[thick,bookpitfall] (0,0) -- (1,1);
+  \foreach \j in {0,1,2,3} {
+    \draw[very thick,bookaccent] (\j/4,\j/4) -- (\j/4+0.25,\j/4);
+    \draw[very thick,bookexample] (\j/4,\j/4+0.25) -- (\j/4+0.25,\j/4+0.25);}
+  \fill[bookaccent] (1,1) circle (1.6pt);
+  \fill[bookexample] (1,1.25) circle (1.6pt);
+  \foreach \x/\l in {0/0,0.25/\frac14,0.5/\frac12,0.75/\frac34,1/1}
+    \node[below,font=\scriptsize] at (\x,0) {$\l$};
+  \foreach \y/\l in {0.5/\frac12,1/1} {
+    \draw (0.01,\y) -- (-0.01,\y);
+    \node[left,font=\scriptsize] at (0,\y) {$\l$};}
+  \node[bookaccent,font=\scriptsize,anchor=west] at (1.02,0.75)
+    {$\varphi_2$};
+  \node[bookexample,font=\scriptsize,anchor=east] at (0.73,1)
+    {$\psi_2=\varphi_2+\frac14$};
+  \node[bookpitfall,font=\scriptsize,anchor=west] at (1.03,1) {$f$};
+\end{tikzpicture}
+\caption{\Cref{integral:ex:identity} for $n=2$: the function $f(x)=x$ (red),
+the simple functions $\varphi_2$ (blue) below $f$ and
+$\psi_2=\varphi_2+\frac14$ (orange) above $f$; the dots are their values at
+$x=1$. The shaded area is $\int\varphi_2\,dm=\frac12(1-\frac14)=\frac38$, and
+$\int\psi_2\,dm=\frac38+\frac14=\frac58$. The number $\int f\,dm=\frac12$ lies
+between them.}
+\label{integral:fig:identity}
+\end{herefigure}
+\end{example}
+
+This computation is long for such a simple function. The results of the
+following sections replace it: first the rules below, then the monotone
+convergence theorem, then the comparison with the Riemann integral
+(\cref{integral:prop:riemann}), which brings back antiderivatives.
+
 \Needspace{8\baselineskip}
 \begin{proposition}[First properties]
 \label{integral:prop:first}
-Let $f,g\colon X\to[0,\infty]$ be measurable.
+Let $f,g\colon X\to[0,\infty]$ be measurable and $E,F\in\mathcal A$.
 \begin{enumerate}[label=(\roman*)]
   \item \emph{Monotonicity:} if $f\le g$, then $\int f\le\int g$; if
         $E\subset F$, then $\int_Ef\le\int_Ff$.
@@ -291,6 +432,9 @@ Let $f,g\colon X\to[0,\infty]$ be measurable.
 \end{enumerate}
 \end{proposition}
 
+Markov's inequality compares two areas:
+\cref{integral:fig:markov} shows a rectangle of height $t$ that fits under
+the graph of $f$.\withnextfigure
 \begin{herefigure}
 \begin{tikzpicture}[x=9cm,y=1.15cm]
   \fill[bookaccent!25] (0,0) rectangle (0.5,1);
@@ -324,6 +468,9 @@ f\,dm=3\cdot\frac13+\frac12\cdot\frac12=\frac54$ (a Riemann integral, by
 \label{integral:fig:markov}
 \end{herefigure}
 
+On a probability space, with $0<\int f<\infty$ and $t=2\int f$, the inequality
+says that $f$ is at least twice its mean with probability at most $\frac12$.
+
 \begin{proof}
 In each item, ``simple $\varphi$ below $f$'' means a simple function with
 $0\le\varphi\le f$, as in \cref{integral:def:nonnegative}. The items are
@@ -332,11 +479,15 @@ proved in the order (i), (ii), (iii), (vi), (iv), (v), because (iv) uses
 
 (i) If $f\le g$, every simple $\varphi$ below $f$ is below $g$. So the
 set of numbers whose supremum is $\int f$ is contained in the set whose
-supremum is $\int g$, and $\int f\le\int g$. If $E\subset F$, then
-$f\ind_E\le f\ind_F$, and the first part gives $\int_Ef\le\int_Ff$.
+supremum is $\int g$; hence $\int f\le\int g$.
+
+If $E\subset F$, then $f\ind_E\le f\ind_F$, and the first part gives
+$\int_Ef\le\int_Ff$.
 
 (ii) For $c=0$, $cf=0$ and both sides are $0$ (also when $\int f=\infty$,
-by the convention $0\cdot\infty=0$). Let $c>0$. A simple $\varphi$ is
+by the convention $0\cdot\infty=0$).
+
+Let $c>0$. A simple $\varphi$ is
 below $f$ if and only if the simple function $c\varphi$ is below $cf$, and
 $\int c\varphi=c\int\varphi$ (\cref{integral:prop:simple}(i)). Moreover
 every simple $\psi$ below $cf$ is of the form $c\varphi$, with
@@ -346,8 +497,11 @@ times the numbers whose supremum is $\int f$, and $\int cf=c\int f$.
 (iii) Let $E_t=\{f\ge t\}$, a measurable set. The simple function
 $t\ind_{E_t}$ is below $f$: on $E_t$ its value $t$ is at most $f$, and
 elsewhere it is $0$ (\cref{integral:fig:markov}). By the definition of
-$\int f$ as a supremum, $t\mu(E_t)=\int t\ind_{E_t}\le\int f$; divide by
-$t$.
+$\int f$ as a supremum,
+\[
+  t\,\mu(E_t)=\int t\ind_{E_t}\,d\mu\le\int f\,d\mu .
+\]
+Divide by $t$.
 
 (vi) Let $\mu(E)=0$ and let $\varphi=\sum_ic_i\ind_{A_i}$ (canonical
 form) be a simple function below $f\ind_E$. Then $\varphi=0$ outside
@@ -357,11 +511,12 @@ convention $0\cdot\infty=0$), and $\int\varphi=0$. Taking the supremum,
 $\int_Ef=0$.
 
 (iv) Suppose $f=0$ almost everywhere: there is a null set $N$ with $f=0$
-outside $N$. Then $f=f\ind_N$, so $\int f=\int_Nf=0$ by (vi). Conversely,
-suppose $\int f=0$. By (iii) with $t=\frac1n$, $\mu(\{f\ge\frac1n\})\le
-n\int f=0$ for every $n\ge1$. Since
-$\{f>0\}=\bigcup_{n\ge1}\{f\ge\frac1n\}$, a countable union of null sets,
-$\mu(\{f>0\})=0$: $f=0$ almost everywhere.
+outside $N$. Then $f=f\ind_N$, so $\int f=\int_Nf=0$ by (vi).
+
+Conversely, suppose $\int f=0$. By (iii) with $t=\frac1n$,
+$\mu(\{f\ge\frac1n\})\le n\int f=0$ for every $n\ge1$. The set
+$\{f>0\}=\bigcup_{n\ge1}\{f\ge\frac1n\}$ is a countable union of null sets;
+therefore $\mu(\{f>0\})=0$, that is, $f=0$ almost everywhere.
 
 (v) For every $n\ge1$, $\{f=\infty\}\subset\{f\ge n\}$, so by (iii)
 $\mu(\{f=\infty\})\le\frac1n\int f$. As $\int f<\infty$, the right side
@@ -380,6 +535,22 @@ By (iv) and (vi), sets of measure zero are invisible to the integral:
 \label{integral:sec:mct}
 % =====================================================================
 
+The supremum in \cref{integral:def:nonnegative} runs over \emph{all} simple
+functions below $f$. This is convenient for inequalities and awkward for
+equalities. For example, is $\int(f+g)=\int f+\int g$? If $\varphi$ and $\psi$
+are simple functions below $f$ and $g$, then $\varphi+\psi$ is below $f+g$; this
+gives $\int(f+g)\ge\int f+\int g$.
+
+But a simple function below $f+g$ need
+not be the sum of a simple function below $f$ and one below $g$. For $f(x)=x$
+and $g(x)=1-x$ on $[0,1]$, the constant function $1$ is below $f+g$, but it is
+the sum of a function below $f$ and one below $g$ only as $f+g$ itself, and
+$f$, $g$ are not simple. So the other inequality does not follow.
+
+It would be enough to know that one increasing sequence of simple functions
+$\varphi_n\uparrow f$ gives the integral: $\int f=\lim_n\int\varphi_n$. This is
+true, and the functions of the sequence need not even be simple.
+
 \begin{theorem}[Monotone convergence]
 \label{integral:thm:mct}
 Let $f_1\le f_2\le\dots$ be measurable functions $X\to[0,\infty]$ and
@@ -390,6 +561,11 @@ $f=\lim_nf_n=\sup_nf_n$. Then
 \end{theorem}
 
 \begin{proof}
+\emph{Path of the proof.} That the limit is at most $\int f$ is monotonicity.
+For the other inequality we compare $f_n$ with one simple function $\varphi$
+below $f$: on a set $E_n$ that grows to $X$, $f_n$ is nearly as large as
+$\varphi$.
+
 \emph{Step 1: the easy inequality.} The function $f$ is measurable
 (\cref{measurable-functions:thm:limits}). Since $f_n\le f_{n+1}\le f$,
 monotonicity (\cref{integral:prop:first}(i)) gives $\int f_n\le\int
@@ -429,13 +605,17 @@ t\varphi\ind_{E_n}$, monotonicity and \cref{integral:prop:first}(ii) give
 \cref{integral:prop:simple}(iii), $\nu(E)=\int_E\varphi\,d\mu$ is a
 measure. Since $E_n\uparrow X$, continuity from below
 (\cref{measure-spaces:prop:rules}) gives
-$\int_{E_n}\varphi=\nu(E_n)\to\nu(X)=\int\varphi$. Letting $n\to\infty$ in
-Step~3,
+\[
+  \int_{E_n}\varphi\,d\mu=\nu(E_n)\longrightarrow\nu(X)=\int\varphi\,d\mu .
+\]
+Letting $n\to\infty$ in the inequality of Step~3,
 \[
   L\ge t\int\varphi\,d\mu\qquad\text{for every }t\in(0,1) .
 \]
-Letting $t\to1$, $L\ge\int\varphi$. This holds for every simple $\varphi$
-with $0\le\varphi\le f$; taking the supremum over $\varphi$, $L\ge\int f$.
+Letting $t\to1$, $L\ge\int\varphi$.
+
+This holds for every simple $\varphi$ with $0\le\varphi\le f$. Taking the
+supremum over $\varphi$, $L\ge\int f$.
 \end{proof}
 
 \begin{intuition}
@@ -450,16 +630,23 @@ on $[0,1]$ and $\varphi=f=1$, the set $\{f_n\ge\varphi\}$ is empty for
 every $n$, whereas $\{f_n\ge t\varphi\}=[0,1]$ as soon as $1-\frac1n\ge t$.
 \end{intuition}
 
-Both hypotheses matter. For a \emph{decreasing} sequence the conclusion
-can fail: $f_n=\ind_{[n,\infty)}$ decreases to $0$ on $\R$, with $\int
-f_n\,dm=\infty$ for every $n$ (\cref{integral:exr:decreasing}).
+As an example take $f(x)=1/\sqrt x$ on $(0,1]$, with Lebesgue measure. This
+function is unbounded, so it is not Riemann integrable, whatever value it is
+given at $0$. The truncated functions $f_n=\min(f,n)$ are bounded, continuous,
+and increase to $f$.
 
-The functions must be non-negative for their integrals to be defined at
-this stage. For negative functions the conclusion can fail too, whatever
-definition is chosen: $-\ind_{[n,\infty)}$ \emph{increases} to $0$, whose
-integral is $0$, while the only reasonable value for the integral of
-$-\ind_{[n,\infty)}$ is $-\infty$, for every $n$.
-
+Since $1/\sqrt x\ge n$ if and only if $x\le1/n^2$, the graph of $f_n$ is
+horizontal, at height $n$, up to $x=1/n^2$, and is the graph of $f$ from there
+on. With the value $n$ at $0$, $f_n$ is continuous on $[0,1]$; so, by
+\cref{integral:prop:riemann} below, its integral may be computed with an
+antiderivative:
+\[
+  \int_{(0,1]}f_n\,dm=n\cdot\frac1{n^2}+\int_{1/n^2}^1x^{-1/2}\,dx
+  =\frac1n+\Bigl(2-\frac2n\Bigr)=2-\frac1n .
+\]
+By monotone convergence,
+$\int_{(0,1]}f\,dm=\lim_n\bigl(2-\frac1n\bigr)=2$
+(\cref{integral:fig:mct}).\withnextfigure
 \begin{herefigure}
 \begin{tikzpicture}[x=7cm,y=0.85cm]
   \begin{scope}
@@ -480,20 +667,29 @@ $-\ind_{[n,\infty)}$ is $-\infty$, for every $n$.
 \caption{Monotone convergence for $f(x)=1/\sqrt x$ on $(0,1]$ (red, dashed)
 and the truncations $f_n=\min(f,n)$ (blue), which increase to $f$. The graph
 of $f_n$ is horizontal, at height $n$, up to $x=1/n^2$, and is the graph of
-$f$ from there on. So
-$\int_0^1f_n\,dm=n\cdot\frac1{n^2}+\int_{1/n^2}^1x^{-1/2}\,dx=2-\frac1n$,
-that is, $\figval{mct-truncation}{int1}$, $\figval{mct-truncation}{int2}$,
+$f$ from there on. The integrals $2-\frac1n$ are
+$\figval{mct-truncation}{int1}$, $\figval{mct-truncation}{int2}$,
 $\frac53\approx\figval{mct-truncation}{int3}$ and
-$\figval{mct-truncation}{int4}$ for $n=1,2,3,4$, increasing to
-$\int_0^1f\,dm=2$, although $f$ is unbounded. Data and integrals from
+$\figval{mct-truncation}{int4}$ for $n=1,2,3,4$; they increase to
+$\int_{(0,1]}f\,dm=2$. Data and integrals from
 \texttt{tools/chapters\_02\_17\_figures.py}.}
 \label{integral:fig:mct}
 \end{herefigure}
 
-In \cref{integral:fig:mct} the limit function $f(x)=1/\sqrt x$ is
-unbounded, so it is not Riemann integrable, whatever value it is given at
-$0$; monotone convergence computes its integral as the limit of the
-integrals of the bounded functions $\min(f,n)$.
+Both hypotheses of the theorem matter: the sequence is increasing, and the
+functions are non-negative.
+
+\pagelabel{integral:par:decreasing}For a \emph{decreasing} sequence the
+conclusion can fail: on $\R$, the functions $f_n=\ind_{[n,\infty)}$ decrease to
+$0$, whose integral is $0$, while $\int f_n\,dm=\infty$ for every $n$.
+\Cref{integral:exr:decreasing} gives an example on $(0,1]$, and the condition
+under which decreasing sequences are allowed.
+
+Without $f_n\ge0$ the integrals are not even defined at this stage. For
+negative functions the conclusion can fail too, whatever definition is chosen:
+the functions $-\ind_{[n,\infty)}$ \emph{increase} to $0$, whose integral is
+$0$, while the only reasonable value for the integral of $-\ind_{[n,\infty)}$
+is $-\infty$, for every $n$.
 
 \Needspace{12\baselineskip}
 \begin{corollary}[Consequences of monotone convergence]
@@ -529,8 +725,8 @@ $\int(\varphi_n+\psi_n)=\int\varphi_n+\int\psi_n$ by
 \]
 
 (iii) By (ii) and induction on $N$, $\int\sum_{n\le N}f_n=\sum_{n\le
-N}\int f_n$. The partial sums $\sum_{n\le N}f_n$ are measurable and
-increase with $N$ to $\sum_{n=1}^{\infty}f_n$, because the $f_n$ are
+N}\int f_n$ for every $N$. The partial sums $\sum_{n\le N}f_n$ are measurable
+and increase with $N$ to $\sum_{n=1}^{\infty}f_n$, because the $f_n$ are
 non-negative. By monotone convergence,
 \[
   \int\sum_{n=1}^{\infty}f_n=\lim_{N\to\infty}\int\sum_{n\le N}f_n
@@ -546,16 +742,28 @@ for the integrals over $N$,
   =\int_{X\setminus N}g+\int_Ng=\int g .
 \]
 
-(v) First $\nu(\varnothing)=\int f\ind_\varnothing=\int0=0$. Let
-$E_1,E_2,\dots\in\mathcal A$ be pairwise disjoint with union $E$. Each
+(v) First $\nu(\varnothing)=\int f\ind_\varnothing=\int0=0$.
+
+Let $E_1,E_2,\dots\in\mathcal A$ be pairwise disjoint with union $E$. Each
 point of $E$ is in exactly one $E_n$, so $\ind_E=\sum_n\ind_{E_n}$ and
 $f\ind_E=\sum_nf\ind_{E_n}$. By (iii),
 \[
   \nu(E)=\int f\ind_E=\sum_n\int f\ind_{E_n}=\sum_n\nu(E_n).
 \]
-So $\nu$ is a measure. If $\mu(E)=0$, then $\nu(E)=\int_Ef=0$ by
-\cref{integral:prop:first}(vi).
+So $\nu$ is a measure.
+
+If $\mu(E)=0$, then $\nu(E)=\int_Ef=0$ by \cref{integral:prop:first}(vi).
 \end{proof}
+
+Here is (iii) with numbers. On $[0,\frac12]$ let $f_n(x)=x^{n-1}$, for
+$n\ge1$. The geometric series gives $\sum_{n\ge1}f_n(x)=\frac1{1-x}$, and
+$\int_{[0,1/2]}f_n\,dm=\frac1n\bigl(\frac12\bigr)^n$. So, with
+\cref{integral:prop:riemann} for the integrals,
+\[
+  \sum_{n=1}^{\infty}\frac1{n2^n}=\int_{[0,1/2]}\frac{dm(x)}{1-x}
+  =\Bigl[-\log(1-x)\Bigr]_0^{1/2}=\log2\approx0.6931 .
+\]
+The first four terms, $0.5+0.125+0.0417+0.0156$, already add up to $0.6823$.
 
 In (v), $f$ is called a \emph{density} of $\nu$ with respect to $\mu$. For
 $f=\ind_A$, with $A\in\mathcal A$, the measure $\nu$ is the restriction
@@ -575,6 +783,11 @@ the distribution function of the exponential distribution of
 
 \Cref{ch:signed-rn} characterises the finite measures that have a density
 with respect to a given $\sigma$-finite measure.
+
+The next two lemmas are used all the time. The first one says that integrating
+over a set $A$ is the same as integrating over the whole space for the measure
+that only counts what lies in $A$. The second one says that sliding a graph
+along the axes does not change the integral.
 
 \begin{lemma}[Integrals for a restricted measure]
 \label{integral:lem:restriction}
@@ -615,24 +828,34 @@ $\int h(x+y)\,dx=\int h(x)\,dx$.
 \end{lemma}
 
 \begin{proof}
-Write $h_y(x)=h(x+y)$. For a set $E\subset\R^d$, $E-y=\{x-y:x\in E\}$ is
-the translate of $E$ by $-y$, and $x\in E-y$ if and only if $x+y\in E$.
+Write $h_y$ for the function $x\mapsto h(x+y)$. For a set $E\subset\R^d$, let
+$E-y=\{x-y:x\in E\}$ be the translate of $E$ by $-y$; then $x\in E-y$ if and
+only if $x+y\in E$. For example, if $h=\ind_{[0,1]}$ on $\R$ and $y=3$, then
+$h_y=\ind_{[-3,-2]}$.
 
 \emph{Measurability.} For $a\in\R$, $h(x+y)>a$ if and only if $x+y\in
 \{h>a\}$; so $\{h_y>a\}=\{h>a\}-y$. A translate of a measurable set is
 measurable (\cref{measurable-sets:lem:invariance}); therefore $h_y$ is
 Lebesgue measurable.
 
-\emph{The formula}, in three steps: indicator functions, simple functions,
-non-negative measurable functions. For $h=\ind_E$,
-$h_y=\ind_{E-y}$, so the left side is $m(E-y)$, which equals $m(E)$ by
-\cref{measurable-sets:lem:invariance}. If $h=\sum_ia_i\ind_{E_i}$ is
-simple and non-negative, then $h_y=\sum_ia_i\ind_{E_i-y}$ and, by
-\cref{integral:prop:simple}(i), $\int h_y=\sum_ia_i\,m(E_i-y)=
-\sum_ia_i\,m(E_i)=\int h$. For a measurable $h\ge0$, take simple functions
-$0\le\varphi_n\uparrow h$; then $0\le(\varphi_n)_y\uparrow h_y$, and by
-monotone convergence on both sides,
-$\int h_y=\lim_n\int(\varphi_n)_y=\lim_n\int\varphi_n=\int h$.
+\emph{The formula for indicators.} For $h=\ind_E$ with $E$ measurable,
+$h_y=\ind_{E-y}$. So $\int h_y\,dm=m(E-y)$, which equals $m(E)=\int h\,dm$ by
+\cref{measurable-sets:lem:invariance}.
+
+\emph{The formula for simple functions.} If $h=\sum_ia_i\ind_{E_i}$ with
+$a_i\ge0$, then $h_y=\sum_ia_i\ind_{E_i-y}$ and, by the first case,
+\[
+  \int h_y\,dm=\sum_ia_i\,m(E_i-y)=\sum_ia_i\,m(E_i)=\int h\,dm .
+\]
+
+\emph{The formula for measurable $h\ge0$.} Take simple functions
+$0\le\varphi_n\uparrow h$ (\cref{measurable-functions:thm:approximation}). Then
+$0\le(\varphi_n)_y\uparrow h_y$. By monotone convergence on both sides, and by
+the second case,
+\[
+  \int h_y\,dm=\lim_n\int(\varphi_n)_y\,dm=\lim_n\int\varphi_n\,dm=\int h\,dm .
+  \qedhere
+\]
 \end{proof}
 
 \begin{keyidea}[The standard machine]
@@ -689,25 +912,29 @@ $0\le f-\varphi_n<2^{-n}$ on $[0,1]$, $0\le\int f-\int\varphi_n\le2^{-n}$
         The functions $\ind_{\{r_1,\dots,r_k\}}$ of
         \cref{why-measure:ex:increasing} increase to it, with integrals
         $0$, and monotone convergence confirms $\lim_k\int=\int\lim_k$.
-  \item \emph{Singular at every rational.} For the function
-        $f=\sum_k2^{-k}g_k$ of \cref{why-measure:ex:everywhere-singular},
-        which is unbounded on every interval
-        (here $r_1,r_2,\dots$ are the rationals of $[0,1)$, and
-        $g_k(x)=(x-r_k)^{-1/2}$ for $x>r_k$, $g_k(x)=0$ for $x\le r_k$),
-        \cref{integral:cor:mct}(iii) gives
-        $\int_{[0,1]}f\,dm=\sum_k2^{-k}\int_{[0,1]}g_k\,dm$. On
-        $[r_k+\frac1n,1]$, $g_k$ is continuous, with antiderivative
-        $2\sqrt{x-r_k}$, and
-        $g_k\ind_{[r_k+1/n,1]}\uparrow g_k$ on $[0,1]$ as $n\to\infty$; by
-        monotone convergence, then \cref{integral:prop:riemann},
+  \item \emph{Singular at every rational.} Recall the function
+        $f=\sum_k2^{-k}g_k$ of \cref{why-measure:ex:everywhere-singular}:
+        $r_1,r_2,\dots$ are the rationals of $[0,1)$, and
+        $g_k(x)=(x-r_k)^{-1/2}$ for $x>r_k$, $g_k(x)=0$ for $x\le r_k$. The
+        function $f$ is unbounded on every interval contained in $[0,1]$.
+
+        By \cref{integral:cor:mct}(iii),
+        $\int_{[0,1]}f\,dm=\sum_k2^{-k}\int_{[0,1]}g_k\,dm$. It remains to
+        compute the integral of $g_k$.
+
+        For $n$ so large that $r_k+\frac1n<1$, the function $g_k$ is
+        continuous on $[r_k+\frac1n,1]$, with antiderivative
+        $2\sqrt{x-r_k}$; and $g_k\ind_{[r_k+1/n,1]}\uparrow g_k$ on $[0,1]$ as
+        $n\to\infty$. By monotone convergence, then
+        \cref{integral:prop:riemann},
         \begin{align*}
           \int_{[0,1]}g_k\,dm&=\lim_n\int_{r_k+1/n}^{1}g_k
           =\lim_n\Bigl[2\sqrt{x-r_k}\Bigr]_{r_k+1/n}^{1}\\
           &=\lim_n\Bigl(2\sqrt{1-r_k}-\frac2{\sqrt n}\Bigr)
           =2\sqrt{1-r_k}\le2 .
         \end{align*}
-        So $\int_{[0,1]}f\,dm\le\sum_k2^{-k}\cdot2=2$, and by
-        \cref{integral:prop:first}(v) $f$ is finite almost everywhere,
+        Hence $\int_{[0,1]}f\,dm\le\sum_k2^{-k}\cdot2=2$. Therefore, by
+        \cref{integral:prop:first}(v), $f$ is finite almost everywhere,
         although it is unbounded on every interval.
 \end{enumerate}
 \end{example}
@@ -716,6 +943,20 @@ $0\le f-\varphi_n<2^{-n}$ on $[0,1]$, $0\le\int f-\int\varphi_n\le2^{-n}$
 \section{Fatou's lemma}
 \label{integral:sec:fatou}
 % =====================================================================
+
+What remains of monotone convergence when the sequence $(f_n)$ is not
+increasing? The limit of $f_n(x)$ may not exist. The lower limit always
+exists in $[0,\infty]$; recall that
+\[
+  \liminf_{n\to\infty}a_n=\lim_{k\to\infty}\,\inf_{n\ge k}a_n .
+\]
+
+Take two functions in turn: on $[0,1]$, let $f_n=\ind_{[0,1/3]}$ for odd $n$ and
+$f_n=\ind_{(1/3,1]}$ for even $n$. Every $x$ is infinitely often outside the
+interval in question, so $\liminf_nf_n(x)=0$. The integrals $\int f_n\,dm$ are
+$\frac13$ and $\frac23$ in turn, and their lower limit is $\frac13$. So the
+integral of the lower limit, $0$, is smaller than the lower limit of the
+integrals. The next theorem says that it is never larger.
 
 \begin{theorem}[Fatou's lemma]
 \label{integral:thm:fatou}
@@ -726,19 +967,25 @@ For measurable $f_n\colon X\to[0,\infty]$,
 \end{theorem}
 
 \begin{proof}
+We replace the sequence $(f_n)$ by an increasing one with the limit
+$\liminf_nf_n$, to which monotone convergence applies.
+
 For $k\ge1$ let $g_k=\inf_{n\ge k}f_n$. Each $g_k$ is measurable and
-non-negative (\cref{measurable-functions:thm:limits}); the sequence
+non-negative (\cref{measurable-functions:thm:limits}). The sequence
 $(g_k)$ increases, because the infimum is taken over fewer and fewer
-functions; and by the definition of the lower limit,
-$\lim_kg_k=\sup_kg_k=\liminf_nf_n$. So monotone convergence applies to
+functions. By the definition of the lower limit,
+$\lim_kg_k=\liminf_nf_n$. So monotone convergence applies to
 $(g_k)$:
 \[
   \int\liminf_nf_n\,d\mu=\lim_{k\to\infty}\int g_k\,d\mu .
 \]
 Now compare $\int g_k$ with the integrals of the $f_n$. For every $n\ge
-k$, $g_k\le f_n$, hence $\int g_k\le\int f_n$ by monotonicity; taking the
-infimum over $n\ge k$, $\int g_k\le\inf_{n\ge k}\int f_n$. Letting
-$k\to\infty$,
+k$, $g_k\le f_n$, hence $\int g_k\le\int f_n$ by monotonicity. Taking the
+infimum over $n\ge k$,
+\[
+  \int g_k\,d\mu\le\inf_{n\ge k}\int f_n\,d\mu .
+\]
+Letting $k\to\infty$,
 \[
   \int\liminf_nf_n\,d\mu=\lim_k\int g_k\,d\mu
   \le\lim_k\inf_{n\ge k}\int f_n\,d\mu=\liminf_n\int f_n\,d\mu . \qedhere
@@ -782,15 +1029,17 @@ functions on $[0,1]$ whose graph is a triangle of base $[0,\frac1n]$ and
 height $2n$ (\cref{integral:fig:envelope} below shows $f_1,\dots,f_4$).
 They satisfy $f_n(x)\to0$ for every $x$ (for $x>0$, $f_n(x)=0$ as soon as
 $\frac1n\le x$) and $\int f_n\,dm=\frac12\cdot\frac1n\cdot2n=1$
-(\cref{integral:prop:riemann}). So $\int\liminf_nf_n=0$ and
-$\liminf_n\int f_n=1$: Fatou's inequality reads $0\le1$, and is strict.
-For non-negative functions, mass can disappear in the limit, but not
-appear.
+(\cref{integral:prop:riemann}).
 
-On $\R$, the functions
-$\ind_{[n,n+1]}$ do the same by escaping to infinity: they tend to $0$ at
-every point and each has integral $1$. For functions of both signs the
-inequality can fail (\cref{integral:exr:fatou-sign}).
+So $\int\liminf_nf_n=0$ and $\liminf_n\int f_n=1$: Fatou's inequality reads
+$0\le1$, and is strict. For non-negative functions, mass can disappear in the
+limit, but not appear.
+
+On $\R$, the functions $\ind_{[n,n+1]}$ do the same by escaping to infinity:
+they tend to $0$ at every point and each has integral $1$.
+
+For functions that are not non-negative the inequality can fail
+(\cref{integral:exr:fatou-sign}).
 \end{example}
 
 % =====================================================================
@@ -798,10 +1047,72 @@ inequality can fail (\cref{integral:exr:fatou-sign}).
 \label{integral:sec:integrable}
 % =====================================================================
 
-For a measurable $f\colon X\to[-\infty,\infty]$ write $f=f^+-f^-$ with
-$f^+=\max(f,0)$ and $f^-=\max(-f,0)$; these and $|f|=f^++f^-$ are
-non-negative and measurable by
-\cref{measurable-functions:lem:extended-operations}.
+How should a function with values of both signs be integrated? The area below
+the axis should count negatively. For a measurable
+$f\colon X\to[-\infty,\infty]$ let
+\[
+  f^+=\max(f,0),\qquad f^-=\max(-f,0) .
+\]
+At each point at most one of the two numbers $f^+(x)$, $f^-(x)$ is not $0$, and
+\[
+  f=f^+-f^-,\qquad|f|=f^++f^- .
+\]
+The functions $f^+$, $f^-$ and $|f|$ are non-negative and measurable
+(\cref{measurable-functions:lem:extended-operations}), so their integrals are
+defined.
+
+For $f(x)=\sin x$ on $[0,2\pi]$, $f^+$ is the arch over $[0,\pi]$, and $f^-$ is
+the arch below the axis over $[\pi,2\pi]$, turned upwards
+(\cref{integral:fig:parts}).\withnextfigure
+\begin{herefigure}
+\noindent
+\begin{tikzpicture}[x=0.92cm,y=1.5cm]
+  \fill[bookaccent!22] (0,0) -- plot[domain=0:3.14159,samples=50]
+    (\x,{sin(deg(\x))}) -- cycle;
+  \fill[bookpitfall!20] (3.14159,0) -- plot[domain=3.14159:6.28319,samples=50]
+    (\x,{sin(deg(\x))}) -- cycle;
+  \draw[->] (0,0) -- (6.8,0) node[right] {$x$};
+  \draw[->] (0,-1.15) -- (0,1.35);
+  \draw[thick,domain=0:6.28319,samples=100] plot (\x,{sin(deg(\x))});
+  \foreach \y in {1,-1} {\draw (0.05,\y) -- (-0.05,\y);
+    \node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \node[below,font=\scriptsize] at (2.95,0) {$\pi$};
+  \node[above,font=\scriptsize] at (6.28319,0) {$2\pi$};
+  \node[font=\scriptsize,anchor=west] at (2.45,0.75) {$f$};
+  \node[bookaccent,font=\scriptsize] at (1.5708,0.4) {$+2$};
+  \node[bookpitfall,font=\scriptsize] at (4.7124,-0.4) {$-2$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=0.92cm,y=1.5cm]
+  \fill[bookaccent!22] (0,0) -- plot[domain=0:3.14159,samples=50]
+    (\x,{sin(deg(\x))}) -- cycle;
+  \fill[bookpitfall!20] (3.14159,0) -- plot[domain=3.14159:6.28319,samples=50]
+    (\x,{-sin(deg(\x))}) -- cycle;
+  \draw[->] (0,0) -- (6.8,0) node[right] {$x$};
+  \draw[->] (0,-1.15) -- (0,1.35);
+  \draw[very thick,bookaccent,domain=0:3.14159,samples=50]
+    plot (\x,{sin(deg(\x))}) -- (6.28319,0);
+  \draw[very thick,densely dashed,bookpitfall] (0,0) -- (3.14159,0)
+    plot[domain=3.14159:6.28319,samples=50] (\x,{-sin(deg(\x))});
+  \draw (0.05,1) -- (-0.05,1);
+  \node[left,font=\scriptsize] at (0,1) {$1$};
+  \node[below,font=\scriptsize] at (3.14159,0) {$\pi$};
+  \node[below,font=\scriptsize] at (6.28319,0) {$2\pi$};
+  \node[bookaccent,font=\scriptsize,anchor=west] at (2.45,0.75) {$f^+$};
+  \node[bookpitfall,font=\scriptsize,anchor=west] at (5.6,0.75) {$f^-$};
+  \node[bookaccent,font=\scriptsize] at (1.5708,0.4) {$2$};
+  \node[bookpitfall,font=\scriptsize] at (4.7124,0.4) {$2$};
+\end{tikzpicture}
+\caption{Left: the function $f(x)=\sin x$ on $[0,2\pi]$ (black), with the
+region above the axis (blue) and the region below the axis (red). Right: its
+positive part $f^+$ (blue) and its negative part $f^-$ (red, dashed), both
+non-negative. The numbers are the areas, counted negatively on the left when the
+region is below the axis: $\int f^+\,dm=\int f^-\,dm=\int_0^\pi\sin x\,dx=2$.}
+\label{integral:fig:parts}
+\end{herefigure}
+
+The integral of $f$ will be the difference $\int f^+-\int f^-$. A difference of
+two numbers of $[0,\infty]$ has a meaning only if they are not both infinite;
+the next lemma gives a condition under which both are finite.
 
 \begin{lemma}
 \label{integral:lem:parts}
@@ -823,46 +1134,62 @@ $\int|f|\,d\mu<\infty$, and then its integral is
   \int f\,d\mu=\int f^+\,d\mu-\int f^-\,d\mu\in\R ,
 \]
 a difference of two finite numbers by \cref{integral:lem:parts}. We write
-$\mathcal L^1(\mu)$ for the set of integrable functions, and, for
-$E\in\mathcal A$, $\int_Ef\,d\mu=\int f\ind_E\,d\mu$: the function
-$f\ind_E$ is measurable, with $(f\ind_E)^\pm=f^\pm\ind_E$
+$\mathcal L^1(\mu)$ for the set of integrable functions.
+
+\emph{Integral over a set.} For $f\in\mathcal L^1(\mu)$ and $E\in\mathcal A$,
+let
+\[
+  \int_Ef\,d\mu=\int f\ind_E\,d\mu .
+\]
+The function $f\ind_E$ is measurable, with $(f\ind_E)^\pm=f^\pm\ind_E$
 (\cref{measurable-functions:lem:extended-operations}(i)), and integrable
 since $|f\ind_E|\le|f|$.
 
-For a function $h\colon E\to[-\infty,\infty]$ defined only on a set
-$E\in\mathcal A$, measurable for the trace $\sigma$-algebra
-(\cref{measure-spaces:def:trace}), let $\tilde h$ be its extension by $0$,
-measurable on $X$ by
-\cref{measurable-functions:lem:extended-operations}(iii). Then $h$ is
-\emph{integrable on $E$} if $\tilde h$ is integrable, and $\int_Eh\,d\mu=
-\int\tilde h\,d\mu$, when $\tilde h$ is integrable or $h\ge0$. If $h$ is
-the restriction to $E$ of a measurable $f$ on $X$, then $\tilde h=
-f\ind_E$, so this is the integral $\int_Ef\,d\mu$ defined above.
+\emph{Functions defined only on a set.} Let $h\colon E\to[-\infty,\infty]$ be
+defined on a set $E\in\mathcal A$, and measurable for the trace
+$\sigma$-algebra (\cref{measure-spaces:def:trace}). Let $\tilde h$ be its
+extension by $0$: $\tilde h=h$ on $E$ and $\tilde h=0$ on $X\setminus E$, a
+measurable function on $X$
+(\cref{measurable-functions:lem:extended-operations}(iii)). Then $h$ is
+\emph{integrable on $E$} if $\tilde h$ is integrable. When $\tilde h$ is
+integrable or $h\ge0$, we put
+\[
+  \int_Eh\,d\mu=\int\tilde h\,d\mu .
+\]
 \end{definition}
 
+The two notations agree: if $h$ is the restriction to $E$ of a measurable
+function $f$ on $X$, then $\tilde h=f\ind_E$, so $\int_Eh\,d\mu$ is
+$\int_Ef\,d\mu$.
+
 So $\int f\,d\mu$ has a meaning in two cases: $f\ge0$, with a value in
-$[0,\infty]$, or $f$ integrable, with a value in $\R$. When exactly one of
-$\int f^+$ and $\int f^-$ is infinite, some books (Axler,
+$[0,\infty]$, or $f$ integrable, with a value in $\R$.
+
+When exactly one of $\int f^+$ and $\int f^-$ is infinite, some books (Axler,
 Definition~3.18) set $\int f=+\infty$ or $-\infty$; for a function of both
 signs we do not use this extension.
 
-\pagelabel{integral:par:translation-integrable}For instance, translation
-invariance (\cref{integral:lem:translation}) extends to integrable $h$ on
-$\R^d$. The positive and negative parts of $h(\cdot+y)$ are
-$h^+(\cdot+y)$ and $h^-(\cdot+y)$, which are measurable and whose integrals
-are those of $h^+$ and $h^-$, hence finite. So $h(\cdot+y)$ is integrable,
-and $\int h(x+y)\,dx=\int h(x)\,dx$.
+\pagelabel{integral:par:translation-integrable}Results on non-negative
+functions extend to integrable functions through the two parts. For instance,
+let $h$ be an integrable function on $\R^d$ and $y\in\R^d$. The positive and
+negative parts of $h(\cdot+y)$ are $h^+(\cdot+y)$ and $h^-(\cdot+y)$. By
+\cref{integral:lem:translation} these functions are measurable, and their
+integrals are those of $h^+$ and $h^-$, hence finite. So $h(\cdot+y)$ is
+integrable, and $\int h(x+y)\,dx=\int h(x)\,dx$.
 
-An integrable function is finite almost everywhere
-(\cref{integral:prop:first}(v)); changing it on a null set, in a way that
-keeps it measurable, changes neither integrability nor the integral
-(\cref{integral:cor:mct}(iv), applied to $f^\pm$). For instance setting it
-to $0$ on the measurable null set $\{|f|=\infty\}$, that is replacing $f$
-by $f\ind_{\{|f|<\infty\}}$, is such a change; so we may and do assume
-integrable functions real-valued when adding them. (Without
-measurability the statement fails in a space that is not complete:
+\paragraph{Null sets.} Let $f$ be integrable. If $f$ is changed on a null set,
+in a way that keeps it measurable, then neither its integrability nor its
+integral changes (\cref{integral:cor:mct}(iv), applied to $f^+$ and $f^-$).
+(Without measurability the statement fails in a space that is not complete:
 \cref{measurable-functions:exr:ae-limit}.)
 
+This removes the infinite values. The set $\{|f|=\infty\}$ is measurable, and it
+is null because $|f|$ has a finite integral (\cref{integral:prop:first}(v)).
+Replacing $f$ by $f\ind_{\{|f|<\infty\}}$ gives a real-valued function with the
+same integral. So we may and do assume that integrable functions are
+real-valued when we add them; $\infty-\infty$ does not occur.
+
+\Needspace{9\baselineskip}
 \begin{theorem}[Linearity and monotonicity]
 \label{integral:thm:linearity}
 Let $f,g\in\mathcal L^1(\mu)$ be real-valued and $c\in\R$. Then $f+g$ and
@@ -875,6 +1202,9 @@ $\bigl|\int f\bigr|\le\int|f|$.
 \end{theorem}
 
 \begin{proof}
+The definition rests on positive and negative parts, so each statement is
+brought back to non-negative functions.
+
 \emph{Sum: integrability.} The functions $f+g$ and $cf$ are measurable
 (\cref{measurable-functions:thm:algebra}). Since $|f+g|\le|f|+|g|$,
 monotonicity (\cref{integral:prop:first}(i)) and additivity
@@ -930,13 +1260,19 @@ and additivity for $|f|=f^++f^-$,
 \]
 \end{proof}
 
-For example, on $[0,2\pi]$ with Lebesgue measure, $f=\sin$ is integrable,
-with $f^+=\sin\cdot\ind_{[0,\pi]}$ and $f^-=-\sin\cdot\ind_{[\pi,2\pi]}$.
-By \cref{integral:prop:riemann} below, $\int f^+=\int_0^\pi\sin x\,dx=2$
-and $\int f^-=2$; so $\int f=2-2=0$, while $\int|f|=2+2=4$: the
-inequality $|\int f|\le\int|f|$ is strict as soon as $f$ takes both
-signs on sets of positive measure. In contrast, $f(x)=\frac1x$ on
-$(0,1]$ is measurable and not integrable, since $\int|f|\,dm=\infty$.
+For example, the function $f=\sin$ on $[0,2\pi]$ of \cref{integral:fig:parts}
+is integrable, with $f^+=\sin\cdot\ind_{[0,\pi]}$ and
+$f^-=-\sin\cdot\ind_{[\pi,2\pi]}$. By \cref{integral:prop:riemann} below,
+$\int f^+=\int_0^\pi\sin x\,dx=2$ and $\int f^-=2$. So
+\[
+  \int f=2-2=0,\qquad\int|f|=2+2=4 .
+\]
+The inequality $|\int f|\le\int|f|$ is strict as soon as $f$ takes both signs
+on sets of positive measure: then $\int f^+$ and $\int f^-$ are both positive,
+and the absolute value of their difference is smaller than their sum.
+
+In contrast, $f(x)=\frac1x$ on $(0,1]$ is measurable and not integrable, since
+$\int|f|\,dm=\infty$.
 
 \begin{pitfall}[Integrability needs measurability]
 $|f|$ can be measurable when $f$ is not
@@ -944,11 +1280,13 @@ $|f|$ can be measurable when $f$ is not
 not make $f$ integrable: measurability of $f$ is part of the definition.
 
 And $\int f$ is not defined when $\int f^+=\int f^-=\infty$, even though
-it might be tempting to cancel. The function $f(x)=\frac{\sin x}{x}$ on
-$(0,\infty)$ is of this kind. Indeed (the pitfall \emph{Conditional
-convergence}, p.~\pageref{why-measure:pitfall:sinc}), as $c\to\infty$ the
-sum of $\int_{(0,c]}f^+$ and $\int_{(0,c]}f^-$ tends to $\infty$, while
-their difference has a finite limit; so both tend to $\infty$.
+it might be tempting to cancel.
+
+The function $f(x)=\frac{\sin x}{x}$ on $(0,\infty)$ is of this kind. As
+$c\to\infty$, the sum of $\int_{(0,c]}f^+$ and $\int_{(0,c]}f^-$ tends to
+$\infty$, while their difference has a finite limit (the pitfall
+\emph{Conditional convergence}, p.~\pageref{why-measure:pitfall:sinc}). So
+both tend to $\infty$, and $\int f^+=\int f^-=\infty$.
 \end{pitfall}
 
 \Needspace{14\baselineskip}
@@ -956,6 +1294,16 @@ their difference has a finite limit; so both tend to $\infty$.
 \section{The dominated convergence theorem}
 \label{integral:sec:dct}
 % =====================================================================
+
+Let $f_n(x)\to f(x)$ for every $x$. For the tents of
+\cref{integral:ex:fatou-strict} the integrals $\int f_n=1$ do not converge to
+$\int f=0$: the mass concentrates near $0$ and is lost in the limit. For the
+functions $\ind_{[n,n+1]}$ it is lost at infinity.
+
+Both accidents are excluded if all the graphs stay below the graph of one
+function $g$ with a finite integral: then only the finite mass $\int g$ is
+available, and there is no room for a mass that moves away for ever. The limit
+and the integral may then be exchanged, for functions of any sign.
 
 \begin{theorem}[Dominated convergence]
 \label{integral:thm:dct}
@@ -974,24 +1322,34 @@ $f_n-f$ is given the value $0$ on the null set where $f_n$ or $f$ is
 infinite, and $\infty-\infty$ does not occur.
 
 \begin{proof}
+\emph{Path of the proof.} We first arrange that everything holds at every
+point. Then Fatou's lemma, applied to the non-negative functions
+$2g-|f_n-f|$, gives $\int|f_n-f|\to0$, and the rest follows by linearity.
+
 \emph{Step 1: removing the exceptional sets.} There are countably many
-exceptional sets: the set where $f_n(x)$ does not converge to $f(x)$; for
-each $n$, the set where $|f_n|>g$; and the set where $g=\infty$, which is
-null because $g$ is integrable (\cref{integral:prop:first}(v)). Each of
-them lies in a measurable null set; let $N$ be the union of these null
-sets, a null set. Replace $f_n$, $f$ and $g$ by $0$ on $N$, that is,
-multiply them by $\ind_{X\setminus N}$. The new functions are measurable
-(\cref{measurable-functions:lem:extended-operations}(i)), and no integral
-in the statement changes (\cref{integral:cor:mct}(iv), applied to positive
-and negative parts). So we may assume that $f_n(x)\to f(x)$ and
+exceptional sets:
+\begin{itemize}
+  \item the set where $f_n(x)$ does not converge to $f(x)$;
+  \item for each $n$, the set where $|f_n|>g$;
+  \item the set where $g=\infty$, which is null because $g$ is integrable
+        (\cref{integral:prop:first}(v)).
+\end{itemize}
+Each of them lies in a measurable null set. The union $N$ of these countably
+many null sets is a null set.
+
+Replace $f_n$, $f$ and $g$ by $0$ on $N$, that is, multiply them by
+$\ind_{X\setminus N}$. The new functions are measurable
+(\cref{measurable-functions:lem:extended-operations}(i)), and no integral in
+the statement changes (\cref{integral:cor:mct}(iv), applied to positive and
+negative parts). So we may assume that $f_n(x)\to f(x)$ and
 $|f_n(x)|\le g(x)<\infty$ for \emph{every} $x$ and every $n$.
 
 \emph{Step 2: $f$ is integrable.} Letting $n\to\infty$ in $|f_n(x)|\le
 g(x)$ gives $|f|\le g$, so $\int|f|\le\int g<\infty$.
 
-\emph{Step 3: Fatou's lemma for $2g-|f_n-f|$.} Fatou's lemma needs
-non-negative functions; $|f_n-f|$ is non-negative, but the lemma applied
-to it would give a bound from below, which is useless here. Instead, since
+\emph{Step 3: Fatou's lemma for $2g-|f_n-f|$.} We look for an upper bound of
+$\int|f_n-f|$. Fatou's lemma for the functions $|f_n-f|$ themselves would only
+give a lower bound. A minus sign turns one into the other: since
 $|f_n-f|\le|f_n|+|f|\le2g$, the functions
 \[
   h_n=2g-|f_n-f|
@@ -1002,13 +1360,13 @@ Fatou's lemma,
   \int2g\,d\mu=\int\liminf_nh_n\,d\mu\le\liminf_n\int h_n\,d\mu .
 \]
 By linearity ($2g$ and $|f_n-f|$ are integrable), $\int h_n=\int2g-\int
-|f_n-f|$; and for a real number $c$ and a bounded real sequence $(a_n)$,
+|f_n-f|$. For a real number $c$ and a bounded real sequence $(a_n)$,
 $\liminf_n(c-a_n)=c-\limsup_na_n$. So the right side equals
 $\int2g-\limsup_n\int|f_n-f|$, and
 \[
   \int2g\,d\mu\le\int2g\,d\mu-\limsup_n\int|f_n-f|\,d\mu .
 \]
-Since $\int2g<\infty$, it can be subtracted from both sides:
+Since $\int2g$ is finite, it can be subtracted from both sides:
 $\limsup_n\int|f_n-f|\le0$. As these integrals are non-negative,
 $\int|f_n-f|\,d\mu\to0$.
 
@@ -1040,10 +1398,14 @@ set $A=\{g<\infty\}$ has a null complement. For $x\in A$ the series
 $\sum_nf_n(x)$ converges absolutely.
 
 \emph{Step 2: dominated convergence for the partial sums.} Let
-$S_N=\sum_{n\le N}f_n\ind_A$. These functions are measurable; they
-converge at every point to $f=(\sum_nf_n)\ind_A$, which is therefore
-measurable; and $|S_N|\le\sum_{n\le N}|f_n|\le g$. By dominated
-convergence, $f$ is integrable and $\int f=\lim_N\int S_N$.
+$S_N=\sum_{n\le N}f_n\ind_A$. These functions are measurable. They
+converge at every point to $f$, the function equal to $\sum_nf_n$ on $A$ and to
+$0$ outside $A$; so $f$ is measurable
+(\cref{measurable-functions:thm:limits}). Moreover
+\[
+  |S_N|\le\sum_{n\le N}|f_n|\le g\qquad\text{for every }N .
+\]
+By dominated convergence, $f$ is integrable and $\int f=\lim_N\int S_N$.
 
 \emph{Step 3: the value.} Since $f_n\ind_A=f_n$ almost everywhere, $\int
 f_n\ind_A=\int f_n$. By linearity,
@@ -1053,6 +1415,15 @@ f_n\ind_A=\int f_n$. By linearity,
   \qedhere
 \]
 \end{proof}
+
+For example, on $[0,\frac12]$ let $f_n(x)=(-x)^{n-1}$, so that
+$\sum_nf_n(x)=\frac1{1+x}$. After \cref{integral:cor:mct} we found
+$\sum_n\int|f_n|\,dm=\sum_n\frac1{n2^n}=\log2$, which is finite. Therefore, by
+the corollary,
+\[
+  \sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n2^n}=\int_{[0,1/2]}\frac{dm(x)}{1+x}
+  =\log\tfrac32\approx0.4055 .
+\]
 
 The hypothesis is on $\sum_n\int|f_n|$, not on $\sum_n\int f_n$. Without
 absolute values the conclusion can fail: on $[0,1]$, with the tents
@@ -1137,25 +1508,9 @@ label is at the left end of its curve.}
 \end{herefigure}
 \end{example*}
 
-\begin{keyidea}[Three convergence theorems]
-\begin{itemize}
-  \item \emph{Monotone convergence}: increasing, non-negative; no other
-        condition; the integral of the limit may be $+\infty$.
-  \item \emph{Fatou}: non-negative; only an inequality, mass can be lost
-        but not created.
-  \item \emph{Dominated convergence}: any sign, pointwise a.e.; one
-        integrable function above all $|f_n|$.
-\end{itemize}
-The last condition cannot be dropped. The tents $f_n$ of
-\cref{why-measure:ex:spike} tend to $0$ with integrals $1$; no integrable
-function dominates them, since $\sup_nf_n(x)\ge\frac1{4x}$ on
-$(0,\frac12]$ and $x\mapsto\frac1{4x}$ is not integrable there
-(\cref{integral:fig:envelope}).
-
-Domination is a sufficient condition, not a necessary one:
-$\int|f_n-f|\to0$ can hold for a sequence that no integrable function
-dominates (\cref{convergence:exr:ui-not-dominated}).
-\end{keyidea}
+The domination cannot be dropped: the tents tend to $0$ and their integrals are
+$1$. So no integrable function dominates them. The next example shows directly
+why: everything above all the tents has an infinite integral.
 
 \begin{example*}[No integrable function dominates the tents]
 \pagelabel{integral:box:envelope}
@@ -1164,27 +1519,28 @@ $f_n(x)=4n^2x$ for $0\le x\le\frac1{2n}$. Let $F=\sup_nf_n$. If a function
 $g$ satisfies $f_n\le g$ almost everywhere, for every $n$, then $g\ge F$
 almost everywhere, because a countable union of null sets is null.
 
-We show that $F(x)\ge\frac1{4x}$ for $0<x\le\frac12$. Fix such an $x$ and
-let
-$n=\lfloor\frac1{2x}\rfloor$, an integer with $n\ge1$ and $n\le\frac1{2x}$,
-that is, $x\le\frac1{2n}$. Then $f_n(x)=4n^2x$. Moreover $n\ge\frac1{4x}$:
-if $x\le\frac14$, then $n>\frac1{2x}-1\ge\frac1{2x}-\frac1{4x}=\frac1{4x}$
-(as $1\le\frac1{4x}$); if $\frac14<x\le\frac12$, then
-$n=1>\frac1{4x}$. Hence
+\emph{A bound from below for $F$.} We show that $F(x)\ge\frac1{4x}$ for
+$0<x\le\frac12$. Fix such an $x$ and choose the tent
+$n=\lfloor\frac1{2x}\rfloor$. This integer satisfies $n\ge1$ and
+$n\le\frac1{2x}$, that is, $x\le\frac1{2n}$; so $f_n(x)=4n^2x$.
+
+Moreover $n\ge\frac1{4x}$. If $x\le\frac14$, then $1\le\frac1{4x}$, and
+$n>\frac1{2x}-1\ge\frac1{2x}-\frac1{4x}=\frac1{4x}$. If
+$\frac14<x\le\frac12$, then $n=1>\frac1{4x}$. Hence $4nx\ge1$, and
 \[
-  F(x)\ge f_n(x)=4n^2x=n\cdot4nx\ge n\cdot4\cdot\frac1{4x}\cdot x=n
-  \ge\frac1{4x} .
+  F(x)\ge f_n(x)=4n^2x=n\cdot4nx\ge n\ge\frac1{4x} .
 \]
-The function $x\mapsto\frac1{4x}$ is not integrable on $(0,\frac12]$: by
-monotonicity and \cref{integral:prop:riemann}, for $0<a<\frac12$,
+
+\emph{The integral.} The function $x\mapsto\frac1{4x}$ is not integrable on
+$(0,\frac12]$: by monotonicity and \cref{integral:prop:riemann}, for
+$0<a<\frac12$,
 \[
   \int_{(0,1/2]}\frac{dm(x)}{4x}\ge\int_a^{1/2}\frac{dx}{4x}
   =\frac14\log\frac1{2a}\longrightarrow+\infty\quad\text{as }a\to0 .
 \]
 So $\int g\,dm=\infty$ for every measurable $g$ that dominates all the tents
 (\cref{integral:fig:envelope}), and dominated convergence does not apply
-to them.
-
+to them.\withnextfigure
 \begin{herefigure}
 \begin{tikzpicture}[x=9cm,y=0.5cm]
   \begin{scope}
@@ -1216,6 +1572,22 @@ $a=10^{-1},10^{-2},10^{-3}$, without bound as $a\to0$. Data from
 \end{herefigure}
 \end{example*}
 
+\begin{keyidea}[Three convergence theorems]
+\begin{itemize}
+  \item \emph{Monotone convergence}: increasing, non-negative; no other
+        condition; the integral of the limit may be $+\infty$.
+  \item \emph{Fatou}: non-negative; only an inequality, mass can be lost
+        but not created.
+  \item \emph{Dominated convergence}: any sign, pointwise a.e.; one
+        integrable function above all $|f_n|$.
+\end{itemize}
+The last condition cannot be dropped, as the tents show.
+
+Domination is a sufficient condition, not a necessary one:
+$\int|f_n-f|\to0$ can hold for a sequence that no integrable function
+dominates (\cref{convergence:exr:ui-not-dominated}).
+\end{keyidea}
+
 \begin{corollary}[Bounded convergence]
 \label{integral:cor:bounded}
 If $\mu(X)<\infty$, $f_n$ and $f$ are measurable, $f_n\to f$ almost
@@ -1232,6 +1604,14 @@ $\int M\,d\mu=M\mu(X)<\infty$. It dominates every $|f_n|$, so
 On a space of infinite measure a constant $M>0$ is not integrable, and the
 conclusion can fail: on $\R$, $f_n=\ind_{[n,n+1]}$ is bounded by $1$ and
 tends to $0$ at every point, with $\int f_n\,dm=1$.
+
+\paragraph{Integrals that depend on a parameter.} Let $f(x,t)$ depend on a
+point $x\in X$ and on a parameter $t$. For each $t$ we integrate over $x$; the
+result is a number $F(t)$. When is the function $F$ continuous? When is it
+differentiable, and is its derivative the integral of the derivative? Both
+questions are about a limit $t_n\to t_0$ under the integral sign, and
+dominated convergence answers them. In what follows, $f(\cdot,t)$ denotes the
+function $x\mapsto f(x,t)$ for a fixed $t$.
 
 \begin{theorem}[Continuity of integrals depending on a parameter]
 \label{integral:thm:continuity}
@@ -1259,21 +1639,49 @@ be the union of the null set outside which (ii) holds and of the null sets
 outside which $|f(\cdot,t_n)|\le g$, for $n\ge1$: a countable union of null
 sets, hence null. For $x\notin N$, $f(x,t_n)\to f(x,t_0)$ by (ii), and
 $|f(x,t_n)|\le g(x)$ for every $n$. By dominated convergence,
-$F(t_n)=\int f(x,t_n)\,d\mu(x)\to\int f(x,t_0)\,d\mu(x)=F(t_0)$.
+\[
+  F(t_n)=\int f(x,t_n)\,d\mu(x)\longrightarrow\int f(x,t_0)\,d\mu(x)=F(t_0) .
+\]
 
-\emph{Step 3: continuity.} A function on a subset of $\R^d$ is continuous
-at $t_0$ if $F(t_n)\to F(t_0)$ for every sequence $t_n\to t_0$ in $T$;
-this is Step~2.
+\emph{Step 3: continuity.} A function $F$ on a subset $T$ of $\R^d$ is
+continuous at $t_0$ if and only if $F(t_n)\to F(t_0)$ for every sequence
+$t_n\to t_0$ in $T$. Step~2 proves this convergence; therefore $F$ is
+continuous at $t_0$.
 \end{proof}
 
-Continuity is a local property, so (iii) is only needed near each point:
-if every $t_0\in T$ has a neighbourhood $W$ in $T$ and an integrable $g_W$
-with $|f(\cdot,t)|\le g_W$ almost everywhere for $t\in W$, the theorem
-applied on each $W$ shows that $F$ is continuous on $T$. The same remark
-applies to the next theorem, whose conclusion is local too: it is enough
-to dominate $\partial_tf$ on each subinterval $(a,b)$ with $[a,b]\subset
-I$. A single integrable bound valid for all $t$ at once need not exist:
-\cref{integral:ex:gamma} below shows such a case.
+\begin{example}[Without a dominating function, continuity can fail]
+\label{integral:ex:no-continuity}
+On $X=(0,\infty)$ with Lebesgue measure and $T=[0,\infty)$, let
+\[
+  f(x,t)=te^{-tx} .
+\]
+For each $x>0$, the function $t\mapsto te^{-tx}$ is continuous on $T$, so (i)
+and (ii) hold. For $t=0$, $f(\cdot,0)=0$ and $F(0)=0$. For $t>0$, by monotone
+convergence and \cref{integral:prop:riemann},
+\[
+  F(t)=\int_{(0,\infty)}te^{-tx}\,dm(x)
+  =\lim_{c\to\infty}\int_0^cte^{-tx}\,dx=\lim_{c\to\infty}(1-e^{-tc})=1 .
+\]
+So $F$ is not continuous at $0$: as $t\to0$, the area $1$ spreads out over a
+longer and longer interval, and is lost in the limit.
+
+Hypothesis (iii) must therefore fail, and we can see how. For fixed $x$, the
+number $te^{-tx}$ is largest for $t=\frac1x$, where it equals $\frac1{ex}$. A
+function $g$ with $|f(x,t)|\le g(x)$ for all $t$ satisfies
+$g(x)\ge\frac1{ex}$, and $x\mapsto\frac1{ex}$ is not integrable on
+$(0,\infty)$.
+\end{example}
+
+Continuity is a local property, so (iii) is only needed near each point.
+Suppose that every $t_0\in T$ has a neighbourhood $W$ in $T$ and an integrable
+$g_W$ with $|f(\cdot,t)|\le g_W$ almost everywhere for each $t\in W$. Then the
+theorem, applied on each $W$, shows that $F$ is continuous on $T$. In the
+example, this can be done near every $t_0>0$, but not near $0$.
+
+The same remark applies to the next theorem, whose conclusion is local too: it
+is enough to dominate $\partial_tf$ on each subinterval $(a,b)$ with
+$[a,b]\subset I$. A single integrable bound valid for all $t$ at once need not
+exist: \cref{integral:ex:gamma} below shows such a case.
 
 \begin{theorem}[Differentiation under the integral sign]
 \label{integral:thm:differentiation}
@@ -1314,6 +1722,17 @@ dominating function $g$,
 Since this holds for every sequence $t_n\to t$ in $I\setminus\{t\}$, $F$
 is differentiable at $t$ with the stated derivative.
 \end{proof}
+
+For example, let $X=[0,1]$ with Lebesgue measure, $I=(0,1)$ and
+$f(x,t)=(x-t)^2$. Here $F$ can be computed:
+$F(t)=\int_0^1(x-t)^2\,dx=\frac13-t+t^2$, so $F'(t)=2t-1$. The theorem gives the
+same result without computing $F$: $\partial_tf(x,t)=-2(x-t)$ is bounded by the
+constant $2$, which is integrable on $[0,1]$, and
+\[
+  F'(t)=\int_{[0,1]}-2(x-t)\,dm(x)=-2\Bigl(\tfrac12-t\Bigr)=2t-1 .
+\]
+The derivative vanishes at $t=\frac12$, the mean of $x$ on $[0,1]$: the mean is
+the constant that is closest to $x$ for the average squared error.
 
 \begin{pitfall}[The exceptional set must not depend on the parameter]
 \pagelabel{integral:pitfall:exceptional-set}
@@ -1358,6 +1777,9 @@ is continuous, and in fact infinitely differentiable with
   \Gamma^{(k)}(x)=\int_{(0,\infty)}(\log t)^kt^{x-1}e^{-t}\,dm(t)
   \qquad(k\ge0,\ x>0).
 \]
+Note the letters: here $t$ is the variable of integration and $x$ is the
+parameter.
+
 \emph{Step 1: a dominating function on each $(a,b)$.} Fix $0<a<b$ and an
 integer $k\ge0$. For $x\in(a,b)$ and $t>0$, $t^{x-1}\le t^{a-1}$ if $t\le1$
 and $t^{x-1}\le t^{b-1}$ if $t\ge1$, so
@@ -1365,7 +1787,7 @@ and $t^{x-1}\le t^{b-1}$ if $t\ge1$, so
   \bigl|(\log t)^kt^{x-1}e^{-t}\bigr|\le g_k(t),\qquad
   g_k(t)=|\log t|^k\bigl(t^{a-1}+t^{b-1}\bigr)e^{-t}.
 \]
-No single integrable function works for all $x>0$: a function that is at
+No single integrable function works for all $x>0$. A function that is at
 least $t^{x-1}e^{-t}$ for every $x>0$ is, letting $x\to0$, at least
 $t^{-1}e^{-t}\ge e^{-1}t^{-1}$ on $(0,1)$, which is not integrable there
 (and, letting $x\to\infty$, it is infinite for every $t>1$).
@@ -1402,21 +1824,30 @@ Adding the two parts, $\int_{(0,\infty)}g_k\,dm\le2C_1\cdot\frac2a+2C_2<
 
 \emph{Step 3: continuity and derivatives.} Let $f_k(t,x)=(\log
 t)^kt^{x-1}e^{-t}$. For each $x$, $f_k(\cdot,x)$ is continuous, hence
-measurable, and integrable by Steps~1--2; for each $t$, $x\mapsto
-f_k(t,x)$ is continuous, with $\partial_xf_k=f_{k+1}$. On $(a,b)$, with
-the roles of the letters exchanged ($t$ is the variable of integration and
-$x$ the parameter),
-\cref{integral:thm:continuity} with $g=g_0$ shows that $\Gamma$ is
-continuous, and \cref{integral:thm:differentiation} with $g=g_{k+1}$
-shows that $\Gamma_k(x)=\int f_k(t,x)\,dm(t)$ is differentiable with
-derivative $\Gamma_{k+1}$. By induction on $k$, $\Gamma$ is $k$ times
-differentiable on $(a,b)$ with $\Gamma^{(k)}=\Gamma_k$, for every $k$ and
-every $0<a<b$, hence on $(0,\infty)$.
+measurable, and integrable by Steps~1 and~2. For each $t$, $x\mapsto
+f_k(t,x)$ is continuous, with $\partial_xf_k=f_{k+1}$ (the derivative of
+$t^{x-1}=e^{(x-1)\log t}$ in $x$ is $(\log t)t^{x-1}$). Let
+\[
+  \Gamma_k(x)=\int_{(0,\infty)}f_k(t,x)\,dm(t),\qquad\text{so that }
+  \Gamma_0=\Gamma .
+\]
+\begin{itemize}
+  \item \Cref{integral:thm:continuity} on $(a,b)$, with $g=g_0$, shows that
+        $\Gamma$ is continuous on $(a,b)$.
+  \item \Cref{integral:thm:differentiation} on $(a,b)$, with $g=g_{k+1}$,
+        shows that $\Gamma_k$ is differentiable on $(a,b)$ with derivative
+        $\Gamma_{k+1}$, for every $k\ge0$.
+\end{itemize}
+By induction on $k$, $\Gamma$ is $k$ times differentiable on $(a,b)$ with
+$\Gamma^{(k)}=\Gamma_k$. This holds for all $0<a<b$, hence on $(0,\infty)$.
 
-In particular $\Gamma''(x)=\int(\log t)^2t^{x-1}e^{-t}\,dm(t)>0$, since
-the integrand is non-negative and vanishes only at $t=1$, and a
+\emph{A consequence: $\Gamma$ is strictly convex.} We have
+\[
+  \Gamma''(x)=\int_{(0,\infty)}(\log t)^2t^{x-1}e^{-t}\,dm(t)>0 .
+\]
+Indeed the integrand is non-negative and vanishes only at $t=1$, whereas a
 non-negative function with integral $0$ vanishes almost everywhere
-(\cref{integral:prop:first}). So $\Gamma$ is strictly convex.
+(\cref{integral:prop:first}(iv)). Therefore $\Gamma$ is strictly convex.
 \end{example}
 
 \begin{mlthread}[Gradients of expectations, justified]
@@ -1499,11 +1930,13 @@ $\int_{[a,b]}f\,dm=\int_a^bf$.
 \Cref{ch:riemann-lebesgue} shows that the measurability assumption is
 automatic: every Riemann integrable function is Lebesgue measurable.
 
-\paragraph{Sums.} The counting measure $\#$ on $\N$ is defined on all the
-subsets of $\N$ (\cref{measure-spaces:ex:measures}), so every function on
-$\N$ is measurable.
+\paragraph{Sums.} The counting measure $\#$ on $\N$ gives to a set its number
+of elements. It is defined on all the subsets of $\N$
+(\cref{measure-spaces:ex:measures}), so every function on $\N$ is measurable.
+A function $f$ on $\N$ is a sequence $(f(n))$, and each point has measure
+$\#(\{n\})=1$; so the integral of $f$ should be the sum of the terms $f(n)$.
 
-\Needspace{8\baselineskip}
+\Needspace{12\baselineskip}
 \begin{proposition}[Sums are integrals for counting measure]
 \label{integral:prop:counting}
 Let $\#$ be the counting measure on $\N$.
@@ -1541,32 +1974,67 @@ applied to $f^+$ and $f^-$,
 where the two series converge, their terms being at most $|f(n)|$.
 \end{proof}
 
-So the theory of absolutely convergent series is a special case of
-integration, and the convergence theorems become theorems about series.
+For example, $f(n)=2^{-n}$ is integrable, with $\int f\,d\#=1$. The function
+$f(n)=(-1)^{n+1}/n$ is not integrable for $\#$, since $\sum_n\frac1n=\infty$,
+although the series $\sum_n(-1)^{n+1}/n$ converges.
 
-\begin{remark}[Summable families and series]
-\label{integral:rem:families}
-Let $I$ be a countable set, finite or infinite, with counting measure $\#$
-on $\Pow(I)$. A family $(a_i)_{i\in I}$ of real numbers is a function
-$a\colon I\to\R$.
-If $a_i\ge0$ for all $i$, then
+So the theory of absolutely convergent series is a special case of
+integration, and the convergence theorems become theorems about series. Here is
+dominated convergence for $\#$. For $n,k\in\N$ let
+$f_n(k)=2^{-k}\frac n{n+k}$. As $n\to\infty$, $f_n(k)\to2^{-k}$ for each $k$,
+and $0\le f_n(k)\le2^{-k}$, a summable bound that does not depend on $n$.
+Therefore
+\[
+  \lim_{n\to\infty}\sum_{k=1}^{\infty}\frac1{2^k}\cdot\frac n{n+k}
+  =\sum_{k=1}^{\infty}\frac1{2^k}=1 .
+\]
+
+The same can be done with any countable index set instead of $\N$. A family
+$(a_i)_{i\in I}$ of real numbers is a function $a\colon I\to\R$.
+
+\begin{proposition}[Sums of non-negative families]
+\label{integral:prop:families}
+Let $I$ be a countable set, finite or infinite, with counting measure $\#$ on
+$\Pow(I)$, and let $a_i\in[0,\infty)$ for $i\in I$. Then
 \[
   \int_Ia\,d\#=\sup\Bigl\{\sum_{i\in J}a_i:J\subset I\text{ finite}\Bigr\},
 \]
-the sum of a non-negative family. Indeed, for finite $J$,
-$\sum_{i\in J}a_i=\int a\ind_J\,d\#\le\int a\,d\#$ by monotonicity;
-conversely, if $i_1,i_2,\dots$ is an enumeration of $I$, then
-$a=\sum_ka_{i_k}\ind_{\{i_k\}}$, and as for \eqref{integral:eq:counting},
-$\int a\,d\#=\lim_N\sum_{k\le N}a_{i_k}$, a limit of sums over finite sets
-(for a finite set $I$, this is the finite sum).
-In particular the sum does not depend on any ordering of $I$.
+and for every enumeration $i_1,i_2,\dots$ of $I$ without repetition,
+$\int_Ia\,d\#=\sum_ka_{i_k}$. In particular this sum does not depend on the
+order in which $I$ is listed.
+\end{proposition}
 
-A family is \emph{summable} when $\sum_{i\in I}|a_i|<\infty$, that is, when
+\begin{proof}
+\emph{Along an enumeration.} We have $a=\sum_ka_{i_k}\ind_{\{i_k\}}$. By
+\cref{integral:cor:mct}(iii), and since each point has measure $1$,
+\[
+  \int_Ia\,d\#=\sum_k\int a_{i_k}\ind_{\{i_k\}}\,d\#=\sum_ka_{i_k} .
+\]
+
+\emph{The supremum is at most the integral.} For a finite $J\subset I$,
+$a\ind_J\le a$, so $\sum_{i\in J}a_i=\int a\ind_J\,d\#\le\int a\,d\#$ by
+monotonicity.
+
+\emph{The integral is at most the supremum.} Each partial sum
+$\sum_{k\le N}a_{i_k}$ is a sum over a finite subset of $I$, hence at most the
+supremum. The sum $\sum_ka_{i_k}$ is the limit of its partial sums (or the last
+one, if $I$ is finite), so it is at most the supremum too.
+\end{proof}
+
+For example, the family $(2^{-|i|})_{i\in\Z}$ has the sum
+$1+2\sum_{k\ge1}2^{-k}=3$, whatever the order in which the integers are listed.
+
+\begin{remark}[Summable families and series]
+\label{integral:rem:families}
+Let $I$ be a countable set with counting measure $\#$. A family
+$(a_i)_{i\in I}$ of real numbers is \emph{summable} when
+$\sum_{i\in I}|a_i|<\infty$, that is, when
 $a$ is integrable for $\#$, and its sum is then $\int a\,d\#$. The theory
 of countable summable families is the Lebesgue integral for counting
-measure:
+measure; the table sets the two languages side by side.
 \begin{center}
 \small
+\renewcommand{\arraystretch}{1.25}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X
   >{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -1596,40 +2064,45 @@ Riemann's rearrangement theorem
 \bottomrule
 \end{tabularx}
 \end{center}
-A series is not a family: its sum is a limit taken in the order of $\N$,
-and it plays the role of the improper integral. A series that converges but not
+A series is not a family: its sum is a limit taken in the order of $\N$, and it
+plays the role of the improper integral. A series that converges but not
 absolutely, such as $\sum_n(-1)^{n+1}/n$, is in the position of
-$\int_0^\infty\frac{\sin x}{x}\,dx$ (the pitfall \emph{Conditional convergence},
-p.~\pageref{why-measure:pitfall:sinc}): it
-has a value, but only as a limit in a stated order, and it is not a
-summable family. Riemann's rearrangement theorem (the terms of such a
-series can be reordered to give any real sum: \realanbook{},
-Theorem~4.24) is the
-counterpart of the fact that such an integral depends on how $[0,\infty)$
-is exhausted (\cref{why-measure:ex:exhaustion}). In particular, a real series whose sum is the same in every
-order converges absolutely: for real families, ``independent of the
-order'' and ``absolutely summable'' mean the same. In an
-infinite-dimensional Banach space they never do (A.~Dvoretzky and
-C.~A. Rogers, ``Absolute and unconditional convergence in normed linear
-spaces'', \emph{Proc.\ Nat.\ Acad.\ Sci.\ USA} 36, 1950), which is one of the
-difficulties of integrating vector-valued
-functions.
+$\int_0^\infty\frac{\sin x}{x}\,dx$ (the pitfall \emph{Conditional
+convergence}, p.~\pageref{why-measure:pitfall:sinc}): it has a value, but only
+as a limit in a stated order, and it is not a summable family.
 
-The companion book \realanbook{} develops the left column without
-any measure theory, for index sets of any size (Chapter~4, section
-\emph{Summable families}: sums along enumerations, sums by blocks, double
-series, monotone convergence and Tannery's theorem as exercises), and its
-Chapter~8 (section \emph{Series, summable families and the Lebesgue
-integral}) shows that a series is literally the improper Riemann integral of
-the step function $x\mapsto a_{\lfloor x\rfloor}$ on $[0,\infty)$ (for a
-series $\sum_{n\ge0}a_n$), which turns the row of the table on series into
-an identity.
+Riemann's rearrangement theorem says that the terms of such a series can be
+reordered to give any real sum (\realanbook{}, Theorem~4.24). It is the
+counterpart of the fact that the integral $\int_0^\infty\frac{\sin x}{x}\,dx$
+depends on how $[0,\infty)$ is exhausted (\cref{why-measure:ex:exhaustion}).
+
+In particular, a real series whose sum is the same in every order converges
+absolutely: for real families, ``independent of the order'' and ``absolutely
+summable'' mean the same. In an infinite-dimensional Banach space they never do
+(A.~Dvoretzky and C.~A. Rogers, ``Absolute and unconditional convergence in
+normed linear spaces'', \emph{Proc.\ Nat.\ Acad.\ Sci.\ USA} 36, 1950). This is
+one of the difficulties of integrating vector-valued functions.
+
+The companion book \realanbook{} develops the left column without any measure
+theory, for index sets of any size: Chapter~4, section \emph{Summable families}
+(sums along enumerations, sums by blocks, double series, with monotone
+convergence and Tannery's theorem as exercises).
+
+Its Chapter~8, section \emph{Series, summable families and the Lebesgue
+integral}, shows that a series is literally an improper Riemann integral:
+$\sum_{n\ge0}a_n$ is the improper integral over $[0,\infty)$ of the step
+function $x\mapsto a_{\lfloor x\rfloor}$. This turns the row of the table on
+series into an identity.
 \end{remark}
 
-\paragraph{Push-forward.} If $T\colon X\to Y$ is measurable, integrals
-against the image measure $T_*\mu$ of
-\cref{measurable-functions:def:distribution} are integrals against $\mu$.
+\paragraph{Push-forward.} Let $T\colon X\to Y$ be measurable. Recall the image
+measure $T_*\mu(C)=\mu(T^{-1}(C))$ of
+\cref{measurable-functions:def:distribution}: $T$ carries the mass $\mu$ from
+$X$ to $Y$. To integrate a function $g$ on $Y$ against the mass that has
+arrived, one may as well go back to $X$ and give to each point $x$ the value
+$g(T(x))$ at the place where its mass is carried.
 
+\Needspace{9\baselineskip}
 \begin{theorem}[Change of variables for image measures]
 \label{integral:thm:pushforward}
 Let $T\colon(X,\mathcal A)\to(Y,\mathcal C)$ be measurable and
@@ -1682,14 +2155,20 @@ $\int_\Omega g(X)\,d\Prob=\int_\R g\,d\Prob_X$: the expectation of
 $g(X)$ can be computed on $\R$ from the distribution alone
 (\cref{ch:expectation}).
 
-For the die of
-\cref{measurable-functions:sec:random}, with $X=1$ on odd faces and $0$
-on even faces, $\Prob_X=\frac12\delta_0+\frac12\delta_1$, and for
-$g(x)=x^2$ the two sides are
+For the die of \cref{measurable-functions:sec:random}, let
+$X(\omega)=(\omega-3)^2$ for $\omega\in\Omega=\{1,\dots,6\}$. The six values are
+$4,1,0,1,4,9$, so
+$\Prob_X=\frac16\delta_0+\frac13\delta_1+\frac13\delta_4+\frac16\delta_9$. For
+$g(x)=\sqrt x$ on $[0,\infty)$ (and $0$ elsewhere) the two sides are
 \[
-  \int_\Omega X^2\,d\Prob=\tfrac16(1+0+1+0+1+0)=\tfrac12,\qquad
-  \int_\R x^2\,d\Prob_X(x)=\tfrac12\cdot0^2+\tfrac12\cdot1^2=\tfrac12 .
+  \int_\Omega\sqrt X\,d\Prob=\tfrac16(2+1+0+1+2+3)=\tfrac96=\tfrac32,
 \]
+one term for each face, and
+\[
+  \int_\R\sqrt x\,d\Prob_X(x)
+  =\tfrac16\cdot0+\tfrac13\cdot1+\tfrac13\cdot2+\tfrac16\cdot3=\tfrac32,
+\]
+one term for each value of $X$: the faces with the same value are grouped.
 
 \begin{sources}
 \textbf{Axler.} Section~3A defines the integral of a non-negative function
@@ -1759,10 +2238,12 @@ power grows?
 
 \begin{exercise}[Monotone convergence needs increasing sequences]
 \label{integral:exr:decreasing}
-Let $f_n=\ind_{[n,\infty)}$ on $\R$. Show that $f_n\downarrow0$ but
-$\int f_n\,dm=\infty$ for all $n$. Show that for a decreasing sequence of
-measurable functions $f_n\ge0$ with $\int f_1<\infty$,
-$\int f_n\to\int\lim_nf_n$.
+Let $f_n(x)=\frac1{nx}$ for $x\in(0,1]$. Show that $f_n\downarrow0$ at every
+point but $\int_{(0,1]}f_n\,dm=\infty$ for all $n$, although $m((0,1])$ is
+finite. Show that for a decreasing sequence of measurable functions $f_n\ge0$ on
+a measure space with $\int f_1\,d\mu<\infty$,
+$\int f_n\,d\mu\to\int\lim_nf_n\,d\mu$.
+\hint{for the second part, the functions $f_1-f_n$ increase.}
 \end{exercise}
 
 \begin{exercise}[A function that is finite a.e.\ with infinite integral]

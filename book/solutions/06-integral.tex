@@ -30,10 +30,16 @@ $10$ & $\Q\cap C\cap[0,\frac12]$, e.g.\ $0$ & $0$\\
 \end{tabular}
 \end{center}
 The value $5$ is reached in two different ways ($2+3$ and $5$), which is
-why the canonical form merges two sets. The first two sets have measure
-$\frac12$ because they differ from $(\frac12,1]$ and $[0,\frac12]$ by
-subsets of the null set $\Q\cup C$; the others are subsets of $\Q$ or of
-$C$. So $\int\varphi\,dm=0\cdot\frac12+2\cdot\frac12+0=1$, as before.
+why the canonical form merges two sets.
+
+The first two sets have measure $\frac12$ because they differ from
+$(\frac12,1]$ and $[0,\frac12]$ by subsets of the null set $\Q\cup C$; the
+others are contained in this null set. So
+\[
+  \int\varphi\,dm=0\cdot\tfrac12+2\cdot\tfrac12
+  +(3+5+7+8+10)\cdot0=1,
+\]
+as before.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:markov}
@@ -46,37 +52,53 @@ gives
 For $k=1,2,4$ the bounds are
 $\frac{0.5}{0.9}\approx0.5556$, $\frac{1/3}{0.81}\approx0.4115$ and
 $\frac{0.2}{0.6561}\approx0.3048$. Higher powers help at first, because
-they weigh large values more. But $(k+1)0.9^k$ is largest when
-$\frac{1}{k+1}=-\log0.9\approx0.1054$, that is $k\approx8.5$. For the
-integers $k=8$ and $k=9$ on both sides the bound is the same, because
-$10\cdot0.9^9=9\cdot0.9^8$:
+they weigh large values more.
+
+\emph{The best power.} The bound is smallest when $q_k=(k+1)\,0.9^k$ is
+largest. We have
+\[
+  \frac{q_{k+1}}{q_k}=0.9\cdot\frac{k+2}{k+1},
+\]
+which is larger than $1$ if $0.9(k+2)>k+1$, that is $k<8$; equal to $1$ if
+$k=8$; and smaller than $1$ if $k>8$. So $q_k$ increases up to $k=8$, takes the
+same value at $k=8$ and $k=9$, and decreases afterwards. The smallest bound is
 \[
   \frac{1}{9\cdot0.9^8}=\frac{1}{10\cdot0.9^9}\approx0.2581 .
 \]
-For larger $k$ the bound grows again (to $+\infty$). The best
-of these bounds, about $0.26$, is still far from $0.1$: Markov's inequality
-uses only one number, $\E[U^k]$, about the distribution.
+For larger $k$ the bound grows again, and it tends to $+\infty$, since
+$(k+1)\,0.9^k\to0$.
+
+The best of these bounds, about $0.26$, is still far from $0.1$: Markov's
+inequality uses only one number, $\E[U^k]$, about the distribution.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:decreasing}
-For each $x$, $f_n(x)=1$ only while $n\le x$, so $f_n(x)\downarrow0$; but
-$\int f_n\,dm=m([n,\infty))=\infty$ for every $n$. So
-$\lim_n\int f_n=\infty\neq0=\int\lim_nf_n$.
+\emph{The example.} For each $x\in(0,1]$, $f_n(x)=\frac1n\cdot\frac1x$ decreases
+to $0$. For $0<a<1$, by monotonicity and
+Proposition~\ref*{book-integral:prop:riemann},
+\[
+  \int_{(0,1]}\frac{dm(x)}x\ge\int_a^1\frac{dx}x=\log\frac1a ,
+\]
+which tends to $\infty$ as $a\to0$; so $\int_{(0,1]}\frac1x\,dm(x)=\infty$, and
+$\int_{(0,1]}f_n\,dm=\frac1n\cdot\infty=\infty$ for every $n$. Thus
+$\lim_n\int f_n=\infty\neq0=\int\lim_nf_n$. That $(0,1]$ has finite measure does
+not help; what is missing is a finite integral.
 
-Now let $f_n\ge0$ decrease to $f$ with $\int f_1<\infty$. Then $f_1$ is
-finite outside a null set $N$; set all functions to $0$ on $N$, which
-changes no integral. The functions $f_1-f_n\ge0$ increase to $f_1-f$, so
-by monotone convergence and linearity (all integrals are finite, since
-$0\le f_n\le f_1$),
+\emph{Decreasing sequences with $\int f_1<\infty$.} Let $f_n\ge0$ decrease to
+$f$. By Proposition~\ref*{book-integral:prop:first}(v), $f_1$ is finite outside
+a null set $N$. Set all the functions to $0$ on $N$; this changes no integral.
+Now $0\le f_n\le f_1<\infty$ at every point, and all the integrals are finite.
+
+The functions $f_1-f_n\ge0$ increase to $f_1-f$. By linearity and monotone
+convergence,
 \[
   \int f_1-\int f_n=\int(f_1-f_n)\longrightarrow\int(f_1-f)=\int
-  f_1-\int f,
+  f_1-\int f .
 \]
-and subtracting the finite number $\int f_1$ gives $\int f_n\to\int f$.
+Subtracting the finite number $\int f_1$ gives $\int f_n\to\int f$.
 
-This result contains continuity from above: for sets $E_n\downarrow E$ with
-$\mu(E_1)<\infty$, take $f_n=\ind_{E_n}$. The example at the beginning
-shows that the finiteness assumption cannot be omitted.
+\emph{Remark.} This result contains continuity from above: for sets
+$E_n\downarrow E$ with $\mu(E_1)<\infty$, take $f_n=\ind_{E_n}$.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:series}
@@ -89,8 +111,9 @@ $f(0)=\infty$. By the series form of monotone convergence
   =\sum_{n=1}^{\infty}\frac1n=\infty .
 \]
 So a function can be finite at every point but one and still have an
-infinite integral; Proposition~\ref*{book-integral:prop:first}(v) only goes
-the other way. (Here $f\approx\frac1x$, whose improper integral on $(0,1]$
+infinite integral: the converse of
+Proposition~\ref*{book-integral:prop:first}(v) is false. (Here $f(x)$ is the
+integer part of $\frac1x$, and the improper integral of $\frac1x$ on $(0,1]$
 diverges.)
 
 % ---------------------------------------------------------------------
@@ -98,8 +121,9 @@ diverges.)
 For $x>0$, $f_n(x)=0$ as soon as $\frac1n\le x$, and $f_n(0)=0$; so
 $f_n\to0$ everywhere and $\liminf_nf_n=0$, with integral $0$. But
 $\int f_n\,dm=-n\cdot\frac1n=-1$ for every $n$, so
-$\liminf_n\int f_n=-1$. Fatou's conclusion would read $0\le-1$. The
-negative functions $f_n$ carry a mass $-1$ that escapes into a spike at
+$\liminf_n\int f_n=-1$. Fatou's conclusion would read $0\le-1$, which is false.
+
+The negative functions $f_n$ carry a mass $-1$ that escapes into a spike at
 $0$; Fatou's lemma allows mass to disappear only when it is non-negative.
 (Applied to $-f_n\ge0$, Fatou correctly gives $0\le1$.)
 
@@ -119,8 +143,9 @@ Proposition~\ref*{book-integral:prop:riemann} for the continuous limit,
 $-\frac{n}{n+1}(1-\frac xn)^{n+1}$, so the integral is
 $\frac{n}{n+1}\bigl(1-(1-\frac1n)^{n+1}\bigr)$. For $n=1$:
 $\frac12(1-0)=0.5$. For $n=10$:
-$\frac{10}{11}(1-0.9^{11})=0.9091\cdot(1-0.3138)\approx0.6238$. The
-approach to $0.6321$ is slow: the difference is $0.0083$ for $n=10$, and the
+$\frac{10}{11}(1-0.9^{11})\approx0.9091\cdot(1-0.3138)\approx0.6238$.
+
+The approach to $0.6321$ is slow: the difference is $0.0083$ for $n=10$, and the
 same formula gives $0.0008$ for $n=100$, about ten times less for an $n$ ten
 times larger.
 
@@ -145,12 +170,13 @@ $F'(t)=\frac{t\cos t-\sin t}{t^2}$, and $F'(\pi)=\frac{\pi\cdot(-1)-0}{\pi^2}
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:expectation}
-\emph{$\E[U^2]$.} The law $\Prob_U$ and the restriction
+\emph{The law of $U$.} The law $\Prob_U$ and the restriction
 $m_{[0,1)}(B)=m(B\cap[0,1))$ are probability measures on $\mathcal B(\R)$
-with the same distribution function: $0$ for $t<0$, $t$ for $0\le t<1$ and
-$1$ for $t\ge1$. So $\Prob_U=m_{[0,1)}$, by
-Corollary~\ref*{book-measure-spaces:cor:distributions}. By
-Theorem~\ref*{book-integral:thm:pushforward} with
+with the same distribution function: its value at $t$ is $0$ for $t<0$, $t$ for
+$0\le t<1$ and $1$ for $t\ge1$. Therefore, by
+Corollary~\ref*{book-measure-spaces:cor:distributions}, $\Prob_U=m_{[0,1)}$.
+
+\emph{$\E[U^2]$.} By Theorem~\ref*{book-integral:thm:pushforward} with
 $g(x)=x^2$, Lemma~\ref*{book-integral:lem:restriction} and
 Proposition~\ref*{book-integral:prop:riemann} (the point $1$ is null),
 \[
@@ -159,11 +185,14 @@ Proposition~\ref*{book-integral:prop:riemann} (the point $1$ is null),
 \]
 \emph{$\E[X]$.} Let $g(u)=-\log(1-u)$ for $u\in[0,1)$ and $g(u)=0$ for the
 other $u\in\R$: a non-negative Borel function, with $X=g(U)$. By the same
-theorem and lemma, $\E[X]=\int_\R g\,d\Prob_U=\int_{[0,1)}g\,dm=
-\int_{[0,1)}\bigl(-\log(1-u)\bigr)\,dm(u)$. The functions
-$h_n=-\log(1-u)\,\ind_{[0,1-1/n]}(u)$ increase to $-\log(1-u)$ on $[0,1)$.
-Each is continuous on $[0,1-\frac1n]$, where
-$\frac{d}{du}\bigl[(1-u)\log(1-u)-(1-u)\bigr]=-\log(1-u)$, so
+theorem and lemma,
+\[
+  \E[X]=\int_\R g\,d\Prob_U=\int_{[0,1)}g\,dm
+  =\int_{[0,1)}\bigl(-\log(1-u)\bigr)\,dm(u) .
+\]
+The functions $h_n=g\,\ind_{[0,1-1/n]}$ increase to $g$ on $[0,1)$. Each of them
+is continuous on $[0,1-\frac1n]$, and an antiderivative of $-\log(1-u)$ is
+$(1-u)\log(1-u)-(1-u)$: its derivative is $-\log(1-u)-1+1$. So
 \[
   \int h_n\,dm=\Bigl[(1-u)\log(1-u)-(1-u)\Bigr]_0^{1-1/n}
   =\frac1n\log\frac1n-\frac1n+1=1-\frac{1+\log n}{n}.
@@ -185,11 +214,15 @@ with the convention $\int_0^t=-\int_t^0$ for $t<0$. In particular
 $f(x,0)=0$, and $f(x,t)$ has the sign of $t$.
 
 \emph{Step 2: $F$ is defined.} For each $t$, $f(\cdot,t)$ is continuous
-on $(0,1)$, hence measurable. If $t\ge0$, $0\le x^s\le1$ for $s\in[0,t]$,
-so $0\le f(x,t)\le t$. If $-1<t<0$, $x^s\le x^t$ for $s\in[t,0]$, so
-$|f(x,t)|=\int_t^0x^s\,ds\le|t|\,x^t$. For $c>-1$, $x^c$ is integrable on
-$(0,1)$: by
-monotone convergence and Proposition~\ref*{book-integral:prop:riemann},
+on $(0,1)$, hence measurable.
+\begin{itemize}
+  \item If $t\ge0$, then $0\le x^s\le1$ for $s\in[0,t]$, so
+        $0\le f(x,t)\le t$, a constant, which is integrable on $(0,1)$.
+  \item If $-1<t<0$, then $x^s\le x^t$ for $s\in[t,0]$, so
+        $|f(x,t)|=\int_t^0x^s\,ds\le|t|\,x^t$.
+\end{itemize}
+For $c>-1$, the function $x\mapsto x^c$ is integrable on $(0,1)$: by monotone
+convergence and Proposition~\ref*{book-integral:prop:riemann},
 \[
   \int_{(0,1)}x^c\,dm(x)=\lim_{n\to\infty}\int_{1/n}^1x^c\,dx
   =\lim_{n\to\infty}\frac{1-n^{-(c+1)}}{c+1}=\frac1{c+1}.
@@ -239,15 +272,26 @@ $0\le x<n$, $0<1-\frac xn\le1$ and $(1-\frac xn)^n=e^{n\log(1-x/n)}\le
 e^{-x}$; at $x=n$ the left side is $0$, and for $x>n$ the indicator
 vanishes.
 
-\emph{The limit.} Let $f_n(x)=(1-\frac xn)^n\ind_{[0,n]}(x)$ on
-$[0,\infty)$. For fixed $x>0$ and $n>x$, $n\log(1-\frac xn)=-x\cdot
-\frac{\log(1+h_n)}{h_n}$ with $h_n=-\frac xn\to0$, and
-$\frac{\log(1+h)}h\to\log'(1)=1$; so $f_n(x)\to e^{-x}$, also for $x=0$.
-The function $e^{-x}$ is integrable on $[0,\infty)$: by
-Proposition~\ref*{book-integral:prop:riemann} and the fundamental theorem
-of calculus, $\int_{[0,c]}e^{-x}\,dm=1-e^{-c}$, and monotone convergence
-gives $\int_{[0,\infty)}e^{-x}\,dm=1$. By dominated convergence,
-$\int_{[0,n]}(1-\frac xn)^n\,dm=\int f_n\,dm\to1$.
+\emph{The pointwise limit.} Let $f_n(x)=(1-\frac xn)^n\ind_{[0,n]}(x)$ on
+$[0,\infty)$. Fix $x>0$. For $n>x$ put $h_n=-\frac xn$; then
+\[
+  n\log\Bigl(1-\frac xn\Bigr)=-x\cdot\frac{\log(1+h_n)}{h_n} .
+\]
+As $n\to\infty$, $h_n\to0$, and $\frac{\log(1+h)}h$ tends to the derivative of
+$\log$ at $1$, which is $1$. So $n\log(1-\frac xn)\to-x$ and
+$f_n(x)\to e^{-x}$. For $x=0$, $f_n(0)=1=e^0$.
+
+\emph{The dominating function.} The function $x\mapsto e^{-x}$ is integrable on
+$[0,\infty)$: by Proposition~\ref*{book-integral:prop:riemann} and the
+fundamental theorem of calculus, $\int_{[0,c]}e^{-x}\,dm(x)=1-e^{-c}$, and
+letting $c\to\infty$, monotone convergence gives
+$\int_{[0,\infty)}e^{-x}\,dm(x)=1$.
+
+\emph{Conclusion.} By dominated convergence,
+\[
+  \int_{[0,n]}\Bigl(1-\frac xn\Bigr)^n\,dm(x)=\int_{[0,\infty)}f_n\,dm
+  \longrightarrow\int_{[0,\infty)}e^{-x}\,dm(x)=1 .
+\]
 
 \emph{Check.} $(1-\frac xn)^n$ is the derivative of
 $-\frac n{n+1}(1-\frac xn)^{n+1}$, so the integral is $\frac n{n+1}$,
