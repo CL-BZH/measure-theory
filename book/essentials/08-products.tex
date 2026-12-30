@@ -83,9 +83,11 @@ it is the whole of $\mathcal A\otimes\mathcal C$.
 of finite measure. Apply Step 1 to the restrictions of $\mu$ to $X_n$ and of
 $\nu$ to $Y_n$, and let $n\to\infty$ by monotone convergence.
 
-\emph{Step 3: a measure.} For disjoint sets, the sections are disjoint;
-countable additivity follows by integrating a series of non-negative functions
-term by term.
+\emph{Step 3: a measure.} Let $(\mu\otimes\nu)(E)$ be the common value of the two
+integrals in (P). For disjoint sets, the sections are disjoint; countable
+additivity follows by integrating a series of non-negative functions term by
+term. For a rectangle, $\nu\bigl((A\times C)_x\bigr)=\nu(C)\ind_A(x)$, and the
+integral is $\mu(A)\nu(C)$.
 
 \emph{Step 4: uniqueness.} Two measures with the value $\mu(A)\nu(C)$ on every
 rectangle agree on a $\pi$-system that generates $\mathcal A\otimes\mathcal C$
@@ -219,10 +221,9 @@ Double series are the case of counting measure on $\N\times\N$
 (\exr{products:exr:series}).
 \end{essmethod}
 
-\begin{essex}[1]{Choosing the order}{products:sec:fubini}
-Let $J=\int_0^1\bigl(\int_x^1e^{-y^2}\,dy\bigr)dx$
-(p.~\pageref*{book-products:box:order}). The function $e^{-y^2}$ has no
-elementary antiderivative. The domain is the triangle $\{0\le x\le y\le1\}$,
+\begin{essex}[1]{Choosing the order}{products:box:order}
+Let $J=\int_0^1\bigl(\int_x^1e^{-y^2}\,dy\bigr)dx$. The function $y\mapsto
+e^{-y^2}$ has no elementary antiderivative. The domain is the triangle $\{0\le x\le y\le1\}$,
 whose section at height $y$ is $[0,y]$. The integrand is non-negative; hence, by
 Tonelli,
 \[
@@ -279,7 +280,7 @@ The same holds in the other order.
 null.
 \end{essthm}
 
-\begin{essthm}[2]{Convolution (\exr{products:exr:convolution})}{}
+\begin{essthm}[2]{Convolution}{products:exr:convolution}
 Let $f,g\colon\R\to\R$ be Borel measurable and integrable. For almost every
 $x\in\R$ the integral
 \[
@@ -334,10 +335,10 @@ then
 \]
 \end{essthm}
 
-\begin{essproof}[1]{layer-cake formula with a power
-(\exr{products:exr:layer})}{}
+\begin{essproof}[1]{layer-cake formula with a power}{products:exr:layer}
 Let $(X,\mathcal A,\mu)$ be $\sigma$-finite, $f\colon X\to[0,\infty]$ measurable
-and $p>0$.
+and $p>0$. We show that
+$\int_Xf^p\,d\mu=\int_0^\infty p\,t^{p-1}\mu(\{f>t\})\,dt$.
 
 \emph{One point.} Write $f(x)^p$ as an integral over $t$:
 \[
@@ -405,14 +406,16 @@ $f\colon\R^n\to[0,\infty]$, and for every integrable $f$ on $\R^n$,
 preserve Lebesgue measure.
 
 \emph{Parallelepipeds.} The parallelepiped $\{\sum_it_iv_i:t\in[0,1]^n\}$
-spanned by $v_1,\dots,v_n$ has volume $|\det(v_1,\dots,v_n)|$. For $v_1=(2,1)$
-and $v_2=(1,3)$ in $\R^2$, the area is $|2\cdot3-1\cdot1|=5$
+spanned by $v_1,\dots,v_n$ has volume $|\det(v_1,\dots,v_n)|$, the determinant of
+the matrix whose columns are those of the vectors $v_i$. For $v_1=(2,1)$ and
+$v_2=(1,3)$ in $\R^2$, the area is $|2\cdot3-1\cdot1|=5$
 (\bk{products:ex:linear}).
 \end{essthm}
 
 \begin{essproof}[1]{linear maps}{products:thm:linear}
 Let $T\colon\R^n\to\R^n$ be linear. We show $m(T(B))=|\det T|\,m(B)$ for Borel
-sets $B$.
+sets $B$. The formula extends to Lebesgue measurable sets, because $T$ maps null
+sets to null sets.
 
 \emph{$T$ not invertible.} Then $\det T=0$, and $T(\R^n)$ lies in a subspace of
 dimension $n-1$, which is null: both sides are $0$.
@@ -423,7 +426,7 @@ $[0,1)^n$. Such a measure is a multiple of $m$; hence $m(T(B))=c(T)\,m(B)$ with
 $c(T)=m(T([0,1)^n))$.
 
 \emph{The factor is multiplicative:} $c(ST)=c(S)\,c(T)$ for invertible $S$ and
-$T$.
+$T$, by the formula $m(S(B))=c(S)\,m(B)$ for the set $B=T([0,1)^n)$.
 
 \emph{Elementary matrices.} An exchange of two coordinates maps the unit cube
 onto itself: $c=1$. The multiplication of one coordinate by $\lambda\ne0$ gives a
@@ -480,8 +483,9 @@ For every Lebesgue measurable $f\colon\R^2\to[0,\infty]$, and for every
 integrable $f$ on $\R^2$,
 \[
   \int_{\R^2}f(x,y)\,dx\,dy=\int_0^\infty\Bigl(\int_0^{2\pi}
-  f(r\cos\theta,r\sin\theta)\,d\theta\Bigr)\,r\,dr .
+  f(r\cos\theta,r\sin\theta)\,d\theta\Bigr)\,r\,dr ,
 \]
+where the inner integral is defined for almost every $r$.
 
 \emph{Radial functions.} If $f(x,y)=h(\sqrt{x^2+y^2})$ with
 $h\colon[0,\infty)\to[0,\infty]$ Borel measurable, then
@@ -522,7 +526,8 @@ is $\pi ab$ (\exr{products:exr:ellipse}).
         $-\frac\pi4$, so this function is not integrable.
   \item \exr{products:exr:product-functions} (\stars{2}): on $\sigma$-finite
         spaces, if $g\in\mathcal L^1(\mu)$ and $h\in\mathcal L^1(\nu)$, then
-        $\int g(x)h(y)\,d(\mu\otimes\nu)(x,y)=\int g\,d\mu\int h\,d\nu$.
+        $(x,y)\mapsto g(x)h(y)$ is integrable for $\mu\otimes\nu$, with integral
+        $\int g\,d\mu\int h\,d\nu$.
   \item \exr{products:exr:ball}: the unit ball of $\R^3$ has volume
         $\int_{-1}^1\pi(1-z^2)\,dz=\frac43\pi$, by integrating the areas of its
         horizontal sections.
@@ -540,7 +545,7 @@ is $\pi ab$ (\exr{products:exr:ellipse}).
   \item \exr{products:exr:radial} (\stars{2}): in the plane, for $\alpha>0$,
         $\int_{\{|z|\le1\}}|z|^{-\alpha}\,dz=\frac{2\pi}{2-\alpha}$ if $\alpha<2$
         and $\int_{\{|z|\ge1\}}|z|^{-\alpha}\,dz=\frac{2\pi}{\alpha-2}$ if
-        $\alpha>2$; both are infinite for the other values of $\alpha$.
+        $\alpha>2$; each of the two is infinite for the other values of $\alpha$.
   \item \exr{products:exr:gaussian-rotation} (\stars{1}): the measure on $\R^2$
         with density $\frac1{2\pi}e^{-|z|^2/2}$ is invariant under rotations.
 \end{tight}

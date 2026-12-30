@@ -1,6 +1,6 @@
 % Essentials of Chapter 9: Modes of Convergence
-\esschapter{ch:convergence}{Modes of Convergence}{There are five ways for
-$f_n$ to converge to $f$, and four moving bumps separate them. Convergence
+\esschapter{ch:convergence}{Modes of Convergence}{We compare five ways for
+$f_n$ to converge to $f$; four moving bumps separate them. Convergence
 in measure gives a subsequence that converges almost everywhere (Riesz). On a
 finite measure space, integrable functions that converge in measure converge in
 $L^1$ exactly when they are uniformly integrable (Vitali).}
@@ -76,10 +76,12 @@ The answers (\bk{convergence:prop:table}) are:
 \end{tabular}
 \end{center}
 
-In (a), (b) and (c), $\int f_n\,dm=1$ for every $n$: no convergence in $L^1$. In
-(d), the integral is the length of the interval and tends to $0$; but every
-point of $[0,1]$ is covered again at each level, so $f_n(x)$ converges for no
-$x\in[0,1]$.
+In (a), (b) and (c), $\int f_n\,dm=1$ for every $n$: no convergence in $L^1$.
+
+In (d), the integral is the length of the interval and tends to $0$. But at each
+level from the third on, every point $x\in[0,1]$ lies in one of the intervals and
+outside another one; so the sequence $(f_n(x))_n$ takes the values $1$ and $0$
+infinitely often, and it converges for no $x\in[0,1]$.
 \end{essex}
 
 \begin{essthm}[3]{Implications between the
@@ -196,8 +198,7 @@ $f_{n_j}\to f$ uniformly on $X\setminus F_k$.
 $E=X\setminus F_k$: the convergence is almost uniform, hence almost everywhere.
 \end{essproof}
 
-\begin{essthm}[2]{Borel--Cantelli, measure form
-(\exr{convergence:exr:fast})}{}
+\begin{essthm}[2]{Borel--Cantelli, measure form}{convergence:exr:fast}
 Let $(X,\mathcal A,\mu)$ be a measure space.
 
 \emph{Borel--Cantelli lemma.} If $A_1,A_2,\dots\in\mathcal A$ and
@@ -357,9 +358,9 @@ f_n\,d\mu\to\int f\,d\mu$. Then
 \]
 
 \emph{Reason.} We have $|f_n-f|=(f_n-f)+2(f-f_n)^+$, where $t^+=\max(t,0)$. The
-integral of the first term tends to $0$ by hypothesis. The second term is
-dominated by $2f$, because $f_n\ge0$; so its integral tends to $0$ by dominated
-convergence.
+integral of the first term tends to $0$ by hypothesis. The second term tends to
+$0$ almost everywhere, and it is at most $2f$ because $f_n\ge0$; so its integral
+tends to $0$ by dominated convergence.
 
 \emph{Densities} (\exr{convergence:exr:scheffe}). Let $p_n,p\ge0$ be probability
 densities on $\R$ (of Lebesgue integral $1$) with $p_n\to p$ a.e., and let
@@ -383,7 +384,7 @@ $\int|f_n-f|\,dm=2$ for every $n$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{convergence:exr:classify} (\stars{3}): on $\R$, $\ind_{[n,n+1/n]}$
+  \item \exr{convergence:exr:classify} (\stars{2}): on $\R$, $\ind_{[n,n+1/n]}$
         tends to $0$ a.e., in measure and in $L^1$, but not almost uniformly: on
         a space of infinite measure, a.e.\ convergence does not imply almost
         uniform convergence. On $[0,1]$, $\frac1{1+nx}$ and

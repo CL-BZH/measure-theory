@@ -2,8 +2,8 @@
 \esschapter{ch:riemann-lebesgue}{Riemann and Lebesgue}{The Lebesgue
 integral extends the Riemann integral. A bounded function on $[a,b]$ is Riemann
 integrable if and only if its discontinuities form a null set. Every integrable
-function on $\R$ is close, in the sense of $\int|f-g|$, to a step function and to
-a continuous function.}
+function on $\R$ is as close as we like, in the sense of $\int|f-g|$, to a step
+function and to a continuous function.}
 
 \esssection{Comparison of the two integrals}
 
@@ -68,11 +68,13 @@ continuous almost everywhere.}
 \end{essthm}
 
 \begin{essproof}[1]{Lebesgue's criterion}{riemann-lebesgue:thm:criterion}
-Let $|f|\le M$ on $[a,b]$. For $x\in[a,b]$ let $\omega_f(x)$ be the oscillation
-of $f$ at $x$, that is, the limit of $\sup f-\inf f$ over
-$(x-\delta,x+\delta)\cap[a,b]$ as $\delta\to0$. Let
-$D_\eps=\{\omega_f\ge\eps\}$. The set $D$ of the discontinuities of $f$ is
-$\bigcup_{k\ge1}D_{1/k}$.
+Let $f\colon[a,b]\to\R$ with $|f|\le M$, and let $D$ be the set of the
+discontinuities of $f$. We show that $f$ is Riemann integrable if and only if $D$
+is null.
+
+For $x\in[a,b]$ let $\omega_f(x)$ be the oscillation of $f$ at $x$, that is, the
+limit of $\sup f-\inf f$ over $(x-\delta,x+\delta)\cap[a,b]$ as $\delta\to0$. Let
+$D_\eps=\{\omega_f\ge\eps\}$, a closed set. Then $D=\bigcup_{k\ge1}D_{1/k}$.
 
 For a partition $P$ of $[a,b]$, let $m_j$ and $M_j$ be the infimum and the
 supremum of $f$ on the $j$-th cell, and $\Delta x_j$ the length of this cell.
@@ -84,16 +86,18 @@ Then
 \emph{Necessity.} Let $f$ be Riemann integrable, $\eps>0$ and $\eta>0$, and
 choose $P$ with $U(f,P)-L(f,P)<\eps\eta$. A cell whose interior meets $D_\eps$
 has $M_j-m_j\ge\eps$. So these cells have total length less than $\eta$. They
-cover $D_\eps$, except for finitely many points of $P$. Hence $D_\eps$ is null
-for every $\eps$, and therefore $D$ is null.
+cover $D_\eps$, except for finitely many points of $P$. As $\eta$ is arbitrary,
+$D_\eps$ is null for every $\eps>0$; therefore $D$ is null, as a countable union
+of null sets.
 
 \emph{Sufficiency, step 1: the large oscillations.} Let $D$ be null and
 $\eps>0$. The set $D_\eps\subset D$ is null and compact. So it is covered by
 finitely many open intervals of total length less than $\eps$.
 
 \emph{Step 2: the other points.} Each point of $[a,b]$ outside these intervals
-has a neighbourhood on which $\sup f-\inf f<\eps$. By compactness, finitely many
-of these neighbourhoods are enough.
+is the centre of an open interval such that $\sup f-\inf f<\eps$ over the points
+of $[a,b]$ in its closure. By compactness, finitely many of these open intervals
+are enough to cover the rest of $[a,b]$.
 
 \emph{Step 3: the Darboux sums.} The endpoints of all these intervals give a
 partition $P$ with two kinds of cells: cells of total length less than $\eps$,
@@ -182,7 +186,7 @@ a<b<\infty$, Riemann integrable on every $[c,b]$ with $a<c<b$, and the limit of
 $\int_c^bf$ as $c\to a^+$.
 \end{essthm}
 
-\begin{essex}[2]{Powers (\exr{riemann-lebesgue:exr:powers})}{}
+\begin{essex}[2]{Powers}{riemann-lebesgue:exr:powers}
 Let $p>0$.
 
 \emph{Near $0$.} The function $x\mapsto x^{-p}$ is Lebesgue integrable on
@@ -240,29 +244,34 @@ Let $f\in\mathcal L^1(\R)$ and $\eps>0$.
 \Needspace{19\baselineskip}
 \begin{essproof}[2]{density in $\mathcal
 L^1(\R)$}{riemann-lebesgue:thm:density}
-Let $f\in\mathcal L^1(\R)$ and $\eps>0$. We go down a ladder of three steps, each
-with an error less than $\frac\eps3$, and add the errors with the triangle
-inequality.
+Let $f\in\mathcal L^1(\R)$ and $\eps>0$. We construct a step function $\varphi$
+and a continuous function $g$, zero outside a bounded interval, with
+$\int|f-\varphi|\,dm<\eps$ and $\int|f-g|\,dm<\eps$. We go down a ladder of three
+steps, each with an error less than $\frac\eps3$, and add the errors with the
+triangle inequality.
 
 \emph{Step 1: a simple function.} After a change on a null set, $f$ is
 real-valued, and there are simple functions $\psi_n\to f$ with
-$|\psi_n|\le|f|$. Since
-$|f-\psi_n|\le2|f|$, dominated convergence gives $\int|f-\psi_n|\,dm\to0$.
+$|\psi_n|\le|f|$. Since $|f-\psi_n|\le2|f|$, dominated convergence gives
+$\int|f-\psi_n|\,dm\to0$.
 Choose $\psi=\psi_n$ with an error less than $\frac\eps3$.
 
 \emph{Step 2: a step function.} Write $\psi=\sum_{i=1}^kc_i\ind_{A_i}$ with
-$c_i\ne0$; then $m(A_i)<\infty$. By Littlewood's first principle there is a
+disjoint $A_i$ and $c_i\ne0$. As $|\psi|\le|f|$, $\psi$ is integrable, so
+$m(A_i)<\infty$. By Littlewood's first principle there is a
 finite union $B_i$ of bounded intervals with
 $m(A_i\symdiff B_i)<\frac\eps{3k|c_i|}$. For $\varphi=\sum_ic_i\ind_{B_i}$,
 \[
   \int|\psi-\varphi|\,dm\le\sum_{i=1}^k|c_i|\,m(A_i\symdiff B_i)<\frac\eps3 .
 \]
 
-\emph{Step 3: a continuous function.} Replace the indicator of each interval,
+\emph{Step 3: a continuous function.} In $\varphi$ replace the indicator of each
+interval of positive length,
 with endpoints $\alpha<\beta$, by the trapezoid equal to $1$ on
 $[\alpha,\beta]$, to $0$ outside $(\alpha-\delta,\beta+\delta)$ and linear in
-between. The error for each interval is at most $2\delta$; so for $\delta$ small
-enough the total error is less than $\frac\eps3$.
+between. The two differ by at most $1$, on a set of measure at most $2\delta$;
+so for $\delta$ small enough the function $g$ obtained satisfies
+$\int|\varphi-g|\,dm<\frac\eps3$.
 \end{essproof}
 
 \begin{essmethod}[2]{prove a statement for every $f\in\mathcal L^1(\R)$ by
@@ -284,7 +293,7 @@ density}
 For the indicator of $[\alpha,\beta]$ the integral is
 $\frac{\sin(n\beta)-\sin(n\alpha)}n$, at most $\frac2n$ in absolute value. As
 $|\cos(nx)|\le1$, replacing $f$ by $\varphi$ changes the integral by at most
-$\int|f-\varphi|\,dm<\eps$.
+$\int|f-\varphi|\,dm<\eps$, for every $n$.
 \end{essmethod}
 
 \begin{essthm}[1]{The Riemann integrable functions are not

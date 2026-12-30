@@ -197,8 +197,10 @@ correct equality.
 \begin{pitfall}[The point $a$ in the rising sun lemma]
 Lemma~1.6.17(ii) says that $F(y)\le F(x)$ for all $x\le y\le b$ if $x\in[a,b]$
 lies in none of the open intervals $I_n$. This is true for $a<x\le b$, but it
-can fail for $x=a$. For $F(x)=x$ on $[0,1]$ there is one interval,
-$I_1=(0,1)$; the point $0$ is not in $I_1$, and $F(1)>F(0)$.
+can fail for $x=a$. For $F(x)=x$ on $[0,1]$ the proof gives the one interval
+$I_1=(0,1)$; the point $0$ is not in $I_1$, and $F(1)>F(0)$. No other choice of
+the intervals helps, because an open interval contained in $[0,1]$ does not
+contain $0$.
 
 In the proof, $U$ contains only points of $(a,b)$, so nothing is said about $a$.
 The applications of the lemma are not affected, since one point has measure $0$.
@@ -525,7 +527,7 @@ bounded above. For $\lambda<0$ the left side of the claim is $-\infty$. For
 $\lambda=0$ this left side is $0$ (with $0\cdot\infty=0$), and the limit of
 $0\le\int_{U_{a,b}}f$ is the claim.
 
-For Lemma~1.6.16, apply the inequality to $|f|$ and to $\kappa<\lambda$: the set
+For Lemma~1.6.16, apply the inequality to $|f|$ and to $0<\kappa<\lambda$: the set
 of the lemma is contained in $\{|f|^*>\kappa\}$, whose measure is at most
 $\frac1\kappa\int|f|$. Let $\kappa\to\lambda$.}
 

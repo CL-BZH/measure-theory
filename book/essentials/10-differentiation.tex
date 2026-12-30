@@ -89,9 +89,9 @@ For $f=\ind_{[0,1]}$ on $\R$, $Mf(x)=\frac1{2x}$ for $x\ge1$, so $\int Mf\,dm=\i
 (\exr{differentiation:exr:maximal-indicator}).
 
 In general, if $f\in\mathcal L^1(\R^d)$ and $\int Mf\,dm<\infty$, then $f=0$
-almost everywhere (\bk{differentiation:prop:maximal-integrable}). There is no
-inequality $\int Mf\,dm\le C\int|f|\,dm$, only the bound of the measure of
-$\{Mf>t\}$.
+almost everywhere (\bk{differentiation:prop:maximal-integrable}). So no constant
+$C$ satisfies $\int Mf\,dm\le C\int|f|\,dm$ for all $f$; the maximal inequality
+bounds only the measure of $\{Mf>t\}$.
 \end{esspitfall}
 
 \esssection{Differentiating an integral}
@@ -377,7 +377,9 @@ $F(-1)+\int_{-1}^xF'=1-1+x=|x|$, although $F'(0)$ does not exist.
 \Needspace{16\baselineskip}
 \begin{essproof}[2]{an absolutely continuous function is the integral of its
 derivative}{differentiation:thm:ftc}
-Let $F\colon[a,b]\to\R$ be absolutely continuous.
+Let $F\colon[a,b]\to\R$ be absolutely continuous. We show that $F'$ exists almost
+everywhere, is integrable, and that $F(x)=F(a)+\int_a^xF'$ for every
+$x\in[a,b]$.
 
 \emph{Step 1: the derivative exists.} $F$ is of bounded variation, hence a
 difference of two increasing functions; so $F'$ exists almost everywhere and is
@@ -411,8 +413,7 @@ functions $\ind_\Q$ and $0$ have the same indefinite integral $F=0$, and
 $F'(x)=0$ also at the rational points, where $\ind_\Q(x)=1$.
 \end{esspitfall}
 
-\begin{essthm}[2]{Integration by parts
-(\exr{differentiation:exr:parts})}{}
+\begin{essthm}[2]{Integration by parts}{differentiation:exr:parts}
 Let $F,G\colon[a,b]\to\R$ be absolutely continuous. Then $FG$ is absolutely
 continuous, and
 \[
@@ -445,7 +446,8 @@ theorem of calculus to $FG$.
         bounds the measure of $\{Mf>t\}$ by $\frac3t$.
   \item \exr{differentiation:exr:half} (\stars{1}): no measurable $E\subset\R$
         satisfies $m(E\cap I)=\frac12m(I)$ for every bounded interval $I$: $E$
-        would have density $\frac12$ at every point.
+        would have density $\frac12$ at every point, but the density of a
+        measurable set is $0$ or $1$ at almost every point.
   \item \exr{differentiation:exr:lipschitz} (\stars{2}): a Lipschitz function
         with constant $L$ on $[a,b]$ satisfies $|F'|\le L$ almost everywhere and
         $F(b)-F(a)=\int_a^bF'$. Conversely, an absolutely continuous $F$ with

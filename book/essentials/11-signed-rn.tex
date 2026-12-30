@@ -116,9 +116,10 @@ $P=\{1,3\}$ work.
 
 \Needspace{18\baselineskip}
 \begin{essproof}[1]{Hahn decomposition}{signed-rn:thm:hahn}
-Let $\nu$ be a signed measure on $(X,\mathcal A)$ and $\alpha=\sup_{A\in\mathcal
-A}\nu(A)$, a finite number because $\nu$ is bounded. We look for a set $P$ with
-$\nu(P)=\alpha$.
+Let $\nu$ be a signed measure on $(X,\mathcal A)$. We look for $P\in\mathcal A$
+such that $\nu\ge0$ on the measurable subsets of $P$ and $\nu\le0$ on those of
+$X\setminus P$. Let $\alpha=\sup_{A\in\mathcal A}\nu(A)$, a finite number because
+$\nu$ is bounded. A set $P$ with $\nu(P)=\alpha$ will do.
 
 \emph{Step 1: almost maximal sets.} If $\nu(A)\ge\alpha-a$ and
 $\nu(B)\ge\alpha-b$, then
@@ -195,6 +196,15 @@ $A_1,\dots,A_n\subset A$.
 
 \emph{Null sets} (\bk{signed-rn:lem:tv-null}). $|\nu|(A)=0$ if and only if
 $\nu(B)=0$ for every measurable $B\subset A$.
+
+\emph{Two laws.} Let $p,q\ge0$ be probability densities on $\R$ with respect to
+Lebesgue measure $m$, and $\nu(A)=\int_A(p-q)\,dm$. Then
+\[
+  |\nu|(\R)=\int|p-q|\,dm,\qquad\text{but}\qquad
+  \sup_A|\nu(A)|=\frac12\int|p-q|\,dm ,
+\]
+with the supremum over the Borel sets $A$. The second number is usually called the
+\emph{total variation distance} of the two laws.
 \end{essthm}
 
 \esssection{Absolute continuity and the Radon--Nikodym theorem}
@@ -215,8 +225,8 @@ continuous with respect to the measure with masses $1,2,0$; the measure with
 masses $3,1,5$ is not, because of the point $3$.
 \end{essdef}
 
-\begin{essthm}[2]{$\eps$-$\delta$ form of absolute continuity
-(\exr{signed-rn:exr:eps-delta})}{}
+\begin{essthm}[2]{$\eps$-$\delta$ form of absolute
+continuity}{signed-rn:exr:eps-delta}
 Let $\nu$ be a \emph{finite} measure and $\mu$ a measure on a measurable space
 $(X,\mathcal A)$. Then $\nu\ll\mu$ (every $\mu$-null set is $\nu$-null) if and
 only if for every $\eps>0$ there is $\delta>0$ such that, for every
@@ -226,10 +236,11 @@ $A\in\mathcal A$,
 \]
 
 \emph{Finiteness is needed.} On $(0,1]$ with Lebesgue measure $m$, the measure
-$\nu(A)=\int_A\frac{dx}x$ satisfies $\nu\ll m$. But $m((0,\delta))=\delta$ and
-$\nu((0,\delta))=\infty$ for every $\delta\in(0,1]$.
+$\nu(A)=\int_A\frac{dx}x$ satisfies $\nu\ll m$. But for every $a\in(0,1]$, however
+small, $m((0,a])=a$ and $\nu((0,a])=\infty$.
 \end{essthm}
 
+\Needspace{17\baselineskip}
 \begin{essthm}[2]{Lebesgue decomposition}{signed-rn:thm:lebesgue}
 Let $\mu$ be a \emph{$\sigma$-finite} measure and $\nu$ a \emph{finite} measure on
 a measurable space $(X,\mathcal A)$. There are a $\mu$-integrable $h\ge0$ and a
@@ -250,8 +261,9 @@ $h(2)=\frac12$, the value $h(3)$ is arbitrary, and $\lambda=5\,\delta_3$.
 
 \begin{essproof}[2]{Lebesgue decomposition}{signed-rn:thm:lebesgue}
 Let $\nu$ be a finite measure and $\mu$ a $\sigma$-finite measure on
-$(X,\mathcal A)$. We look for $h\ge0$ and $\lambda\perp\mu$ with
-$\nu=h\mu+\lambda$.
+$(X,\mathcal A)$. We look for a $\mu$-integrable $h\ge0$ and a finite measure
+$\lambda\perp\mu$ with $\nu=h\mu+\lambda$, where $h\mu$ is the measure
+$A\mapsto\int_Ah\,d\mu$.
 
 \emph{Step 1: $\mu$ finite, a largest density below $\nu$.} Let $\mathcal G$ be
 the set of the measurable $g\ge0$ with $\int_Ag\,d\mu\le\nu(A)$ for every $A$. It
@@ -269,11 +281,16 @@ impossible.
 
 \emph{Step 2: $\mu$ $\sigma$-finite.} Replace $\mu$ by the finite measure $w\mu$,
 with a function $w>0$ of finite integral; $\mu$ and $w\mu$ have the same null
-sets.
+sets. If $\tilde h$ is the density found for $w\mu$, then $h=\tilde hw$ is the
+one for $\mu$.
 
 \emph{Step 3: uniqueness.} Outside a $\mu$-null set that carries the singular
 parts of two decompositions, both densities give the measure $\nu$. So they are
 densities of the same measure, and they are equal $\mu$-almost everywhere.
+
+\emph{Step 4: the case $\nu\ll\mu$.} Since $\lambda\le\nu$, also $\lambda\ll\mu$.
+A measure that is both absolutely continuous and singular with respect to $\mu$
+is $0$; hence $\lambda=0$ and $\nu=h\mu$.
 \end{essproof}
 
 \begin{essthm}[3]{Radon--Nikodym theorem}{signed-rn:cor:rn}
@@ -294,6 +311,7 @@ The function $h$ is unique up to $\mu$-null sets. It is the
 \emph{Radon--Nikodym derivative} $\frac{d\nu}{d\mu}$.
 \end{essthm}
 
+\Needspace{17\baselineskip}
 \begin{essex}[1]{A fair die and a loaded die}{signed-rn:ex:die}
 On $\{1,\dots,6\}$ let $\mu$ be the law of a fair die, and let $\nu$ give the
 probability $\frac12$ to $6$ and $\frac1{10}$ to each other number. The
@@ -325,8 +343,7 @@ Then $\nu\ll m$. But $m\not\ll\nu$: $\nu([2,3])=0$ and $m([2,3])=1$
 (Section~\bk{signed-rn:sec:rn}).
 \end{esspitfall}
 
-\begin{essthm}[2]{Rules for Radon--Nikodym derivatives
-(\exr{signed-rn:exr:chain})}{}
+\begin{essthm}[2]{Rules for Radon--Nikodym derivatives}{signed-rn:exr:chain}
 Let $\lambda,\nu,\mu$ be $\sigma$-finite measures on a measurable space with
 $\lambda\ll\nu\ll\mu$.
 
@@ -356,6 +373,7 @@ Let $\mu,\nu$ be measures on a measurable space $(X,\mathcal A)$.
 \end{steps}
 \end{essmethod}
 
+\Needspace{19\baselineskip}
 \esssection{Measures on the real line}
 
 \begin{essthm}[3]{Densities and absolutely continuous

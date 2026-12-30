@@ -725,11 +725,22 @@ with $h(x)=x$,
 \]
 so $|\nu|([-1,1])=1$, although $\nu([-1,1])=0$.
 
-For two probability densities $p,q$ on $\R$ and $\nu=(p-q)m$, the proposition
-gives $|\nu|(\R)=\int|p-q|\,dm$. The number
-$\sup_A|\nu(A)|$ of \cref{convergence:exr:scheffe}, which is also called the
-total variation distance of the two laws, is half of it, by the solution of that
-exercise.
+For two probability densities $p,q\colon\R\to[0,\infty)$ and $\nu=(p-q)m$, the
+proposition gives $|\nu|(\R)=\int|p-q|\,dm$.
+
+The name \emph{total variation distance} of the two laws is usually given to
+another number, $\sup_A|\nu(A)|$ over the Borel sets $A$
+(\cref{convergence:exr:scheffe}). This number is half as large, as we now show.
+
+We have $\nu^+(\R)-\nu^-(\R)=\nu(\R)=1-1=0$ and
+$\nu^+(\R)+\nu^-(\R)=|\nu|(\R)$; so $\nu^+(\R)=\nu^-(\R)=\frac12|\nu|(\R)$.
+
+By \cref{signed-rn:def:jordan}, $-\nu^-(\R)\le\nu(A)\le\nu^+(\R)$ for every $A$.
+The value $\nu^+(\R)$ is attained for $A=P$, where $(P,N)$ is a Hahn decomposition
+for $\nu$. Hence
+\[
+  \sup_A|\nu(A)|=\nu^+(\R)=\frac12\int|p-q|\,dm .
+\]
 
 \begin{pitfall}[Many differences, one Jordan decomposition]
 A signed measure is a difference of two finite measures in many ways: if

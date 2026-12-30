@@ -69,9 +69,12 @@ Let $1<p<\infty$ and $\frac1p+\frac1q=1$. For $a,b\ge0$,
   ab\le\frac{a^p}p+\frac{b^q}q .
 \]
 
-\emph{Reason.} For $a,b>0$, the exponential is convex, and
-$ab=\exp\bigl(\frac1p\log a^p+\frac1q\log b^q\bigr)$. For $p=q=2$ this is
-$(a-b)^2\ge0$.
+\emph{Reason.} Let $a,b>0$. The exponential is convex and $\frac1p+\frac1q=1$; so
+\[
+  ab=\exp\Bigl(\frac1p\log a^p+\frac1q\log b^q\Bigr)
+  \le\frac1p\,a^p+\frac1q\,b^q .
+\]
+For $p=q=2$ the inequality is $(a-b)^2\ge0$.
 \end{essthm}
 
 \begin{essthm}[3]{Hölder's inequality}{lp:thm:holder}
@@ -162,8 +165,9 @@ measurable $f$,
 \]
 On a probability space, $\|f\|_p\le\|f\|_q$.
 
-\emph{Reason.} Hölder's inequality for the product $|f|^p\cdot1$, with the exponent
-$\frac qp$ for the first factor.
+\emph{Reason.} For $q<\infty$, Hölder's inequality for the product $|f|^p\cdot1$,
+with the exponent $\frac qp$ for the first factor. For $q=\infty$, integrate
+$|f|^p\le\|f\|_\infty^p$.
 
 \emph{Example.} On $[0,1]$, $f(x)=x$ has $\|f\|_1=\frac12$,
 $\|f\|_2=\frac1{\sqrt3}\approx0.577$ and $\|f\|_\infty=1$.
@@ -226,8 +230,9 @@ functions for the distance $\int|f-g|\,dm$.}
 \end{essthm}
 
 \begin{essproof}[2]{Riesz--Fischer, $p<\infty$}{lp:thm:riesz-fischer}
-It is enough to show that a series $\sum_kf_k$ in $L^p(\mu)$ with
-$S=\sum_k\|f_k\|_p<\infty$ converges in $L^p(\mu)$ (completeness via series).
+A normed space is complete if every series whose norms have a finite sum
+converges in it. So let $f_k\in L^p(\mu)$ with $S=\sum_k\|f_k\|_p<\infty$. We show
+that $\sum_kf_k$ converges in $L^p(\mu)$.
 
 \emph{Step 1: absolute convergence almost everywhere.} Let $G=\sum_k|f_k|$. By
 Minkowski's inequality the partial sums of this series have norms at most $S$; by
@@ -352,7 +357,8 @@ $Pf=(2,2)$, and $f-Pf=(1,-1)$ is orthogonal to $V$.
 
 \begin{essproof}[2]{orthogonal projection}{lp:thm:projection}
 Let $V$ be a closed subspace of a Hilbert space $H$, $f\in H$ and
-$d=\inf_{v\in V}\|f-v\|$.
+$d=\inf_{v\in V}\|f-v\|$. We show that exactly one point of $V$ is closest to $f$,
+and that it is the only $v\in V$ with $f-v\perp V$.
 
 \emph{Step 1: a closest point exists.} Take $v_n\in V$ with $\|f-v_n\|\to d$. The
 midpoint $\frac{v_n+v_m}2$ is in $V$, so its distance to $f$ is at least $d$. The
@@ -371,8 +377,12 @@ $t=\langle f-u,v\rangle/\|v\|^2$: this gives $\langle f-u,v\rangle=0$.
 \emph{Step 3: uniqueness.} If $w\in V$ and $f-w\perp V$, then Pythagoras gives
 $\|f-v\|^2=\|f-w\|^2+\|w-v\|^2$ for every $v\in V$. This is larger than
 $\|f-w\|^2$ for $v\ne w$: $w$ is the only closest point.
+
+\emph{Linearity} follows: $aPf+bPg$ is in $V$, and
+$(af+bg)-(aPf+bPg)\perp V$; hence $P(af+bg)=aPf+bPg$.
 \end{essproof}
 
+\Needspace{9\baselineskip}
 \begin{esspitfall}
 \emph{In the projection theorem the subspace must be closed.} In $L^2([0,1])$ the
 continuous functions form a subspace that is not closed. The infimum of the
@@ -511,8 +521,9 @@ give the same functional $0$ (p.~\pageref*{book-lp:box:dual-sigma-finite}).
 \begin{essexercises}
 \begin{tight}
   \item \exr{lp:exr:powers} (\stars{2}): for $1\le p<q\le\infty$ neither of
-        $L^p(\R)$ and $L^q(\R)$ contains the other. For $q<\infty$,
-        $x^{-1/q}\ind_{(0,1]}$ is in $L^p$ and not in $L^q$; for every $q$,
+        $L^p(\R)$ and $L^q(\R)$ contains the other. The function
+        $x^{-1/q}\ind_{(0,1]}$ for $q<\infty$, and $x^{-1/(2p)}\ind_{(0,1]}$ for
+        $q=\infty$, is in $L^p$ and not in $L^q$; for every $q$,
         $x^{-1/p}\ind_{[1,\infty)}$ is in $L^q$ and not in $L^p$.
   \item \exr{lp:exr:inclusions} (\stars{2}): for sequences and
         $1\le p<q\le\infty$, $\|x\|_q\le\|x\|_p$, so $\ell^p\subset\ell^q$.
