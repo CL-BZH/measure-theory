@@ -133,8 +133,8 @@ throughout the chapter.\withnextfigure
 \caption{The $\eps/2^k$ trick of \cref{outer-measure:ex:countable} with
 $\eps=1$, for the first $10$ rationals of $[0,1]$ (red), listed by
 increasing denominator. The $k$-th one is covered by an interval of length
-$2^{-k}$, drawn on the $k$-th row; from the sixth row on the intervals are
-barely wider than the dots. The rationals are dense in $[0,1]$, yet the
+$2^{-k}$ (blue), drawn on the $k$-th row; from the seventh row on the
+intervals are shorter than the dots, which hide them. The rationals are dense in $[0,1]$, yet the
 intervals for all of them have total length at most $1$ (here
 $\figval{eps-trick}{total}$ for
 the first ten), and with $\eps$ in place of $1$ the total is at most $\eps$,
@@ -282,7 +282,7 @@ Countable subadditivity is an inequality. Even for two disjoint sets,
 $\mout(E\cup F)=\mout(E)+\mout(F)$ can fail: in \cref{ch:measurable-sets}
 we construct disjoint $E,F\subset[0,1]$ with
 $\mout(E\cup F)<\mout(E)+\mout(F)$. So $\mout$ is not a measure on all
-subsets of $\R^d$, as \cref{ch:why-measure} said it could not be.
+subsets of $\R$, as \cref{ch:why-measure} said it could not be.
 \Cref{outer-measure:sec:additivity} and \cref{ch:measurable-sets} find
 sets for which additivity holds.
 \end{pitfall}
@@ -751,7 +751,7 @@ Step~2.\withnextfigure
                           +max(abs(\yc-1.5)-\h/2,0)^2}
       \pgfmathsetmacro\dF{max(abs(\xc-4.35)-\h/2,0)^2
                           +max(abs(\yc-1.5)-\h/2,0)^2}
-      \pgfmathparse{\dE<1.0 ? 1 : (\dF<1.0 ? 2 : 0)}
+      \pgfmathparse{\dE<0.9409 ? 1 : (\dF<0.9409 ? 2 : 0)}
       \ifcase\pgfmathresult\relax
         \draw[black!35] (\i*\h,\j*\h) rectangle ++(\h,\h);
       \or
@@ -764,11 +764,11 @@ Step~2.\withnextfigure
     }
   }
   \draw[thick] (0,0) rectangle (6,3);
-  \draw[thick,bookaccent!80!black] (1.55,1.5) circle (1.0);
-  \draw[thick,bookexample!80!black] (4.35,1.5) circle (1.0);
+  \draw[thick,bookaccent!80!black] (1.55,1.5) circle (0.97);
+  \draw[thick,bookexample!80!black] (4.35,1.5) circle (0.97);
   \node[bookaccent!60!black] at (1.55,1.5) {$E$};
   \node[bookexample!60!black] at (4.35,1.5) {$F$};
-  \draw[<->,bookpitfall,thick] (2.55,1.5) -- (3.35,1.5);
+  \draw[<->,bookpitfall,thick] (2.52,1.5) -- (3.38,1.5);
   \node[bookpitfall,fill=white,inner sep=1.5pt] at (2.95,1.72) {$r$};
   \node[anchor=west] at (6.1,2.75) {$B_k$};
 \end{tikzpicture}
@@ -995,6 +995,7 @@ For the open unit disk $D^\circ$, the maximal dyadic squares of
 \cref{outer-measure:fig:dyadic} are, by generation (counted with the script
 \texttt{tools/chapter2\_figures.py}):
 \begin{center}
+\renewcommand{\arraystretch}{1.35}
 \begin{tabular}{rrrr}
 \toprule
 generation $n$ & side & maximal squares & total area of generations
@@ -1015,19 +1016,24 @@ $6$ & $\frac1{64}$ & $\figval{dyadic-disk}{count6}$ &
 \bottomrule
 \end{tabular}
 \end{center}
-There is no maximal square of generation $0$: no unit square lies in the
-disk. The squares of generation $\le n$ have the same union as the closed
+There is no maximal square of generation $0$: a dyadic
+square of side $1$ has a corner at distance at least $\sqrt2$ from the origin,
+so it does not lie in the disk.
+
+The maximal squares of generation $\le n$ have the same union as the closed
 squares of the grid of side $2^{-n}$ that lie in the open disk $D^\circ$: a
 square of this grid that lies in $D^\circ$ is contained in a maximal one, and
 a maximal square of generation $\le n$ is a union of squares of this grid. So
 the partial sums
 are inner approximations, as in \cref{why-measure:ex:disk}, now organised
-as a single series (the cumulative areas in the last column coincide
-with the inner approximations
+as a single series (for $n=2,\dots,6$ the cumulative areas in the last column
+coincide with the inner approximations
 $\figval{disk-grid}{A4},\dots,\figval{disk-grid}{A64}$ of
-\cref{why-measure:ex:disk}, computed for the closed disk). By
-\cref{outer-measure:lem:open-dyadic} the whole series
-sums to $\mout(D^\circ)$. Since the closed disk $D$ differs from $D^\circ$
+\cref{why-measure:ex:disk}, computed for the closed disk).
+
+By \cref{outer-measure:lem:open-dyadic} the whole series
+sums to $\mout(D^\circ)$.
+Since the closed disk $D$ differs from $D^\circ$
 by the circle, a null set (it is the union of the graphs of the continuous
 functions $x\mapsto\sqrt{1-x^2}$ and $x\mapsto-\sqrt{1-x^2}$ on $[-1,1]$,
 null by

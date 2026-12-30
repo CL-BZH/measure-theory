@@ -105,7 +105,7 @@ def eps_trick():
     for k, r in enumerate(rationals(n), start=1):
         x, h = float(r), eps * 2 ** -k / 2
         total += 2 * h
-        lines.append(f"\\draw[bookaccent,line width=3pt] ({x-h:.4f},{-0.26*k:.2f})"
+        lines.append(f"\\draw[bookaccent,line width=2pt] ({x-h:.4f},{-0.26*k:.2f})"
                      f" -- ({x+h:.4f},{-0.26*k:.2f});")
         lines.append(f"\\filldraw[bookpitfall,draw=white,line width=0.3pt] ({x:.4f},{-0.26*k:.2f}) circle (1.3pt);")
         lines.append(f"\\node[font=\\scriptsize,anchor=east] at (-0.55,{-0.26*k:.2f})"
