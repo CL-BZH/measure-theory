@@ -16,13 +16,20 @@ $\omega_f(0,\delta)=1-(-1)=2$ for every $\delta$, and $\omega_f(0)=2$.
 
 % ---------------------------------------------------------------------
 \solution{riemann-lebesgue:exr:products}
-$f$, $g$ are bounded, so $fg$ and $h\circ f$ are bounded ($h$ is bounded
-on the closed bounded interval $[-\sup|f|,\sup|f|]$). Let $D_f$, $D_g$ be
-the sets of discontinuities of $f$ and $g$, null by Lebesgue's criterion.
-At a point where $f$ and $g$ are both continuous, $fg$ and $h\circ f$ are
-continuous. So the discontinuities of $fg$ lie in $D_f\cup D_g$, and those
-of $h\circ f$ in $D_f$, both null sets. By Lebesgue's criterion, $fg$ and
-$h\circ f$ are Riemann integrable. (Without the criterion, the product is
+\emph{Bounded.} The functions $f$ and $g$ are Riemann integrable, hence
+bounded; so $fg$ is bounded. The function $h$ is continuous, hence bounded on
+the closed bounded interval $[-\sup|f|,\sup|f|]$, which contains the values of
+$f$; so $h\circ f$ is bounded.
+
+\emph{Discontinuities.} Let $D_f$, $D_g$ be the sets of discontinuities of $f$
+and $g$; they are null, by Lebesgue's criterion
+(Theorem~\ref*{book-riemann-lebesgue:thm:criterion}). At a point where $f$ and
+$g$ are both continuous, $fg$ is continuous; at a point where $f$ is
+continuous, $h\circ f$ is continuous. So the discontinuities of $fg$ lie in
+$D_f\cup D_g$, and those of $h\circ f$ in $D_f$, both null sets.
+
+By Lebesgue's criterion, used in the other direction, $fg$ and $h\circ f$ are
+Riemann integrable. (Without the criterion, the product is
 already awkward to handle with Darboux sums.)
 
 % ---------------------------------------------------------------------
@@ -31,17 +38,24 @@ $x^{-p}$ is continuous and positive on $(0,1]$, so by
 Theorem~\ref*{book-riemann-lebesgue:thm:improper}(i), applied at the left
 endpoint, $\int_{(0,1]}x^{-p}\,dm=\lim_{a\to0}\int_a^1x^{-p}\,dx$.
 
-For $p\neq1$, $\int_a^1x^{-p}\,dx=\frac{1-a^{1-p}}{1-p}$. If $p<1$,
-$a^{1-p}\to0$ and the integral is $\frac1{1-p}$ (for $p=\frac12$ this is
-$2$, as in Example~\ref*{book-why-measure:ex:sqrt}). If $p>1$, $a^{1-p}\to
-\infty$ and the integral is $+\infty$. For $p=1$,
-$\int_a^1\frac{dx}{x}=-\log a\to\infty$. So $x^{-p}$ is integrable on
-$(0,1]$ exactly when $p<1$.
+For $p\neq1$, $\int_a^1x^{-p}\,dx=\frac{1-a^{1-p}}{1-p}$. Let $a\to0$.
+\begin{itemize}
+  \item If $p<1$, then $a^{1-p}\to0$ and the integral is $\frac1{1-p}$ (for
+        $p=\frac12$ this is $2$, as in
+        Example~\ref*{book-why-measure:ex:sqrt}).
+  \item If $p>1$, then $a^{1-p}\to\infty$ and
+        $\frac{1-a^{1-p}}{1-p}=\frac{a^{1-p}-1}{p-1}\to\infty$: the integral is
+        $+\infty$.
+  \item If $p=1$, then $\int_a^1\frac{dx}{x}=-\log a\to\infty$.
+\end{itemize}
+So $x^{-p}$ is integrable on $(0,1]$ if and only if $p<1$.
 
 On $[1,\infty)$, $\int_1^bx^{-p}\,dx=\frac{b^{1-p}-1}{1-p}$ for $p\neq1$,
 which converges to $\frac{1}{p-1}$ if $p>1$ and diverges if $p<1$; for
 $p=1$ it is $\log b\to\infty$. So $x^{-p}$ is integrable on $[1,\infty)$
-exactly when $p>1$. As no $p>0$ satisfies both $p<1$ and $p>1$, no function
+if and only if $p>1$.
+
+As no $p>0$ satisfies both $p<1$ and $p>1$, no function
 $x^{-p}$ is integrable on all of $(0,\infty)$.
 
 % ---------------------------------------------------------------------
@@ -54,7 +68,9 @@ Riemann integrable. For an integer $N\ge2$ and $c\in[N,N+1)$,
 The last term is at most $\frac1N$ in absolute value, and the partial sums
 of the alternating harmonic series converge to
 $\sum_{n\ge1}\frac{(-1)^n}{n}=-\log2\approx-0.6931$. So the improper integral
-converges to $-\log2$. But $|f|=\sum_n\frac1n\ind_{[n,n+1)}$, and by
+converges to $-\log2$.
+
+But $|f|=\sum_n\frac1n\ind_{[n,n+1)}$, and by
 monotone convergence $\int_{[1,\infty)}|f|\,dm=\sum_n\frac1n=\infty$: $f$ is
 not Lebesgue integrable. This is case (iii) of
 Theorem~\ref*{book-riemann-lebesgue:thm:improper}, with a step function in
@@ -74,9 +90,15 @@ step function $\varphi$.
 
 \emph{General $f$.} Let $\eps>0$ and choose a step function $\varphi$ with
 $\int|f-\varphi|<\eps$ (Theorem~\ref*{book-riemann-lebesgue:thm:density}).
-Then $|I_n(f)|\le|I_n(f-\varphi)|+|I_n(\varphi)|\le\int|f-\varphi|+
-|I_n(\varphi)|<\eps+|I_n(\varphi)|$, so $\limsup_n|I_n(f)|\le\eps$. As
-$\eps$ is arbitrary, $I_n(f)\to0$. (The same proof works with $\sin(nx)$,
+Since $|\cos(nx)|\le1$,
+\[
+  |I_n(f)|\le|I_n(f-\varphi)|+|I_n(\varphi)|
+  \le\int|f-\varphi|\,dm+|I_n(\varphi)|<\eps+|I_n(\varphi)| .
+\]
+By the previous case $I_n(\varphi)\to0$, so $\limsup_n|I_n(f)|\le\eps$. As
+$\eps>0$ is arbitrary, $I_n(f)\to0$.
+
+(The same proof works with $\sin(nx)$,
 or with $e^{inx}$: Fourier coefficients of integrable functions tend to
 $0$.)
 
@@ -86,7 +108,8 @@ $g_\delta$ equals $\ind_I$ on $[0,1]$ and outside $(-\delta,1+\delta)$. On
 $(-\delta,0)$, $\ind_I=0$ and $g_\delta(x)=1+\frac x\delta$, rising
 linearly from $0$ to $1$; the integral of $|\ind_I-g_\delta|$ there is the
 area of a triangle of base $\delta$ and height $1$, that is
-$\frac\delta2$. The same on $(1,1+\delta)$. So
+$\frac\delta2$. On $(1,1+\delta)$, $\ind_I=0$ and $g_\delta$ falls linearly
+from $1$ to $0$: again a triangle of area $\frac\delta2$. So
 \[
   \int|\ind_I-g_\delta|\,dm=\frac\delta2+\frac\delta2=\delta,
 \]
@@ -97,9 +120,9 @@ exactly when $\delta<10^{-3}$.
 \solution{riemann-lebesgue:exr:no-continuous}
 \emph{$\ind_{[0,1/2]}$.} Suppose $g$ is continuous and $g=\ind_{[0,1/2]}$
 a.e. Every interval $(\frac12-\delta,\frac12)$ has positive measure, so it
-contains points where $g=1$; by continuity $g(\frac12)=1$. Likewise every
-$(\frac12,\frac12+\delta)$ contains points where $g=0$, so
-$g(\frac12)=0$. Contradiction.
+contains points where $g=1$; by continuity $g(\frac12)=1$. Every interval
+$(\frac12,\frac12+\delta)$ also has positive measure, so it contains points
+where $g=0$; by continuity $g(\frac12)=0$. This is a contradiction.
 
 \emph{$\ind_U$.} This is part (ii) of
 Proposition~\ref*{book-riemann-lebesgue:prop:holes}: any $h=\ind_U$ a.e. is
@@ -107,7 +130,9 @@ discontinuous at every point of $K$, a set of measure $\frac12$, so $h$
 is not Riemann integrable.
 
 \emph{$\ind_{\Q\cap[0,1]}$.} Yes: it equals the constant $0$ almost
-everywhere, and $0$ is Riemann integrable. So ``discontinuous everywhere''
-can be an accident of the representative, while for $\ind_U$ the
+everywhere, and $0$ is Riemann integrable.
+
+So ``discontinuous everywhere'' can be an accident of the representative, while
+for $\ind_U$ the
 discontinuities on $K$ survive every change on a null set, because both
 $U$ and $K$ have positive measure near each point of $K$.
