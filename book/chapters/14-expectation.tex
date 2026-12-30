@@ -312,6 +312,7 @@ $p=\ind_{[0,1]}$. The formula (i), with the same two functions, gives
 \]
 \end{example}
 \begin{pitfall}[An expectation need not exist]
+\pagelabel{expectation:box:no-expectation}
 \cref{expectation:def:expectation} defines $\E[X]$ only when $\E[X^+]$ and
 $\E[X^-]$ are not both infinite. The \emph{Cauchy law}, with density
 $p(x)=\frac1{\pi(1+x^2)}$, shows that the restriction matters.
@@ -449,7 +450,7 @@ increasing on $[0,\infty)$. The first inequality, applied to the random
 variable $(X-\E[X])^2$ and the level $t^2$, gives
 \[
   \Prob(|X-\E[X]|\ge t)=\Prob\bigl((X-\E[X])^2\ge t^2\bigr)
-  \le\frac{\E[(X-\E[X])^2]}{t^2}=\frac{\operatorname{Var}(X)}{t^2}.
+  \le\frac{\E[(X-\E[X])^2]}{t^2}=\frac{\operatorname{Var}(X)}{t^2}. \qedhere
 \]
 \end{proof}
 
@@ -1155,7 +1156,7 @@ diffeomorphism $g^{-1}\colon V\to U$ and this $f$ gives
 \begin{align*}
   \Prob(Y\in B)&=\Prob\bigl(X\in g^{-1}(B\cap V)\bigr)=\int_Uf(u)\,du\\
   &=\int_V\ind_B(y)\,p\bigl(g^{-1}(y)\bigr)\,|\det Dg^{-1}(y)|\,dy
-  =\int_Bq(y)\,dy .
+  =\int_Bq(y)\,dy . \qedhere
 \end{align*}
 \end{proof}
 
@@ -1632,14 +1633,14 @@ Let $X$ and $Y$ be random variables with values in $\N_0$.
         \]
         Hence $G_X$ determines the law of $X$: if $G_X=G_Y$ on $(-1,1)$, then
         $X$ and $Y$ have the same law.
-  \item For every integer $j\ge1$, $G_X^{(j)}$ is non-decreasing on
+  \item For every integer $j\ge1$, $G_X^{(j)}$ is increasing on
         $[0,1)$. Its limit as $s\to1^-$, written $G_X^{(j)}(1^-)$, is
         \[
           G_X^{(j)}(1^-)=\E\bigl[X(X-1)\cdots(X-j+1)\bigr]\in[0,\infty].
         \]
         In particular $\E[X]=G_X'(1^-)$, and if $\E[X^2]<\infty$, then
         \[
-          \operatorname{Var}X=G_X''(1^-)+G_X'(1^-)-G_X'(1^-)^2 .
+          \operatorname{Var}(X)=G_X''(1^-)+G_X'(1^-)-G_X'(1^-)^2 .
         \]
   \item If $X$ and $Y$ are independent, then $G_{X+Y}=G_XG_Y$.
 \end{enumerate}
@@ -1675,7 +1676,7 @@ carried by $\N_0$, are equal.
 \emph{Step 4: moments.} Write $a_k=k(k-1)\cdots(k-j+1)$; this number is
 $\ge0$, and it is $0$ for $k<j$. Let $0\le s<1$. Each term $a_kp_ks^{k-j}$
 of the formula of Step~3 is non-negative and increases to $a_kp_k$ as
-$s\uparrow1$. Hence $G_X^{(j)}$ is non-decreasing on $[0,1)$.
+$s\uparrow1$. Hence $G_X^{(j)}$ is increasing on $[0,1)$.
 
 For every sequence $s_n\uparrow1$ in $[0,1)$, monotone convergence for
 counting measure on $\N_0$ (\cref{integral:thm:mct,integral:prop:families})
@@ -1689,13 +1690,13 @@ By the transfer formula, discrete case, for $g(k)=a_k\ge0$, the sum is
 $\E[X(X-1)\cdots(X-j+1)]$. The case $j=1$ is the formula for $\E[X]$.
 
 \emph{Variance.} If $\E[X^2]<\infty$, then $\E[X^2]=\E[X(X-1)]+\E[X]$, and
-$\operatorname{Var}X=\E[X^2]-(\E[X])^2$ is the formula of the statement.
+$\operatorname{Var}(X)=\E[X^2]-(\E[X])^2$ is the formula of the statement.
 
 \emph{Step 5: sums.} Let $-1\le s\le1$. The variables $s^X$ and $s^Y$ are
 bounded Borel functions of the independent variables $X$ and $Y$; therefore,
 by \cref{expectation:prop:bounded-functions},
 \[
-  G_{X+Y}(s)=\E[s^{X+Y}]=\E[s^Xs^Y]=\E[s^X]\,\E[s^Y]=G_X(s)\,G_Y(s).
+  G_{X+Y}(s)=\E[s^{X+Y}]=\E[s^Xs^Y]=\E[s^X]\,\E[s^Y]=G_X(s)\,G_Y(s). \qedhere
 \]
 \end{proof}
 
@@ -1721,7 +1722,7 @@ $\Prob(S=k)=\binom nkp^k(1-p)^{n-k}$. This is the \emph{binomial law}.
 The derivatives at $1$ are $G_S'(1)=np$ and $G_S''(1)=n(n-1)p^2$. Hence
 $\E[S]=np$ and
 \[
-  \operatorname{Var}S=n(n-1)p^2+np-n^2p^2=np(1-p).
+  \operatorname{Var}(S)=n(n-1)p^2+np-n^2p^2=np(1-p).
 \]
 
 \emph{Poisson.} Let $\lambda>0$ and $\Prob(X=k)=e^{-\lambda}\lambda^k/k!$ for
@@ -1732,7 +1733,7 @@ $k\in\N_0$. Then
 \]
 The derivatives at $1$ are $G_X'(1)=\lambda$ and $G_X''(1)=\lambda^2$. Hence
 $\E[X]=\lambda$ and
-$\operatorname{Var}X=\lambda^2+\lambda-\lambda^2=\lambda$.
+$\operatorname{Var}(X)=\lambda^2+\lambda-\lambda^2=\lambda$.
 
 \emph{Sums of Poisson variables.} If $X$ and $Y$ are independent Poisson
 variables with parameters $\lambda$ and $\mu$, then
@@ -2023,12 +2024,43 @@ $t=0$ is $\varphi(0)=1$; hence $\varphi(t)=e^{-t^2/2}$.
 $X=\mu+\sigma Z$. By \cref{expectation:prop:cf}(ii) with $a=\sigma$ and
 $b=\mu$,
 \[
-  \varphi_X(t)=e^{it\mu}\varphi_Z(\sigma t)=e^{i\mu t-\sigma^2t^2/2}.
+  \varphi_X(t)=e^{it\mu}\varphi_Z(\sigma t)=e^{i\mu t-\sigma^2t^2/2}. \qedhere
 \]
 \end{proof}
 
-The characteristic function was defined from the law. The next theorem says
-that no information is lost: the law can be recovered from it.
+The characteristic function was defined from the law. We show that no
+information is lost: the law can be recovered from it. The proof goes through
+the expectations $\E[f(X)]$ for bounded continuous functions $f$, which
+determine the law too.
+
+\begin{lemma}[Bounded continuous functions determine the law]
+\label{expectation:lem:continuous-functions}
+Let $X$ and $Y$ be random variables, perhaps on different probability spaces,
+with
+\[
+  \E[f(X)]=\E[f(Y)]\qquad\text{for every bounded continuous }
+  f\colon\R\to\R .
+\]
+Then $X$ and $Y$ have the same law.
+\end{lemma}
+
+\begin{proof}
+The distribution functions are the expectations of the indicators
+$\ind_{(-\infty,a]}$, and we approximate these by continuous functions. Fix
+$a\in\R$, and let $f_k$ be the continuous function equal to $1$ on
+$(-\infty,a]$, to $0$ on $[a+\frac1k,\infty)$ and linear in between. Then
+$0\le f_k\le1$ and $f_k\downarrow\ind_{(-\infty,a]}$ pointwise as
+$k\to\infty$. By dominated convergence,
+\[
+  \E[f_k(X)]\to\E[\ind_{(-\infty,a]}(X)]=\Prob(X\le a),
+\]
+and $\E[f_k(Y)]\to\Prob(Y\le a)$.
+
+By hypothesis $\E[f_k(X)]=\E[f_k(Y)]$ for every $k$; therefore
+$\Prob(X\le a)=\Prob(Y\le a)$, for every $a\in\R$. So $X$ and $Y$ have the
+same distribution function, hence the same law
+(\cref{measure-spaces:cor:distributions}).
+\end{proof}
 
 \begin{theorem}[Uniqueness]
 \label{expectation:thm:uniqueness}
@@ -2041,7 +2073,7 @@ The idea is to blur $X$ by adding a small independent Gaussian noise
 $\sigma Z$: the blurred variable has a density that can be written in
 terms of $\varphi_X$ alone (Step~1), the expectations $\E[f(X)]$ for $f$
 bounded and continuous are recovered when the noise tends to $0$ (Step~2),
-and they give the distribution function of $X$ (Step~3).
+and they determine the law (\cref{expectation:lem:continuous-functions}).
 
 \emph{Step 1: smoothing.} We express the density of $X+\sigma Z$ by
 $\varphi_X$, in four short arguments.
@@ -2114,20 +2146,8 @@ $\E[f(Y+\sigma\tilde Z)]\to\E[f(Y)]$. Hence
   \E[f(X)]=\E[f(Y)]\qquad\text{for every bounded continuous }f .
 \]
 
-\emph{Step 3: from continuous functions to distribution functions.} Fix
-$a\in\R$, and let $f_k$ be the continuous function equal to $1$ on
-$(-\infty,a]$, to $0$ on $[a+\frac1k,\infty)$ and linear in between. Then
-$0\le f_k\le1$ and $f_k\downarrow\ind_{(-\infty,a]}$ pointwise as
-$k\to\infty$. By dominated convergence,
-\[
-  \E[f_k(X)]\to\E[\ind_{(-\infty,a]}(X)]=\Prob(X\le a),
-\]
-and $\E[f_k(Y)]\to\Prob(Y\le a)$.
-
-By Step~2, $\E[f_k(X)]=\E[f_k(Y)]$ for every $k$; therefore
-$\Prob(X\le a)=\Prob(Y\le a)$, for every $a\in\R$. So $X$ and $Y$ have the
-same distribution function, hence the same law
-(\cref{measure-spaces:cor:distributions}).
+Therefore, by \cref{expectation:lem:continuous-functions}, $X$ and $Y$ have the
+same law.
 \end{proof}
 
 \Needspace{8\baselineskip}
@@ -2231,8 +2251,8 @@ functions), which gives uniqueness.
         convex $\varphi$.
   \item One-dimensional change of variables; densities of $g(X)$ for
         monotone $C^1$ maps $g$.
-  \item Independence: joint density $p(x)q(y)$; $\E[XY]=\E[X]\,\E[Y]$;
-        variances add; the law of a sum is a convolution.
+  \item Independence: joint density $(x,y)\mapsto p(x)q(y)$;
+  $\E[XY]=\E[X]\,\E[Y]$; variances add; the law of a sum is a convolution.
   \item For $X$ with values in $\N_0$, $G_X(s)=\E[s^X]$ determines the
         law, and $\E[X(X-1)\cdots(X-j+1)]$ is the limit of $G_X^{(j)}$ at
         $1^-$; $G_{X+Y}=G_XG_Y$ for independent $X,Y$.
@@ -2314,7 +2334,7 @@ $\Prob(a<X\le b)$.}
 \label{expectation:exr:geometric}
 Let $0<p\le1$ and $X$ with $\Prob(X=k)=(1-p)^{k-1}p$ for $k\ge1$ (the
 number of trials up to the first success). Compute $G_X$, and deduce
-$\E[X]=\frac1p$ and $\operatorname{Var}X=\frac{1-p}{p^2}$. \hint{sum a
+$\E[X]=\frac1p$ and $\operatorname{Var}(X)=\frac{1-p}{p^2}$. \hint{sum a
 geometric series, then use \cref{expectation:prop:gf}(ii).}
 \end{exercise}
 

@@ -184,8 +184,12 @@ expectation $\E[X]=\sum_j\E[X\mid A_j]\Prob(A_j)$
   \item \exr{conditional-expectation:exr:variance}: for $X\in L^2$ and
         $\operatorname{Var}(X\mid\mathcal G)=\E[(X-\E[X\mid\mathcal G])^2
         \mid\mathcal G]$, the law of total variance
-        $\operatorname{Var}X=\E[\operatorname{Var}(X\mid\mathcal
-        G)]+\operatorname{Var}(\E[X\mid\mathcal G])$ (\stars{3}).
+        $\operatorname{Var}(X)=\E[\operatorname{Var}(X\mid\mathcal
+        G)]+\operatorname{Var}(\E[X\mid\mathcal G])$. For the number $X$ of
+        heads in $N$ tosses of a fair coin, where $N$ is the result of a fair
+        die, $\E[X\mid N]=\frac N2$, $\operatorname{Var}(X\mid\sigma(N))=\frac
+        N4$ and $\operatorname{Var}(X)=\frac78+\frac{35}{48}=\frac{77}{48}$
+        (\stars{3}).
   \item \exr{conditional-expectation:exr:symmetry}: for i.i.d.\ integrable
         $X_1,\dots,X_n$ with sum $S$, $\E[X_1\mid S]=S/n$ (\stars{3}).
   \item \exr{conditional-expectation:exr:bayes}: Bayes' formula for a finite

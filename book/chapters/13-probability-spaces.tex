@@ -55,8 +55,6 @@ remarks.}
 A \emph{probability space} $(\Omega,\mathcal F,\Prob)$ is a measure space
 with $\Prob(\Omega)=1$. Probability has its own vocabulary for the
 objects of measure theory:
-
-\medskip
 \begin{center}
 \begin{tabular}{@{}ll@{}}
 \toprule
@@ -72,14 +70,13 @@ integral $\int X\,d\Prob$ & expectation $\E[X]$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-\medskip
 
 Events are combined with set operations: $A\cap B$ is ``$A$ and $B$'',
 $A\cup B$ ``$A$ or $B$'', $A^c=\Omega\setminus A$ ``not $A$''.
 
 \begin{example*}[One throw of a die]
 Take $\Omega=\{1,\dots,6\}$, all subsets as events, and
-$\Prob(A)=\frac{\#A}6$, where $\#A$ is the number of elements of $A$. The
+$\Prob(A)=\frac{\#(A)}6$, where $\#(A)$ is the number of elements of $A$. The
 event ``the result is even'' is $A=\{2,4,6\}$, with $\Prob(A)=\frac12$, and
 ``the result is at least $5$'' is $B=\{5,6\}$, with $\Prob(B)=\frac13$. Then
 ``even and at least $5$'' is $A\cap B=\{6\}$, and ``even or at least $5$'' is
@@ -469,7 +466,8 @@ independent.
 \begin{proof}
 We replace the $\pi$-systems $\mathcal P_i$ by the $\sigma$-algebras
 $\sigma(\mathcal P_i)$ one at a time; each replacement is an application of
-the $\pi$-$\lambda$ theorem.
+the $\pi$-$\lambda$ theorem: the sets for which the product rule holds form a
+$\lambda$-system.
 
 \emph{Step 1: reductions.} Independence involves finitely many indices at
 a time, so let $I=\{1,\dots,n\}$ with $n\ge2$ (for one index there is
@@ -631,7 +629,8 @@ $\sigma(\mathcal P_i)=\sigma(X_i)$.
 Each $\{X_i\le x\}=X_i^{-1}((-\infty,x])$ is in $\sigma(X_i)$, so
 $\sigma(\mathcal P_i)\subset\sigma(X_i)$.
 
-Conversely, let
+For the other inclusion we use the good sets principle
+(p.~\pageref{measurable-sets:box:good-sets}). Let
 $\mathcal S=\{B\in\mathcal B(\R):\{X_i\in B\}\in\sigma(\mathcal P_i)\}$.
 It is a $\sigma$-algebra on $\R$, because
 $\{X_i\in\R\setminus B\}=\Omega\setminus\{X_i\in B\}$ and
@@ -935,8 +934,10 @@ countable subadditivity,
 \]
 The right-hand side is the tail of a convergent series, so it tends to $0$
 as $N\to\infty$, while the left-hand side does not depend on $N$; hence
-$\Prob(A_n\text{ i.o.})=0$. (\Cref{measurable-sets:exr:borel-cantelli} is
-the same statement for Lebesgue measure; the proof holds for every measure.)
+$\Prob(A_n\text{ i.o.})=0$. (The statement holds for every measure:
+\cref{convergence:exr:fast}(i) asks for another proof, which integrates
+$\sum_n\ind_{A_n}$, and \cref{measurable-sets:exr:borel-cantelli} is the case of
+Lebesgue measure.)
 
 (ii) We show that the complement, $\{A_n^c\text{ eventually}\}=
 \bigcup_N\bigcap_{n\ge N}A_n^c$, is null. A countable union of null events
@@ -1252,7 +1253,8 @@ everywhere, since its terms do not tend to $0$. Deciding requires other tools.
 
 The results on sequences are of little use unless we know that independent
 sequences exist, other than sequences of constants. We build them on
-$([0,1),\mathcal B,m)$, the mathematical model of a random number generator.
+$([0,1),\mathcal B([0,1)),m)$, the mathematical model of a random number
+generator.
 
 The plan has three stages. The binary digits of $\omega\in[0,1)$ are
 independent coin tosses. Dealt out into infinitely many groups, they give
@@ -1467,7 +1469,7 @@ digits.}
 \begin{theorem}[Independent sequences with given laws]
 \label{probability-spaces:thm:construction}
 Let $\mu_1,\mu_2,\ldots$ be probability measures on $\mathcal B(\R)$.
-On $([0,1),\mathcal B,m)$ there are independent random variables
+On $([0,1),\mathcal B([0,1)),m)$ there are independent random variables
 $X_1,X_2,\ldots$ with $\Prob_{X_i}=\mu_i$ for every $i$.
 \end{theorem}
 
@@ -1502,10 +1504,10 @@ $[0,1]$ ($G_i$ is increasing, \cref{measurable-functions:lem:monotone}).
 Let $X_i=H_i(U_i)$.
 
 \emph{The law of $X_i$.} The event $\{U_i\in\{0,1\}\}$ is null, since
-$\Prob(U_i=u)=0$ for every $u$ (no atoms, Step~3 of the proof of
-\cref{probability-spaces:lem:digits}). For $x\in\R$, discarding this null
-event and using the equivalence $G_i(u)\le x\iff u\le F_i(x)$ of
-\cref{measurable-functions:prop:inverse-transform},
+the distribution function of $U_i$ has no jump, so that $\Prob(U_i=u)=0$ for
+every $u$ (\cref{measure-spaces:prop:atoms}). For $x\in\R$, discarding this null
+event and using that $G_i(u)\le x$ if and only if $u\le F_i(x)$
+(\cref{measurable-functions:prop:inverse-transform}),
 \begin{align*}
   \Prob(X_i\le x)&=\Prob\bigl(0<U_i<1,\ G_i(U_i)\le x\bigr)
   =\Prob\bigl(0<U_i<1,\ U_i\le F_i(x)\bigr)\\
@@ -1557,7 +1559,8 @@ $\nu(B\setminus K)<\eps$.
 \begin{proof}
 We first approximate $B$ from inside by a closed set: we show that the Borel
 sets for which this is possible form a $\sigma$-algebra containing the closed
-sets. Then we cut off the part of the closed set that is far from $0$.
+sets (the good sets principle, p.~\pageref{measurable-sets:box:good-sets}). Then
+we cut off the part of the closed set that is far from $0$.
 
 \emph{Step 1: closed and open sets around $B$.} Let $\mathcal G$ be the set
 of Borel $B$ such that for every $\eps>0$
@@ -1916,7 +1919,8 @@ errors is large even when there is nothing to find.
 surely (12.4), the Borel--Cantelli lemma (12.6) and its partial converse
 for independent events (12.10), independent events (12.7) and random
 variables (12.14), functions of independent random variables (12.16),
-the inverse of a distribution function (12.30), i.i.d.\ sequences (12.35),
+a random variable with a given distribution function, through the inverse of
+this function (12.29), i.i.d.\ sequences (12.35),
 and decimal digits as an i.i.d.\ family (12.36). Kolmogorov's zero--one
 law is not treated.
 

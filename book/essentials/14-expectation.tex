@@ -93,7 +93,7 @@ $q(y)=p(g^{-1}(y))\,|(g^{-1})'(y)|$ for $y\in J$, and $q=0$ outside $J$.
 Let $X$ and $Y$ be random variables on the same probability space, whose laws
 have densities $p$ and $q$ with respect to Lebesgue measure on $\R$. Then $X$
 and $Y$ are independent if and only if $(X,Y)$ has the joint density
-$p(x)q(y)$ with respect to Lebesgue measure on $\R^2$.
+$(x,y)\mapsto p(x)q(y)$ with respect to Lebesgue measure on $\R^2$.
 \end{essthm}
 
 \begin{essthm}[3]{Products and sums of independent variables}
@@ -103,7 +103,7 @@ $\Prob_X$ and $\Prob_Y$.
 \begin{tight}
   \item If $X,Y$ are integrable, then $XY$ is integrable and $\E[XY]=
         \E[X]\,\E[Y]$. If $X,Y\in L^2$, then $\operatorname{Cov}(X,Y)=0$ and
-        $\operatorname{Var}(X+Y)=\operatorname{Var}X+\operatorname{Var}Y$.
+        $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$.
   \item The law of $X+Y$ is the convolution $\Prob_X*\Prob_Y(B)=\int
         \Prob_X(B-y)\,d\Prob_Y(y)$.
   \item If $X$ has density $p$ (with respect to Lebesgue measure), then $X+Y$
@@ -140,7 +140,7 @@ $G_Y(s)=\E[s^Y]$ and $p_k=\Prob(X=k)$.
   \item For $j\ge1$, $G_X^{(j)}(s)$ increases to $\E[X(X-1)\cdots
         (X-j+1)]\in[0,\infty]$ as $s\to1^-$; writing $G_X^{(j)}(1^-)$ for
         this limit, $\E[X]=G_X'(1^-)$ and, if $\E[X^2]<\infty$,
-        $\operatorname{Var}X=G_X''(1^-)+G_X'(1^-)-G_X'(1^-)^2$.
+        $\operatorname{Var}(X)=G_X''(1^-)+G_X'(1^-)-G_X'(1^-)^2$.
   \item If $X,Y$ are independent, $G_{X+Y}=G_XG_Y$.
 \end{tight}
 \end{essthm}

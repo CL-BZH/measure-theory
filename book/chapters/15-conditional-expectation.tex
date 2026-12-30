@@ -452,10 +452,11 @@ $\E[(X-Z)^2]=\infty$ when $Z\notin L^2$.
 The identity $\E[(X-Z)^2]=\E[(X-Y)^2]+\E[(Y-Z)^2]$ of the proof is
 Pythagoras' theorem in $L^2$. With $Z=\E[X]$ (a constant is
 $\mathcal G$-measurable) it reads
-\[
+\begin{equation}
+\label{conditional-expectation:eq:variance}
   \operatorname{Var}(X)=\E\bigl[(X-\E[X\mid\mathcal G])^2\bigr]
   +\operatorname{Var}\bigl(\E[X\mid\mathcal G]\bigr),
-\]
+\end{equation}
 because $\E[Y]=\E[X]$ (condition (ii) with $G=\Omega$). The variance of
 $X$ splits into the part that $\mathcal G$ does not explain and the
 variance of the prediction (\cref{conditional-expectation:exr:variance}).
@@ -739,9 +740,10 @@ $\mathcal G$-measurable factor behaves like a constant.
 prediction. With these three rules many conditional expectations are computed
 without any integral.
 
-The independence rule needs independence, not only zero covariance. If $X$ is
-uniform on $\{-1,0,1\}$ and $Y=X^2$, then
-$\operatorname{Cov}(X,Y)=\E[X^3]-\E[X]\,\E[X^2]=0$. But
+The independence rule needs independence, not only zero covariance. Take again
+$X$ uniform on $\{-1,0,1\}$ and $Y=X^2$, whose covariance is $0$ (the pitfall
+\emph{What fails without independence},
+p.~\pageref{expectation:box:without-independence}). Then
 $\E[Y\mid\sigma(X)]=Y$ (known variables), which is not the constant
 $\E[Y]=\frac23$.
 \end{keyidea}
@@ -882,9 +884,9 @@ Borel function $h=\sum_{k\le m}c_k\ind_{B_k}$.
 
 \emph{Step 2: the general case.} Take simple $\sigma(Y)$-measurable
 $Z_n\to Z$ pointwise
-(\cref{measurable-functions:thm:approximation}, applied to $Z^+$ and
-$Z^-$), and Borel $h_n$ with $Z_n=h_n(Y)$ (Step~1). Let
-$h=\limsup_nh_n$ where this is finite, and $h=0$ elsewhere; $h$ is Borel.
+(\cref{measurable-functions:cor:both-signs}), and Borel $h_n$ with $Z_n=h_n(Y)$
+(Step~1). Let $h=\limsup_nh_n$ where this is finite, and $h=0$ elsewhere; $h$ is
+Borel.
 
 Let $\omega\in\Omega$ and $y=Y(\omega)$. Then
 $h_n(y)=Z_n(\omega)\to Z(\omega)$. So the $\limsup$ at $y$ is the finite limit
@@ -894,7 +896,7 @@ $Z(\omega)$, and $h(Y(\omega))=Z(\omega)$.
 definition of the law $\Prob_Y$,
 \[
   \Prob_Y(\{h\ne\tilde h\})=\Prob\bigl(h(Y)\ne\tilde h(Y)\bigr)
-  =\Prob\bigl(Z\ne\tilde h(Y)\bigr)=0 .
+  =\Prob\bigl(Z\ne\tilde h(Y)\bigr)=0 . \qedhere
 \]
 \end{proof}
 
@@ -1253,15 +1255,25 @@ distributed, and $S=X_1+\dots+X_n$. Show that $\E[X_1\mid S]=S/n$.
 
 \begin{exercise}[Total variance and Rao--Blackwell]
 \label{conditional-expectation:exr:variance}
-Let $X\in L^2$ and $\operatorname{Var}(X\mid\mathcal G)=
-\E[(X-\E[X\mid\mathcal G])^2\mid\mathcal G]$. Show that
+For $X\in L^2$, the \emph{conditional variance} is
+$\operatorname{Var}(X\mid\mathcal G)=
+\E[(X-\E[X\mid\mathcal G])^2\mid\mathcal G]$.
+
+(i) Deduce from \eqref{conditional-expectation:eq:variance} the \emph{law of
+total variance}
 \[
   \operatorname{Var}(X)=\E[\operatorname{Var}(X\mid\mathcal G)]+
-  \operatorname{Var}(\E[X\mid\mathcal G]).
+  \operatorname{Var}(\E[X\mid\mathcal G]),
 \]
-Deduce that
-$\operatorname{Var}(\E[X\mid\mathcal G])\le\operatorname{Var}(X)$.
-\hint{write $X-\E[X]=(X-Y)+(Y-\E[X])$ with $Y=\E[X\mid\mathcal G]$.}
+and that $\operatorname{Var}(\E[X\mid\mathcal G])\le\operatorname{Var}(X)$. When
+are these two variances equal?
+
+(ii) Throw a fair die, and then toss as many fair coins as the result $N$ says.
+Let $X$ be the number of heads. Compute $\E[X\mid N]$,
+$\operatorname{Var}(X\mid\sigma(N))$ and $\operatorname{Var}(X)$.
+\hint{for (ii), write $X=\sum_{i=1}^{6}\ind_{\{N\ge i\}}\,\xi_i$, where
+$N,\xi_1,\dots,\xi_6$ are independent and $\xi_i$ is $1$ if the $i$-th coin
+shows heads, $0$ otherwise.}
 \end{exercise}
 
 \begin{exercise}[Gaussian conditional variance]

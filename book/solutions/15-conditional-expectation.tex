@@ -79,37 +79,66 @@ $\sigma(S)$-measurable,
 
 % ---------------------------------------------------------------------
 \solution{conditional-expectation:exr:variance}
-\emph{Setting.} Let $Y=\E[X\mid\mathcal G]$. It is in $L^2$ by the conditional
-Jensen inequality (Theorem~\ref*{book-conditional-expectation:thm:jensen}),
-and $\E[Y]=\E[X]$. Write
+(i) \emph{The law of total variance.} Let $Y=\E[X\mid\mathcal G]$. By the
+expectation rule (Theorem~\ref*{book-conditional-expectation:thm:rules}(iii))
+for the integrable variable $(X-Y)^2$,
 \[
-  X-\E[X]=(X-Y)+(Y-\E[X]).
+  \E[(X-Y)^2]=\E\bigl[\E[(X-Y)^2\mid\mathcal G]\bigr]
+  =\E[\operatorname{Var}(X\mid\mathcal G)] .
 \]
+So \eqref{book-conditional-expectation:eq:variance}, which reads
+$\operatorname{Var}(X)=\E[(X-Y)^2]+\operatorname{Var}(Y)$, is the formula.
 
-\emph{The cross term vanishes.} The product $(X-Y)(Y-\E[X])$ is integrable,
-as a product of two $L^2$ variables (Cauchy--Schwarz). The factor $Y-\E[X]$ is
-$\mathcal G$-measurable, and $\E[X-Y\mid\mathcal G]=Y-Y=0$. So, by the
-expectation rule and by taking out what is known,
-\[
-  \E[(X-Y)(Y-\E[X])]=\E\bigl[(Y-\E[X])\,\E[X-Y\mid\mathcal G]\bigr]=0 .
-\]
-(This is again the orthogonality $X-Y\perp L^2(\mathcal G)$.)
+\emph{The inequality.} The term $\E[(X-Y)^2]$ is $\ge0$, so
+$\operatorname{Var}(Y)\le\operatorname{Var}(X)$.
 
-\emph{Conclusion.} Expanding the square of the sum, and using the expectation
-rule for $(X-Y)^2$,
-\begin{align*}
-  \operatorname{Var}(X)&=\E[(X-Y)^2]+\E[(Y-\E[X])^2]\\
-  &=\E\bigl[\E[(X-Y)^2\mid\mathcal G]\bigr]+\operatorname{Var}(Y)
-  =\E[\operatorname{Var}(X\mid\mathcal G)]+\operatorname{Var}(Y).
-\end{align*}
-The first term is $\ge0$, so $\operatorname{Var}(Y)\le\operatorname{Var}
-(X)$.
+\emph{Equality.} The two variances are equal if and only if $\E[(X-Y)^2]=0$,
+that is, $X=Y$ almost surely. This happens exactly when $X$ is almost surely
+equal to a $\mathcal G$-measurable variable $Z$, since then
+$\E[X\mid\mathcal G]=\E[Z\mid\mathcal G]=Z$: the information $\mathcal G$
+determines $X$.
 
 \emph{Rao--Blackwell.} For an estimator $T\in L^2$ and a statistic $S$,
 $\E[T\mid S]$ has the same mean as $T$ and a variance smaller by
-$\E[\operatorname{Var}(T\mid S)]$.
+$\E[\operatorname{Var}(T\mid\sigma(S))]$.
 
-% ---------------------------------------------------------------------
+(ii) \emph{The conditional mean.} The factor $\ind_{\{N\ge i\}}$ is
+$\sigma(N)$-measurable and $\xi_i$ is independent of $N$, with
+$\E[\xi_i]=\frac12$. By linearity, taking out what is known, and independence,
+\[
+  \E[X\mid N]=\sum_{i=1}^{6}\ind_{\{N\ge i\}}\,\E[\xi_i]
+  =\frac12\sum_{i=1}^{6}\ind_{\{N\ge i\}}=\frac N2 .
+\]
+
+\emph{The conditional variance.} We have
+$X-\frac N2=\sum_{i=1}^{6}\ind_{\{N\ge i\}}\bigl(\xi_i-\frac12\bigr)$. Expand
+the square. The products $(\xi_i-\frac12)(\xi_j-\frac12)$ are independent of $N$
+(grouping, Proposition~\ref*{book-probability-spaces:prop:grouping}), so the
+same rules give
+\[
+  \operatorname{Var}(X\mid\sigma(N))=\sum_{i=1}^{6}\sum_{j=1}^{6}
+  \ind_{\{N\ge i\}}\ind_{\{N\ge j\}}\,
+  \E\Bigl[\Bigl(\xi_i-\frac12\Bigr)\Bigl(\xi_j-\frac12\Bigr)\Bigr].
+\]
+For $i\ne j$ the expectation is
+$\E[\xi_i-\frac12]\,\E[\xi_j-\frac12]=0$, by independence. For $i=j$ the
+expectation is $\operatorname{Var}(\xi_i)=\frac14$. Hence
+\[
+  \operatorname{Var}(X\mid\sigma(N))=\frac14\sum_{i=1}^{6}\ind_{\{N\ge i\}}
+  =\frac N4 .
+\]
+
+\emph{The variance.} For the die, $\E[N]=\frac72$ and
+$\operatorname{Var}(N)=\frac{35}{12}$
+(Example~\ref*{book-expectation:ex:die-uniform}). By (i),
+\[
+  \operatorname{Var}(X)=\E\Bigl[\frac N4\Bigr]
+  +\operatorname{Var}\Bigl(\frac N2\Bigr)
+  =\frac14\cdot\frac72+\frac14\cdot\frac{35}{12}
+  =\frac{42}{48}+\frac{35}{48}=\frac{77}{48}\approx1.60 .
+\]
+The first term is due to the coins, the second one to the die.
+
 \solution{conditional-expectation:exr:gaussian}
 Recall that $X=\rho Y+\sqrt{1-\rho^2}\,W$ with $Y,W$ independent standard
 normal, and that $\E[X\mid Y]=\rho Y$.
