@@ -41,7 +41,8 @@ $(0,1]$ exactly when $p<1$.
 On $[1,\infty)$, $\int_1^bx^{-p}\,dx=\frac{b^{1-p}-1}{1-p}$ for $p\neq1$,
 which converges to $\frac{1}{p-1}$ if $p>1$ and diverges if $p<1$; for
 $p=1$ it is $\log b\to\infty$. So $x^{-p}$ is integrable on $[1,\infty)$
-exactly when $p>1$; no power is integrable on all of $(0,\infty)$.
+exactly when $p>1$. As no $p>0$ satisfies both $p<1$ and $p>1$, no function
+$x^{-p}$ is integrable on all of $(0,\infty)$.
 
 % ---------------------------------------------------------------------
 \solution{riemann-lebesgue:exr:staircase}
@@ -89,8 +90,8 @@ $\frac\delta2$. The same on $(1,1+\delta)$. So
 \[
   \int|\ind_I-g_\delta|\,dm=\frac\delta2+\frac\delta2=\delta,
 \]
-half the bound $2\delta$ used in the proof. For an error below $10^{-3}$,
-$\delta<10^{-3}$ suffices.
+half the bound $2\delta$ used in the proof. The error is below $10^{-3}$
+exactly when $\delta<10^{-3}$.
 
 % ---------------------------------------------------------------------
 \solution{riemann-lebesgue:exr:no-continuous}

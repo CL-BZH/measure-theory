@@ -14,8 +14,9 @@ functions: they are the bounded functions that are continuous almost
 everywhere. Conversely, integrable functions can be approximated, in the
 sense of $\int|f-g|$, by step functions and by continuous functions, so
 the old theory is dense in the new one. The chapter ends by proving the
-claim made in \cref{ch:why-measure}: the Riemann integrable functions have
-holes that only the Lebesgue integrable functions fill.
+claim made in \cref{ch:why-measure}: there are Cauchy sequences of Riemann
+integrable functions whose limit is a Lebesgue integrable function, but not
+a Riemann integrable one.
 
 You will learn:
 \begin{itemize}
@@ -89,13 +90,15 @@ $s$ (blue) is the infimum of $f$ and the upper step function $S$ (orange)
 is the supremum, so $s\le f\le S$. Their integrals are the Darboux sums
 $L(f,P)=\frac14\cdot\frac{0+1+4+9}{16}=\frac{14}{64}$ and
 $U(f,P)=\frac14\cdot\frac{1+4+9+16}{16}=\frac{30}{64}$; the shaded
-rectangles between $s$ and $S$ have total area $U(f,P)-L(f,P)=\frac14$,
-which tends to $0$ as the partition is refined.}
+rectangles between $s$ and $S$ have total area $U(f,P)-L(f,P)=\frac14$.
+With $n$ equal cells this area is
+$\frac1n\bigl(f(1)-f(0)\bigr)=\frac1n$, which tends to $0$.}
 \label{riemann-lebesgue:fig:squeeze}
 \end{herefigure}
 
 \emph{Step 1: step functions from partitions.} A Riemann integrable
-function is bounded; let $|f|\le M$. By Riemann's criterion choose
+function is bounded; let $|f|\le M$. By Riemann's criterion
+(\cref{why-measure:prop:criterion}) choose
 partitions $Q_k$ of $[a,b]$ with $U(f,Q_k)-L(f,Q_k)<\frac1k$, and let
 $P_k=Q_1\cup\dots\cup Q_k$. Then each $P_{k+1}$ refines $P_k$; and since
 $P_k$ refines $Q_k$, refining raises lower sums and lowers upper sums
@@ -115,18 +118,25 @@ proof of \cref{integral:prop:riemann},
 (the values at the finitely many points of $P_k$ do not change the
 integrals, a finite set being null).
 
-\emph{Step 2: monotone limits.} Since $P_{k+1}$ refines $P_k$, every cell of
-$P_{k+1}$ lies in a cell of $P_k$, and an infimum over a smaller set is larger;
-at the points of
-$P_{k+1}$, $s_{k+1}=f$, which is at least the infimum of $f$ over any cell
-of $P_k$ containing the point. So $s_k\le s_{k+1}$, and in the same way,
-with suprema, $S_k\ge S_{k+1}$. Let
-$s=\lim_ks_k$ and $S=\lim_kS_k$, Borel measurable with $s\le f\le S$ and
-$|s|,|S|\le M$.
-
-(These monotone sequences are bounded by $M$ in absolute value, so their
-limits exist at every point; the limits are Borel measurable by
-\cref{measurable-functions:thm:limits}.)
+\emph{Step 2: monotone limits.} We show that $s_k\le s_{k+1}$ and
+$S_k\ge S_{k+1}$ on $[a,b]$. Let $x\in[a,b]$.
+\begin{itemize}
+  \item If $x$ is a point of $P_{k+1}$, then
+        $s_{k+1}(x)=f(x)\ge s_k(x)$ and $S_{k+1}(x)=f(x)\le S_k(x)$, by
+        Step~1.
+  \item If not, $x$ is in the interior of a cell of $P_{k+1}$. Since
+        $P_{k+1}$ refines $P_k$, this cell lies in a cell of $P_k$, and
+        $x$ is in the interior of the latter. The infimum of $f$ over the
+        smaller cell is at least the infimum over the larger one, so
+        $s_{k+1}(x)\ge s_k(x)$; and the supremum over the smaller cell is
+        at most the supremum over the larger one, so
+        $S_{k+1}(x)\le S_k(x)$.
+\end{itemize}
+These monotone sequences are bounded by $M$ in absolute value; so the
+limits $s=\lim_ks_k$ and $S=\lim_kS_k$ exist at every point, with
+$|s|,|S|\le M$. They are Borel measurable, by
+\cref{measurable-functions:thm:limits}. Letting $k\to\infty$ in
+$s_k\le f\le S_k$, $s\le f\le S$.
 
 \emph{Step 3: the limits agree a.e.} The functions $S_k-s_k$ converge to
 $S-s$ at every point and satisfy $0\le S_k-s_k\le2M$, a constant, which is
@@ -171,15 +181,17 @@ $\int_{[a,b]}f_k\,dm\to\int_{[a,b]}f\,dm$.
 
 The hypothesis that $f$ is Riemann integrable is needed only to give
 $\int_a^bf$ a meaning: without it, the same proof shows that
-$\int_a^bf_k$ converges to the Lebesgue integral $\int_{[a,b]}f\,dm$. And
-the hypothesis cannot be dropped: with $r_1,r_2,\dots$ an enumeration of
+$\int_a^bf_k$ converges to the Lebesgue integral $\int_{[a,b]}f\,dm$ (the
+limit $f$ is measurable, by \cref{measurable-functions:thm:limits}).
+
+The hypothesis is not a consequence of the others: with $r_1,r_2,\dots$ an
+enumeration of
 $\Q\cap[0,1]$, the functions $f_k=\ind_{\{r_1,\dots,r_k\}}$ are Riemann
 integrable and bounded by $1$, and their pointwise limit is Dirichlet's
 function $\ind_{\Q\cap[0,1]}$, which is not Riemann integrable
 (\cref{why-measure:ex:increasing}). Within the Riemann theory the
-corollary is hard to prove; here it is one line, because the limit
-function no longer has to be Riemann integrable for the limit theorem to
-apply.
+corollary is harder to prove; here it follows at once from the bounded
+convergence theorem.
 
 % =====================================================================
 \section{Lebesgue's criterion for Riemann integrability}
@@ -234,8 +246,9 @@ $\frac12$ (\cref{riemann-lebesgue:fig:oscillation}).\withnextfigure
 \caption{The oscillation of
 \cref{riemann-lebesgue:def:oscillation} for the function $f$ (blue) with
 a jump of size $1$ at $\frac12$, with $\delta=\frac1{10}$. Above the window
-$(\frac25,\frac35)$ around $\frac12$, the graph fills a band of height
-$1+2\delta=1.2$ (red), whatever $\delta$: the oscillation at $\frac12$ is
+$(\frac25,\frac35)$ around $\frac12$, the smallest band that contains the
+graph has height $1+2\delta=1.2$ (red); the height $1+2\delta$ tends to $1$
+as $\delta\to0$: the oscillation at $\frac12$ is
 $1$. Above the window $(\frac1{10},\frac3{10})$ around $\frac15$, the band
 has height $2\delta=0.2$ (orange), which shrinks to $0$ with $\delta$: the
 oscillation at $\frac15$ is $0$, and $f$ is continuous there.}
@@ -265,9 +278,10 @@ continuous at $x$ if and only if $\omega_f(x)=0$.
 \begin{proof}
 Write $I_\delta=(x-\delta,x+\delta)\cap[a,b]$; it contains $x$, so
 $\omega_f(x,\delta)\ge0$, and it is finite since $f$ is bounded. If
-$0<\delta'<\delta$, then $I_{\delta'}\subset I_\delta$, so the supremum of
-$f$ over $I_{\delta'}$ is at most that over $I_\delta$ and the infimum at
-least, and $\omega_f(x,\delta')\le\omega_f(x,\delta)$. A function of
+$0<\eta<\delta$, then $I_\eta\subset I_\delta$, so the supremum of
+$f$ over $I_\eta$ is at most the supremum over $I_\delta$, the infimum over
+$I_\eta$ is at least the infimum over $I_\delta$, and
+$\omega_f(x,\eta)\le\omega_f(x,\delta)$. A function of
 $\delta$ that decreases as $\delta$ decreases and is bounded below by $0$
 has a limit as $\delta\to0$, its infimum over $\delta>0$.
 
@@ -335,8 +349,9 @@ on the cell $[x_{j-1},x_j]$, so that $U(f,P)-L(f,P)=\sum_j(M_j-m_j)\Delta
 x_j$.
 
 \emph{Necessity.} Suppose $f$ is Riemann integrable, and fix $\eps>0$ and
-$\eta>0$. By Riemann's criterion take a partition $P$ with
-$U(f,P)-L(f,P)<\eps\eta$. Call a cell \emph{bad} if its interior contains
+$\eta>0$. By Riemann's criterion (\cref{why-measure:prop:criterion}) take a
+partition $P$ with $U(f,P)-L(f,P)<\eps\eta$. Call a cell \emph{bad} if its
+interior contains
 a point of $D_\eps$. If $x\in D_\eps$ lies in the interior of the cell
 $[x_{j-1},x_j]$, the cell contains a window $(x-\delta,x+\delta)$, so
 \[
@@ -361,7 +376,8 @@ partition $P$ with $U(f,P)-L(f,P)\le(2M+b-a)\eps$.
 is null, and compact by \cref{riemann-lebesgue:lem:closed}. By
 \cref{outer-measure:lem:open-boxes} it is covered by countably many open
 intervals of total length less than $\eps$; by compactness finitely many
-of them, $J_1,\dots,J_N$, cover $D_\eps$, and $\sum_i\vol{J_i}<\eps$.
+of them, $J_1,\dots,J_N$, cover $D_\eps$, and $\sum_i\vol{J_i}<\eps$. (If
+$D_\eps=\varnothing$, take no interval: $N=0$.)
 
 \emph{Step 2: covering the rest.} Let $K=[a,b]\setminus\bigcup_iJ_i$, a
 closed bounded set, hence compact. A point $x\in K$ is not in $D_\eps$, so
@@ -435,9 +451,14 @@ The right side is as small as we like; therefore, by Riemann's criterion,
 $f$ is Riemann integrable.
 \end{proof}
 
-The two kinds of cells are the two ways a term $(M_j-m_j)\Delta x_j$ can
-be small: a short cell, or a small oscillation. Riemann integrability
-means that the cells where neither holds can be avoided.
+The two kinds of cells are the two ways to make the sum of the terms
+$(M_j-m_j)\Delta x_j$ small: a small total length of the cells, or a small
+oscillation on each of them. The two halves of the proof show that a
+bounded function is Riemann integrable if and only if, for every $\eps>0$,
+there is a partition whose cells with $M_j-m_j\ge\eps$ have a total length
+less than $\eps$: if $U(f,P)-L(f,P)<\eps^2$, the total length $\ell$ of
+these cells satisfies $\eps\ell<\eps^2$; and conversely, such a partition
+has $U(f,P)-L(f,P)\le2M\eps+\eps(b-a)$.
 
 \begin{example}[Applying the criterion]
 \label{riemann-lebesgue:ex:criterion}
@@ -458,8 +479,9 @@ means that the cells where neither holds can be avoided.
         a point of the interior of $E$ or of its complement $\ind_E$ is
         constant, and every neighbourhood of a point of $\partial E$
         contains points of $E$ and of its complement. So $\ind_E$ is
-        Riemann integrable iff $\partial E$ is null (the two points $a$, $b$
-        do not matter). That this is again Jordan measurability of $E$ is
+        Riemann integrable if and only if $\partial E$ is null (the two
+        points $a$, $b$ do not matter). That this is again Jordan
+        measurability of $E$ is
         \cref{measurable-sets:exr:boundary}; it is not used below.
   \item The indicator of the Cantor set is Riemann integrable (its
         boundary is $C$, null), with integral $0$; the indicator of the fat
@@ -477,8 +499,9 @@ means that the cells where neither holds can be avoided.
 \Cref{why-measure:def:improper} defined improper Riemann integrals as limits
 of proper ones. The Lebesgue integral needs no limit, and the two notions
 agree whenever the improper integral converges absolutely. (For series, the
-same statement is \cref{integral:rem:families}; the companion book \realanbook{}, Chapter~8, makes the two cases one, by writing a series as the
-improper integral of a step function.)
+same statement is \cref{integral:prop:counting}; the companion book
+\realanbook{}, Chapter~8, makes the two cases one, by writing a series as
+the improper integral of a step function.)
 
 \begin{theorem}[Improper integrals]
 \label{riemann-lebesgue:thm:improper}
@@ -497,7 +520,7 @@ every $[a,c]$, $a<c<b$.
 \end{theorem}
 
 \begin{proof}
-Take $c_n\uparrow b$ with $c_n>a$, and extend $f$ by $0$ outside $[a,b)$,
+Take $c_n\uparrow b$ with $a<c_n<b$, and extend $f$ by $0$ outside $[a,b)$,
 as in \cref{integral:def:integrable}. By
 \cref{riemann-lebesgue:thm:agree}, applied to the restriction of $f$ to
 $[a,c_n]$, this restriction is measurable and $\int_{[a,c_n]}f\,dm=
@@ -534,12 +557,14 @@ b^-}\int_a^cf$, together with $\int_a^cf=\int_{[a,c]}f\,dm$
 (\cref{riemann-lebesgue:thm:agree}).
 \end{proof}
 
-In case (iii), $\int f^+=\int f^-=\infty$: the improper integral exists
-only because the positive and negative parts cancel when $[a,b)$ is
-exhausted by the intervals $[a,c]$, in this order. The Lebesgue integral
-does not depend on any order of exhaustion, and has no value to offer
-here (compare the series of \cref{integral:rem:families}, and
-\cref{riemann-lebesgue:exr:staircase}).
+In case (iii), $\int_{[a,b)}f^+\,dm=\int_{[a,b)}f^-\,dm=\infty$: as
+$c\to b^-$, the sum of $\int_a^cf^+$ and $\int_a^cf^-$ tends to $\infty$
+and their difference has a finite limit, so both tend to $\infty$. The
+improper integral exists only because the positive and negative parts
+cancel when $[a,b)$ is exhausted by the intervals $[a,c]$, in this order.
+The Lebesgue integral does not depend on any order of exhaustion, and has
+no value to offer here (compare the series of
+\cref{integral:rem:families}, and \cref{riemann-lebesgue:exr:staircase}).
 
 The same statements hold, with the same proof (use $f\ind_{[c_n,b]}$ with
 $c_n\downarrow a$), for $f\colon(a,b]\to\R$, $-\infty\le a<b$, Riemann
@@ -549,12 +574,13 @@ left endpoint.
 One cannot turn the theorem around and \emph{define} the Lebesgue
 integrable functions on $[a,b)$ as those whose improper integral of $|f|$
 converges: the improper integral is defined only for functions that are
-Riemann integrable on every $[a,c]$, a regularity condition (bounded,
-continuous almost everywhere, \cref{riemann-lebesgue:thm:criterion}) that
-most Lebesgue integrable functions do not satisfy. The indicator of the
+Riemann integrable on every $[a,c]$, a regularity condition (bounded and
+continuous almost everywhere on $[a,c]$,
+\cref{riemann-lebesgue:thm:criterion}) that many Lebesgue integrable
+functions do not satisfy. The indicator of the
 rationals in $[0,1)$ is Lebesgue integrable, with integral $0$, but it is
-Riemann integrable on no $[0,c]$ (B.~Candelpergher, \emph{Calcul
-int\'egral}, \S3.6, makes the same remark).
+Riemann integrable on no $[0,c]$ with $0<c<1$ (B.~Candelpergher,
+\emph{Calcul int\'egral}, \S3.6, makes the same remark).
 
 \begin{example}[Improper integrals as Lebesgue integrals]
 \label{riemann-lebesgue:ex:improper}
@@ -565,7 +591,8 @@ int\'egral}, \S3.6, makes the same remark).
         integral could only reach by limits are Lebesgue integrable.
   \item $\frac{\sin x}{x}$ on $[0,\infty)$ is case (iii): its improper
         integral converges to $\frac\pi2$, but
-        $\int_{[0,\infty)}|\frac{\sin x}{x}|\,dm=\infty$ (the pitfall \emph{Conditional convergence},
+        $\int_{[0,\infty)}|\frac{\sin x}{x}|\,dm=\infty$ (the pitfall
+        \emph{Conditional convergence},
         p.~\pageref{why-measure:pitfall:sinc}).
   \item $e^{-x^2}$ on $[0,\infty)$ is Lebesgue integrable, since it is
         at most $1$ on $[0,1]$ and at most $e^{-x}$ on $[1,\infty)$
@@ -573,7 +600,7 @@ int\'egral}, \S3.6, makes the same remark).
         $\int_{[0,\infty)}e^{-x^2}\,dm\le1+\int_{[1,\infty)}e^{-x}\,dm
         =1+e^{-1}$; its
         integral, $\frac{\sqrt\pi}2$, is computed in \cref{ch:products}
-        with Fubini's theorem.
+        with Tonelli's theorem.
 \end{enumerate}
 \end{example}
 
@@ -585,7 +612,8 @@ int\'egral}, \S3.6, makes the same remark).
 A \emph{step function} on $\R$ is a finite linear combination of
 indicators of bounded intervals. We write $C_c(\R)$ for the continuous
 functions $\R\to\R$ that vanish outside a bounded interval (continuous
-functions with \emph{compact support}).
+functions with \emph{compact support}), and $\mathcal L^1(\R)$ for
+$\mathcal L^1(m)$, with $m$ the Lebesgue measure on $\R$.
 
 \begin{theorem}[Density of step and continuous functions]
 \label{riemann-lebesgue:thm:density}
@@ -610,15 +638,18 @@ gives
 \]
 (the subtraction is allowed because both integrals are at most
 $\int|f|<\infty$). In the same way there are simple functions
-$0\le\psi'_n\uparrow f^-$ with $\int|f^--\psi'_n|\to0$. Choose $n$ with
-both integrals less than $\eps/6$ and let $\psi=\psi_n-\psi'_n$, a simple
+$0\le\chi_n\uparrow f^-$ with $\int|f^--\chi_n|\to0$. Choose $n$ with
+both integrals less than $\eps/6$ and let $\psi=\psi_n-\chi_n$, a simple
 function. Then
 \[
-  \int|f-\psi|\le\int|f^+-\psi_n|+\int|f^--\psi'_n|<\frac\eps6+\frac\eps6
+  \int|f-\psi|\le\int|f^+-\psi_n|+\int|f^--\chi_n|<\frac\eps6+\frac\eps6
   =\frac\eps3 .
 \]
-Write $\psi=\sum_{i=1}^{k}c_i\ind_{A_i}$, keeping from the canonical form
-only the terms with $c_i\neq0$. Since $|\psi|\le\psi_n+\psi'_n\le
+
+If $\psi=0$, take $\varphi=0$ and $g=0$: then $\int|f-\varphi|=\int|f-g|
+<\frac\eps3$, and the proof is finished. Otherwise write
+$\psi=\sum_{i=1}^{k}c_i\ind_{A_i}$ with $k\ge1$, keeping from the canonical
+form only the terms with $c_i\neq0$. Since $|\psi|\le\psi_n+\chi_n\le
 f^++f^-=|f|$, the function $\psi$ is integrable; so
 $|c_i|\,m(A_i)\le\int|\psi|<\infty$, and $m(A_i)<\infty$ for every $i$.
 
@@ -668,6 +699,8 @@ Finally $\int|f-g|\le\int|f-\varphi|+\int|\varphi-g|<\frac23\eps+\frac\eps3
 =\eps$.
 \end{proof}
 
+\Cref{riemann-lebesgue:fig:density} shows a step function near an unbounded
+integrable function, and the trapezoid of Step~3.\withnextfigure
 \begin{herefigure}
 \begin{tikzpicture}[x=5.5cm,y=0.75cm]
   \begin{scope}
@@ -710,7 +743,7 @@ $\int|f-\varphi|\,dm=2-\int\varphi\,dm\approx2-\figval{step-approx}{int}=
 steps make this as small as we like. Right: Step~3 of the proof, the
 trapezoid $g_\delta$ (dashed) next to $\ind_{[\alpha,\beta]}$; they differ
 on the two shaded triangles, of total area $\delta\le2\delta$. Data from
-\texttt{tools/review\_figures.py}.}
+\texttt{tools/chapters\_02\_17\_figures.py}.}
 \label{riemann-lebesgue:fig:density}
 \end{herefigure}
 
@@ -729,7 +762,10 @@ is the limits themselves.
 
 \Cref{why-measure:rem:riemann-incomplete} claimed that the Riemann
 integrable functions are not complete for the distance
-$d_1(f,g)=\int|f-g|$. We can now prove it.
+$d_1(f,g)=\int|f-g|$. We can now prove it. For integrable functions $f$ and
+$g$ on $[0,1]$ we write $d_1(f,g)=\int_{[0,1]}|f-g|\,dm$; if $f$ and $g$ are
+Riemann integrable, this is the distance of \cref{ch:why-measure}, by
+\cref{riemann-lebesgue:thm:agree}.
 
 \begin{proposition}[A Cauchy sequence with no Riemann integrable limit]
 \label{riemann-lebesgue:prop:holes}
@@ -747,6 +783,8 @@ intervals removed in the first $n$ steps. Then:
 \end{enumerate}
 \end{proposition}
 
+\Cref{riemann-lebesgue:fig:fat-cantor} shows the sets
+$K_0,\dots,K_4$.\withnextfigure
 \begin{herefigure}
 \begin{tikzpicture}[x=8cm,y=1cm]
   \input{figures/fat-cantor}
@@ -754,12 +792,12 @@ intervals removed in the first $n$ steps. Then:
 \caption{The first steps of the fat Cantor set of
 \cref{riemann-lebesgue:prop:holes}: $K_n$ (blue) and, in red on the row
 of $K_{n+1}$, the $2^n$ open intervals of length $4^{-(n+1)}$ removed
-from it. The step functions $\varphi_n=\ind_{U_n}$, $U_n=[0,1]\setminus
+from $K_n$. The step functions $\varphi_n=\ind_{U_n}$, $U_n=[0,1]\setminus
 K_n$, have $m(U_n)=\frac12-2^{-n-1}$ (right column), and converge for
 $d_1$ to $\ind_U$, $m(U)=\frac12$. The limit set $K$ has measure
 $\frac12$ but contains no interval, so $\ind_U$ jumps in every
 neighbourhood of every point of $K$. Data from
-\texttt{tools/review\_figures.py}.}
+\texttt{tools/chapters\_02\_17\_figures.py}.}
 \label{riemann-lebesgue:fig:fat-cantor}
 \end{herefigure}
 
@@ -775,9 +813,6 @@ $\frac12(L_{n-1}-4^{-n})=\frac12(2^{-n}+2^{-2n+1}-2^{-2n})
 =2^{-n-1}+2^{-2n-1}$. So $L_n\to0$, and $K$ is closed, as an intersection
 of finite unions of closed intervals, hence measurable.
 
-Here $d_1(f,g)=\int_{[0,1]}|f-g|\,dm$ for integrable $f,g$ on $[0,1]$; for
-Riemann integrable functions this is the distance of
-\cref{ch:why-measure}, by \cref{riemann-lebesgue:thm:agree}.
 
 (i) The sets $U_n$ increase and their union is $U$, so $m(U_n)\to m(U)$ by
 continuity from below. Since $U_n\subset U$,
@@ -867,8 +902,9 @@ functions by step and continuous functions.
   \item Riemann integrable functions are Lebesgue measurable and
         integrable, with the same integral.
   \item Lebesgue's criterion: a bounded $f$ on $[a,b]$ is Riemann
-        integrable iff it is continuous almost everywhere.
-  \item A non-negative function's improper integral is its Lebesgue
+        integrable if and only if it is continuous almost everywhere.
+  \item For a non-negative function that is Riemann integrable on every
+        $[a,c]$, $a<c<b$, the improper integral on $[a,b)$ is the Lebesgue
         integral; absolutely convergent improper integrals are Lebesgue
         integrals; conditionally convergent ones are not, but are limits
         of Lebesgue integrals.
