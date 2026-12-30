@@ -8,17 +8,20 @@
 \begin{chapterintro}
 An integrable function $h\ge0$ turns a measure $\mu$ into a new measure
 $\nu(A)=\int_Ah\,d\mu$, which vanishes on the $\mu$-null sets. The
-Radon--Nikodym theorem says that every measure with this property arises
-in this way, from a density $h=d\nu/d\mu$, unique almost everywhere. This
+Radon--Nikodym theorem says that, when $\mu$ and $\nu$ are $\sigma$-finite,
+every measure $\nu$ with this property arises in this way, from a density
+$h=d\nu/d\mu$, unique $\mu$-almost everywhere. This
 is how probability densities, likelihood ratios and conditional
 expectations are born. To state and prove it in full we first allow
 measures that take negative values, and show that such a signed measure
 splits the space into a part where it is positive and a part where it is
 negative (Hahn), so that it is the difference of two ordinary measures
-(Jordan). We then show that any finite measure splits into a part with a
-density and a part living on a $\mu$-null set (Lebesgue), and we connect
-this to \cref{ch:differentiation}: a Lebesgue--Stieltjes measure has a
-density exactly when its distribution function is absolutely continuous.
+(Jordan). We then show that any finite measure splits, with respect to a
+$\sigma$-finite measure $\mu$, into a part with a density and a part living
+on a $\mu$-null set (Lebesgue), and we connect this to
+\cref{ch:differentiation}: a Lebesgue--Stieltjes measure has a density with
+respect to Lebesgue measure exactly when its distribution function is
+absolutely continuous on every bounded interval.
 
 You will learn:
 \begin{itemize}
@@ -58,12 +61,13 @@ mind:
 
 \begin{proposition}[Integrating against a density]
 \label{signed-rn:prop:chain}
-Let $\nu=h\mu$ with $h\ge0$ measurable. For measurable $g\ge0$,
+Let $\nu=h\mu$ with $h\colon X\to[0,\infty]$ measurable. For measurable
+$g\ge0$,
 \[
   \int g\,d\nu=\int gh\,d\mu .
 \]
-The same holds for measurable $g$ of any sign with $gh\in\mathcal
-L^1(\mu)$, and then $g\in\mathcal L^1(\nu)$.
+For measurable $g$ of any sign, $g\in\mathcal L^1(\nu)$ if and only if
+$gh\in\mathcal L^1(\mu)$, and then the same formula holds.
 \end{proposition}
 
 \begin{proof}
@@ -89,12 +93,15 @@ theorem, for $\nu$ on the left and for $\mu$ on the right, gives
   =\int gh\,d\mu .
 \]
 
-\emph{Functions of any sign.} Let $g$ be measurable with
-$gh\in\mathcal L^1(\mu)$. The non-negative case applied to $|g|$ gives
+\emph{Functions of any sign.} Let $g$ be measurable. As $h\ge0$, the
+non-negative case applied to $|g|$ gives
 \[
-  \int|g|\,d\nu=\int|g|h\,d\mu=\int|gh|\,d\mu<\infty
+  \int|g|\,d\nu=\int|g|h\,d\mu=\int|gh|\,d\mu ,
 \]
-(as $h\ge0$), so $g\in\mathcal L^1(\nu)$. Applied to $g^+$ and to $g^-$,
+so one of these integrals is finite if and only if the other one is:
+$g\in\mathcal L^1(\nu)$ if and only if $gh\in\mathcal L^1(\mu)$.
+
+Suppose now that they are finite. Applied to $g^+$ and to $g^-$,
 the non-negative case gives $\int g^+\,d\nu=\int g^+h\,d\mu$ and
 $\int g^-\,d\nu=\int g^-h\,d\mu$, all finite since
 $g^\pm h\le|gh|$. As $h\ge0$, we have $g^+h=(gh)^+$ and $g^-h=(gh)^-$.
@@ -161,16 +168,19 @@ $\sum_{k\le n}\nu(A_k)=\int h\ind_{A_1\cup\dots\cup A_n}\,d\mu\to
 \label{signed-rn:def:signed}
 A \emph{signed measure} (or \emph{real measure}) on $(X,\mathcal A)$ is a
 function $\nu\colon\mathcal A\to\R$ that is countably additive:
-$\nu\bigl(\bigcup_kA_k\bigr)=\sum_k\nu(A_k)$ for disjoint
-$A_1,A_2,\ldots\in\mathcal A$. A set $P\in\mathcal A$ is \emph{positive}
+for disjoint $A_1,A_2,\ldots\in\mathcal A$ the series $\sum_k\nu(A_k)$
+converges and $\nu\bigl(\bigcup_kA_k\bigr)=\sum_k\nu(A_k)$. A set $P\in\mathcal A$ is \emph{positive}
 for $\nu$ if $\nu(B)\ge0$ for every measurable $B\subset P$, and
 \emph{negative} if $\nu(B)\le0$ for every measurable $B\subset P$.
 \end{definition}
 
-Signed measures here take finite values only, so a finite measure is a
-signed measure, but Lebesgue measure is not. Since $\nu(\varnothing)=
-\nu(\varnothing)+\nu(\varnothing)$, $\nu(\varnothing)=0$; taking
-$A_k=\varnothing$ for $k>n$ shows that $\nu$ is finitely additive. The
+Signed measures here take finite values only, as the real measures of Axler
+(9.1), so a finite measure is a signed measure, but Lebesgue measure on $\R$
+is not. (Capi\'nski and Kopp, Definition~7.8, also allow the value $+\infty$.)
+
+With $A_k=\varnothing$ for every $k$, the series $\sum_k\nu(\varnothing)$, all
+of whose terms are equal, converges; so $\nu(\varnothing)=0$. Taking
+$A_k=\varnothing$ for $k>n$ then shows that $\nu$ is finitely additive. The
 union in the definition does not depend on the order of the $A_k$, so the
 series $\sum_k\nu(A_k)$ converges, to the same sum, in every order. Two
 consequences of finite additivity and finite values are used all the time:
@@ -313,9 +323,8 @@ $\nu(C)\le0$.
 \caption{The signed measure $\nu(A)=\int_Ah\,dm$ on $[0,1]$, with
 $h(x)=1.2\sin(3\pi x)+0.4$. A Hahn decomposition is $P=\{h\ge0\}$ (green)
 and $N=\{h<0\}=(\figval{hahn}{z1},\figval{hahn}{z2})$ (red; zeros of $h$
-computed in \texttt{tools/chapters\_02\_17\_figures.py}): every subset of $P$ has
-$\nu\ge0$, every subset of
-$N$ has $\nu\le0$. The Jordan decomposition is $\nu^+=h^+m$ (green area)
+computed in \texttt{tools/chapters\_02\_17\_figures.py}): every measurable subset of $P$
+has $\nu\ge0$, every measurable subset of $N$ has $\nu\le0$. The Jordan decomposition is $\nu^+=h^+m$ (green area)
 and $\nu^-=h^-m$ (red area).}
 \label{signed-rn:fig:hahn}
 \end{figure}
@@ -430,17 +439,29 @@ $|\nu(B)|\le|\nu|(B)\le|\nu|(A)=0$; conversely, if $\nu$ vanishes on the
 subsets $A\cap P$ and $A\cap N$ of $A$, then
 $|\nu|(A)=\nu(A\cap P)-\nu(A\cap N)=0$.
 
-For $\nu=h\mu$ with $h$ integrable, $P=\{h\ge0\}$ is positive and
-$N=\{h<0\}$ is negative, since $\int_Bh\,d\mu\ge0$ for $B\subset P$ and
-$\int_Bh\,d\mu\le0$ for $B\subset N$. So
+\begin{proposition}[Jordan decomposition and densities]
+\label{signed-rn:prop:jordan-density}
+Let $\mu$ be a measure on $(X,\mathcal A)$, $h\colon X\to\R$ in
+$\mathcal L^1(\mu)$, and $\nu(A)=\int_Ah\,d\mu$ for $A\in\mathcal A$. Then
+$\nu^+=h^+\mu$, $\nu^-=h^-\mu$ and $|\nu|=|h|\mu$.
+\end{proposition}
+
+\begin{proof}
+The set $P=\{h\ge0\}$ is positive and $N=\{h<0\}$ is negative for $\nu$,
+since $\int_Bh\,d\mu\ge0$ for measurable $B\subset P$ and
+$\int_Bh\,d\mu\le0$ for measurable $B\subset N$. On $P$ we have $h=h^+$ and
+$h^-=0$, on $N$ we have $h=-h^-$ and $h^+=0$. So for every $A\in\mathcal A$,
 \[
-  \nu^+(A)=\int_{A\cap P}h\,d\mu=\int_Ah^+\,d\mu,\qquad
-  \nu^-(A)=-\int_{A\cap N}h\,d\mu=\int_Ah^-\,d\mu,\qquad
-  |\nu|(A)=\int_A|h|\,d\mu ,
+  \nu^+(A)=\nu(A\cap P)=\int_{A\cap P}h\,d\mu=\int_Ah^+\,d\mu,\qquad
+  \nu^-(A)=-\int_{A\cap N}h\,d\mu=\int_Ah^-\,d\mu,
 \]
-that is, $\nu^+=h^+\mu$, $\nu^-=h^-\mu$ and $|\nu|=|h|\mu$: the Jordan
-decomposition of a measure with a density is the decomposition
-$h=h^+-h^-$ of the density. For the signed measure on
+and, adding, $|\nu|(A)=\int_A(h^++h^-)\,d\mu=\int_A|h|\,d\mu$.
+\end{proof}
+
+So the Jordan decomposition of a measure with a density is the decomposition
+$h=h^+-h^-$ of the density.
+
+For the signed measure on
 $\{1,2,3\}$ of p.~\pageref{signed-rn:par:three-point}, with
 $\nu(\{1\})=2$, $\nu(\{2\})=-1$ and $\nu(\{3\})=0$,
 $\nu^+=2\delta_1$, $\nu^-=\delta_2$ and $|\nu|=2\delta_1+\delta_2$, so
@@ -452,10 +473,54 @@ A signed measure is a difference of two finite measures in many ways: if
 $\nu=\mu_1-\mu_2$, then also $\nu=(\mu_1+\rho)-(\mu_2+\rho)$ for every
 finite measure $\rho$. What singles out $(\nu^+,\nu^-)$ is that the two
 measures are mutually singular: nothing is added and then subtracted
-again. In fact $\nu^+\le\mu_1$ and $\nu^-\le\mu_2$ for every such pair:
-$\nu^+(A)=\nu(A\cap P)=\mu_1(A\cap P)-\mu_2(A\cap P)\le\mu_1(A)$, and
-likewise $\nu^-(A)=-\nu(A\cap N)\le\mu_2(A\cap N)\le\mu_2(A)$.
+again. The next result makes this precise.
 \end{pitfall}
+
+\begin{proposition}[Characterisations of $\nu^+$, $\nu^-$ and $|\nu|$]
+\label{signed-rn:prop:minimal}
+Let $\nu$ be a signed measure on $(X,\mathcal A)$ and let $\nu=\mu_1-\mu_2$
+with finite measures $\mu_1,\mu_2$ on $\mathcal A$.
+\begin{enumerate}
+  \item $\nu^+(A)\le\mu_1(A)$ and $\nu^-(A)\le\mu_2(A)$ for every
+        $A\in\mathcal A$.
+  \item If $\mu_1\perp\mu_2$, then $\mu_1=\nu^+$ and $\mu_2=\nu^-$.
+  \item For every $A\in\mathcal A$, $|\nu|(A)$ is the largest value of
+        $\sum_{k=1}^n|\nu(A_k)|$ over all finite families of disjoint
+        measurable sets $A_1,\dots,A_n\subset A$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $(P,N)$ be a Hahn decomposition for $\nu$.
+
+(i) As $\mu_2\ge0$,
+$\nu^+(A)=\nu(A\cap P)=\mu_1(A\cap P)-\mu_2(A\cap P)\le\mu_1(A\cap P)
+\le\mu_1(A)$. As $\mu_1\ge0$,
+$\nu^-(A)=-\nu(A\cap N)=\mu_2(A\cap N)-\mu_1(A\cap N)\le\mu_2(A\cap N)
+\le\mu_2(A)$.
+
+(ii) Let $S\in\mathcal A$ with $\mu_2(S)=0$ and $\mu_1(X\setminus S)=0$. For
+measurable $B\subset S$, $\nu(B)=\mu_1(B)\ge0$; for measurable
+$B\subset X\setminus S$, $\nu(B)=-\mu_2(B)\le0$. So $(S,X\setminus S)$ is a
+Hahn decomposition for $\nu$; therefore, by \cref{signed-rn:cor:jordan},
+\[
+  \nu^+(A)=\nu(A\cap S)=\mu_1(A\cap S)-\mu_2(A\cap S)=\mu_1(A\cap S)
+  =\mu_1(A),
+\]
+the last step because $\mu_1(A\setminus S)=0$. Then
+$\nu^-=\nu^+-\nu=\mu_1-(\mu_1-\mu_2)=\mu_2$.
+
+(iii) Since $|\nu|$ is a measure and $|\nu(A_k)|\le|\nu|(A_k)$,
+\[
+  \sum_{k=1}^n|\nu(A_k)|\le\sum_{k=1}^n|\nu|(A_k)
+  =|\nu|\Bigl(\bigcup_{k=1}^nA_k\Bigr)\le|\nu|(A).
+\]
+The value $|\nu|(A)$ is attained by the two sets $A\cap P$ and $A\cap N$:
+$|\nu(A\cap P)|+|\nu(A\cap N)|=\nu^+(A)+\nu^-(A)=|\nu|(A)$.
+\end{proof}
+
+Axler (9.8) takes the supremum of the sums in (iii) as the definition of the
+total variation; by (iii), for a real measure it is the same as ours.
 
 % =====================================================================
 \section{The Lebesgue and Radon--Nikodym theorems}
@@ -485,8 +550,9 @@ Three first observations.
         $X\setminus S$. Hence $\nu(A)=0$.
 \end{itemize}
 Absolute continuity and singularity are opposite extremes, and
-\cref{signed-rn:thm:lebesgue} below says that every finite measure is a
-sum of one of each.
+\cref{signed-rn:thm:lebesgue} below says that, for a $\sigma$-finite $\mu$,
+every finite measure is the sum of an absolutely continuous one and of a
+singular one.
 
 \begin{pitfall}[$\ll$ is not symmetric]
 On $\R$, let $\nu=\ind_{[0,1]}m$, that is, $\nu(A)=m(A\cap[0,1])$. Then
@@ -499,8 +565,9 @@ whose density is positive everywhere.
 
 \begin{intuition}
 $\nu\ll\mu$ means that $\nu$ cannot see anything that $\mu$ does not see.
-The theorem we are heading for says that this qualitative condition forces
-a quantitative relation: $\nu$ is $\mu$ reweighted by a density. For
+The theorem we are heading for says that, for $\sigma$-finite measures, this
+qualitative condition forces a quantitative relation: $\nu$ is $\mu$
+reweighted by a density. For
 finite $\nu$ there is also an $\eps$-$\delta$ form, $\mu(A)$ small implies
 $\nu(A)$ small (\cref{signed-rn:exr:eps-delta}), which explains the shared
 name with absolutely continuous functions.
@@ -661,8 +728,7 @@ $\nu=h\mu$.
 \pagelabel{signed-rn:box:lebesgue-finite}
 On $X=\{1,2,3\}$ with all subsets, a measure
 is given by the masses of the three points. Let $\mu$ have masses
-$(1,2,0)$ and $\nu$ have masses $(3,1,5)$
-(\cref{signed-rn:fig:lebesgue-finite}). The only non-empty $\mu$-null set
+$(1,2,0)$ and $\nu$ have masses $(3,1,5)$. The only non-empty $\mu$-null set
 is $\{3\}$, and $\nu(\{3\})=5\ne0$, so $\nu\not\ll\mu$. The Lebesgue
 decomposition is
 \[
@@ -672,10 +738,14 @@ decomposition is
 \]
 indeed $(h\mu)(\{1\})=3\cdot1=3$, $(h\mu)(\{2\})=\frac12\cdot2=1$,
 $(h\mu)(\{3\})=h(3)\cdot0=0$ whatever $h(3)$ is, and $\lambda$ lives on
-the $\mu$-null set $\{3\}$. The density is a ratio of masses where $\mu$
-has mass, the value $h(3)$ is arbitrary because $\{3\}$ is $\mu$-null
+the $\mu$-null set $\{3\}$.
+
+The density is a ratio of masses where $\mu$ has mass, the value $h(3)$ is arbitrary because $\{3\}$ is $\mu$-null
 (``unique $\mu$-almost everywhere''), and the singular part collects the
 mass of $\nu$ that sits where $\mu$ sees nothing.
+
+\begin{keeptogether}
+\Cref{signed-rn:fig:lebesgue-finite} shows the masses and the decomposition.
 
 \begin{herefigure}
 \begin{tikzpicture}[x=1.3cm,y=0.55cm]
@@ -715,6 +785,7 @@ $h(2)\mu(\{2\})=\frac12\cdot2$) and its singular part $\lambda=5\delta_3$
 (red bar), carried by the point $3$, which is $\mu$-null.}
 \label{signed-rn:fig:lebesgue-finite}
 \end{herefigure}
+\end{keeptogether}
 \end{example*}
 
 \begin{corollary}[Radon--Nikodym theorem]
@@ -737,7 +808,8 @@ $\frac{d\nu}{d\mu}$.
 absolutely continuous with respect to $\mu$ (second observation after
 \cref{signed-rn:def:ac}). So \cref{signed-rn:thm:lebesgue} gives integrable
 functions $h^{(+)},h^{(-)}\ge0$ with $\nu^+=h^{(+)}\mu$ and
-$\nu^-=h^{(-)}\mu$. Then $h=h^{(+)}-h^{(-)}\in\mathcal L^1(\mu)$, and for
+$\nu^-=h^{(-)}\mu$, and we may take them real-valued
+(\cref{integral:prop:first}(v)). Then $h=h^{(+)}-h^{(-)}\in\mathcal L^1(\mu)$, and for
 every $A$,
 \[
   \nu(A)=\nu^+(A)-\nu^-(A)=\int_Ah^{(+)}\,d\mu-\int_Ah^{(-)}\,d\mu
@@ -795,8 +867,10 @@ The notation $\frac{d\nu}{d\mu}$ is justified by the rules it obeys, which
 look like calculus: $\int g\,d\nu=\int g\frac{d\nu}{d\mu}\,d\mu$
 (\cref{signed-rn:prop:chain}), and
 $\frac{d\lambda}{d\mu}=\frac{d\lambda}{d\nu}\frac{d\nu}{d\mu}$
-(\cref{signed-rn:exr:chain}). On $\R$ it is literally a derivative, as the
-next section shows.
+(\cref{signed-rn:exr:chain}, for $\sigma$-finite
+$\lambda\ll\nu\ll\mu$). For the Lebesgue--Stieltjes measures $\mu_F\ll m$ on
+$\R$, $\frac{d\mu_F}{dm}$ is literally the derivative $F'$, as the next section
+shows.
 \end{keyidea}
 
 % =====================================================================
@@ -862,21 +936,26 @@ absolutely continuous on $[a,b]$.
 
 So the distribution function of a probability measure $\mu$ on $\R$ is
 absolutely continuous on every bounded interval exactly when $\mu$ has a
-density, and the density is $F'$. For instance, the exponential
+density with respect to $m$, and the density is then $F'$, almost everywhere.
+For instance, the exponential
 distribution with $F(x)=1-e^{-x}$ for $x\ge0$ and $F(x)=0$ for $x<0$ has
 the density $F'(x)=e^{-x}\ind_{(0,\infty)}(x)$; the distribution function
 $F=\ind_{[0,\infty)}$ of the Dirac measure $\delta_0$ is not continuous,
-and $\delta_0$ has no density. The Cantor distribution
+and $\delta_0$ has no density.
+
+The Cantor distribution
 (\cref{measure-spaces:ex:cantor-measure})
 has a continuous distribution function, the Cantor function, which is not
 absolutely continuous (\cref{differentiation:sec:ac}), so the Cantor
 distribution has no density; in
 fact it is singular with respect to $m$, being carried by the $m$-null
 Cantor set $C$ (\cref{measure-spaces:ex:cantor-measure}).
+
 Combining the Lebesgue decomposition with the atoms of $\mu$ gives the
-complete picture: every probability measure on $\R$ is a mixture of a
+complete picture: every probability measure on $\R$ is the sum of a
 discrete part (atoms), an absolutely continuous part (a density) and a
-singular continuous part (like the Cantor distribution).
+singular continuous part (like the Cantor distribution); one or two of these
+parts may be zero.
 
 \begin{proposition}[Three kinds of probability measures]
 \label{signed-rn:prop:three-parts}
@@ -929,8 +1008,8 @@ measure on $[0,1]$ with all three parts.\withnextfigure
 (dotted) the atoms of mass $0.2$ at $0.25$ and $0.1$ at $0.7$, $F_{ac}(x)=
 0.4x$ on $[0,1]$ (dashed orange, density $0.4\ind_{[0,1]}$) and $F_{sc}$
 equal to $0.3$ times the Cantor function (dashed red, carried by the
-Cantor set). $F$ jumps at the atoms, has slope $0.4$ almost everywhere,
-and the rest of its growth, $0.3$, happens on a null set. For instance
+Cantor set). $F$ jumps at the atoms, has slope $0.4$ at almost every point
+of $[0,1]$, and the rest of its growth, $0.3$, happens on a null set. For instance
 $F(0.25^-)=0.1+0.3\cdot\frac13=\figval{three-parts}{left}$ and
 $F(0.25)=\figval{three-parts}{at}$. Data from
 \texttt{tools/chapters\_02\_17\_figures.py}.}
@@ -939,17 +1018,21 @@ $F(0.25)=\figval{three-parts}{at}$. Data from
 
 \begin{mlthread}[Likelihood ratios and divergences]
 For probability measures $P\ll Q$, the density $L=\frac{dP}{dQ}$ is the
-\emph{likelihood ratio}, and $\E_P[g]=\E_Q[gL]$
+\emph{likelihood ratio}. Write $\E_P[g]=\int g\,dP$; then
+$\E_P[g]=\E_Q[gL]$ for $g\ge0$ and for $g\in\mathcal L^1(P)$
 (\cref{signed-rn:prop:chain}). \emph{Importance sampling} estimates
 $\E_P[g]$ by averaging $g(x_i)L(x_i)$ over samples $x_i$ from $Q$. The
 Kullback--Leibler divergence is $\mathrm{KL}(P\Vert Q)=\int\log L\,dP$
 when $P\ll Q$, and $+\infty$ otherwise; it is $\ge0$
-(\cref{signed-rn:exr:kl}). Densities $p,q$ with respect to Lebesgue
-measure are a special case: $L=p/q$ where $q>0$. When $P$ and $Q$ are
-mutually singular, as for distributions concentrated on two disjoint
-low-dimensional surfaces, no likelihood ratio exists. This is one
+(\cref{signed-rn:exr:kl}). If $P\ll Q$ have densities $p,q$ with respect to
+Lebesgue measure, then $L=p/q$ on $\{q>0\}$, a set of $Q$-measure $1$.
+
+When $P$ and $Q$ are mutually singular, as for distributions concentrated on
+two disjoint low-dimensional surfaces, then $P\not\ll Q$: no likelihood ratio
+exists, and $\mathrm{KL}(P\Vert Q)=+\infty$. This is one
 motivation for comparing such distributions with Wasserstein distances
 rather than divergences, as in Wasserstein GANs.
+
 \Cref{signed-rn:fig:likelihood} shows the likelihood ratio of two normal
 laws.\withnextfigure
 \begin{herefigure}
@@ -964,13 +1047,13 @@ laws.\withnextfigure
   N(0,1)$};
   \node[font=\scriptsize,bookpitfall,anchor=west] at (2,0.3) {$p$: $P=\mathcal
   N(1,1)$};
-  \node[font=\scriptsize,bookexample,anchor=west] at (3.2,0.62) {$\frac1{10}L$};
+  \node[font=\scriptsize,bookexample,anchor=west] at (2.35,0.6) {$\frac1{10}L$};
 \end{tikzpicture}
 \caption{The likelihood ratio $L=\frac{dP}{dQ}=\frac pq=e^{x-1/2}$ for
 the normal laws $P=\mathcal N(1,1)$ and $Q=\mathcal N(0,1)$, with
-densities $p(x)=\frac1{\sqrt{2\pi}}e^{-(x-1)^2/2}$ and
-$q(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}$ (orange, $L$ scaled by
-$\frac1{10}$). Samples from
+densities $p(x)=\frac1{\sqrt{2\pi}}e^{-(x-1)^2/2}$ (red) and
+$q(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}$ (blue); the orange curve is
+$\frac1{10}L$. Samples from
 $Q$ to the right of $\frac12$ get weight $L>1$ in importance sampling,
 those to the left get weight $L<1$ (for instance
 $L(0)\approx\figval{likelihood}{L0}$, $L(2)\approx\figval{likelihood}{L2}$), and
@@ -1000,7 +1083,8 @@ R.\,C.~Bradley, building densities from finite partitions
 $\sigma$-finite measures), with the chain rule (Propositions~7.4, 7.7)
 and the Lebesgue decomposition (Theorem~7.9). Signed measures come last
 (7.3.4, Definition~7.8), and the Hahn--Jordan decomposition is derived
-from the Radon--Nikodym theorem (Theorem~7.25), the reverse of our
+from the Radon--Nikodym theorem (Theorem~7.25, Proposition~7.27), the
+reverse of our
 order.
 \end{sources}
 
@@ -1014,10 +1098,11 @@ order.
   \item $\nu\ll\mu$: $\mu$-null sets are $\nu$-null. $\nu\perp\mu$: they
         live on disjoint sets.
   \item Lebesgue: $\nu=h\mu+\lambda$ with $\lambda\perp\mu$, uniquely.
-        Radon--Nikodym: if $\nu\ll\mu$ ($\mu$ $\sigma$-finite), then
-        $\nu=\frac{d\nu}{d\mu}\mu$.
-  \item On $\R$: $\mu_F\ll m$ iff $F$ is locally absolutely continuous,
-        and then $\frac{d\mu_F}{dm}=F'$.
+        Radon--Nikodym: if $\nu\ll\mu$, then $\nu=\frac{d\nu}{d\mu}\mu$.
+        Here $\mu$ is $\sigma$-finite, and $\nu$ is finite in the first
+        statement, a signed or a $\sigma$-finite measure in the second.
+  \item On $\R$: $\mu_F\ll m$ if and only if $F$ is absolutely continuous
+        on every bounded interval, and then $\frac{d\mu_F}{dm}=F'$.
 \end{itemize}
 \end{chaptersummary}
 
@@ -1053,9 +1138,8 @@ $\nu$-almost everywhere.
 \begin{exercise}[Uniqueness of the three parts]
 \label{signed-rn:exr:three-parts}
 Show that the decomposition of \cref{signed-rn:prop:three-parts} is
-unique: if $\mu=\tilde\mu_d+\tilde\mu_{ac}+\tilde\mu_{sc}$ with $\tilde\mu_d$
-carried by a
-countable set, $\tilde\mu_{ac}\ll m$, and $\tilde\mu_{sc}\perp m$ without atoms,
+unique: if $\mu=\tilde\mu_d+\tilde\mu_{ac}+\tilde\mu_{sc}$ with measures such
+that $\tilde\mu_d$ is carried by a countable set, $\tilde\mu_{ac}\ll m$, and $\tilde\mu_{sc}\perp m$ without atoms,
 then $\tilde\mu_d=\mu_d$, $\tilde\mu_{ac}=\mu_{ac}$ and
 $\tilde\mu_{sc}=\mu_{sc}$.
 \end{exercise}
@@ -1064,7 +1148,7 @@ $\tilde\mu_{sc}=\mu_{sc}$.
 \label{signed-rn:exr:kl}
 Let $P\ll Q$ be probability measures and $L=\frac{dP}{dQ}$. Show that
 $L>0$ $P$-almost everywhere, and, using $\log t\le t-1$, that
-$\int\log\frac1L\,dP\le0$ whenever the integral is defined. Conclude
-that $\mathrm{KL}(P\Vert Q)=\int\log L\,dP\ge0$, with equality when
-$P=Q$.
+$\int\log\frac1L\,dP$ is defined, in $[-\infty,0]$. Conclude
+that $\mathrm{KL}(P\Vert Q)=\int\log L\,dP\in[0,\infty]$, with value $0$ if
+and only if $P=Q$.
 \end{exercise}

@@ -27,7 +27,7 @@ $\nu\ll\mu$.
 
 \emph{Counterexample.} $\nu=hm$ with $h(x)=\frac1x$ on $(0,1]$ satisfies
 $\nu\ll m$, but $\nu((0,\delta))=\int_0^\delta\frac{dx}x=\infty$ for
-every $\delta>0$, while $m((0,\delta))=\delta$. Finiteness of $\nu$ was
+every $\delta\in(0,1]$, while $m((0,\delta))=\delta$. Finiteness of $\nu$ was
 used in the continuity from above.
 
 % ---------------------------------------------------------------------
@@ -99,6 +99,20 @@ $\int\log\frac1L\,dP$ is defined in $[-\infty,\infty)$, and
   \int\log\frac1L\,dP\le\int\Bigl(\frac1L-1\Bigr)dP=Q(\{L>0\})-1\le0 .
 \]
 Hence $\mathrm{KL}(P\Vert Q)=\int\log L\,dP=-\int\log\frac1L\,dP\ge0$.
-If $P=Q$, then $L=1$ $Q$-a.e.\ and $\mathrm{KL}(P\Vert P)=0$.
-(Conversely, equality forces $\log\frac1L=\frac1L-1$ $P$-a.e., that is
-$L=1$ $P$-a.e., and $Q(\{L>0\})=1$; one can deduce $P=Q$.)
+
+\emph{Equality.} If $P=Q$, then $L=1$ $Q$-a.e.\ and
+$\mathrm{KL}(P\Vert P)=0$. Conversely, let $\mathrm{KL}(P\Vert Q)=0$. Then
+all the terms of the last display are $0$:
+\[
+  \int\log\frac1L\,dP=0,\qquad\int\Bigl(\frac1L-1\Bigr)dP=0,\qquad
+  Q(\{L>0\})=1 .
+\]
+So the function $\frac1L-1-\log\frac1L$, which is $\ge0$ $P$-a.e., has
+$P$-integral $0$; hence it is $0$ $P$-a.e. As $\log t=t-1$ only for $t=1$
+(the function $\log$ is strictly concave), $L=1$ $P$-a.e., that is
+\[
+  0=P(\{L\ne1\})=\int_{\{L\ne1\}}L\,dQ .
+\]
+Therefore $L=0$ at $Q$-almost every point of $\{L\ne1\}$. But $L>0$
+$Q$-a.e.; so $Q(\{L\ne1\})=0$, that is, $L=1$ $Q$-a.e., and
+$P=LQ=Q$.
