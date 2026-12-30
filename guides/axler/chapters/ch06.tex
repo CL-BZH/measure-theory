@@ -107,10 +107,11 @@ is maximal in $\mathcal A$.
 \subsection*{Section 6A}
 
 \axhint{6A.1}{Show that the five metrics of Example~6.2 are metrics.}{only the
-triangle inequality needs thought. It follows from the triangle inequality for
-real numbers, applied to each coordinate or at each point $t$; then take the
-maximum, the supremum or the sum. For $\ell^1$, note first that
-$\sum|a_k-b_k|\le\sum|a_k|+\sum|b_k|<\infty$.}
+triangle inequality needs thought. For the first metric: if $d(f,h)=1$, then
+$f\ne h$, so $g$ differs from $f$ or from $h$, and $d(f,g)+d(g,h)\ge1$. For the
+others it follows from the triangle inequality for real numbers, applied to each
+coordinate or at each point $t$; then take the maximum, the supremum or the sum.
+For $\ell^1$, note first that $\sum|a_k-b_k|\le\sum|a_k|+\sum|b_k|<\infty$.}
 
 \axhint{6A.2}{Show that a finite subset of a metric space is closed.}{the
 complement of $\{f\}$ is open: it contains the ball $B(g,d(f,g))$ for each
@@ -122,7 +123,8 @@ $s=d(f,g)-r$. If $d(g,h)<s$, then $d(f,h)\ge d(f,g)-d(g,h)>r$. So $B(g,s)$ does
 not meet $\overline B(f,r)$.}
 
 \axhint{6A.4}{Show that all unions and all finite intersections of open sets are
-open.}{let $f\in G_1\cap\dots\cap G_n$ with $B(f,r_k)\subset G_k$; then
+open.}{a ball contained in one of the sets is contained in their union. For an
+intersection, let $f\in G_1\cap\dots\cap G_n$ with $B(f,r_k)\subset G_k$; then
 $B(f,\min_kr_k)$ is contained in the intersection.}
 
 \axhint{6A.5}{Show that all intersections and all finite unions of closed sets
@@ -246,8 +248,9 @@ coordinate is a Cauchy sequence of real numbers. In $C([0,1])$ a Cauchy sequence
 converges uniformly to its pointwise limit, which is continuous (2.84). In
 $\ell^1$ let $a^{(1)},a^{(2)},\dots$ be Cauchy, with the coordinatewise limit
 $a$. If $\sum_k|a^{(m)}_k-a^{(n)}_k|\le\eps$ for $m,n\ge N$, keep finitely many
-terms and let $m\to\infty$: $\sum_{k\le K}|a_k-a^{(n)}_k|\le\eps$ for every
-$K$.}
+terms and let $m\to\infty$: $\sum_{k\le K}|a_k-a^{(n)}_k|\le\eps$ for every $K$.
+So $a-a^{(n)}\in\ell^1$, hence $a\in\ell^1$, and the distance from $a^{(n)}$ to
+$a$ is at most $\eps$ for $n\ge N$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{6A.16}{The completion of a metric space}
@@ -545,7 +548,9 @@ Cauchy sequences term by term and multiply them by scalars; the results are
 Cauchy sequences and their classes do not depend on the representatives. Let
 $\|\widehat{(f_k)}\|=\lim_k\|f_k\|$: the limit exists by Exercise~6C.1. This is
 a norm, and $\|\widehat{(f_k)}-\widehat{(g_k)}\|=\lim_k\|f_k-g_k\|$ is the
-distance $d_V$, for which $V$ is complete.}
+distance $d_V$, for which $V$ is complete. The map that sends $f\in U$ to the
+class of $(f,f,\dots)$ is linear and preserves the norm; identify $U$ with its
+image.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{6C.14}{Extending bounded maps to the closure}
@@ -884,7 +889,9 @@ In the real case, extend $\psi$ by 6.63 to $U+\operatorname{span}(f_1)$, then to
 $U+\operatorname{span}(f_1,f_2)$, and so on; a step with $f_n$ already in the
 subspace is skipped. At each step take for $c$ the supremum in 6.66, so that
 nothing is chosen. The result is a functional with the norm $\|\psi\|$ on a
-dense subspace; extend it to $V$ by continuity (Exercise~6C.14). The complex
+dense subspace; extend it to $V$ by continuity (Exercise~6C.14). There, take as
+$k$-th term of a sequence that tends to $f$ the element $f_n$ with the smallest
+index $n$ such that $\|f_n-f\|<\frac1k$; again nothing is chosen. The complex
 case follows from the real one as in the proof of 6.69.}
 
 \axhint{6D.18}{Show that $V$ is separable if $V'$ is separable.}{let
