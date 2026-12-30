@@ -547,9 +547,11 @@ and $g(x)=1-x$ on $[0,1]$, the constant function $1$ is below $f+g$, but it is
 the sum of a function below $f$ and one below $g$ only as $f+g$ itself, and
 $f$, $g$ are not simple. So the other inequality does not follow.
 
-It would be enough to know that one increasing sequence of simple functions
-$\varphi_n\uparrow f$ gives the integral: $\int f=\lim_n\int\varphi_n$. This is
-true, and the functions of the sequence need not even be simple.
+It would be enough to know that \emph{every} increasing sequence of simple
+functions $\varphi_n\uparrow f$ gives the integral:
+$\int f=\lim_n\int\varphi_n$. For if $\varphi_n\uparrow f$ and
+$\psi_n\uparrow g$, then $\varphi_n+\psi_n\uparrow f+g$. This is true, and the
+functions of the sequence need not even be simple.
 
 \begin{theorem}[Monotone convergence]
 \label{integral:thm:mct}
@@ -682,8 +684,8 @@ functions are non-negative.
 \pagelabel{integral:par:decreasing}For a \emph{decreasing} sequence the
 conclusion can fail: on $\R$, the functions $f_n=\ind_{[n,\infty)}$ decrease to
 $0$, whose integral is $0$, while $\int f_n\,dm=\infty$ for every $n$.
-\Cref{integral:exr:decreasing} gives an example on $(0,1]$, and the condition
-under which decreasing sequences are allowed.
+\Cref{integral:exr:decreasing} gives an example on $(0,1]$, and shows that the
+conclusion holds for a decreasing sequence if $\int f_1<\infty$.
 
 Without $f_n\ge0$ the integrals are not even defined at this stage. For
 negative functions the conclusion can fail too, whatever definition is chosen:
@@ -786,8 +788,9 @@ with respect to a given $\sigma$-finite measure.
 
 The next two lemmas are used all the time. The first one says that integrating
 over a set $A$ is the same as integrating over the whole space for the measure
-that only counts what lies in $A$. The second one says that sliding a graph
-along the axes does not change the integral.
+that only counts what lies in $A$. The second one says that a translation of
+the variable $x$, which slides the graph sideways, does not change the
+integral.
 
 \begin{lemma}[Integrals for a restricted measure]
 \label{integral:lem:restriction}
@@ -916,7 +919,8 @@ $0\le f-\varphi_n<2^{-n}$ on $[0,1]$, $0\le\int f-\int\varphi_n\le2^{-n}$
         $f=\sum_k2^{-k}g_k$ of \cref{why-measure:ex:everywhere-singular}:
         $r_1,r_2,\dots$ are the rationals of $[0,1)$, and
         $g_k(x)=(x-r_k)^{-1/2}$ for $x>r_k$, $g_k(x)=0$ for $x\le r_k$. The
-        function $f$ is unbounded on every interval contained in $[0,1]$.
+        function $f$ is unbounded on every interval of positive length
+        contained in $[0,1]$.
 
         By \cref{integral:cor:mct}(iii),
         $\int_{[0,1]}f\,dm=\sum_k2^{-k}\int_{[0,1]}g_k\,dm$. It remains to
@@ -935,7 +939,7 @@ $0\le f-\varphi_n<2^{-n}$ on $[0,1]$, $0\le\int f-\int\varphi_n\le2^{-n}$
         \end{align*}
         Hence $\int_{[0,1]}f\,dm\le\sum_k2^{-k}\cdot2=2$. Therefore, by
         \cref{integral:prop:first}(v), $f$ is finite almost everywhere,
-        although it is unbounded on every interval.
+        although it is unbounded on every such interval.
 \end{enumerate}
 \end{example}
 
@@ -1245,9 +1249,9 @@ $(cf)^+=|c|f^-$ and $(cf)^-=|c|f^+$, so
 \]
 
 \emph{Monotonicity.} Let $f\le g$ almost everywhere. The function $g-f$
-is integrable by the first two steps, and $(g-f)^-=0$ almost everywhere;
-so $\int(g-f)^-=0$ (\cref{integral:prop:first}(iv)). By the first two
-steps and the definition of the integral of $g-f$,
+is integrable by the parts on sums and multiples, and $(g-f)^-=0$ almost
+everywhere; so $\int(g-f)^-=0$ (\cref{integral:prop:first}(iv)). By the same
+two parts and the definition of the integral of $g-f$,
 \[
   \int g-\int f=\int(g-f)=\int(g-f)^+-\int(g-f)^-=\int(g-f)^+\ge0 .
 \]
@@ -1300,8 +1304,8 @@ Let $f_n(x)\to f(x)$ for every $x$. For the tents of
 $\int f=0$: the mass concentrates near $0$ and is lost in the limit. For the
 functions $\ind_{[n,n+1]}$ it is lost at infinity.
 
-Both accidents are excluded if all the graphs stay below the graph of one
-function $g$ with a finite integral: then only the finite mass $\int g$ is
+Both accidents are excluded if the graphs of all the functions $|f_n|$ stay
+below the graph of one function $g$ with a finite integral: then only the finite mass $\int g$ is
 available, and there is no room for a mass that moves away for ever. The limit
 and the integral may then be exchanged, for functions of any sign.
 
@@ -1655,8 +1659,11 @@ On $X=(0,\infty)$ with Lebesgue measure and $T=[0,\infty)$, let
 \[
   f(x,t)=te^{-tx} .
 \]
-For each $x>0$, the function $t\mapsto te^{-tx}$ is continuous on $T$, so (i)
-and (ii) hold. For $t=0$, $f(\cdot,0)=0$ and $F(0)=0$. For $t>0$, by monotone
+For each $t\in T$, the function $x\mapsto te^{-tx}$ is continuous, hence
+measurable; for each $x>0$, the function $t\mapsto te^{-tx}$ is continuous on
+$T$. So (i) and (ii) hold, at every $t_0\in T$.
+
+For $t=0$, $f(\cdot,0)=0$ and $F(0)=0$. For $t>0$, by monotone
 convergence and \cref{integral:prop:riemann},
 \[
   F(t)=\int_{(0,\infty)}te^{-tx}\,dm(x)
@@ -1665,15 +1672,22 @@ convergence and \cref{integral:prop:riemann},
 So $F$ is not continuous at $0$: as $t\to0$, the area $1$ spreads out over a
 longer and longer interval, and is lost in the limit.
 
-Hypothesis (iii) must therefore fail, and we can see how. For fixed $x$, the
-number $te^{-tx}$ is largest for $t=\frac1x$, where it equals $\frac1{ex}$. A
-function $g$ with $|f(x,t)|\le g(x)$ for all $t$ satisfies
-$g(x)\ge\frac1{ex}$, and $x\mapsto\frac1{ex}$ is not integrable on
-$(0,\infty)$.
+Hypothesis (iii) must therefore fail, and we can see how. Suppose that $g$
+satisfies the inequality of (iii): for every $t\in T$, $f(x,t)\le g(x)$ for
+almost every $x$. The exceptional set may depend on $t$, so we first use
+rational $t$ only: outside one null set $N$, a countable union of null sets,
+$f(x,t)\le g(x)$ for every rational $t\ge0$. By continuity in $t$, for
+$x\notin N$ the inequality holds for every $t\ge0$.
+
+For fixed $x>0$, the number $te^{-tx}$ is largest for $t=\frac1x$, where it
+equals $\frac1{ex}$. So $g(x)\ge\frac1{ex}$ for almost every $x$, and
+$x\mapsto\frac1{ex}$ is not integrable on $(0,\infty)$; therefore $g$ is not
+integrable.
 \end{example}
 
 Continuity is a local property, so (iii) is only needed near each point.
-Suppose that every $t_0\in T$ has a neighbourhood $W$ in $T$ and an integrable
+Suppose that (i) holds, that (ii) holds at every $t_0\in T$, and that every
+$t_0\in T$ has a neighbourhood $W$ in $T$ and an integrable
 $g_W$ with $|f(\cdot,t)|\le g_W$ almost everywhere for each $t\in W$. Then the
 theorem, applied on each $W$, shows that $F$ is continuous on $T$. In the
 example, this can be done near every $t_0>0$, but not near $0$.
@@ -1731,8 +1745,9 @@ constant $2$, which is integrable on $[0,1]$, and
 \[
   F'(t)=\int_{[0,1]}-2(x-t)\,dm(x)=-2\Bigl(\tfrac12-t\Bigr)=2t-1 .
 \]
-The derivative vanishes at $t=\frac12$, the mean of $x$ on $[0,1]$: the mean is
-the constant that is closest to $x$ for the average squared error.
+The derivative is negative for $t<\frac12$ and positive for $t>\frac12$, so $F$
+is smallest at $t=\frac12$, the mean of $x$ on $[0,1]$: among the constants $t$,
+the mean has the smallest average squared distance to $x$.
 
 \begin{pitfall}[The exceptional set must not depend on the parameter]
 \pagelabel{integral:pitfall:exceptional-set}
