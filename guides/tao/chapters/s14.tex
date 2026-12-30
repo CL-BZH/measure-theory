@@ -659,7 +659,9 @@ the open rectangles of~$\C$. For (ii), the preimages of open sets under $\ind_E$
 are among $\varnothing,E,X\setminus E,X$.
 
 For (v), $\{f>\lambda\}$ is $\{f_+>\lambda\}$ if $\lambda\ge0$ and
-$\{f_-<-\lambda\}$ if $\lambda<0$.
+$\{f_-<-\lambda\}$ if $\lambda<0$. Conversely, $f_+$ and $f_-$ are the
+compositions of $f$ with the continuous maps $t\mapsto\max(t,0)$ and
+$t\mapsto\max(-t,0)$.
 
 For (vi) with values in $[0,+\infty]$, write $f=\sup_N\inf_{n\ge N}f_n$. For
 $\C$, apply this to the positive and negative parts of $\operatorname{Re}f_n$
@@ -763,6 +765,12 @@ monotonicity, homogeneity, superadditivity, Markov's inequality, finiteness,
 vanishing, the two truncations and the restriction to a subset.}{(i) to~(v)
 follow from the definition and from 1.4.33; a simple function may be replaced by
 $0$ on a null set.
+
+In (iii) the case $c=+\infty$ needs the measurability of $f$ (compare
+Exercise~1.3.10(iii)). If $f=0$ almost everywhere, both sides are $0$.
+Otherwise some set $F=\{f\ge\frac1n\}$ has positive measure, and both sides are
+$+\infty$: indeed $\int f\,d\mu\ge\frac1n\mu(F)>0$, and the simple function
+$\infty\cdot\ind_F\le\infty\cdot f$ has the integral $+\infty$.
 
 For (vi), $\lambda\ind_{\{f\ge\lambda\}}$ is a simple function below $f$. Then
 (vii) follows from $\{f=+\infty\}\subset\{f\ge n\}$, and (viii) from
