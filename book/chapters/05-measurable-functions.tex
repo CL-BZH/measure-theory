@@ -107,7 +107,9 @@ f^{-1}(\bigcup_nC_n)$ means that $f(x)\in C_n$ for some $n$, that is
 $x\in f^{-1}(C_n)$ for some $n$.
 
 Because of these identities, measurability needs to be checked only on
-generators.
+generators. The proof is an application of the good sets principle
+(p.~\pageref{measurable-sets:box:good-sets}): a set is good when its preimage is
+measurable.
 
 \begin{lemma}[Checking on generators]
 \label{measurable-functions:lem:generators}
@@ -934,7 +936,8 @@ functions $\varphi_1$, $\varphi_2$, $\varphi_3$ (blue) of
 down to a multiple of $2^{-n}$ (grid lines at multiples of $\frac14$), so
 the approximations increase with $n$, satisfy $\varphi_n\le f$, and are within
 $2^{-n}$ of $f$ (here $f<1$, so no value is capped). At the crest,
-$f\ge\frac78$ on a short interval, where $\varphi_3=\frac78$. The sets on which $\varphi_n$ is constant are cut out by
+$f\ge\frac78$ on a short interval, where $\varphi_3=\frac78$. The sets on which
+$\varphi_n$ is constant are cut out by
 the \emph{values} of $f$, not by a partition of the $x$-axis given in
 advance. The steps are computed by \texttt{tools/chapter5\_figures.py}.}
 \label{measurable-functions:fig:simple}
@@ -1232,7 +1235,8 @@ The example generalises: every distribution on $\R$ is the law of a
 function of a uniform random number.
 
 Let $F$ be a distribution function. If $F$ is a bijection of $\R$ onto $(0,1)$,
-the function to use is its inverse. In general $F$ can jump and can be constant on
+the function to use is its inverse. In general $F$ can jump and can be constant
+on
 intervals, and the inverse is replaced by the \emph{generalised inverse}
 \[
   G(u)=\inf\{x\in\R:F(x)\ge u\},\qquad0<u<1 .
@@ -1355,14 +1359,14 @@ $\{U\le F(x)\}$ are equal. As $0\le F(x)\le1$ and $U$ is uniform,
 \]
 \end{proof}
 
-\begin{mlthread}[Sampling and reparameterisation]
+\begin{mlthread}[Sampling and reparametrisation]
 Inverse transform sampling is one way in which a computer that produces
 uniform random numbers draws from other distributions: $G(U)$ for exponential,
 Cauchy or empirical distributions.
 
 Writing a random variable as a deterministic
 function of a fixed source of randomness, $X=g_\theta(U)$, is also the
-\emph{reparameterisation trick} of variational autoencoders. The
+\emph{reparametrisation trick} of variational autoencoders. The
 distribution of $X$ depends on the parameter $\theta$ only through the map
 $g_\theta$. So gradients with respect to $\theta$ can be taken inside an
 expectation over $U$, under the differentiability and domination hypotheses of

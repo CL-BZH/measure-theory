@@ -56,12 +56,9 @@ $\sigma$-algebras on $X$ is a $\sigma$-algebra. So every collection
 $\mathcal C$ of subsets of $X$ generates a smallest $\sigma$-algebra
 $\sigma(\mathcal C)$ containing it (\cref{measurable-sets:lem:generated}).
 
-For example, let $X=\{1,2,3\}$ and $\mathcal C=\{\{1\}\}$. A $\sigma$-algebra
-that contains $\{1\}$ also contains its complement $\{2,3\}$, and
-$\varnothing$ and $X$. These four sets already form a $\sigma$-algebra;
-therefore
+For example, on $X=\{1,2,3\}$ the collection $\mathcal C=\{\{1\}\}$ generates
 \[
-  \sigma(\mathcal C)=\{\varnothing,\{1\},\{2,3\},X\}.
+  \sigma(\mathcal C)=\{\varnothing,\{1\},\{2,3\},X\} .
 \]
 
 \begin{definition}[Measurable space]
@@ -192,7 +189,8 @@ by (i).
 Therefore the half-lines generate $\mathcal B(\R)$, by (ii).
 
 \emph{Rational endpoints.} Let $b\in\R$ and choose rationals
-$q_n\downarrow b$. Then $(-\infty,b]=\bigcap_n(-\infty,q_n]$, so the
+$q_n\downarrow b$, that is, a decreasing sequence of rationals with limit $b$.
+Then $(-\infty,b]=\bigcap_n(-\infty,q_n]$, so the
 half-lines with rational endpoints generate all the half-lines, hence
 $\mathcal B(\R)$. And for rational $q$, $(-\infty,q]=\bigcup_n(q-n,q]$ is a
 countable union of half-open intervals with rational endpoints. Thus these
@@ -1207,7 +1205,13 @@ Step~2, $\ell(\mathcal P)$ is a $\sigma$-algebra.
 The theorem is used as follows. To show that all the sets of
 $\sigma(\mathcal P)$ have a certain property, show that the sets with this
 property form a $\lambda$-system, and check the property on the $\pi$-system
-$\mathcal P$. Here is the first use.
+$\mathcal P$.
+
+This is the good sets principle
+(p.~\pageref{measurable-sets:box:good-sets}) with a $\lambda$-system in the
+place of the $\sigma$-algebra. The good sets have less to satisfy, since they
+need not be closed under unions or intersections; the price is that $\mathcal P$
+must be a $\pi$-system. Here is the first use.
 \Needspace{7\baselineskip}
 \begin{theorem}[Uniqueness of measures]
 \label{measure-spaces:thm:uniqueness}
@@ -1314,7 +1318,7 @@ of finite measure.
 A Borel measure $\mu$ on $\R$ that is finite on bounded sets is determined
 by its values $\mu((a,b])$ on the intervals with real endpoints
 (\cref{measure-spaces:thm:uniqueness}, with $X_n=(-n,n]$). These values
-are the increments $F(b)-F(a)$ of one function $F$
+are the increments $F(b)-F(a)$ of a function $F$
 (\cref{measure-spaces:fig:increment}).\withnextfigure
 \begin{figure}[H]
 \centering
@@ -1356,7 +1360,7 @@ is the main theorem of the section. The proof follows the pattern of the
 previous sections: define a function $\mu_0$ on an algebra of simple sets,
 prove that it is a premeasure, extend it.
 
-Throughout, $F\colon\R\to\R$ is increasing (that is, non-decreasing) and
+Throughout, $F\colon\R\to\R$ is increasing (in the wide sense, as always) and
 right-continuous. We write
 \[
   F(+\infty)=\lim_{x\to+\infty}F(x),\qquad
@@ -1767,7 +1771,8 @@ distribution function $F$, $G=F-F(0)$. Counting measure on $\mathcal B(\R)$
 is not finite on $(-1,1]$, and is not a measure $\mu_F$.
 
 In general $\mu_F$ puts mass where $F$ increases, and point masses where $F$
-jumps.
+jumps. A point $x$ with $\mu(\{x\})>0$ is called an \emph{atom} of the measure
+$\mu$.
 
 \begin{proposition}[Atoms and jumps]
 \label{measure-spaces:prop:atoms}
@@ -1858,7 +1863,8 @@ function of a probability measure $\mu$.\withnextfigure
 mass $0.3$ at $0$ (jump of $F$ at $0$), mass $0.5$ spread uniformly on
 $(0,1)$ (slope $0.5$), and a mass $0.2$ at $1$ (jump at $1$). Filled dots
 are the values of $F$ at $0$ and $1$, open dots the left limits $F(0^-)=0$
-and $F(1^-)=0.8$: $F$ is right-continuous, not left-continuous. Jumps and slope are
+and $F(1^-)=0.8$: $F$ is right-continuous, not left-continuous. Jumps and slope
+are
 computed from $F$ by \texttt{tools/chapters\_02\_17\_figures.py}. The size of
 each jump is the mass of the point (\cref{measure-spaces:prop:atoms}).}
 \label{measure-spaces:fig:mixed}
@@ -1974,7 +1980,8 @@ Lebesgue--Stieltjes measures (1.7.3).
 \textbf{Capi\'nski \& Kopp.} Section~2.6.1 defines probability spaces;
 Section~7.3.1 constructs Lebesgue--Stieltjes measures. The distribution of a
 random variable, a measure on $\R$, is defined in Section~3.5.3, and its
-distribution function in Section~4.7.2 (Proposition~4.30). For uniqueness questions they use the
+distribution function in Section~4.7.2 (Proposition~4.30). For uniqueness
+questions they use the
 monotone class theorem (their Lemma~6.5, in Chapter~6) where this chapter
 uses the $\pi$-$\lambda$ theorem.
 \end{sources}
@@ -2052,7 +2059,8 @@ Let $\mu$ be a measure on $\mathcal B(\R)$, finite on bounded sets and
 translation invariant ($\mu(E+x)=\mu(E)$). Show that $\mu=c\,m$ with
 $c=\mu((0,1])$.
 \hint{compute $\mu((0,\frac1n])$, then $\mu((a,b])$ when
-$b-a$ is rational, then for all $a<b$; use \cref{measure-spaces:thm:uniqueness} and
+$b-a$ is rational, then for all $a<b$; use \cref{measure-spaces:thm:uniqueness}
+and
 \cref{measure-spaces:prop:borel-generators}.}
 \end{exercise}
 
