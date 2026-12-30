@@ -29,7 +29,8 @@ $n\to\infty$, so $f$ is Riemann integrable by Riemann's criterion
 the cells that contain these points; if the cells are short, the change is
 small.
 
-Let $D=\{y_1,\dots,y_k\}$ be the points where $g\neq f$ and let
+Let $D=\{y_1,\dots,y_k\}$ be the points where $g\neq f$ (if there are none,
+$g=f$ and there is nothing to prove) and let
 $C=\max_i|g(y_i)-f(y_i)|$. Then $g$ is bounded, and $|g-f|\le C$ everywhere
 with $g=f$ outside $D$. Let $P$ be a partition all of whose cells have
 length at most $\delta$. A point $y_i$ lies in at most two cells, so at most
@@ -126,8 +127,10 @@ $\int_a^1g=\int_a^{1/2}g+\int_{1/2}^1g$
   =\frac14\Bigl[\log x\Bigr]_a^{1/2}=\frac14\log\frac{1}{2a}
   \;\xrightarrow[a\to0]{}\;+\infty
 \]
-(here and throughout, $\log$ is the natural logarithm). So no function that dominates all the tents has a finite (improper)
-integral. This is why the dominated convergence theorem
+(here and throughout, $\log$ is the natural logarithm). So no such function $g$, larger than all the tents, has a convergent improper
+integral on $(0,1]$. The Lebesgue integral gives the same lower bound
+$\frac14\log\frac1{2a}$ for every measurable $g$ with $g\ge f_n$ for all
+$n$: this is why the dominated convergence theorem
 (Chapter~\ref*{book-ch:integral}) does not apply to the tents.
 
 % ---------------------------------------------------------------------
@@ -227,8 +230,8 @@ elementary, so $\Jout(\Q\cap[0,1])=\Jout([0,1])=\mel([0,1])=1$
 Let $E=[0,1]\setminus\Q$.
 
 \emph{$\Jin(E)=0$.} An elementary $A\subset E$ is a finite union of
-intervals contained in the irrationals. An interval with distinct end
-points contains a rational number, so each of these intervals is a single
+intervals contained in the irrationals. An interval with distinct
+endpoints contains a rational number, so each of these intervals is a single
 point or empty, of length $0$; by subadditivity $\mel(A)=0$.
 
 \emph{$\Jout(E)=1$.} The irrationals are dense, so $\cl E=[0,1]$, and
@@ -275,6 +278,13 @@ $(a,b)$. So $\mu(I)=\vol I$ for every interval.
 \emph{Step 4: elementary sets.} Write $E$ as a disjoint union of intervals
 $I_1,\dots,I_k$. Then $\mu(E)=\sum_i\mu(I_i)=\sum_i\vol{I_i}=\mel(E)$.
 
+\emph{Without the normalisation.} Let $c=\mu([0,1))\ge0$. If $c>0$, then
+$\mu/c$ satisfies the hypotheses of the exercise, so $\mu=c\,\mel$. If
+$c=0$, every elementary set $E$ is contained in a finite union of disjoint
+translates $[j,j+1)$ of $[0,1)$, $j\in\Z$, each with $\mu([j,j+1))=0$; by
+additivity and Step~0, $\mu(E)=0$, so again $\mu=c\,\mel$. This is what
+``up to a constant'' means in the text of the book.
+
 % ---------------------------------------------------------------------
 \solution{why-measure:exr:digits}
 \emph{The covers.} Fix $n$. If $x=0.d_1d_2\dots\in E$, its first $n$
@@ -300,7 +310,10 @@ uncountable.
 \emph{Interpretation.} A Jordan null set has probability $0$ for a number
 $X$ chosen uniformly in $[0,1)$, by the same squeeze as for intervals:
 $\Prob(X\in E)\le0.9^n$ for every $n$. So a random number contains the digit
-$7$ (and indeed every digit) with probability one. Like the Cantor set
+$7$ with probability one. The same count, with another digit in place of $7$,
+shows that for each of the ten digits the numbers without this digit have
+probability $0$; by finite additivity, a random number contains all ten
+digits with probability one. Like the Cantor set
 (Chapter~\ref*{book-ch:outer-measure}), $E$ shows that a set can be
 uncountable and still negligible.
 
@@ -311,8 +324,8 @@ $m_j=1$ exactly when the cell $[x_{j-1},x_j]$ is contained in $E$;
 $M_j\in\{0,1\}$ and $M_j=1$ exactly when the cell meets $E$.
 
 \emph{Lower sums.} Let $A$ be the union of the cells contained in $E$. It
-is an elementary subset of $E$. The closed cells overlap at their end
-points, so we bound $\mel(A)$ from both sides
+is an elementary subset of $E$. The closed cells overlap at their
+endpoints, so we bound $\mel(A)$ from both sides
 (Proposition~\ref*{book-why-measure:prop:elementary}). By subadditivity,
 $\mel(A)\le\sum_{j:\,m_j=1}\Delta x_j$. Conversely, $A$ contains the open
 intervals $(x_{j-1},x_j)$ with $m_j=1$, which are pairwise disjoint and of
@@ -333,6 +346,24 @@ subadditivity,
 \emph{Conclusion.} Taking the supremum and infimum over $P$,
 $\lowint_a^b\ind_E\le\Jin(E)\le\Jout(E)\le\upint_a^b\ind_E$. If $\ind_E$ is
 Riemann integrable, the two ends are equal to $\int_a^b\ind_E$, so $E$ is
-Jordan measurable with $\Jm(E)=\int_a^b\ind_E$. (The converse is also true;
-it can be proved like Step~2 of
-Theorem~\ref*{book-why-measure:thm:jordan-riemann}.)
+Jordan measurable with $\Jm(E)=\int_a^b\ind_E$.
+
+\emph{Remark: the converse is also true.} Let $A\subset E$ be elementary,
+the union of pairwise disjoint intervals $I_1,\dots,I_k$. On $[a,b]$,
+$\ind_E\ge\ind_A=\sum_i\ind_{I_i}$, so by
+Lemma~\ref*{book-why-measure:lem:staircase}
+\[
+  \lowint_a^b\ind_E\ge\sum_{i=1}^k\lowint_a^b\ind_{I_i}
+  =\sum_{i=1}^k\vol{I_i}=\mel(A) ;
+\]
+taking the supremum over $A$, $\lowint_a^b\ind_E\ge\Jin(E)$.
+
+Let $B\supset E$ be elementary, the union of pairwise disjoint intervals
+$I_1,\dots,I_l$. On $[a,b]$, $\ind_E\le\sum_i\ind_{I_i}$, so by the same lemma
+\[
+  \upint_a^b\ind_E\le\sum_{i=1}^l\upint_a^b\ind_{I_i}
+  =\sum_{i=1}^l\vol{I_i\cap[a,b]}\le\sum_{i=1}^l\vol{I_i}=\mel(B) ;
+\]
+taking the infimum over $B$, $\upint_a^b\ind_E\le\Jout(E)$. If $E$ is Jordan
+measurable, then $\upint_a^b\ind_E\le\Jout(E)=\Jin(E)\le\lowint_a^b\ind_E$;
+therefore $\ind_E$ is Riemann integrable.

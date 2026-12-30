@@ -1,7 +1,7 @@
 % Essentials of Chapter 1: Why Measure Theory?
 \esschapter{ch:why-measure}{Why Measure Theory?}{The Riemann integral and
-Jordan measure are built from finitely many pieces. They break down as
-soon as countably many operations are needed, and this failure is the
+Jordan measure are built from finitely many pieces. They can break down
+when countably many operations are needed, and this failure is the
 motivation for everything that follows.}
 
 \esssection{The Riemann integral}
@@ -15,13 +15,13 @@ the $j$-th cell. The lower and upper sums are
   L(f,P)=\sum_jm_j\,\Delta x_j,\qquad U(f,P)=\sum_jM_j\,\Delta x_j .
 \]
 The function $f$ is Riemann integrable if $\sup_PL(f,P)=\inf_PU(f,P)$; this
-common value is $\int_a^bf$. \inwords{the area under the graph is squeezed
-between step functions below and above $f$.}
+common value is $\int_a^bf$. \inwords{for $f\ge0$, the area under the graph lies
+between the areas under step functions below and above $f$.}
 \end{essdef}
 
 \begin{essthm}[1]{Refining a partition}{why-measure:lem:refine}
-Let $f\colon[a,b]\to\R$ be bounded. If a partition $P'$ is obtained from $P$
-by adding points, then $L(f,P)\le L(f,P')$ and $U(f,P')\le U(f,P)$.
+Let $f\colon[a,b]\to\R$ be bounded. If a partition $Q$ is obtained from $P$
+by adding points, then $L(f,P)\le L(f,Q)$ and $U(f,Q)\le U(f,P)$.
 Consequently every lower sum is at most every upper sum, for any two
 partitions (\bk{why-measure:lem:lower-upper}).
 \end{essthm}
@@ -94,7 +94,7 @@ in the limit it becomes a point mass (a Dirac mass,
 \end{essex}
 
 \begin{essex}[1]{A Cauchy sequence without a continuous limit}
-  {why-measure:ex:incomplete} Let $g_n$ on $[0,1]$ be $0$ on $[0,\frac12]$,
+  {why-measure:ex:incomplete} For $n\ge2$ let $g_n$ on $[0,1]$ be $0$ on $[0,\frac12]$,
 $1$ on $[\frac12+\frac1n,1]$, and linear in between. For the distance
 $d_1(f,g)=\int_0^1|f-g|$ the sequence is Cauchy, but no continuous function is
 its limit (the limit would have to be $\ind_{(1/2,1]}$). Continuous functions
@@ -190,9 +190,8 @@ $\Omega_f$ is Jordan measurable, and then $\int_a^bf=\Jm(\Omega_f)$.
   \item \exr{why-measure:exr:null}: a bounded set $E\subset\R$ is Jordan null,
         that is, $\Jout(E)=0$, if and only if for every $\eps>0$ it can be
         covered by finitely many intervals of total length less than $\eps$.
-  \item \exr{why-measure:exr:digits}: the numbers of $[0,1)$ without the
-        digit $7$ form a Jordan null set ($9^n$ intervals of length
-        $10^{-n}$).
+  \item \exr{why-measure:exr:digits}: the $x\in[0,1)$ without the digit $7$
+        form a Jordan null set ($9^n$ intervals of length $10^{-n}$).
   \item \exr{why-measure:exr:indicator}: if $E\subset[a,b]$ and $\ind_E$ is
         Riemann integrable, then $E$ is Jordan measurable with
         $\Jm(E)=\int_a^b\ind_E$.

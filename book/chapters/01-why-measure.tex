@@ -7,16 +7,15 @@
 
 \begin{chapterintro}
 The integral of calculus works well for continuous functions on closed
-bounded intervals. It breaks down as soon as one takes limits, integrates
-a function with many discontinuities, or asks what the ``length'' of a set
-such as the rationals should be. This chapter recalls the Riemann integral
-in the form given by Darboux, lists what it cannot do, and shows that
-integrating functions and measuring sets are one and the same problem. It
-then follows the oldest answer to the problem of measuring sets,
-approximating them from inside and from outside by finitely many boxes,
-which gives Jordan measure, and shows exactly where that answer stops. The
-remedy, covering by \emph{countably} many boxes, starts in
-\cref{ch:outer-measure}.
+bounded intervals. It breaks down when one takes pointwise limits,
+integrates a function with too many discontinuities, or asks what the
+``length'' of a set such as the rationals should be. This chapter recalls the
+Riemann integral in the form given by Darboux, lists what it cannot do, and
+shows that integrating functions and measuring sets are one and the same
+problem. It then follows a classical answer to the problem of measuring sets,
+approximating them from inside and from outside by finitely many boxes, which
+gives Jordan measure, and shows exactly where that answer stops. The remedy,
+covering by \emph{countably} many boxes, starts in \cref{ch:outer-measure}.
 
 You will learn:
 \begin{itemize}
@@ -58,7 +57,7 @@ sequence $P=(x_0,x_1,\dots,x_n)$ with
 \]
 The intervals $[x_{j-1},x_j]$, $j=1,\dots,n$, are the \emph{cells} of $P$,
 and $\Delta x_j=x_j-x_{j-1}$ is the length of the $j$-th cell. A partition
-$P'$ \emph{refines} $P$ if every point of $P$ is a point of $P'$.
+$Q$ \emph{refines} $P$ if every point of $P$ is a point of $Q$.
 \end{definition}
 
 \begin{definition}[Darboux sums]
@@ -168,10 +167,10 @@ Adding points to a partition can only tighten the trap.
 
 \begin{lemma}[Refining a partition]
 \label{why-measure:lem:refine}
-Let $f\colon[a,b]\to\R$ be bounded, and let $P'$ be a partition that
+Let $f\colon[a,b]\to\R$ be bounded, and let $Q$ be a partition that
 refines $P$. Then
 \[
-  L(f,P)\le L(f,P')\le U(f,P')\le U(f,P).
+  L(f,P)\le L(f,Q)\le U(f,Q)\le U(f,P).
 \]
 \end{lemma}
 
@@ -179,35 +178,34 @@ refines $P$. Then
 \emph{Step 1: the middle inequality} holds because $m_j\le M_j$ on every cell.
 
 \emph{Step 2: reduction to one added point.} For the
-outer inequalities, $P'$ is obtained from $P$ by adding finitely many points one
-at
-a time, so it is enough to treat the case where $P'$ has exactly one more
-point $y$ than $P=(x_0,\dots,x_n)$, say $x_{k-1}<y<x_k$. Only the $k$-th
-cell changes: it is split into $[x_{k-1},y]$ and $[y,x_k]$.
+outer inequalities, $Q$ is obtained from $P$ by adding finitely many points
+(possibly none) one at a time, so it is enough to treat the case where $Q$ has
+exactly one more point $y$ than $P=(x_0,\dots,x_n)$, say $x_{k-1}<y<x_k$. Only
+the $k$-th cell changes: it is split into $[x_{k-1},y]$ and $[y,x_k]$.
 
 \emph{Step 3: the lower sum.} Let
 \[
-  m'=\inf_{[x_{k-1},y]}f,\qquad m''=\inf_{[y,x_k]}f .
+  s_1=\inf_{[x_{k-1},y]}f,\qquad s_2=\inf_{[y,x_k]}f .
 \]
 An infimum over a subset is at least the infimum over the whole set, so
-$m'\ge m_k$ and $m''\ge m_k$. Hence the contribution of the $k$-th cell to
+$s_1\ge m_k$ and $s_2\ge m_k$. Hence the contribution of the $k$-th cell to
 the lower sum changes from $m_k\,\Delta x_k$ to
 \[
-  m'(y-x_{k-1})+m''(x_k-y)\;\ge\;m_k(y-x_{k-1})+m_k(x_k-y)=m_k\,\Delta x_k,
+  s_1(y-x_{k-1})+s_2(x_k-y)\;\ge\;m_k(y-x_{k-1})+m_k(x_k-y)=m_k\,\Delta x_k,
 \]
-and all other terms are unchanged; so $L(f,P)\le L(f,P')$.
+and all other terms are unchanged; so $L(f,P)\le L(f,Q)$.
 
 \emph{Step 4: the upper sum.} Let
 \[
-  M'=\sup_{[x_{k-1},y]}f,\qquad M''=\sup_{[y,x_k]}f .
+  S_1=\sup_{[x_{k-1},y]}f,\qquad S_2=\sup_{[y,x_k]}f .
 \]
 A supremum over a subset is at most the supremum over the whole set, so
-$M'\le M_k$ and $M''\le M_k$. The contribution of the $k$-th cell to the
+$S_1\le M_k$ and $S_2\le M_k$. The contribution of the $k$-th cell to the
 upper sum changes from $M_k\,\Delta x_k$ to
 \[
-  M'(y-x_{k-1})+M''(x_k-y)\;\le\;M_k(y-x_{k-1})+M_k(x_k-y)=M_k\,\Delta x_k,
+  S_1(y-x_{k-1})+S_2(x_k-y)\;\le\;M_k(y-x_{k-1})+M_k(x_k-y)=M_k\,\Delta x_k,
 \]
-and all other terms are unchanged; so $U(f,P')\le U(f,P)$.
+and all other terms are unchanged; so $U(f,Q)\le U(f,P)$.
 \end{proof}
 
 \begin{lemma}[Lower sums never exceed upper sums]
@@ -270,13 +268,14 @@ Riemann's own definition uses \emph{Riemann sums}
 $\sum_j f(x_j^*)\,\Delta x_j$, with a point $x_j^*$ chosen in each cell,
 and asks that they converge as the longest cell shrinks to $0$. It defines
 the same integrable functions and the same integral as
-\cref{why-measure:def:riemann}; this is proved in Tao's book
-(Exercise~1.1.22). We use Darboux's form, as Axler and Capi\'nski \& Kopp
-do, because it needs no choice of points.
+\cref{why-measure:def:riemann}; this is proved in the companion
+book \realanbook{} (Theorem~8.22 and Proposition~8.24), and it is
+Exercise~1.1.22 of Tao's book. We use Darboux's form, as Axler and Capi\'nski
+\& Kopp do, because it needs no choice of points.
 \end{remark}
 
 In practice one does not compute a supremum over all partitions: it is
-enough to find one partition with a small gap.
+enough to find, for each $\eps>0$, one partition with $U-L<\eps$.
 
 \begin{proposition}[Riemann's criterion]
 \label{why-measure:prop:criterion}
@@ -305,7 +304,7 @@ is $0$.
 \begin{example}[The integral of $x^2$]
 \label{why-measure:ex:x2-integral}
 In \cref{why-measure:ex:x2}, $U(f,P_n)-L(f,P_n)=1/n$, which is smaller than
-any $\eps>0$ for $n$ large, so $f(x)=x^2$ is Riemann integrable on $[0,1]$
+any $\eps>0$ for $n$ large, so $f$ is Riemann integrable on $[0,1]$
 by \cref{why-measure:prop:criterion}. Its integral lies between
 $L(f,P_n)=\frac{(n-1)(2n-1)}{6n^2}$ and $U(f,P_n)=\frac{(n+1)(2n+1)}{6n^2}$
 for every $n$, and both bounds tend to $\frac{2}{6}=\frac13$. Hence
@@ -320,8 +319,9 @@ Every continuous function $f\colon[a,b]\to\R$ is Riemann integrable.
 
 \begin{proof}
 \emph{Step 1: a mesh from uniform continuity.} A continuous function on a
-closed bounded interval is bounded and uniformly continuous (\realanbook{}, Theorems~6.19 and~6.23). Let $\eps>0$. By
-uniform continuity there is $\delta>0$ such that
+closed bounded interval is bounded and uniformly continuous (\realanbook{},
+Theorems~6.19 and~6.23). Let $\eps>0$. By uniform continuity there is
+$\delta>0$ such that
 \[
   |f(s)-f(t)|<\frac{\eps}{2(b-a)}\quad\text{whenever }s,t\in[a,b],\
   |s-t|<\delta .
@@ -349,17 +349,18 @@ and \cref{why-measure:prop:criterion} applies.
 \label{why-measure:rem:calculus}
 The Riemann integral of \cref{why-measure:def:riemann} is the one of the
 companion book \realanbook{} (Definitions~8.1 and~8.3), and we use
-three of its results for it, with $a<b$.
+three of its results for it, with $a<b$. As usual, $\int_c^cf=0$ and
+$\int_d^cf=-\int_c^df$ for $c<d$.
 \begin{enumerate}[label=(\roman*)]
-  \item \emph{Fundamental theorem of calculus, first form} (Theorem~8.16):
+  \item \emph{Fundamental theorem of calculus, first form} (Theorem~8.18):
         if $F$ is continuous on $[a,b]$ and differentiable on $(a,b)$, with
         $F'=f$ on $(a,b)$ for a Riemann integrable $f$ on $[a,b]$, then
         $\int_a^bf=F(b)-F(a)$, written $[F]_a^b$.
-  \item \emph{Second form} (Theorem~8.17): if $f$ is Riemann integrable on
+  \item \emph{Second form} (Theorem~8.19): if $f$ is Riemann integrable on
         $[a,b]$, then $F(x)=\int_a^xf$ is Lipschitz on $[a,b]$, and
         differentiable with $F'(c)=f(c)$ at every point $c$ where $f$ is
         continuous.
-  \item \emph{Integration by parts and substitution} (Corollary~8.18): if
+  \item \emph{Integration by parts and substitution} (Corollary~8.20): if
         $u,v$ are differentiable on $[a,b]$ with continuous derivatives,
         $\int_a^buv'=u(b)v(b)-u(a)v(a)-\int_a^bu'v$; if $\varphi$ is
         differentiable on $[a,b]$ with continuous derivative and $f$ is
@@ -440,7 +441,8 @@ at $1$.
 \begin{itemize}
   \item \emph{$n$ odd, $n\ge5$.} One cell, $[1-\frac h2,1+\frac h2]$, contains
         $1$, with $m=\frac14$ and $M=1$ (not attained; on the right of $1$
-        the values stay below $(1+\frac h2)^2-\frac12\le1$). Then
+        the values are at most $(1+\frac h2)^2-\frac12\le1.2^2-\frac12
+        =0.94$, since $h=\frac2n\le\frac25$). Then
         \[
           U(f,P_n)-L(f,P_n)
           =\underbrace{h\bigl(1-\tfrac h2\bigr)^2}_{[0,\,1-h/2]}
@@ -491,8 +493,9 @@ the sum of these two integrals has three parts.
         cells that have $1$ as an endpoint, $f$ equals $g_1$ or $g_2$, so
         the infimum and the supremum are the same. On each of the two cells
         at $1$, of length at most $h$, the infimum and the supremum of $f$
-        and those of $g_1$ (or $g_2$) all lie in $[0,2]$, because both
-        functions take values in $[0,2]$ on $[\frac12,\frac32]$; so the
+        and those of $g_1$ (or $g_2$) all lie in $[0,2]$, because $f$, $g_1$
+        and $g_2$ take values in $[0,2]$ at the points of
+        $[\frac12,\frac32]$ where they are defined; so the
         two contributions differ by at most $2h$. Hence each sum of $f$
         differs from the corresponding sum of $g_1$ plus the corresponding
         sum of $g_2$ by at most $4h$.
@@ -504,7 +507,8 @@ the sum of these two integrals has three parts.
         $L(g,P)\le\int g\le U(g,P)$, both sums are then within $\eps$ of
         $\int g$.
 \end{enumerate}
-Together: for $h<\delta$, each of $L(f,P_n)$ and $U(f,P_n)$ is within
+Together: let $\delta$ be the smaller of the two numbers that (c) gives for
+$g_1$ and for $g_2$. For $h<\delta$, each of $L(f,P_n)$ and $U(f,P_n)$ is within
 $4h+4h+2\eps$ of $\int_0^1g_1+\int_1^2g_2=\frac{13}6$. For odd $n$:
 \begin{center}
 \begin{tabular}{@{}rcccccc@{}}
@@ -523,8 +527,11 @@ $\figval{darboux-jump}{U17}$
 \end{tabular}
 \end{center}
 The value $f(1)$ plays no role in the limit: changing it only changes the
-cells at the jump, whose total width tends to $0$. The price of the jump
-is speed: the gap is about $10/n$, against $1/n$ for $x^2$ on $[0,1]$.
+cells at the jump, whose total width tends to $0$. The jump does not even
+change the order of the gap. For large $n$ the gap is about $\frac{19}4h=9.5/n$
+if $n$ is odd and about $5h=10/n$ if $n$ is even, whereas for $x\mapsto x^2$
+on the same interval $[0,2]$, without a jump, the sum telescopes to
+$h\,(2^2-0^2)=8/n$.
 \end{example}
 
 
@@ -555,22 +562,22 @@ $(M_1-m_1)(c-0)\le2c<\frac\eps2$ to $U-L$.
 restriction to $[c,1]$ is Riemann integrable
 (\cref{why-measure:thm:continuous}), and by Riemann's criterion
 (\cref{why-measure:prop:criterion}) there is a partition
-$P'=(x_1,\dots,x_n)$ of $[c,1]$, with $x_1=c$ and $x_n=1$, such that
-$U(f|_{[c,1]},P')-L(f|_{[c,1]},P')<\frac\eps2$.
+$Q=(x_1,\dots,x_n)$ of $[c,1]$, with $x_1=c$ and $x_n=1$, such that
+$U(f|_{[c,1]},Q)-L(f|_{[c,1]},Q)<\frac\eps2$.
 
 \emph{Combining.} Let $P=(x_0,x_1,\dots,x_n)$ with $x_0=0$, a partition of
-$[0,1]$. Its cells are $[0,c]$ and the cells of $P'$, so the sum defining
+$[0,1]$. Its cells are $[0,c]$ and the cells of $Q$, so the sum defining
 $U(f,P)-L(f,P)$ splits into the contribution of $[0,c]$ and the sum
-defining $U(f|_{[c,1]},P')-L(f|_{[c,1]},P')$:
+defining $U(f|_{[c,1]},Q)-L(f|_{[c,1]},Q)$:
 \[
   U(f,P)-L(f,P)=(M_1-m_1)(c-0)
-  +\bigl(U(f|_{[c,1]},P')-L(f|_{[c,1]},P')\bigr)
+  +\bigl(U(f|_{[c,1]},Q)-L(f|_{[c,1]},Q)\bigr)
   <\frac\eps2+\frac\eps2=\eps .
 \]
 As $\eps>0$ is arbitrary, $f$ is Riemann integrable by Riemann's
 criterion. The value $f(0)=0$ played no role beyond $|f(0)|\le1$: with
 another value, take $B=\max(1,|f(0)|)$, so that $M_1-m_1\le2B$, and
-$c<\frac\eps{4B}$.
+$0<c<\min(1,\frac\eps{4B})$.
 \end{example}
 
 The general case repeats this around each discontinuity.
@@ -592,8 +599,10 @@ $B>0$, and $\eps>0$. Choose $r>0$ so small that
   4kBr<\frac\eps2
 \]
 and that the intervals $J_i=[c_i-r,c_i+r]\cap[a,b]$, $i=1,\dots,k$, are
-disjoint and do not cover $[a,b]$ (it suffices that $2r$ is less than $b-a$
-and than every $c_{i+1}-c_i$).
+disjoint and do not cover $[a,b]$. It suffices that $2r$ is less than $b-a$
+and than every $c_{i+1}-c_i$: then the $J_i$ are disjoint; if $k=1$, the
+interval $J_1$ is shorter than $[a,b]$; and if $k\ge2$, the points between
+$J_1$ and $J_2$ are in no $J_i$.
 
 \emph{Step 2: the pieces where $f$ is continuous.} Removing
 the interiors of the $J_i$ from $[a,b]$ leaves finitely many closed
@@ -628,13 +637,13 @@ is Riemann integrable.
 \end{corollary}
 
 \begin{proof}
-Let $c_0=a$ and $c_{k+1}=b$ (if they are not already among the $c_i$). On
-each $[c_{i-1},c_i]$, the function equal to $f$ on $(c_{i-1},c_i)$, to
-$f(c_{i-1}^+)$ at $c_{i-1}$ and to $f(c_i^-)$ at $c_i$ is continuous on a
-closed bounded interval, hence bounded. So $f$ is bounded on each open
-interval $(c_{i-1},c_i)$, and it takes finitely many other values, at the
-$c_i$. Hence $f$ is bounded, and \cref{why-measure:thm:finitely-many}
-applies.
+Let $d_0<d_1<\dots<d_q$ be the points $a$, $b$, $c_1,\dots,c_k$, each listed
+once, so that $d_0=a$ and $d_q=b$. On each $[d_{i-1},d_i]$, the function
+equal to $f$ on $(d_{i-1},d_i)$, to $f(d_{i-1}^+)$ at $d_{i-1}$ and to
+$f(d_i^-)$ at $d_i$ is continuous on a closed bounded interval, hence
+bounded. So $f$ is bounded on each open interval $(d_{i-1},d_i)$, and it
+takes finitely many other values, at the $d_i$. Hence $f$ is bounded, and
+\cref{why-measure:thm:finitely-many} applies.
 \end{proof}
 
 The function of \cref{why-measure:ex:jump} is of this kind, so it was
@@ -705,7 +714,7 @@ $\int f_k\not\to\int f$; without the integrability of $f$,
 integral does not apply.
 \end{remark}
 
-Uniform convergence is a strong requirement: most limits that occur in
+Uniform convergence is a strong requirement: many limits that occur in
 analysis and in probability are only pointwise, or ``almost everywhere''.
 The next section shows what goes wrong without it, or without a bound.
 
@@ -735,17 +744,18 @@ not Riemann integrable.
 
 \begin{intuition}
 The rationals form a countable set: they can be listed as
-$r_1,r_2,\dots$, while $[0,1]$ cannot be listed at all. In any reasonable
-sense $\Q$ is a ``small'' part of $[0,1]$, and the integral of $\ind_{\Q}$
-should be $0$. The Riemann integral cannot see this. It only looks at
-intervals, and every interval of positive length meets both the rationals
-and the irrationals.
+$r_1,r_2,\dots$, while $[0,1]$ cannot be listed at all. As far as length is
+concerned, $\Q\cap[0,1]$ should be a negligible part of $[0,1]$, and the
+integral of $\ind_{\Q}$ should be $0$. The Riemann integral cannot see this.
+It only looks at intervals, and every interval of positive length meets both
+the rationals and the irrationals.
 \end{intuition}
 
 \subsection{Unbounded functions and unbounded intervals}
 \label{why-measure:sec:unbounded}
 
-Darboux sums are defined only for bounded functions on bounded intervals.
+Darboux sums are defined only for bounded functions on closed bounded
+intervals.
 
 \begin{example}[An unbounded function]
 \label{why-measure:ex:sqrt}
@@ -777,15 +787,15 @@ If $f\colon[a,b]\to\R$ is Riemann integrable, so is $|f|$.
 \end{lemma}
 
 \begin{proof}
-Let $P$ be a partition, $[x_{j-1},x_j]$ one of its cells, and $M_j'$,
-$m_j'$ the supremum and infimum of $|f|$ on it. For $s,t$ in the cell,
+Let $P$ be a partition, $[x_{j-1},x_j]$ one of its cells, and $\tilde M_j$,
+$\tilde m_j$ the supremum and infimum of $|f|$ on it. For $s,t$ in the cell,
 $m_j\le f(s),f(t)\le M_j$, so
 $|f(s)|-|f(t)|\le|f(s)-f(t)|\le M_j-m_j$. Fix $t$: then
 $|f(s)|\le|f(t)|+(M_j-m_j)$ for every $s$ in the cell, so
-$M_j'\le|f(t)|+(M_j-m_j)$. This holds for every $t$ in the cell, so
-$M_j'-(M_j-m_j)$ is a lower bound of $|f|$ there, and
-$M_j'-(M_j-m_j)\le m_j'$. Thus $M_j'-m_j'\le M_j-m_j$ on every cell.
-Hence $U(|f|,P)-L(|f|,P)\le U(f,P)-L(f,P)$, and Riemann's
+$\tilde M_j\le|f(t)|+(M_j-m_j)$. This holds for every $t$ in the cell, so
+$\tilde M_j-(M_j-m_j)$ is a lower bound of $|f|$ there, and
+$\tilde M_j-(M_j-m_j)\le \tilde m_j$. Thus $\tilde M_j-\tilde m_j\le M_j-m_j$
+on every cell. Hence $U(|f|,P)-L(|f|,P)\le U(f,P)-L(f,P)$, and Riemann's
 criterion (\cref{why-measure:prop:criterion}) applies to $|f|$ because it
 applies to $f$.
 \end{proof}
@@ -842,15 +852,16 @@ $[c,b]$ end to end gives a partition of $[a,b]$ that contains $c$.
 \emph{Step 2: the lower integral over $[a,b]$ is the sum of the lower
 integrals over $[a,c]$ and $[c,b]$.} We prove two inequalities.
 \begin{itemize}
-  \item Let $P$ be any partition of $[a,b]$, and $P'$ the partition
-        obtained by adding $c$ to it. $P'$ refines $P$, so by
+  \item Let $P$ be any partition of $[a,b]$, and $\tilde P$ the partition
+        obtained by adding $c$ to it ($\tilde P=P$ if $c$ is already one
+        of its points). $\tilde P$ refines $P$, so by
         \cref{why-measure:lem:refine} and Step~1,
         \[
-          L(h,P)\le L(h,P')=L(h,P_1')+L(h,P_2')
+          L(h,P)\le L(h,\tilde P)=L(h,\tilde P_1)+L(h,\tilde P_2)
           \le\lowint_a^ch+\lowint_c^bh ,
         \]
-        where $P_1'$, $P_2'$ are the two halves of $P'$. As $P$ is
-        arbitrary, taking the supremum over $P$ gives
+        where $\tilde P_1$, $\tilde P_2$ are the two halves of $\tilde P$. As
+        $P$ is arbitrary, taking the supremum over $P$ gives
         $\lowint_a^bh\le\lowint_a^ch+\lowint_c^bh$.
   \item Let $P_1$ and $P_2$ be any partitions of $[a,c]$ and $[c,b]$, and
         $P$ the partition of $[a,b]$ obtained by putting them end to end.
@@ -862,9 +873,9 @@ integrals over $[a,c]$ and $[c,b]$.} We prove two inequalities.
 The same two inequalities hold for upper integrals, with the directions
 reversed:
 \begin{itemize}
-  \item for $P$ and $P'$ as above, refinement decreases upper sums, so
-        $U(h,P)\ge U(h,P')=U(h,P_1')+U(h,P_2')\ge\upint_a^ch+\upint_c^bh$,
-        and taking the infimum over $P$ gives
+  \item for $P$ and $\tilde P$ as above, refinement decreases upper sums, so
+        $U(h,P)\ge U(h,\tilde P)=U(h,\tilde P_1)+U(h,\tilde
+        P_2)\ge\upint_a^ch+\upint_c^bh$, and taking the infimum over $P$ gives
         $\upint_a^bh\ge\upint_a^ch+\upint_c^bh$;
   \item for $P_1$, $P_2$ put end to end into $P$,
         $U(h,P_1)+U(h,P_2)=U(h,P)\ge\upint_a^bh$, and taking infima over
@@ -903,8 +914,8 @@ use (i).
 
 \begin{definition}[Improper Riemann integral]
 \label{why-measure:def:improper}
-Let $a<b\le+\infty$ and let $f\colon[a,b)\to\R$ be Riemann integrable on
-$[a,c]$ for every $c$ with $a<c<b$. If the limit
+Let $a\in\R$ and $a<b\le+\infty$, and let $f\colon[a,b)\to\R$ be Riemann
+integrable on $[a,c]$ for every $c$ with $a<c<b$. If the limit
 $\lim_{c\to b^-}\int_a^cf$ exists and is a real number, the
 \emph{improper integral} of $f$ on $[a,b)$ \emph{converges}, and we write
 \[
@@ -914,30 +925,33 @@ for its value. It \emph{converges absolutely} if the improper integral of $|f|$
 converges, and
 \emph{conditionally} if it converges but not absolutely. Improper integrals
 at the left endpoint, $\lim_{c\to a^+}\int_c^bf$, are defined in the same
-way; an integral that is improper at both ends, or at an interior point,
-is split into a sum of integrals each improper at one end only (the
-result does not depend on where it is split,
-\cref{why-measure:lem:split}).
+way.
+
+An integral that is improper at both ends $a$ and $b$ is split at a point
+$c$ with $a<c<b$, into $\int_a^cf+\int_c^bf$; the result does not depend on
+the choice of $c$ (\cref{why-measure:lem:split}). An integral that is
+improper at an interior point $p$ is split at $p$. In both cases the
+integral converges when \emph{both} parts converge.
 \end{definition}
 
 \begin{lemma}[Where to split]
 \label{why-measure:lem:split}
 Let $f$ be Riemann integrable on every closed bounded subinterval of an
-interval $(a,b)$, $-\infty\le a<b\le+\infty$, and $a<c<c'<b$. Then
-$\int_c^bf$ converges if and only if $\int_{c'}^bf$ does, and then
-$\int_c^bf=\int_c^{c'}f+\int_{c'}^bf$; likewise at the left end. Hence if
-$\int_a^cf$ and $\int_c^bf$ converge, so do $\int_a^{c'}f$ and
-$\int_{c'}^bf$, and $\int_a^cf+\int_c^bf=\int_a^{c'}f+\int_{c'}^bf$.
+interval $(a,b)$, $-\infty\le a<b\le+\infty$, and $a<c<d<b$. Then
+$\int_c^bf$ converges if and only if $\int_{d}^bf$ does, and then
+$\int_c^bf=\int_c^{d}f+\int_{d}^bf$; likewise at the left end. Hence if
+$\int_a^cf$ and $\int_c^bf$ converge, so do $\int_a^{d}f$ and
+$\int_{d}^bf$, and $\int_a^cf+\int_c^bf=\int_a^{d}f+\int_{d}^bf$.
 \end{lemma}
 
 \begin{proof}
-For $c'<x<b$, $\int_c^xf=\int_c^{c'}f+\int_{c'}^xf$
+For $d<x<b$, $\int_c^xf=\int_c^{d}f+\int_{d}^xf$
 (\cref{why-measure:lem:properties}(ii)); the first term on the right does
-not depend on $x$, so the two limits as $x\to b^-$ exist together and
-satisfy the stated relation. At the left end, $\int_x^{c'}f=\int_x^cf+
-\int_c^{c'}f$ for $a<x<c$, in the same way. Finally
-$\int_a^cf+\int_c^bf=\int_a^cf+\int_c^{c'}f+\int_{c'}^bf
-=\int_a^{c'}f+\int_{c'}^bf$.
+not depend on $x$, so if one of $\int_c^xf$, $\int_{d}^xf$ has a finite limit as
+$x\to b^-$, so has the other, and the limits satisfy the stated relation. At
+the left end, $\int_x^{d}f=\int_x^cf+ \int_c^{d}f$ for $a<x<c$, in the same
+way. Finally $\int_a^cf+\int_c^bf=\int_a^cf+\int_c^{d}f+\int_{d}^bf
+=\int_a^{d}f+\int_{d}^bf$.
 \end{proof}
 
 By \cref{why-measure:lem:abs}, $|f|$ is Riemann integrable on every
@@ -957,8 +971,8 @@ Let $|f|\le M$. For $a<c<b$, by \cref{why-measure:lem:properties}(ii),
 $f$ is integrable on $[a,c]$ and on $[c,b]$, with
 $\int_a^bf-\int_a^cf=\int_c^bf$, and by (i) and \cref{why-measure:lem:abs},
 $\bigl|\int_c^bf\bigr|\le\int_c^b|f|\le\int_c^bM=M(b-c)$, which tends to
-$0$ as $c\to b^-$; therefore $\int_a^cf\to\int_a^bf$. At the left end
-point, $\int_a^bf-\int_c^bf=\int_a^cf$ and
+$0$ as $c\to b^-$; therefore $\int_a^cf\to\int_a^bf$. At the left
+endpoint, $\int_a^bf-\int_c^bf=\int_a^cf$ and
 $\bigl|\int_a^cf\bigr|\le\int_a^c|f|\le M(c-a)$, which tends to $0$ as
 $c\to a^+$; therefore $\int_c^bf\to\int_a^bf$.
 \end{proof}
@@ -979,15 +993,15 @@ integral of $f$ is not even defined.
 
 \begin{proof}
 Put $F(c)=\int_a^cf$ and $G(c)=\int_a^c|f|$ for $a<c<b$. For
-$a<c<c'<b$, by \cref{why-measure:lem:properties} applied on $[a,c']$ to
+$a<c<d<b$, by \cref{why-measure:lem:properties} applied on $[a,d]$ to
 $f$ and to $|f|$,
 \[
-  |F(c')-F(c)|=\Bigl|\int_c^{c'}f\Bigr|\le\int_c^{c'}|f|=G(c')-G(c).
+  |F(d)-F(c)|=\Bigl|\int_c^{d}f\Bigr|\le\int_c^{d}|f|=G(d)-G(c).
 \]
 By hypothesis $G(c)$ has a finite limit $\ell$ as $c\to b^-$. Let
 $\eps>0$, and $c_0\in(a,b)$ with $|G(c)-\ell|<\frac\eps2$ for $c\in(c_0,b)$;
-then $|G(c')-G(c)|<\eps$ for all $c,c'\in(c_0,b)$, and by the inequality
-$|F(c')-F(c)|<\eps$ as well. Take $c_n\in(a,b)$ with $c_n\to b$. For $n,m$
+then $|G(d)-G(c)|<\eps$ for all $c,d\in(c_0,b)$, and by the inequality
+$|F(d)-F(c)|<\eps$ as well. Take $c_n\in(a,b)$ with $c_n\to b$. For $n,m$
 large, $c_n,c_m\in(c_0,b)$, so $(F(c_n))$ is a Cauchy sequence, and it
 converges to some $L\in\R$ (\realanbook{}, Theorem~3.39). For
 $c\in(c_0,b)$ and $n$ large, $|F(c)-L|\le|F(c)-F(c_n)|+|F(c_n)-L|<\eps+
@@ -995,26 +1009,27 @@ $c\in(c_0,b)$ and $n$ large, $|F(c)-L|\le|F(c)-F(c_n)|+|F(c_n)-L|<\eps+
 $F(c)\to L$ as $c\to b^-$: the improper integral of $f$ converges. For the
 bound, $|F(c)|\le G(c)$ by
 \cref{why-measure:lem:properties}(i), and $G$ is increasing (its
-increments $\int_c^{c'}|f|$ are $\ge0$), so $G(c)\le\int_a^b|f|$. Letting
+increments $\int_c^{d}|f|$ are $\ge0$), so $G(c)\le\int_a^b|f|$. Letting
 $c\to b^-$ gives $\bigl|\int_a^bf\bigr|\le\int_a^b|f|$.
 \end{proof}
 
 The converse fails: the pitfall \emph{Conditional convergence}
 (p.~\pageref{why-measure:pitfall:sinc}) gives an improper integral that
-converges but not absolutely. So, for $f$ Riemann integrable on every
-$[a,c]$,
-\[
-  \text{proper: } f\text{ integrable}\Rightarrow|f|\text{ integrable};
-  \qquad
-  \text{improper: }\int_a^b|f|\text{ converges}\Rightarrow\int_a^bf
-  \text{ converges},
-\]
-and neither implication can be reversed.
+converges but not absolutely. The two situations are therefore different:
+\begin{itemize}
+  \item \emph{proper integrals}, for $f\colon[a,b]\to\R$: if $f$ is Riemann
+        integrable, so is $|f|$. The converse fails for the function equal
+        to $1$ on the rationals and $-1$ on the irrationals;
+  \item \emph{improper integrals}, for $f$ Riemann integrable on every
+        $[a,c]$ with $a<c<b$: if $\int_a^b|f|$ converges, so does
+        $\int_a^bf$. The converse fails for the function of the pitfall
+        just mentioned.
+\end{itemize}
 
 \begin{remark}[Bounds or a set: two notations]
 \label{why-measure:rem:notation}
 The two notions call for two notations, as for series. One writes
-$\sum_{n=0}^{\infty}u_n$ for the limit of the partial sums, taken in the
+$\sum_{n=1}^{\infty}u_n$ for the limit of the partial sums, taken in the
 order of $\N$, and $\sum_{n\in\N}u_n$ only when the series converges
 absolutely: the order of the terms then plays no role, the terms are taken
 ``in bulk'' rather than one after the other (Godement's image). The one
@@ -1073,8 +1088,9 @@ continuous on $[0,\infty)$.
         and so does their difference, which by linearity
         (\cref{why-measure:lem:properties}(iii)) is
         $\int_1^c\frac{\cos x}{x^2}\,dx$. The value of
-        $\int_0^\infty\frac{\sin x}{x}\,dx$ is $\frac\pi2$, a classical
-        computation due to Dirichlet that we do not need here.
+        $\int_0^\infty\frac{\sin x}{x}\,dx$, often called the Dirichlet
+        integral, is $\frac\pi2$; we quote this classical value without
+        proof, and nothing below depends on it.
   \item \emph{It does not converge absolutely.} On
         $[k\pi,(k+1)\pi]$, $x\le(k+1)\pi$, so
         $\bigl|\frac{\sin x}{x}\bigr|\ge\frac{|\sin x|}{(k+1)\pi}$, and
@@ -1088,8 +1104,8 @@ continuous on $[0,\infty)$.
           \;\xrightarrow[n\to\infty]{}\;+\infty .
         \]
 \end{itemize}
-The Lebesgue integral of a function of both signs is defined only when
-$\int|f|<\infty$ (\cref{ch:integral}), so $\frac{\sin x}{x}$ is \emph{not}
+In this book the Lebesgue integral of a function of both signs is defined
+only when $\int|f|<\infty$ (\cref{ch:integral}), so $f$ is \emph{not}
 Lebesgue integrable on $[0,\infty)$, although its improper Riemann
 integral exists. Lebesgue theory recovers the value $\frac\pi2$ only as
 the limit $\lim_{c\to\infty}\int_{[0,c]}f$ of Lebesgue integrals, which
@@ -1107,10 +1123,13 @@ areas decrease roughly like $\frac1k$. The integral over $[0,c]$ therefore
 behaves like an alternating series, and the compensations between
 consecutive humps give $\frac\pi2$. But the areas of the positive humps
 alone already have an infinite sum. So we let the positive humps come
-ahead of the negative ones: at stage $n$ we take all of $[0,2n\pi]$, plus
+ahead of the negative ones.
+
+\begin{keeptogether}
+At stage $n$ we take all of $[0,2n\pi]$, plus
 enough positive humps further out to add at least $n$ to the integral
 (\cref{why-measure:fig:humps}). Every point of $[0,\infty)$ is eventually
-included, but the integrals tend to $+\infty$. This is the proof of
+included, but the integrals tend to $+\infty$. This is the idea of the proof of
 Riemann's rearrangement theorem for series, with humps instead of terms.
 
 \begin{herefigure}
@@ -1138,6 +1157,7 @@ the construction takes $N_1=\figval{sinc-humps}{N1}$, that is, the humps
 $H_1,\dots,H_{\figval{sinc-humps}{last}}$.}
 \label{why-measure:fig:humps}
 \end{herefigure}
+\end{keeptogether}
 
 \emph{The proof.} For $k\ge0$ let $H_k=[2k\pi,(2k+1)\pi]$, the $k$-th
 positive hump.
@@ -1205,7 +1225,10 @@ $\int_0^1f\le\sum_k2^{-k}\cdot2=2$. But $f$ is unbounded on every interval
 $(c,d)\subset[0,1]$ with $c<d$: such an interval contains some $r_k$, and
 for $x\in(r_k,d)$, $f(x)\ge2^{-k}(x-r_k)^{-1/2}$, which tends to $+\infty$
 as $x$ decreases to $r_k$. So $f$ has no Riemann integral on any interval of
-positive length, proper or improper (\cref{why-measure:fig:singular}).\withnextfigure
+positive length: no proper one, since $f$ is unbounded there, and no improper
+one, since an improper integral needs $f$ to be Riemann integrable on
+some smaller intervals of positive length
+(\cref{why-measure:fig:singular}).\withnextfigure
 \begin{herefigure}
 \begin{tikzpicture}[x=11cm,y=0.75cm]
   \begin{scope}
@@ -1310,6 +1333,10 @@ Explicitly,
 \]
 Each $f_n$ is continuous, and its integral is the area of a triangle of
 base $\frac1n$ and height $2n$: $\int_0^1f_n=\frac12\cdot\frac1n\cdot2n=1$.
+(The fundamental theorem of calculus confirms it: the integral over
+$[0,\frac1{2n}]$ is $2n^2\cdot\frac1{4n^2}=\frac12$, and the one over
+$[\frac1{2n},\frac1n]$ is $4n\cdot\frac1{2n}-2n^2\bigl(\frac1{n^2}
+-\frac1{4n^2}\bigr)=2-\frac32=\frac12$.)
 But $f_n(x)\to0$ for every $x$: $f_n(0)=0$, and for $x>0$, $f_n(x)=0$ as
 soon as $\frac1n\le x$. So
 \[
@@ -1327,11 +1354,12 @@ contain the limit of an increasing, bounded sequence of integrable
 functions. In \cref{why-measure:ex:spike} the limit $0$ is integrable and
 the integrals still do not converge to its integral. That is not a defect:
 the Lebesgue integral gives exactly the same numbers. It shows that
-pointwise convergence alone never allows one to exchange limit and
+pointwise convergence alone is not enough to exchange limit and
 integral; an extra hypothesis is needed. Uniform convergence
 (\cref{why-measure:prop:uniform}) is one, but it is too strong for most
-uses. The Lebesgue theory replaces it by two much weaker ones: monotone
-convergence and domination by an integrable function
+uses. The Lebesgue theory offers two others, neither of which asks for
+uniform convergence: the $f_n$ are non-negative and increase with $n$, or
+all the $|f_n|$ are at most one and the same integrable function
 (\cref{ch:integral}). In \cref{why-measure:ex:spike} there is no such
 dominating function: the tents reach $\sup_nf_n(x)\ge\frac1{4x}$ on
 $(0,\frac12]$, which is not integrable near $0$
@@ -1364,8 +1392,9 @@ the language of distributions, $f_n\to\delta_0$). Two limits coexist:
         the single point $0$, a set of length $0$, so it has no density.
 \end{itemize}
 Pointwise convergence sees the value at each point; weak convergence sees
-where the mass goes. Fatou's lemma (\cref{integral:thm:fatou}) says that
-the first kind of limit can only lose mass, never create it:
+where the mass goes. Fatou's lemma (\cref{integral:thm:fatou}) says that,
+for non-negative functions, the first kind of limit can lose mass but never
+create it:
 $\int\liminf_nf_n\le\liminf_n\int f_n$, here $0\le1$. For probability
 measures, weak convergence is convergence in distribution
 (\cref{limit-theorems:def:distribution}).
@@ -1373,12 +1402,13 @@ measures, weak convergence is convergence in distribution
 
 \begin{mlthread}[Gradients of expectations]
 Training a model often requires the gradient of an expected loss,
-$\nabla_\theta\,\E[\ell(X,\theta)]$, and the usual estimator computes
-$\E[\nabla_\theta\ell(X,\theta)]$ instead, by averaging gradients over a
-mini-batch. Exchanging the gradient and the expectation is an exchange of a
-limit (of difference quotients) and an integral. It is justified by the
-dominated convergence theorem of \cref{ch:integral} when the difference
-quotients are dominated by an integrable function, and it can fail, as in
+$\nabla_\theta\,\E[\ell(X,\theta)]$, where the law of $X$ does not depend on
+$\theta$. The average of the gradients $\nabla_\theta\ell(x_i,\theta)$ over a
+mini-batch is an estimate of $\E[\nabla_\theta\ell(X,\theta)]$ instead.
+Exchanging the gradient and the expectation is an exchange of a limit (of
+difference quotients) and an integral. It is justified by the dominated
+convergence theorem of \cref{ch:integral} when the difference quotients are
+dominated by an integrable function, and it can fail, as in
 \cref{why-measure:ex:spike}, when they are not.
 \end{mlthread}
 
@@ -1439,13 +1469,12 @@ $\ind_{(1/2,1]}$ (dashed), which is not continuous.}
         $0$ on an interval vanishes there (if $|h(x_0)|=c>0$, then
         $|h|>c/2$ on an interval of positive length $\ell$ around $x_0$,
         and the integral would be at least $c\ell/2>0$). So $h=0$ on
-        $[0,\frac12]$. Likewise, for any $\delta>0$ and every
-        $n\ge1/\delta$, $g_n=1$ on $[\frac12+\delta,1]$, so
-        $\int_{1/2+\delta}^1|h-1|\le d_1(g_n,h)\to0$, and $h=1$ on
-        $[\frac12+\delta,1]$. As $\delta$ is arbitrary, $h=1$ on
+        $[0,\frac12]$. Likewise, for any $\delta$ with
+        $0<\delta<\frac12$ and every $n\ge1/\delta$, $g_n=1$ on
+        $[\frac12+\delta,1]$, so $\int_{1/2+\delta}^1|h-1|\le d_1(g_n,h)\to0$,
+        and $h=1$ on $[\frac12+\delta,1]$. As $\delta$ is arbitrary, $h=1$ on
         $(\frac12,1]$. Then $h(\frac12)=0$ while $h(x)=1$ for every
-        $x>\frac12$, so $h$ is not continuous at $\frac12$: a
-        contradiction.
+        $x>\frac12$, so $h$ is not continuous at $\frac12$: a contradiction.
 \end{itemize}
 \end{example}
 
@@ -1468,7 +1497,8 @@ The Riemann integral
   \item sees only intervals, so it cannot integrate $\ind_{\Q}$;
   \item needs bounded functions on bounded intervals, and reaches the
         others only through improper integrals, defined as limits;
-  \item is not closed under increasing limits of bounded functions;
+  \item is not closed under increasing limits, even when all the functions
+        have values in $[0,1]$;
   \item gives a space of integrable functions with holes.
 \end{enumerate}
 The Lebesgue integral repairs all four: (1) and (3) in
@@ -1537,7 +1567,7 @@ times the length of the set $\{x: f(x)>t\}$, drawn thick on the $x$-axis
 (here $t=0.70$ and the set is
 $(\figval{level-set}{a},\figval{level-set}{b})\cup(\figval{level-set}{c},
 \figval{level-set}{d})$, computed
-in \texttt{tools/review\_figures.py}). The
+in \texttt{tools/chapters\_02\_17\_figures.py}). The
 second way needs the length of sets $\{f>t\}$, which for a general $f$ can
 be far from a finite union of intervals.}
 \label{why-measure:fig:slicing}
@@ -1558,7 +1588,7 @@ assigns to every subset $E$ of $\R^d$ a ``volume'' $m(E)\in[0,+\infty]$,
 with three properties:
 \begin{enumerate}[label=(M\arabic*)]
   \item \label{why-measure:M1} \emph{normalisation:} the volume of a box
-        $[a_1,b_1]\times\dots\times[a_d,b_d]$ is
+        $[a_1,b_1]\times\dots\times[a_d,b_d]$, $a_i\le b_i$, is
         $(b_1-a_1)\cdots(b_d-a_d)$;
   \item \label{why-measure:M2} \emph{countable additivity:} if
         $E_1,E_2,\dots$ are pairwise disjoint, then
@@ -1571,26 +1601,26 @@ No such function exists, already for $d=1$: Vitali's construction of a
 non-measurable set (\cref{measurable-sets:cor:no-measure}) shows that
 \ref{why-measure:M1}--\ref{why-measure:M3} contradict each other when $m$
 must be defined on \emph{all} subsets. The way out is to define $m$ only on
-a class of ``measurable'' sets, as large as possible, and to keep the three
-properties there. There are two classical answers. \emph{Jordan measure}
-(\cref{why-measure:sec:jordan}) keeps finite additivity on a small class;
-\emph{Lebesgue measure} (\cref{ch:outer-measure,ch:measurable-sets}) keeps
-countable additivity on a very large class.
+a large class of ``measurable'' sets, and to keep the three properties
+there, as far as possible. There are two classical answers. \emph{Jordan
+measure} (\cref{why-measure:sec:jordan}) keeps finite additivity on a small
+class; \emph{Lebesgue measure} (\cref{ch:outer-measure,ch:measurable-sets})
+keeps countable additivity on a very large class.
 
-\paragraph{Why countable additivity.}\pagelabel{why-measure:par:countable} Finite additivity,
-$m(E\cup F)=m(E)+m(F)$ for disjoint $E,F$, is the minimum one expects from a
-notion of volume. Countable additivity asks more, and the reason is limits.
-Here is the probabilistic version of the argument, which is how Capi\'nski
-\& Kopp introduce the subject. ``Choose a number $X$ uniformly at random in
-$[0,1]$'' should mean that the probability that $X$ falls in an interval
-$I\subset[0,1]$ is its length: $\Prob(X\in I)=b-a$ for $I$ with endpoints
-$a\le b$. Then every single point $x\in[0,1]$ has probability $0$: for
-$0<\eps\le\frac12$, one of the intervals $[x,x+\eps]$ and $[x-\eps,x]$ lies
-in $[0,1]$ (the first if $x\le\frac12$, the second otherwise) and contains
-$x$, so $\Prob(X=x)\le\eps$.
-Finite additivity gives probability $0$ to every finite set, but it says
-nothing about $\Q\cap[0,1]$. Countable additivity settles it: listing the
-rationals as $r_1,r_2,\dots$,
+\paragraph{Why countable additivity.}\pagelabel{why-measure:par:countable}
+Finite additivity, $m(E\cup F)=m(E)+m(F)$ for disjoint $E,F$, is the minimum
+one expects from a notion of volume. Countable additivity asks more, and the
+reason is limits. Here is the probabilistic version of the argument, with
+which Capi\'nski \& Kopp motivate countable additivity (their Section~1.3).
+``Choose a number $X$ uniformly at random in $[0,1]$'' should mean that the
+probability that $X$ falls in an interval $I\subset[0,1]$ is its length:
+$\Prob(X\in I)=b-a$ for $I$ with endpoints $a\le b$. Then every single point
+$x\in[0,1]$ has probability $0$: for $0<\eps\le\frac12$, one of the intervals
+$[x,x+\eps]$ and $[x-\eps,x]$ lies in $[0,1]$ (the first if $x\le\frac12$, the
+second otherwise) and contains $x$, so $\Prob(X=x)\le\eps$. Finite additivity
+gives probability $0$ to every finite set, but it says nothing about
+$\Q\cap[0,1]$. Countable additivity settles it: listing the rationals as
+$r_1,r_2,\dots$,
 \[
   \Prob(X\in\Q)=\sum_{k=1}^{\infty}\Prob(X=r_k)=\sum_{k=1}^{\infty}0=0 .
 \]
@@ -1602,12 +1632,13 @@ answer that \cref{why-measure:ex:dirichlet} was asking for.
 \label{why-measure:sec:elementary}
 % =====================================================================
 
-We now follow the oldest strategy for measuring a set: approximate it by
+We now follow an old strategy for measuring a set: approximate it by
 sets whose volume is obvious, namely finite unions of boxes. This section
 treats the boxes and their finite unions; \cref{why-measure:sec:jordan}
 does the approximation.
 
-An \emph{interval} is a subset of $\R$ of one of the forms
+For boxes we only need bounded intervals. From here to the end of the
+chapter, an \emph{interval} is a subset of $\R$ of one of the forms
 $[a,b]$, $[a,b)$, $(a,b]$, $(a,b)$ with $a\le b$ real; degenerate intervals
 are allowed, so $[a,a]=\{a\}$ and $(a,a)=[a,a)=(a,a]=\varnothing$ are
 intervals.
@@ -1881,8 +1912,8 @@ Let $E=[0,3]\times[0,2]$, of area $6$, and cut it in two ways
   \begin{scope}[xshift=4.5cm]
     \filldraw[fill=bookaccent!20,draw=bookaccent,thick] (0,0) rectangle (3,1);
     \filldraw[fill=bookexample!25,draw=bookexample,thick] (0,1) rectangle (3,2);
-    \node at (1.5,0.5) {$B'_1$};
-    \node at (1.5,1.5) {$B'_2$};
+    \node at (1.5,0.5) {$D_1$};
+    \node at (1.5,1.5) {$D_2$};
     \node[below] at (1.5,-0.2) {horizontal cut};
   \end{scope}
   \begin{scope}[xshift=9cm]
@@ -1897,9 +1928,9 @@ Let $E=[0,3]\times[0,2]$, of area $6$, and cut it in two ways
   \end{scope}
 \end{tikzpicture}
 \caption{The rectangle $[0,3]\times[0,2]$ cut vertically into $B_1,B_2$
-and horizontally into $B'_1,B'_2$. The grid of all four boxes cuts it into
+and horizontally into $D_1,D_2$. The grid of all four boxes cuts it into
 the cells $Q_1,\dots,Q_4$ of positive area (and segments and points of area
-$0$); each $B_i$ and each $B'_j$ is a union of cells, so both sums of
+$0$); each $B_i$ and each $D_j$ is a union of cells, so both sums of
 volumes equal $\vol{Q_1}+\dots+\vol{Q_4}=6$.}
 \label{why-measure:fig:two-decompositions}
 \end{herefigure}
@@ -1908,10 +1939,10 @@ The two decompositions are
 \begin{align*}
   &\text{vertically:}   & B_1&=[0,1)\times[0,2], & B_2&=[1,3]\times[0,2],
     & \vol{B_1}+\vol{B_2}&=2+4,\\
-  &\text{horizontally:} & B'_1&=[0,3]\times[0,1), & B'_2&=[0,3]\times[1,2],
-    & \vol{B'_1}+\vol{B'_2}&=3+3.
+  &\text{horizontally:} & D_1&=[0,3]\times[0,1), & D_2&=[0,3]\times[1,2],
+    & \vol{D_1}+\vol{D_2}&=3+3.
 \end{align*}
-\emph{The common grid.} The grid of the four boxes $B_1,B_2,B'_1,B'_2$
+\emph{The common grid.} The grid of the four boxes $B_1,B_2,D_1,D_2$
 together has grid values $0,1,3$ in $x$ and $0,1,2$ in $y$. Its cells of
 positive area are the four open squares and rectangles
 \[
@@ -1927,36 +1958,36 @@ of the boxes, then the cell either lies inside that box or misses it
 entirely. A cell inside $E$ meets one of $B_1,B_2$, since they cover $E$,
 so it lies inside it, and it cannot lie inside both, since they are
 disjoint: it lies in exactly one $B_i$. In the same way it lies in exactly
-one $B'_j$. So a cell inside $E$ lies in two of the four boxes, one from
-each decomposition: $Q_1$, for example, lies in $B_1$ and in $B'_1$. For
+one $D_j$. So a cell inside $E$ lies in two of the four boxes, one from
+each decomposition: $Q_1$, for example, lies in $B_1$ and in $D_1$. For
 instance, the segment $\{1\}\times(0,1)$ lies in $B_2$, not in
 $B_1$, because $1\notin[0,1)$. For the cells of positive area,
-$B_1\supset Q_1,Q_3$ and $B_2\supset Q_2,Q_4$, while $B'_1\supset Q_1,Q_2$
-and $B'_2\supset Q_3,Q_4$. So both sums are the sum of the areas of the
+$B_1\supset Q_1,Q_3$ and $B_2\supset Q_2,Q_4$, while $D_1\supset Q_1,Q_2$
+and $D_2\supset Q_3,Q_4$. So both sums are the sum of the areas of the
 same four cells, grouped differently:
 \[
   \underbrace{(1+1)}_{B_1}+\underbrace{(2+2)}_{B_2}
   =6=
-  \underbrace{(1+2)}_{B'_1}+\underbrace{(1+2)}_{B'_2}.
+  \underbrace{(1+2)}_{D_1}+\underbrace{(1+2)}_{D_2}.
 \]
 \emph{Why the grid must be common.} The grid of $B_1,B_2$ alone has grid
 values $0,1,3$ in $x$ but only $0,2$ in $y$; its cell $(0,1)\times(0,2)$
-is neither contained in $B'_1$ nor disjoint from it, so the $B'_j$ are not
-unions of its cells and the sum $\vol{B'_1}+\vol{B'_2}$ cannot be read off
+is neither contained in $D_1$ nor disjoint from it, so the $D_j$ are not
+unions of its cells and the sum $\vol{D_1}+\vol{D_2}$ cannot be read off
 it.
 \end{example}
 
 \begin{lemma}[The total volume does not depend on the decomposition]
 \label{why-measure:lem:well-defined}
 Let $E\in\Elem(\R^d)$, and suppose that $E=B_1\cup\dots\cup B_k$ and
-$E=B'_1\cup\dots\cup B'_l$, where the $B_i$ are pairwise disjoint boxes and
-the $B'_j$ are pairwise disjoint boxes. Then
-$\sum_{i=1}^{k}\vol{B_i}=\sum_{j=1}^{l}\vol{B'_j}$.
+$E=D_1\cup\dots\cup D_l$, where the $B_i$ are pairwise disjoint boxes and
+the $D_j$ are pairwise disjoint boxes. Then
+$\sum_{i=1}^{k}\vol{B_i}=\sum_{j=1}^{l}\vol{D_j}$.
 \end{lemma}
 
 \begin{proof}
 \emph{Step 1: a common grid.} Consider the grid of all $k+l$ boxes
-$B_1,\dots,B_k,B'_1,\dots,B'_l$
+$B_1,\dots,B_k,D_1,\dots,D_l$
 together (\cref{why-measure:def:grid}), so that the same cells serve both
 decompositions, and let $\mathcal C_E$ be the set of its cells contained in
 $E$. \Cref{why-measure:lem:grid} applies to this grid, with the $k+l$
@@ -1965,9 +1996,9 @@ boxes in the role of the boxes of the lemma.
 \emph{Step 2: each cell of $E$ lies in exactly one $B_i$.} A cell
 $C\in\mathcal C_E$ is non-empty and
 lies in $E$, so it meets some $B_i$; by \cref{why-measure:lem:grid} it is
-then contained in that $B_i$, and in no other $B_{i'}$, because the $B_i$ are
-disjoint. Conversely each $B_i$ is the union of the cells it contains, and
-these are in $\mathcal C_E$.
+then contained in that $B_i$, and in no other box of the first decomposition,
+because the $B_i$ are disjoint. Conversely each $B_i$ is the union of the
+cells it contains, and these are in $\mathcal C_E$.
 
 \emph{Step 3: counting volumes.} So every cell of $\mathcal C_E$ is counted
 exactly once in the following double sum, and by
@@ -1977,10 +2008,10 @@ exactly once in the following double sum, and by
   =\sum_{i=1}^{k}\ \sum_{C\subset B_i}\vol C
   =\sum_{C\in\mathcal C_E}\vol C .
 \]
-The same argument with the $B'_j$ in place of the $B_i$, and with the same
-cells, gives $\sum_j\vol{B'_j}=\sum_{C\in\mathcal C_E}\vol C$. This is
+The same argument with the $D_j$ in place of the $B_i$, and with the same
+cells, gives $\sum_j\vol{D_j}=\sum_{C\in\mathcal C_E}\vol C$. This is
 where the common grid is needed: a grid built from the $B_i$ alone need not
-cut the $B'_j$ into cells, and conversely.
+cut the $D_j$ into cells, and conversely.
 \end{proof}
 
 By \cref{why-measure:lem:grid}, every elementary set can be written as a
@@ -2022,8 +2053,9 @@ Let $E,F,E_1,\dots,E_k\in\Elem(\R^d)$.
 \end{proposition}
 
 \begin{proof}
-(i) Volumes are non-negative; $\varnothing$ is the empty union; a box is a
-decomposition of itself into one box. (ii) For $k=2$, put together a
+(i) Volumes are non-negative; a box is a decomposition of itself into one
+box, so $\mel(B)=\vol B$; and $\varnothing$ is a box of volume $0$, for
+instance the product of $d$ intervals $(0,0)$. (ii) For $k=2$, put together a
 disjoint decomposition of $E_1$ and one of $E_2$: since $E_1\cap
 E_2=\varnothing$, the result is a disjoint decomposition of $E_1\cup E_2$,
 and the sums of volumes add. The general case follows by induction on $k$.
@@ -2041,8 +2073,9 @@ Elementary measure is the volume of school geometry, made precise for
 finite unions of boxes: cut the set into non-overlapping boxes and add up
 their volumes. The only real work was to check that the answer does not
 depend on the cutting, and the common grid does that. Up to a constant,
-non-negativity, finite additivity and translation invariance already force
-this definition, at least on $\R$ (\cref{why-measure:exr:uniqueness}).
+non-negative finite values, finite additivity and translation invariance
+already force this definition; we show it on $\R$
+(\cref{why-measure:exr:uniqueness}).
 \end{intuition}
 
 % =====================================================================
@@ -2168,15 +2201,16 @@ $\figval{disk-grid}{in64}/4096=\figval{disk-grid}{Atrunc}\ldots$ and
 $\figval{disk-grid}{out64}/4096=\figval{disk-grid}{Btrunc}\ldots$, so
 $\figval{disk-grid}{lo}\le\Jin(D)\le\Jout(D)\le\figval{disk-grid}{hi}$. The gap
 is roughly halved each
-time $n$ doubles: it is made of the squares that meet the boundary circle,
-of area $1/n^2$ each. There are about $8n$ of them: going once around,
+time $n$ doubles. The gap comes from the squares that meet $D$ without being
+contained in $D$; each of them meets the boundary circle and has area $1/n^2$.
+There are about $8n$ of them: going once around,
 the circle crosses each of the $2n-1$ vertical grid lines strictly
 between $x=-1$ and $x=1$ twice, and likewise each horizontal one, about
 $8n$ crossings in all, and it enters a new square at each crossing. So
 the gap is about $8n\cdot\frac1{n^2}=\frac8n$, which matches the table
-(for $n=64$, $\frac8{64}=0.125$ against $\figval{disk-grid}{gap64}$). This strongly suggests that $D$ is
-Jordan measurable with $\Jm(D)=\pi$; \cref{why-measure:ex:disk-proof}
-proves it.
+(for $n=64$, $\frac8{64}=0.125$ against $\figval{disk-grid}{gap64}$). This
+strongly suggests that $D$ is Jordan measurable with $\Jm(D)=\pi$;
+\cref{why-measure:ex:disk-proof} proves it.
 \end{example}
 
 \begin{proposition}[Squeezing between elementary sets]
@@ -2231,37 +2265,37 @@ prove (iii) and (iv) before (ii), which uses (iv).
 (i) The three sets are bounded, as $E$ and $F$ are. Let $\eps>0$. By
 \cref{why-measure:prop:squeeze} there are elementary sets
 \[
-  A\subset E\subset B,\qquad A'\subset F\subset B',\qquad
-  \mel(B\setminus A)\le\tfrac\eps2,\quad\mel(B'\setminus A')\le\tfrac\eps2 .
+  A\subset E\subset B,\qquad C\subset F\subset D,\qquad
+  \mel(B\setminus A)\le\tfrac\eps2,\quad\mel(D\setminus C)\le\tfrac\eps2 .
 \]
 For each of the three sets $G=E\cup F$, $E\cap F$, $E\setminus F$ we
 choose, in the list below, elementary sets $A_G\subset G\subset B_G$
 (elementary by \cref{why-measure:lem:boolean}), and we check there, case
 by case, that
 \[
-  B_G\setminus A_G\subset(B\setminus A)\cup(B'\setminus A').
+  B_G\setminus A_G\subset(B\setminus A)\cup(D\setminus C).
 \]
 This inclusion is not automatic: it depends on the choice of $A_G$ and
 $B_G$, and says that a point where the two approximations of $G$ disagree
 is a point where the approximations of $E$ or those of $F$ disagree.
 Granting it, $B_G\setminus A_G$ being elementary, monotonicity and subadditivity
 of $\mel$ give $\mel(B_G\setminus A_G)\le\mel(B\setminus A)+
-\mel(B'\setminus A')\le\eps$, and $G$ is Jordan measurable by
+\mel(D\setminus C)\le\eps$, and $G$ is Jordan measurable by
 \cref{why-measure:prop:squeeze}, as $\eps$ is arbitrary.
 \begin{itemize}
-  \item $G=E\cup F$: take $A_G=A\cup A'$ and $B_G=B\cup B'$. A point of
-        $B\cup B'$ that is not in $A\cup A'$ is in $B$ and not in $A$, or
-        in $B'$ and not in $A'$: it is in $B\setminus A$ or in
-        $B'\setminus A'$.
-  \item $G=E\cap F$: take $A_G=A\cap A'$ and $B_G=B\cap B'$. A point of
-        $B\cap B'$ that is not in $A\cap A'$ is not in $A$, so in
-        $B\setminus A$, or not in $A'$, so in $B'\setminus A'$.
-  \item $G=E\setminus F$: take $A_G=A\setminus B'$ and
-        $B_G=B\setminus A'$. These squeeze $G$: a point of $A\setminus B'$
+  \item $G=E\cup F$: take $A_G=A\cup C$ and $B_G=B\cup D$. A point of
+        $B\cup D$ that is not in $A\cup C$ is in $B$ and not in $A$, or
+        in $D$ and not in $C$: it is in $B\setminus A$ or in
+        $D\setminus C$.
+  \item $G=E\cap F$: take $A_G=A\cap C$ and $B_G=B\cap D$. A point of
+        $B\cap D$ that is not in $A\cap C$ is not in $A$, so in
+        $B\setminus A$, or not in $C$, so in $D\setminus C$.
+  \item $G=E\setminus F$: take $A_G=A\setminus D$ and
+        $B_G=B\setminus C$. These squeeze $G$: a point of $A\setminus D$
         is in $E$ and not in $F$, and a point of $E\setminus F$ is in $B$
-        and not in $A'$. A point $y$ of $B\setminus A'$ that is not in
-        $A\setminus B'$ is either not in $A$, so $y\in B\setminus A$, or in
-        $B'$, and then $y\in B'\setminus A'$ since $y\notin A'$.
+        and not in $C$. A point $y$ of $B\setminus C$ that is not in
+        $A\setminus D$ is either not in $A$, so $y\in B\setminus A$, or in
+        $D$, and then $y\in D\setminus C$ since $y\notin C$.
 \end{itemize}
 
 (iii) If $E\subset F$, every elementary subset of $E$ is an elementary
@@ -2269,26 +2303,26 @@ subset of $F$, so the supremum defining $\Jin(E)$ is taken over fewer sets
 than that defining $\Jin(F)$: $\Jm(E)=\Jin(E)\le\Jin(F)=\Jm(F)$.
 
 (iv) By (i), $E\cup F$ is Jordan measurable, so
-$\Jm(E\cup F)=\Jout(E\cup F)$. Let $B_0\supset E$ and $B_0'\supset F$ be
-elementary. Then $B_0\cup B_0'$ is an elementary set containing $E\cup F$,
+$\Jm(E\cup F)=\Jout(E\cup F)$. Let $B_0\supset E$ and $D_0\supset F$ be
+elementary. Then $B_0\cup D_0$ is an elementary set containing $E\cup F$,
 so, by subadditivity of $\mel$,
 \[
-  \Jm(E\cup F)\le\mel(B_0\cup B_0')\le\mel(B_0)+\mel(B_0').
+  \Jm(E\cup F)\le\mel(B_0\cup D_0)\le\mel(B_0)+\mel(D_0).
 \]
-Fix $B_0'$ and take the infimum over $B_0$: $\Jm(E\cup F)\le\Jout(E)+
-\mel(B_0')$. Then take the infimum over $B_0'$: $\Jm(E\cup F)\le
+Fix $D_0$ and take the infimum over $B_0$: $\Jm(E\cup F)\le\Jout(E)+
+\mel(D_0)$. Then take the infimum over $D_0$: $\Jm(E\cup F)\le
 \Jout(E)+\Jout(F)=\Jm(E)+\Jm(F)$.
 
 (ii) By (iv), $\Jm(E\cup F)\le\Jm(E)+\Jm(F)$; we prove the reverse
 inequality when $E\cap F=\varnothing$. By (i), $\Jm(E\cup F)=
-\Jin(E\cup F)$. Let $A_0\subset E$ and $A_0'\subset F$ be elementary. They
-are disjoint, because $E$ and $F$ are, and $A_0\cup A_0'$ is an elementary
+\Jin(E\cup F)$. Let $A_0\subset E$ and $C_0\subset F$ be elementary. They
+are disjoint, because $E$ and $F$ are, and $A_0\cup C_0$ is an elementary
 subset of $E\cup F$, so, by finite additivity of $\mel$,
 \[
-  \mel(A_0)+\mel(A_0')=\mel(A_0\cup A_0')\le\Jin(E\cup F)=\Jm(E\cup F).
+  \mel(A_0)+\mel(C_0)=\mel(A_0\cup C_0)\le\Jin(E\cup F)=\Jm(E\cup F).
 \]
-Fix $A_0'$ and take the supremum over $A_0$: $\Jin(E)+\mel(A_0')\le
-\Jm(E\cup F)$. Then take the supremum over $A_0'$:
+Fix $C_0$ and take the supremum over $A_0$: $\Jin(E)+\mel(C_0)\le
+\Jm(E\cup F)$. Then take the supremum over $C_0$:
 $\Jm(E)+\Jm(F)=\Jin(E)+\Jin(F)\le\Jm(E\cup F)$.
 
 (v) The idea: translating by $x$ matches the elementary subsets of $E$
@@ -2304,15 +2338,15 @@ $\mel(A+x)=\mel(A)$ (translation invariance of $\mel$).
 
 \emph{Step 2: the elementary subsets of $E+x$ are the translates of those
 of $E$.} If $A\subset E$ is elementary, then $A+x$ is an elementary
-subset of $E+x$, by Step~1. Conversely, if $A'\subset E+x$ is elementary,
-then $A=A'-x$ is elementary, $A\subset E$ by Step~1 (translate by $-x$),
-and $A'=A+x$. In the same way, the elementary supersets of $E+x$ are the
+subset of $E+x$, by Step~1. Conversely, if $C\subset E+x$ is elementary,
+then $A=C-x$ is elementary, $A\subset E$ by Step~1 (translate by $-x$),
+and $C=A+x$. In the same way, the elementary supersets of $E+x$ are the
 translates $B+x$ of the elementary supersets $B$ of $E$.
 
 \emph{Step 3: the inner and outer measures are unchanged.} By Steps~1
 and~2,
 \begin{align*}
-  \{\mel(A'):A'\subset E+x\text{ elementary}\}
+  \{\mel(C):C\subset E+x\text{ elementary}\}
   &=\{\mel(A+x):A\subset E\text{ elementary}\}\\
   &=\{\mel(A):A\subset E\text{ elementary}\}.
 \end{align*}
@@ -2336,11 +2370,11 @@ Let $E=\Q\cap[0,1]$.
         interval with endpoints $a<b$ contains irrational numbers, so each
         of them has length $0$. By subadditivity, $\mel(A)=0$.
   \item \emph{$\Jout(E)=1$.} Let $B\supset E$ be elementary, and write it
-        as a union of pairwise disjoint intervals $I_1,\dots,I_k$
-        (\cref{why-measure:lem:grid}), with endpoints $a_i\le b_i$. The
-        set $\cl B=[a_1,b_1]\cup\dots\cup[a_k,b_k]$ is closed and contains
-        $E$, hence contains the closure of $E$, which is $[0,1]$ because
-        $\Q$ is dense. By monotonicity and subadditivity of $\mel$,
+        as a union of pairwise disjoint non-empty intervals
+        $I_1,\dots,I_k$ (\cref{why-measure:lem:grid}), with endpoints $a_i\le
+        b_i$. The set $\cl B=[a_1,b_1]\cup\dots\cup[a_k,b_k]$ is closed and
+        contains $E$, hence contains the closure of $E$, which is $[0,1]$
+        because $\Q$ is dense. By monotonicity and subadditivity of $\mel$,
         \[
           1=\mel([0,1])\le\mel(\cl B)\le\sum_{i=1}^{k}(b_i-a_i)
           =\sum_{i=1}^{k}\vol{I_i}=\mel(B).
@@ -2369,8 +2403,8 @@ So Jordan measure cannot even state countable additivity
 no Jordan measure. And the number that finite covers do give to the union,
 $\Jout(\Q\cap[0,1])=1$, is not the one countable additivity asks for. A
 point has size $0$, so, as in the paragraph \emph{Why countable
-additivity} (p.~\pageref{why-measure:par:countable}), any notion of size $m$ satisfying \ref{why-measure:M2} must
-give
+additivity} (p.~\pageref{why-measure:par:countable}), any notion of size $m$
+satisfying \ref{why-measure:M2} must give
 \[
   m(\Q\cap[0,1])=\sum_{k=1}^{\infty}m(\{r_k\})=\sum_{k=1}^{\infty}0=0 .
 \]
@@ -2435,7 +2469,7 @@ rectangles, of heights $m_j=\inf f$ on each cell, form $A_P\subset\Omega_f$,
 with $\mel(A_P)=L(f,P)$. Dark and light together, of heights $M_j=\sup f$,
 form $B_P\supset\Omega_f$, with $\mel(B_P)\le U(f,P)$. The region
 $\Omega_f$ under the curve is squeezed between them. Heights from
-\texttt{tools/review\_figures.py}.}
+\texttt{tools/chapters\_02\_17\_figures.py}.}
 \label{why-measure:fig:region}
 \end{figure}
 
@@ -2490,8 +2524,8 @@ and $q$ may or may not belong to $I$, so that $g$ may be $c$ or $0$ there:
 \begin{itemize}
   \item if $p\notin I$, then $g(p)=0$, so the infimum of $g$ on the cell
         $[p,q]$ is $0$, and the lower sum misses the plateau;
-  \item if $p\in I$, then $g(p)=c$, so the supremum of $g$ on the cell
-        $[a,p]$ is $c$, and the upper sum counts the whole of $[a,p]$.
+  \item if $p\in I$ and $a<p$, then $g(p)=c$, so the supremum of $g$ on
+        the cell $[a,p]$ is $c$, and the upper sum counts the whole of $[a,p]$.
 \end{itemize}
 So we keep the endpoints away from the cells that matter, using a small
 $\delta>0$ and two partitions. For the lower bound, we shrink the middle
@@ -2514,7 +2548,7 @@ made as small as we like. Here are the details.
         $q-p+2\delta$, and $g\le c$ on it. So
         $\upint_a^bg\le U(g,P)\le c\,(q-p+2\delta)$.
 \end{itemize}
-With \cref{why-measure:lem:lower-upper} in the middle,
+With \cref{why-measure:prop:lower-le-upper} in the middle,
 $c\,(q-p)-2c\delta\le\lowint_a^bg\le\upint_a^bg\le c\,(q-p)+2c\delta$. As
 $\delta>0$ is arbitrary, both integrals equal $c\,(q-p)$.
 \end{proof}
@@ -2612,7 +2646,8 @@ idea: an elementary set $A$ inside $\Omega_f$ gives a staircase $g\le f$
 whose integral is $\mel(A)$; it is obtained by sliding the boxes of $A$
 down onto the $x$-axis (\cref{why-measure:fig:staircase}).
 
-\emph{Inside.} Let $A\subset\Omega_f$ be elementary. By
+\emph{Inside.} Let $A\subset\Omega_f$ be elementary. If $A$ is empty, then
+$\mel(A)=0\le\lowint_a^bf$, because $f\ge0$. If $A$ is not empty, then by
 \cref{why-measure:lem:grid}, $A$ is the union of pairwise disjoint
 non-empty boxes $I_1\times J_1,\dots,I_k\times J_k$, so
 $\mel(A)=\sum_i\abs{I_i}\,\abs{J_i}$. Each $I_i$ lies in $[a,b]$, since
@@ -2672,11 +2707,11 @@ then $\int_a^bf=\Jin(\Omega_f)=\Jm(\Omega_f)$.
 \begin{intuition}
 Lower Darboux sums are elementary measures of staircases inside the region
 under the graph, and upper sums bound the elementary measures of staircases
-containing it (\cref{why-measure:fig:region}). So the Riemann integral is
-Jordan measure in disguise, and each failure of
-\cref{why-measure:sec:failures} is a failure of Jordan measure. For
-instance, the region under the graph of Dirichlet's function is not Jordan
-measurable, for the same reason as $\Q\cap[0,1]$.
+containing it (\cref{why-measure:fig:region}). So the Riemann integral of a
+non-negative function is Jordan measure in disguise, and a bounded $f\ge0$
+has no Riemann integral exactly when the region under its graph has no
+Jordan measure. For instance, the region under the graph of Dirichlet's
+function is not Jordan measurable, for the same reason as $\Q\cap[0,1]$.
 \end{intuition}
 
 \begin{example}[The disk, exactly]
@@ -2734,16 +2769,16 @@ measure without this weakness.
         the \emph{Lebesgue outer measure} $\mout(E)$ is the infimum of
         $\sum_k\vol{B_k}$ over all countable covers of $E$ by boxes. It is
         defined for every set, and $\mout(\Q\cap[0,1])=0$.
-  \item \Cref{ch:measurable-sets} finds the sets on which $\mout$ is
-        countably additive, the \emph{Lebesgue measurable sets}; they
+  \item \Cref{ch:measurable-sets} finds a large class of sets on which
+        $\mout$ is countably additive, the \emph{Lebesgue measurable sets}; they
         include all Jordan measurable sets, all open and closed sets, and
         are closed under countable unions, intersections and complements.
   \item \Cref{ch:measure-spaces,ch:measurable-functions} make the
         construction abstract, so that it applies to probability, and
         introduce the functions that can be integrated.
   \item \Cref{ch:integral} defines the Lebesgue integral and proves the
-        convergence theorems that repair the failures of
-        \cref{why-measure:sec:failures}.
+        convergence theorems for limits of functions; the completeness of
+        the space of integrable functions is proved in \cref{ch:lp}.
 \end{itemize}
 
 \begin{sources}
@@ -2764,12 +2799,14 @@ Lemma~1.1.2, proved by the route of his Exercise~1.1.2 (Tao's own proof
 counts lattice points). \Cref{why-measure:prop:squeeze} is his
 Exercise~1.1.5, \cref{why-measure:prop:jordan} his Exercise~1.1.6,
 \cref{why-measure:ex:rationals-jordan} the one-dimensional case of
-Exercise~1.1.18(4), and \cref{why-measure:thm:jordan-riemann} his
-Exercise~1.1.25. He defines the Riemann integral with tagged partitions
-(Definition~1.1.5) and relates it to Darboux sums in Exercise~1.1.22. The
-opening of Section~1.2 (Exercises~1.2.1--1.2.2 and Example~1.2.1) is
-\cref{why-measure:prop:jordan-stops} and the key idea \emph{Finite covers
-overestimate} (p.~\pageref{why-measure:box:finite-covers}).
+Exercise~1.1.18(4), and \cref{why-measure:thm:jordan-riemann} is the case
+$f\ge0$ of his Exercise~1.1.25. He defines the Riemann integral with tagged
+partitions (Definition~1.1.5) and relates it to Darboux sums in
+Exercise~1.1.22. The opening of Section~1.2 corresponds to
+\cref{why-measure:prop:jordan-stops} (Exercise~1.2.1), to
+\cref{why-measure:ex:increasing} and \cref{why-measure:prop:uniform}
+(Exercise~1.2.2), and to the key idea \emph{Finite covers overestimate}
+(p.~\pageref{why-measure:box:finite-covers}; Example~1.2.1).
 
 \textbf{Capi\'nski \& Kopp.} Section~1.2 covers
 \cref{why-measure:sec:darboux,why-measure:sec:failures} with upper and
@@ -2823,10 +2860,9 @@ detail.
 
 \begin{exercise}[Monotone functions]
 \label{why-measure:exr:monotone}
-Let $f\colon[a,b]\to\R$ be increasing. Show that $f$ is Riemann
-integrable.
-\hint{for the partition into $n$ equal cells, compute $U-L$; the sum
-telescopes.}
+Let $f\colon[a,b]\to\R$ be increasing ($x\le y$ implies $f(x)\le f(y)$). Show
+that $f$ is Riemann integrable. \hint{for the partition into $n$ equal cells,
+compute $U-L$; the sum telescopes.}
 \end{exercise}
 
 \begin{exercise}[Changing finitely many values]
