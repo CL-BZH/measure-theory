@@ -14,8 +14,9 @@ For $E\subset\R^d$,
 \]
 where $|B|$ is the volume of the box $B$. Restricting to open boxes, or to
 closed boxes, gives the same infimum (\bk{outer-measure:lem:open-boxes},
-\exr{outer-measure:exr:closed-boxes}). \inwords{the cheapest way to cover $E$
-by countably many boxes.}
+\exr{outer-measure:exr:closed-boxes}). \inwords{the infimum of the
+prices at which $E$ can be covered by countably many boxes, each paid its
+volume.}
 \end{essdef}
 
 \begin{essthm}[3]{Properties of outer measure}{outer-measure:prop:properties}
@@ -61,8 +62,9 @@ for every box $B$.
 \end{essthm}
 
 \begin{essproof}[2]{a box cannot be covered more cheaply}{outer-measure:thm:elementary}
-Let $B\subset\R^d$ be a box. The inequality $\mout(B)\le|B|$ is clear ($B$
-covers itself). For the converse, let $B\subset\bigcup_kB_k$ and $\eps>0$.
+Let $B\subset\R^d$ be a box. Since $B$ covers itself, $\mout(B)\le|B|$. For
+the converse we may assume $|B|>0$. Let $B\subset\bigcup_kB_k$ and
+$0<\eps<|B|$.
 Replace $B$ by a closed box inside it of volume at least $|B|-\eps$, and each
 $B_k$ by an open box containing it of volume at most $|B_k|+\eps2^{-k}$. The
 closed box is compact, so finitely many of the open boxes cover it, and for
@@ -136,8 +138,9 @@ $\mout(G)=\mout(E)$ (\exr{outer-measure:exr:gdelta}).
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{outer-measure:exr:fat-cantor}: removing intervals of length
-        $4^{-n}$ instead of thirds gives a fat Cantor set: closed, with no
+  \item \exr{outer-measure:exr:fat-cantor}: removing at step $n$ the
+        middle intervals of length $4^{-n}$ instead of the middle thirds
+        gives a fat Cantor set: closed, with no
         interior, of measure $\frac12$.
   \item \exr{outer-measure:exr:open-not-jordan}: with $r_1,r_2,\dots$ the
         rationals of $(0,1)$, the intersection of $(0,1)$ with the union of

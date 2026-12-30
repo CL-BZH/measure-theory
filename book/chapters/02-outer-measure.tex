@@ -15,8 +15,9 @@ proof that it gives a box its volume, rather than something smaller, is
 the one place where real work is needed: it rests on the compactness of
 closed boxes. With this in hand we study the sets of outer measure zero,
 the \emph{null sets}, including the Cantor set, which is null but
-uncountable, and we find the cases where outer measure is additive:
-separated sets, almost disjoint boxes, and therefore open sets. Outer
+uncountable. Then we prove two cases of additivity, for separated sets and
+for almost disjoint boxes; the second one gives the outer measure of every
+open set. Outer
 measure is \emph{not} additive in general; repairing this is the subject of
 \cref{ch:measurable-sets}.
 
@@ -35,8 +36,9 @@ You will learn:
         decomposition of open sets into dyadic cubes; outer regularity.
 \end{itemize}
 \prerequisites{\cref{ch:why-measure} (elementary measure, Jordan measure);
-the Heine--Borel theorem (a closed bounded subset of $\R^d$ is compact:
-every cover by open sets has a finite subcover); countable sets.}
+the Heine--Borel theorem (\topobook{}, Theorem~11.7: a closed bounded
+subset of $\R^d$ is compact, that is, every cover by open sets has a finite
+subcover); countable sets.}
 \end{chapterintro}
 
 % =====================================================================
@@ -55,8 +57,10 @@ non-negative terms,
   =\sum_{k=1}^{\infty}\sum_{n=1}^{\infty}x_{n,k}
   =\sum_{(n,k)\in\N^2}x_{n,k},
 \end{equation}
-the last sum being taken in any order (Tonelli's theorem for series; see
-Tao, Theorem~0.0.2). We also use the conventions $x+\infty=\infty$ for
+the last sum being taken in any order (Tonelli's theorem for series:
+\realanbook{}, Corollary~4.36, for real terms; if one term is $+\infty$, all
+three sums are $+\infty$; see also Tao, Theorem~0.0.2). We also use the
+conventions $x+\infty=\infty$ for
 $x\in[0,\infty]$ and $\inf\varnothing=+\infty$.
 
 Every subset $E$ of $\R^d$ is covered by countably many boxes: $\R^d$ is
@@ -77,15 +81,16 @@ $E$ by boxes; $\sum_k\vol{B_k}$ is its \emph{cost}.
 \end{definition}
 
 \begin{intuition}
-The outer measure is the cheapest price at which $E$ can be covered, when
-one may buy countably many boxes and pays for each its volume. Compared
+The outer measure is the infimum of the prices at which $E$ can be covered,
+when one may buy countably many boxes and pays for each its volume. Compared
 with the Jordan outer measure $\Jout(E)$ of \cref{ch:why-measure}, the
 only change is ``countably many'' instead of ``finitely many'' boxes. That
 one word is what makes the theory work.
 \end{intuition}
 
-A finite family of boxes is a countable one, padded with empty boxes of
-volume $0$. Hence:
+A finite family of boxes becomes a sequence when it is padded with empty
+boxes, of volume $0$. So finite covers are allowed too, and Lebesgue outer
+measure cannot exceed Jordan outer measure.
 
 \begin{lemma}[Outer measure is at most Jordan outer measure]
 \label{outer-measure:lem:le-jordan}
@@ -104,16 +109,16 @@ The inequality can be strict, and this is the point of the definition.
 
 \begin{example}[Countable sets]
 \label{outer-measure:ex:countable}
-Let $E=\{x_1,x_2,\dots\}\subset\R^d$ be countable (finite or infinite).
-Each singleton $\{x_k\}$ is a box $[x_{k,1},x_{k,1}]\times\dots\times
+Let $E=\{x_1,x_2,\dots\}\subset\R^d$ be countable (finite or infinite), with
+$x_k=(x_{k,1},\dots,x_{k,d})$. Each singleton $\{x_k\}$ is a box $[x_{k,1},x_{k,1}]\times\dots\times
 [x_{k,d},x_{k,d}]$ of volume $0$, so these boxes form a cover of cost $0$,
 and $\mout(E)=0$. In particular $\mout(\Q\cap[0,1])=0$, whereas
 $\Jout(\Q\cap[0,1])=1$ (\cref{why-measure:ex:rationals-jordan}).
 
 If one prefers boxes of positive volume, fix $\eps>0$ and, for $d=1$,
 cover $x_k$ by the interval $[x_k-\eps2^{-k-1},\,x_k+\eps2^{-k-1}]$ of
-length $\eps2^{-k}$. The cost is $\sum_k\eps2^{-k}=\eps$, and $\eps$ is
-arbitrary. This device, spending $\eps/2^k$ on the $k$-th piece so that
+length $\eps2^{-k}$. The cost is at most $\sum_{k\ge1}\eps2^{-k}=\eps$, and
+$\eps$ is arbitrary. This device, spending $\eps/2^k$ on the $k$-th piece so that
 the total is at most $\eps$, is the \emph{$\eps/2^k$ trick}
 (\cref{outer-measure:fig:eps-trick}); it is used
 throughout the chapter.\withnextfigure
@@ -150,7 +155,8 @@ Capi\'nski \& Kopp define null sets, before outer measure.
 
 Covers by arbitrary boxes are convenient for computing upper bounds. For
 proofs, covers by \emph{open} boxes are better, because they can be
-combined with compactness. The two give the same outer measure.
+combined with compactness. The two kinds of covers give the same outer
+measure.
 
 \begin{lemma}[Open boxes suffice]
 \label{outer-measure:lem:open-boxes}
@@ -163,13 +169,17 @@ For every $E\subset\R^d$,
 
 \begin{proof}
 Call $\mout_{o}(E)$ the right-hand side. Open boxes are boxes, so
-$\mout(E)\le\mout_{o}(E)$. For the converse we may assume
-$\mout(E)<\infty$. First, every box $B$ is contained in an open box of
+$\mout(E)\le\mout_{o}(E)$. For the converse inequality we may assume
+$\mout(E)<\infty$.
+
+First, every box $B$ is contained in an open box of
 volume arbitrarily close to $\vol B$: if $B$ has sides of lengths
 $\ell_1,\dots,\ell_d$, enlarging each side by $\delta>0$ at both ends gives
 an open box $B^\delta\supset B$ with
 $\vol{B^\delta}=\prod_i(\ell_i+2\delta)$, which tends to
-$\prod_i\ell_i=\vol B$ as $\delta\to0$. Now let $\eps>0$ and let
+$\prod_i\ell_i=\vol B$ as $\delta\to0$.
+
+Now let $\eps>0$ and let
 $(B_k)$ be a cover of $E$ by boxes of cost at most $\mout(E)+\eps$. Choose
 open boxes $U_k\supset B_k$ with $\vol{U_k}\le\vol{B_k}+\eps2^{-k}$. They
 cover $E$, and
@@ -177,7 +187,8 @@ cover $E$, and
   \sum_k\vol{U_k}\le\sum_k\vol{B_k}+\sum_k\eps2^{-k}
   \le\mout(E)+2\eps .
 \]
-So $\mout_{o}(E)\le\mout(E)+2\eps$ for every $\eps>0$.
+So $\mout_{o}(E)\le\mout(E)+2\eps$ for every $\eps>0$; therefore
+$\mout_{o}(E)\le\mout(E)$.
 \end{proof}
 
 % =====================================================================
@@ -224,8 +235,13 @@ cost is
   \le\sum_{n=1}^{\infty}\Bigl(\mout(E_n)+\frac{\eps}{2^n}\Bigr)
   =\sum_{n=1}^{\infty}\mout(E_n)+\eps .
 \]
-Hence $\mout(\bigcup_nE_n)\le\sum_n\mout(E_n)+\eps$ for every $\eps>0$.
+Hence $\mout(\bigcup_nE_n)\le\sum_n\mout(E_n)+\eps$ for every $\eps>0$;
+therefore $\mout(\bigcup_nE_n)\le\sum_n\mout(E_n)$.
 For two sets take $E_1=E$, $E_2=F$ and $E_n=\varnothing$ for $n\ge3$.
+
+(One cover is chosen here for each of infinitely many sets $E_n$, and no
+rule tells which one. That such choices are possible is the \emph{axiom of
+countable choice}, which this book accepts and uses freely.)
 
 (iv) If $(B_k)$ covers $E$, then $(B_k+x)$ covers $E+x$, and translating a
 box does not change its volume; so every cost of a cover of $E$ is the
@@ -241,9 +257,13 @@ bijection of $\R^d$, $E\subset\bigcup_kB_k$ if and only if
 $\lambda E\subset\bigcup_k\lambda B_k$. So the covers of $\lambda E$ are
 exactly the families $(\lambda B_k)$ with $(B_k)$ a cover of $E$, and
 their costs are $\lambda^d$ times the costs of the covers of $E$. Taking
-infima, $\mout(\lambda E)=\lambda^d\mout(E)$. The same argument with
-$x\mapsto-x$, which maps boxes to boxes of the same volume, gives
-$\mout(-E)=\mout(E)$.
+infima, $\mout(\lambda E)=\lambda^d\mout(E)$.
+
+For the reflection, $-B=\prod_i(-I_i)$ is a box whose sides have the same
+lengths as those of $B$, so $\vol{-B}=\vol B$; and
+$E\subset\bigcup_kB_k$ if and only if $-E\subset\bigcup_k(-B_k)$. So the
+covers of $-E$ are exactly the families $(-B_k)$ with $(B_k)$ a cover of
+$E$, with the same costs; therefore $\mout(-E)=\mout(E)$.
 \end{proof}
 
 \begin{corollary}
@@ -264,7 +284,7 @@ we construct disjoint $E,F\subset[0,1]$ with
 $\mout(E\cup F)<\mout(E)+\mout(F)$. So $\mout$ is not a measure on all
 subsets of $\R^d$, as \cref{ch:why-measure} said it could not be.
 \Cref{outer-measure:sec:additivity} and \cref{ch:measurable-sets} find
-where additivity holds.
+sets for which additivity holds.
 \end{pitfall}
 
 % =====================================================================
@@ -301,7 +321,7 @@ the cover slightly to open boxes, and extract a finite subcover of $K$
     (0,0) rectangle (7,3);
   \filldraw[fill=bookaccent!35,draw=bookaccent!80!black,thick]
     (0.25,0.25) rectangle (6.75,2.75);
-  % cover boxes B'_k (solid, red) and their enlargements U_k (dotted)
+  % cover boxes R_k (solid, red) and their enlargements U_k (dotted)
   \foreach \a/\b/\c/\d in {-0.45/-0.4/2.9/3.4, 2.5/-0.6/5.1/3.6,
                            4.7/-0.4/7.45/3.4} {
     \draw[bookpitfall,thick] (\a,\b) rectangle (\c,\d);
@@ -311,16 +331,16 @@ the cover slightly to open boxes, and extract a finite subcover of $K$
   \node[bookaccent!60!black] at (3.8,1.5) {$K$};
   \node[bookaccent!80!black,anchor=east] at (-1.1,1.5) {$E$};
   \draw[bookaccent!80!black,->] (-1.1,1.5) -- (-0.03,1.5);
-  \node[bookpitfall] at (1.2,-0.95) {$B'_1$};
-  \node[bookpitfall] at (3.8,-1.15) {$B'_2$};
-  \node[bookpitfall] at (6.1,-0.95) {$B'_3$};
+  \node[bookpitfall] at (1.2,-0.95) {$R_1$};
+  \node[bookpitfall] at (3.8,-1.15) {$R_2$};
+  \node[bookpitfall] at (6.1,-0.95) {$R_3$};
   \node[bookexample!70!black,anchor=west] at (8.1,2.6) {$U_3$};
   \draw[bookexample!70!black,->] (8.1,2.6) -- (7.62,2.6);
 \end{tikzpicture}
 \caption{The proof of \cref{outer-measure:thm:elementary}, drawn for a
 single box $E$ (light blue, dashed border). Step~1 shrinks $E$ to a closed
 box $K$ (dark blue), which is compact and has almost the same volume.
-Step~2 enlarges each box $B'_k$ of a cover of $E$ (red) to an open box
+Step~2 enlarges each box $R_k$ of a cover of $E$ (red) to an open box
 $U_k$ (dotted, orange) of almost the same volume. The $U_k$ are open and
 cover the compact set $K$, so finitely many of them cover $K$ (three in the
 picture), and for finitely many boxes elementary measure gives
@@ -329,17 +349,22 @@ $\mel(K)\le\vol{U_1}+\dots+\vol{U_N}$.}
 \end{figure}
 
 \emph{Step 1: a compact set inside $E$.} Write $E$ as a disjoint union of
-boxes $B_1,\dots,B_n$, and let $\eps>0$. For each $i$ there is a closed box
-$K_i\subset B_i$ with $\vol{K_i}\ge\vol{B_i}-\eps/n$. Indeed, if $B_i$ has
-a side of length $0$, take $K_i=\varnothing$. Otherwise its sides have end
-points $a_j<b_j$, and
+boxes $B_1,\dots,B_n$, and let $\eps>0$. For each $i$ we find a closed set
+$K_i\subset B_i$ that is a box with $\vol{K_i}\ge\vol{B_i}-\eps/n$.
+
+If $B_i$ has
+a side of length $0$, then $\vol{B_i}=0$, and we take $K_i=\varnothing$.
+Otherwise its sides have
+endpoints $a_j<b_j$, and
 $K_i=\prod_{j=1}^{d}[a_j+\delta,b_j-\delta]$ is a closed box in $B_i$ as
 soon as $0<\delta<\frac12\min_j(b_j-a_j)$ (each factor
 $[a_j+\delta,b_j-\delta]$ then lies in the open interval $(a_j,b_j)$,
 which is contained in the $j$-th side of $B_i$ whether or not that side
 contains its endpoints). Its volume $\prod_j(b_j-a_j-2\delta)$ tends to
 $\prod_j(b_j-a_j)=\vol{B_i}$ as $\delta\to0$, so it is at least
-$\vol{B_i}-\eps/n$ for $\delta$ small enough. The $K_i$ are disjoint, since the $B_i$ are, so
+$\vol{B_i}-\eps/n$ for $\delta$ small enough.
+
+The $K_i$ are disjoint, since the $B_i$ are, so
 $K=K_1\cup\dots\cup K_n$ is an elementary set with
 \[
   \mel(K)=\sum_{i=1}^{n}\vol{K_i}\ge\sum_{i=1}^{n}\vol{B_i}-\eps
@@ -348,17 +373,19 @@ $K=K_1\cup\dots\cup K_n$ is an elementary set with
 As a finite union of closed bounded sets, $K$ is closed and bounded, hence
 compact (Heine--Borel).
 
-\emph{Step 2: from a countable to a finite cover.} Let $(B'_k)_{k\ge1}$ be
+\emph{Step 2: from a countable to a finite cover.} Let $(R_k)_{k\ge1}$ be
 any cover of $E$ by boxes. As in the proof of
-\cref{outer-measure:lem:open-boxes}, choose open boxes $U_k\supset B'_k$
-with $\vol{U_k}\le\vol{B'_k}+\eps2^{-k}$. The open sets $U_k$ cover $E$,
-hence cover $K$, and since $K$ is compact finitely many of them,
-$U_1,\dots,U_N$ say, already cover $K$. Now everything is finite: $K$ and
+\cref{outer-measure:lem:open-boxes}, choose open boxes $U_k\supset R_k$
+with $\vol{U_k}\le\vol{R_k}+\eps2^{-k}$. The open sets $U_k$ cover $E$,
+hence cover $K$, and since $K$ is compact finitely many of them already
+cover $K$; if $N$ is the largest index of these, $U_1,\dots,U_N$ cover $K$.
+
+Now everything is finite: $K$ and
 $U_1\cup\dots\cup U_N$ are elementary sets, so by monotonicity and
 subadditivity of elementary measure (\cref{why-measure:prop:elementary}),
 \[
   \mel(E)-\eps\le\mel(K)\le\mel(U_1\cup\dots\cup U_N)
-  \le\sum_{k=1}^{N}\vol{U_k}\le\sum_{k=1}^{\infty}\vol{B'_k}+\eps .
+  \le\sum_{k=1}^{N}\vol{U_k}\le\sum_{k=1}^{\infty}\vol{R_k}+\eps .
 \]
 So every cover of $E$ costs at least $\mel(E)-2\eps$. As $\eps$ is
 arbitrary, $\mout(E)\ge\mel(E)$.
@@ -385,9 +412,10 @@ with $a<b$, is uncountable.
 
 \begin{proof}
 A countable set has outer measure $0$
-(\cref{outer-measure:ex:countable}), while a box with non-empty interior has
-all its sides of positive length, hence outer measure
-$\vol B>0$ by \cref{outer-measure:thm:elementary}.
+(\cref{outer-measure:ex:countable}). A box $B$ with non-empty interior
+contains a ball, so all its sides have positive length; hence, by
+\cref{outer-measure:thm:elementary}, $\mout(B)=\vol B>0$, and $B$ is not
+countable.
 \end{proof}
 
 \begin{corollary}[Lebesgue outer measure extends Jordan measure]
@@ -412,19 +440,28 @@ Riemann integral, by \cref{why-measure:thm:jordan-riemann}) are still
 valid: the unit disk has outer measure $\pi$
 (\cref{why-measure:ex:disk-proof}). The difference is on sets that are not
 Jordan measurable, where $\mout(E)$ is a single number between $\Jin(E)$
-and $\Jout(E)$.\pagelabel{outer-measure:par:either-end} That number can be
-either end. For $E=\Q\cap[0,1]$, with
-$\Jin(E)=0$ and $\Jout(E)=1$, it is $\mout(E)=0$, the inner value
-(\cref{outer-measure:ex:countable}). For the irrationals
+and $\Jout(E)$. That number can be either end of the interval
+$[\Jin(E),\Jout(E)]$.
+
+\begin{example}[The rationals and the irrationals of {$[0,1]$}]
+\label{outer-measure:ex:irrationals}
+\pagelabel{outer-measure:par:either-end}%
+For $E=\Q\cap[0,1]$, with
+$\Jin(E)=0$ and $\Jout(E)=1$, the outer measure is $\mout(E)=0$, the inner
+value (\cref{outer-measure:ex:countable}).
+
+For the irrationals
 $F=[0,1]\setminus\Q$, which also have $\Jin(F)=0$ and $\Jout(F)=1$
-(\cref{why-measure:exr:irrationals}), it is the outer value: by
-subadditivity and \cref{outer-measure:thm:elementary},
+(\cref{why-measure:exr:irrationals}), the outer measure is the outer value:
+by subadditivity and \cref{outer-measure:thm:elementary},
 \[
   1=\mout([0,1])\le\mout(E)+\mout(F)=0+\mout(F),
 \]
 and $\mout(F)\le\mout([0,1])=1$ by monotonicity; therefore $\mout(F)=1$.
-Jordan measure cannot tell the rationals from the irrationals; outer
-measure can.
+
+Jordan inner and outer measure cannot tell the rationals from the
+irrationals; Lebesgue outer measure can.
+\end{example}
 
 % =====================================================================
 \section{Null sets}
@@ -452,19 +489,22 @@ has volume $0$.
 \label{outer-measure:ex:graph}
 Let $a<b$, $f\colon[a,b]\to\R$ be continuous and
 $\Gamma=\{(x,f(x)):x\in[a,b]\}\subset\R^2$ its graph. Let $\eps>0$ and
-$h_n=(b-a)/n$. By uniform continuity there is $n$ such that
-$|f(s)-f(t)|\le\eps$ whenever $|s-t|\le h_n$. On the cell
+$h_n=(b-a)/n$. The function $f$, continuous on a closed bounded interval, is
+uniformly continuous (\realanbook{}, Theorem~6.23), so there is $n$ such
+that $|f(s)-f(t)|\le\eps$ whenever $s,t\in[a,b]$ and $|s-t|\le h_n$. On the
+cell
 $[a+(j-1)h_n,a+jh_n]$ let $m_j$ and $M_j$ be the minimum and maximum of
 $f$; then $M_j-m_j\le\eps$, and the part of $\Gamma$ above this cell lies
-in the box $[a+(j-1)h_n,a+jh_n]\times[m_j,M_j]$
-(\cref{outer-measure:fig:graph}). These $n$ boxes cover $\Gamma$, with cost
+in the box $[a+(j-1)h_n,a+jh_n]\times[m_j,M_j]$. These $n$ boxes cover $\Gamma$, with cost
 \[
   \sum_{j=1}^{n}h_n(M_j-m_j)\le n\cdot h_n\cdot\eps=(b-a)\eps .
 \]
 So $\mout(\Gamma)\le(b-a)\eps$ for every $\eps>0$: the graph is null.
 \end{example}
 
-\begin{figure}[ht]
+\Cref{outer-measure:fig:graph} shows these boxes for $n=8$ cells of
+$[0,1]$.\withnextfigure
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=9cm,y=4.5cm]
   \input{figures/graph-boxes}
@@ -580,10 +620,12 @@ $a=(a_k)_{k\ge1}$ with values in $\{0,2\}$ associate
 $\phi(a)=\sum_{k\ge1}a_k3^{-k}$. The tail satisfies
 $0\le\sum_{k>n}a_k3^{-k}\le\sum_{k>n}2\cdot3^{-k}=3^{-n}$, so
 $\phi(a)\in J_{a_1\dots a_n}\subset C_n$ for every $n$, that is,
-$\phi(a)\in C$. The map $\phi$ is injective: if $a\neq a'$ and $k$ is the
-first index where they differ, say $a_k=2$ and $a'_k=0$, then
+$\phi(a)\in C$.
+
+The map $\phi$ is injective: if $a\neq\tilde a$ and $k$ is the
+first index where they differ, say $a_k=2$ and $\tilde a_k=0$, then
 \[
-  \phi(a)-\phi(a')\ge\frac{2}{3^k}-\sum_{j>k}\frac{2}{3^j}
+  \phi(a)-\phi(\tilde a)\ge\frac{2}{3^k}-\sum_{j>k}\frac{2}{3^j}
   =\frac{2}{3^k}-\frac{1}{3^k}>0 .
 \]
 The set $S$ of sequences with values in $\{0,2\}$ is uncountable, by
@@ -595,9 +637,14 @@ countable set is countable).
 \end{proof}
 
 \begin{intuition}
-The Cantor set has as many points as $[0,1]$, and yet no length: it is
-what is left after removing intervals of total length
-$\sum_{n\ge1}2^{n-1}3^{-n}=\frac13+\frac29+\frac4{27}+\dots=1$. Being null
+The Cantor set has at least as many points as $[0,1]$: every number of
+$[0,1]$ has a binary expansion $\sum_{k\ge1}b_k2^{-k}$ with
+$b_k\in\{0,1\}$, so sending the point $\sum_{k\ge1}2b_k3^{-k}$ of $C$ to
+$\sum_{k\ge1}b_k2^{-k}$ maps a part of $C$ onto $[0,1]$. And yet $C$ has no
+length: it is what is left after removing intervals of total length
+$\sum_{n\ge1}2^{n-1}3^{-n}=\frac13+\frac29+\frac4{27}+\dots=1$.
+
+Being null
 is a statement about \emph{size as measured by covers}, not about the number
 of points. In the language of the uniform random number of
 \cref{ch:why-measure}, a number chosen at random in $[0,1]$ falls in $C$
@@ -628,26 +675,28 @@ computes the outer measure of every open set.
 
 The \emph{distance} between non-empty sets $E,F\subset\R^d$ is
 $\operatorname{dist}(E,F)=\inf\{|x-y|:x\in E,\ y\in F\}$, where $|\cdot|$
-is the Euclidean norm. The \emph{diameter} of a box with sides of lengths
-$\ell_1,\dots,\ell_d$ is $(\ell_1^2+\dots+\ell_d^2)^{1/2}$: two of its
-points differ by at most $\ell_i$ in the $i$-th coordinate.
+is the Euclidean norm. The \emph{diameter} of a non-empty box with sides of
+lengths $\ell_1,\dots,\ell_d$ is $(\ell_1^2+\dots+\ell_d^2)^{1/2}$. Two
+points of the box differ by at most $\ell_i$ in the $i$-th coordinate, so
+their distance is at most the diameter.
 
 \begin{lemma}[Cutting a box into small boxes]
 \label{outer-measure:lem:cut}
-Let $B$ be a box and $r>0$. Then $B$ is the union of finitely many
-pairwise disjoint boxes, each of diameter less than $r$, whose volumes add
-up to $\vol B$.
+Let $B$ be a non-empty box and $r>0$. Then $B$ is the union of finitely many
+pairwise disjoint non-empty boxes, each of diameter less than $r$, whose
+volumes add up to $\vol B$.
 \end{lemma}
 
 \begin{proof}
 Let $\rho=r/\sqrt d$. Cut each side $I_i$ of $B$, of length $\ell_i$, into
-finitely many pairwise disjoint intervals of lengths less than $\rho$ and
-adding up to $\ell_i$. For instance, if $I_i$ has endpoints $a<b$, take
+finitely many pairwise disjoint non-empty intervals of lengths less than
+$\rho$ and adding up to $\ell_i$. If $\ell_i=0$, keep $I_i$ as it is. If
+$I_i$ has endpoints $a<b$, take
 $N$ with $(b-a)/N<\rho$, put $x_j=a+j(b-a)/N$, and take the intervals
 $[x_{j-1},x_j)$ for $j<N$ and $[x_{N-1},b]$, then remove $a$ from the
-first one if $a\notin I_i$ and $b$ from the last one if $b\notin I_i$ (if
-$\ell_i=0$, keep $I_i$ as it is). The
-products of one piece from each side are pairwise disjoint boxes covering
+first one if $a\notin I_i$ and $b$ from the last one if $b\notin I_i$.
+
+The products of one piece from each side are pairwise disjoint boxes covering
 $B$. Each has diameter less than $(d\rho^2)^{1/2}=r$, and by
 distributivity
 $\sum\prod_i\vol{\text{piece}_i}=\prod_i\sum\vol{\text{piece}_i}
@@ -667,26 +716,29 @@ $\mout(E\cup F)<\infty$.
 \emph{Step 1: a cover by small boxes.} Let $r=\operatorname{dist}(E,F)>0$ and
 $\eps>0$,
 and let $(B_k)$ be a cover of $E\cup F$ by boxes with
-$\sum_k\vol{B_k}\le\mout(E\cup F)+\eps$. By \cref{outer-measure:lem:cut},
-replace each $B_k$ by finitely many boxes of diameter less than $r$ and the
-same total volume; this gives a new countable cover $(B'_j)$ of $E\cup F$
+$\sum_k\vol{B_k}\le\mout(E\cup F)+\eps$. Leave out the empty boxes, and, by
+\cref{outer-measure:lem:cut},
+replace each other $B_k$ by finitely many boxes of diameter less than $r$ and
+the same total volume; this gives a new countable cover $(R_j)$ of $E\cup F$
 with the same cost.
 
-\emph{Step 2: the cover splits} (\cref{outer-measure:fig:separated})\emph{.}
+\emph{Step 2: the cover splits.}
 A box of diameter less than $r$ cannot meet
 both $E$
 and $F$: a point $x\in E$ and a point $y\in F$ in it would satisfy
-$|x-y|<r$. So the boxes $B'_j$ that meet $E$ cover $E$, the boxes that
+$|x-y|<r$. So the boxes $R_j$ that meet $E$ cover $E$, the boxes that
 meet $F$ cover $F$, and no box is in both families. Hence
 \[
-  \mout(E)+\mout(F)\le\sum_{B'_j\cap E\neq\varnothing}\vol{B'_j}
-  +\sum_{B'_j\cap F\neq\varnothing}\vol{B'_j}
-  \le\sum_j\vol{B'_j}\le\mout(E\cup F)+\eps .
+  \mout(E)+\mout(F)\le\sum_{R_j\cap E\neq\varnothing}\vol{R_j}
+  +\sum_{R_j\cap F\neq\varnothing}\vol{R_j}
+  \le\sum_j\vol{R_j}\le\mout(E\cup F)+\eps .
 \]
 This holds for every $\eps>0$, so $\mout(E)+\mout(F)\le\mout(E\cup F)$,
 and the reverse inequality is subadditivity.
 \end{proof}
 
+\Cref{outer-measure:fig:separated} shows how the cover splits in
+Step~2.\withnextfigure
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1.6cm,y=1.6cm]
@@ -736,10 +788,13 @@ The proof uses $\operatorname{dist}(E,F)>0$, not only
 $E\cap F=\varnothing$. Two disjoint sets can be at distance $0$: for
 $E=\Q\cap[0,1]$ and $F=[0,1]\setminus\Q$, every interval of positive length
 contained in $[0,1]$ meets both $E$ and $F$, however short the interval
-is, so the cover never splits and Step~2 has
-nothing to say. (For this particular pair additivity happens to hold,
-$\mout(E)+\mout(F)=0+1=\mout([0,1])$, by the computation of
-$\mout([0,1]\setminus\Q)$ on p.~\pageref{outer-measure:par:either-end}.) For some disjoint pairs at distance $0$
+is. So cutting the intervals of a cover into short ones does not separate
+those that meet $E$ from those that meet $F$, and Step~2 does not apply.
+(For this particular pair additivity happens to hold:
+$\mout(E)+\mout(F)=0+1=\mout([0,1])$, by
+\cref{outer-measure:ex:irrationals}.)
+
+For some disjoint pairs at distance $0$
 additivity really fails (\cref{measurable-sets:cor:not-additive}).
 Compact sets are the good case: two disjoint non-empty compact sets are
 always at positive distance (\cref{measurable-sets:lem:compact-distance}),
@@ -755,13 +810,46 @@ pairwise disjoint.
 \end{definition}
 
 For instance $[0,1]^2$ and $[1,2]\times[0,1]$ are almost disjoint: they
-share an edge, which is null.\pagelabel{outer-measure:par:interior-box}
-The interior of a box $\prod_iI_i$ is the
-open box $\prod_i\interior{I_i}$: if $x_i\in\interior{I_i}$ for every $i$,
-a small open cube around $x$ lies in the box; if some $x_i$ is an endpoint
-of $I_i$, every open cube around $x$ contains points whose $i$-th
-coordinate is outside $I_i$. Each $\interior{I_i}$ has the same end
-points as $I_i$, so the open box has the same volume.
+share an edge, which is null. The next lemma describes the interior of a
+box; it also shows that what is left of the box is null.
+
+\begin{lemma}[The interior of a box]
+\label{outer-measure:lem:interior-box}
+\pagelabel{outer-measure:par:interior-box}%
+Let $B=I_1\times\dots\times I_d$ be a box, where $I_i$ has endpoints
+$a_i\le b_i$.
+\begin{enumerate}
+  \item The interior of $B$ is the open box
+        $\interior B=(a_1,b_1)\times\dots\times(a_d,b_d)$, and
+        $\vol{\interior B}=\vol B$.
+  \item The set $\bigl([a_1,b_1]\times\dots\times[a_d,b_d]\bigr)\setminus
+        \interior B$ is null, and so is its subset $B\setminus\interior B$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $O=(a_1,b_1)\times\dots\times(a_d,b_d)$; this is a subset of $B$. If
+$x\in O$, let $\delta>0$ be the smallest of the numbers $x_i-a_i$ and
+$b_i-x_i$, $1\le i\le d$; then the open cube
+$\prod_i(x_i-\delta,x_i+\delta)$ lies in $O$. So every point of $O$ is an
+interior point of $B$.
+
+Conversely, let $x$ be an interior point of $B$. Then for some $\delta>0$
+the cube $\prod_i[x_i-\delta,x_i+\delta]$ lies in $B$. So
+$x_i-\delta\in I_i$ and $x_i+\delta\in I_i$ for every $i$, which gives
+$a_i\le x_i-\delta<x_i<x_i+\delta\le b_i$; therefore $x\in O$.
+
+Hence $\interior B=O$, and $\vol O=\prod_i(b_i-a_i)=\vol B$.
+
+(ii) A point $x$ of $[a_1,b_1]\times\dots\times[a_d,b_d]$ that is not in
+$\interior B$ has a coordinate $x_i\in\{a_i,b_i\}$. So $x$ lies in one of
+the $2d$ boxes obtained from $[a_1,b_1]\times\dots\times[a_d,b_d]$ by
+replacing one side $[a_i,b_i]$ by $\{a_i\}$ or by $\{b_i\}$. These boxes
+have a side of length $0$, hence volume $0$; they are null by
+\cref{outer-measure:thm:elementary}. Therefore, by
+\cref{outer-measure:cor:null-union}, the set in (ii) and its subset
+$B\setminus\interior B$ are null.
+\end{proof}
 
 \begin{lemma}[Countable unions of almost disjoint boxes]
 \label{outer-measure:lem:almost-disjoint}
@@ -772,7 +860,9 @@ $\mout\bigl(\bigcup_kB_k\bigr)=\sum_k\vol{B_k}$.
 \begin{proof}
 Subadditivity and \cref{outer-measure:thm:elementary} give $\le$. For
 $\ge$, fix $N$. The interiors $\interior{B_1},\dots,\interior{B_N}$ are
-pairwise disjoint boxes, so their union is an elementary set of elementary
+pairwise disjoint boxes, and $\vol{\interior{B_k}}=\vol{B_k}$
+(\cref{outer-measure:lem:interior-box}), so their union is an elementary set
+of elementary
 measure $\sum_{k\le N}\vol{\interior{B_k}}=\sum_{k\le N}\vol{B_k}$. By
 monotonicity and \cref{outer-measure:thm:elementary},
 \[
@@ -797,8 +887,8 @@ cube
 of side $2^{-n}$ and volume $2^{-nd}$.
 \end{definition}
 
-There are countably many dyadic cubes, since they are indexed by $n\in\N$
-and $j\in\Z^d$.
+There are countably many dyadic cubes, since they are indexed by the integers
+$n\ge0$ and the points $j=(j_1,\dots,j_d)\in\Z^d$.
 
 \begin{lemma}[Nesting]
 \label{outer-measure:lem:nesting}
@@ -807,30 +897,35 @@ other.
 \end{lemma}
 
 \begin{proof}
-In dimension one, let $I=[j2^{-n},(j+1)2^{-n}]$ and
-$I'=[j'2^{-m},(j'+1)2^{-m}]$ with $m\ge n$. The points $k2^{-m}$,
+\emph{Dimension one.} Let $I=[j2^{-n},(j+1)2^{-n}]$ and
+$L=[l2^{-m},(l+1)2^{-m}]$ with $j,l\in\Z$ and $m\ge n$. The points $k2^{-m}$,
 $k\in\Z$, include all the points $k2^{-n}$ (take $k$ a multiple of
-$2^{m-n}$). Write $I=[a,b]$ and $I'=[u,v]$. The open interval
-$\interior{I'}=(u,v)$ lies between two consecutive points $k2^{-m}$, so it
+$2^{m-n}$). Write $I=[a,b]$ and $L=[u,v]$.
+
+The open interval
+$\interior{L}=(u,v)$ lies between two consecutive points $k2^{-m}$, so it
 contains no point $k2^{-m}$, and in particular neither $a$ nor $b$. From
 $a\notin(u,v)$ we get $a\le u$ or $a\ge v$, and from $b\notin(u,v)$ we get
 $b\le u$ or $b\ge v$. Three cases cover all possibilities:
 \begin{itemize}
   \item if $a\ge v$, then $(u,v)$ lies to the left of $(a,b)$, so
-        $\interior I\cap\interior{I'}=\varnothing$;
+        $\interior I\cap\interior L=\varnothing$;
   \item if $b\le u$, then $(u,v)$ lies to the right of $(a,b)$, so again
-        $\interior I\cap\interior{I'}=\varnothing$;
+        $\interior I\cap\interior L=\varnothing$;
   \item otherwise $a<v$ and $b>u$, and the two alternatives above leave
-        only $a\le u$ and $b\ge v$; therefore $I'=[u,v]\subset[a,b]=I$.
+        only $a\le u$ and $b\ge v$; therefore $L=[u,v]\subset[a,b]=I$.
 \end{itemize}
-Hence $I'\subset I$ or $\interior I\cap\interior{I'}=\varnothing$. In dimension $d$, let $Q$ and $Q'$ have generations $n\le m$.
-If for every coordinate the factor of $Q'$ is contained in that of $Q$,
-then $Q'\subset Q$. Otherwise, by the one-dimensional case, for some
+Hence $L\subset I$ or $\interior I\cap\interior L=\varnothing$.
+
+\emph{Dimension $d$.} Let the dyadic cubes $Q$ and $R$ have generations
+$n\le m$.
+If for every coordinate the factor of $R$ is contained in that of $Q$,
+then $R\subset Q$. Otherwise, by the one-dimensional case, for some
 coordinate $i$ the two factors have disjoint interiors. The interior of a
 box is the product of the interiors of its sides
-(p.~\pageref{outer-measure:par:interior-box}), so a point of
-$\interior Q\cap\interior{Q'}$ would have its $i$-th coordinate in both
-interiors, which is impossible; therefore $Q$ and $Q'$ are almost
+(\cref{outer-measure:lem:interior-box}), so a point of
+$\interior Q\cap\interior R$ would have its $i$-th coordinate in both
+interiors, which is impossible; therefore $Q$ and $R$ are almost
 disjoint.
 \end{proof}
 
@@ -921,8 +1016,11 @@ $6$ & $\frac1{64}$ & $\figval{dyadic-disk}{count6}$ &
 \end{tabular}
 \end{center}
 There is no maximal square of generation $0$: no unit square lies in the
-disk. The squares of generation $\le n$ are exactly the closed squares of
-side $2^{-n}$ inside the open disk $D^\circ$, regrouped: the partial sums
+disk. The squares of generation $\le n$ have the same union as the closed
+squares of the grid of side $2^{-n}$ that lie in the open disk $D^\circ$: a
+square of this grid that lies in $D^\circ$ is contained in a maximal one, and
+a maximal square of generation $\le n$ is a union of squares of this grid. So
+the partial sums
 are inner approximations, as in \cref{why-measure:ex:disk}, now organised
 as a single series (the cumulative areas in the last column coincide
 with the inner approximations
@@ -931,7 +1029,8 @@ $\figval{disk-grid}{A4},\dots,\figval{disk-grid}{A64}$ of
 \cref{outer-measure:lem:open-dyadic} the whole series
 sums to $\mout(D^\circ)$. Since the closed disk $D$ differs from $D^\circ$
 by the circle, a null set (it is the union of the graphs of the continuous
-functions $\pm\sqrt{1-x^2}$ on $[-1,1]$, null by
+functions $x\mapsto\sqrt{1-x^2}$ and $x\mapsto-\sqrt{1-x^2}$ on $[-1,1]$,
+null by
 \cref{outer-measure:ex:graph}), and $\mout(D)=\pi$ by
 \cref{outer-measure:cor:jordan}, we get
 $\pi=\mout(D)\le\mout(D^\circ)+0\le\mout(D)$, so the series sums to $\pi$.
@@ -960,15 +1059,18 @@ $\mout(U)\le\sum_k\vol{U_k}\le\mout(E)+\eps$.
 \label{outer-measure:rem:not-attained}
 Outer regularity gives open sets $U\supset E$ with $\mout(U)$ as close to
 $\mout(E)$ as we like, not an open set with $\mout(U)=\mout(E)$. For
-$E=\Q\cap[0,1]$ there is none: a non-empty open set $U$ contains an open
+$E=\Q\cap[0,1]$ there is none: an open set $U\supset E$ contains an open
 interval $(a,b)$ with $a<b$, so $\mout(U)\ge\mout((a,b))=b-a>0$
 (monotonicity and \cref{outer-measure:thm:elementary}), while
-$\mout(E)=0$. The open sets
+$\mout(E)=0$. The infimum $0$ is only approached, by the open sets
 $U_\eps=\bigcup_k(r_k-\eps2^{-k-1},r_k+\eps2^{-k-1})$ of the $\eps/2^k$
-trick (\cref{outer-measure:ex:countable}), with $\mout(U_\eps)\le\eps$,
-are the best one can do. The infimum is attained by a countable
-intersection of open sets, which in general is no longer open
-(\cref{outer-measure:exr:gdelta}).
+trick (\cref{outer-measure:ex:countable}), where $r_1,r_2,\dots$ is a list
+of $E$: they satisfy $\mout(U_\eps)\le\eps$.
+
+A set with the same outer measure as $E$ does exist if countable
+intersections of open sets are allowed instead of open sets
+(\cref{outer-measure:exr:gdelta}); such an intersection is in general no
+longer open.
 \end{remark}
 
 \begin{keyidea}[What we know, and what is missing]
@@ -991,9 +1093,9 @@ subadditivity (2.8), then the outer measure of a closed interval (2.14)
 through the Heine--Borel theorem, which he proves (2.12). Result~2.17,
 ``nontrivial intervals are uncountable'', is
 \cref{outer-measure:cor:uncountable}. He ends the section with the
-non-additivity of outer measure (2.18) and the impossibility of extending
-length to all subsets of $\R$ (2.22), which this book does in
-\cref{ch:measurable-sets}. The Cantor set is in Section~2D (2.74).
+non-additivity of outer measure (2.18), and opens Section~2B with the
+impossibility of extending length to all subsets of $\R$ (2.22); this book
+proves both in \cref{ch:measurable-sets}. The Cantor set is in Section~2D (2.74).
 
 \textbf{Tao.} The opening of Section~1.2 defines $\mout$ with boxes in
 $\R^d$ and does Example~\ref{outer-measure:ex:countable} (his
@@ -1092,8 +1194,8 @@ $\mout(G)=\mout(E)$.
 
 \begin{exercise}[A point of the Cantor set]
 \label{outer-measure:exr:quarter}
-Show that $\frac14$ belongs to the Cantor set, and that it is not an end
-point of any of the intervals of any $C_n$.
+Show that $\frac14$ belongs to the Cantor set, and that it is not an
+endpoint of any of the intervals of any $C_n$.
 \hint{$\frac14=\sum_{k\ge1}2\cdot9^{-k}$, so its ternary digits are
 $0,2,0,2,\dots$.}
 \end{exercise}
