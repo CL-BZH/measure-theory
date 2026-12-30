@@ -3,138 +3,222 @@
 
 % ---------------------------------------------------------------------
 \solution{martingales:exr:ruin-time}
-$S_n^2-n$ is a martingale (Example~\ref*{book-martingales:ex:examples}(b)
-with $\sigma^2=1$). By optional stopping at the bounded time $\tau\wedge n$,
-$\E[S_{\tau\wedge n}^2]=\E[\tau\wedge n]$. As $n\to\infty$,
-$\tau\wedge n\uparrow\tau$, so the right side tends to $\E[\tau]$ by
-monotone convergence. Since $|S_{\tau\wedge n}|\le\max(a,b)$, this gives
-$\E[\tau]\le\max(a,b)^2<\infty$, so $\tau<\infty$ almost surely. Then
-$S_{\tau\wedge n}^2\to S_\tau^2$ a.s.\ with $S_{\tau\wedge n}^2\le
-\max(a,b)^2$, so by dominated convergence
+\emph{An identity at bounded times.} $S_n^2-n$ is a martingale
+(Example~\ref*{book-martingales:ex:examples}(b) with $\sigma^2=1$), equal to $0$
+at time $0$. By optional stopping at the bounded time $\tau\wedge n$
+(Theorem~\ref*{book-martingales:thm:optional}(i)),
+$\E[S_{\tau\wedge n}^2-(\tau\wedge n)]=0$, that is,
 \[
-  \E[\tau]=\E[S_\tau^2]=b^2\frac a{a+b}+a^2\frac b{a+b}
+  \E[S_{\tau\wedge n}^2]=\E[\tau\wedge n]\qquad\text{for every }n .
+\]
+
+\emph{The right side.} As $n\to\infty$, $\tau\wedge n\uparrow\tau$. By monotone
+convergence, $\E[\tau\wedge n]\to\E[\tau]$.
+
+\emph{The left side.} Up to time $\tau$ the walk stays in $[-a,b]$, so
+$S_{\tau\wedge n}^2\le\max(a,b)^2$. Since $\tau<\infty$ almost surely
+(Example~\ref*{book-martingales:ex:ruin}), $S_{\tau\wedge n}^2\to S_\tau^2$
+almost surely. By dominated convergence,
+$\E[S_{\tau\wedge n}^2]\to\E[S_\tau^2]$.
+
+\emph{Conclusion.} The variable $S_\tau$ is $b$ with probability $\frac a{a+b}$
+and $-a$ with probability $\frac b{a+b}$. Therefore
+\[
+  \E[\tau]=\E[S_\tau^2]=b^2\,\frac a{a+b}+a^2\,\frac b{a+b}
   =\frac{ab(a+b)}{a+b}=ab .
 \]
-The bound $\E[\tau]\le\max(a,b)^2$, obtained on the way, gives a second
-proof that $\tau<\infty$ almost surely, independent of the one in the
-text.
+
+\emph{Remark.} The identity also gives
+$\E[\tau]=\lim_n\E[S_{\tau\wedge n}^2]\le\max(a,b)^2<\infty$, without using that
+$\tau$ is finite. This is a second proof that $\tau<\infty$ almost surely.
 
 % ---------------------------------------------------------------------
 \solution{martingales:exr:doubling}
-$\{\tau\ge k\}$ is the event that the first $k-1$ steps are all $-1$, which
-is in $\mathcal F_{k-1}$: $H$ is predictable, and each $H_k$ is bounded
-(by $2^{k-1}$). So, by
-Proposition~\ref*{book-martingales:prop:transform}, $H\cdot S$ is a
-martingale and $\E[(H\cdot S)_{\tau\wedge n}]=0$ for every $n$
-(Theorem~\ref*{book-martingales:thm:optional}(i)).
+(i) \emph{$\tau$ is finite.} The event $\{\tau>n\}$ says that the first $n$
+steps are all $-1$. So $\Prob(\tau>n)=2^{-n}\to0$, and $\tau<\infty$ almost
+surely. 
+\emph{The final fortune is $1$.} On $\{\tau=m\}$ the player loses
+$1+2+\dots+2^{m-2}=2^{m-1}-1$ in the first $m-1$ rounds and wins $2^{m-1}$ in
+round $m$. So $(H\cdot S)_\tau=-(2^{m-1}-1)+2^{m-1}=1$.
 
-$\Prob(\tau>n)=2^{-n}\to0$, so $\tau<\infty$ almost surely. On
-$\{\tau=m\}$ the player loses $1+2+\dots+2^{m-2}=2^{m-1}-1$ in the first
-$m-1$ rounds and wins $2^{m-1}$ in round $m$, so $(H\cdot S)_\tau=1$. On
-$\{\tau>n\}$ all of the first $n$ rounds are lost:
-$(H\cdot S)_n=-(1+2+\dots+2^{n-1})=-(2^n-1)$, a loss of $2^n-1$. Check:
-$\E[(H\cdot S)_{\tau\wedge n}]=(1-2^{-n})\cdot1-2^{-n}(2^n-1)=0$.
+\emph{The mean at time $\tau\wedge n$ is $0$.} The event $\{\tau\ge k\}$ says
+that the first $k-1$ steps are all $-1$, which is in $\mathcal F_{k-1}$. So $H$
+is predictable, and each $H_k$ is bounded (by $2^{k-1}$). By
+Proposition~\ref*{book-martingales:prop:transform}, $H\cdot S$ is a martingale,
+with value $0$ at time $0$; hence, by
+Theorem~\ref*{book-martingales:thm:optional}(i),
+$\E[(H\cdot S)_{\tau\wedge n}]=0$ for every $n$.
 
-So $\E[(H\cdot S)_\tau]=1\ne0$: optional stopping fails because the
-stopped process is not uniformly integrable. Indeed
-$\E\bigl[|(H\cdot S)_{\tau\wedge n}|\ind_{\{\tau>n\}}\bigr]=
-2^{-n}(2^n-1)\to1$: a vanishing probability of an ever larger debt
-carries a fixed amount of expectation. The strategy needs unbounded credit.
+(ii) \emph{The loss.} On $\{\tau>n\}$ all of the first $n$ rounds are lost:
+\[
+  (H\cdot S)_n=-(1+2+\dots+2^{n-1})=-(2^n-1),
+\]
+a loss of $2^n-1$. This agrees with (i): the fortune at time $\tau\wedge n$ is
+$1$ with probability $1-2^{-n}$ and $-(2^n-1)$ with probability $2^{-n}$, and
+\[
+  \E[(H\cdot S)_{\tau\wedge n}]=(1-2^{-n})\cdot1-2^{-n}(2^n-1)=0 .
+\]
+
+\emph{The hypothesis that fails.} We have $\E[(H\cdot S)_\tau]=1\ne0$. The time
+$\tau$ is finite almost surely but not bounded, so only
+Theorem~\ref*{book-martingales:thm:optional}(iii) could apply, and its other
+hypothesis fails: the stopped process is not uniformly integrable. Indeed
+\[
+  \E\bigl[|(H\cdot S)_{\tau\wedge n}|\ind_{\{\tau>n\}}\bigr]
+  =2^{-n}(2^n-1)\to1 ,\qquad\text{although }\Prob(\tau>n)\to0 .
+\]
+A vanishing probability of an ever larger debt carries a fixed amount of
+expectation. The strategy needs unbounded credit.
 
 % ---------------------------------------------------------------------
 \solution{martingales:exr:polya}
-\emph{Martingale.} With $\mathcal F_n=\sigma(R_0,\dots,R_n)$, the description
-of the draw says that $\Prob(R_{n+1}=R_n+1\mid\mathcal F_n)=M_n=R_n/(n+2)$
-and that otherwise $R_{n+1}=R_n$, so
-$\E[R_{n+1}\mid\mathcal F_n]=R_n+M_n=R_n\frac{n+3}{n+2}$ and
-$\E[M_{n+1}\mid\mathcal F_n]=\frac{R_n}{n+2}=M_n$. Since $0\le M_n\le1$, the
-martingale is bounded in $L^1$ (and uniformly integrable), so it converges
-almost surely, and in $L^1$, to some $M_\infty$
-(Theorems~\ref*{book-martingales:thm:convergence} and
+(i) Let $\mathcal F_n=\sigma(R_0,\dots,R_n)$. After $n$ steps the urn contains
+$n+2$ balls, of which $R_n$ are red. Given the past, the next ball drawn is red
+with probability $M_n=R_n/(n+2)$, and then $R_{n+1}=R_n+1$; otherwise
+$R_{n+1}=R_n$. So
+\[
+  \E[R_{n+1}\mid\mathcal F_n]=R_n+M_n=R_n+\frac{R_n}{n+2}
+  =R_n\,\frac{n+3}{n+2}.
+\]
+Dividing by $n+3$, the number of balls after $n+1$ steps,
+\[
+  \E[M_{n+1}\mid\mathcal F_n]=\frac{R_n}{n+2}=M_n .
+\]
+Thus $M$ is a martingale. Since $0\le M_n\le1$, it is bounded in $L^1$ and
+uniformly integrable; therefore it converges almost surely, and in $L^1$, to
+some $M_\infty$ (Theorems~\ref*{book-martingales:thm:convergence} and
 \ref*{book-martingales:thm:ui}).
 
-\emph{Uniform law.} $R_0=1$. If $\Prob(R_n=k)=\frac1{n+1}$ for
-$k=1,\dots,n+1$, then for $k=1,\dots,n+2$,
+(ii) $R_0=1$ is uniform on $\{1\}$. Suppose that $\Prob(R_n=k)=\frac1{n+1}$ for
+$k=1,\dots,n+1$. For $2\le k\le n+1$, the event $\{R_{n+1}=k\}$ happens in two
+ways: $R_n=k$ and a blue ball is drawn, or $R_n=k-1$ and a red ball is drawn. So
 \begin{align*}
   \Prob(R_{n+1}=k)&=\Prob(R_n=k)\Bigl(1-\frac k{n+2}\Bigr)
-  +\Prob(R_n=k-1)\frac{k-1}{n+2}\\
-  &=\frac1{n+1}\cdot\frac{(n+2-k)+(k-1)}{n+2}=\frac1{n+2},
+  +\Prob(R_n=k-1)\,\frac{k-1}{n+2}\\
+  &=\frac1{n+1}\cdot\frac{(n+2-k)+(k-1)}{n+2}
+  =\frac1{n+1}\cdot\frac{n+1}{n+2}=\frac1{n+2}.
 \end{align*}
-where terms with $R_n=0$ or $R_n=n+2$ vanish (and the formula still
-holds at $k=1$ and $k=n+2$).
+For $k=1$ only the first way is possible, and
+$\Prob(R_{n+1}=1)=\frac1{n+1}\cdot\frac{n+1}{n+2}=\frac1{n+2}$. For $k=n+2$ only
+the second way is possible, and
+$\Prob(R_{n+1}=n+2)=\frac1{n+1}\cdot\frac{n+1}{n+2}=\frac1{n+2}$. So $R_{n+1}$
+is uniform on $\{1,\dots,n+2\}$.
 
-\emph{The limit.} For a bounded continuous $f$, dominated convergence
-gives $\E[f(M_n)]\to\E[f(M_\infty)]$, while
+(iii) Let $f$ be bounded and continuous on $\R$. We compute the limit of
+$\E[f(M_n)]$ in two ways.
+
+\emph{First way.} As $M_n\to M_\infty$ almost surely and $f$ is continuous and
+bounded, dominated convergence gives $\E[f(M_n)]\to\E[f(M_\infty)]$.
+
+\emph{Second way.} By (ii),
 \[
   \E[f(M_n)]=\frac1{n+1}\sum_{k=1}^{n+1}f\Bigl(\frac k{n+2}\Bigr)
   =\frac{n+2}{n+1}\Bigl(\frac1{n+2}\sum_{k=1}^{n+2}f\Bigl(\frac k{n+2}\Bigr)
-  -\frac{f(1)}{n+2}\Bigr)\to\int_0^1f(x)\,dx,
+  -\frac{f(1)}{n+2}\Bigr).
 \]
-since the inner sum is a Riemann sum of the continuous $f$ on $[0,1]$ with
-mesh $\frac1{n+2}$, and the other two factors tend to $1$ and $0$. So
-$\E[f(M_\infty)]=\int_0^1f$ for every
-bounded continuous $f$, and approximating $\ind_{(-\infty,a]}$ by
-continuous functions as in the proof of
-Theorem~\ref*{book-expectation:thm:uniqueness} gives
-$\Prob(M_\infty\le a)=a$ for $a\in[0,1]$: $M_\infty$ is uniform.
+The term $\frac1{n+2}\sum_{k=1}^{n+2}f(\frac k{n+2})$ is a Riemann sum of the
+continuous function $f$ on $[0,1]$, with mesh $\frac1{n+2}$, so it tends to
+$\int_0^1f(x)\,dx$. The factor $\frac{n+2}{n+1}$ tends to $1$ and
+$\frac{f(1)}{n+2}$ tends to $0$. Hence $\E[f(M_n)]\to\int_0^1f(x)\,dx$.
+
+\emph{Conclusion.} $\E[f(M_\infty)]=\int_0^1f(x)\,dx$ for every bounded
+continuous $f$. So $M_\infty$ and a variable $U$ uniform on $[0,1]$ satisfy
+$\E[f(M_\infty)]=\E[f(U)]$ for all these $f$. Approximating
+$\ind_{(-\infty,x]}$ by continuous functions, as in the proof of
+Theorem~\ref*{book-expectation:thm:uniqueness}, gives
+$\Prob(M_\infty\le x)=\Prob(U\le x)=x$ for $x\in[0,1]$: $M_\infty$ is uniform.
 
 % ---------------------------------------------------------------------
 \solution{martingales:exr:ville}
-Let $0<b<c$ and $\tau=\inf\{n:X_n\ge b\}$. By optional stopping for
+(i) Let $0<b<c$ and $\tau=\inf\{n:X_n\ge b\}$. By optional stopping for
 the supermartingale $X$ at the bounded time $\tau\wedge n$,
-$\E[X_{\tau\wedge n}]\le\E[X_0]=1$. Since $X\ge0$ and $X_\tau\ge b$ on
-$\{\tau\le n\}$, $X_{\tau\wedge n}\ge b\,\ind_{\{\tau\le n\}}$, so
-$b\,\Prob(\tau\le n)\le1$. The events $\{\tau\le n\}$ increase to
-$\{\tau<\infty\}$; hence $\Prob(\tau<\infty)\le\frac1b$.
+\[
+  \E[X_{\tau\wedge n}]\le\E[X_0]=1 .
+\]
+On $\{\tau\le n\}$ we have $X_{\tau\wedge n}=X_\tau\ge b$, and elsewhere
+$X_{\tau\wedge n}\ge0$. So $X_{\tau\wedge n}\ge b\,\ind_{\{\tau\le n\}}$, and
+taking expectations, $b\,\Prob(\tau\le n)\le1$.
 
-If $\sup_nX_n\ge c$, then $X_n\ge b$ for some $n$, because $b<c$; so
-$\Prob(\sup_nX_n\ge c)\le\Prob(\tau<\infty)\le\frac1b$. This holds for
-every $b\in(0,c)$; letting $b\uparrow c$,
+The events $\{\tau\le n\}$ increase to $\{\tau<\infty\}$; hence
+$\Prob(\tau<\infty)\le\frac1b$.
+
+If $\sup_nX_n\ge c$, then $X_n\ge b$ for some $n$, because $b<c$. So
+\[
+  \Prob\Bigl(\sup_nX_n\ge c\Bigr)\le\Prob(\tau<\infty)\le\frac1b .
+\]
+This holds for every $b\in(0,c)$; letting $b\uparrow c$,
 $\Prob(\sup_nX_n\ge c)\le\frac1c$.
 
-\emph{Likelihood ratios.} Under $Q$, the $\eta_k=p(x_k)/q(x_k)$ are
-independent and non-negative (defined almost surely, since $q(x_k)>0$
-a.s.), with $\E_Q[\eta_k]=\int_{\{q>0\}}\frac pq\,q=\int_{\{q>0\}}p=1$
-because $p=0$ where $q=0$. By Example~\ref*{book-martingales:ex:examples}(c),
-$L_n=\eta_1\cdots\eta_n$ is a non-negative martingale with mean $1$, and
-Ville's inequality gives $Q(\sup_nL_n\ge\frac1\alpha)\le\alpha$ for
-$\alpha>0$.
+\emph{Why not $b=c$?} A supremum equal to $c$ need not be reached:
+$\sup_nX_n\ge c$ does not imply $X_n\ge c$ for some $n$.
+
+(ii) Under $Q$, $q(x_k)>0$ almost surely, since
+$Q(q(x_k)=0)=\int_{\{q=0\}}q=0$. So the ratios $\eta_k=p(x_k)/q(x_k)$ are
+defined almost surely. They are non-negative, and independent as functions of
+the independent $x_k$. Their expectation is
+\[
+  \E_Q[\eta_k]=\int_{\{q>0\}}\frac pq\,q=\int_{\{q>0\}}p=\int p=1,
+\]
+because $p=0$ where $q=0$. By
+Example~\ref*{book-martingales:ex:examples}(c), $L_n=\eta_1\cdots\eta_n$ is a
+non-negative martingale with mean $1$.
+
+\emph{The two parts together.} By (i) with $c=\frac1\alpha$,
+$Q(\sup_nL_n\ge\frac1\alpha)\le\alpha$ for $\alpha>0$.
 
 % ---------------------------------------------------------------------
 \solution{martingales:exr:zero-one}
-A tail event $A$ lies in $\sigma(X_{n+1},X_{n+2},\dots)$, which is
-independent of $\mathcal F_n$ (grouping,
-Proposition~\ref*{book-probability-spaces:prop:grouping}). By the
-independence rule, $\Prob(A\mid\mathcal F_n)=\E[\ind_A\mid\mathcal F_n]=
-\Prob(A)$. On the other hand $A\in\mathcal F_\infty=\sigma(X_1,X_2,\dots)$,
-so by Lévy's upward theorem $\E[\ind_A\mid\mathcal F_n]\to
-\E[\ind_A\mid\mathcal F_\infty]=\ind_A$ almost surely. Hence
-$\ind_A=\Prob(A)$ almost surely, and a constant indicator is $0$ or $1$.
+\emph{Prediction from the first $n$ variables.} A tail event $A$ lies in
+$\sigma(X_{n+1},X_{n+2},\dots)$, which is independent of $\mathcal F_n$
+(grouping, Proposition~\ref*{book-probability-spaces:prop:grouping}). By the
+independence rule for conditional expectations,
+\[
+  \Prob(A\mid\mathcal F_n)=\E[\ind_A\mid\mathcal F_n]=\E[\ind_A]=\Prob(A)
+  \quad\text{a.s., for every }n .
+\]
+
+\emph{Prediction from all variables.} Lévy's upward theorem
+(Theorem~\ref*{book-martingales:thm:ui}) for $Y=\ind_A$ says that, almost
+surely,
+\[
+  \E[\ind_A\mid\mathcal F_n]\to\E[\ind_A\mid\mathcal F_\infty],\qquad
+  \mathcal F_\infty=\sigma\Bigl(\bigcup_n\mathcal F_n\Bigr)
+  =\sigma(X_1,X_2,\dots).
+\]
+Since $A\in\mathcal F_\infty$, the limit is $\ind_A$.
+
+\emph{Conclusion.} The left side is the constant $\Prob(A)$ for every $n$. Hence
+$\ind_A=\Prob(A)$ almost surely. The indicator takes only the values $0$ and
+$1$; therefore $\Prob(A)\in\{0,1\}$.
 
 % ---------------------------------------------------------------------
 \solution{martingales:exr:dyadic}
-The $\sigma$-algebras $\mathcal G_n$ increase, since each dyadic interval
-of generation $n$ is the union of two of generation $n+1$. So
+\emph{A martingale.} The $\sigma$-algebras $\mathcal G_n$ increase, since each
+dyadic interval of generation $n$ is the union of two of generation $n+1$. So
 $\E[f\mid\mathcal G_n]$ is Doob's martingale
-(Example~\ref*{book-martingales:ex:examples}(d)), and by
+(Example~\ref*{book-martingales:ex:examples}(d)). By
 Theorem~\ref*{book-martingales:thm:ui} it converges almost surely and in
 $L^1$ to $\E[f\mid\mathcal G_\infty]$, where
-$\mathcal G_\infty=\sigma\bigl(\bigcup_n\mathcal G_n\bigr)$.
+$\mathcal G_\infty=\sigma\bigl(\bigcup_n\mathcal G_n\bigr)$. It remains to
+compute this limit.
 
 \emph{$\mathcal G_\infty$ is the Borel $\sigma$-algebra of $[0,1)$.} The
 dyadic intervals $[j2^{-n},(j+1)2^{-n})$ are Borel sets, so every set of
-$\mathcal G_\infty$ is Borel. Conversely, let $U$ be open in $[0,1)$ and
+$\mathcal G_\infty$ is Borel.
+
+Conversely, let $U$ be open in $[0,1)$ and
 $x\in U$. For $n$ large, the dyadic interval of generation $n$ that
 contains $x$, of length $2^{-n}$, is contained in $U$. So $U$ is the union
 of the dyadic intervals contained in $U$, of which there are countably
-many, and $U\in\mathcal G_\infty$. Since the open sets generate the Borel
+many; hence $U\in\mathcal G_\infty$. Since the open sets generate the Borel
 $\sigma$-algebra, every Borel set is in $\mathcal G_\infty$.
 
 \emph{The limit is $f$.} If $f$ is Borel, then $f$ is
-$\mathcal G_\infty$-measurable and $\E[f\mid\mathcal G_\infty]=f$. A
-Lebesgue measurable $f$ equals a Borel function $g$ almost everywhere
-(Lemma~\ref*{book-products:lem:borel-version}, for $f$ extended by $0$
-outside $[0,1)$); then $f$ and $g$ have the same conditional expectations,
-and $\E[f\mid\mathcal G_\infty]=g=f$ almost everywhere. Hence $\E[f\mid\mathcal
-G_n]\to f$ almost
-everywhere and in $L^1$.
+$\mathcal G_\infty$-measurable and $\E[f\mid\mathcal G_\infty]=f$.
+
+In general, a Lebesgue measurable $f$ equals a Borel function $g$ almost
+everywhere (Lemma~\ref*{book-products:lem:borel-version}, for $f$ extended by
+$0$ outside $[0,1)$). Then $f$ and $g$ have the same conditional expectations,
+and $\E[f\mid\mathcal G_\infty]=g=f$ almost everywhere.
+
+Therefore $\E[f\mid\mathcal G_n]\to f$ almost everywhere and in $L^1$.
