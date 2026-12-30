@@ -17,7 +17,8 @@ Tao & The book \\
 2.1 Problem solving strategies (no exercises) & --- \\
 2.2 Directional and total derivatives (Definition~2.2.2,
   Exercises~2.2.2--2.2.4) &
-  assumed (several variable calculus) \\
+  not in the book (several variable calculus; for Exercise~2.2.3 see
+  \acmlbook{}, Theorem~6.18) \\
 The Rademacher differentiation theorem (Theorem~2.2.4) &
   not in the book; the case $d=1$ is
   Exercise~\bookref{differentiation:exr:lipschitz} \\
@@ -27,7 +28,8 @@ No translation invariant probability on $\Z$ or $\R$
   (Exercises~2.3.1, 2.3.2) &
   compare Exercise~\bookref{measure-spaces:exr:translation} \\
 2.4 Infinite product $\sigma$-algebras (Exercise~2.4.1) &
-  Definition~\bookref{probability-spaces:def:generated} \\
+  Definitions~\bookref{probability-spaces:def:generated},
+  \bookref{probability-spaces:def:cylinder} (sequences of real numbers) \\
 Kolmogorov extension, infinite products (Theorems~2.4.3, 2.4.4) &
   Theorems~\bookref{probability-spaces:thm:kolmogorov},
   \bookref{probability-spaces:thm:construction},
@@ -40,52 +42,100 @@ Kolmogorov extension, infinite products (Theorems~2.4.3, 2.4.4) &
 
 \paragraph{Rademacher's theorem.} The book stops at Lipschitz functions of
 one variable. Tao's proof in $\R^d$ is a good example of the Fubini--Tonelli
-theorem at work: directional derivatives exist almost everywhere by the
-one-dimensional theorem on almost every line, they are linear in the
-direction by integrating against test functions (Exercise~2.2.5), and a
-compactness argument on the unit sphere turns directional into total
-differentiability.
+theorem at work. It has three parts.
+\begin{itemize}
+  \item For a fixed direction $v$, the directional derivative $D_vf$ exists
+        almost everywhere: on every line parallel to $v$ by the
+        one-dimensional theorem, then in $\R^d$ by Tonelli's theorem.
+  \item For a fixed $v$, $D_vf=v\cdot\nabla f$ almost everywhere. This is
+        obtained by integrating against test functions (Exercise~2.2.5).
+  \item Outside one null set this formula holds for all $v\in\Q^d$, a
+        countable set. A compactness argument on the unit sphere then gives
+        total differentiability.
+\end{itemize}
 
-\paragraph{Kolmogorov in full generality.} Tao's extension theorem allows
-an arbitrary index set and inner regular measures on metrisable factors;
-the proof is a compactness argument. The book proves the case of
-$\R^{\N}$ with Borel sets
+\paragraph{Kolmogorov in full generality.} Tao's extension theorem allows an
+arbitrary index set, and measures that are inner regular for compact sets on
+the finite products; the proof is a compactness argument. The book proves the
+case of $\R^{\N}$ with Borel sets
 (Theorem~\bookref{probability-spaces:thm:kolmogorov}), which is what the
-probability chapters need, and builds independent sequences directly from
-binary digits on $[0,1)$
+probability chapters need. There the inner regularity is not a hypothesis: every
+probability measure on $\mathcal B(\R^n)$ has this property
+(Lemma~\bookref{probability-spaces:lem:regular}). The book also constructs
+independent sequences directly, from the binary digits of a point of $[0,1)$
 (Theorem~\bookref{probability-spaces:thm:construction}).
 
 \section{Points to watch}
 
 \begin{pitfall}[Misprints]
 \begin{itemize}
-  \item In Definition~2.2.2 the limit is over $h\to0$, $h\in\R^d\setminus
-        \{0\}$; in the proof of Theorem~2.2.4, $F\colon\R^d\to\R$.
-  \item Exercise~2.2.5 is about $F\colon\R^d\to\R$, and its hint looks for a
-        Lebesgue point $x_0$ with $F(x_0)\ne0$.
-  \item Exercise~2.4.1(3): $E=\pi_B^{-1}(E_B)$.
+  \item In Definition~2.2.2 (total differentiability), read
+        ``$h\in\R^d\setminus\{0\}$'' under the limit, not
+        ``$h\to\R^d\setminus\{0\}$''.
+  \item In the proof of Theorem~2.2.4, ``as $\Q^d$ is rational'' should be
+        ``as $\Q^d$ is countable''; and the modified function $F$ goes from
+        $\R^d$ to $\R$.
+  \item In Exercise~2.4.1(3) read $E=\pi_B^{-1}(E_B)$; there is no $E_A$.
+  \item In the proof of Theorem~2.4.3, $F_N=E\setminus\bigcup_{n=1}^NE_n$.
 \end{itemize}
 \end{pitfall}
 
+\begin{pitfall}[The compact sets in the proof of Theorem~2.4.3]
+The proof starts from decreasing sets $F_N=\pi_{B_N}^{-1}(G_N)$ with
+$\mu_{B_N}(G_N)>\eps$, and from compact sets $K_N\subset G_N$ with
+\[
+  \mu_{B_N}(G_N\setminus K_N)\le\frac\eps{2^{N+1}} .
+\]
+The compact sets $K_N$ need not fit together: a point of $K_{N+1}$ may have a
+projection outside $K_N$. So one keeps only the points all of whose projections
+are in the earlier sets:
+\[
+  \widetilde K_N=\bigcap_{j=1}^N\pi_{B_j\leftarrow B_N}^{-1}(K_j) .
+\]
+The text prints a union, and $K_N$ in place of $K_j$. With the intersection,
+$\widetilde K_N$ is a closed subset of the compact set $K_N$, and the projection
+of $\widetilde K_{N+1}$ is contained in $\widetilde K_N$, as the proof needs.
+
+The estimate that follows also has to be changed. A point of
+$G_N\setminus\widetilde K_N$ has, for some $j\le N$, its projection in
+$G_j\setminus K_j$. By the compatibility condition~(2.6),
+\[
+  \mu_{B_N}(G_N\setminus\widetilde K_N)
+  \le\sum_{j=1}^N\mu_{B_j}(G_j\setminus K_j)
+  \le\sum_{j=1}^N\frac\eps{2^{j+1}}<\frac\eps2 .
+\]
+(The text has $\frac\eps{2^N}$ on the right, which would mean that the losses of
+the first steps disappear.) Hence $\mu_{B_N}(\widetilde K_N)>\frac\eps2$, so
+$\widetilde K_N$ is not empty. This is all that the rest of the proof uses.
+\end{pitfall}
+
 \begin{pitfall}[Countably many coordinates]
-An event of an infinite product $\sigma$-algebra depends on at most
-countably many coordinates (Exercise~2.4.1(3)). So for uncountable index
-sets, ``boxes'' $\prod_\beta E_\beta$ with infinitely many non-trivial
-factors are usually \emph{not} measurable (Exercise~2.4.1(6)); the
-$\sigma$-algebra is generated by cylinders, which constrain finitely many
-coordinates.
+An event of an infinite product $\sigma$-algebra depends on at most countably
+many coordinates (Exercise~2.4.1(3)). A box $\prod_\beta E_\beta$ with
+$E_\beta\in\mathcal B_\beta$ is measurable if $E_\beta=X_\beta$ except for
+countably many $\beta$, since it is then a countable intersection of sets
+$\pi_\beta^{-1}(E_\beta)$. A non-empty box with $E_\beta\ne X_\beta$ for
+uncountably many $\beta$ is \emph{not} measurable; the solution of
+Exercise~2.4.1(6) shows it.
+
+For instance, in $\R^\R$ the set of the functions $x\colon\R\to\R$ with $0\le
+x(t)\le1$ for every $t$ is not in the product $\sigma$-algebra.
 \end{pitfall}
 
 \section{Exercises}
 
-\taohint{2.2.1}{Lipschitz implies uniformly continuous; a uniformly
-continuous function that is not Lipschitz.}{take $\delta=\eps/C$. On
-$[0,1]$, $\sqrt x$ is uniformly continuous (continuous on a compact set)
-but $\frac{\sqrt h-0}{h}\to\infty$.}
+\taohint{2.2.1}{Lipschitz functions are uniformly continuous. Find a uniformly
+continuous function from $[0,1]$ to $[0,1]$ that is not Lipschitz.}{if $C>0$ is
+a Lipschitz constant, take $\delta=\eps/C$. The function $x\mapsto\sqrt x$ is
+continuous on the compact set $[0,1]$, hence uniformly continuous; but
+$\frac{\sqrt h-\sqrt0}{h}=\frac1{\sqrt h}\to\infty$ as $h\to0$, $h>0$.}
 
-\taohint{2.2.2}{Total differentiability gives directional derivatives
-$D_vf(x_0)=v\cdot\nabla f(x_0)$.}{put $h=tv$ in the definition and divide
-by $t$; for $v=0$ both sides vanish.}
+\taohint{2.2.2}{If $f$ is totally differentiable at $x_0$, then every
+directional derivative exists at $x_0$, and $D_vf(x_0)=v\cdot\nabla
+f(x_0)$.}{let $v\ne0$. Put $tv$ in place of $h$ in the definition, with real
+$t\ne0$: the numerator $f(x_0+tv)-f(x_0)-t\,v\cdot\nabla f(x_0)$, divided by
+$|t||v|$, tends to $0$. Multiply by $\pm|v|$. For $v=0$ both sides are $0$. For
+$v=e_i$ this gives formula (2.3).}
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{2.2.3}{Continuous partial derivatives give total
@@ -94,38 +144,62 @@ If the partial derivatives of $f\colon\R^d\to\R$ exist everywhere and are
 continuous, show that $f$ is totally differentiable everywhere.
 \end{taoexercise}
 \solutionhead
-Fix $x$, let $h=(h_1,\dots,h_d)$, and let $y_k=x+(h_1,\dots,h_k,0,\dots,
-0)$, so $y_0=x$ and $y_d=x+h$. Between $y_{k-1}$ and $y_k$ only the $k$-th
-coordinate moves, so by the mean value theorem there is $z_k$ on the
-segment $[y_{k-1},y_k]$ with $f(y_k)-f(y_{k-1})=h_k\,\partial_kf(z_k)$, and
-$|z_k-x|\le|h|$. Summing,
+Fix $x\in\R^d$, and let $\nabla f(x)$ be the vector of the partial derivatives
+$\partial_kf(x)$. Let $h=(h_1,\dots,h_d)\ne0$.
+
+\emph{One coordinate at a time.} Let
+\[
+  y_k=x+(h_1,\dots,h_k,0,\dots,0)\qquad(k=0,1,\dots,d),
+\]
+so $y_0=x$ and $y_d=x+h$. Between $y_{k-1}$ and $y_k$ only the $k$-th
+coordinate changes. By the mean value theorem, applied to the function of this
+coordinate, there is a point $z_k$ on the segment from $y_{k-1}$ to $y_k$ with
+\[
+  f(y_k)-f(y_{k-1})=h_k\,\partial_kf(z_k).
+\]
+All these points satisfy $|z_k-x|\le|h|$.
+
+\emph{Summing.} The differences $f(y_k)-f(y_{k-1})$ add up to $f(x+h)-f(x)$. So
 \[
   \bigl|f(x+h)-f(x)-h\cdot\nabla f(x)\bigr|
-  \le\sum_{k=1}^d|h_k|\,|\partial_kf(z_k)-\partial_kf(x)|
-  \le|h|\sum_{k=1}^d\sup_{|z-x|\le|h|}|\partial_kf(z)-\partial_kf(x)|,
+  =\Bigl|\sum_{k=1}^dh_k\bigl(\partial_kf(z_k)-\partial_kf(x)\bigr)\Bigr|
+  \le|h|\sum_{k=1}^d\sup_{|z-x|\le|h|}|\partial_kf(z)-\partial_kf(x)| .
 \]
-and the last sum tends to $0$ as $h\to0$ by continuity of the
-$\partial_kf$. Formulas (2.2) and (2.3) then follow from 2.2.2.
+Divide by $|h|$ and let $h\to0$. Each of the $d$ suprema tends to $0$, because
+$\partial_kf$ is continuous at $x$. Therefore $f$ is totally differentiable at
+$x$, with gradient $\nabla f(x)$. Formulas (2.2) and (2.3) are Exercise~2.2.2.
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{2.2.4}{Directional derivatives without total
 differentiability}
-Let $f(x_1,x_2)=\frac{x_1x_2^2}{x_1^2+x_2^2}$ and $f(0,0)=0$. Show that all
-directional derivatives exist everywhere, but that $f$ is not totally
-differentiable at the origin.
+Let $f(x_1,x_2)=\frac{x_1x_2^2}{x_1^2+x_2^2}$ for $(x_1,x_2)\ne(0,0)$ and
+$f(0,0)=0$. Show that all directional derivatives exist everywhere, but that
+$f$ is not totally differentiable at the origin.
 \end{taoexercise}
 \solutionhead
-Away from the origin $f$ is a rational function with non-vanishing
-denominator, so it has continuous partial derivatives there, and is totally
-differentiable by 2.2.3. At the origin, for $v\ne0$ and $h\ne0$,
+\emph{Away from the origin} $f$ is a quotient of polynomials whose denominator
+does not vanish. So $f$ has continuous partial derivatives near each of these
+points, and the argument of Exercise~2.2.3, which only uses a ball around the
+point, shows that $f$ is totally differentiable there. By Exercise~2.2.2 all
+directional derivatives exist.
+
+\emph{At the origin}, let $v=(v_1,v_2)\ne0$ and let $h\ne0$ be real. Then
 \[
-  \frac{f(hv)-f(0)}h=\frac{h^3v_1v_2^2}{h\cdot h^2(v_1^2+v_2^2)}
-  =\frac{v_1v_2^2}{v_1^2+v_2^2},
+  \frac{f(hv)-f(0)}h
+  =\frac1h\cdot\frac{hv_1\cdot h^2v_2^2}{h^2(v_1^2+v_2^2)}
+  =\frac{v_1v_2^2}{v_1^2+v_2^2} .
 \]
-so $D_vf(0)=\frac{v_1v_2^2}{|v|^2}$ (and $D_0f(0)=0$). If $f$ were
-totally differentiable at $0$, then $D_vf(0)=v\cdot\nabla f(0)$ would be
-linear in $v$, with $\nabla f(0)=(D_{e_1}f(0),D_{e_2}f(0))=(0,0)$; but
-$D_{(1,1)}f(0)=\frac12\ne0$.
+This does not depend on $h$, so $D_vf(0)=\frac{v_1v_2^2}{v_1^2+v_2^2}$; and
+$D_0f(0)=0$.
+
+\emph{Not totally differentiable.} Suppose that $f$ is totally differentiable at
+the origin. By Exercise~2.2.2, $D_vf(0)=v\cdot\nabla f(0)$ for every $v$. The
+partial derivatives are $D_{(1,0)}f(0)=0$ and $D_{(0,1)}f(0)=0$, so
+$\nabla f(0)=(0,0)$ and $D_vf(0)=0$ for every $v$. But
+\[
+  D_{(1,1)}f(0)=\frac{1\cdot1^2}{1^2+1^2}=\frac12\ne0 ,
+\]
+a contradiction.
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{2.2.5}{A function orthogonal to all test functions
@@ -135,18 +209,36 @@ continuously differentiable $g$ with compact support. Show that $F=0$
 almost everywhere.
 \end{taoexercise}
 \solutionhead
-Let $\varphi(x)=c(1-|x|^2)^2$ for $|x|<1$ and $\varphi=0$ otherwise, with
-$c$ chosen so that $\int\varphi=1$; it is continuously differentiable,
-non-negative and supported in the closed unit ball. Let $x_0$ be a Lebesgue
-point of $F$ (almost every point is one, Exercise~1.6.14) and
-$g_r(x)=r^{-d}\varphi(\frac{x-x_0}r)$. Since $\int g_r=1$,
+The idea: test $F$ against functions $g$ of integral $1$ that are concentrated
+near a point $x_0$; then $\int Fg$ is close to $F(x_0)$.
+
+\emph{The test functions.} Let $\varphi(x)=c\,(1-|x|^2)^2$ for $|x|<1$ and
+$\varphi(x)=0$ for $|x|\ge1$, where the constant $c>0$ is chosen such that
+$\int\varphi=1$. Both $(1-|x|^2)^2$ and its gradient $-4(1-|x|^2)\,x$ tend to
+$0$ as $|x|\to1$. So $\varphi$ is continuously differentiable, with support in
+the closed unit ball. For $x_0\in\R^d$ and $r>0$ let
 \[
-  0=\int Fg_r=F(x_0)+\int(F(x)-F(x_0))g_r(x)\,dx,
+  g_r(x)=r^{-d}\,\varphi\Bigl(\frac{x-x_0}r\Bigr).
 \]
-and the last integral is at most $\|\varphi\|_\infty r^{-d}
-\int_{B(x_0,r)}|F-F(x_0)|$, which is $\|\varphi\|_\infty m(B(0,1))$ times the
-average of $|F-F(x_0)|$ over $B(x_0,r)$, and tends to $0$. Hence
-$F(x_0)=0$.
+The function $g_r$ is continuously differentiable, is $0$ outside $B(x_0,r)$,
+satisfies $0\le g_r\le c\,r^{-d}$, and $\int g_r=1$ by the change of variables
+$x=x_0+ry$.
+
+\emph{A Lebesgue point.} Let $x_0$ be a Lebesgue point of $F$, that is,
+\[
+  \frac1{m(B(x_0,r))}\int_{B(x_0,r)}|F(x)-F(x_0)|\,dx\longrightarrow0
+  \qquad(r\to0).
+\]
+As $F$ is locally integrable, almost every $x_0$ is a Lebesgue point
+(Theorem~1.6.19 and Exercise~1.6.14). By hypothesis $\int Fg_r=0$, and
+$\int F(x_0)g_r=F(x_0)$. Hence
+\[
+  |F(x_0)|=\Bigl|\int\bigl(F(x_0)-F(x)\bigr)g_r(x)\,dx\Bigr|
+  \le\frac c{r^d}\int_{B(x_0,r)}|F(x)-F(x_0)|\,dx .
+\]
+Since $m(B(x_0,r))=r^dm(B(0,1))$, the right side is $c\,m(B(0,1))$ times the
+average above, and tends to $0$ as $r\to0$. The left side does not depend on
+$r$; therefore $F(x_0)=0$. This holds for almost every $x_0$.
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{2.3.1}{No translation invariant random integer}
@@ -154,68 +246,138 @@ Show that there is no probability measure on $\Z$ (with all subsets
 measurable) invariant under translations.
 \end{taoexercise}
 \solutionhead
-Invariance gives $P(\{n\})=P(\{0\})=p$ for all $n$, and countable additivity
-gives $1=P(\Z)=\sum_{n\in\Z}p$, which is $0$ if $p=0$ and $+\infty$ if
-$p>0$.
+Suppose that $P$ is such a measure, and let $p=P(\{0\})$. The set $\{n\}$ is the
+translate of $\{0\}$ by $n$, so $P(\{n\})=p$ for every $n\in\Z$. By countable
+additivity,
+\[
+  1=P(\Z)=\sum_{n\in\Z}P(\{n\})=\sum_{n\in\Z}p .
+\]
+The sum on the right is $0$ if $p=0$ and $+\infty$ if $p>0$, never $1$: a
+contradiction.
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{2.3.2}{No translation invariant random real}
-Show that there is no probability measure on the Lebesgue sets of $\R$
-invariant under translations.
+Show that there is no probability measure on the Lebesgue measurable subsets of
+$\R$ invariant under translations.
 \end{taoexercise}
 \solutionhead
-The same argument with the intervals $[n,n+1)$: $P([n,n+1))=P([0,1))=p$,
-and $1=P(\R)=\sum_{n\in\Z}p\in\{0,+\infty\}$.
+Suppose that $P$ is such a measure, and let $p=P([0,1))$. The interval
+$[n,n+1)$ is the translate of $[0,1)$ by $n$, so $P([n,n+1))=p$ for every
+$n\in\Z$. These intervals are disjoint with union $\R$; hence
+\[
+  1=P(\R)=\sum_{n\in\Z}P([n,n+1))=\sum_{n\in\Z}p ,
+\]
+which is $0$ or $+\infty$, as in Exercise~2.3.1: a contradiction.
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{2.4.1}{Infinite product $\sigma$-algebras}
-For measurable spaces $(X_\alpha,\mathcal B_\alpha)_{\alpha\in A}$ and
-$\mathcal B_B=\bigotimes_{\beta\in B}\mathcal B_\beta$ for $B\subset A$,
-show: (1) $\mathcal B_A$ is the coarsest $\sigma$-algebra making all
-$\pi_\beta$ measurable; (2) each $\pi_B$ is measurable; (3) every
-$E\in\mathcal B_A$ is $\pi_B^{-1}(E_B)$ for a countable $B$ and
-$E_B\in\mathcal B_B$; (4) the same for measurable functions; (5) for
-countable $A$, $\mathcal B_A$ is generated by the boxes $\prod_\beta
-E_\beta$; (6) for uncountable $A$ and non-trivial $\mathcal B_\alpha$ it is
-not; (7), (8) sections of measurable sets and functions are measurable.
+Let $(X_\alpha,\mathcal B_\alpha)_{\alpha\in A}$ be measurable spaces. For
+$B\subset A$ let $X_B=\prod_{\beta\in B}X_\beta$, with the product
+$\sigma$-algebra $\mathcal B_B=\prod_{\beta\in B}\mathcal B_\beta$, and let
+$\pi_\beta\colon X_A\to X_\beta$ and $\pi_B\colon X_A\to X_B$ be the
+projections. Show:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\mathcal B_A$ is the coarsest $\sigma$-algebra for which all
+        $\pi_\beta$ are measurable.
+  \item Each $\pi_B$ is measurable.
+  \item Every $E\in\mathcal B_A$ is of the form $\pi_B^{-1}(E_B)$ with an at
+        most countable $B$ and $E_B\in\mathcal B_B$.
+  \item Every measurable $f\colon X_A\to[0,+\infty]$ is of the form
+        $f_B\circ\pi_B$ with an at most countable $B$ and a measurable $f_B$.
+  \item If $A$ is at most countable, $\mathcal B_A$ is generated by the boxes
+        $\prod_{\beta\in A}E_\beta$ with $E_\beta\in\mathcal B_\beta$.
+  \item If $A$ is uncountable and no $\mathcal B_\alpha$ is
+        $\{\varnothing,X_\alpha\}$, then $\mathcal B_A$ is not generated by
+        these boxes.
+  \item Sections of a set of $\mathcal B_A$, with the coordinates outside $B$
+        fixed, are in $\mathcal B_B$.
+  \item The same for a measurable $f\colon X_A\to[0,+\infty]$.
+\end{enumerate}
 \end{taoexercise}
 \solutionhead
-(1) $\mathcal B_A$ is generated by the sets $\pi_\beta^{-1}(E_\beta)$, which
-is exactly what measurability of all the $\pi_\beta$ requires.
+By definition $\mathcal B_A$ is generated by the sets $\pi_\beta^{-1}(E_\beta)$
+with $\beta\in A$ and $E_\beta\in\mathcal B_\beta$. We call them \emph{the
+generators}. A map into $(X_A,\mathcal B_A)$ is measurable as soon as the
+preimages of the generators are measurable.
 
-(2) For $\beta\in B$, $\pi_\beta^{-1}$ of a generator $\pi_{\beta\leftarrow
-B}^{-1}(E_\beta)$ of $\mathcal B_B$ is the generator
-$\pi_\beta^{-1}(E_\beta)$ of $\mathcal B_A$, since $\pi_{\beta\leftarrow B}
-\circ\pi_B=\pi_\beta$; checking on generators suffices.
+For $C\subset B\subset A$, let $\pi_{C\leftarrow B}\colon X_B\to X_C$ be the
+projection; then $\pi_{C\leftarrow B}\circ\pi_B=\pi_C$.
 
-(3) Let $\mathcal C$ be the family of sets $\pi_B^{-1}(E_B)$ with $B$
-countable and $E_B\in\mathcal B_B$. It contains the generators (take
-$B=\{\beta\}$) and complements. If $E_n=\pi_{B_n}^{-1}(E_{B_n})$, let
-$B=\bigcup_nB_n$, still countable; then $E_n=\pi_B^{-1}\bigl(\pi_{B_n
-\leftarrow B}^{-1}(E_{B_n})\bigr)$ with $\pi_{B_n\leftarrow B}^{-1}(E_{B_n})
-\in\mathcal B_B$ by (2) applied to $X_B$, and $\bigcup_nE_n=\pi_B^{-1}(
-\bigcup_n\pi_{B_n\leftarrow B}^{-1}(E_{B_n}))$. So $\mathcal C$ is a
-$\sigma$-algebra, and $\mathcal B_A\subset\mathcal C$.
+(1) The maps $\pi_\beta$ are measurable for a $\sigma$-algebra $\mathcal F$ on
+$X_A$ if and only if $\mathcal F$ contains all the generators, that is, if and
+only if $\mathcal F\supset\mathcal B_A$.
 
-(4) A measurable $f$ is a pointwise limit of simple functions $f_n$, each
-depending through (3) on countably many coordinates. With $B$ the union of
-these countable sets, $f_n=g_n\circ\pi_B$ for $\mathcal B_B$-simple $g_n$,
-and $f_B=\limsup_ng_n$ satisfies $f=f_B\circ\pi_B$.
+(2) The generators of $\mathcal B_B$ are the sets
+$\pi_{\{\beta\}\leftarrow B}^{-1}(E_\beta)$ with $\beta\in B$. Their preimages
+are measurable:
+\[
+  \pi_B^{-1}\bigl(\pi_{\{\beta\}\leftarrow B}^{-1}(E_\beta)\bigr)
+  =\pi_\beta^{-1}(E_\beta)\in\mathcal B_A .
+\]
 
-(5) If $A$ is countable, a box is the countable intersection
-$\bigcap_\beta\pi_\beta^{-1}(E_\beta)$, so it is in $\mathcal B_A$; and each
-generator $\pi_\beta^{-1}(E_\beta)$ is a box (all other factors equal to
-$X_\alpha$).
+(3) Let $\mathcal C$ be the family of the sets $\pi_B^{-1}(E_B)$ with $B$ at
+most countable and $E_B\in\mathcal B_B$. We show that $\mathcal C$ is a
+$\sigma$-algebra that contains the generators; then $\mathcal
+B_A\subset\mathcal C$.
+\begin{itemize}
+  \item \emph{Generators.} Take $B=\{\beta\}$.
+  \item \emph{Complements.}
+        $X_A\setminus\pi_B^{-1}(E_B)=\pi_B^{-1}(X_B\setminus E_B)$.
+  \item \emph{Countable unions.} Let $E_n=\pi_{B_n}^{-1}(D_n)$ with
+        $D_n\in\mathcal B_{B_n}$, for $n\ge1$. The set $B=\bigcup_nB_n$ is at
+        most countable. By (2), applied to $X_B$ in place of $X_A$, the set
+        $\widetilde D_n=\pi_{B_n\leftarrow B}^{-1}(D_n)$ is in $\mathcal B_B$;
+        and $E_n=\pi_B^{-1}(\widetilde D_n)$. Hence
+        \[
+          \bigcup_nE_n=\pi_B^{-1}\Bigl(\bigcup_n\widetilde D_n\Bigr)
+          \in\mathcal C .
+        \]
+\end{itemize}
 
-(6) Choose $E_\alpha\in\mathcal B_\alpha$ with $\varnothing\ne E_\alpha\ne
-X_\alpha$ for every $\alpha$, and let $E=\prod_\alpha E_\alpha$, non-empty by
-the axiom of choice. If $E=\pi_B^{-1}(E_B)$ with $B$ countable, pick
-$\alpha\notin B$ and $x\in E$, and change the coordinate $x_\alpha$ into a
-point of $X_\alpha\setminus E_\alpha$: the new point has the same
-projection to $X_B$, so it lies in $E$, which it does not. So boxes are not
-all in $\mathcal B_A$, and they generate a strictly larger $\sigma$-algebra.
+(4) There are unsigned simple functions
+$f_n=\sum_ic_{n,i}\ind_{E_{n,i}}$, with $E_{n,i}\in\mathcal B_A$, that converge
+to $f$ at every point. By (3) each $E_{n,i}$ depends on an at most countable set
+of coordinates. Let $B$ be the union of these sets of coordinates, for all $n$ and
+$i$; it is at most countable. As in the last item of (3), $E_{n,i}=
+\pi_B^{-1}(D_{n,i})$ with $D_{n,i}\in\mathcal B_B$. Put
+\[
+  g_n=\sum_ic_{n,i}\ind_{D_{n,i}},\qquad f_B=\limsup_{n\to\infty}g_n .
+\]
+Then $f_n=g_n\circ\pi_B$, the function $f_B$ is $\mathcal B_B$-measurable, and
+$f=\limsup_nf_n=f_B\circ\pi_B$.
 
-(7), (8) The map $x_B\mapsto(x_B,x_{A\setminus B})$ from $X_B$ to $X_A$ is
-measurable: the preimage of $\pi_\beta^{-1}(E_\beta)$ is
-$\pi_\beta^{-1}(E_\beta)\subset X_B$ if $\beta\in B$, and $\varnothing$ or
-$X_B$ otherwise. Sections are preimages under this map.
+(5) For any $A$, a generator $\pi_\beta^{-1}(E_\beta)$ is a box: its other
+factors are the whole spaces. So the $\sigma$-algebra generated by the boxes
+contains $\mathcal B_A$. If $A$ is at most countable, a box is a countable intersection
+of generators,
+\[
+  \prod_{\beta\in A}E_\beta=\bigcap_{\beta\in A}\pi_\beta^{-1}(E_\beta)
+  \in\mathcal B_A ,
+\]
+and the two $\sigma$-algebras are equal.
+
+(6) For every $\alpha\in A$ choose $E_\alpha\in\mathcal B_\alpha$ with
+$\varnothing\ne E_\alpha\ne X_\alpha$. The box $E=\prod_\alpha E_\alpha$ is not
+empty, by the axiom of choice. Suppose that $E\in\mathcal B_A$. By (3),
+$E=\pi_B^{-1}(E_B)$ with an at most countable $B$. As $A$ is uncountable, there
+is an $\alpha\in A\setminus B$.
+
+Take $x\in E$, and let $y$ be the point obtained from $x$ by replacing the
+coordinate $x_\alpha$ by a point of $X_\alpha\setminus E_\alpha$. Then
+$\pi_B(y)=\pi_B(x)\in E_B$, so $y\in E$. But $y_\alpha\notin E_\alpha$, so
+$y\notin E$: a contradiction. So the box $E$ is not in $\mathcal B_A$, and the
+boxes generate a strictly larger $\sigma$-algebra.
+
+(7), (8) Fix $w=(w_\alpha)_{\alpha\in A\setminus B}$ in $X_{A\setminus B}$, and
+let $s\colon X_B\to X_A$ be the map that completes a point of $X_B$ by the
+coordinates $w_\alpha$. The preimage under $s$ of a generator
+$\pi_\beta^{-1}(E_\beta)$ of $\mathcal B_A$ is
+\begin{itemize}
+  \item the generator $\pi_{\{\beta\}\leftarrow B}^{-1}(E_\beta)$ of
+        $\mathcal B_B$, if $\beta\in B$;
+  \item the whole of $X_B$ if $\beta\notin B$ and $w_\beta\in E_\beta$, and
+        $\varnothing$ if $\beta\notin B$ and $w_\beta\notin E_\beta$.
+\end{itemize}
+So $s$ is measurable. The section of a set $E\in\mathcal B_A$ is $s^{-1}(E)$,
+and the section of a measurable $f$ is $f\circ s$; therefore both are
+measurable.
