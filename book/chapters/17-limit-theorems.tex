@@ -364,13 +364,13 @@ function of $\mathcal N(0,1)$. The central limit theorem of
 $2(1-\Phi(4))\approx6.3\cdot10^{-5}$.
 \end{example}
 
-Independence is not needed for the weak law, only zero correlation. But some
-hypothesis of this kind is necessary: if all $X_k$ are the same variable $X$,
-then $\frac{S_n}n=X$ for every $n$, and nothing is averaged.
+Independence is not needed for the weak law, only zero correlation. But this
+hypothesis cannot simply be dropped: if all $X_k$ are the same variable $X$, for
+instance one fair sign, then $\frac{S_n}n=X$ for every $n$. Nothing is averaged,
+and $\frac{S_n}n$ does not converge to $\mu$.
 
-The proof uses finite variances. The strong law removes both
-the variance assumption and the restriction to convergence in probability,
-for i.i.d.\ variables.
+The proof uses finite variances. For i.i.d.\ variables, the strong law removes
+this assumption, and gives almost sure convergence.
 
 % =====================================================================
 \section{The strong law of large numbers}
@@ -1083,8 +1083,8 @@ random variable is the limit of $T_n(\omega)$. What converges is
 probabilities such as $\Prob(a<T_n\le b)$, to $\Phi(b)-\Phi(a)$.
 
 \emph{Without a finite variance the conclusion can fail.} For i.i.d.\ Cauchy
-variables, $\frac{S_n}n$ has the same Cauchy law for every $n$
-(\cref{limit-theorems:exr:cauchy}). No other normalisation helps: there are no
+variables, which do not even have a mean, $\frac{S_n}n$ has the same Cauchy law
+for every $n$ (\cref{limit-theorems:exr:cauchy}). No other normalisation helps: there are no
 numbers $a_n>0$ and $b_n$ such that $(S_n-b_n)/a_n$ has a limit law
 $\mathcal N(m,s^2)$ with $s>0$.
 
