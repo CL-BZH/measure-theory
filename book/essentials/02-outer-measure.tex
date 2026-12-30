@@ -23,7 +23,8 @@ boxes, when each box costs its volume.}
 \end{essdef}
 
 \begin{essthm}[3]{Properties of outer measure}{outer-measure:prop:properties}
-Let $E,F,E_1,E_2,\dots$ be any subsets of $\R^d$.
+Let $\mout$ be Lebesgue outer measure on $\R^d$, and let $E,F,E_1,E_2,\dots$ be
+any subsets of $\R^d$.
 \begin{tight}
   \item \emph{Empty set:} $\mout(\varnothing)=0$.
   \item \emph{Monotonicity:} if $E\subset F$, then $\mout(E)\le\mout(F)$.
@@ -41,7 +42,9 @@ the plane, by $8$ in space.
 
 \begin{essproof}[2]{countable subadditivity, the $\eps/2^n$ trick}
   {outer-measure:prop:properties}
-Let $E_1,E_2,\dots\subset\R^d$. We show that
+The Lebesgue outer measure $\mout(E)$ is the infimum of the total volumes of the
+countable families of boxes that cover $E$. Let $E_1,E_2,\dots\subset\R^d$. We
+show that
 $\mout\bigl(\bigcup_nE_n\bigr)\le\sum_n\mout(E_n)$. If some $\mout(E_n)$ is
 infinite, there is nothing to prove.
 
@@ -98,7 +101,8 @@ closed intervals of length $3^{-n}$. The Cantor set is
 \]
 \begin{tight}
   \item $C$ is \emph{closed}, as an intersection of closed sets.
-  \item $C$ is \emph{null}: $\mout(C)\le(\frac23)^n$ for every $n$.
+  \item $C$ is \emph{null}: its outer measure is at most
+        $2^n\cdot3^{-n}=(\frac23)^n$ for every $n$, hence $0$.
   \item $C$ is \emph{uncountable}: every number $\sum_{k\ge1}a_k3^{-k}$ with all
         digits $a_k\in\{0,2\}$ lies in $C$, and different digit sequences give
         different numbers.
@@ -162,9 +166,14 @@ $\mout([a,b])=b-a>0$ (\bk{outer-measure:cor:uncountable}).
 
 \begin{essproof}[2]{a box cannot be covered more cheaply}
   {outer-measure:thm:elementary}
-Let $B\subset\R^d$ be a box of volume $\vol B>0$. Since $B$ covers itself,
-$\mout(B)\le\vol B$. For the converse let $R_1,R_2,\dots$ be boxes that cover
-$B$, and let $0<\eps<\vol B$.
+Let $B\subset\R^d$ be a box of volume $\vol B$. The Lebesgue outer measure
+$\mout(B)$ is the infimum of the total volumes of the countable families of
+boxes that cover $B$; we show that $\mout(B)=\vol B$.
+
+Since $B$ covers itself, $\mout(B)\le\vol B$. This is enough if $\vol B=0$.
+
+Suppose that $\vol B>0$. Let $R_1,R_2,\dots$ be boxes that cover $B$, and let
+$0<\eps<\vol B$. We show that $\sum_k\vol{R_k}\ge\vol B-2\eps$.
 
 \emph{Step 1: a compact set inside $B$.} Shrink $B$ slightly: there is a closed
 box $K\subset B$ with $\vol K\ge\vol B-\eps$. It is closed and bounded, hence
@@ -185,11 +194,13 @@ Letting $\eps\to0$, every cover of $B$ costs at least $\vol B$; hence
 $\mout(B)\ge\vol B$.
 \end{essproof}
 
+\Needspace{12\baselineskip}
 \begin{essthm}[1]{Comparison with Jordan measure}{outer-measure:cor:jordan}
 Let $E\subset\R^d$ be bounded. Its Jordan inner measure $\Jin(E)$ is the
 supremum of the volumes of the finite unions of boxes contained in $E$, and its
-Jordan outer measure $\Jout(E)$ is the infimum of the volumes of the finite unions of
-boxes that contain $E$. Then
+Jordan outer measure $\Jout(E)$ is the infimum of the volumes of the finite
+unions of boxes that contain $E$. The Lebesgue outer measure $\mout(E)$ lies
+between them:
 \[
   \Jin(E)\le\mout(E)\le\Jout(E).
 \]
@@ -216,7 +227,8 @@ probability $1$.
 
 \begin{essthm}[2]{Separated sets}{outer-measure:lem:separated}
 Let $E,F\subset\R^d$ be non-empty sets at positive distance:
-$\operatorname{dist}(E,F)=\inf\{|x-y|:x\in E,\ y\in F\}>0$. Then
+$\operatorname{dist}(E,F)=\inf\{|x-y|:x\in E,\ y\in F\}>0$. Then Lebesgue outer
+measure is additive for $E$ and $F$:
 \[
   \mout(E\cup F)=\mout(E)+\mout(F).
 \]
@@ -231,7 +243,8 @@ distance (\bk{measurable-sets:lem:compact-distance}).
 \begin{essthm}[2]{Almost disjoint boxes}{outer-measure:lem:almost-disjoint}
 Boxes $B_1,B_2,\dots$ of $\R^d$ are almost disjoint if their interiors are
 pairwise disjoint; they may share parts of their boundaries, which are null
-(\bk{outer-measure:lem:interior-box}). For such boxes
+(\bk{outer-measure:lem:interior-box}). For such boxes, of volumes $\vol{B_k}$,
+the Lebesgue outer measure of the union is
 \[
   \mout\Bigl(\bigcup_{k=1}^\infty B_k\Bigr)=\sum_{k=1}^\infty\vol{B_k} .
 \]
@@ -239,6 +252,7 @@ pairwise disjoint; they may share parts of their boundaries, which are null
 $(0,1]$, and $\sum_{k\ge1}\bigl(\frac1k-\frac1{k+1}\bigr)=1$.
 \end{essthm}
 
+\Needspace{16\baselineskip}
 \begin{essthm}[2]{Open sets are unions of dyadic cubes}
   {outer-measure:lem:open-dyadic}
 A dyadic cube of generation $n\ge0$ in $\R^d$ is a closed cube of side $2^{-n}$,
@@ -251,7 +265,7 @@ disjoint (\bk{outer-measure:lem:nesting}).
 
 Every open set $U\subset\R^d$ is a countable union of dyadic cubes with pairwise
 disjoint interiors: take the largest dyadic cubes contained in $U$. So
-$\mout(U)$ is the sum of the volumes of these cubes.
+the Lebesgue outer measure $\mout(U)$ is the sum of the volumes of these cubes.
 
 \emph{Example.} $(0,1)$ is the union of the intervals $[2^{-n},2^{-n+1}]$ and
 $[1-2^{-n+1},1-2^{-n}]$, $n\ge2$, of total length
@@ -259,7 +273,8 @@ $\sum_{n\ge2}2\cdot2^{-n}=1$ (\bk{outer-measure:ex:dyadic-interval}).
 \end{essthm}
 
 \begin{essthm}[2]{Outer regularity}{outer-measure:prop:outer-regular}
-For every set $E\subset\R^d$, measurable or not,
+Let $\mout$ be Lebesgue outer measure. For every set $E\subset\R^d$, measurable
+or not,
 \[
   \mout(E)=\inf\{\mout(U):\ U\text{ open},\ U\supset E\}.
 \]
@@ -293,6 +308,7 @@ sets: there is a $G_\delta$ set $G\supset E$ with $\mout(G)=\mout(E)$
 \end{tight}
 \end{esspitfall}
 
+\Needspace{18\baselineskip}
 \begin{essexercises}
 \begin{tight}
   \item \exr{outer-measure:exr:graphs}: the graph of a continuous function

@@ -47,7 +47,7 @@ The collection $\mathcal L(\R^d)$ of Lebesgue measurable subsets of $\R^d$ is a
 $\sigma$-algebra on $\R^d$. It contains every open set, every closed set and
 every null set.
 
-\emph{The path of the proof.}
+\emph{The path of the proof} ($\mout$ is Lebesgue outer measure).
 \begin{tight}
   \item Countable unions: if $U_n\supset E_n$ is open and
         $\mout(U_n\setminus E_n)\le\eps/2^n$, then $\bigcup_nU_n$ is open, and
@@ -183,6 +183,7 @@ $E+x$, $\lambda E$ and $-E$ are Lebesgue measurable, and
 
 \begin{essthm}[2]{Characterisations of measurable sets}
   {measurable-sets:thm:equivalent}
+Let $\mout$ be Lebesgue outer measure; a set is null if its outer measure is $0$.
 For a set $E\subset\R^d$ the following are equivalent.
 \begin{tight}
   \item \emph{Almost open:} $E$ is Lebesgue measurable, that is, for every
@@ -240,8 +241,10 @@ set by a null set.
 measurable or not, is contained in a countable intersection $G$ of open sets
 with
 \[
-  m(G)=\mout(A).
+  m(G)=\mout(A),
 \]
+where $m$ is Lebesgue measure and $\mout$ Lebesgue outer measure.
+
 If $A$ is not measurable, then $G\setminus A$ is not null, although $G$ and $A$
 have the same outer measure.
 \end{essthm}
@@ -251,7 +254,7 @@ The \emph{Lebesgue inner measure} of $E\subset\R^d$ is
 \[
   m_*(E)=\sup\{m(F):\ F\subset E,\ F\text{ closed}\}.
 \]
-Always $m_*(E)\le\mout(E)$. If $\mout(E)<\infty$, then $E$ is Lebesgue
+Always $m_*(E)\le\mout(E)$, the Lebesgue outer measure of $E$. If $\mout(E)<\infty$, then $E$ is Lebesgue
 measurable if and only if $m_*(E)=\mout(E)$.
 
 The hypothesis $\mout(E)<\infty$ cannot be dropped: if $V\subset[0,1]$ is not
@@ -300,8 +303,8 @@ $+\infty$ if $m(V)>0$. Hence $V$ is not measurable.
   \item \emph{No measure on all subsets of $\R$.} There is no function
         from all subsets of $\R$ to $[0,\infty]$ that is countably additive,
         translation invariant, and gives every interval its length.
-  \item \emph{Outer measure is not additive.} There are disjoint sets
-        $E,F\subset[0,1]$ with $\mout(E\cup F)<\mout(E)+\mout(F)$
+  \item \emph{Lebesgue outer measure $\mout$ is not additive.} There are
+        disjoint sets $E,F\subset[0,1]$ with $\mout(E\cup F)<\mout(E)+\mout(F)$
         (\bk{measurable-sets:cor:not-additive}).
   \item \emph{Non-measurable sets are everywhere.} Every set $E\subset\R$ with
         $\mout(E)>0$ contains a non-measurable set
@@ -323,7 +326,8 @@ general
   F(x)=\tfrac12F(3x)\ \text{ on }\bigl[0,\tfrac13\bigr],\qquad
   F(x)=\tfrac12+\tfrac12F(3x-2)\ \text{ on }\bigl[\tfrac23,1\bigr].
 \]
-So $F'=0$ at every point outside $C$, that is, almost everywhere; and yet $F$
+So $F'=0$ at every point of $[0,1]\setminus C$, that is, almost everywhere on
+$[0,1]$; and yet $F$
 increases from $0$ to $1$. All the increase takes place on the null set $C$.
 \end{essex}
 

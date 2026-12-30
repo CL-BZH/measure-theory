@@ -27,8 +27,12 @@ of rectangles that reach over it.}
 \end{essdef}
 
 \begin{essthm}[1]{Refining a partition}{why-measure:lem:refine}
-Let $f\colon[a,b]\to\R$ be bounded. If a partition $Q$ of $[a,b]$ contains all
-the points of a partition $P$, then
+Let $f\colon[a,b]\to\R$ be bounded. For a partition $P$ of $[a,b]$ let $L(f,P)$
+and $U(f,P)$ be the lower and upper Darboux sums: the sums over the cells of $P$
+of the infimum, respectively the supremum, of $f$ on the cell times the length
+of the cell.
+
+If a partition $Q$ of $[a,b]$ contains all the points of $P$, then
 \[
   L(f,P)\le L(f,Q)\le U(f,Q)\le U(f,P).
 \]
@@ -45,8 +49,9 @@ $\frac{37}8$: the integral $\frac83$ is trapped more tightly.
 A bounded function $f\colon[a,b]\to\R$ is Riemann integrable if and only
 if for every $\eps>0$ there is a partition $P$ of $[a,b]$ with
 \[
-  U(f,P)-L(f,P)<\eps .
+  U(f,P)-L(f,P)<\eps ,
 \]
+where $U(f,P)$ and $L(f,P)$ are the upper and lower Darboux sums of $f$ for $P$.
 \inwords{one good partition for each $\eps$ is enough; no supremum over all
 partitions has to be computed.}
 \end{essthm}
@@ -90,7 +95,8 @@ continuous on $[c,1]$ (\bk{why-measure:ex:sin}).
 \end{essmethod}
 
 \begin{essdef}[2]{Improper integral}{why-measure:def:improper}
-Let $a<b\le+\infty$, and let $f\colon[a,b)\to\R$ be Riemann integrable on
+Let $a\in\R$ and $a<b\le+\infty$, and let $f\colon[a,b)\to\R$ be Riemann
+integrable on
 $[a,c]$ for every $c$ with $a<c<b$. The improper integral of $f$ on $[a,b)$
 \emph{converges} if the limit
 \[
@@ -197,7 +203,7 @@ Let $f=1$ on $[0,1)$, $f=3$ on $[1,2)$ and $f=1$ on $[2,4]$.
         $[1,2)$, of length $1$: $1\cdot3+3\cdot1=6$.
 \end{tight}
 The second way only needs the lengths of sets defined by the values of $f$.
-For a general $f$ these sets are not finite unions of intervals. So the first
+For a general $f$ these sets need not be finite unions of intervals. So the first
 task is to measure sets; the integral follows.
 \end{essex}
 
@@ -221,7 +227,7 @@ $r_1,r_2,\dots$ are the rationals of $[0,1]$, countable additivity gives
 \[
   \Prob(X\in\Q)=\sum_{k=1}^\infty\Prob(X=r_k)=0 ,
 \]
-and finite additivity gives nothing.
+whereas finite additivity does not determine this probability.
 \end{essthm}
 
 \esssection{Elementary measure and Jordan measure}
@@ -247,8 +253,9 @@ so it is not the disk (\bk{why-measure:ex:disk-not-elementary}).
 
 \Needspace{15\baselineskip}
 \begin{essdef}[1]{Elementary measure}{why-measure:def:elementary-measure}
-If $E\subset\R^d$ is the union of pairwise disjoint boxes $B_1,\dots,B_k$, its
-elementary measure is
+A box in $\R^d$ is a product of $d$ bounded intervals, and its volume $\vol B$ is
+the product of their lengths. If $E\subset\R^d$ is the union of pairwise
+disjoint boxes $B_1,\dots,B_k$, its elementary measure is
 \[
   \mel(E)=\vol{B_1}+\dots+\vol{B_k} .
 \]
@@ -265,8 +272,11 @@ $6+6-1=11$.
 \end{essdef}
 
 \begin{essdef}[2]{Jordan measure}{why-measure:def:jordan}
-Let $E\subset\R^d$ be bounded. An elementary set is a finite union of boxes,
-and $\mel$ denotes its volume. The Jordan inner and outer measures of $E$ are
+An elementary set $A\subset\R^d$ is a finite union of boxes (products of $d$
+bounded intervals). Its volume $\mel(A)$ is the sum of the volumes of disjoint
+boxes into which it is cut.
+
+Let $E\subset\R^d$ be bounded. The Jordan inner and outer measures of $E$ are
 \begin{align*}
   \Jin(E)&=\sup\{\mel(A):A\text{ elementary},\ A\subset E\},\\
   \Jout(E)&=\inf\{\mel(B):B\text{ elementary},\ B\supset E\}.
@@ -285,6 +295,10 @@ the triangle is Jordan measurable, of measure $\frac12$
 \end{essdef}
 
 \begin{essthm}[1]{Properties of Jordan measure}{why-measure:prop:jordan}
+A bounded set $E\subset\R^d$ is Jordan measurable if the supremum of the volumes
+of the finite unions of boxes contained in $E$ equals the infimum of the volumes
+of the finite unions of boxes that contain $E$; the common value is $\Jm(E)$.
+
 Let $E,F\subset\R^d$ be Jordan measurable. Then $E\cup F$, $E\cap F$,
 $E\setminus F$ and every translate $E+x$ are Jordan measurable, and
 \begin{tight}
@@ -303,9 +317,15 @@ Let $f\colon[a,b]\to[0,\infty)$ be bounded, and let
 \[
   \Omega_f=\{(x,t)\in\R^2:a\le x\le b,\ 0\le t\le f(x)\}
 \]
-be the region under its graph. The lower integral of $f$ (the supremum of its
-lower Darboux sums) is the Jordan inner measure $\Jin(\Omega_f)$, and the upper
-integral is the Jordan outer measure $\Jout(\Omega_f)$.
+be the region under its graph.
+
+The lower integral of $f$ (the supremum of its lower Darboux sums) is the Jordan
+inner measure $\Jin(\Omega_f)$, the supremum of the areas of the finite unions
+of rectangles contained in $\Omega_f$.
+
+The upper integral of $f$ (the infimum of its upper Darboux sums) is the Jordan
+outer measure $\Jout(\Omega_f)$, the infimum of the areas of the finite unions of
+rectangles that contain $\Omega_f$.
 
 So $f$ is Riemann integrable if and only if $\Omega_f$ is Jordan measurable,
 and then
@@ -319,6 +339,11 @@ measurable, of area $\pi$ (\bk{why-measure:ex:disk-proof}).
 
 \Needspace{26\baselineskip}
 \begin{essthm}[3]{Where Jordan measure stops}{why-measure:prop:jordan-stops}
+For a bounded set $E\subset\R$, the Jordan inner measure $\Jin(E)$ is the
+supremum of the lengths of the finite unions of intervals contained in $E$, and
+the Jordan outer measure $\Jout(E)$ is the infimum of the lengths of those that
+contain $E$; $E$ is Jordan measurable if $\Jin(E)=\Jout(E)$.
+
 Every single point has Jordan measure $0$. But the countable union
 $\Q\cap[0,1]$ of points is not Jordan measurable:
 \[
