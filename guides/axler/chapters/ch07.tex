@@ -20,7 +20,8 @@ Axler & The book \\
 7A Inclusions on finite measure spaces (7.10) &
   Corollary~\bookref{lp:cor:inclusions} \\
 7A Formula for $\|f\|_p$ (7.12) &
-  Theorem~\bookref{lp:thm:duality}, Step~1 of the proof \\
+  Theorem~\bookref{lp:thm:duality}, Step~1 of the proof (for an exponent
+  $p>1$ in 7.12) \\
 7A Approximation in $\mathcal L^p$ (Exercises~7A.17--7A.19) &
   Proposition~\bookref{lp:prop:dense} \\
 7B $L^p(\mu)$, a space of classes (7.15--7.18) &
@@ -140,8 +141,9 @@ $(1,\dots,1)$: $\sum_ka_k\le\bigl(\sum_ka_k^5\bigr)^{1/5}n^{4/5}$.}
 
 \axhint{7A.4}{Prove H\"older's inequality for $p=1$ and $p=\infty$.}{let $p=1$
 and $\|h\|_\infty<\infty$. Then $|fh|\le|f|\,\|h\|_\infty$ almost everywhere;
-integrate. If $\|h\|_\infty=\infty$ and $\|f\|_1=0$, both sides are $0$. For
-$p=\infty$ exchange $f$ and $h$.}
+integrate. If $\|h\|_\infty=\infty$, the right side is $\infty$ for
+$\|f\|_1>0$, and both sides are $0$ for $\|f\|_1=0$. For $p=\infty$ exchange $f$
+and $h$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{7A.5}{Equality in H\"older's inequality}
@@ -547,7 +549,8 @@ that this can fail (b) for $p=1$ and (c) for $p=\infty$.
 \solutionhead
 In words: the midpoint of two different points of a sphere with centre $0$ is
 strictly inside the ball, if $1<p<\infty$. \Cref{ax:fig:unit-circles} shows this
-for $\R^2$, that is, for counting measure on two points.\withnextfigure
+in $\R^2$ (counting measure on two points) for $p=2$, and how it fails for $p=1$
+and $p=\infty$.\withnextfigure
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.35]
@@ -619,8 +622,9 @@ f=\tilde 0$.}
 
 \axhint{7B.8}{Prove 7.20 for $p=\infty$.}{for each pair $j,k$ the set where
 $|f_j-f_k|>\|f_j-f_k\|_\infty$ is null. Outside the union of these countably
-many sets the sequence is uniformly Cauchy; so it converges uniformly there, to
-a bounded function. Let $f$ be this limit, and $0$ on the union.}
+many sets the sequence is uniformly Cauchy, so it converges uniformly there. Let
+$f$ be this limit, and $0$ on the union. Then $\|f-f_j\|_\infty\to0$, and
+$\|f\|_\infty\le\|f-f_j\|_\infty+\|f_j\|_\infty<\infty$ for large $j$.}
 
 \axhint{7B.9}{Prove 7.20 for $0<p<1$.}{replace norms by $\|\cdot\|_p^p$, for
 which the triangle inequality is Exercise~7B.6. Choose a subsequence with
