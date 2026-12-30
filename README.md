@@ -85,25 +85,25 @@ means that the textbook does not treat the topic.
 | Riemann integral and its failures | 1 | 1A–1B | 1.1.3 | 1.2 |
 | Why countable additivity; choosing a number at random | 1 | — | — | 1.3 |
 | Elementary measure, Jordan measure | 1 | — | 1.1.1–1.1.2 | — |
-| Lebesgue outer measure, null sets, Cantor set | 2 | 2A | 1.2 (opening), 1.2.1 | 2.1–2.2 |
-| Lebesgue measurable sets, Borel sets of ℝ | 3 | 2D | 1.2.2 | 2.3–2.5 |
+| Lebesgue outer measure, null sets, Cantor set | 2 | 2A, 2D (Cantor set) | 1.2 (opening), 1.2.1 | 2.1–2.2 |
+| Lebesgue measurable sets, Borel sets of ℝ | 3 | 2B, 2D | 1.2.2 | 2.3–2.5 |
 | Non-measurable sets | 3 | 2A | 1.2.3 | Appendix |
 | σ-algebras, abstract measures | 4 | 2B–2C | 1.4.1–1.4.3 | 2.5, 2.6.1 |
 | Outer measures, Carathéodory extension, Lebesgue–Stieltjes | 4 | — | 1.7.1–1.7.3 | 7.3.1 |
 | Measurable functions, random variables | 5 | 2B, 2E | 1.3.2, 1.4.4 | **3** |
 | Egorov, Luzin (Littlewood's principles) | 5 | 2E | 1.3.5 | — |
 | Integral, monotone and dominated convergence | 6 | 3A–3B | 1.3.1, 1.3.3–1.3.4, 1.4.4–1.4.5 | 4.1–4.4 |
-| Riemann vs Lebesgue, approximation | 7 | 3B | 1.3.3–1.3.5 | 4.5–4.6 |
+| Riemann vs Lebesgue, approximation | 7 | 3B | 1.3.2–1.3.5 | 4.5–4.6 |
 | Product measures, Fubini–Tonelli | 8 | 5A–5C | 1.7.4 | 6.1–6.4 |
-| Modes of convergence | 9 | 2E | 1.5 | 8.1 |
+| Modes of convergence | 9 | 2E, 7B (7.23) | 1.5 | 8.1, 8.2.1, 8.2.3 (Theorem 8.15) |
 | Differentiation, bounded variation, absolute continuity | 10 | 4A–4B | 1.6 | 7.3.2–7.3.3 |
 | Signed measures, Radon–Nikodym | 11 | 9A–9B | — | 7.1–7.2, 7.3.4 |
-| *Lᵖ* spaces | 12 | 7A–7B | — | 5.1–5.3 |
-| Independence, Borel–Cantelli, Kolmogorov extension | 13 | 12 | 2.3–2.4 | 2.6, 3.5, 5.4.2, 6.5.2, 8.2.3 |
-| Expectation, distributions, characteristic functions | 14 | 12 | 2.3 | 3.5.3, 4.7, 5.4.1, 6.5 |
+| *Lᵖ* spaces | 12 | 7A–7B, 8A–8B, 9B (dual of *Lᵖ*) | — | 5.1–5.3 |
+| Independence, Borel–Cantelli, Kolmogorov extension | 13 | 12 | 1.4.5 (first Borel–Cantelli lemma), 2.3–2.4 | 2.6, 3.5, 5.4.2, 6.5.2, 8.2.3 |
+| Expectation, distributions, characteristic functions | 14 | 12 | 2.3 | 3.5.3, 4.7, 5.4.1–5.4.2, 6.5 |
 | Conditional expectation | 15 | 12 (conditional probability only) | — | 5.4.3, 6.5.3, 7.4.1 |
 | Martingales | 16 | — | — | 7.4.2 |
-| Laws of large numbers, central limit theorem | 17 | 12 (weak law only) | — | 8.2 |
+| Laws of large numbers, central limit theorem | 17 | 12 (weak law only) | 1.5 (convergence in distribution only) | 8.2 |
 
 ## Repository layout
 
