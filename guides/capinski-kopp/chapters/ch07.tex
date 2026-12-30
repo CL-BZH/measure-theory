@@ -171,13 +171,21 @@ convergence theorem (Exercise~\bookref{martingales:exr:dyadic} of the book).
 \emph{Second step: ``$h=F'$ a.e.''} Theorem~7.21(ii) (cited as
 ``Theorem~4.2'') is about \emph{all} small open intervals $J\ni x$, not only
 the dyadic ones. At a given point, convergence along dyadic intervals does not
-give a derivative. Take
+give a derivative. On $[a,b]=[-1,1]$ take
 \[
-  F(t)=t\,\sin^2\bigl(\pi\log_2|t|\bigr)\quad(-1\le t<0),\qquad F(0)=0 .
+  F(t)=t\,\sin^2\bigl(\pi\log_2|t|\bigr)\quad(t\ne0),\qquad F(0)=0 .
 \]
-The dyadic intervals of $[-1,0]$ that contain $0$ are $(-2^{-n},0]$. As
-$F(-2^{-n})=0$, all these slopes are $0$. But at $t=-2^{-n-1/2}$ the sine is
-$\pm1$, so $F(t)/t=1$. Hence $F$ has no derivative at $0$.
+This $F$ is absolutely continuous, because it is continuous with a bounded
+derivative outside $0$, hence Lipschitz: for $t\neq0$,
+\[
+  |F'(t)|=\Bigl|\sin^2\bigl(\pi\log_2|t|\bigr)
+  +\frac\pi{\log2}\sin\bigl(2\pi\log_2|t|\bigr)\Bigr|\le1+\frac\pi{\log2} .
+\]
+
+For $n\ge1$ the dyadic interval of length $\frac2{2^n}$ that contains $0$ is
+$(-2^{1-n},0]$. As $F(-2^{1-n})=0=F(0)$, all these slopes are $0$. But at
+$t=\pm2^{-n-1/2}$ the sine in $F(t)$ is $\pm1$, so $F(t)/t=1$. Hence $F$ has no
+derivative at $0$.
 
 \emph{The repair.} What is missing is the Lebesgue differentiation theorem
 (Theorem~\bookref{differentiation:thm:ldt}). By the definition of $h$,
@@ -281,6 +289,10 @@ that is finite on bounded sets is $c\,m$ with $c=\mu((0,1])$
 
 \begin{pitfall}[Slips in the solutions of Chapter 9]
 \begin{itemize}
+  \item Exercises~7.5 and 7.6: with $A=\{f=0\}$ and
+        $A=\{\omega:\mu(\{\omega\})=0\}$, the quotient is the derivative on
+        $A^c$ and the value $0$ is put on $A$; the solutions exchange the two
+        sets.
   \item Exercise~7.12(b): the step
         $y_n-x_1\le\sum_k(y_k-x_k)$ is false. The left side also counts the
         gaps between the intervals.
@@ -601,7 +613,7 @@ Show that every subset of $\R$ is $m_F$-measurable.
 \end{ckexercise}
 \solutionhead
 \emph{The hypothesis in a formula.} There is a countable set $C$ such that, with
-the jumps $j_c=F(c)-F(c-)$,
+the jumps $j_c=F(c)-F(c^-)$,
 \[
   F(b)-F(a)=\sum_{c\in C\cap(a,b]}j_c\qquad\text{for }a<b .
 \]
@@ -661,11 +673,11 @@ $[0,\delta]\setminus E$. So
   \int_E\varphi-\int_{[0,\delta]}\varphi
   &=\int_{E\setminus[0,\delta]}\varphi-\int_{[0,\delta]\setminus E}\varphi\\
   &\le\varphi(\delta)\bigl(m(E\setminus[0,\delta])-m([0,\delta]\setminus E)
-  \bigr)=\varphi(\delta)\bigl(m(E)-\delta\bigr)\le0 .
+  \bigr)=\varphi(\delta)\bigl(m(E)-\delta\bigr)<0 .
 \end{align*}
 Hence
 \[
-  \sum_k\bigl(\sqrt{y_k}-\sqrt{x_k}\bigr)=\int_E\varphi\le\int_0^\delta\varphi
+  \sum_k\bigl(\sqrt{y_k}-\sqrt{x_k}\bigr)=\int_E\varphi<\int_0^\delta\varphi
   =\sqrt\delta ,
 \]
 and $\delta=\eps^2$ works for $0<\eps\le1$. The solution in Chapter~9 has the
