@@ -3,8 +3,12 @@
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:maximal-indicator}
-In $\R$, $B(x,r)=(x-r,x+r)$ and $m(B(x,r))=2r$. Let $x\ge1$ and
-$a(r)=m([0,1]\cap(x-r,x+r))/(2r)$.
+\emph{The value of $Mf(x)$.} In $\R$, $B(x,r)=(x-r,x+r)$ and $m(B(x,r))=2r$.
+Let $x\ge1$ and let
+\[
+  a(r)=\frac{m([0,1]\cap(x-r,x+r))}{2r}
+\]
+be the average of $f$ over $B(x,r)$.
 \begin{itemize}
   \item If $0<r\le x-1$, then $x-r\ge1$, so the open interval
         $(x-r,x+r)$ misses $[0,1]$ and $a(r)=0$.
@@ -13,54 +17,78 @@ $a(r)=m([0,1]\cap(x-r,x+r))/(2r)$.
         function of $r$ whose value at $r=x$ is $a(x)=\frac1{2x}$.
   \item If $r>x$, then $a(r)\le\frac1{2r}<\frac1{2x}$.
 \end{itemize}
-So $Mf(x)=\frac1{2x}$ for $x\ge1$, and
+So the supremum of $a(r)$ over $r>0$ is $a(x)$, that is,
+$Mf(x)=\frac1{2x}$ for $x\ge1$.
+
+\emph{$Mf$ is not integrable.}
 $\int Mf\ge\int_1^\infty\frac{dx}{2x}=\infty$.
 
-There is no contradiction: the maximal inequality only bounds the measure
+\emph{There is no contradiction.} The maximal inequality only bounds the measure
 of $\{Mf>t\}$ by $\frac3t\int|f|$, and here, for $t\le\frac12$,
 $\{x\ge1:\frac1{2x}>t\}=[1,\frac1{2t})$ has measure
-$\frac1{2t}-1<\frac3t$. A bound of the form $m(\{g>t\})\le\frac Ct$
+$\frac1{2t}-1<\frac3t$.
+
+A bound of the form $m(\{g>t\})\le\frac Ct$
 allows $g$ to decay like $\frac1x$, which is not integrable. So the
 maximal inequality cannot be improved to $\int Mf\le C\int|f|$.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:half}
 Suppose such an $E$ exists. In $\R$ the balls are the intervals
-$(x-r,x+r)$, so $E$ has density $\frac12$ at every point. But
-$m(E\cap[0,1])=\frac12>0$, and by the Lebesgue density theorem
+$(x-r,x+r)$, so $E$ has density $\frac12$ at every point.
+
+But $m(E\cap[0,1])=\frac12>0$, and by the Lebesgue density theorem
 (Corollary~\ref*{book-differentiation:cor:density}) almost every point of
 $E$ has density $1$; since $E$ is not null, there is at least one such
 point. This is a contradiction.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:lipschitz}
-\emph{Absolute continuity.} We may take $L>0$. Given $\eps>0$, take
-$\delta=\eps/L$: if
-$\sum_k(y_k-x_k)<\delta$, then
-$\sum_k|F(y_k)-F(x_k)|\le L\sum_k(y_k-x_k)<\eps$.
+(i) As $F$ is Lipschitz, $F$ is absolutely continuous (Section
+\ref*{book-differentiation:sec:ac}: for $L>0$, $\delta=\eps/L$ works). By
+Theorem~\ref*{book-differentiation:thm:ftc}, $F$ is differentiable almost
+everywhere, and $F(b)-F(a)=\int_a^bF'$. At each point $x$ where $F$ is
+differentiable,
+\[
+  |F'(x)|=\lim_{h\to0}\Bigl|\frac{F(x+h)-F(x)}h\Bigr|\le L,
+\]
+because $|F(x+h)-F(x)|\le L|h|$.
 
-\emph{Derivative.} By Theorem~\ref*{book-differentiation:thm:ftc}, $F$ is
-differentiable almost everywhere, and at each such point
-$|F'(x)|=\lim_h\bigl|\frac{F(x+h)-F(x)}h\bigr|\le L$. The same theorem
-gives $F(b)-F(a)=\int_a^bF'$.
+(ii) Let $x<y$ in $[a,b]$. By
+Theorem~\ref*{book-differentiation:thm:ftc},
+$F(y)=F(a)+\int_a^yF'$ and $F(x)=F(a)+\int_a^xF'$. Subtracting,
+\[
+  |F(y)-F(x)|=\Bigl|\int_x^yF'\Bigr|\le\int_x^y|F'|\le L(y-x) .
+\]
+So $F$ is Lipschitz with constant $L$.
 
-\emph{Square root.} The function $f(t)=\frac1{2\sqrt t}$ is positive and
-continuous on $(0,1]$, and by
+The Cantor function shows that absolute continuity is needed. Its derivative is
+$0$ almost everywhere, so $|F'|\le L$ almost everywhere for every $L\ge0$. But
+this function is not Lipschitz, with any constant: it climbs by $2^{-n}$ over an
+interval of length $3^{-n}$, and the quotient $(\frac32)^n$ is not bounded.
+
+(iii) \emph{Absolutely continuous.} The function $f(t)=\frac1{2\sqrt t}$ is
+positive and continuous on $(0,1]$, and by
 Theorem~\ref*{book-riemann-lebesgue:thm:improper}(i), in its form for an
-improper integral at the left endpoint,
-$\int_0^xf=\lim_{a\to0}(\sqrt x-\sqrt a)=\sqrt x$. So $\sqrt x$ is the
-indefinite integral of an integrable function, hence absolutely continuous
-(Proposition~\ref*{book-differentiation:prop:ac}(iii)). It is not
-Lipschitz: $\frac{\sqrt h-\sqrt0}{h}=\frac1{\sqrt h}\to\infty$ as
-$h\to0^+$.
+improper integral at the left endpoint, $\int_0^xf=\lim_{a\to0}(\sqrt x-\sqrt
+a)=\sqrt x$. So $\sqrt x$ is the indefinite integral of an integrable
+function, hence absolutely continuous
+(Proposition~\ref*{book-differentiation:prop:ac}(iii)).
+
+\emph{Not Lipschitz.} The quotient $\frac{\sqrt h-\sqrt0}{h}=\frac1{\sqrt h}$
+tends to $\infty$ as $h\to0^+$, so it is not bounded by any constant $L$.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:not-bv}
 (i) $F$ is continuous on $(0,1]$, and at $0$ because
-$|x\sin\frac1x|\le x$. Let $x_k=\frac1{(k+\frac12)\pi}$ for $k\ge1$; these
+$|x\sin\frac1x|\le x$.
+
+Let $x_k=\frac1{(k+\frac12)\pi}$ for $k\ge1$; these
 points decrease to $0$, lie in $(0,1)$, and $\sin\frac1{x_k}=(-1)^k$, so
 $F(x_k)=(-1)^kx_k$. Consecutive values have opposite signs, so
-$|F(x_k)-F(x_{k+1})|=x_k+x_{k+1}\ge x_k$. The partition
+$|F(x_k)-F(x_{k+1})|=x_k+x_{k+1}\ge x_k$.
+
+The partition
 $0<x_N<x_{N-1}<\dots<x_1<1$ gives a sum at least
 \[
   \sum_{k=1}^{N-1}x_k=\frac1\pi\sum_{k=1}^{N-1}\frac1{k+\frac12}
@@ -68,11 +96,17 @@ $0<x_N<x_{N-1}<\dots<x_1<1$ gives a sum at least
 \]
 So $V_0^1(F)=\infty$.
 
-(ii) For $x>0$, $G'(x)=2x\sin\frac1{x^2}-\frac2x\cos\frac1{x^2}$, and at
-$0$, $\frac{G(h)-G(0)}h=h\sin\frac1{h^2}\to0$, so $G'(0)=0$: $G$ is
-differentiable at every point of $[0,1]$. The first term of $G'$ is
-bounded by $2$ on $(0,1]$, so $|G'(x)|\ge\frac2x|\cos\frac1{x^2}|-2$. For
-the second term, on $[a,1]$ with $0<a<1$ the integrand is continuous, so
+(ii) \emph{$G$ is differentiable at every point.} For $x>0$,
+\[
+  G'(x)=2x\sin\frac1{x^2}-\frac2x\cos\frac1{x^2},
+\]
+and at $0$, $\frac{G(h)-G(0)}h=h\sin\frac1{h^2}\to0$ as $h\to0^+$, so $G'(0)=0$.
+
+\emph{$G'$ is not integrable.} The first term of $G'$ is bounded by $2$ on
+$(0,1]$, so $|G'(x)|\ge\frac2x|\cos\frac1{x^2}|-2$. We show that
+$\frac2x|\cos\frac1{x^2}|$ has an infinite integral.
+
+On $[a,1]$ with $0<a<1$ this function is continuous, so
 its Lebesgue and Riemann integrals agree
 (Proposition~\ref*{book-integral:prop:riemann}), and the substitution
 $u=\frac1{x^2}$ (Remark~\ref*{book-why-measure:rem:calculus}(iii), with
@@ -82,11 +116,18 @@ gives
   \int_a^1\frac2x\Bigl|\cos\frac1{x^2}\Bigr|\,dx
   =\int_1^{1/a^2}\frac{|\cos u|}u\,du .
 \]
-On $[k\pi,(k+1)\pi]$, $\int|\cos u|\,du=2$ and $\frac1u\ge\frac1{(k+1)\pi}$,
-so the right side tends to $\infty$ as $a\to0$ (harmonic series). By
+For every integer $k\ge1$,
+\[
+  \int_{k\pi}^{(k+1)\pi}\frac{|\cos u|}u\,du
+  \ge\frac1{(k+1)\pi}\int_{k\pi}^{(k+1)\pi}|\cos u|\,du=\frac2{(k+1)\pi} .
+\]
+The series $\sum_k\frac2{(k+1)\pi}$ diverges, so the right side tends to
+$\infty$ as $a\to0$. By
 monotone convergence $\int_{(0,1]}\frac2x|\cos\frac1{x^2}|\,dx=\infty$,
 and as $\int_{(0,1]}|G'|\ge\int_{(0,1]}\frac2x|\cos\frac1{x^2}|\,dx-2$,
-$\int_{(0,1]}|G'|=\infty$. If $G$ were absolutely
+$\int_{(0,1]}|G'|=\infty$.
+
+\emph{Consequence.} If $G$ were absolutely
 continuous, or even of bounded variation, $G'$ would be integrable
 (Theorem~\ref*{book-differentiation:thm:jordan}). So $G$ is neither:
 differentiability at every point does not make the fundamental theorem
@@ -98,7 +139,9 @@ Let $F$ be the Cantor function. $C_n$ is the union of $2^n$ disjoint
 closed intervals $[\alpha_i,\beta_i]$ of total length
 $(\frac23)^n$, and $[0,1]\setminus C_n$ is a finite union of open intervals
 removed in the construction, on each of which $F$ is constant (hence also
-on their closures, by continuity). Writing $F(1)-F(0)$ as the sum of the
+on their closures, by continuity).
+
+Writing $F(1)-F(0)$ as the sum of the
 increases of $F$ over the intervals of $C_n$ and over the removed
 intervals, the latter vanish, so
 \[
@@ -106,28 +149,32 @@ intervals, the latter vanish, so
 \]
 The open intervals $(\alpha_i,\beta_i)$ are disjoint, of total length
 $(\frac23)^n$, which is smaller than any given $\delta$ for $n$ large, yet
-the sum of the increases of $F$ over them is $1$. So the definition of
+the sum of the increases of $F$ over them is $1$.
+
+So the definition of
 absolute continuity fails for $\eps=1$.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:parts}
-$F$ and $G$ are continuous on $[a,b]$, hence bounded: there is $K>0$ with
-$|F|\le K$ and $|G|\le K$. For
-$x<y$,
+\emph{$FG$ is absolutely continuous.} $F$ and $G$ are continuous on $[a,b]$,
+hence bounded: there is $K>0$ with $|F|\le K$ and $|G|\le K$. For $x<y$,
 \begin{align*}
   |F(y)G(y)-F(x)G(x)|&\le|F(y)|\,|G(y)-G(x)|+|G(x)|\,|F(y)-F(x)|\\
   &\le K\bigl(|G(y)-G(x)|+|F(y)-F(x)|\bigr).
 \end{align*}
-Given $\eps$, take $\delta$ that works for $\frac\eps{2K}$ for both $F$
-and $G$; then for disjoint intervals of total length less than $\delta$
+Given $\eps>0$, take $\delta$ that works for $\frac\eps{2K}$ for both $F$
+and $G$. Then for disjoint intervals of total length less than $\delta$
 the sum of the numbers $|F(y)G(y)-F(x)G(x)|$ is less than
 $K(\frac\eps{2K}+\frac\eps{2K})=\eps$. So $FG$ is
 absolutely continuous.
 
-At every point where $F$ and $G$ are both differentiable, which is almost
-every point, the product rule gives $(FG)'=F'G+FG'$. The functions $F'G$
-and $FG'$ are integrable, since $|F'G|\le K|F'|$ and $|FG'|\le K|G'|$. By
-the fundamental theorem (Theorem~\ref*{book-differentiation:thm:ftc})
+\emph{The formula.} At every point where $F$ and $G$ are both differentiable,
+which is almost every point, the product rule gives $(FG)'=F'G+FG'$.
+
+The functions $F'G$
+and $FG'$ are integrable, since $|F'G|\le K|F'|$ and $|FG'|\le K|G'|$.
+
+By the fundamental theorem (Theorem~\ref*{book-differentiation:thm:ftc})
 applied to $FG$,
 \[
   F(b)G(b)-F(a)G(a)=\int_a^b(FG)'=\int_a^bF'G+\int_a^bFG',
@@ -136,18 +183,25 @@ which is the formula.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:distribution}
-$F$ is increasing, so by Lebesgue's theorem
+\emph{Any probability measure.} $F$ is increasing, so by Lebesgue's theorem
 (Theorem~\ref*{book-differentiation:thm:monotone}) on each $[-n,n]$ it is
 differentiable almost everywhere, with
-$\int_{-n}^nF'\le F(n)-F(-n)\le1$. Hence $F$ is differentiable outside a
+$\int_{-n}^nF'\le F(n)-F(-n)\le1$.
+
+Hence $F$ is differentiable outside a
 countable union of null sets, and by monotone convergence
 $\int_\R F'=\lim_n\int_{-n}^nF'\le1$.
 
-If $\mu(A)=\int_Ap$, then for $x\in[-n,n]$,
-$F(x)=F(-n)+\mu((-n,x])=F(-n)+\int_{-n}^xp$. By the first fundamental
+\emph{A measure with a density.} If $\mu(A)=\int_Ap$, then for $x\in[-n,n]$,
+\[
+  F(x)=F(-n)+\mu((-n,x])=F(-n)+\int_{-n}^xp .
+\]
+By the first fundamental
 theorem (Theorem~\ref*{book-differentiation:thm:ftc1}) on $[-n,n]$,
 $F'=p$ almost everywhere on $[-n,n]$, for every $n$, hence almost
-everywhere on $\R$. In that case $\int_\R F'=1$. The Cantor function
+everywhere on $\R$. In that case $\int_\R F'=\int_\R p=\mu(\R)=1$.
+
+\emph{The integral can be less than $1$.} The Cantor function
 (extended by $0$ and $1$) is the distribution function of a probability
 measure (Theorem~\ref*{book-measure-spaces:thm:stieltjes}) with
 $\int F'=0$: that measure has no density.

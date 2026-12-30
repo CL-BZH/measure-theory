@@ -37,8 +37,8 @@ measurable (\bk{differentiation:lem:open}).
 Let $f\in\mathcal L^1(\R^d)$ for Lebesgue measure $m$, with maximal function
 $Mf$ (\bk{differentiation:def:maximal}). For every $t>0$,
 $m(\{Mf>t\})\le\frac{3^d}t\int|f|\,dm$. \inwords{a bound like Markov's
-inequality for $Mf$, but with $\int|f|$ on the right: $Mf$ itself need not be
-integrable.}
+inequality for $Mf$, but with $\int|f|$ on the right: $Mf$ itself is integrable
+only if $f=0$ almost everywhere (\bk{differentiation:prop:maximal-integrable}).}
 \end{essthm}
 
 \begin{essproof}[2]{maximal inequality}{differentiation:thm:maximal}
@@ -204,7 +204,8 @@ $G=G(a)=F(a)$.
 \begin{tight}
   \item \exr{differentiation:exr:lipschitz}: a Lipschitz function $F$ on
         $[a,b]$, with constant $L$, is absolutely continuous with $|F'|\le L$
-        a.e.; $\sqrt x$ on $[0,1]$ is absolutely continuous but not Lipschitz
+        a.e., and conversely an absolutely continuous $F$ with $|F'|\le L$
+        a.e.\ is Lipschitz with constant $L$; $\sqrt x$ on $[0,1]$ is absolutely continuous but not Lipschitz
         (\stars{2}).
   \item \exr{differentiation:exr:not-bv}: $x\sin\frac1x$ (with value $0$ at
         $0$) is continuous on $[0,1]$ but not of bounded variation
