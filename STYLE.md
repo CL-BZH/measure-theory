@@ -48,7 +48,7 @@ exercise is restated in our own words. In the guide to Capiński & Kopp
 every exercise is in a `ckexercise` box followed by a complete solution; in
 the guides to Axler and Tao about a third of the exercises, the most
 instructive, are in `axexercise` or `taoexercise` boxes with a complete
-solution, and every other one gets a one-line hint (`\axhint`,
+solution, and every other one gets a short hint (`\axhint`,
 `\taohint`). References to the book use `\bookref{label}` and
 `\bookch{label}`.
 
