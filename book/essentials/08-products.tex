@@ -25,6 +25,10 @@ $\mathcal B(\R^d)\otimes\mathcal B(\R^e)=\mathcal B(\R^{d+e})$, and on it
 $m^{d+e}=m^d\otimes m^e$. The Lebesgue measure space $(\R^{d+e},\mathcal
 L,m^{d+e})$ is the completion of $(\R^{d+e},\mathcal B(\R^d)\otimes\mathcal
 B(\R^e),m^d\otimes m^e)$ (\bk{products:prop:lebesgue}).
+
+For the Lebesgue $\sigma$-algebras, $\mathcal L(\R^d)\otimes\mathcal L(\R^e)$ is
+strictly smaller than $\mathcal L(\R^{d+e})$, and the product measure on it is
+not complete (\bk{products:prop:lebesgue-product}).
 \end{essthm}
 
 \begin{essthm}[3]{Product measure}{products:thm:product}
@@ -170,8 +174,8 @@ Let $U,V\subset\R^n$ be open and $\varphi\colon U\to V$ a $C^1$
 diffeomorphism. For Lebesgue measurable $f\colon V\to[0,\infty]$,
 $\int_Vf(y)\,dy=\int_Uf(\varphi(u))\,|\det D\varphi(u)|\,du$; a measurable
 $f$ is integrable on $V$ if and only if $(f\circ\varphi)|\det D\varphi|$
-is integrable on $U$, and then the formula holds. (Proved in
-\acmlbook{}, Theorem~20.1.)
+is integrable on $U$, and then the formula holds. (For Borel $f$: \acmlbook{},
+Theorem~20.1; the book proves the extension to Lebesgue measurable $f$.)
 \end{essthm}
 
 \begin{essthm}[3]{Polar coordinates}{products:cor:polar}

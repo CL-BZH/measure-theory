@@ -31,15 +31,22 @@ $1/r^2$, which is not integrable in two dimensions.)
 The projections $\pi_1(x,y)=x$ and $\pi_2(x,y)=y$ are measurable for
 $\mathcal A\otimes\mathcal C$, since $\pi_1^{-1}(A)=A\times Y$ and
 $\pi_2^{-1}(C)=X\times C$ are rectangles. So $g\circ\pi_1$ and
-$h\circ\pi_2$ are measurable, and so is their product $f$. By Tonelli,
+$h\circ\pi_2$ are measurable, and so is their product $f$: on the measurable
+set where both factors are finite, $f$ is a product of real-valued measurable
+functions, and on the rest $f$ takes only the values $\pm\infty$ and $0$ (with
+$0\cdot\infty=0$), each on a measurable set given by the signs and the zeros of
+the two factors. By Tonelli,
 \[
   \int|f|\,d(\mu\otimes\nu)=\int_X|g(x)|\Bigl(\int_Y|h(y)|\,d\nu(y)\Bigr)
   d\mu(x)=\int|g|\,d\mu\int|h|\,d\nu<\infty .
 \]
-So $f$ is integrable, and Fubini, with the same computation without
-absolute values, gives
-$\int f\,d(\mu\otimes\nu)=\int_Xg(x)\bigl(\int_Yh\,d\nu\bigr)d\mu(x)=
-\int g\,d\mu\int h\,d\nu$.
+So $f$ is integrable. For every $x$ with $|g(x)|<\infty$, that is, for almost
+every $x$, linearity gives $\int_Yg(x)h(y)\,d\nu(y)=g(x)\int_Yh\,d\nu$; hence,
+by Fubini,
+\[
+  \int f\,d(\mu\otimes\nu)=\int_Xg(x)\Bigl(\int_Yh\,d\nu\Bigr)d\mu(x)=
+  \int g\,d\mu\int h\,d\nu .
+\]
 
 % ---------------------------------------------------------------------
 \solution{products:exr:ball}
@@ -62,16 +69,18 @@ is a point, of area $0$). By (\ref*{book-products:eq:sections}),
 
 % ---------------------------------------------------------------------
 \solution{products:exr:layer}
-For $x$ with $f(x)<\infty$, the function $t\mapsto pt^{p-1}$ is positive
-and continuous on $(0,f(x)]$, so (as an improper integral at $0$ when
-$p<1$, Theorem~\ref*{book-riemann-lebesgue:thm:improper})
+Let $x$ be a point with $0<f(x)<\infty$. The function $t\mapsto pt^{p-1}$ is
+positive and continuous on $(0,f(x)]$, with antiderivative $t\mapsto t^p$. So
+(as an improper integral at the left endpoint $0$ when $p<1$,
+Theorem~\ref*{book-riemann-lebesgue:thm:improper} and the paragraph that
+follows its proof)
 \[
   f(x)^p=\int_0^{f(x)}pt^{p-1}\,dt
   =\int_0^\infty pt^{p-1}\ind_{G_f}(x,t)\,dt ,
 \]
 where $G_f=\{(x,t):0\le t<f(x)\}$ is the region of
-Theorem~\ref*{book-products:thm:area}. Where $f(x)=\infty$, both sides are
-$+\infty$. The function $(x,t)\mapsto pt^{p-1}\ind_{G_f}(x,t)$ is
+Theorem~\ref*{book-products:thm:area}. Where $f(x)=0$, both sides are $0$, and
+where $f(x)=\infty$, both sides are $+\infty$. The function $(x,t)\mapsto pt^{p-1}\ind_{G_f}(x,t)$ is
 non-negative and measurable for $\mathcal A\otimes\mathcal B$ (a product
 of measurable functions; set it to $0$ at $t=0$ when $p<1$, which changes
 nothing). Integrating over $x$ and exchanging the order by Tonelli,
@@ -140,7 +149,8 @@ order is the same integral.
 was used in Chapter~\ref*{book-ch:outer-measure} for the countable subadditivity
 of Lebesgue outer measure, in Chapter~\ref*{book-ch:measurable-sets} for the
 countable additivity of Lebesgue measure, and in
-Chapter~\ref*{book-ch:measure-spaces} for discrete measures. The argument
+Chapter~\ref*{book-ch:measure-spaces} for discrete and Lebesgue--Stieltjes
+measures. The argument
 above uses none of these. It needs only: that
 counting measure on $\N$ is a measure (a statement about numbers of
 elements), monotone convergence and the series corollary (whose proofs use

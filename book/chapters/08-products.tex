@@ -16,9 +16,9 @@ $\sigma$-finiteness the two orders can disagree, and we give examples of
 both failures. Lebesgue measure on $\R^{d+e}$ is the product of the
 Lebesgue measures on $\R^d$ and $\R^e$ (up to completion). The
 applications close two loops opened in \cref{ch:why-measure}: the
-integral is the area under the graph, and it is the integral of the
-measures of the sets $\{f>t\}$, as Lebesgue's horizontal slicing
-suggested.
+integral of a non-negative function $f$ is the area under its graph, and it
+is the integral over $t$ of the measures of the sets $\{f>t\}$, as Lebesgue's
+horizontal slicing suggested.
 
 You will learn:
 \begin{itemize}
@@ -53,8 +53,8 @@ $E\subset X\times Y$, $x\in X$ and $y\in Y$, the \emph{sections} of $E$ are
 \[
   E_x=\{y\in Y:(x,y)\in E\},\qquad E^y=\{x\in X:(x,y)\in E\},
 \]
-and for a function $f$ on $X\times Y$, the sections are
-$f_x(y)=f(x,y)$ and $f^y(x)=f(x,y)$.
+and for a function $f$ on $X\times Y$, the sections are the functions
+$f_x\colon y\mapsto f(x,y)$ on $Y$ and $f^y\colon x\mapsto f(x,y)$ on $X$.
 \end{definition}
 
 A section freezes one coordinate: $E_x$ is a subset of $Y$ and $f_x$ a
@@ -96,10 +96,12 @@ of its horizontal sections.}
 \label{products:fig:sections}
 \end{herefigure}
 
-The product $\sigma$-algebra contains much more than rectangles: the
-triangle above, a disc, the diagonal of $\R^2$ are not rectangles (a
-rectangle $A\times C$ has the same section $C$ at every $x\in A$), but
-they are obtained from rectangles by countably many set operations
+On $\R^2$ the product $\sigma$-algebra $\mathcal B(\R)\otimes\mathcal B(\R)$
+contains much more than rectangles. The triangle above, a closed disc and the
+diagonal are not rectangles, since a rectangle $A\times C$ has the same
+section $C$ at every $x\in A$. But these three sets are closed, and the
+complement of a closed set is a countable union of open boxes; so each of them
+is the complement of a countable union of measurable rectangles
 (\cref{products:prop:borel}).
 
 \begin{lemma}[Sections are measurable]
@@ -168,10 +170,12 @@ $\mathcal B(\R^{d+e})$.
 B(\R^{d+e})$.} It is enough to show that every measurable rectangle
 $A\times C$, with $A\in\mathcal B(\R^d)$ and $C\in\mathcal B(\R^e)$, is a
 Borel set of $\R^{d+e}$. The projection $\pi(x,y)=x$ from $\R^{d+e}$ to
-$\R^d$ is continuous, hence Borel measurable
-(\cref{measurable-functions:ex:examples}); so
-$A\times\R^e=\pi^{-1}(A)$ is a Borel set of $\R^{d+e}$. Likewise
-$\R^d\times C$ is a Borel set, and
+$\R^d$ is continuous: the preimage of an open set is open. As the open sets
+generate $\mathcal B(\R^d)$, $\pi$ is Borel measurable
+(\cref{measurable-functions:lem:generators}); so
+$A\times\R^e=\pi^{-1}(A)$ is a Borel set of $\R^{d+e}$. The projection
+$(x,y)\mapsto y$ onto $\R^e$ is continuous too, so $\R^d\times C$ is a Borel
+set, and
 \[
   A\times C=(A\times\R^e)\cap(\R^d\times C)\in\mathcal B(\R^{d+e}).
 \]
@@ -182,7 +186,7 @@ B(\R^e)$.
 
 For Lebesgue measurable sets the statement fails: $\mathcal
 L(\R^d)\otimes\mathcal L(\R^e)$ is strictly smaller than $\mathcal
-L(\R^{d+e})$ (\cref{products:sec:lebesgue}).
+L(\R^{d+e})$ (\cref{products:prop:lebesgue-product}).
 
 % =====================================================================
 \section{Product measures}
@@ -208,7 +212,8 @@ candidates always agree.
 
 \begin{theorem}[Product measure]
 \label{products:thm:product}
-For every $E\in\mathcal A\otimes\mathcal C$, the functions
+Let $(X,\mathcal A,\mu)$ and $(Y,\mathcal C,\nu)$ be $\sigma$-finite measure
+spaces. For every $E\in\mathcal A\otimes\mathcal C$, the functions
 $x\mapsto\nu(E_x)$ and $y\mapsto\mu(E^y)$ are measurable, and
 \begin{equation}
 \label{products:eq:sections}
@@ -229,7 +234,8 @@ which both functions are measurable and \eqref{products:eq:sections} holds.
         \nu(C)\ind_A(x)$ and $\mu((A\times C)^y)=\mu(A)\ind_C(y)$, and both
         sides of \eqref{products:eq:sections} equal $\mu(A)\nu(C)$. The
         rectangles form a $\pi$-system, since
-        $(A\times C)\cap(A'\times C')=(A\cap A')\times(C\cap C')$.
+        $(A_1\times C_1)\cap(A_2\times C_2)=(A_1\cap A_2)\times(C_1\cap
+        C_2)$.
   \item $\mathcal D$ is a $\lambda$-system
         (\cref{measure-spaces:def:pi-lambda}); we check the three
         conditions.
@@ -277,7 +283,10 @@ A\otimes\mathcal C$.
 
 \emph{Step 2: $\sigma$-finite measures.} Choose $X_1\subset X_2\subset
 \cdots$ in $\mathcal A$ with union $X$ and $Y_1\subset Y_2\subset\cdots$
-in $\mathcal C$ with union $Y$, with $\mu(X_n),\nu(Y_n)<\infty$. The
+in $\mathcal C$ with union $Y$, with $\mu(X_n),\nu(Y_n)<\infty$: if $X$ is the
+union of sets $Z_1,Z_2,\dots$ of finite measure, take $X_n=Z_1\cup\dots\cup
+Z_n$, of measure at most $\mu(Z_1)+\dots+\mu(Z_n)<\infty$, and define $Y_n$ in
+the same way. The
 restrictions $\mu_{X_n}(A)=\mu(A\cap X_n)$ and $\nu_{Y_n}(C)=\nu(C\cap
 Y_n)$ are finite measures (\cref{measure-spaces:ex:measures}). Let
 $E\in\mathcal A\otimes\mathcal C$. Step~1 for these two measures says
@@ -308,8 +317,10 @@ functions term by term (\cref{integral:cor:mct}(iii)),
   =\sum_k\int_X\nu\bigl((E_k)_x\bigr)\,d\mu=\sum_k(\mu\otimes\nu)(E_k).
 \]
 For a rectangle, $\nu((A\times C)_x)=\nu(C)\ind_A(x)$, so
-$(\mu\otimes\nu)(A\times C)=\nu(C)\int\ind_A\,d\mu=\mu(A)\nu(C)$, with
-$0\cdot\infty=0$.
+$(\mu\otimes\nu)(A\times C)=\int_X\nu(C)\ind_A\,d\mu=\mu(A)\nu(C)$, with
+$0\cdot\infty=0$. (If $\nu(C)=\infty$, the functions $n\ind_A$ increase to
+$\infty\cdot\ind_A$, so by monotone convergence the integral is
+$\lim_nn\mu(A)$, which is $0$ if $\mu(A)=0$ and $\infty$ if $\mu(A)>0$.)
 
 \emph{Step 4: uniqueness and $\sigma$-finiteness.} Let $\rho$ be another
 measure on $\mathcal A\otimes\mathcal C$ with $\rho(A\times
@@ -326,8 +337,8 @@ Equation \eqref{products:eq:sections} is Cavalieri's principle: the area of
 a region is the integral of the lengths of its vertical slices, and also
 of its horizontal slices (\cref{products:fig:sections}). The theorem says
 that for measurable sets of a $\sigma$-finite product, the two ways of
-slicing always give the same answer, and this common answer is the only
-reasonable notion of area.
+slicing always give the same answer, and that this common answer is the only
+measure on the product that gives every rectangle ``base times height''.
 \end{intuition}
 
 % =====================================================================
@@ -337,7 +348,8 @@ reasonable notion of area.
 
 \begin{theorem}[Tonelli]
 \label{products:thm:tonelli}
-Let $f\colon X\times Y\to[0,\infty]$ be $\mathcal A\otimes\mathcal
+Let $(X,\mathcal A,\mu)$ and $(Y,\mathcal C,\nu)$ be $\sigma$-finite measure
+spaces, and let $f\colon X\times Y\to[0,\infty]$ be $\mathcal A\otimes\mathcal
 C$-measurable. Then $x\mapsto\int_Yf(x,y)\,d\nu(y)$ and
 $y\mapsto\int_Xf(x,y)\,d\mu(x)$ are measurable, and
 \[
@@ -394,7 +406,8 @@ or for all $x$; the theorem holds in $[0,\infty]$.
 
 \begin{theorem}[Fubini]
 \label{products:thm:fubini}
-Let $f\in\mathcal L^1(\mu\otimes\nu)$. Then for $\mu$-almost every $x$,
+Let $(X,\mathcal A,\mu)$ and $(Y,\mathcal C,\nu)$ be $\sigma$-finite measure
+spaces, and let $f\in\mathcal L^1(\mu\otimes\nu)$. Then for $\mu$-almost every $x$,
 $f_x\in\mathcal L^1(\nu)$; the function $x\mapsto\int_Yf(x,y)\,d\nu(y)$,
 defined almost everywhere, is in $\mathcal L^1(\mu)$; the same holds with
 $X$ and $Y$ exchanged; and
@@ -431,13 +444,17 @@ L^1(\nu)$, and since $(f_x)^\pm=(f^\pm)_x$,
 
 \emph{Step 2: the inner integral is an integrable function of $x$.} Let
 \[
-  F(x)=\ind_{X\setminus N}(x)\bigl(F^+(x)-F^-(x)\bigr),
+  F(x)=
+  \begin{cases}
+    F^+(x)-F^-(x)&\text{if }x\notin N,\\
+    0&\text{if }x\in N,
+  \end{cases}
 \]
 that is, the inner integral $\int_Yf_x\,d\nu$ for $x\notin N$, and $0$ on
 the null set $N$, where the inner integral is not defined. The functions
 $\ind_{X\setminus N}F^+$ and $\ind_{X\setminus N}F^-$ are measurable and
-real-valued (for $x\notin N$, $F^\pm(x)\le G(x)<\infty$), so their
-difference $F$ is measurable. And $|F|\le G$, which is integrable; hence
+real-valued (for $x\notin N$, $F^\pm(x)\le G(x)<\infty$), and $F$ is their
+difference; so $F$ is measurable. And $|F|\le G$, which is integrable; hence
 $F\in\mathcal L^1(\mu)$.
 
 \emph{Step 3: the formula.} Multiplying by $\ind_{X\setminus N}$ changes a
@@ -457,10 +474,11 @@ $f(x,y)=\ind_{\{0\}}(x)$ is zero almost everywhere, hence integrable, but
 its section at $x=0$ is the constant $1$ on $\R$, which is not integrable.
 
 \begin{keyidea}[How to use Fubini--Tonelli]
-To exchange the order of integration for a measurable $f$ of any sign,
-first apply Tonelli to $|f|$, in whichever order is easier to compute. If
-the result is finite, $f$ is integrable and Fubini allows any order. If
-$f\ge0$, no check is needed at all.
+Let $f$ be measurable on a product of two $\sigma$-finite spaces. If $f\ge0$,
+Tonelli allows either order, and there is nothing else to check. If $f$ has
+any sign, first apply Tonelli to $|f|$, in whichever order is easier to
+compute: if the result is finite, $f$ is integrable, and Fubini allows either
+order.
 \end{keyidea}
 
 \begin{example*}[Choosing the order of integration]
@@ -469,12 +487,14 @@ We compute
 \[
   J=\int_0^1\Bigl(\int_x^1e^{-y^2}\,dy\Bigr)dx .
 \]
-In this order the inner integral has no closed form. The integrand is the
+In this order the inner integral cannot be computed with the usual functions:
+$e^{-y^2}$ has no elementary antiderivative (a theorem of Liouville, which we
+only quote). The integrand is the
 function $f(x,y)=e^{-y^2}\ind_T(x,y)$ on $\R^2$, where
 $T=\{(x,y):0\le x\le y\le1\}$ is a closed triangle
 (\cref{products:fig:order}). The function $f$ is non-negative and Borel
-measurable, so Tonelli's theorem (for Lebesgue measure on $\R$, twice)
-allows the other order, without any check. The sections of $T$ are
+measurable, so Tonelli's theorem (for Lebesgue measure on both factors $\R$)
+allows the other order, and there is no integrability to check. The sections of $T$ are
 $T_x=[x,1]$ for $0\le x\le1$ and $T^y=[0,y]$ for $0\le y\le1$. So
 \[
   J=\int_0^1\Bigl(\int_0^ye^{-y^2}\,dx\Bigr)dy=\int_0^1y\,e^{-y^2}\,dy
@@ -592,8 +612,9 @@ counting measure is a finite set, and the uncountable set $[0,1]$ is not
 a countable union of finite sets. Let
 $\Delta=\{(x,x):x\in[0,1]\}$ (\cref{products:fig:diagonal}). With $I_{n,j}=[\frac{j-1}{2^n},\frac j{2^n}]$,
 $\Delta=\bigcap_n\bigcup_{j=1}^{2^n}I_{n,j}\times I_{n,j}$ (if $x=y$, the point
-$(x,y)$ lies in $I_{n,j}\times I_{n,j}$ for any $I_{n,j}\ni x$; if
-$|x-y|>2^{-n}$, no $I_{n,j}$ contains both $x$ and $y$), a countable
+$(x,y)$ lies in $I_{n,j}\times I_{n,j}$ for any $I_{n,j}\ni x$; if $x\ne y$,
+then $|x-y|>2^{-n}$ for some $n$, and no $I_{n,j}$ contains both $x$ and
+$y$), a countable
 intersection of finite unions of measurable rectangles, so
 $\Delta\in\mathcal B\otimes\mathcal B$. Its sections are single points,
 $\Delta_x=\{x\}$ and $\Delta^y=\{y\}$, with $\#(\{x\})=1$ and
@@ -648,6 +669,9 @@ iterated integrals are $1$ and $0$.}
 \label{products:sec:lebesgue}
 % =====================================================================
 
+We write $m^d$ for Lebesgue measure on $\R^d$ when the dimension has to be
+shown, and $m$ when there is only one.
+
 \begin{proposition}[Lebesgue measure is a product]
 \label{products:prop:lebesgue}
 On $\mathcal B(\R^{d+e})=\mathcal B(\R^d)\otimes\mathcal B(\R^e)$, the
@@ -657,8 +681,8 @@ $(\R^{d+e},\mathcal B(\R^d)\otimes\mathcal B(\R^e),m^d\otimes m^e)$.
 \end{proposition}
 
 \begin{proof}
-Both measures give a box $B\times B'$ (with $B$ a box in $\R^d$, $B'$ a box
-in $\R^e$) the volume $\vol B\vol{B'}$. Boxes, with $\varnothing$, form a
+Both measures give a box $B_1\times B_2$ (with $B_1$ a box in $\R^d$, $B_2$ a
+box in $\R^e$) the volume $\vol{B_1}\vol{B_2}$. Boxes, with $\varnothing$, form a
 $\pi$-system generating $\mathcal B(\R^{d+e})$ (open sets are countable
 unions of boxes, \cref{outer-measure:lem:open-dyadic}), and the cubes
 $[-n,n]^{d+e}$ have finite measure and exhaust $\R^{d+e}$. By
@@ -667,12 +691,17 @@ The second statement is \cref{measure-spaces:cor:lebesgue-completion}.
 \end{proof}
 
 The product $\sigma$-algebra $\mathcal L(\R)\otimes\mathcal L(\R)$ does not
-contain all of $\mathcal L(\R^2)$: a non-measurable subset $V$ of $\R$
-(\cref{measurable-sets:thm:vitali}) times a single point is a subset of a line,
-hence null and Lebesgue measurable in $\R^2$ (Lebesgue measure is complete), but
-it is not in the product $\sigma$-algebra, since its section $V$ is not
-measurable (\cref{products:lem:sections}). Fubini--Tonelli still holds for
-Lebesgue measurable functions, with ``every'' weakened to ``almost every'':
+contain all of $\mathcal L(\R^2)$. Take a non-measurable subset $V$ of $\R$
+(\cref{measurable-sets:thm:vitali}). The set $V\times\{0\}$ is a subset of a
+line, hence null and Lebesgue measurable in $\R^2$ (Lebesgue measure is
+complete). It is not in the product $\sigma$-algebra, since its horizontal
+section at height $0$ is $V$, which is not measurable
+(\cref{products:lem:sections}).
+
+So Tonelli's and Fubini's theorems do not apply directly to a Lebesgue
+measurable function on $\R^{d+e}$. Their conclusions still hold, with ``every''
+weakened to ``almost every''. The proof replaces the function by a Borel
+one.
 
 \begin{lemma}[Borel versions]
 \label{products:lem:borel-version}
@@ -700,25 +729,35 @@ $g=\max(\limsup_n\psi_n,0)$ is Borel and $\ge0$, and outside $N$ it equals
 $\lim_n\varphi_n=f$.
 
 \emph{General $f$.} Apply the previous step to $f^+$ and $f^-$, giving
-Borel $g_1,g_2\ge0$ equal to $f^+$, $f^-$ outside a null set $N$. Let
-$A=\{g_1=\infty\}\cap\{g_2=\infty\}$, a Borel set contained in $N$ (since
-$f^+$ and $f^-$ are never both infinite), and set $g=g_1-g_2$ outside $A$
-and $g=0$ on $A$. Then $g$ is Borel and $g=f$ outside $N$.
+Borel $g_1,g_2\ge0$ equal to $f^+$, $f^-$ outside a null set $N$. At each
+point one of $f^+$, $f^-$ is $0$, so the Borel set
+$A=\{g_1>0\}\cap\{g_2>0\}$ is contained in $N$. Set
+\[
+  g=\begin{cases}
+    g_1&\text{on }\{g_2=0\},\\
+    -g_2&\text{on }\{g_1=0\}\cap\{g_2>0\},\\
+    0&\text{on }A .
+  \end{cases}
+\]
+The three sets are Borel, pairwise disjoint and cover $\R^n$, and $g$ is
+equal to a Borel function on each of them; so $g$ is Borel. Outside $N$,
+$g=f^+$ where $f^-=0$ and $g=-f^-$ where $f^->0$, that is, $g=f$.
 \end{proof}
 
 \begin{corollary}[Fubini--Tonelli for Lebesgue measurable functions]
 \label{products:cor:lebesgue}
-Let $f$ be Lebesgue measurable on $\R^{d+e}$, either non-negative or
-integrable. Then for almost every $x\in\R^d$, the section $f_x$ is
-Lebesgue measurable on $\R^e$; the function $x\mapsto\int f_x\,dm^e$ is
+Let $f\colon\R^{d+e}\to[-\infty,\infty]$ be Lebesgue measurable, either
+non-negative or integrable. Then for almost every $x\in\R^d$, the section $f_x$
+is Lebesgue measurable on $\R^e$, and integrable if $f$ is; the function $x\mapsto\int f_x\,dm^e$ is
 defined almost everywhere and Lebesgue measurable; and
 $\int f\,dm^{d+e}=\int\bigl(\int f(x,y)\,dy\bigr)dx$. The same holds in the
 other order.
 \end{corollary}
 
 \begin{proof}
-\emph{Null sets.} Let $N\subset\R^{d+e}$ be null. It lies in a Borel null
-set $G$ (\cref{measurable-sets:lem:hull}), and by Tonelli
+\emph{Null sets.} Let $N\subset\R^{d+e}$ be null. The set $N$ lies in a Borel
+null set $G$ (\cref{measurable-sets:lem:hull}). By
+\cref{products:prop:lebesgue,products:thm:product},
 $\int m^e(G_x)\,dx=m^{d+e}(G)=0$, so $m^e(G_x)=0$ for almost every $x$.
 For those $x$, $N_x\subset G_x$ is null.
 
@@ -739,8 +778,8 @@ g_x\,dm^e$ (both sides exist together).
 \emph{The iterated integral.} Tonelli's theorem (if $f\ge0$) or Fubini's
 theorem (if $f$ is integrable), applied to the Borel function $g$ and the
 product $m^d\otimes m^e=m^{d+e}$ (\cref{products:prop:lebesgue}), shows
-that $x\mapsto\int g_x\,dm^e$ is Borel measurable, defined almost
-everywhere in the integrable case, with
+that $x\mapsto\int g_x\,dm^e$ is Borel measurable (in the integrable case $g_x$
+is integrable, and this function defined, for almost every $x$), with
 \[
   \int g\,dm^{d+e}=\int\Bigl(\int g_x\,dm^e\Bigr)dx .
 \]
@@ -751,6 +790,71 @@ measurable, with the same integral. Altogether,
   \int f\,dm^{d+e}=\int g\,dm^{d+e}=\int\Bigl(\int g_x\,dm^e\Bigr)dx
   =\int\Bigl(\int f_x\,dm^e\Bigr)dx .\qedhere
 \]
+\end{proof}
+
+The product $\sigma$-algebra $\mathcal L(\R^d)\otimes\mathcal L(\R^e)$ can now
+be compared with $\mathcal L(\R^{d+e})$ in every dimension.
+
+\begin{proposition}[Products of Lebesgue $\sigma$-algebras]
+\label{products:prop:lebesgue-product}
+Let $d,e\ge1$.
+\begin{enumerate}
+  \item $\mathcal L(\R^d)\otimes\mathcal L(\R^e)\subset\mathcal L(\R^{d+e})$,
+        and $m^{d+e}$ is equal to the product measure $m^d\otimes m^e$ on
+        $\mathcal L(\R^d)\otimes\mathcal L(\R^e)$.
+  \item The inclusion is strict, and the measure space
+        $(\R^{d+e},\mathcal L(\R^d)\otimes\mathcal L(\R^e),m^d\otimes m^e)$ is
+        not complete.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $A\in\mathcal L(\R^d)$ and $C\in\mathcal L(\R^e)$. By
+\cref{measurable-sets:thm:equivalent}(iv), $A=B_1\cup N_1$ and $C=B_2\cup N_2$
+with $B_1,B_2$ Borel and $N_1,N_2$ null. Hence
+\[
+  A\times C=(B_1\times B_2)\cup Z,\qquad
+  Z\subset(N_1\times\R^e)\cup(\R^d\times N_2) .
+\]
+
+\emph{$Z$ is null.} The null set $N_1$ lies in a Borel null set $G_1$
+(\cref{measurable-sets:lem:hull}), and $m^{d+e}(G_1\times\R^e)=m^d(G_1)\,
+m^e(\R^e)=0\cdot\infty=0$ by \cref{products:prop:lebesgue}. So
+$N_1\times\R^e$ is null. Exchanging the two factors, $\R^d\times N_2$ is null.
+
+\emph{Rectangles.} The set $B_1\times B_2$ is Borel
+(\cref{products:prop:borel}); therefore $A\times C$, the union of a Borel set
+and a null set, is Lebesgue measurable, and
+\[
+  m^{d+e}(A\times C)=m^{d+e}(B_1\times B_2)=m^d(B_1)\,m^e(B_2)
+  =m^d(A)\,m^e(C) .
+\]
+Thus the $\sigma$-algebra $\mathcal L(\R^{d+e})$ contains the measurable
+rectangles, hence the $\sigma$-algebra $\mathcal L(\R^d)\otimes\mathcal
+L(\R^e)$ that they generate. On this $\sigma$-algebra $m^{d+e}$ is a measure
+with the value $m^d(A)\,m^e(C)$ on every rectangle; by the uniqueness in
+\cref{products:thm:product}, it is the product measure.
+
+(ii) Let $V\subset[0,1]$ be a non-measurable set
+(\cref{measurable-sets:thm:vitali}), and let $W=V$ if $d=1$,
+$W=V\times[0,1]^{d-1}\subset\R^d$ if $d\ge2$.
+
+\emph{$W$ is not Lebesgue measurable.} For $d=1$ this is the choice of $V$.
+For $d\ge2$, suppose that $W$ is Lebesgue measurable. By
+\cref{products:cor:lebesgue} for $\R^d=\R\times\R^{d-1}$ and the function
+$\ind_W$, the set $\{x\in\R:(x,s)\in W\}$ is measurable for almost every
+$s\in\R^{d-1}$. Since $[0,1]^{d-1}$ is not null, this holds for some
+$s\in[0,1]^{d-1}$, and for this $s$ the set is $V$, a contradiction.
+
+\emph{A null set outside the product $\sigma$-algebra.} Let
+$E=W\times\{0\}\subset\R^d\times\R^e$. It is contained in
+$G=\R^d\times\{0\}$, a measurable rectangle with
+$(m^d\otimes m^e)(G)=\infty\cdot0=0$. By (i), $G$ is null in $\R^{d+e}$; so
+$E\in\mathcal L(\R^{d+e})$. But the section of $E$ at $y=0$ is $E^0=W$, which
+is not in $\mathcal L(\R^d)$; therefore, by \cref{products:lem:sections},
+$E\notin\mathcal L(\R^d)\otimes\mathcal L(\R^e)$. So the inclusion in (i) is
+strict, and $E$ is a non-measurable subset of the null set $G$ of the product:
+the product is not complete.
 \end{proof}
 
 % =====================================================================
@@ -782,11 +886,11 @@ $G_f=\{(x,t)\in X\times\R:0\le t<f(x)\}$ is in $\mathcal A\otimes
   \draw[black!40,dashed] (0,0.6) -- (4.2,0.6);
   \node[left,font=\scriptsize] at (0,0.6) {$t=0.6$};
   \node[below,font=\scriptsize,bookexample] at (0.8,0) {$x$};
-  \node[font=\scriptsize,bookexample,anchor=east] at (0.78,1.0) {$[0,f(x))$};
+  \node[font=\scriptsize,bookexample,anchor=east] at (0.66,1.03) {$[0,f(x))$};
   \node[font=\scriptsize,bookpitfall,anchor=south] at (2.1,0.62)
   {$\{f>t\}\times\{t\}$};
   \node[font=\scriptsize,bookpitfall,anchor=north] at (2.1,-0.06) {$\{f>t\}$};
-  \node[font=\scriptsize,bookaccent] at (1.9,1.35) {$G_f$};
+  \node[font=\scriptsize,bookaccent] at (1.2,1.0) {$G_f$};
 \end{tikzpicture}
 \caption{\Cref{products:thm:area} for
 $f(x)=1.6e^{-(x-1.1)^2/0.35}+e^{-(x-3)^2/0.45}$ on $[0,4.2]$. The region
@@ -797,7 +901,7 @@ $\figval{layer-cake}{level}$ for $t=0.6$). Integrating the first over $x$ gives
 $\int f\,dm$;
 integrating the second over $t$ gives $\int_0^\infty m(\{f>t\})\,dt$; both
 equal $(m\otimes m)(G_f)\approx\figval{layer-cake}{area}$. Data from
-\texttt{tools/review\_figures.py}.}
+\texttt{tools/chapters\_02\_17\_figures.py}.}
 \label{products:fig:layer-cake}
 \end{herefigure}
 
@@ -893,10 +997,14 @@ where both one-variable integrals are improper Riemann integrals of
 positive continuous functions, equal to their Lebesgue integrals by
 \cref{riemann-lebesgue:thm:improper}.
 
-So $I=\frac{\sqrt\pi}2\approx0.8862$, and since $e^{-x^2}$ is even,
-$\int_\R e^{-x^2}\,dx=2I=\sqrt\pi$. Substituting $x=u/\sqrt2$ (Step~1
-with the factor $\frac1{\sqrt2}$) gives $\int_\R
-e^{-u^2/2}\,du=\sqrt2\cdot\sqrt\pi=\sqrt{2\pi}$; so
+So $I=\frac{\sqrt\pi}2\approx0.8862$, and since $x\mapsto e^{-x^2}$ is even,
+$\int_\R e^{-x^2}\,dx=2I=\sqrt\pi$. The formula of Step~1, for
+$g(y)=e^{-y^2}$ and with $\frac1{\sqrt2}$ in the place of $x$, gives
+$I=\frac1{\sqrt2}\int_0^\infty e^{-u^2/2}\,du$. The integrand is even again, so
+\[
+  \int_\R e^{-u^2/2}\,du=2\cdot\sqrt2\,I=\sqrt2\cdot\sqrt\pi=\sqrt{2\pi} .
+\]
+So
 $\frac1{\sqrt{2\pi}}e^{-u^2/2}$ integrates to $1$: it is the density of
 the standard normal distribution.
 \end{example}
@@ -906,8 +1014,8 @@ the standard normal distribution.
 \label{products:sec:change}
 % =====================================================================
 
-A translation does not change Lebesgue measure, and a dilation by
-$\lambda$ multiplies it by $\lambda^d$
+A translation of $\R^n$ does not change Lebesgue measure, and a dilation by
+$\lambda>0$ multiplies it by $\lambda^n$
 (\cref{measurable-sets:lem:invariance}). A general linear map multiplies
 it by the absolute value of its determinant. We prove this from the
 uniqueness of measures, then state the formula for nonlinear changes of
@@ -921,26 +1029,31 @@ for all $B\in\mathcal B(\R^n)$ and $x\in\R^n$, and $c=\nu([0,1)^n)<\infty$.
 Then $\nu=c\,m$ on $\mathcal B(\R^n)$.
 \end{lemma}
 
+The hypothesis $c<\infty$ cannot be dropped. Counting measure on $\mathcal
+B(\R^n)$ is translation invariant with $c=\infty$, and it is not a multiple of
+$m$: it gives a point the measure $1$, and $m$ gives a point the measure $0$.
+
 \begin{proof}
 \emph{Step 1: small dyadic cubes.} For $k\ge0$, $[0,1)^n$ is the disjoint
 union of the $2^{kn}$ translates $Q+2^{-k}j$, $j\in\{0,\dots,2^k-1\}^n$, of
 $Q=[0,2^{-k})^n$. They all have the same $\nu$-measure, so
-$\nu(Q)=c\,2^{-kn}=c\,m(Q)$, and the same holds for every translate of $Q$.
+$c=2^{kn}\nu(Q)$, that is, $\nu(Q)=c\,2^{-kn}=c\,m(Q)$, and the same holds for every translate of $Q$.
 
 \emph{Step 2: dyadic boxes.} Let $\mathcal P$ consist of $\varnothing$ and
 the boxes $\prod_{i=1}^n[a_i,b_i)$ with $a_i<b_i$ dyadic rationals (of the
 form $j2^{-k}$, $j\in\Z$, $k\ge0$). Each such box is, for $k$ large, a
 finite disjoint union of translates of $[0,2^{-k})^n$, so by Step~1
 $\nu=c\,m$ on $\mathcal P$. The intersection of two boxes of $\mathcal P$
-is empty or in $\mathcal P$: $\mathcal P$ is a $\pi$-system.
+is $\varnothing$ or again a box of $\mathcal P$; so $\mathcal P$ is a
+$\pi$-system.
 
 \emph{Step 3: $\mathcal P$ generates $\mathcal B(\R^n)$.} Let $U$ be open
 and $x\in U$. For each $k$, $x$ lies in a box $\prod_i[j_i2^{-k},
 (j_i+1)2^{-k})$ of $\mathcal P$, of diameter $\sqrt n\,2^{-k}$, which lies
 in $U$ for $k$ large. So $U$ is the union of the boxes of $\mathcal P$
 contained in it, a countable union since $\mathcal P$ is countable. Hence
-every open set is in $\sigma(\mathcal P)$, and $\sigma(\mathcal P)=
-\mathcal B(\R^n)$.
+every open set is in $\sigma(\mathcal P)$. Conversely every box of $\mathcal P$
+is a Borel set; so $\sigma(\mathcal P)=\mathcal B(\R^n)$.
 
 \emph{Step 4: conclusion.} The boxes $[-j,j)^n\in\mathcal P$ increase to
 $\R^n$ and have finite measure $c\,(2j)^n$. By
@@ -965,7 +1078,7 @@ Let $T\colon\R^n\to\R^n$ be linear.
 \end{theorem}
 
 \begin{proof}
-Write $T$ as a matrix $[a_{ij}]$ in the standard basis.
+Let $[a_{ij}]$ be the matrix of $T$ in the standard basis.
 
 \emph{Step 1: $T$ maps null sets to null sets.} Let $K=\max_i\sum_j
 |a_{ij}|$. If $x,y$ lie in a cube $Q$ of side $s$, then
@@ -975,13 +1088,13 @@ $\eps>0$. By outer regularity (\cref{outer-measure:prop:outer-regular})
 there is an open $U\supset N$ with $m(U)<\eps$, and $U$ is the union of
 almost disjoint dyadic cubes $Q_k$ with $\sum_k|Q_k|=m(U)$
 (\cref{outer-measure:lem:open-dyadic}). Then
-$\mout(T(N))\le\sum_k\mout(T(Q_k))\le(2K)^n\sum_k|Q_k|<(2K)^n\eps$. So
-$T(N)$ is null.
+$\mout(T(N))\le\sum_k\mout(T(Q_k))\le(2K)^n\sum_k|Q_k|\le(2K)^n\eps$. Here
+$K$ depends only on $T$, and $\eps>0$ is arbitrary; so $T(N)$ is null.
 
-\emph{Step 2: $T$ not invertible.} Then $T(\R^n)$ is a proper subspace,
-contained in a hyperplane $H$. Choose an invertible linear $S$ with
-$S(H)=\{y:y_n=0\}$ (send a basis of $H$, completed to a basis of $\R^n$,
-to the standard basis). The hyperplane $\{y_n=0\}$ is null
+\emph{Step 2: $T$ not invertible.} Then $\det T=0$, and $T(\R^n)$ is a proper
+subspace, contained in a subspace $H$ of dimension $n-1$. Choose an invertible linear $S$ with
+$S(H)=\{y:y_n=0\}$ (send a basis of $H$, completed by one vector to a basis of
+$\R^n$, to the standard basis, in this order). The hyperplane $\{y_n=0\}$ is null
 (\cref{outer-measure:ex:hyperplane}), so $H=S^{-1}(\{y_n=0\})$ is null by
 Step~1 applied to $S^{-1}$. So $T(E)\subset H$ is null, hence measurable
 (\cref{measurable-sets:cor:complete}), and $m(T(E))=0=|\det T|\,m(E)$.
@@ -1043,7 +1156,7 @@ a Borel set by Step~3 (\cref{products:fig:shear} shows the case $n=2$).
   \draw[dotted] (0.3,0) -- (0.3,0.5);
   \node[bookpitfall,font=\scriptsize,anchor=west] at (1.72,0.5)
     {length $1$};
-  \node[bookaccent,font=\scriptsize] at (1.05,0.82) {$A$};
+  \node[bookaccent,font=\scriptsize] at (1.2,0.8) {$A$};
   \node[black!70,font=\scriptsize] at (0.18,0.85) {$[0,1)^2$};
 \end{tikzpicture}
 \caption{Step~6 of the proof of \cref{products:thm:linear} in the
@@ -1079,18 +1192,24 @@ $A$, $\ind_A\circ T=\ind_{T^{-1}(A)}$, which is Lebesgue measurable by
 For Lebesgue
 measurable $f$ and Borel $C$, $(f\circ T)^{-1}(C)=T^{-1}(f^{-1}(C))$ is
 Lebesgue measurable, so $f\circ T$ is measurable. The formula extends to
-simple functions by linearity, to $f\ge0$ by monotone convergence with
-simple $\varphi_k\uparrow f$, and to integrable $f$ by applying it to
-$f^+$ and $f^-$.
+simple functions by linearity, and to $f\ge0$ by monotone convergence with
+simple $\varphi_k\uparrow f$. If $f$ is integrable, the formula for $|f|$ shows
+that $f\circ T$ is integrable; the formulas for $f^+$ and $f^-$, subtracted,
+give the one for $f$.
 \end{proof}
 
 \begin{example}[Rotations and parallelepipeds]
 \label{products:ex:linear}
-A rotation is an orthogonal matrix $R$ ($R^\top R=I$, so that
-$|Rz|=|z|$ and $\langle Rz,Rw\rangle=\langle z,w\rangle$) with $\det R=1$;
-it preserves Lebesgue measure. The
-parallelepiped $\{\sum_it_iv_i:t\in[0,1]^n\}$ spanned by $v_1,\dots,v_n$ is
-the image of $[0,1]^n$ by the matrix with columns $v_i$, so its volume is
+A rotation of $\R^n$ is a linear map $R$ whose matrix is orthogonal
+($R^\top R=I$, so that $|Rz|=|z|$ and $\langle Rz,Rw\rangle=\langle
+z,w\rangle$) and has determinant $1$. By \cref{products:thm:linear}(i),
+rotations preserve Lebesgue measure.
+
+The parallelepiped $\{\sum_it_iv_i:t\in[0,1]^n\}$ spanned by the vectors
+$v_1,\dots,v_n$ is the image of $[0,1]^n$ under the linear map $T$ with
+$Te_i=v_i$, where $e_1,\dots,e_n$ is the standard basis. The columns of the
+matrix of $T$ are those of the vectors $v_i$; we write $\det(v_1,\dots,v_n)$
+for its determinant. So the volume of the parallelepiped is
 $|\det(v_1,\dots,v_n)|$, the formula that motivates determinants in
 linear algebra. For instance, the parallelogram of $\R^2$ spanned by
 $v_1=(2,1)$ and $v_2=(1,3)$ has area $|2\cdot3-1\cdot1|=5$. When the
@@ -1099,29 +1218,64 @@ and has volume $0$, in agreement with $\det=0$.
 \end{example}
 
 For a nonlinear map, the same factor appears point by point, with the
-differential in place of $T$. We state the theorem and refer to
-\acmlbook{} for the proof, which applies
-\cref{products:thm:linear} to the differential on small cubes and
-controls the error uniformly.
+differential in place of $T$. For Borel functions we refer to
+\acmlbook{} for the proof, which applies the linear case to the differential on
+small cubes and controls the error uniformly. The extension to Lebesgue
+measurable functions is proved here.
 
 \begin{theorem}[Change of variables]
 \label{products:thm:change}
 Let $U,V\subset\R^n$ be open and $\varphi\colon U\to V$ a diffeomorphism of
 class $C^1$ (a bijection, of class $C^1$ with a $C^1$ inverse). For every
-Lebesgue measurable $f\colon V\to[0,\infty]$,
+Lebesgue measurable $f\colon V\to[0,\infty]$, the function
+$(f\circ\varphi)\,|\det D\varphi|$ is Lebesgue measurable on $U$, and
 \[
   \int_Vf(y)\,dy=\int_Uf(\varphi(u))\,|\det D\varphi(u)|\,du .
 \]
 A Lebesgue measurable $f\colon V\to\R$ is integrable on $V$ if and only if
 $(f\circ\varphi)\,|\det D\varphi|$ is integrable on $U$, and the formula
-then holds. (\acmlbook{},
-Theorem~20.1.)
+then holds.
 \end{theorem}
+
+\begin{proof}
+\emph{Step 1: Borel functions.} For Borel measurable $f$ this is \acmlbook{},
+Theorem~20.1.
+
+\emph{Step 2: preimages of null sets.} Let $N\subset V$ be a Borel null set.
+The set $\varphi^{-1}(N)$ is Borel, since $\varphi$ is continuous. By Step~1
+for $\ind_N$,
+\[
+  \int_{\varphi^{-1}(N)}|\det D\varphi(u)|\,du=\int_V\ind_N(y)\,dy=m(N)=0 .
+\]
+The integrand is positive at every $u$: the chain rule for
+$\varphi^{-1}\circ\varphi$ shows that $D\varphi(u)$ is invertible. A
+non-negative function with integral $0$ is $0$ almost everywhere
+(\cref{integral:prop:first}(iv)); therefore $\varphi^{-1}(N)$ is null.
+
+\emph{Step 3: Lebesgue measurable $f\ge0$.} Extend $f$ by $0$ outside $V$. By
+\cref{products:lem:borel-version} there is a Borel function $g\ge0$ equal to
+$f$ outside a null set, and this null set lies in a Borel null set $N$
+(\cref{measurable-sets:lem:hull}). The functions
+$(f\circ\varphi)\,|\det D\varphi|$ and $(g\circ\varphi)\,|\det D\varphi|$ are
+equal outside $\varphi^{-1}(N)$, which is null by Step~2 applied to $N\cap V$.
+The second function is Borel measurable; so the first one is Lebesgue
+measurable (\cref{measurable-functions:lem:ae}), with the same integral, and by
+Step~1
+\[
+  \int_Vf(y)\,dy=\int_Vg(y)\,dy
+  =\int_Ug(\varphi(u))\,|\det D\varphi(u)|\,du
+  =\int_Uf(\varphi(u))\,|\det D\varphi(u)|\,du .
+\]
+
+\emph{Step 4: real-valued $f$.} Apply Step~3 to $|f|$: one side is finite if
+and only if the other is. If both are finite, subtract the formulas for $f^+$
+and $f^-$.
+\end{proof}
 
 By the inverse function theorem, an injective map of class $C^1$ on an
 open set whose differential is invertible at every point is a
-diffeomorphism onto its image, which is open (\acmlbook{}, Corollary~10.5). For a linear $\varphi=T$,
-$D\varphi=T$ everywhere, and the theorem is \cref{products:thm:linear}(ii)
+diffeomorphism onto its image, which is open (\acmlbook{}, Corollary~10.5).
+For an invertible linear map $\varphi=T$, $D\varphi=T$ everywhere, and the theorem is \cref{products:thm:linear}(ii)
 applied to $f$, multiplied by $|\det T|$.
 
 For polar coordinates,
@@ -1161,7 +1315,8 @@ For every Lebesgue measurable $f\colon\R^2\to[0,\infty]$,
   \int_{\R^2}f(x,y)\,dx\,dy=\int_0^\infty\Bigl(\int_0^{2\pi}f(r\cos\theta,
   r\sin\theta)\,d\theta\Bigr)r\,dr ,
 \]
-and the same holds for integrable $f$. In particular, if $f(x,y)=
+and the same holds for integrable $f$ (in both cases the inner integral is
+defined for almost every $r$). In particular, if $f(x,y)=
 h\bigl(\sqrt{x^2+y^2}\bigr)$ with $h\colon[0,\infty)\to[0,\infty]$
 Borel measurable, then $f$ is Borel measurable and
 $\int_{\R^2}f=2\pi\int_0^\infty h(r)\,r\,dr$.
@@ -1182,7 +1337,7 @@ strictly from $1$ to $-1$ on $[0,\pi]$ and increases strictly from $-1$ to
 $1$ on $[\pi,2\pi]$. So $\sin\theta=0$ only at $\theta=\pi$ in
 $(0,2\pi)$, where $\cos\theta=-1$, and $\varphi(U)\subset V$.
 
-$\varphi$ is a bijection onto $V$. Let $(x,y)\in V$. Since
+The map $\varphi$ is a bijection onto $V$. Let $(x,y)\in V$. Since
 $|\varphi(r,\theta)|=r$, the only possible $r$ is $\sqrt{x^2+y^2}>0$, and
 we need a unique $\theta\in(0,2\pi)$ with $(\cos\theta,\sin\theta)=(u,v)$,
 $u=\frac xr$, $v=\frac yr$, a point of the unit circle other than
@@ -1191,7 +1346,7 @@ there is exactly one $\theta$ with $\cos\theta=u$ (strict monotonicity
 and the intermediate value theorem), and then $\sin\theta=\sqrt{1-u^2}=
 v$. If $v<0$, the same holds in $(\pi,2\pi)$, with $\sin\theta=-\sqrt{1-
 u^2}$. If $v=0$, then $u=-1$, and $\theta=\pi$ is the only zero of $\sin$
-in $(0,2\pi)$. It is of class $C^1$, with
+in $(0,2\pi)$. The map $\varphi$ is of class $C^1$, with
 \[
   \det D\varphi(r,\theta)=\det\begin{bmatrix}\cos\theta&-r\sin\theta\\
   \sin\theta&r\cos\theta\end{bmatrix}=r>0 ,
@@ -1232,14 +1387,15 @@ factor $y$ did in the example \emph{Choosing the order of integration}
 \end{example}
 
 \begin{sources}
-\textbf{Axler.} Chapter~5: product $\sigma$-algebras and sections
-(5A), monotone class theorem and product measures (5B, with the iterated
-integral definition), Tonelli and Fubini (5B--5C), and Lebesgue measure on
-$\R^n$ as an iterated product (5C), including the area under the graph.
+\textbf{Axler.} Chapter~5: product $\sigma$-algebras and sections, the
+monotone class theorem and product measures, defined by an iterated integral
+(5A); Tonelli, Fubini and the area under the graph (5B); Lebesgue measure on
+$\R^n$ as an iterated product (5C).
 
 \textbf{Tao.} Section~1.7.4 constructs product measures with the
-Hahn--Kolmogorov theorem and proves Tonelli and Fubini, first for
-products of $\sigma$-finite spaces and then for completions.
+Hahn--Kolmogorov theorem. It proves Tonelli's theorem first for the product
+$\sigma$-algebra and then for its completion, and Fubini's theorem for the
+completion.
 
 \textbf{Capi\'nski \& Kopp.} Chapter~6: multidimensional Lebesgue measure
 (6.1), product $\sigma$-fields (6.2), construction of product measures
@@ -1257,13 +1413,17 @@ distributions and independence (6.5).
   \item Tonelli: iterated integrals of non-negative measurable functions
         agree, in either order. Fubini: the same for integrable functions,
         with inner integrals defined almost everywhere.
-  \item Without integrability (alternating double series) or without
+  \item Without integrability (a double series with terms $1$, $-1$ and $0$)
+        or without
         $\sigma$-finiteness (diagonal with counting measure), the orders
         can disagree.
-  \item $m^{d+e}=m^d\otimes m^e$ on Borel sets; Fubini--Tonelli holds for
-        Lebesgue measurable functions, almost everywhere.
-  \item $\int f\,d\mu$ is the area under the graph and equals
-        $\int_0^\infty\mu(f>t)\,dt$; $\int_\R e^{-x^2}=\sqrt\pi$.
+  \item $m^{d+e}=m^d\otimes m^e$ on Borel sets. For Lebesgue measurable
+        functions Fubini--Tonelli holds with sections that are measurable for
+        almost every $x$; $\mathcal L(\R^d)\otimes\mathcal L(\R^e)$ is
+        strictly smaller than $\mathcal L(\R^{d+e})$.
+  \item For $f\ge0$ and $\mu$ $\sigma$-finite, $\int f\,d\mu$ is the area
+        under the graph and equals $\int_0^\infty\mu(\{f>t\})\,dt$;
+        $\int_\R e^{-x^2}\,dx=\sqrt\pi$.
   \item $m(T(E))=|\det T|\,m(E)$ for linear $T$, from the uniqueness of
         translation-invariant measures; for a $C^1$ diffeomorphism,
         $\int_Vf=\int_U(f\circ\varphi)|\det D\varphi|$; in polar
@@ -1294,7 +1454,7 @@ $\int f\,d(\mu\otimes\nu)=\int g\,d\mu\int h\,d\nu$.
 \label{products:exr:ball}
 Using Cavalieri's principle and the area $\pi r^2$ of a disk of radius $r$
 (\cref{why-measure:ex:disk-proof} and \cref{measurable-sets:lem:invariance}),
-show that the unit ball of $\R^3$ has volume $\frac43\pi$.
+show that the closed unit ball of $\R^3$ has volume $\frac43\pi$.
 \end{exercise}
 
 \begin{exercise}[Layer cakes and moments]
