@@ -532,7 +532,8 @@ area).}
 \label{signed-rn:fig:hahn}
 \end{figure}
 
-A Hahn decomposition is unique up to sets on which $\nu$ vanishes
+\pagelabel{signed-rn:par:hahn-unique}A Hahn decomposition is unique up to sets
+on which $\nu$ vanishes
 identically. Let $(\tilde P,\tilde N)$ be another one. Every measurable
 subset $C$ of $P\setminus\tilde P=P\cap\tilde N$ has $\nu(C)\ge0$, as
 $C\subset P$, and $\nu(C)\le0$, as $C\subset\tilde N$; so $\nu(C)=0$. Exchanging
@@ -620,8 +621,8 @@ $\nu((A\setminus B)\cap N)\le0$ give
 \]
 with equality for $B=A\cap N$: the infimum is $\nu(A\cap N)$.
 
-\emph{Two measures.} Let $\nu^P(A)=\nu(A\cap P)$ and
-$\nu_N(A)=-\nu(A\cap N)$.
+\emph{Two measures.} Let $\nu_1(A)=\nu(A\cap P)$ and
+$\nu_2(A)=-\nu(A\cap N)$.
 
 Both are countably additive: if $A$ is the
 disjoint union of the sets $A_k$, then $A\cap P$ is the disjoint union of
@@ -629,22 +630,22 @@ the sets $A_k\cap P$, so $\nu(A\cap P)=\sum_k\nu(A_k\cap P)$, and
 likewise with $N$.
 
 Both have finite values, and both are $\ge0$ because
-$P$ is positive and $N$ is negative. So $\nu^P$ and $\nu_N$ are finite
+$P$ is positive and $N$ is negative. So $\nu_1$ and $\nu_2$ are finite
 measures.
 
 \emph{Difference and singularity.} As $A$ is the disjoint union of
 $A\cap P$ and $A\cap N$,
 \[
-  \nu(A)=\nu(A\cap P)+\nu(A\cap N)=\nu^P(A)-\nu_N(A) .
+  \nu(A)=\nu(A\cap P)+\nu(A\cap N)=\nu_1(A)-\nu_2(A) .
 \]
 
-The measure $\nu_N$ vanishes on every measurable subset of $P$, and $\nu^P$ on
+The measure $\nu_2$ vanishes on every measurable subset of $P$, and $\nu_1$ on
 every measurable subset of $N=X\setminus P$; therefore
-$\nu^P\perp\nu_N$ (take $S=P$ in \cref{signed-rn:def:singular}).
+$\nu_1\perp\nu_2$ (take $S=P$ in \cref{signed-rn:def:singular}).
 
 Finally
 \[
-  |\nu(A)|=|\nu^P(A)-\nu_N(A)|\le\nu^P(A)+\nu_N(A)
+  |\nu(A)|=|\nu_1(A)-\nu_2(A)|\le\nu_1(A)+\nu_2(A)
   =\nu(A\cap P)-\nu(A\cap N) . \qedhere
 \]
 \end{proof}
@@ -724,6 +725,12 @@ with $h(x)=x$,
 \]
 so $|\nu|([-1,1])=1$, although $\nu([-1,1])=0$.
 
+For two probability densities $p,q$ on $\R$ and $\nu=(p-q)m$, the proposition
+gives $|\nu|(\R)=\int|p-q|\,dm$. The number
+$\sup_A|\nu(A)|$ of \cref{convergence:exr:scheffe}, which is also called the
+total variation distance of the two laws, is half of it, by the solution of that
+exercise.
+
 \begin{pitfall}[Many differences, one Jordan decomposition]
 A signed measure is a difference of two finite measures in many ways: if
 $\nu=\mu_1-\mu_2$, then also $\nu=(\mu_1+\rho)-(\mu_2+\rho)$ for every
@@ -785,6 +792,10 @@ The value $|\nu|(A)$ is attained by the two sets $A\cap P$ and $A\cap N$:
   |\nu(A\cap P)|+|\nu(A\cap N)|=\nu^+(A)+\nu^-(A)=|\nu|(A) . \qedhere
 \]
 \end{proof}
+
+The sums in (iii) are the analogue, for sets, of the sums that define the total
+variation of a function (\cref{differentiation:def:bv}); this explains the
+common name.
 
 Axler (9.8) takes the supremum of the sums in (iii) as the definition of the
 total variation; by (iii), for a real measure it is the same as ours.
@@ -1368,7 +1379,8 @@ by $D$, $\mu_{ac}\ll m$, and $\mu_{sc}\perp m$ has no atoms.
 \end{proposition}
 
 \begin{proof}
-\emph{The atoms are countable.} Let $D_n=\{x:\mu(\{x\})>\frac1n\}$. If
+\emph{The atoms are countable} (\cref{measure-spaces:exr:atoms}, here for a
+probability measure). Let $D_n=\{x:\mu(\{x\})>\frac1n\}$. If
 $D_n$ contained $n$ distinct points $x_1,\dots,x_n$, the disjoint
 singletons would give
 $\mu(\{x_1,\dots,x_n\})=\sum_i\mu(\{x_i\})>n\cdot\frac1n=1$, which is

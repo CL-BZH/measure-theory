@@ -21,16 +21,16 @@ repeat.}
   {differentiation:def:maximal} On $\R^d$ with Lebesgue measure $m$, write
 $B(x,r)$ for the open ball of centre $x$ and radius $r>0$. A Lebesgue
 measurable $f\colon\R^d\to\R$ is locally integrable, $f\in
-L^1_{\mathrm{loc}}(\R^d)$, if $\int_K|f|\,dm<\infty$ for every bounded
+\mathcal L^1_{\mathrm{loc}}(\R^d)$, if $\int_K|f|\,dm<\infty$ for every bounded
 measurable $K\subset\R^d$. The Hardy--Littlewood maximal function of a
 locally integrable $f$ is
 \[
   Mf(x)=\sup_{r>0}\frac1{m(B(x,r))}\int_{B(x,r)}|f|\,dm ,
 \]
 the supremum of the averages of $|f|$ over balls centred at $x$, with values in
-$[0,\infty]$. For every $f\in L^1_{\mathrm{loc}}(\R^d)$ and every $t\ge0$, the set
-$\{Mf>t\}$ is open; consequently $Mf\colon\R^d\to[0,\infty]$ is Borel
-measurable (\bk{differentiation:lem:open}).
+$[0,\infty]$. For every $f\in \mathcal L^1_{\mathrm{loc}}(\R^d)$ and every
+$t\ge0$, the set $\{Mf>t\}$ is open; consequently $Mf\colon\R^d\to[0,\infty]$ is
+Borel measurable (\bk{differentiation:lem:open}).
 \end{essdef}
 
 \begin{essthm}[2]{Hardy--Littlewood maximal inequality}{differentiation:thm:maximal}
@@ -54,8 +54,8 @@ compact sets, so the bound passes to $\{Mf>t\}$.
 
 \begin{essthm}[3]{Lebesgue differentiation theorem}{differentiation:thm:ldt}
 Let $f\colon\R^d\to\R$ be locally integrable for Lebesgue measure $m$, $f\in
-L^1_{\mathrm{loc}}(\R^d)$, and write $B(x,r)$ for the open ball of centre $x$
-and radius $r$. For almost every $x\in\R^d$,
+\mathcal L^1_{\mathrm{loc}}(\R^d)$, and write $B(x,r)$ for the open ball of
+centre $x$ and radius $r$. For almost every $x\in\R^d$,
 \[
   \lim_{r\to0}\frac1{m(B(x,r))}\int_{B(x,r)}|f(y)-f(x)|\,dy=0,
   \quad\text{hence}\quad
@@ -64,20 +64,20 @@ and radius $r$. For almost every $x\in\R^d$,
 \end{essthm}
 
 \begin{essproof}[2]{Lebesgue differentiation}{differentiation:thm:ldt}
-Let $f\in L^1_{\mathrm{loc}}(\R^d)$; it suffices to treat integrable $f$. Let
-$\Omega f(x)$ be the $\limsup$, as $r\to0$, of the averages of $|f-f(x)|$ over
-the balls $B(x,r)$, and let $M$ be the maximal function
-(\bk{differentiation:def:maximal}). For continuous $g$, $\Omega g=0$
+Let $f\in \mathcal L^1_{\mathrm{loc}}(\R^d)$; it suffices to treat integrable
+$f$. Let $\Lambda f(x)$ be the $\limsup$, as $r\to0$, of the averages of
+$|f-f(x)|$ over the balls $B(x,r)$, and let $M$ be the maximal function
+(\bk{differentiation:def:maximal}). For continuous $g$, $\Lambda g=0$
 everywhere. For $g$ continuous with $\int|f-g|$ small
-(\bk{differentiation:lem:dense}), $\Omega f\le M(f-g)+|f-g|$. So $\{\Omega
+(\bk{differentiation:lem:dense}), $\Lambda f\le M(f-g)+|f-g|$. So $\{\Lambda
 f>2t\}\subset\{M(f-g)>t\}\cup\{|f-g|>t\}$, a set of measure at most
 $\frac{3^d+1}t\int|f-g|$ (maximal inequality and Markov), which can be made
-arbitrarily small. Hence $\Omega f=0$ almost everywhere.
+arbitrarily small. Hence $\Lambda f=0$ almost everywhere.
 \end{essproof}
 
 \begin{essdef}[1]{Lebesgue points, density}{differentiation:def:lebesgue-point}
-Let $f\in L^1_{\mathrm{loc}}(\R^d)$ for Lebesgue measure $m$, and $B(x,r)$ the
-open ball of centre $x$ and radius $r$. A point $x\in\R^d$ with
+Let $f\in \mathcal L^1_{\mathrm{loc}}(\R^d)$ for Lebesgue measure $m$, and
+$B(x,r)$ the open ball of centre $x$ and radius $r$. A point $x\in\R^d$ with
 $\lim_{r\to0}\frac1{m(B(x,r))}\int_{B(x,r)}|f(y)-f(x)|\,dy=0$ is a Lebesgue
 point of $f$. For Lebesgue measurable $E\subset\R^d$, the density of $E$ at
 $x$ is $\lim_{r\to0}m(E\cap B(x,r))/m(B(x,r))$, when it exists.
@@ -118,8 +118,8 @@ function.
 \begin{essdef}[3]{Bounded variation}{differentiation:def:bv}
 The total variation of $F\colon[a,b]\to\R$ is
 $V_a^b(F)=\sup\sum_k|F(x_k)-F(x_{k-1})|$, the supremum over all partitions
-$a=x_0<\dots<x_n=b$. The function $F$ has bounded variation, $F\in BV([a,b])$,
-if $V_a^b(F)<\infty$.
+$(x_0,\dots,x_n)$ of $[a,b]$. The function $F$ has bounded variation, $F\in
+BV([a,b])$, if $V_a^b(F)<\infty$.
 \end{essdef}
 
 \begin{essthm}[2]{Jordan decomposition of a function}{differentiation:thm:jordan}

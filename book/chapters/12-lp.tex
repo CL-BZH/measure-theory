@@ -281,7 +281,7 @@ often produce sparse solutions.}
 \label{lp:ex:powers}
 Let $a>0$ and $1\le p<\infty$. We write $x^{-a}$ for the function
 $x\mapsto x^{-a}$, on $(0,1]$ or on $[1,\infty)$ with Lebesgue
-measure, and show:
+measure, and extend \cref{riemann-lebesgue:exr:powers}, which is the case $p=1$:
 \[
   x^{-a}\in L^p((0,1])\iff ap<1,\qquad
   x^{-a}\in L^p([1,\infty))\iff ap>1 .
@@ -671,6 +671,9 @@ A sequence $(u_n)$ in a normed space is a \emph{Cauchy sequence} if
 $\|u_m-u_n\|\to0$ as $m,n\to\infty$: its terms get close to each other, and
 no limit is mentioned. The space is \emph{complete}, or a \emph{Banach
 space}, if every Cauchy sequence in it converges to an element of the space.
+We used both words for the distance $d_1(f,g)=\int|f-g|$ in
+\cref{ch:why-measure,ch:riemann-lebesgue}; here $\|f-g\|$ takes the place of
+$d_1(f,g)$.
 
 Completeness is easiest to check on series. In $\R$, a series that converges
 absolutely converges; the next lemma says that this property, with norms in
@@ -1268,9 +1271,10 @@ restricted to $[0,1]$, there are continuous $g$ with $\|f-g\|_2$ as small
 as we like, so $\inf_{v\in V}\|f-v\|=0$.
 
 But no continuous $g$ has $\|f-g\|_2=0$, that is, $g=f$ almost
-everywhere: such a $g$ would be $1$ on a dense subset of $(0,\frac12)$
-and $0$ on a dense subset of $(\frac12,1)$, hence, by continuity,
-$g(\frac12)=1$ and $g(\frac12)=0$. The infimum is not attained.
+everywhere (\cref{riemann-lebesgue:exr:no-continuous}): such a $g$ would be $1$
+on a dense subset of $(0,\frac12)$ and $0$ on a dense subset of $(\frac12,1)$,
+hence, by continuity, $g(\frac12)=1$ and $g(\frac12)=0$. The infimum is not
+attained.
 
 \emph{A closed set that is not a subspace.} In $H=\R$, the closed set
 $\{-1,1\}$ has two points closest to $f=0$. The closed interval $[1,2]$ has a
@@ -1522,9 +1526,9 @@ $\varphi$, a function $g$ with $\varphi=\varphi_g$: Steps~3 to~6 when
 $\mu(X)<\infty$, by the Radon--Nikodym theorem, and Step~7 in general, by
 gluing.
 
-Throughout, $\operatorname{sign}(g)$ is the measurable function equal to
+Throughout, $\operatorname{sgn}(g)$ is the measurable function equal to
 $1$ where $g>0$, $-1$ where $g<0$ and $0$ where $g=0$, so that
-$\operatorname{sign}(g)\,g=|g|$. Recall that $\frac1p+\frac1q=1$ gives,
+$\operatorname{sgn}(g)\,g=|g|$. Recall that $\frac1p+\frac1q=1$ gives,
 for $1<p<\infty$,
 \[
   (q-1)p=q\qquad\text{and}\qquad q-\frac qp=1 .
@@ -1533,7 +1537,7 @@ for $1<p<\infty$,
 \emph{Step 1: $\|\varphi_g\|=\|g\|_q$ for $g\in L^q$.} We know
 $\|\varphi_g\|\le\|g\|_q$; for the converse we test $\varphi_g$ on a
 function that attains the bound, or nearly attains it. If $\|g\|_q=0$ there
-is nothing to prove; let $\|g\|_q>0$ and $s=\operatorname{sign}(g)$.
+is nothing to prove; let $\|g\|_q>0$ and $s=\operatorname{sgn}(g)$.
 
 \emph{The case $1<p<\infty$.} Let $f=s|g|^{q-1}$. Then
 $|f|^p=|g|^{(q-1)p}=|g|^q$, so $f\in L^p$ with
@@ -1605,10 +1609,10 @@ and we choose $g$ real-valued (it is finite almost everywhere). By linearity
 of both sides, $\varphi(f)=\int fg\,d\mu$ for every simple $f$.
 
 Let $f$ be bounded and measurable. There are simple $f_n$ with
-$\|f-f_n\|_\infty\to0$ (\cref{measurable-functions:thm:approximation},
-applied to $f^+$ and $f^-$, which are bounded, so that the convergence is
-uniform). We pass to the limit on both sides of
-$\varphi(f_n)=\int f_ng\,d\mu$. On the left, by \cref{lp:cor:inclusions},
+$\|f-f_n\|_\infty\to0$ (\cref{measurable-functions:cor:both-signs}: the
+convergence is uniform because $f$ is bounded). We pass to the limit on both
+sides of $\varphi(f_n)=\int f_ng\,d\mu$. On the left, by
+\cref{lp:cor:inclusions},
 \[
   \|f-f_n\|_p\le\mu(X)^{1/p}\|f-f_n\|_\infty\longrightarrow0 ,
 \]
@@ -1621,7 +1625,7 @@ The two limits agree: $\varphi(f)=\int fg\,d\mu$ for every bounded measurable
 $f$.
 
 \emph{Step 5: $g\in L^q$, with $\|g\|_q\le\|\varphi\|$.} So far $g$ is only
-integrable. Let $s=\operatorname{sign}(g)$.
+integrable. Let $s=\operatorname{sgn}(g)$.
 
 \emph{The case $p=1$.} Let $A=\{|g|>\|\varphi\|\}$ and $f=s\ind_A$, a
 bounded function with $\|f\|_1=\mu(A)$. By Step~4,
@@ -1726,10 +1730,10 @@ integrable by Hölder's inequality. Hence $\varphi(f)=\int fg\,d\mu
         additive and absolutely continuous.
   \item The Radon--Nikodym theorem turns $\nu$ into a density $g$.
   \item Testing $\varphi$ on well-chosen functions shows $g\in L^q$. For
-        $p>1$ they are the functions $\operatorname{sign}(g)|g|^{q-1}$,
+        $p>1$ they are the functions $\operatorname{sgn}(g)|g|^{q-1}$,
         truncated so that they are bounded; without the truncation, Hölder's
         inequality is an equality for them. For $p=1$ it is the function
-        $\operatorname{sign}(g)$ on the set where $|g|$ is too large.
+        $\operatorname{sgn}(g)$ on the set where $|g|$ is too large.
   \item Density of the simple functions carries $\varphi(f)=\int fg\,d\mu$
         from indicators to all of $L^p$.
   \item A $\sigma$-finite space is exhausted by sets of finite measure, and

@@ -866,7 +866,7 @@ so $T(M)\le\eps$ for every $M>C/\delta$; hence $T(M)\to0$.
 
 (ii) \emph{One function.} Let $g$ be integrable. The sets $\{|g|\ge M\}$
 decrease as $M$ increases, so $M\mapsto\int_{\{|g|\ge M\}}|g|\,d\mu$ is
-non-increasing, and it is enough to show that the sequence
+decreasing, and it is enough to show that the sequence
 $\int|g|\ind_{\{|g|\ge k\}}\,d\mu$, $k=1,2,\dots$, tends to $0$.
 
 The function $g$ is finite almost everywhere (\cref{integral:prop:first}(v)).
@@ -1173,13 +1173,14 @@ Borel--Cantelli lemma.
   \item Uniform $\Rightarrow$ almost uniform $\Rightarrow$ a.e.\ and in
         measure; $L^1$ $\Rightarrow$ in measure; on finite measure spaces,
         a.e.\ $\Rightarrow$ almost uniform (Egorov).
-  \item Riesz: convergence in measure (in particular in $L^1$) gives an
-        almost uniformly convergent subsequence.
+  \item Riesz: convergence in measure gives an almost uniformly convergent
+        subsequence.
   \item Uniform integrability: $\sup_g\int_{\{|g|\ge M\}}|g|\to0$;
         on a finite measure space, implied by domination or by a bound in
         $L^p$, $p>1$.
-  \item Vitali: on a finite measure space, $L^1$ convergence $\iff$
-        convergence in measure plus uniform integrability.
+  \item Vitali: on a finite measure space, integrable functions
+        converge in $L^1$ if and only if they converge in measure and are
+        uniformly integrable.
         Scheff\'e: for integrable $f_n,f\ge0$, $f_n\to f$ a.e.\ and
         $\int f_n\to\int f$ give $f_n\to f$ in $L^1$.
 \end{itemize}

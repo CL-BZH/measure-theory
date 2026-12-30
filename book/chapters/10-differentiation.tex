@@ -188,8 +188,8 @@ supremum of all of them.
 \begin{definition}[Hardy--Littlewood maximal function]
 \label{differentiation:def:maximal}
 A measurable function $f\colon\R^d\to\R$ is \emph{locally integrable},
-$f\in L^1_{\mathrm{loc}}(\R^d)$, if $\int_K|f|<\infty$ for every bounded
-measurable $K$.
+$f\in \mathcal L^1_{\mathrm{loc}}(\R^d)$, if $\int_K|f|<\infty$ for every
+bounded measurable $K$.
 
 For such $f$, the \emph{maximal function} is
 \[
@@ -272,8 +272,9 @@ need to know that this set is measurable.
 
 \begin{lemma}[The maximal function is measurable]
 \label{differentiation:lem:open}
-Let $f\in L^1_{\mathrm{loc}}(\R^d)$. For every $t\ge0$, the set $\{Mf>t\}$
-is open. Consequently $Mf\colon\R^d\to[0,\infty]$ is Borel measurable.
+Let $f\in \mathcal L^1_{\mathrm{loc}}(\R^d)$. For every $t\ge0$, the set
+$\{Mf>t\}$ is open. Consequently $Mf\colon\R^d\to[0,\infty]$ is Borel
+measurable.
 \end{lemma}
 
 \begin{proof}
@@ -594,7 +595,7 @@ side less than $\eta$.
 \Needspace{12\baselineskip}
 \begin{theorem}[Lebesgue differentiation theorem]
 \label{differentiation:thm:ldt}
-Let $f\in L^1_{\mathrm{loc}}(\R^d)$. For almost every $x\in\R^d$,
+Let $f\in \mathcal L^1_{\mathrm{loc}}(\R^d)$. For almost every $x\in\R^d$,
 \[
   \lim_{r\to0}\frac1{m(B(x,r))}\int_{B(x,r)}|f(y)-f(x)|\,dy=0,
 \]
@@ -616,7 +617,7 @@ bounded by the maximal function of $f-g$ (Step~3), and this function is large
 only on a small set, because $\int|f-g|$ is small (Step~4).
 
 \emph{Step 1: reduction to integrable $f$.} Suppose the theorem holds for
-integrable functions. Let $f\in L^1_{\mathrm{loc}}(\R^d)$ and, for
+integrable functions. Let $f\in \mathcal L^1_{\mathrm{loc}}(\R^d)$ and, for
 $R=1,2,\dots$, let $f_R=f\ind_{B(0,R+1)}$, which is integrable.
 
 For $|x|<R$ and $0<r<1$, the ball $B(x,r)$ lies in $B(0,R+1)$; so
@@ -630,12 +631,12 @@ null set $\bigcup_RN_R$.
 
 So let $f$ be integrable, and let
 \[
-  \Omega f(x)=\limsup_{r\to0}\frac1{m(B(x,r))}\int_{B(x,r)}|f(y)-f(x)|\,dy
+  \Lambda f(x)=\limsup_{r\to0}\frac1{m(B(x,r))}\int_{B(x,r)}|f(y)-f(x)|\,dy
   \in[0,\infty].
 \]
-We must show that $\Omega f=0$ almost everywhere. (We take a $\limsup$ because
+We must show that $\Lambda f=0$ almost everywhere. (We take a $\limsup$ because
 it always exists; as the averages are $\ge0$, their limit exists and is $0$ at
-every $x$ with $\Omega f(x)=0$.)
+every $x$ with $\Lambda f(x)=0$.)
 
 \emph{Step 2: continuous functions.} Let $g$ be continuous, $x\in\R^d$ and
 $\eps>0$. There is $\delta>0$ with $|g(y)-g(x)|<\eps$ for $|y-x|<\delta$.
@@ -644,7 +645,7 @@ For $r<\delta$,
   \frac1{m(B(x,r))}\int_{B(x,r)}|g(y)-g(x)|\,dy
   \le\frac1{m(B(x,r))}\int_{B(x,r)}\eps\,dy=\eps .
 \]
-So $\Omega g(x)\le\eps$ for every $\eps>0$, that is, $\Omega g(x)=0$ for
+So $\Lambda g(x)\le\eps$ for every $\eps>0$, that is, $\Lambda g(x)=0$ for
 every $x$.
 
 \emph{Step 3: comparison with a continuous function.} Let $g$ be
@@ -661,37 +662,37 @@ does not depend on $y$, so it is equal to its average. Hence
   &+|f(x)-g(x)| .
 \end{align*}
 Only the middle term on the right depends on $r$, and its $\limsup$ as $r\to0$
-is $\Omega g(x)=0$ by Step~2. So
+is $\Lambda g(x)=0$ by Step~2. So
 \[
-  \Omega f(x)\le M(f-g)(x)+\Omega g(x)+|f(x)-g(x)|
+  \Lambda f(x)\le M(f-g)(x)+\Lambda g(x)+|f(x)-g(x)|
   =M(f-g)(x)+|f(x)-g(x)| .
 \]
 
-\emph{Step 4: the set where $\Omega f$ is large is null.} Let $t>0$. If
-$M(f-g)(x)\le t$ and $|f(x)-g(x)|\le t$, then $\Omega f(x)\le2t$ by
+\emph{Step 4: the set where $\Lambda f$ is large is null.} Let $t>0$. If
+$M(f-g)(x)\le t$ and $|f(x)-g(x)|\le t$, then $\Lambda f(x)\le2t$ by
 Step~3. By contraposition,
 \[
-  \{\Omega f>2t\}\subset\{M(f-g)>t\}\cup\{|f-g|>t\}.
+  \{\Lambda f>2t\}\subset\{M(f-g)>t\}\cup\{|f-g|>t\}.
 \]
 The maximal inequality (\cref{differentiation:thm:maximal}) bounds the
 measure of the first set, and Markov's inequality
 (\cref{integral:prop:first}(iii)) that of the second:
 \[
-  \mout(\{\Omega f>2t\})\le\frac{3^d}t\int|f-g|\,dm+\frac1t\int|f-g|\,dm
+  \mout(\{\Lambda f>2t\})\le\frac{3^d}t\int|f-g|\,dm+\frac1t\int|f-g|\,dm
   =\frac{3^d+1}t\int|f-g|\,dm .
 \]
-(We write $\mout$ because we have not shown that $\Omega f$ is
+(We write $\mout$ because we have not shown that $\Lambda f$ is
 measurable.)
 
 Let $\eps>0$. By \cref{differentiation:lem:dense} there is a
 continuous $g$ with bounded support, hence integrable, with
-$\int|f-g|\,dm<\eps$; so $\mout(\{\Omega f>2t\})<\frac{3^d+1}t\eps$. The
+$\int|f-g|\,dm<\eps$; so $\mout(\{\Lambda f>2t\})<\frac{3^d+1}t\eps$. The
 left side does not depend on $g$ or $\eps$; therefore
-$\mout(\{\Omega f>2t\})=0$ for every $t>0$.
+$\mout(\{\Lambda f>2t\})=0$ for every $t>0$.
 
 Hence
-$\{\Omega f>0\}=\bigcup_{k\ge1}\{\Omega f>\frac2k\}$ is a countable union
-of null sets, and $\Omega f=0$ almost everywhere. This is the first limit.
+$\{\Lambda f>0\}=\bigcup_{k\ge1}\{\Lambda f>\frac2k\}$ is a countable union
+of null sets, and $\Lambda f=0$ almost everywhere. This is the first limit.
 
 \emph{Step 5: the second limit.} Let $x$ be a point where the first limit
 is $0$, and $B=B(x,r)$. Since $f(x)=\frac1{m(B)}\int_Bf(x)\,dy$,
@@ -721,8 +722,8 @@ indicator function of a set.
 
 \begin{definition}[Lebesgue points, density]
 \label{differentiation:def:lebesgue-point}
-Let $f\in L^1_{\mathrm{loc}}(\R^d)$. A point $x\in\R^d$ where the first limit
-of \cref{differentiation:thm:ldt} exists and is $0$ is a \emph{Lebesgue
+Let $f\in \mathcal L^1_{\mathrm{loc}}(\R^d)$. A point $x\in\R^d$ where the first
+limit of \cref{differentiation:thm:ldt} exists and is $0$ is a \emph{Lebesgue
 point} of $f$.
 
 For a measurable $E\subset\R^d$, the \emph{density} of $E$ at $x$ is
@@ -1601,8 +1602,10 @@ must not go up and down too much.
 The \emph{total variation} of $F\colon[a,b]\to\R$ is
 \[
   V_a^b(F)=\sup\Bigl\{\sum_{k=1}^{n}|F(x_k)-F(x_{k-1})|:
-  a=x_0<x_1<\dots<x_n=b\Bigr\},
+  (x_0,x_1,\dots,x_n)\text{ a partition of }[a,b]\Bigr\}
 \]
+(a partition is a finite sequence with $a=x_0<x_1<\dots<x_n=b$,
+\cref{why-measure:def:partition}),
 and $F$ is of \emph{bounded variation}, $F\in BV([a,b])$, if
 $V_a^b(F)<\infty$.
 \end{definition}
@@ -1612,7 +1615,7 @@ travelled by a point that follows the graph from left to right, the jumps
 included.
 
 We call $\sum_k|F(x_k)-F(x_{k-1})|$ the \emph{sum} of the partition
-$a=x_0<\dots<x_n=b$. Four facts are used repeatedly.
+$(x_0,\dots,x_n)$. Four facts are used repeatedly.
 
 \begin{lemma}[First properties of the total variation]
 \label{differentiation:lem:variation}
@@ -1640,17 +1643,18 @@ $-F$ is increasing and has the same partition sums, so $V_a^b(F)=F(a)-F(b)$.
 
 (iii) Every partition sum is at most $L\sum_k(x_k-x_{k-1})=L(b-a)$.
 
-(iv) For $a<x<b$ the partition $a<x<b$ gives
+(iv) For $a<x<b$ the partition $(a,x,b)$ gives
 $|F(x)-F(a)|\le|F(x)-F(a)|+|F(b)-F(x)|\le V_a^b(F)$. For $x=b$ the partition
-$a<b$ gives the same bound, and for $x=a$ the left side is $0$.
+with the two points $a,b$ gives the same bound, and for $x=a$ the left side is
+$0$.
 \end{proof}
 
 \begin{example}[A broken line]
 \label{differentiation:ex:zigzag}
 Let $F$ on $[0,3]$ have the values $F(0)=0$, $F(1)=2$, $F(2)=1$, $F(3)=3$, and
-be affine between these points. The partition $0<3$ has the sum
-$|F(3)-F(0)|=3$. It misses the way down and up again. The partition $0<1<2<3$
-has the sum
+be affine between these points. The partition with the two points
+$0,3$ has the sum $|F(3)-F(0)|=3$. It misses the way down and up again. The
+partition $(0,1,2,3)$ has the sum
 \[
   |2-0|+|1-2|+|3-1|=2+1+2=5 .
 \]
@@ -1693,8 +1697,8 @@ by part~(ii). So $V_0^3(F)=5$ (\cref{differentiation:fig:zigzag}).
     \node[left,font=\scriptsize] at (0,\y) {$\y$};}
 \end{tikzpicture}
 \caption{\Cref{differentiation:ex:zigzag}: a broken line $F$ (blue) and the
-increments of $F$ (red arrows). Left: the partition $0<3$, of sum $3$. Right:
-the partition $0<1<2<3$, of sum $2+1+2=5=V_0^3(F)$.}
+increments of $F$ (red arrows). Left: the partition with the points $0,3$, of
+sum $3$. Right: the partition $(0,1,2,3)$, of sum $2+1+2=5=V_0^3(F)$.}
 \label{differentiation:fig:zigzag}
 \end{herefigure}
 \end{keeptogether}
@@ -1720,7 +1724,7 @@ differentiable almost everywhere, with integrable derivative.
 
 \begin{proof}
 \emph{A difference of increasing functions is of bounded variation.} Let
-$F=G-H$ with $G,H$ increasing. For every partition $a=x_0<\dots<x_n=b$,
+$F=G-H$ with $G,H$ increasing. For every partition $(x_0,\dots,x_n)$ of $[a,b]$,
 the triangle inequality and the fact that the increments of $G$ and $H$
 are $\ge0$ give
 \begin{align*}
@@ -1742,7 +1746,7 @@ of sum $S+|F(b)-F(x)|\le V_a^b(F)$. So $S\le V_a^b(F)$ for every $P$, and
 $V(x)\le V_a^b(F)<\infty$.
 
 \emph{$V(y)\ge V(x)+|F(y)-F(x)|$ for $a\le x<y\le b$.} If $x=a$, the
-partition $a<y$ of $[a,y]$ has sum $|F(y)-F(a)|\le V(y)$.
+partition of $[a,y]$ with the two points $a,y$ has sum $|F(y)-F(a)|\le V(y)$.
 
 If $x>a$, let
 $P$ be a partition of $[a,x]$, of sum $S$. Then $P$ followed by the point
@@ -2204,10 +2208,10 @@ $\theta$.
 \textbf{Axler.} Chapter~4 works on $\R$: the Vitali covering lemma for
 intervals (4.4), the Hardy--Littlewood maximal function and inequality
 (4.6, 4.8), the Lebesgue differentiation theorem (4.10 and 4.19), the
-derivative of an indefinite integral (4.17 for continuous $f$, 4.19 in
-general), and density (4.22--4.24). Functions of bounded variation and
-absolutely continuous functions are not treated (absolute continuity
-appears for measures in 9.32).
+derivative of an indefinite integral (4.17 at the points where $f$ is
+continuous, 4.19 almost everywhere), and density (4.22--4.24). Functions of
+bounded variation and absolutely continuous functions are not treated (absolute
+continuity appears for measures in 9.32).
 
 \textbf{Tao.} Section~1.6 does everything here, by a different route in
 one dimension: the one-sided maximal inequality and the rising sun lemma

@@ -13,7 +13,7 @@ be the average of $f$ over $B(x,r)$.
   \item If $0<r\le x-1$, then $x-r\ge1$, so the open interval
         $(x-r,x+r)$ misses $[0,1]$ and $a(r)=0$.
   \item If $x-1<r\le x$, then $[0,1]\cap(x-r,x+r)=(x-r,1]$ and
-        $a(r)=\frac{r-(x-1)}{2r}=\frac12-\frac{x-1}{2r}$, a non-decreasing
+        $a(r)=\frac{r-(x-1)}{2r}=\frac12-\frac{x-1}{2r}$, an increasing
         function of $r$ whose value at $r=x$ is $a(x)=\frac1{2x}$.
   \item If $r>x$, then $a(r)\le\frac1{2r}<\frac1{2x}$.
 \end{itemize}
@@ -89,7 +89,7 @@ $F(x_k)=(-1)^kx_k$. Consecutive values have opposite signs, so
 $|F(x_k)-F(x_{k+1})|=x_k+x_{k+1}\ge x_k$.
 
 The partition
-$0<x_N<x_{N-1}<\dots<x_1<1$ gives a sum at least
+$(0,x_N,x_{N-1},\dots,x_1,1)$ gives a sum at least
 \[
   \sum_{k=1}^{N-1}x_k=\frac1\pi\sum_{k=1}^{N-1}\frac1{k+\frac12}
   \ge\frac1\pi\sum_{k=2}^{N}\frac1k\xrightarrow[N\to\infty]{}\infty .
@@ -202,6 +202,6 @@ $F'=p$ almost everywhere on $[-n,n]$, for every $n$, hence almost
 everywhere on $\R$. In that case $\int_\R F'=\int_\R p=\mu(\R)=1$.
 
 \emph{The integral can be less than $1$.} The Cantor function
-(extended by $0$ and $1$) is the distribution function of a probability
-measure (Theorem~\ref*{book-measure-spaces:thm:stieltjes}) with
+(extended by $0$ and $1$) is the distribution function of the Cantor
+distribution (Example~\ref*{book-measure-spaces:ex:cantor-measure}), with
 $\int F'=0$: that measure has no density.
