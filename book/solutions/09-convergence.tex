@@ -20,9 +20,11 @@ Egorov's theorem fails on a space of infinite measure.
 
 \emph{(b)} $f_n(x)=x^n$ on $[0,1]$ converges at every point to
 $h=\ind_{\{1\}}$, which is $0$ almost everywhere; the limit in every mode
-is $0$ (or $h$, the same function a.e.). There is no uniform convergence
-to $h$ (or to $0$), since $\sup_{[0,1)}x^n=1$. On $E=[0,1-\delta]$,
-$\sup_Ex^n=(1-\delta)^n\to0$, so the convergence is almost uniform, hence
+is $0$ (or $h$, the same function a.e.). There is no uniform convergence: a
+uniform limit is also the limit at every point, so it could only be $h$, and
+$\sup_{x\in[0,1)}|x^n-h(x)|=\sup_{x\in[0,1)}x^n=1$ for every $n$. For
+$0<\delta<1$ and $E=[0,1-\delta]$, we have $m([0,1]\setminus E)=\delta$ and
+$\sup_{x\in E}x^n=(1-\delta)^n\to0$, so the convergence is almost uniform, hence
 also in measure. And $\int_0^1x^n\,dx=\frac1{n+1}\to0$: $L^1$
 convergence.
 

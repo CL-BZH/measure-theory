@@ -21,8 +21,9 @@ measurable. We say that $f_n\to f$
   \item in $L^1$ (in mean) if $f_n$ and $f$ are integrable and
         $\int|f_n-f|\,d\mu\to0$.
 \end{tight}
-In each mode, the limit is unique up to a null set
-(\bk{convergence:prop:unique}).
+In each mode the limit is unique up to a null set
+(\bk{convergence:prop:unique}), and limits in two different modes are equal
+almost everywhere (\bk{convergence:cor:two-modes}).
 \end{essdef}
 
 \begin{essex}[3]{Four moving bumps}{convergence:ex:bumps}
@@ -58,10 +59,11 @@ measurable. For the modes of \bk{convergence:def:modes}:
         inequality).
   \item If $\mu(X)<\infty$, a.e.\ convergence implies almost uniform
         convergence (Egorov), hence convergence in measure.
-  \item If $\mu(X)<\infty$ and the functions $f_n$, $f$ are bounded, uniform
-        convergence implies $L^1$ convergence.
+  \item If $\mu(X)<\infty$ and the $f_n$ are integrable (for instance
+        bounded), uniform convergence implies that $f$ is integrable and that
+        $f_n\to f$ in $L^1$.
 \end{tight}
-No other implication holds in general.
+Only the first three and their combinations hold on every measure space.
 \end{essthm}
 
 \begin{essthm}[3]{Riesz's theorem}{convergence:thm:riesz}
@@ -153,8 +155,8 @@ $\sup_A|P_n(A)-P(A)|\le\int|p_n-p|\to0$, the supremum over Borel sets $A$
 \begin{essmethod}[3]{decide in which modes a sequence converges}
 \begin{steps}
   \item Find the pointwise limit $f$ of the measurable functions $f_n$ on the
-        measure space $(X,\mathcal A,\mu)$ (where it exists): it is the only
-        possible limit in every mode.
+        measure space $(X,\mathcal A,\mu)$. If it exists almost everywhere, it
+        is the only possible limit in every mode, up to a null set.
   \item Compute $\sup|f_n-f|$, $\mu(\{|f_n-f|\ge\eps\})$ and
         $\int|f_n-f|$.
   \item Compare with the four bumps: is mass escaping sideways,
