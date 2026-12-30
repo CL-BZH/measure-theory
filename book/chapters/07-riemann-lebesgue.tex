@@ -381,9 +381,10 @@ if the set $D$ of its points of discontinuity is null.
 \emph{Path of the proof.} The difference $U(f,P)-L(f,P)$ is a sum over the
 cells of $P$ of ``height of $f$ on the cell times length of the cell''. A cell
 around a point of $D_\eps$ has a height of at least $\eps$. If the sum is
-small, these cells are short, so $D_\eps$ is null. Conversely, if $D_\eps$ is
-null, it can be enclosed in short cells, and on the other cells the height can
-be made less than $\eps$.
+small, the total length of these cells is small, so $D_\eps$ is null.
+Conversely, if $D_\eps$ is null, it can be enclosed in finitely many cells of
+small total length, and on the other cells the height can be made less than
+$\eps$.
 
 \emph{Notation.} Let $|f|\le M$, and let
 $D_\eps=\{x\in[a,b]:\omega_f(x)\ge\eps\}$ as in
@@ -629,6 +630,10 @@ every $[a,c]$, $a<c<b$.
         so $f$ is not Lebesgue integrable on $[a,b)$, although
         $\int_a^bf=\lim_{c\to b^-}\int_{[a,c]}f\,dm$.
 \end{enumerate}
+\emph{Left endpoint.} Let $-\infty\le a<b<\infty$ and let $f\colon(a,b]\to\R$
+be Riemann integrable on every $[c,b]$, $a<c<b$. Then (i), (ii) and (iii) hold
+with $(a,b]$, $[c,b]$, $\int_c^bf$ and $c\to a^+$ in place of $[a,b)$, $[a,c]$,
+$\int_a^cf$ and $c\to b^-$.
 \end{theorem}
 
 \begin{proof}
@@ -684,6 +689,36 @@ $\int_{[a,b)}|f|\,dm=\infty$, and $f$ is not Lebesgue integrable.
 The last formula is the definition of the improper integral,
 $\int_a^bf=\lim_{c\to b^-}\int_a^cf$, together with
 $\int_a^cf=\int_{[a,c]}f\,dm$.
+
+\emph{Left endpoint: preparation.} Now let $f\colon(a,b]\to\R$ be Riemann
+integrable on every $[c,b]$, $a<c<b$, and extend $f$ by $0$ outside $(a,b]$. By
+\cref{riemann-lebesgue:thm:agree} on $[c,b]$, $f\ind_{[c,b]}$ is measurable and
+$\int_{[c,b]}f\,dm=\int_c^bf$. If $a<c_n<b$ and $c_n\to a$, then each
+$x\in(a,b]$ is in $[c_n,b]$ for all large $n$; so
+$f\ind_{[c_n,b]}\to f\ind_{(a,b]}$ pointwise, and $f\ind_{(a,b]}$ is
+measurable.
+
+\emph{Left endpoint: (i).} Let $f\ge0$ and $c_n\downarrow a$. The functions
+$f\ind_{[c_n,b]}$ increase to $f\ind_{(a,b]}$; by monotone convergence,
+\[
+  \int_{(a,b]}f\,dm=\lim_n\int_{[c_n,b]}f\,dm=\lim_n\int_{c_n}^bf .
+\]
+As $f\ge0$, the number $\int_c^bf$ increases when $c$ decreases to $a$, so it
+has a limit as $c\to a^+$, equal to its limit along $(c_n)$. Hence
+$\int_{(a,b]}f\,dm=\lim_{c\to a^+}\int_c^bf$. The improper integral converges
+when this limit is finite, that is, when $f$ is Lebesgue integrable on $(a,b]$.
+
+\emph{Left endpoint: (ii).} If the improper integral of $|f|$ converges, then
+$\int_{(a,b]}|f|\,dm<\infty$ by (i) for $|f|$. For every sequence $c_n\to a$
+with $a<c_n<b$, the functions $f\ind_{[c_n,b]}$ are dominated by
+$|f|\ind_{(a,b]}$; by dominated convergence,
+$\int_{c_n}^bf\to\int_{(a,b]}f\,dm$. Therefore
+$\int_a^bf=\lim_{c\to a^+}\int_c^bf=\int_{(a,b]}f\,dm$.
+
+\emph{Left endpoint: (iii).} As $c\to a^+$,
+$\int_c^bf^\pm=\frac12\bigl(\int_c^b|f|\pm\int_c^bf\bigr)\to\infty$, since
+$\int_c^b|f|\to\infty$ and $\int_c^bf$ has a finite limit. By (i) for $f^+$ and
+$f^-$, $\int_{(a,b]}f^+\,dm=\int_{(a,b]}f^-\,dm=\infty$.
 \end{proof}
 
 In case (iii) the improper integral exists only because the positive and
@@ -691,11 +726,6 @@ negative parts cancel when $[a,b)$ is exhausted by the intervals $[a,c]$, in
 this order. The Lebesgue integral does not depend on any order of exhaustion,
 and has no value to offer here (compare the series of
 \cref{integral:rem:families}, and \cref{riemann-lebesgue:exr:staircase}).
-
-The same statements hold, with the same proof (use $f\ind_{[c_n,b]}$ with
-$c_n\downarrow a$), for $f\colon(a,b]\to\R$, $-\infty\le a<b$, Riemann
-integrable on every $[c,b]$ with $a<c<b$: the improper integral at the
-left endpoint.
 
 One cannot turn the theorem around and \emph{define} the Lebesgue
 integrable functions on $[a,b)$ as those whose improper integral of $|f|$
@@ -967,7 +997,6 @@ closed intervals, each of length
 \]
 So $L_n\to0$. The set $K$ is closed, as an intersection of finite unions of
 closed intervals; hence $K$ is measurable.
-
 
 (i) The sets $U_n$ increase and their union is $U$, so $m(U_n)\to m(U)$ by
 continuity from below. Since $U_n\subset U$,
