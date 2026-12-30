@@ -7,7 +7,7 @@
 
 \begin{chapterintro}
 The integral of calculus works well for continuous functions on closed
-bounded intervals. It breaks down when one takes pointwise limits,
+bounded intervals. It can break down when one takes pointwise limits,
 integrates a function with too many discontinuities, or asks what the
 ``length'' of a set such as the rationals should be.
 
@@ -241,7 +241,8 @@ $\frac12\cdot(4-1)=\frac32$.}
 \end{herefigure}
 \end{example*}
 
-Added points tighten the trap for every bounded function, not only for $x^2$.
+For every bounded function, not only for $x^2$, an added point cannot lower the
+lower sum and cannot raise the upper sum.
 
 \begin{lemma}[Refining a partition]
 \label{why-measure:lem:refine}
@@ -762,10 +763,10 @@ use the continuity of $f$ on the intervals $K_l$ that remain
   \foreach \t in {0,2,3,6.5,7.5,10} \draw (\t,-0.14) -- (\t,0.14);
   \foreach \t/\l in {2.5/c_1,7/c_2} {
     \fill[bookpitfall] (\t,0) circle (3pt);
-    \node[bookpitfall,below=4pt] at (\t,0) {$\l$};
+    \node[bookpitfall,below=4pt] at (\t,0) {$\strut\l$};
   }
-  \node[below=4pt] at (0,0) {$a$};
-  \node[below=4pt] at (10,0) {$b$};
+  \node[below=4pt] at (0,0) {$\strut a$};
+  \node[below=4pt] at (10,0) {$\strut b$};
   \node[bookaccent,above=4pt] at (1,0) {$K_1$};
   \node[bookexample,above=4pt] at (2.5,0) {$J_1$};
   \node[bookaccent,above=4pt] at (4.75,0) {$K_2$};
@@ -1274,10 +1275,15 @@ other intervals that fill $\R$ give another answer,
   \;\xrightarrow[c\to\infty]{}\;+\infty .
 \]
 
-When both parts converge, there is no such ambiguity. Let
-$g(x)=1/\sqrt{|x|}$ for $x\ne0$ in $[-1,1]$, with the singular point $0$ inside
-the interval. By \cref{why-measure:ex:sqrt} and by symmetry each of the two
-parts is $2$, so
+When both parts converge, there is no such ambiguity: the integral
+\[
+  \int_{-c}^{d}f=\int_{-c}^{0}f+\int_0^{d}f
+\]
+then tends to the sum of the two parts, however $c$ and $d$ tend to $\infty$.
+
+A singular point inside the interval is treated in the same way. Let
+$g(x)=1/\sqrt{|x|}$ for $x\ne0$ in $[-1,1]$, with the singular point $0$. By
+\cref{why-measure:ex:sqrt} and by symmetry each of the two parts is $2$, so
 $\int_{-1}^1g=\int_{-1}^0g+\int_0^1g=2+2=4$.
 \end{example*}
 
@@ -1523,11 +1529,12 @@ included, but the integrals tend to $+\infty$.\withnextfigure
     {$[0,2\pi]$};
 \end{tikzpicture}
 \caption{An exhaustion along which the integrals of
-$f(x)=\frac{\sin x}{x}$ do not tend to $\frac\pi2$. The shaded set is
-$E_1$: all of $[0,2\pi]$, and the positive humps $H_1,H_2,H_3$ further
-out; the negative humps between them (white) are included only at later
-stages. The picture is schematic: with the bounds $h_k$ of the proof,
-the construction takes $N_1=\figval{sinc-humps}{N1}$, that is, the humps
+$f(x)=\frac{\sin x}{x}$ do not tend to $\frac\pi2$. The shaded
+regions stand over the first set $E_1$: all of $[0,2\pi]$, and the intervals
+$H_1,H_2,H_3$ of positive humps further out. The negative humps between them
+(white) are included only at later stages. The picture is schematic: with the
+bounds $h_k$ of the proof, the set $E_1$ has more humps, because the
+construction takes $N_1=\figval{sinc-humps}{N1}$, that is, the humps
 $H_1,\dots,H_{\figval{sinc-humps}{last}}$.}
 \label{why-measure:fig:humps}
 \end{herefigure}
@@ -1643,9 +1650,10 @@ terms.\withnextfigure
 rationals listed as
 $0,\frac12,\frac13,\frac23,\frac14,\frac34,\dots$; the graphs
 are cut at height $4$. Each term adds a singularity just to the right of
-its rational: there the sum tends to $+\infty$, whereas it has a finite
-limit on the left. With all the rationals of $[0,1)$ the singularities are
-dense in $[0,1]$, so $f$ is unbounded on every interval of positive length.}
+its rational: there the sum tends to $+\infty$, whereas at each of the
+five rationals other than $0$ the sum has a finite limit on the left. With all
+the rationals of $[0,1)$ the singularities are dense in $[0,1]$, so $f$ is
+unbounded on every interval of positive length.}
 \label{why-measure:fig:singular}
 \end{herefigure}
 
@@ -1653,7 +1661,8 @@ dense in $[0,1]$, so $f$ is unbounded on every interval of positive length.}
 \cref{ch:integral} on, handles $f$ directly. For non-negative
 functions such as the $g_k$ it may be computed term by term
 (\cref{integral:cor:mct}(iii)), and for each $g_k$ it is the improper integral
-above (\cref{riemann-lebesgue:thm:improper}(i)). So
+above (\cref{riemann-lebesgue:thm:improper}(i), in its version for the left
+endpoint, here $r_k$). So
 \[
   \int_{[0,1]}f\,dm=\sum_k2^{-k}\int_{[0,1]}g_k\,dm
   =\sum_k2^{-k}\,2\sqrt{1-r_k}\le2 ,
@@ -1921,7 +1930,7 @@ continuous.}
         large.
 
         For example, the area between the graph of $g_n$ and the height $1$ on
-        $[\frac12,1]$ is a triangle of area $\frac1{2n}$, so
+        $[\frac12,1]$ is a triangle of area $\frac1{2n}$. Since $g_2\le g_4$,
         $d_1(g_2,g_4)=\frac14-\frac18=\frac18$, less than the bound
         $\frac12$.
   \item \emph{There is no continuous limit.} Suppose that some $h\in C([0,1])$
@@ -2934,7 +2943,7 @@ As $\eps$ is arbitrary, $\Jin(E)=\Jout(E)$; thus $E$ is Jordan measurable.
 \begin{example}[A triangle]
 \label{why-measure:ex:triangle}
 Let $T=\{(x,y):0\le y\le x\le1\}$. For $n\ge1$ take the two staircases of $n$
-columns of width $\frac1n$ (\cref{why-measure:fig:triangle})
+columns of width $\frac1n$
 \[
   A_n=\bigcup_{j=1}^{n}\Bigl[\frac{j-1}n,\frac jn\Bigr)
   \times\Bigl[0,\frac{j-1}n\Bigr],
@@ -2942,6 +2951,12 @@ columns of width $\frac1n$ (\cref{why-measure:fig:triangle})
   B_n=\bigcup_{j=1}^{n}\Bigl[\frac{j-1}n,\frac jn\Bigr]
   \times\Bigl[0,\frac jn\Bigr].
 \]
+If $(x,y)$ is in the $j$-th column of $A_n$, then $y\le\frac{j-1}n\le x$, so
+$A_n\subset T$. If $(x,y)\in T$ and $x$ is in the $j$-th cell
+$[\frac{j-1}n,\frac jn]$, then $y\le x\le\frac jn$, so $T\subset B_n$.
+
+\Cref{why-measure:fig:triangle} shows the triangle and the two staircases for
+$n=4$.\withnextfigure
 \begin{herefigure}
 \begin{tikzpicture}[x=4.4cm,y=4.4cm]
   \foreach \j in {1,...,4} {
@@ -2967,9 +2982,7 @@ $\frac4{16}=\frac14$.}
 \label{why-measure:fig:triangle}
 \end{herefigure}
 
-If $(x,y)$ is in the $j$-th column of $A_n$, then $y\le\frac{j-1}n\le x$, so
-$A_n\subset T$. If $(x,y)\in T$ and $x$ is in the $j$-th cell, then
-$y\le x\le\frac jn$, so $T\subset B_n$. Adding the areas of the columns,
+Adding the areas of the columns,
 \[
   \mel(A_n)=\sum_{j=1}^{n}\frac1n\cdot\frac{j-1}n=\frac{n-1}{2n},
   \qquad
@@ -3238,8 +3251,8 @@ with the lower and upper Darboux sums of the partition.\withnextfigure
   \draw[->] (0,0) -- (1.06,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,1.05) node[above] {$t$};
   \foreach \j in {0,...,6} \draw ({\j/6},0) -- ({\j/6},-0.03);
-  \node[below] at (0,-0.03) {$x_0=a$};
-  \node[below] at (1,-0.03) {$x_6=b$};
+  \node[below] at (0,-0.03) {$\strut x_0=a$};
+  \node[below] at (1,-0.03) {$\strut x_6=b$};
   \node[bookpitfall] at (0.33,0.98) {graph of $f$};
 \end{tikzpicture}
 \caption{The two elementary sets of the proof of
@@ -3457,8 +3470,8 @@ $A$ down onto the $x$-axis (\cref{why-measure:fig:staircase}).\withnextfigure
   \draw[thick,bookpitfall,domain=0:4,samples=120] plot (\x,{f(\x)});
   \draw[->] (0,0) -- (4.25,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,1.7) node[above] {$t$};
-  \node[below] at (0,0) {$a$};
-  \node[below] at (4,0) {$b$};
+  \node[below] at (0,0) {$\strut a$};
+  \node[below] at (4,0) {$\strut b$};
   \node at (1,1.15) {\small $I_2\times J_2$};
   \node at (2,-0.3) {elementary set $A\subset\Omega_f$};
 \end{tikzpicture}
@@ -3477,8 +3490,8 @@ $A$ down onto the $x$-axis (\cref{why-measure:fig:staircase}).\withnextfigure
   \draw[thick,bookpitfall,domain=0:4,samples=120] plot (\x,{f(\x)});
   \draw[->] (0,0) -- (4.25,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,1.7) node[above] {$t$};
-  \node[below] at (0,0) {$a$};
-  \node[below] at (4,0) {$b$};
+  \node[below] at (0,0) {$\strut a$};
+  \node[below] at (4,0) {$\strut b$};
   \node[bookaccent!70!black] at (0.27,1.01) {$g$};
   \node at (2,-0.3) {staircase $g\le f$};
 \end{tikzpicture}
