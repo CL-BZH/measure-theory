@@ -974,6 +974,73 @@ Dropping the condition on the support does not help in (ii): the continuous
 functions in $L^\infty(\R)$ are not dense (\cref{lp:exr:infinity}).
 \end{pitfall}
 
+Density is a way to prove: check a property for the functions of the dense
+family, then pass to the limit. Here is a classical case. If a function is
+moved a little, how far is it from where it was?
+
+\begin{example*}[Moving an interval]
+\pagelabel{lp:box:moving-interval}
+Let $f=\ind_{[0,1]}$ on $\R$ and $0<h<1$. The translated function
+$f(\cdot-h)$, that is $x\mapsto f(x-h)$, is $\ind_{[h,1+h]}$. The two functions differ only on
+$[0,h)$ and on $(1,1+h]$, where the difference is $1$ in absolute value, so
+for $1\le p<\infty$
+\[
+  \|f(\cdot-h)-f\|_p=(2h)^{1/p}\longrightarrow0\qquad(h\to0).
+\]
+For $p=2$ and $h=0.005$ the distance is $\sqrt{0.01}=0.1$.
+
+For $p=\infty$ the distance is $1$ for every $h\in(0,1)$.
+\end{example*}
+
+\begin{proposition}[Continuity of translations in $L^p$]
+\label{lp:prop:translation}
+Let $1\le p<\infty$ and $f\in L^p(\R^d)$. For $h\in\R^d$ let $f_h$ be the
+function $x\mapsto f(x-h)$. Then
+\[
+  \|f_h-f\|_p\longrightarrow0\qquad\text{as }h\to0\text{ in }\R^d .
+\]
+\end{proposition}
+
+\begin{proof}
+We prove the property for a continuous function with bounded support, and
+transfer it to $f$ by density.
+
+\emph{Step 1: translation does not change the norm.} By
+\cref{integral:lem:translation}, applied to $|u|^p$ and $y=-h$, every
+$u\in L^p(\R^d)$ satisfies $\|u_h\|_p=\|u\|_p$.
+
+\emph{Step 2: continuous functions with bounded support.} Let $g$ be
+continuous on $\R^d$ and $0$ outside the ball $\{|x|\le R\}$, with $R>0$. Let
+$|h|\le1$. If $|x|>R+1$, then $|x-h|>R$, so $g_h(x)=g(x)=0$.
+
+Put $B=\{|x|\le R+1\}$ and $\omega(h)=\sup_{x\in B}|g(x-h)-g(x)|$. Then
+\[
+  \|g_h-g\|_p^p=\int_B|g(x-h)-g(x)|^p\,dx\le\omega(h)^p\,m(B) .
+\]
+It remains to see that $\omega(h)\to0$. The points $x$ and $x-h$ are in the
+closed ball $\{|x|\le R+2\}$. On this closed and bounded set $g$ is uniformly
+continuous (\topobook{}, Theorem~8.4): for every $\eta>0$ there is
+$\delta\in(0,1]$ with $|g(x-h)-g(x)|\le\eta$ for all $x\in B$ and
+$|h|\le\delta$, that is, $\omega(h)\le\eta$ for $|h|\le\delta$.
+
+Hence $\|g_h-g\|_p\to0$ as $h\to0$.
+
+\emph{Step 3: general $f$.} Let $\eps>0$. By \cref{lp:prop:dense}(ii) there
+is a continuous $g$ with bounded support and $\|f-g\|_p<\frac\eps3$. By
+Step~1, $\|f_h-g_h\|_p=\|(f-g)_h\|_p=\|f-g\|_p<\frac\eps3$ for every $h$.
+By Step~2 there is $\delta>0$ with $\|g_h-g\|_p<\frac\eps3$ for
+$|h|\le\delta$. Therefore, by Minkowski's inequality, for $|h|\le\delta$
+\[
+  \|f_h-f\|_p\le\|f_h-g_h\|_p+\|g_h-g\|_p+\|g-f\|_p<\eps .\qedhere
+\]
+\end{proof}
+
+The speed of this convergence depends on $f$: it is $(2|h|)^{1/p}$ for the
+interval above, and no bound that depends only on $|h|$ and $\|f\|_p$ can
+tend to $0$ with $h$. Indeed, for $n\ge1$ the function $u=n^{1/p}\ind_{[0,1/n]}$
+has $\|u\|_p=1$, but for $h=\frac2n$ the sets where $u$ and $u_h$ are not $0$
+are disjoint, so $\|u_h-u\|_p=2^{1/p}$.
+
 % =====================================================================
 \section{\texorpdfstring{$L^2$}{L2} and Hilbert spaces}
 \label{lp:sec:hilbert}
