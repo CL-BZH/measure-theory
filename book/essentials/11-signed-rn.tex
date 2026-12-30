@@ -2,192 +2,427 @@
 \esschapter{ch:signed-rn}{Signed Measures and the Radon--Nikodym
 Theorem}{A signed measure splits the space into a positive and a negative
 part (Hahn) and is the difference of two measures (Jordan). A $\sigma$-finite
-measure that vanishes on the null sets of a $\sigma$-finite $\mu$ has a
+measure that vanishes on the null sets of a $\sigma$-finite measure $\mu$ has a
 density with respect to $\mu$ (Radon--Nikodym).}
 
 \esssection{Densities}
 
-\begin{essthm}[3]{Integrating against a density}{signed-rn:prop:chain}
+\begin{essdef}[2]{Density}{signed-rn:def:density}
 Let $(X,\mathcal A,\mu)$ be a measure space and $h\colon X\to[0,\infty]$
-measurable, and let $\nu=h\mu$ be the measure $\nu(A)=\int_Ah\,d\mu$ on
-$\mathcal A$. For measurable $g\colon X\to[0,\infty]$, $\int g\,d\nu=\int
-gh\,d\mu$. For measurable $g$ of any sign, $g\in\mathcal L^1(\nu)$ if and only
-if $gh\in\mathcal L^1(\mu)$, and then the same formula holds. \inwords{$d\nu=h\,d\mu$. Proof by
-the standard machine: indicators, simple functions, monotone limits,
-$g^+-g^-$.}
+measurable. The formula
+\[
+  \nu(A)=\int_Ah\,d\mu\qquad(A\in\mathcal A)
+\]
+defines a measure $\nu$ on $\mathcal A$, written $\nu=h\mu$ or $d\nu=h\,d\mu$.
+The function $h$ is called a \emph{density} of $\nu$ with respect to $\mu$.
+
+\emph{Example} (\bk{signed-rn:ex:densities}). On $\{1,2,3\}$ let $\mu$ have the
+masses $1,2,1$ and $h$ the values $3,\frac12,0$. Then $h\mu$ has the masses
+$3,1,0$: the mass of each point is multiplied by the value of $h$ there.
+\end{essdef}
+
+\begin{essthm}[3]{Integrating against a density}{signed-rn:prop:chain}
+Let $(X,\mathcal A,\mu)$ be a measure space, $h\colon X\to[0,\infty]$ measurable
+and $\nu=h\mu$ the measure $\nu(A)=\int_Ah\,d\mu$. For every measurable
+$g\colon X\to[0,\infty]$,
+\[
+  \int g\,d\nu=\int gh\,d\mu .
+\]
+
+For measurable $g$ of any sign, $g\in\mathcal L^1(\nu)$ if and only if
+$gh\in\mathcal L^1(\mu)$, and then the same formula holds.
+
+\emph{Reason.} The standard machine: indicators (definition of $\nu$),
+non-negative simple functions, increasing limits, then $g=g^+-g^-$.
+
+\emph{Example.} Let $\nu$ have the density $2x$ on $[0,1]$ with respect to
+Lebesgue measure. Then $\int x\,d\nu(x)=\int_0^1x\cdot2x\,dx=\frac23$.
 \end{essthm}
 
 \begin{essthm}[2]{Densities are unique}{signed-rn:lem:unique}
-Let $(X,\mathcal A,\mu)$ be a $\sigma$-finite measure space and $h,\tilde
-h\colon
-X\to[0,\infty]$ measurable, with $h\mu$ the measure $A\mapsto\int_Ah\,d\mu$.
-If $h\mu=\tilde h\mu$, then $h=\tilde h$ $\mu$-almost everywhere.
+Let $(X,\mathcal A,\mu)$ be a \emph{$\sigma$-finite} measure space and let
+$h,\tilde h\colon X\to[0,\infty]$ be measurable. If
+\[
+  \int_Ah\,d\mu=\int_A\tilde h\,d\mu\qquad\text{for every }A\in\mathcal A,
+\]
+then $h=\tilde h$ $\mu$-almost everywhere.
 \end{essthm}
+
+\begin{esspitfall}
+\emph{Without $\sigma$-finiteness, a measure can have several densities.} On a
+space with one point $x$ and $\mu(\{x\})=\infty$, the constant densities $1$ and
+$2$ give the same measure, because $1\cdot\infty=2\cdot\infty=\infty$
+(Section~\bk{signed-rn:sec:densities}).
+\end{esspitfall}
 
 \esssection{Signed measures}
 
-\begin{essdef}[2]{Signed measure, positive and negative sets}{signed-rn:def:signed}
-A signed measure on a measurable space $(X,\mathcal A)$ is a function
-$\nu\colon\mathcal A\to\R$ (finite values) that is countably additive. A set
-$P\in\mathcal A$ is positive for $\nu$ if $\nu(B)\ge0$ for every measurable
-$B\subset P$, and negative if $\nu(B)\le0$ for all such $B$. A signed measure
-is continuous along increasing and decreasing sequences, and bounded:
-$\sup_{A\in\mathcal A}|\nu(A)|<\infty$ (\bk{signed-rn:lem:basic}).
+\begin{essdef}[2]{Signed measure, positive and negative
+sets}{signed-rn:def:signed}
+A \emph{signed measure} on a measurable space $(X,\mathcal A)$ is a function
+$\nu\colon\mathcal A\to\R$, with finite values, that is countably additive: for
+disjoint $A_1,A_2,\ldots\in\mathcal A$ the series $\sum_k\nu(A_k)$ converges and
+\[
+  \nu\Bigl(\bigcup_kA_k\Bigr)=\sum_k\nu(A_k) .
+\]
+
+A set $P\in\mathcal A$ is \emph{positive} for $\nu$ if $\nu(B)\ge0$ for
+\emph{every} measurable $B\subset P$, and \emph{negative} if $\nu(B)\le0$ for
+every measurable $B\subset P$.
+
+\emph{Example} (\bk{signed-rn:ex:three-point}). On $\{1,2,3\}$ let $\nu$ have the
+masses $2,-1,0$. The positive sets are those that do not contain the point $2$.
+The set $\{1,2\}$ is not positive, although $\nu(\{1,2\})=1>0$.
 \end{essdef}
 
-\begin{essthm}[2]{Hahn decomposition}{signed-rn:thm:hahn}
-For every signed measure $\nu$ on a measurable space $(X,\mathcal A)$ there is
-$P\in\mathcal A$ such that $P$ is positive and $N=X\setminus P$ is negative
-for $\nu$ (\bk{signed-rn:def:signed}). Two such decompositions differ by a
-$|\nu|$-null set, with $|\nu|$ the total variation of $\nu$
-(\bk{signed-rn:def:jordan}; \exr{signed-rn:exr:hahn-unique}).
-\inwords{$P$ is a set on which $\nu$ is as large as possible, built from
-sets $A_k$ with $\nu(A_k)\ge\sup\nu-2^{-k}$.}
+\begin{essthm}[1]{Basic properties of signed measures}{signed-rn:lem:basic}
+Let $\nu$ be a signed measure on $(X,\mathcal A)$ (countably additive, with
+values in $\R$).
+\begin{tight}
+  \item $\nu(\varnothing)=0$; if $B\subset A$, then
+        $\nu(A\setminus B)=\nu(A)-\nu(B)$; and
+        $\nu(A\cup B)+\nu(A\cap B)=\nu(A)+\nu(B)$ (\bk{signed-rn:lem:rules}).
+  \item If $A_n\uparrow A$ or $A_n\downarrow A$, then $\nu(A_n)\to\nu(A)$.
+  \item $\nu$ is bounded: $\sup_{A\in\mathcal A}|\nu(A)|<\infty$.
+\end{tight}
 \end{essthm}
 
-\begin{essdef}[2]{Jordan decomposition, total variation}{signed-rn:def:jordan}
-For a signed measure $\nu$ on a measurable space $(X,\mathcal A)$, with Hahn
-decomposition $(P,N)$ (\bk{signed-rn:thm:hahn}), the positive and negative
-parts are
+\begin{esspitfall}
+\emph{A signed measure is not monotone.} On $[-1,1]$ let $\nu(A)=\int_Ax\,dx$.
+Then $[0,1]\subset[-1,1]$, but $\nu([0,1])=\frac12$ and $\nu([-1,1])=0$.
+
+So $\nu(A)=0$ does not say that $\nu$ vanishes on the subsets of $A$. This is why
+positive sets, negative sets and singular measures are defined with \emph{all}
+measurable subsets (Section~\bk{signed-rn:sec:signed}).
+\end{esspitfall}
+
+\begin{essthm}[2]{Hahn decomposition}{signed-rn:thm:hahn}
+Let $\nu$ be a signed measure on a measurable space $(X,\mathcal A)$. There is
+$P\in\mathcal A$ such that, with $N=X\setminus P$,
+\[
+  \nu(B)\ge0\ \text{ for every measurable }B\subset P,\qquad
+  \nu(B)\le0\ \text{ for every measurable }B\subset N .
+\]
+
+The pair $(P,N)$ is unique up to sets on which $\nu$ vanishes: if
+$(\tilde P,\tilde N)$ is another such pair, then $\nu(B)=0$ for every measurable
+$B\subset P\setminus\tilde P$ and every measurable $B\subset\tilde P\setminus P$
+(p.~\pageref*{book-signed-rn:par:hahn-unique}).
+
+\emph{Examples.} If $\nu(A)=\int_Ah\,d\mu$ with $h$ integrable, take
+$P=\{h\ge0\}$. For the masses $2,-1,0$ on $\{1,2,3\}$, both $P=\{1\}$ and
+$P=\{1,3\}$ work.
+\end{essthm}
+
+\Needspace{18\baselineskip}
+\begin{essproof}[1]{Hahn decomposition}{signed-rn:thm:hahn}
+Let $\nu$ be a signed measure on $(X,\mathcal A)$ and $\alpha=\sup_{A\in\mathcal
+A}\nu(A)$, a finite number because $\nu$ is bounded. We look for a set $P$ with
+$\nu(P)=\alpha$.
+
+\emph{Step 1: almost maximal sets.} If $\nu(A)\ge\alpha-a$ and
+$\nu(B)\ge\alpha-b$, then
+$\nu(A\cap B)=\nu(A)+\nu(B)-\nu(A\cup B)\ge\alpha-a-b$.
+
+\emph{Step 2: the supremum is attained.} Take $A_k$ with
+$\nu(A_k)\ge\alpha-2^{-k}$, and
+\[
+  P=\bigcup_{n\ge1}\,\bigcap_{k\ge n}A_k .
+\]
+By Step 1 and continuity along decreasing sequences,
+$\nu\bigl(\bigcap_{k\ge n}A_k\bigr)\ge\alpha-2^{1-n}$. By continuity along
+increasing sequences, $\nu(P)=\alpha$.
+
+\emph{Steps 3 and 4: signs.} If $C\subset P$ had $\nu(C)<0$, then
+$\nu(P\setminus C)>\alpha$. If $C\subset X\setminus P$ had $\nu(C)>0$, then
+$\nu(P\cup C)>\alpha$. Both are impossible.
+\end{essproof}
+
+\begin{essdef}[2]{Mutually singular measures}{signed-rn:def:singular}
+Two measures or signed measures $\nu,\mu$ on a measurable space $(X,\mathcal A)$
+are \emph{mutually singular}, $\nu\perp\mu$, if there is $S\in\mathcal A$ such
+that $\mu$ vanishes on every measurable subset of $S$ and $\nu$ vanishes on every
+measurable subset of $X\setminus S$.
+
+For measures with values in $[0,\infty]$ this says
+\[
+  \mu(S)=0\qquad\text{and}\qquad\nu(X\setminus S)=0 .
+\]
+
+\emph{Examples.} Lebesgue measure on $\R$ is singular to the Dirac measure
+$\delta_0$ (take $S=\{0\}$), and to the Cantor distribution (take for $S$ the
+Cantor set).
+\end{essdef}
+
+\begin{essthm}[2]{Jordan decomposition, total variation}{signed-rn:cor:jordan}
+Let $\nu$ be a signed measure on $(X,\mathcal A)$. Let $(P,N)$ be a Hahn
+decomposition: $N=X\setminus P$, $\nu\ge0$ on the measurable subsets of $P$ and
+$\nu\le0$ on those of $N$. For $A\in\mathcal A$ let
 \[
   \nu^+(A)=\nu(A\cap P)=\sup_{B\subset A}\nu(B),\qquad
   \nu^-(A)=-\nu(A\cap N)=-\inf_{B\subset A}\nu(B),
 \]
-the supremum and the infimum over measurable $B\subset A$; so $\nu^+$ and
-$\nu^-$ do not depend on the choice of $(P,N)$. Both are finite measures, they are
-mutually singular,
-and $\nu=\nu^+-\nu^-$ (\bk{signed-rn:cor:jordan}). They are the only finite
-measures with these two properties (\bk{signed-rn:prop:minimal}). The total
-variation is
-$|\nu|=\nu^++\nu^-$. If $\nu=h\mu$ for a measure $\mu$ on $\mathcal A$ and a
-real-valued $h\in\mathcal L^1(\mu)$, then $\nu^\pm=h^\pm\mu$ and
-$|\nu|=|h|\mu$ (\bk{signed-rn:prop:jordan-density}).
+the supremum and the infimum over the measurable sets $B\subset A$; so $\nu^+$
+and $\nu^-$ do not depend on the choice of $(P,N)$.
+
+\emph{Decomposition.} $\nu^+$ and $\nu^-$ are finite measures,
+$\nu=\nu^+-\nu^-$ and $\nu^+\perp\nu^-$. They are the only two finite measures
+with these two properties (\bk{signed-rn:prop:minimal}).
+
+\emph{Total variation} (\bk{signed-rn:def:jordan}). The finite measure
+$|\nu|=\nu^++\nu^-$ satisfies $|\nu(A)|\le|\nu|(A)$ for every $A\in\mathcal A$.
+
+\emph{Example.} For the masses $2,-1,0$ on $\{1,2,3\}$, $\nu^+=2\delta_1$,
+$\nu^-=\delta_2$ and $|\nu|=2\delta_1+\delta_2$. So $|\nu|(X)=3$, while
+$|\nu(X)|=1$.
+\end{essthm}
+
+\Needspace{13\baselineskip}
+\begin{essthm}[1]{Computing the total
+variation}{signed-rn:prop:jordan-density}
+Let $\nu$ be a signed measure on $(X,\mathcal A)$ and $|\nu|=\nu^++\nu^-$ its
+total variation.
+
+\emph{With a density.} If $\nu(A)=\int_Ah\,d\mu$ for a measure $\mu$ and a
+real-valued $h\in\mathcal L^1(\mu)$, then
+\[
+  \nu^+=h^+\mu,\qquad\nu^-=h^-\mu,\qquad|\nu|=|h|\mu .
+\]
+
+\emph{With sums} (\bk{signed-rn:prop:minimal}). $|\nu|(A)$ is the largest value
+of $\sum_{k=1}^n|\nu(A_k)|$ over all finite families of disjoint measurable sets
+$A_1,\dots,A_n\subset A$.
+
+\emph{Null sets} (\bk{signed-rn:lem:tv-null}). $|\nu|(A)=0$ if and only if
+$\nu(B)=0$ for every measurable $B\subset A$.
+\end{essthm}
+
+\esssection{Absolute continuity and the Radon--Nikodym theorem}
+
+\begin{essdef}[3]{Absolutely continuous measure}{signed-rn:def:ac}
+Let $\mu$ be a measure on a measurable space $(X,\mathcal A)$. A measure or signed
+measure $\nu$ on $\mathcal A$ is \emph{absolutely continuous} with respect to
+$\mu$, written $\nu\ll\mu$, if
+\[
+  \mu(A)=0\quad\Longrightarrow\quad\nu(A)=0\qquad\text{for every }A\in\mathcal A.
+\]
+
+Every measure with a density, $\nu=h\mu$, satisfies $\nu\ll\mu$. If both
+$\nu\ll\mu$ and $\nu\perp\mu$ hold, then $\nu=0$ (\bk{signed-rn:lem:ac-rules}).
+
+\emph{Example.} On $\{1,2,3\}$, the measure with masses $3,1,0$ is absolutely
+continuous with respect to the measure with masses $1,2,0$; the measure with
+masses $3,1,5$ is not, because of the point $3$.
 \end{essdef}
 
-\begin{essdef}[3]{Singular and absolutely continuous measures}{signed-rn:def:ac}
-Two measures or signed measures $\nu,\mu$ on a measurable space $(X,\mathcal
-A)$ are mutually singular, $\nu\perp\mu$, if there is $S\in\mathcal A$ such
-that $\mu$ vanishes on every measurable subset of $S$ and $\nu$ on every
-measurable subset of $X\setminus S$ (\bk{signed-rn:def:singular}). A measure
-or signed measure $\nu$ is absolutely continuous with respect to a measure
-$\mu$, $\nu\ll\mu$, if $\nu(A)=0$ for every $A\in\mathcal A$ with $\mu(A)=0$.
-\end{essdef}
+\begin{essthm}[2]{$\eps$-$\delta$ form of absolute continuity
+(\exr{signed-rn:exr:eps-delta})}{}
+Let $\nu$ be a \emph{finite} measure and $\mu$ a measure on a measurable space
+$(X,\mathcal A)$. Then $\nu\ll\mu$ (every $\mu$-null set is $\nu$-null) if and
+only if for every $\eps>0$ there is $\delta>0$ such that, for every
+$A\in\mathcal A$,
+\[
+  \mu(A)<\delta\quad\Longrightarrow\quad\nu(A)<\eps .
+\]
 
-\esssection{The Radon--Nikodym theorem}
+\emph{Finiteness is needed.} On $(0,1]$ with Lebesgue measure $m$, the measure
+$\nu(A)=\int_A\frac{dx}x$ satisfies $\nu\ll m$. But $m((0,\delta))=\delta$ and
+$\nu((0,\delta))=\infty$ for every $\delta\in(0,1]$.
+\end{essthm}
 
 \begin{essthm}[2]{Lebesgue decomposition}{signed-rn:thm:lebesgue}
-Let $\mu$ be a $\sigma$-finite measure and $\nu$ a finite measure on a
-measurable space $(X,\mathcal A)$. There are a $\mu$-integrable $h\ge0$ and a
-finite measure $\lambda$ on $\mathcal A$, singular to $\mu$
-($\lambda\perp\mu$, \bk{signed-rn:def:singular}), with
-$\nu(A)=\int_Ah\,d\mu+\lambda(A)$ for every $A\in\mathcal A$. The function $h$
-is unique $\mu$-almost everywhere and $\lambda$ is unique. If $\nu\ll\mu$
-($\nu(A)=0$ whenever $\mu(A)=0$, \bk{signed-rn:def:ac}), then $\lambda=0$
-and $\nu=h\mu$.
+Let $\mu$ be a \emph{$\sigma$-finite} measure and $\nu$ a \emph{finite} measure on
+a measurable space $(X,\mathcal A)$. There are a $\mu$-integrable $h\ge0$ and a
+finite measure $\lambda$ on $\mathcal A$ with
+\[
+  \nu(A)=\int_Ah\,d\mu+\lambda(A)\quad\text{for every }A\in\mathcal A,
+  \qquad\text{and}\qquad\lambda\perp\mu
+\]
+(that is, $\lambda(X\setminus S)=0$ for some $\mu$-null set $S$).
+
+The function $h$ is unique $\mu$-almost everywhere, and $\lambda$ is unique. If
+$\nu\ll\mu$, then $\lambda=0$ and $\nu=h\mu$.
+
+\emph{Example} (p.~\pageref*{book-signed-rn:box:lebesgue-finite}). On $\{1,2,3\}$
+let $\mu$ have the masses $1,2,0$ and $\nu$ the masses $3,1,5$. Then $h(1)=3$,
+$h(2)=\frac12$, the value $h(3)$ is arbitrary, and $\lambda=5\,\delta_3$.
 \end{essthm}
 
 \begin{essproof}[2]{Lebesgue decomposition}{signed-rn:thm:lebesgue}
-In the setting of \bk{signed-rn:thm:lebesgue}, let first $\mu$ be finite.
-Among the measurable $g\ge0$ with $\int_Ag\,d\mu\le \nu(A)$ for all $A$ (a
-family closed under maxima), take $g_n$ with $\int g_n\to c=\sup\int g$,
-replace $g_n$ by $\max(g_1,\dots,g_n)$, and let $h=\lim g_n$; by monotone
-convergence $\int h=c$. Then $\lambda=\nu-h\mu$ is a measure. If $\lambda$
-were not singular to $\mu$, there would be $\eps>0$ and $A$ with $\mu(A)>0$
-and $\lambda\ge\eps\mu$ on subsets of $A$ (\bk{signed-rn:lem:piece}); then
-$h+\eps\ind_A$ would be admissible with a larger integral. For $\sigma$-finite
-$\mu$, replace $\mu$ by the finite measure $w\mu$ with $w>0$, $\int
-w\,d\mu<\infty$, which has the same null sets.
+Let $\nu$ be a finite measure and $\mu$ a $\sigma$-finite measure on
+$(X,\mathcal A)$. We look for $h\ge0$ and $\lambda\perp\mu$ with
+$\nu=h\mu+\lambda$.
+
+\emph{Step 1: $\mu$ finite, a largest density below $\nu$.} Let $\mathcal G$ be
+the set of the measurable $g\ge0$ with $\int_Ag\,d\mu\le\nu(A)$ for every $A$. It
+is closed under maxima. Let $c=\sup_{g\in\mathcal G}\int g\,d\mu\le\nu(X)$ and
+take $g_n\in\mathcal G$ with $\int g_n\,d\mu\to c$. The functions
+$\max(g_1,\dots,g_n)$ increase to a function $h\in\mathcal G$, and
+$\int h\,d\mu=c$ by monotone convergence.
+
+\emph{The rest is singular.} Let $\lambda=\nu-h\mu\ge0$. If $\lambda$ were not
+singular to $\mu$, there would be $\eps>0$ and $A$ with $\mu(A)>0$ and
+$\lambda(B)\ge\eps\mu(B)$ for every measurable $B\subset A$ (a consequence of
+the Hahn decompositions of $\lambda-\frac1n\mu$, \bk{signed-rn:lem:piece}). Then
+$h+\eps\ind_A$ would be in $\mathcal G$, with an integral larger than $c$:
+impossible.
+
+\emph{Step 2: $\mu$ $\sigma$-finite.} Replace $\mu$ by the finite measure $w\mu$,
+with a function $w>0$ of finite integral; $\mu$ and $w\mu$ have the same null
+sets.
+
+\emph{Step 3: uniqueness.} Outside a $\mu$-null set that carries the singular
+parts of two decompositions, both densities give the measure $\nu$. So they are
+densities of the same measure, and they are equal $\mu$-almost everywhere.
 \end{essproof}
 
 \begin{essthm}[3]{Radon--Nikodym theorem}{signed-rn:cor:rn}
-Let $\mu$ be a $\sigma$-finite measure on a measurable space
-$(X,\mathcal A)$; for a (signed) measure $\nu$ on $\mathcal A$, $\nu\ll\mu$
-means that $\nu(A)=0$ whenever $\mu(A)=0$ (\bk{signed-rn:def:ac}).
+Let $\mu$ be a \emph{$\sigma$-finite} measure on a measurable space $(X,\mathcal
+A)$, and let $\nu\ll\mu$, that is, $\nu(A)=0$ whenever $\mu(A)=0$. Then $\nu$ has
+a density with respect to $\mu$,
+\[
+  \nu(A)=\int_Ah\,d\mu\qquad\text{for every }A\in\mathcal A,
+\]
+in each of the following cases:
 \begin{tight}
-  \item If $\nu$ is a signed measure on $\mathcal A$ with $\nu\ll\mu$, there
-        is $h\in\mathcal L^1(\mu)$, unique up to $\mu$-null sets, with
-        $\nu(A)=\int_Ah\,d\mu$ for every $A\in\mathcal A$.
-  \item If $\nu$ is a $\sigma$-finite measure on $\mathcal A$ with
-        $\nu\ll\mu$, there is a measurable $h\colon X\to[0,\infty)$, unique up
-        to $\mu$-null sets, with $\nu=h\mu$.
+  \item $\nu$ is a $\sigma$-finite measure; then $h\colon X\to[0,\infty)$ is
+        measurable;
+  \item $\nu$ is a signed measure; then $h\in\mathcal L^1(\mu)$.
 \end{tight}
-The function $h$ is the Radon--Nikodym derivative $\frac{d\nu}{d\mu}$.
+
+The function $h$ is unique up to $\mu$-null sets. It is the
+\emph{Radon--Nikodym derivative} $\frac{d\nu}{d\mu}$.
 \end{essthm}
 
-\begin{essmethod}[3]{compute with Radon--Nikodym derivatives}
+\begin{essex}[1]{A fair die and a loaded die}{signed-rn:ex:die}
+On $\{1,\dots,6\}$ let $\mu$ be the law of a fair die, and let $\nu$ give the
+probability $\frac12$ to $6$ and $\frac1{10}$ to each other number. The
+derivative is the ratio of the masses:
+\[
+  \frac{d\nu}{d\mu}(6)=\frac{1/2}{1/6}=3,\qquad
+  \frac{d\nu}{d\mu}(k)=\frac{1/10}{1/6}=\frac35\quad(k\le5) .
+\]
+
+The mean of the loaded die is
+$\frac1{10}(1+2+3+4+5)+\frac12\cdot6=4.5$. With the fair die and the weights,
+\[
+  \int k\,\frac{d\nu}{d\mu}(k)\,d\mu(k)=\frac16\Bigl(\frac35\cdot15+3\cdot6\Bigr)
+  =4.5 .
+\]
+This is the principle of importance sampling.
+\end{essex}
+
+\Needspace{9\baselineskip}
+\begin{esspitfall}
+\emph{The Radon--Nikodym theorem needs a $\sigma$-finite $\mu$.} On $[0,1]$ with
+the Borel sets, let $\mu=\#$ be counting measure and $\nu=m$ Lebesgue measure.
+Only $\varnothing$ is $\#$-null, so $m\ll\#$. A density $h$ would satisfy
+$h(x)=\int_{\{x\}}h\,d\#=m(\{x\})=0$ for every $x$, hence $m=0$, which is false
+(\bk{signed-rn:ex:counting}).
+
+\emph{Absolute continuity is not symmetric.} Let $\nu(A)=m(A\cap[0,1])$ on $\R$.
+Then $\nu\ll m$. But $m\not\ll\nu$: $\nu([2,3])=0$ and $m([2,3])=1$
+(Section~\bk{signed-rn:sec:rn}).
+\end{esspitfall}
+
+\begin{essthm}[2]{Rules for Radon--Nikodym derivatives
+(\exr{signed-rn:exr:chain})}{}
+Let $\lambda,\nu,\mu$ be $\sigma$-finite measures on a measurable space with
+$\lambda\ll\nu\ll\mu$.
+
+\emph{Change of measure.} For every measurable $g\ge0$,
+$\int g\,d\nu=\int g\,\frac{d\nu}{d\mu}\,d\mu$ (\bk{signed-rn:prop:chain}).
+
+\emph{Chain rule.} $\mu$-almost everywhere,
+\[
+  \frac{d\lambda}{d\mu}=\frac{d\lambda}{d\nu}\,\frac{d\nu}{d\mu} .
+\]
+
+\emph{Inverse.} If also $\mu\ll\nu$, then
+$\frac{d\mu}{d\nu}=\bigl(\frac{d\nu}{d\mu}\bigr)^{-1}$ $\nu$-almost everywhere.
+\end{essthm}
+
+\begin{essmethod}[2]{find and use a Radon--Nikodym derivative}
+Let $\mu,\nu$ be measures on a measurable space $(X,\mathcal A)$.
 \begin{steps}
-  \item For measures $\mu,\nu$ on a measurable space $(X,\mathcal A)$, check
-        that $\mu$ and $\nu$ are $\sigma$-finite and that $\nu\ll\mu$.
-  \item Guess $h$, and verify $\nu(A)=\int_Ah\,d\mu$ for $A$ in a
-        $\pi$-system that generates $\mathcal A$ and contains an
-        exhausting sequence of finite measure (uniqueness of measures).
-  \item Use the calculus rules: $\int g\,d\nu=\int g\frac{d\nu}{d\mu}\,
-        d\mu$; for $\sigma$-finite $\lambda\ll\nu\ll\mu$, the chain rule
-        $\frac{d\lambda}{d\mu}=\frac{d\lambda}{d\nu}\frac{d\nu}{d\mu}$;
-        and if $\mu\ll\nu$ too, $\frac{d\mu}{d\nu}=\bigl(\frac{d\nu}{d\mu}
-        \bigr)^{-1}$ (\exr{signed-rn:exr:chain}).
-  \item On $\R$: if $F$ is increasing and absolutely continuous on every
-        bounded interval, $\frac{d\mu_F}{dm}=F'$
-        (\bk{signed-rn:thm:stieltjes-ac}).
+  \item Check that $\mu$ and $\nu$ are $\sigma$-finite and that $\nu\ll\mu$.
+  \item Find a candidate $h$: a ratio of masses on a countable set, a ratio of
+        densities, or the derivative $F'$ on $\R$.
+  \item Verify $\nu(A)=\int_Ah\,d\mu$ for the sets $A$ of a $\pi$-system that
+        generates $\mathcal A$ and contains sets $X_n\uparrow X$ with
+        $\nu(X_n)<\infty$. By uniqueness of measures, the formula then holds for
+        every $A\in\mathcal A$.
+  \item Compute integrals with $\int g\,d\nu=\int gh\,d\mu$.
 \end{steps}
 \end{essmethod}
 
-\begin{essthm}[2]{$\eps$-$\delta$ form of absolute continuity
-(\exr{signed-rn:exr:eps-delta})}{} Let $\nu$ be a finite measure and $\mu$ a
-measure on a measurable space $(X,\mathcal A)$. Then $\nu\ll\mu$ (that is,
-$\nu(A)=0$ whenever $\mu(A)=0$) if and only if for every $\eps>0$ there is
-$\delta>0$ with $\nu(A)<\eps$ whenever $A\in\mathcal A$ and $\mu(A)<\delta$.
-This fails for infinite $\nu$: on $(0,1]$ with Lebesgue measure $m$,
-$\nu(A)=\int_A\frac{dx}x$ satisfies $\nu\ll m$, but $\nu((0,\delta))=\infty$
-for every $\delta\in(0,1]$.
-\end{essthm}
-
 \esssection{Measures on the real line}
 
-\begin{essthm}[3]{Densities and absolutely continuous functions}
-  {signed-rn:thm:stieltjes-ac} Let $F\colon\R\to\R$ be increasing and
-right-continuous, $\mu_F$ its Lebesgue--Stieltjes measure on $\mathcal B(\R)$
-(\bk{measure-spaces:thm:stieltjes}) and $m$ Lebesgue measure. Then $\mu_F\ll
-m$ if and only if $F$ is absolutely continuous on every bounded interval, and
-in that case $\frac{d\mu_F}{dm}=F'$ almost everywhere.
+\begin{essthm}[3]{Densities and absolutely continuous
+functions}{signed-rn:thm:stieltjes-ac}
+Let $F\colon\R\to\R$ be increasing and right-continuous, let $\mu_F$ be its
+Lebesgue--Stieltjes measure, the measure on $\mathcal B(\R)$ with
+$\mu_F((a,b])=F(b)-F(a)$ for $a<b$, and let $m$ be Lebesgue measure.
+
+Then $\mu_F\ll m$ if and only if $F$ is absolutely continuous on every bounded
+interval. In that case
+\[
+  \frac{d\mu_F}{dm}=F'\qquad\text{almost everywhere.}
+\]
+
+\emph{Examples.} The exponential distribution, $F(x)=1-e^{-x}$ for $x\ge0$ and
+$F(x)=0$ for $x<0$, has the density $e^{-x}\ind_{(0,\infty)}(x)$. The Dirac
+measure $\delta_0$, with $F=\ind_{[0,\infty)}$, has no density.
 \end{essthm}
 
-\begin{essthm}[2]{Three kinds of probability measures}{signed-rn:prop:three-parts}
-Let $\mu$ be a probability measure on $\mathcal B(\R)$ and $m$ Lebesgue
-measure. The set $D$ of its atoms ($x$ with $\mu(\{x\})>0$) is countable, and
-$\mu=\mu_d+\mu_{ac}+\mu_{sc}$, where $\mu_d(A)=\mu(A\cap D)$ is discrete,
-$\mu_{ac}\ll m$ has a density, and $\mu_{sc}\perp m$ has no atoms (it is
-singular continuous, like the Cantor distribution). The decomposition is
-unique (\exr{signed-rn:exr:three-parts}).
+\Needspace{15\baselineskip}
+\begin{essthm}[2]{Three kinds of probability
+measures}{signed-rn:prop:three-parts}
+Let $\mu$ be a probability measure on $\mathcal B(\R)$ and $m$ Lebesgue measure.
+The set $D=\{x:\mu(\{x\})>0\}$ of the atoms of $\mu$ is countable, and
+\[
+  \mu=\mu_d+\mu_{ac}+\mu_{sc} ,
+\]
+where
+\begin{tight}
+  \item $\mu_d(A)=\mu(A\cap D)$ is the \emph{discrete} part, carried by the
+        atoms;
+  \item $\mu_{ac}\ll m$ is the \emph{absolutely continuous} part: it has a
+        density;
+  \item $\mu_{sc}\perp m$ has no atoms: it is the \emph{singular continuous}
+        part.
+\end{tight}
+This decomposition is unique (\exr{signed-rn:exr:three-parts}). One or two of the
+parts may be $0$.
 \end{essthm}
 
 \begin{esspitfall}
-\begin{tight}
-  \item The $\sigma$-finiteness of $\mu$ is needed in the Radon--Nikodym
-        theorem. On $\mathcal B([0,1])$, with $m$ Lebesgue measure and $\#$
-        counting measure, $m\ll\#$ (only $\varnothing$ is $\#$-null), but $m$
-        has no density with respect to counting measure: it would vanish at
-        every point (\bk{signed-rn:ex:counting}).
-  \item $\nu\ll\mu$ is a statement about null sets, not about small
-        sets, unless $\nu$ is finite: on $(0,1]$, $\nu(A)=\int_A\frac{dx}x$
-        satisfies $\nu\ll m$, but $\nu((0,\delta))=\infty$ for every
-        $\delta\in(0,1]$.
-  \item Having no atoms does not mean having a density: the Cantor
-        distribution is continuous but singular to $m$.
-\end{tight}
+\emph{No atoms does not mean a density.} The Cantor distribution has a continuous
+distribution function, the Cantor function, so it has no atoms. But it is carried
+by the Cantor set, a Lebesgue null set: it is singular to Lebesgue measure and
+has no density (Section~\bk{signed-rn:sec:line}).
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{signed-rn:exr:kl}: for probability measures $P\ll Q$ on a
-        measurable space, with $L=\frac{dP}{dQ}$, $\mathrm{KL}(P\Vert
-        Q)=\int\log L\,dP\ge0$, from $\log t\le t-1$, with equality if and
-        only if $P=Q$ (\stars{2}).
-  \item \exr{signed-rn:exr:chain}: the chain rule
-        $\frac{d\lambda}{d\mu}=\frac{d\lambda}{d\nu}\frac{d\nu}{d\mu}$ for
-        $\sigma$-finite measures $\lambda\ll\nu\ll\mu$ (\stars{2}).
-  \item \exr{signed-rn:exr:hahn-unique}: if $(P,N)$ is a Hahn decomposition
-        of a signed measure $\nu$ on $X$, then $(\tilde P,X\setminus\tilde P)$
-        is another one if and only if $|\nu|(P\symdiff\tilde P)=0$.
+  \item \exr{signed-rn:exr:hahn-unique} (\stars{1}): let $(P,N)$ be a Hahn
+        decomposition of a signed measure $\nu$ on $X$. Then
+        $(\tilde P,X\setminus\tilde P)$ is another one if and only if
+        $|\nu|(P\symdiff\tilde P)=0$. For the density $1$, $0$, $-1$ on the three
+        thirds of $[0,1]$, the middle third can be cut in any way.
+  \item \exr{signed-rn:exr:eps-delta} (\stars{2}): for a finite measure $\nu$,
+        $\nu\ll\mu$ is equivalent to the $\eps$-$\delta$ condition; this fails for
+        the infinite measure with density $\frac1x$ on $(0,1]$.
+  \item \exr{signed-rn:exr:chain} (\stars{2}): for $\sigma$-finite
+        $\lambda\ll\nu\ll\mu$,
+        $\frac{d\lambda}{d\mu}=\frac{d\lambda}{d\nu}\frac{d\nu}{d\mu}$
+        $\mu$-almost everywhere.
+  \item \exr{signed-rn:exr:three-parts} (\stars{1}): the decomposition of a
+        probability measure on $\R$ into a discrete, an absolutely continuous and
+        a singular continuous part is unique.
+  \item \exr{signed-rn:exr:kl} (\stars{2}): for probability measures $P\ll Q$ and
+        $L=\frac{dP}{dQ}$, the Kullback--Leibler divergence
+        $\mathrm{KL}(P\Vert Q)=\int\log L\,dP$ is defined in $[0,\infty]$, and it
+        is $0$ if and only if $P=Q$. The proof uses $\log t\le t-1$.
 \end{tight}
 \end{essexercises}
