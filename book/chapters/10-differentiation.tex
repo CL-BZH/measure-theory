@@ -305,7 +305,7 @@ $|y-z|\le|y-x|+|x-z|<r+\eta$; so $B(x,r)\subset B(z,r+\eta)$
   \fill[bookaccent] (0,0) circle (1.2pt) node[below left,font=\small,
     inner sep=1.5pt] {$x$};
   \fill[bookpitfall] (0.3,0.17) circle (1.2pt)
-    node[above,font=\small,inner sep=2pt] {$z$};
+    node[left,font=\small,inner sep=2.5pt] {$z$};
   \draw[bookaccent!70] (0.6,-0.7) -- (2.05,-0.95)
     node[right,font=\small,inner sep=2pt] {$B(x,r)$};
   \node[bookpitfall,font=\small,anchor=west] at (1.9,0.75)
@@ -506,8 +506,8 @@ exceptions is $\Q$, a null set.
 
 The theorem of this section says that this is the general rule: the answer is
 yes outside a null set. Its proof passes from continuous functions to
-integrable ones; so we first show, in $\R^d$, that every integrable function
-is close to a continuous one.
+integrable ones; so we first show, in $\R^d$, that for every integrable function
+$f$ there are continuous functions $g$ with $\int|f-g|$ as small as we like.
 
 \begin{lemma}[Continuous functions are dense]
 \label{differentiation:lem:dense}
@@ -928,11 +928,12 @@ so the average of $|f-c|$ is $\frac12$ for every $r$.}
 % =====================================================================
 
 From now on we work on an interval $[a,b]$ of $\R$ with $a<b$. For $f$
-integrable on $[a,b]$ we write $\int_a^xf$ for $\int_{[a,x]}f\,dm$, and we ask
-whether the function $F(x)=\int_a^xf$ has the derivative $f$.
+integrable on $[a,b]$ we write $\int_a^xf$ for $\int_{[a,x]}f\,dm$. Let
+$F(x)=\int_a^xf$ for $x\in[a,b]$; we ask whether $F$ has the derivative $f$.
 
-The difference quotient $\frac{F(x+h)-F(x)}h=\frac1h\int_x^{x+h}f$ is an average
-of $f$ near $x$, so the answer should come from Lebesgue points.
+For $h>0$ the difference quotient
+$\frac{F(x+h)-F(x)}h=\frac1h\int_x^{x+h}f$ is the average of $f$ over
+$[x,x+h]$, so the answer should come from Lebesgue points.
 
 A point
 $x\in(a,b)$ is a Lebesgue point of $f$ if it is one of the function equal to
@@ -984,13 +985,15 @@ the theorem says, but not differentiable there.
 \begin{tikzpicture}[x=2.1cm,y=0.8cm]
   \draw[->] (0,0) -- (2.35,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,4.5);
-  \draw[dotted] (1,0) -- (1,1) -- (0,1);
+  \draw[dotted] (1,0) -- (1,1);
+  \draw (0.03,1) -- (-0.03,1);
   \draw[dotted] (2,0) -- (2,4) -- (0,4);
   \draw[bookpitfall,thick] (0,0) -- (1,1) -- (2,4);
   \fill[bookpitfall] (1,1) circle (1.4pt);
   \node[bookpitfall,left,font=\small] at (1.8,3.5) {$F$};
-  \node[font=\scriptsize,anchor=north west] at (0.5,0.55) {slope $1$};
-  \node[font=\scriptsize,anchor=north west] at (1.5,2.5) {slope $3$};
+  \node[font=\scriptsize,anchor=south east,inner sep=1.5pt]
+    at (0.56,0.6) {slope $1$};
+  \node[font=\scriptsize,anchor=north west] at (1.42,2.25) {slope $3$};
   \foreach \x in {1,2} \node[below,font=\scriptsize] at (\x,0) {$\x$};
   \foreach \y in {1,4} \node[left,font=\scriptsize] at (0,\y) {$\y$};
 \end{tikzpicture}
@@ -1230,8 +1233,9 @@ leave out nothing.
 Let $E=[0,1]$ and let $\mathcal V$ be the collection of
 all closed intervals of length less than $1$, a Vitali cover of $E$.
 Finitely many disjoint closed intervals $I_1,\dots,I_N$ of $\mathcal V$
-never cover $[0,1]$: none of them contains $[0,1]$, and between two
-consecutive ones there is a gap.
+never cover $[0,1]$. None of them contains $[0,1]$, so at least two of them
+would have to meet $[0,1]$; and between two consecutive ones of these there is a
+gap, which lies in $[0,1]$.
 
 But the total length of what is left out
 can be made as small as we like, and this is all that the proofs below use.
@@ -1837,8 +1841,8 @@ For which functions $F$ does $F(x)=F(a)+\int_a^xF'$ hold? Suppose that $F$ is an
 indefinite integral, $F(x)=F(a)+\int_a^xf$ with $f$ integrable. The increment of
 $F$ over an interval $(x_k,y_k)$ is $\int_{x_k}^{y_k}f$. If several disjoint
 intervals have a small \emph{total} length, then the integral of $|f|$ over
-their union is small, and so is the sum of the increments of $F$, however
-many intervals there are.
+their union is small, and so is the sum of the absolute values of the increments
+of $F$, however many intervals there are.
 
 This necessary condition is the next definition. The main theorem of the
 section says that it is also sufficient.
