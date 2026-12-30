@@ -90,11 +90,11 @@ the factor $2$ comes from.
 
 % ---------------------------------------------------------------------
 \solution{expectation:exr:poisson}
-By the transfer formula,
+By the transfer formula, applied to the real and imaginary parts,
 $\varphi_X(t)=\sum_ke^{itk}e^{-\lambda}\frac{\lambda^k}{k!}
 =e^{-\lambda}\sum_k\frac{(\lambda e^{it})^k}{k!}=
 \exp(\lambda(e^{it}-1))$. All moments are finite
-($\sum_kk^je^{-\lambda}\lambda^k/k!<\infty$), so
+($\sum_kk^je^{-\lambda}\lambda^k/k!<\infty$ by the ratio test), so
 Proposition~\ref*{book-expectation:prop:cf}(iv) applies:
 $\varphi'(t)=i\lambda e^{it}\varphi(t)$ gives $i\E[X]=\varphi'(0)=i\lambda$,
 so $\E[X]=\lambda$; and
@@ -114,7 +114,7 @@ $\E[X]=\frac13(-1+0+1)=0$ and $\E[XY]=\E[X^3]=0$, so
 $\operatorname{Cov}(X,Y)=\E[XY]-\E[X]\E[Y]=0$. But
 $\Prob(X=0,Y=0)=\Prob(X=0)=\frac13$, while
 $\Prob(X=0)\Prob(Y=0)=\frac13\cdot\frac13=\frac19$. So they are dependent:
-$Y$ is even a function of $X$. Covariance only detects linear dependence.
+$Y$ is even a function of $X$, which a zero covariance does not exclude.
 
 % ---------------------------------------------------------------------
 \solution{expectation:exr:inversion}

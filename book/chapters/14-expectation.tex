@@ -31,8 +31,10 @@ You will learn:
   \item characteristic functions, the Gaussian example, and the
         uniqueness theorem.
 \end{itemize}
-\prerequisites{\cref{ch:integral,ch:products}, densities
-(\cref{ch:signed-rn}) and independence (\cref{ch:probability-spaces}).}
+\prerequisites{\cref{ch:integral,ch:products}, uniqueness of measures
+(\cref{ch:measure-spaces}), densities (\cref{ch:signed-rn}), the inclusions
+between the spaces $L^p$ (\cref{ch:lp}) and independence
+(\cref{ch:probability-spaces}).}
 \end{chapterintro}
 
 % =====================================================================
@@ -45,19 +47,26 @@ Let $(\Omega,\mathcal F,\Prob)$ be a probability space.
 \begin{definition}[Expectation]
 \label{expectation:def:expectation}
 For a random variable $X\ge0$, or $X$ integrable, the \emph{expectation}
-of $X$ is $\E[X]=\int_\Omega X\,d\Prob$. We write $X\in L^p$ if
-$\E[|X|^p]<\infty$; then, for integers $1\le k\le p$, $\E[X^k]$ is the
-\emph{$k$-th moment} of $X$. For $X\in L^2$, the \emph{variance} is
+of $X$ is $\E[X]=\int_\Omega X\,d\Prob$. More generally, if at least one
+of $\E[X^+]$ and $\E[X^-]$ is finite, we set
+$\E[X]=\E[X^+]-\E[X^-]\in[-\infty,\infty]$.
+
+For $1\le p<\infty$ we write $X\in L^p$ if $\E[|X|^p]<\infty$ (here $X$ is
+the random variable itself, not its class); then, for integers
+$1\le k\le p$, $\E[X^k]$ is the \emph{$k$-th moment} of $X$.
+
+For $X\in L^2$, the \emph{variance} is
 $\operatorname{Var}(X)=\E[(X-\E[X])^2]$, and for $X,Y\in L^2$ the
 \emph{covariance} is $\operatorname{Cov}(X,Y)=\E[(X-\E[X])(Y-\E[Y])]$. These
-quantities are finite by \cref{expectation:lem:moments}.
+numbers are finite (\cref{expectation:lem:moments}).
 \end{definition}
 
 \begin{lemma}
 \label{expectation:lem:moments}
 \leavevmode
 \begin{enumerate}[label=(\roman*)]
-  \item If $X\in L^p$ and $1\le k\le p$, then $X^k$ is integrable.
+  \item If $X\in L^p$ with $1\le p<\infty$, and $k$ is an integer with
+        $1\le k\le p$, then $X^k$ is integrable.
   \item If $X,Y\in L^2$, then $X$, $Y$, $XY$, $(X-\E[X])^2$ and
         $(X-\E[X])(Y-\E[Y])$ are integrable, and
         \[
@@ -84,31 +93,52 @@ With $Y=X$ this is the formula for the variance.
 
 Everything about integrals applies: linearity, monotonicity, monotone and
 dominated convergence, Fatou's lemma. On a probability space, $L^p\subset
-L^q$ for $q\le p$, with $\|X\|_q\le\|X\|_p$ (\cref{lp:cor:inclusions}), so
-a variable with a finite $p$-th moment has all lower moments.
+L^q$ for $1\le q\le p$, with $\|X\|_q\le\|X\|_p$ (\cref{lp:cor:inclusions}),
+so a variable in $L^p$ has finite moments of every order $k\le p$.
 
 The variance measures the spread of $X$ around its mean, in squared units.
-Three facts about it are used constantly. Let $X\in L^2$ and $a,b\in\R$.
-\begin{itemize}
-  \item \emph{Scaling and shifting.} By linearity $\E[aX+b]=a\E[X]+b$, so
-        $(aX+b)-\E[aX+b]=a(X-\E[X])$ and
-        \[
-          \operatorname{Var}(aX+b)=\E\bigl[a^2(X-\E[X])^2\bigr]
-          =a^2\operatorname{Var}(X):
-        \]
-        a shift does not change the variance, and a factor $a$ multiplies it
-        by $a^2$.
-  \item \emph{Zero variance.} $\operatorname{Var}(X)=0$ means
-        $\E[(X-\E[X])^2]=0$ with $(X-\E[X])^2\ge0$; by
-        \cref{integral:prop:first}(iv) this holds if and only if
-        $X=\E[X]$ almost surely. Only constants have variance $0$.
-  \item \emph{Variance of a sum.} For $X,Y\in L^2$, expanding
-        $\bigl((X-\E[X])+(Y-\E[Y])\bigr)^2$ and using linearity,
-        \[
-          \operatorname{Var}(X+Y)=\operatorname{Var}(X)
-          +2\operatorname{Cov}(X,Y)+\operatorname{Var}(Y).
-        \]
-\end{itemize}
+Three facts about it are used constantly.
+
+\begin{proposition}[Rules for the variance]
+\label{expectation:prop:variance}
+Let $X,Y\in L^2$ and $a,b\in\R$.
+\begin{enumerate}
+  \item \emph{Scaling and shifting:}
+        $\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$. A shift does
+        not change the variance, and a factor $a$ multiplies it by $a^2$.
+  \item \emph{Zero variance:} $\operatorname{Var}(X)=0$ if and only if
+        $X=\E[X]$ almost surely.
+  \item \emph{Variance of a sum:} $\operatorname{Var}(X+Y)
+        =\operatorname{Var}(X)+2\operatorname{Cov}(X,Y)
+        +\operatorname{Var}(Y)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The variables $aX+b$ and $X+Y$ are in $L^2$, since
+$(aX+b)^2\le2a^2X^2+2b^2$ and $(X+Y)^2\le2X^2+2Y^2$.
+
+(i) By linearity $\E[aX+b]=a\E[X]+b$, so
+$(aX+b)-\E[aX+b]=a(X-\E[X])$ and
+\[
+  \operatorname{Var}(aX+b)=\E\bigl[a^2(X-\E[X])^2\bigr]
+  =a^2\operatorname{Var}(X).
+\]
+
+(ii) $\operatorname{Var}(X)=0$ means $\E[(X-\E[X])^2]=0$ with
+$(X-\E[X])^2\ge0$; by \cref{integral:prop:first}(iv) this holds if and only
+if $(X-\E[X])^2=0$ almost surely, that is, $X=\E[X]$ almost surely.
+
+(iii) Write $c=\E[X]$ and $d=\E[Y]$, so that $\E[X+Y]=c+d$. Expanding the
+square,
+\[
+  \bigl((X+Y)-(c+d)\bigr)^2=(X-c)^2+2(X-c)(Y-d)+(Y-d)^2 ,
+\]
+and the three terms on the right are integrable
+(\cref{expectation:lem:moments}(ii)). Taking expectations gives the
+formula.
+\end{proof}
+
 The \emph{standard deviation} $\sqrt{\operatorname{Var}(X)}=\|X-\E[X]\|_2$
 has the units of $X$.
 
@@ -120,9 +150,12 @@ Then $g(X)$ is integrable if and only if $g\in\mathcal L^1(\Prob_X)$, and
   \E[g(X)]=\int_\R g\,d\Prob_X .
 \]
 The same holds for $g\ge0$ without integrability, and for random vectors
-$X=(X_1,\dots,X_n)$ and Borel $g\colon\R^n\to\R$. If $\Prob_X=pm$ has a
-density $p$, then $\E[g(X)]=\int g(x)p(x)\,dx$; if $X$ takes values in a
-countable set $S$, then $\E[g(X)]=\sum_{s\in S}g(s)\Prob(X=s)$.
+$X=(X_1,\dots,X_n)$ and Borel $g\colon\R^n\to\R$.
+
+Let $g\ge0$ or $g(X)$ be integrable. If $\Prob_X=pm$ has a density $p$ with
+respect to Lebesgue measure $m$ (on $\R^n$ for a random vector), then
+$\E[g(X)]=\int g(x)p(x)\,dx$; if $X$ takes values in a countable set $S$,
+then $\E[g(X)]=\sum_{s\in S}g(s)\Prob(X=s)$.
 \end{proposition}
 
 \begin{proof}
@@ -139,9 +172,9 @@ $\E[g(X)]=\sum_{s\in S}\E[g(X)\ind_{\{X=s\}}]=\sum_{s\in S}g(s)
 subtract.
 \end{proof}
 
-So expectations depend only on the law: two random variables with the same
-law, even on different probability spaces, have the same expectations of
-all functions. This is why the probability space is often left
+So expectations depend only on the law: if $X$ and $\tilde X$ have the same
+law, even on different probability spaces, then $\E[g(X)]=\E[g(\tilde X)]$
+for every Borel $g$ for which one of the two is defined. This is why the probability space is often left
 unspecified.
 
 For example, let $X$ be the result of a fair die:
@@ -156,9 +189,9 @@ so $\operatorname{Var}(X)=\E[X^2]-(\E[X])^2=\frac{91}6-\frac{49}4=
 the die is modelled.
 
 \begin{pitfall}[An expectation need not exist]
-\cref{expectation:def:expectation} defines $\E[X]$ only for $X\ge0$
-(possibly $\infty$) or $X$ integrable. The \emph{Cauchy law}, with density
-$p(x)=\frac1{\pi(1+x^2)}$, shows that the restriction matters. It is a
+\cref{expectation:def:expectation} defines $\E[X]$ only when $\E[X^+]$ and
+$\E[X^-]$ are not both infinite. The \emph{Cauchy law}, with density
+$p(x)=\frac1{\pi(1+x^2)}$, shows that the restriction matters. This $p$ is a
 probability density: by monotone convergence and the fundamental theorem
 of calculus,
 $\int_\R p=\lim_R\frac1\pi\bigl[\arctan x\bigr]_{-R}^R=\frac1\pi\cdot\pi=1$.
@@ -182,8 +215,8 @@ the dilation rule of \cref{products:ex:gaussian}, applied on each
 half-line with the factor $\sqrt2$,
 $\int_\R e^{-z^2/2}\,dz=\sqrt2\int_\R e^{-x^2}\,dx=\sqrt{2\pi}$. For every
 $k$, $|z|^ke^{-z^2/2}\le C_ke^{-|z|}$ with
-$C_k=\sup_{r\ge0}r^ke^{r-r^2/2}<\infty$ (the exponent tends to $-\infty$),
-and $e^{-|z|}$ is integrable, so $z^k\gamma(z)$ is integrable: all
+$C_k=\sup_{r\ge0}r^ke^{r-r^2/2}<\infty$ (a continuous function of $r$ that
+tends to $0$ as $r\to\infty$), and $e^{-|z|}$ is integrable, so $z^k\gamma(z)$ is integrable: all
 moments exist; the odd ones vanish because $z^{2k+1}\gamma(z)$
 is odd. Integrating by parts on $[-R,R]$
 (\cref{why-measure:rem:calculus}(iii), for these continuous functions,
@@ -229,7 +262,8 @@ $(X-\E[X])^2$ and the level $t^2$, gives
 \end{proof}
 
 \begin{intuition}[How to read Chebyshev's inequality]
-Write $\sigma=\sqrt{\operatorname{Var}(X)}$ and take $t=k\sigma$: the
+Write $\sigma=\sqrt{\operatorname{Var}(X)}$, suppose $\sigma>0$ and take
+$t=k\sigma$ with $k>0$: the
 probability that $X$ is at least $k$ standard deviations away from its mean
 is at most $\frac{\sigma^2}{k^2\sigma^2}=\frac1{k^2}$, for \emph{every} law
 with a finite variance: at most $\frac14$ for $k=2$, at most $\frac19$ for
@@ -246,7 +280,7 @@ A function $\varphi\colon I\to\R$ on an interval is \emph{convex} if
 $\varphi((1-\lambda)x+\lambda y)\le(1-\lambda)\varphi(x)+\lambda\varphi(y)$
 for $x,y\in I$ and $\lambda\in[0,1]$: the graph lies below its chords.
 
-\begin{remark}[Recognizing convex functions]
+\begin{remark}[Recognising convex functions]
 \label{expectation:rem:convex}
 A twice differentiable $\varphi$ on an open interval with $\varphi''\ge0$
 is convex (\realanbook{}, Theorem~7.32(iii)): for instance $x^2$
@@ -279,12 +313,12 @@ with $\lambda=\frac{z-y}{z-x}\in(0,1)$, so that $1-\lambda=
 $\varphi(y)-\varphi(x)\le(1-\lambda)(\varphi(z)-\varphi(x))$, that is
 $s(x,y)\le s(x,z)$, and $\varphi(z)-\varphi(y)\ge\lambda(\varphi(z)-
 \varphi(x))$, that is $s(x,z)\le s(y,z)$. So
-$s(x,y)\le s(x,z)\le s(y,z)$: slopes of chords increase as either end
-point moves right.
+$s(x,y)\le s(x,z)\le s(y,z)$: slopes of chords increase as either
+endpoint moves right.
 
 \emph{Step 2: a supporting line.} Hence $s(x,x_0)\le s(x,y)\le s(x_0,y)$
 whenever
-$x<x_0<y$. The set of $x<x_0$ in $I$ is not empty ($I$ is open), so
+$x<x_0<y$. As $I$ is open, it contains points $x<x_0$ and points $y>x_0$, so
 $c=\sup_{x<x_0}s(x,x_0)$ is finite, bounded by any $s(x_0,y)$, and
 $s(x,x_0)\le c\le s(x_0,y)$. Multiplying the first inequality by
 $x_0-x>0$ gives $\varphi(x_0)-\varphi(x)\le c(x_0-x)$, that is
@@ -310,13 +344,21 @@ therefore $\varphi$ is continuous on $I$.
 \end{proof}
 
 The line $x\mapsto\varphi(x_0)+c(x-x_0)$ is a \emph{supporting line} of
-$\varphi$ at $x_0$: it touches the graph at $x_0$ and stays below it. If
-$\varphi$ is differentiable at $x_0$, then $s(x,x_0)\to\varphi'(x_0)$ as
-$x\to x_0^-$ and $s(x_0,y)\to\varphi'(x_0)$ as $y\to x_0^+$, so the
-inequalities $s(x,x_0)\le c\le s(x_0,y)$ of Step~2 force
-$c=\varphi'(x_0)$: the supporting line is the tangent. At a corner there
-are several: for $\varphi(x)=|x|$ and $x_0=0$, every $c\in[-1,1]$ works,
-since $|x|\ge cx$. Openness of $I$ matters for continuity: on $[0,1]$, the
+$\varphi$ at $x_0$: it touches the graph at $x_0$ and is nowhere above it.
+
+Let $c$ be the slope of any supporting line at $x_0$. For $x<x_0$, divide
+$\varphi(x)-\varphi(x_0)\ge c(x-x_0)$ by the negative number $x-x_0$: this
+gives $s(x,x_0)\le c$. For $y>x_0$, divide
+$\varphi(y)-\varphi(x_0)\ge c(y-x_0)$ by $y-x_0>0$: this gives
+$c\le s(x_0,y)$. If $\varphi$ is
+differentiable at $x_0$, then $s(x,x_0)\to\varphi'(x_0)$ as $x\to x_0^-$ and
+$s(x_0,y)\to\varphi'(x_0)$ as $y\to x_0^+$, so the two inequalities force
+$c=\varphi'(x_0)$: the only supporting line is the tangent.
+
+At a corner there are several: for $\varphi(x)=|x|$ and $x_0=0$, every $c\in[-1,1]$ works,
+since $|x|\ge cx$.
+
+Openness of $I$ matters for continuity: on $[0,1]$, the
 function equal to $0$ on $[0,1)$ and to $1$ at $1$ is convex and
 discontinuous at the endpoint $1$.
 
@@ -326,8 +368,10 @@ Let $\varphi$ be convex on an open interval $I$, and $X$ an integrable
 random variable with $X\in I$ almost surely. Then $\E[X]\in I$,
 $\E[\varphi(X)]$ is defined in $(-\infty,\infty]$, and
 \[
-  \varphi(\E[X])\le\E[\varphi(X)] .
+  \varphi(\E[X])\le\E[\varphi(X)]
 \]
+(on the null event $\{X\notin I\}$, where $\varphi(X)$ has no meaning, we
+give this variable the value $0$).
 \end{theorem}
 
 \begin{proof}
@@ -339,8 +383,8 @@ In the same way, if $b$ is finite, $\E[b-X]>0$, that is $\E[X]<b$. Hence
 $x_0=\E[X]$ is in $I$.
 
 \emph{Step 2: $\E[\varphi(X)]$ is defined.} As $\varphi$ is
-continuous (\cref{expectation:lem:support}), $\varphi(X)$, defined
-outside the null set $\{X\notin I\}$, is a random variable. Let $c$ be the
+continuous (\cref{expectation:lem:support}), $\varphi(X)$, with the value
+$0$ on $\{X\notin I\}$, is a random variable. Let $c$ be the
 slope of a supporting line at $x_0$ (\cref{expectation:lem:support}), and
 $\ell(x)=\varphi(x_0)+c(x-x_0)$. Then
 \[
@@ -360,24 +404,6 @@ linearity of the expectation give
 \]
 because $x_0=\E[X]$.
 \end{proof}
-
-\begin{intuition}
-For a convex $\varphi$, averaging and then applying $\varphi$ gives less
-than applying $\varphi$ and then averaging: the chord lies above the
-graph. With $\varphi(x)=x^2$ it is $(\E[X])^2\le\E[X^2]$, that is
-$\operatorname{Var}(X)\ge0$; with $\varphi=-\log$ on $(0,\infty)$ it is
-$\E[\log X]\le\log\E[X]$, the inequality behind the evidence lower bound
-in variational inference (see the box \emph{Machine learning: Sampling,
-reparametrization and the ELBO}, p.~\pageref{expectation:box:elbo}). For a \emph{concave}
-function $\psi$ (one for which $-\psi$ is convex) the inequality is
-reversed, $\E[\psi(X)]\le\psi(\E[X])$: apply the theorem to $-\psi$. A
-way to remember the direction is the case $\varphi(x)=x^2$, where the
-inequality says that a variance is non-negative. Without convexity there
-is no inequality in either direction: for $X=\pm1$ with probability
-$\frac12$ each, $\E[X]=0$, and $\varphi(x)=x^2$ gives
-$\varphi(\E[X])=0<1=\E[\varphi(X)]$, while the concave $\psi(x)=-x^2$ gives
-$\psi(\E[X])=0>-1=\E[\psi(X)]$.
-\end{intuition}
 
 \Cref{expectation:fig:jensen} shows Jensen's inequality, and the
 supporting line used in its proof, for a random variable with two values.\withnextfigure
@@ -409,16 +435,44 @@ above it, and so does its average. Data from
 \label{expectation:fig:jensen}
 \end{figure}
 
+\begin{intuition}
+For a convex $\varphi$, averaging and then applying $\varphi$ gives at most
+what applying $\varphi$ and then averaging gives: the chord lies above the
+graph. With $\varphi(x)=x^2$ it is $(\E[X])^2\le\E[X^2]$, that is
+$\operatorname{Var}(X)\ge0$; with $\varphi=-\log$ on $(0,\infty)$ it is
+$\E[\log X]\le\log\E[X]$ for $X>0$ integrable, the inequality behind the evidence lower bound
+in variational inference (see the box \emph{Machine learning: Sampling,
+reparametrisation and the ELBO}, p.~\pageref{expectation:box:elbo}). For a \emph{concave}
+function $\psi$ (one for which $-\psi$ is convex) the inequality is
+reversed, $\E[\psi(X)]\le\psi(\E[X])$: apply the theorem to $-\psi$. A
+way to remember the direction is the case $\varphi(x)=x^2$, where the
+inequality says that a variance is non-negative.
+
+For a function that is neither convex nor concave, both directions can
+occur. Take $\varphi(x)=x^3$ on $\R$, and let $X$ be $0$ or $2$ with
+probability $\frac12$ each. Then $\E[X]=1$ and
+$\varphi(\E[X])=1<4=\frac{0^3+2^3}2=\E[\varphi(X)]$. For $-X$, which has mean
+$-1$, the inequality is reversed:
+$\varphi(\E[-X])=-1>-4=\E[\varphi(-X)]$.
+\end{intuition}
+
 % =====================================================================
 \section{Densities and transformations}
 \label{expectation:sec:densities}
 % =====================================================================
 
-A random variable $X$ \emph{has a density} $p$ if $\Prob_X=pm$, that is
+A random variable $X$ \emph{has a density} $p$, a Borel function
+$p\colon\R\to[0,\infty]$, if $\Prob_X=pm$, that is
 $\Prob(X\in B)=\int_Bp\,dm$ for Borel $B$. By
 \cref{signed-rn:thm:stieltjes-ac}, this happens exactly when the
 distribution function $F_X$ is absolutely continuous on bounded intervals,
-and then $p=F_X'$ almost everywhere. To compute the density of $g(X)$ we
+and then $p=F_X'$ almost everywhere.
+
+So the law determines the density only up to a null set: a density can be
+changed on a null Borel set and is still a density of the same variable.
+``The density of $X$'' means one of these functions.
+
+To compute the density of $g(X)$ we
 need the change of variables formula for Lebesgue integrals in one
 dimension.
 
@@ -459,11 +513,12 @@ calculus (\cref{why-measure:rem:calculus}(i)) gives
 \]
 
 \emph{Step 3: they are equal.} The compact intervals contained in $I$,
-together with $\varnothing$, form a $\pi$-system (the intersection of two
-of them is one of them or empty). It generates the Borel sets of $I$: an
-open interval $(a,b)\subset I$ is the countable union of the intervals
-$[a+\frac1k,b-\frac1k]$, and every open subset of $I$ is a countable union
-of open intervals. Moreover $I$ is an increasing union of compact
+together with $\varnothing$, form a $\pi$-system: the intersection of two
+compact intervals is a compact interval (perhaps a single point) or empty.
+It generates the Borel sets of $I$: a
+bounded open interval $(a,b)\subset I$ is the countable union of the
+intervals $[a+\frac1k,b-\frac1k]$ with $\frac2k<b-a$, and every open subset
+of $I$ is a countable union of bounded open intervals. Moreover $I$ is an increasing union of compact
 intervals, on which $\nu_1$ and $\nu_2$ are finite by Step~2. Therefore, by
 \cref{measure-spaces:thm:uniqueness}, $\nu_1=\nu_2$ on the Borel sets of
 $I$: the formula holds for indicators.
@@ -486,7 +541,8 @@ length about $h'(s)\,ds$.
 \label{expectation:thm:transformation}
 Let $X$ have density $p$, with $X\in I$ almost surely for an open interval
 $I$, and let $g\colon I\to J$ be a continuously differentiable bijection
-onto an open interval $J$, with $g'\ne0$. Then $Y=g(X)$ has the density
+onto an open interval $J$, with $g'\ne0$ on $I$. Then $Y=g(X)$ (with any
+constant value on the null event $\{X\notin I\}$) has the density
 \[
   q(y)=p\bigl(g^{-1}(y)\bigr)\,\bigl|(g^{-1})'(y)\bigr|
   \quad(y\in J),\qquad q=0\text{ outside }J .
@@ -538,8 +594,10 @@ form
 \]
 where $g$ is steep, the probability carried by a short interval around $x$
 is spread over a longer interval around $y$, and the density is divided by
-the stretching factor $|g'(x)|$ (\cref{expectation:fig:transformation}).
+the stretching factor $|g'(x)|$.
 
+\Cref{expectation:fig:transformation} shows this for
+$g(x)=x^2$.\withnextfigure
 \begin{herefigure}
 \begin{tikzpicture}[x=5.2cm,y=5.2cm]
   % strips for [0.2,0.3] -> [0.04,0.09] and [0.8,0.9] -> [0.64,0.81]
@@ -605,16 +663,33 @@ If $Z$ is standard normal, with density $\gamma$ on $I=\R$, the map
 $g(z)=e^z$ is an increasing bijection of $\R$ onto $J=(0,\infty)$ with
 $g^{-1}(y)=\log y$ and $(g^{-1})'(y)=\frac1y$. So $Y=e^Z$ has density
 $q(y)=\gamma(\log y)\cdot\frac1y$ on $(0,\infty)$: the \emph{log-normal}
-law (\cref{expectation:fig:lognormal}). If $U$ is uniform on $(0,1)$ and
-$\lambda>0$, the map
+law.
+
+This density has its maximum at $y=e^{-1}$: in terms of $z=\log y$ it is
+$\gamma(z)e^{-z}=\frac1{\sqrt{2\pi}}e^{-z-z^2/2}$, and
+$-z-\frac{z^2}2=\frac12-\frac{(z+1)^2}2$ is largest for $z=-1$. The mean is
+larger: by the transfer formula for $Z$ and
+$z-\frac{z^2}2=\frac12-\frac{(z-1)^2}2$,
+\[
+  \E[Y]=\E[e^Z]=\int_\R e^z\gamma(z)\,dz
+  =e^{1/2}\int_\R\gamma(z-1)\,dz=e^{1/2}\approx1.649 ,
+\]
+since $z\mapsto\gamma(z-1)$ also has integral $1$ (translation invariance of
+$m$).
+
+If $U$ is uniform on $(0,1)$ and $\lambda>0$, the map
 $g(u)=-\frac1\lambda\log u$ is a decreasing bijection from $(0,1)$ onto
 $(0,\infty)$, with $g^{-1}(y)=e^{-\lambda y}$ and
 $|(g^{-1})'(y)|=\lambda e^{-\lambda y}$; so $Y=g(U)$ has density
-$1\cdot\lambda e^{-\lambda y}$ on $(0,\infty)$: the exponential law with
-rate $\lambda$, in agreement with \cref{measurable-functions:ex:exponential}.
+$1\cdot\lambda e^{-\lambda y}$ on $(0,\infty)$: the \emph{exponential law with
+rate} $\lambda$. For $\lambda=1$ it is the law found in
+\cref{measurable-functions:ex:exponential} from its distribution function
+$1-e^{-y}$, whose derivative is $e^{-y}$.
 \end{example}
 
-\begin{figure}[ht]
+\Cref{expectation:fig:lognormal} shows the log-normal density and the place of
+its mean.\withnextfigure
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=2cm,y=4.5cm]
   \input{figures/lognormal}
@@ -642,35 +717,66 @@ picture. Data from \texttt{tools/chapters\_02\_17\_figures.py}.}
 \label{expectation:fig:lognormal}
 \end{figure}
 
-The formula in $\R^n$ involves the Jacobian determinant,
-$q(y)=p(g^{-1}(y))\,|\det Dg^{-1}(y)|$ for a $C^1$ diffeomorphism $g$
-between open subsets of $\R^n$, $g\colon U\to V$, with $\Prob(X\in U)=1$,
-and $q=0$ outside $V$. Indeed, for Borel $B$, the set $g^{-1}(B\cap V)$ is
-Borel ($g$ is continuous), and the change of variables theorem
-(\cref{products:thm:change}) for $\varphi=g^{-1}\colon V\to U$, applied to
-$f=\ind_{g^{-1}(B\cap V)}\,p$ on $U$, for which $f(g^{-1}(y))=\ind_B(y)\,
-p(g^{-1}(y))$, gives
+In $\R^n$ the absolute value of the derivative is replaced by that of the
+Jacobian determinant. A random vector $X$ with values in $\R^n$ has a density
+$p$, a Borel function $p\colon\R^n\to[0,\infty]$, if
+$\Prob(X\in B)=\int_Bp(x)\,dx$ for Borel $B\subset\R^n$.
+
+\begin{proposition}[Densities under diffeomorphisms]
+\label{expectation:prop:transformation-n}
+Let $U,V\subset\R^n$ be open and $g\colon U\to V$ a $C^1$ diffeomorphism.
+Let the random vector $X$ have a density $p$, with $X\in U$ almost surely.
+Then $Y=g(X)$ has the density
 \[
-  \Prob(Y\in B)=\Prob\bigl(X\in g^{-1}(B\cap V)\bigr)=\int_Uf(u)\,du
-  =\int_V\ind_B(y)\,p\bigl(g^{-1}(y)\bigr)\,|\det Dg^{-1}(y)|\,dy .
+  q(y)=p\bigl(g^{-1}(y)\bigr)\,\bigl|\det Dg^{-1}(y)\bigr|
+  \quad(y\in V),\qquad q=0\text{ outside }V .
 \]
+\end{proposition}
+
+\begin{proof}
+Let $B\subset\R^n$ be Borel. The set $g^{-1}(B\cap V)$ is Borel, because $g$
+is continuous, and for $x\in U$, $g(x)\in B$ if and only if
+$x\in g^{-1}(B\cap V)$. Put $f=\ind_{g^{-1}(B\cap V)}\,p$ on $U$. For
+$y\in V$, $g^{-1}(y)\in g^{-1}(B\cap V)$ if and only if $y\in B$, so
+\[
+  f(g^{-1}(y))=\ind_B(y)\,p(g^{-1}(y)).
+\]
+The change of variables theorem (\cref{products:thm:change}) for the
+diffeomorphism $g^{-1}\colon V\to U$ and this $f$ gives
+\begin{align*}
+  \Prob(Y\in B)&=\Prob\bigl(X\in g^{-1}(B\cap V)\bigr)=\int_Uf(u)\,du\\
+  &=\int_V\ind_B(y)\,p\bigl(g^{-1}(y)\bigr)\,|\det Dg^{-1}(y)|\,dy
+  =\int_Bq(y)\,dy .
+\end{align*}
+\end{proof}
 
 % =====================================================================
 \section{Joint laws, independence and sums}
 \label{expectation:sec:joint}
 % =====================================================================
 
-A random vector $(X,Y)$ has a \emph{joint density} $r\ge0$ on $\R^2$ if
-$\Prob((X,Y)\in B)=\int_Br\,dm^2$ for Borel $B\subset\R^2$. Then $X$ has
-the \emph{marginal} density $p(x)=\int r(x,y)\,dy$: for Borel
-$A\subset\R$, $\{X\in A\}=\{(X,Y)\in A\times\R\}$, and by Tonelli's theorem
-(\cref{products:thm:tonelli})
+A random vector $(X,Y)$ has a \emph{joint density} $r$, a Borel function
+$r\colon\R^2\to[0,\infty]$, if $\Prob((X,Y)\in B)=\int_Br\,dm^2$ for Borel
+$B\subset\R^2$, where $m^2$ is Lebesgue measure on $\R^2$.
+
+\begin{proposition}[Marginal densities]
+\label{expectation:prop:marginal}
+If $(X,Y)$ has the joint density $r$, then $X$ has the density
+$p(x)=\int_\R r(x,y)\,dy$ and $Y$ has the density
+$q(y)=\int_\R r(x,y)\,dx$, the \emph{marginal densities} of $r$.
+\end{proposition}
+
+\begin{proof}
+For Borel $A\subset\R$, $\{X\in A\}=\{(X,Y)\in A\times\R\}$, and by Tonelli's
+theorem (\cref{products:thm:tonelli}) $p$ is a Borel function with
 \[
   \Prob(X\in A)=\int_{A\times\R}r\,dm^2
   =\int_A\Bigl(\int_\R r(x,y)\,dy\Bigr)dx=\int_Ap(x)\,dx .
 \]
-Likewise $Y$ has the marginal density $q(y)=\int r(x,y)\,dx$. The joint
-density determines the marginals, but not conversely: the two laws of
+For $Y$ use $\{Y\in A\}=\{(X,Y)\in\R\times A\}$ and integrate first in $x$.
+\end{proof}
+
+The joint density determines the marginals, but not conversely: the two laws of
 \cref{probability-spaces:fig:product-law} have the same $\mathcal N(0,1)$
 marginals and are different. The marginals determine the joint law when
 $X$ and $Y$ are independent, and then the joint density is the product:
@@ -733,7 +839,7 @@ is allowed by Fubini's theorem (\cref{products:thm:fubini}):
 Now let $X,Y\in L^2$. By \cref{expectation:lem:moments}(ii) and the
 formula just proved,
 $\operatorname{Cov}(X,Y)=\E[XY]-\E[X]\E[Y]=0$, and by the formula for the
-variance of a sum (\cref{expectation:sec:expectation}),
+variance of a sum (\cref{expectation:prop:variance}(iii)),
 \[
   \operatorname{Var}(X+Y)
   =\operatorname{Var}(X)+2\operatorname{Cov}(X,Y)+\operatorname{Var}(Y)
@@ -774,7 +880,8 @@ $\E[X]=\int_1^\infty2x^{-2}\,dx=2$ and
 $\E[X^2]=\int_1^\infty2x^{-1}\,dx=\infty$), and $Y=X$. Then $X$ and $Y$ are
 integrable, but $XY=X^2$ is not.
 
-\emph{Variances need not add.} For $Y=X\in L^2$,
+\emph{Variances need not add.} Let $X\in L^2$ with
+$\operatorname{Var}(X)>0$. For $Y=X$,
 $\operatorname{Var}(X+Y)=\operatorname{Var}(2X)=4\operatorname{Var}(X)$,
 not $2\operatorname{Var}(X)$; for $Y=-X$, $\operatorname{Var}(X+Y)=0$.
 
@@ -783,11 +890,18 @@ $\{-1,0,1\}$ and $Y=X^2$. Then $\E[X]=0$ and $\E[XY]=\E[X^3]=\E[X]=0$, so
 $\operatorname{Cov}(X,Y)=0$. But
 $\Prob(X=0,Y=0)=\Prob(X=0)=\frac13\ne\frac13\cdot\frac13=
 \Prob(X=0)\Prob(Y=0)$: the variables are not independent
-(\cref{expectation:exr:uncorrelated}). Covariance only detects
-\emph{linear} dependence.
+(\cref{expectation:exr:uncorrelated}). Zero covariance says something
+weaker: among the affine functions $a+bX$ of $X$, the best approximation of
+$Y$ in mean square is a constant (\cref{lp:exr:regression}, where
+$b=\operatorname{Cov}(X,Y)/\operatorname{Var}(X)$). Here $Y$ is a function
+of $X$, but not an affine one.
 \end{pitfall}
 
-\begin{figure}[ht]
+By part (iii) of \cref{expectation:thm:independent}, the density of a sum of
+independent variables is computed by repeated convolution.
+\Cref{expectation:fig:irwin-hall} shows this for uniform variables, and the
+example after it does the computation.\withnextfigure
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
   \input{figures/irwin-hall}
@@ -812,8 +926,10 @@ then piecewise quadratic and cubic bells. Dashed: the normal density with
 the same mean $2$ and variance $\frac4{12}$ as $S_4$. Already for $n=4$
 the two differ by less than $\figval{irwin-hall}{bound}$ (the largest gap,
 $\figval{irwin-hall}{gap}$, is
-at the centre); the central limit theorem
-(\cref{ch:limit-theorems}) explains why.}
+at the centre). The central limit theorem
+(\cref{ch:limit-theorems}) says that the laws of the sums $S_n$, centred and
+divided by their standard deviations, converge to the standard normal law;
+it does not say how fast.}
 \label{expectation:fig:irwin-hall}
 \end{figure}
 
@@ -832,16 +948,17 @@ length $2-z$; otherwise it is empty or a point. So $f_2(z)=z$ on $[0,1]$,
 $f_2(z)=2-z$ on $[1,2]$: a triangle.
 
 Convolving again gives the densities of
-\cref{expectation:fig:irwin-hall}. The density of $S_3=U_1+U_2+U_3$ is
-$f_3(z)=\int f_2(z-y)\ind_{[0,1]}(y)\,dy=\int_{z-1}^{z}f_2(u)\,du$
+\cref{expectation:fig:irwin-hall}. The variables $U_1+U_2$ and $U_3$ are
+independent (\cref{probability-spaces:prop:grouping}), so the density of
+$S_3=U_1+U_2+U_3$ is $f_3(z)=\int f_2(z-y)\ind_{[0,1]}(y)\,dy=\int_{z-1}^{z}f_2(u)\,du$
 (substituting $u=z-y$). For $z\in[1,2]$,
 \[
   f_3(z)=\int_{z-1}^1u\,du+\int_1^z(2-u)\,du
   =\frac{1-(z-1)^2}2+\Bigl(2z-\frac{z^2}2\Bigr)-\frac32
   =\frac34-\Bigl(z-\frac32\Bigr)^2 ,
 \]
-so the density of $S_3$ at $1.5$ is $0.75$. In the same way the density of
-$S_4$ at $2$ is
+so the density of $S_3$ at $1.5$ is $0.75$. For $S_4=S_3+U_4$, the same
+formula with $f_3$ in the place of $f_2$ gives the density at $2$:
 \[
   f_4(2)=\int_1^2f_3(u)\,du=\frac34-\int_1^2\Bigl(u-\frac32\Bigr)^2du
   =\frac34-\frac1{12}=\frac23\approx0.667 .
@@ -854,28 +971,38 @@ $\frac1{\sqrt{2\pi/3}}\approx0.691$ at $2$.
 
 Uncorrelated variables need not be independent, as the pitfall \emph{What
 fails without independence}
-(p.~\pageref{expectation:box:without-independence}) shows: the product rule for the two functions $x$ and $y$ is not enough.
-For independence, the product rule must hold for all bounded functions:
-$X,Y$ are independent if and only if
+(p.~\pageref{expectation:box:without-independence}) shows: the product rule
+$\E[f(X)g(Y)]=\E[f(X)]\,\E[g(Y)]$ for the two functions $f(x)=x$ and $g(y)=y$
+is not enough. The product rule for all bounded functions is.
+
+\begin{proposition}[Independence and bounded functions]
+\label{expectation:prop:bounded-functions}
+Two random variables $X,Y$ on the same probability space are independent if
+and only if
 \[
   \E[f(X)g(Y)]=\E[f(X)]\,\E[g(Y)]\qquad
   \text{for all bounded Borel }f,g\colon\R\to\R .
 \]
+\end{proposition}
+
+\begin{proof}
 If $X,Y$ are independent, then $f(X)$ and $g(Y)$ are independent
 (\cref{probability-spaces:prop:grouping}) and bounded, hence integrable,
 and \cref{expectation:thm:independent}(i) gives the product rule.
+
 Conversely, the product rule for $f=\ind_A$ and $g=\ind_B$, with $A,B$
 Borel, reads $\Prob(X\in A,Y\in B)=\Prob(X\in A)\Prob(Y\in B)$, which is
 the definition of independence.
+\end{proof}
 
 % =====================================================================
 \section{Generating functions}
 \label{expectation:sec:generating}
 % =====================================================================
 
-For a random variable with values in $\N_0=\{0,1,2,\dots\}$, the law is
-the sequence $p_k=\Prob(X=k)$, and the simplest way to handle it is to
-make it the sequence of coefficients of a power series.
+The law of a random variable $X$ with values in $\N_0=\{0,1,2,\dots\}$ is
+determined by the numbers $p_k=\Prob(X=k)$. A convenient way to handle them
+all at once is to make them the coefficients of a power series.
 
 \begin{definition}[Generating function]
 \label{expectation:def:gf}
@@ -887,22 +1014,22 @@ Its \emph{generating function} is
 with the convention $0^0=1$.
 \end{definition}
 
-The expectation is defined, since $|s^X|\le1$. It is a power series in
-$s$: the series $\sum_kp_ks^k$ converges absolutely, since $|p_ks^k|\le
-p_k$ and $\sum_kp_k=1$, and $G_X(s)=\sum_kp_ks^k$: $s^X=\sum_ks^k\ind_{\{X=k\}}$
-pointwise (only one term is non-zero), the partial sums are bounded by $1$
-in absolute value, and dominated convergence gives
-$\E[s^X]=\sum_ks^k\Prob(X=k)$.
+The expectation is defined, since $s^X$ is a random variable with
+$|s^X|\le1$. It is the sum of a power series in $s$, as part (i) of the next
+result says.
 
 \begin{proposition}[Properties of generating functions]
 \label{expectation:prop:gf}
 Let $X$ and $Y$ be random variables with values in $\N_0$.
 \begin{enumerate}[label=(\roman*)]
-  \item $G_X$ is continuous on $[-1,1]$, with $G_X(1)=1$, and infinitely
+  \item For $-1\le s\le1$ the series $\sum_{k\ge0}p_ks^k$ converges
+        absolutely, and its sum is $G_X(s)$. The function
+        $G_X$ is continuous on $[-1,1]$, with $G_X(1)=1$, and infinitely
         differentiable on $(-1,1)$, with $p_k=G_X^{(k)}(0)/k!$. Hence
         $G_X$ determines the law of $X$: if $G_X=G_Y$ on $(-1,1)$, then $X$
         and $Y$ have the same law.
-  \item For every integer $j\ge1$, $G_X^{(j)}(s)$ increases to
+  \item For every integer $j\ge1$, $G_X^{(j)}$ is non-decreasing on
+        $[0,1)$, and $G_X^{(j)}(s)$ increases to
         $\E[X(X-1)\cdots(X-j+1)]\in[0,\infty]$ as $s\to1^-$. In particular
         $\E[X]=\lim_{s\to1^-}G_X'(s)$, and if $\E[X^2]<\infty$, then
         $\operatorname{Var}X=G_X''(1^-)+G_X'(1^-)-G_X'(1^-)^2$, where
@@ -912,14 +1039,20 @@ Let $X$ and $Y$ be random variables with values in $\N_0$.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: continuity.} Apply \cref{integral:thm:continuity} on
+\emph{Step 1: the power series.} Let $-1\le s\le1$. As $|p_ks^k|\le p_k$ and
+$\sum_kp_k=1$, the series $\sum_kp_ks^k$ converges absolutely. Pointwise,
+$s^X=\sum_ks^k\ind_{\{X=k\}}$ (only one term is non-zero), and the partial
+sums are bounded by $1$ in absolute value; therefore, by dominated
+convergence, $G_X(s)=\E[s^X]=\sum_ks^k\Prob(X=k)=\sum_kp_ks^k$.
+
+\emph{Step 2: continuity.} Apply \cref{integral:thm:continuity} on
 $\Omega$, with $T=[-1,1]$ and $f(\omega,s)=s^{X(\omega)}$: for each $s$,
 $f(\cdot,s)$ is measurable (a Borel function of $X$); for each $\omega$,
 $s\mapsto s^{X(\omega)}$ is a polynomial, hence continuous; and
 $|f(\omega,s)|\le1$, which is integrable on a probability space. So $G_X$
 is continuous on $[-1,1]$, and $G_X(1)=\sum_kp_k=1$.
 
-\emph{Step 2: derivatives and coefficients.} The power series $\sum_kp_ks^k$
+\emph{Step 3: derivatives and coefficients.} The power series $\sum_kp_ks^k$
 converges at $s=1$, so its radius of convergence is at least $1$ (it
 would diverge at $1$ otherwise; \realanbook{}, Theorem~9.13). By
 term-by-term differentiation (\realanbook{}, Theorem~9.16), $G_X$ is
@@ -931,10 +1064,10 @@ and $p_k=G_X^{(k)}(0)/k!$. If $G_X=G_Y$ on $(-1,1)$, all their derivatives
 at $0$ agree, so $\Prob(X=k)=\Prob(Y=k)$ for every $k$, and the laws,
 both carried by $\N_0$, are equal.
 
-\emph{Step 3: moments.} Let $0<s<1$. Each term
+\emph{Step 4: moments.} Let $0\le s<1$. Each term
 $k(k-1)\cdots(k-j+1)p_ks^{k-j}$ is non-negative and increases to
 $k(k-1)\cdots(k-j+1)p_k$ as $s\uparrow1$ (it is $0$ for $k<j$). By
-the formula above, $G_X^{(j)}$ is non-decreasing on $[0,1)$. For every
+the formula of Step~3, $G_X^{(j)}$ is non-decreasing on $[0,1)$. For every
 sequence $s_n\uparrow1$, monotone convergence for counting measure on
 $\N_0$ (\cref{integral:thm:mct,integral:rem:families}) gives
 $G_X^{(j)}(s_n)\to\sum_kk(k-1)\cdots(k-j+1)p_k$; hence $G_X^{(j)}(s)$
@@ -944,11 +1077,9 @@ to $X(X-1)\cdots(X-j+1)=\sum_kk(k-1)\cdots(k-j+1)\ind_{\{X=k\}}$
 (\cref{integral:cor:mct}). For the variance, $\E[X^2]=\E[X(X-1)]+\E[X]$ and
 $\operatorname{Var}X=\E[X^2]-(\E[X])^2$.
 
-\emph{Step 4: sums.} $s^X$ and $s^Y$ are bounded Borel functions of the
-independent variables $X$ and $Y$, so they are independent
-(\cref{probability-spaces:prop:grouping}) and integrable, and
-\cref{expectation:thm:independent}(i) gives $\E[s^{X+Y}]=\E[s^X]\,
-\E[s^Y]$.
+\emph{Step 5: sums.} Let $-1\le s\le1$. The variables $s^X$ and $s^Y$ are
+bounded Borel functions of the independent variables $X$ and $Y$; therefore,
+by \cref{expectation:prop:bounded-functions}, $\E[s^{X+Y}]=\E[s^Xs^Y]=\E[s^X]\,\E[s^Y]$.
 \end{proof}
 
 \begin{example}[Bernoulli, binomial, Poisson]
@@ -987,33 +1118,56 @@ $e^{it}$ of the unit circle.
 % =====================================================================
 
 Characteristic functions are expectations of complex-valued random
-variables, so we first extend the integral to complex values. Let
-$f=u+iv$ with $u,v$ real and measurable. Since
+variables, so we first extend the integral to complex values, on any measure
+space $(S,\mathcal A,\mu)$. A function $f=u+iv\colon S\to\C$, with $u,v$
+real, is \emph{measurable} if $u$ and $v$ are. Since
 $|u|,|v|\le|f|=\sqrt{u^2+v^2}\le|u|+|v|$, the functions $u$ and $v$ are
-both integrable exactly when $|f|$ is; we then say that $f$ is integrable
-and set
+both integrable exactly when $|f|$ is; we then say that $f$ is
+\emph{integrable} and set
 \[
   \int f=\int u+i\int v .
 \]
-Three properties of the real integral carry over.
-\begin{itemize}
-  \item \emph{Linearity over $\C$.} Additivity is clear. For $c=a+ib$,
-        $cf=(au-bv)+i(av+bu)$, and linearity of the real integral gives
-        $\int cf=(a\int u-b\int v)+i(a\int v+b\int u)=(a+ib)(\int u+i\int
-        v)=c\int f$.
-  \item \emph{Dominated convergence.} If $f_n\to f$ almost everywhere and
-        $|f_n|\le g$ with $g$ integrable, then the real and imaginary
-        parts of $f_n$ converge to those of $f$ and are bounded by
-        $|f_n|\le g$; so \cref{integral:thm:dct} applies to each, and
-        $\int f_n\to\int f$.
-  \item \emph{The inequality $|\int f|\le\int|f|$.} Write the complex
-        number $\int f$ as $re^{i\theta}$ with $r=|\int f|\ge0$. Then
-        $r=e^{-i\theta}\int f=\int e^{-i\theta}f$ by linearity. This number
-        is real, so it is the integral of the real part of
-        $e^{-i\theta}f$, and
-        $\operatorname{Re}(e^{-i\theta}f)\le|e^{-i\theta}f|=|f|$; hence
-        $|\int f|=\int\operatorname{Re}(e^{-i\theta}f)\le\int|f|$.
-\end{itemize}
+For a complex-valued random variable on a probability space, this integral
+is again called the expectation.
+
+\begin{proposition}[Integrals of complex-valued functions]
+\label{expectation:prop:complex-integral}
+Let $f,g\colon S\to\C$ be integrable and $c\in\C$.
+\begin{enumerate}
+  \item \emph{Linearity over $\C$:} $f+g$ and $cf$ are integrable,
+        $\int(f+g)=\int f+\int g$ and $\int cf=c\int f$.
+  \item \emph{The inequality} $\bigl|\int f\bigr|\le\int|f|$.
+  \item \emph{Dominated convergence:} let $f_n,h\colon S\to\C$ be
+        measurable, with $f_n\to h$ almost everywhere, and suppose there is
+        an integrable $w\colon S\to[0,\infty]$ with $|f_n|\le w$ almost
+        everywhere, for every $n$. Then $h$ is integrable and
+        $\int f_n\to\int h$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Write $f=u+iv$ and $g=\tilde u+i\tilde v$. Then
+$f+g=(u+\tilde u)+i(v+\tilde v)$, and linearity of the real integral gives
+$\int(f+g)=\int u+\int\tilde u+i\bigl(\int v+\int\tilde v\bigr)
+=\int f+\int g$. For $c=a+ib$, $cf=(au-bv)+i(av+bu)$, so
+\[
+  \int cf=\Bigl(a\int u-b\int v\Bigr)+i\Bigl(a\int v+b\int u\Bigr)
+  =(a+ib)\Bigl(\int u+i\int v\Bigr)=c\int f .
+\]
+
+(ii) Write the complex number $\int f$ as $re^{i\theta}$ with
+$r=|\int f|\ge0$ and $\theta\in\R$. Then
+$r=e^{-i\theta}\int f=\int e^{-i\theta}f$ by (i). This number is real, so it
+is the integral of the real part of $e^{-i\theta}f$, and
+$\operatorname{Re}(e^{-i\theta}f)\le|e^{-i\theta}f|=|f|$; hence
+\[
+  \Bigl|\int f\Bigr|=\int\operatorname{Re}(e^{-i\theta}f)\le\int|f| .
+\]
+
+(iii) The real and imaginary parts of $f_n$ converge almost everywhere to
+those of $h$, and their absolute values are at most $|f_n|\le w$; therefore
+\cref{integral:thm:dct} applies to each of the two, and $\int f_n\to\int h$.
+\end{proof}
 
 \begin{definition}[Characteristic function]
 \label{expectation:def:cf}
@@ -1028,7 +1182,8 @@ $\varphi_X(t)=\int e^{itx}\,d\Prob_X(x)$ by the transfer formula
 $\cos(tx)$ and $\sin(tx)$.
 
 So $\varphi_X$ depends only on the law of $X$: it is the Fourier transform
-of $\Prob_X$.
+of $\Prob_X$, up to the sign of the exponent (many books define the Fourier
+transform with $e^{-itx}$, which replaces $t$ by $-t$).
 
 \begin{proposition}[Properties]
 \label{expectation:prop:cf}
@@ -1036,17 +1191,20 @@ of $\Prob_X$.
 \begin{enumerate}[label=(\roman*)]
   \item $\varphi_X(0)=1$, $|\varphi_X(t)|\le1$, $\varphi_X(-t)=
         \overline{\varphi_X(t)}$, and $\varphi_X$ is uniformly continuous.
-  \item $\varphi_{aX+b}(t)=e^{itb}\varphi_X(at)$.
+  \item $\varphi_{aX+b}(t)=e^{itb}\varphi_X(at)$ for $a,b\in\R$.
   \item If $X$ and $Y$ are independent, $\varphi_{X+Y}=\varphi_X\varphi_Y$.
-  \item If $\E[|X|^k]<\infty$, then $\varphi_X$ is $k$ times
+  \item If $\E[|X|^k]<\infty$ for an integer $k\ge1$, then $\varphi_X$ is
+        $k$ times
         continuously differentiable and $\varphi_X^{(j)}(t)=
-        \E[(iX)^je^{itX}]$ for $j\le k$; in particular
+        \E[(iX)^je^{itX}]$ for $1\le j\le k$; in particular
         $\varphi_X^{(j)}(0)=i^j\E[X^j]$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(i) $\varphi_X(0)=\E[1]=1$; $|\varphi_X(t)|\le\E[|e^{itX}|]=1$; and
+(i) $\varphi_X(0)=\E[1]=1$; by
+\cref{expectation:prop:complex-integral}(ii),
+$|\varphi_X(t)|\le\E[|e^{itX}|]=1$; and
 $e^{-itX}=\overline{e^{itX}}$, so $\varphi_X(-t)=\E[\cos(tX)]-
 i\E[\sin(tX)]=\overline{\varphi_X(t)}$. For uniform continuity,
 $|\varphi_X(t+h)-\varphi_X(t)|=\bigl|\E[e^{itX}(e^{ihX}-1)]\bigr|\le
@@ -1068,10 +1226,11 @@ of $X$, each of $C_Y,S_Y$ one of $Y$, so
   =\varphi_X(t)\,\varphi_Y(t).
 \end{align*}
 
-(iv) By induction on $j$. If $\varphi^{(j-1)}(t)=\E[(iX)^{j-1}e^{itX}]$,
-the derivative in $t$ of the integrand is $(iX)^je^{itX}$, of modulus
-$|X|^j$ for every $t$, which is integrable for $j\le k$ (moments of lower
-order exist, \cref{expectation:lem:moments}(i)). Differentiation under
+(iv) By induction on $j$; for $j=0$ the formula is the definition of
+$\varphi_X$. Let $1\le j\le k$. If
+$\varphi_X^{(j-1)}(t)=\E[(iX)^{j-1}e^{itX}]$ for every $t$, the derivative in $t$ of the integrand is $(iX)^je^{itX}$, of modulus
+$|X|^j$ for every $t$, and $|X|^j$ is integrable because $j\le k$
+(\cref{expectation:lem:moments}(i)). Differentiation under
 the integral (\cref{integral:thm:differentiation}, applied to real and
 imaginary parts) gives the formula for $j$. Continuity of
 $t\mapsto\E[(iX)^ke^{itX}]$ follows from dominated convergence: the
@@ -1083,7 +1242,7 @@ integrand is continuous in $t$ and bounded by $|X|^k$.
 \begin{itemize}
   \item A fair sign $\pm1$: $\varphi(t)=\frac12(e^{it}+e^{-it})=\cos t$.
   \item Uniform on $[-1,1]$: $\varphi(t)=\frac12\int_{-1}^{1}\cos(tx)\,dx
-        =\frac{\sin t}t$ ($t\ne0$); the sine part vanishes, being the
+        =\frac{\sin t}t$ for $t\ne0$, and $\varphi(0)=1$; the sine part vanishes, being the
         integral of an odd function.
   \item Exponential with rate $1$: $\varphi(t)=\int_0^\infty e^{(it-1)x}
         \,dx=\frac1{1-it}$: on $[0,R]$, $\frac{e^{(it-1)x}}{it-1}$ is an
@@ -1134,14 +1293,16 @@ $\varphi_X(t)=e^{it\mu}\varphi_Z(\sigma t)=e^{i\mu t-\sigma^2t^2/2}$.
 
 \begin{theorem}[Uniqueness]
 \label{expectation:thm:uniqueness}
-If $\varphi_X=\varphi_Y$, then $X$ and $Y$ have the same law.
+If two random variables $X$ and $Y$, perhaps on different probability spaces,
+satisfy $\varphi_X=\varphi_Y$, then $X$ and $Y$ have the same law.
 \end{theorem}
 
 \begin{proof}
 The idea is to blur $X$ by adding a small independent Gaussian noise
 $\sigma Z$: the blurred variable has a density that can be written in
-terms of $\varphi_X$ alone (Step~1), and $X$ is recovered when the noise
-tends to $0$ (Step~2).
+terms of $\varphi_X$ alone (Step~1), the expectations $\E[f(X)]$ for $f$
+bounded and continuous are recovered when the noise tends to $0$ (Step~2),
+and they give the distribution function of $X$ (Step~3).
 
 \emph{Step 1: smoothing.} Enlarging the probability space if necessary,
 let $Z$ be standard normal and independent of $X$: on $\Omega\times\R$ with
@@ -1221,14 +1382,14 @@ would be tedious as a convolution. In detail, by
 \]
 which is the characteristic function of
 $\mathcal N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$. Independence is used in
-the first equality, and it is needed for the conclusion: for $Y=-X$ with
+the first equality, and this hypothesis cannot be dropped: for $Y=-X$ with
 $X\sim\mathcal N(0,1)$, both are standard normal but $X+Y=0$ is not
 $\mathcal N(0,2)$.
 \end{example}
 
 \begin{keyidea}[Why characteristic functions]
 Convolution of laws becomes multiplication of characteristic functions,
-and moments become derivatives at $0$. For a sum
+and the moments that exist become derivatives at $0$. For a sum
 $S_n=X_1+\dots+X_n$ of independent identically distributed variables,
 $\varphi_{S_n}=\varphi_{X_1}^n$, and a Taylor expansion of
 $\varphi_{X_1}$ near $0$ shows that $\varphi_{S_n/\sqrt n}$ approaches
@@ -1236,27 +1397,46 @@ $e^{-t^2/2}$ when $\E[X_1]=0$, $\E[X_1^2]=1$. Turning that into a statement
 about laws is the central limit theorem (\cref{ch:limit-theorems}).
 \end{keyidea}
 
-\begin{mlthread}[Sampling, reparametrization and the ELBO]
+\begin{mlthread}[Sampling, reparametrisation and the ELBO]
 \pagelabel{expectation:box:elbo}
-The transfer formula is why Monte Carlo works: $\E[g(X)]$ is an integral
-against $\Prob_X$, estimated by averaging $g$ over samples of $X$. Writing
-$X=\mu+\sigma Z$ with $Z$ standard normal (the \emph{reparametrization
-trick} of variational autoencoders) moves the parameters from the law to
-the integrand, $\E[g(\mu+\sigma Z)]$, so that its gradient is
-$\E[g'(\mu+\sigma Z)(1,Z)]$ by differentiation under the integral, when
-$g'$ is bounded. Jensen's inequality for the concave $\log$ gives the
-\emph{evidence lower bound}: for a latent variable model $p(x,z)$ and any
-density $q(z)$ positive where $p(x,z)$ is,
-$\log p(x)=\log\E_q\bigl[\frac{p(x,Z)}{q(Z)}\bigr]\ge
-\E_q\bigl[\log\frac{p(x,Z)}{q(Z)}\bigr]$.
+\emph{Monte Carlo.} By the transfer formula, $\E[g(X)]$ is the integral of
+$g$ against $\Prob_X$. It is estimated by averaging $g$ over independent
+samples of $X$; the law of large numbers (\cref{ch:limit-theorems}) says that
+these averages converge when $g(X)$ is integrable.
+
+\emph{Reparametrisation.} Let $X=\mu+\sigma Z$ with $Z$ standard normal and
+$\sigma>0$ (the \emph{reparametrisation trick} of variational autoencoders).
+This moves the parameters from the law to the integrand:
+$\E[g(X)]=\E[g(\mu+\sigma Z)]$. If $g$ is differentiable and $|g'|\le M$, the
+derivatives of $g(\mu+\sigma Z)$ in $\mu$ and in $\sigma$ are bounded by $M$
+and by $M|Z|$, both integrable; therefore, by
+\cref{integral:thm:differentiation},
+\[
+  \frac{\partial}{\partial\mu}\E[g(X)]=\E[g'(\mu+\sigma Z)],\qquad
+  \frac{\partial}{\partial\sigma}\E[g(X)]=\E[g'(\mu+\sigma Z)\,Z] ,
+\]
+two expectations that are again estimated by averaging over samples of $Z$.
+
+\emph{The evidence lower bound.} Let $p(x,z)$ be the joint density of a
+latent variable model, and $x$ an observed value with
+$0<p(x)=\int p(x,z)\,dz<\infty$. Let $q$ be a density with $q(z)>0$ exactly
+where $p(x,z)>0$, and write $\E_q$ for the expectation when $Z$ has the
+density $q$. By the transfer formula,
+$\E_q\bigl[\frac{p(x,Z)}{q(Z)}\bigr]=\int\frac{p(x,z)}{q(z)}q(z)\,dz=p(x)$,
+the integral being over $\{q>0\}$; so Jensen's inequality for the concave
+$\log$ gives
+\[
+  \log p(x)=\log\E_q\Bigl[\frac{p(x,Z)}{q(Z)}\Bigr]\ge
+  \E_q\Bigl[\log\frac{p(x,Z)}{q(Z)}\Bigr].
+\]
 \end{mlthread}
 
 \begin{sources}
 \textbf{Axler.} Chapter~12: expectation (12.13), independent random
 variables and the product rule (12.14, 12.17), variance (12.18),
 Chebyshev's inequality (12.21), distributions and densities
-(12.27, 12.32--12.34). Characteristic functions are not treated; Fourier
-transforms of functions on $\R$ appear in 11B--11C (11.47).
+(12.27, 12.32--12.34). Characteristic functions are not treated; the Fourier
+transform of a function on $\R$ is defined in 11C (11.47).
 
 \textbf{Tao.} Section~2.3 gives the vocabulary only; this material is
 outside the scope of the book.
@@ -1284,7 +1464,7 @@ functions), which gives uniqueness.
         variances add; the law of a sum is a convolution.
   \item For $X$ with values in $\N_0$, $G_X(s)=\E[s^X]$ determines the
         law, gives the factorial moments as limits of derivatives at
-        $1^-$, and $G_{X+Y}=G_XG_Y$ for independent $X,Y$.
+        $1^-$; and $G_{X+Y}=G_XG_Y$ for independent $X,Y$.
   \item $\varphi_X(t)=\E[e^{itX}]$: products for independent sums,
         moments as derivatives, $e^{-t^2/2}$ for the standard normal, and
         $\varphi_X$ determines the law of $X$.
@@ -1305,14 +1485,15 @@ $\varphi_Z^{(2k)}(0)$.
 \begin{exercise}[Consequences of Jensen]
 \label{expectation:exr:jensen}
 Use Jensen's inequality to show: (i) $\|X\|_p\le\|X\|_q$ for
-$1\le p\le q<\infty$ on a probability space; (ii)
+$1\le p\le q<\infty$ and a random variable $X$; (ii)
 $\E[\log X]\le\log\E[X]$ for $X>0$ integrable; (iii) the geometric mean
 of positive numbers $a_1,\dots,a_n$ is at most their arithmetic mean.
 \end{exercise}
 
 \begin{exercise}[Competing exponentials]
 \label{expectation:exr:exponentials}
-Let $X,Y$ be independent exponential with rates $\lambda,\mu$. Show that
+Let $X,Y$ be independent exponential variables with rates $\lambda,\mu>0$.
+Show that
 $\min(X,Y)$ is exponential with rate $\lambda+\mu$ and that
 $\Prob(X<Y)=\frac\lambda{\lambda+\mu}$.
 \end{exercise}
