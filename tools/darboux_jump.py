@@ -4,8 +4,9 @@ f(x) = x^2 on [0,1), f(1) = 1/4, f(x) = x^2 - 1/2 on (1,2].
 
 Writes book/figures/darboux-jump-<n>.tex, a TikZ fragment with the upper
 rectangles (light) and the lower rectangles (dark) for the partition of
-[0,2] into n equal cells (n odd, so that 1 lies inside a cell), and prints the table of lower and upper sums used
-in Chapter 1 (Example "A jump discontinuity").
+[0,2] into n equal cells (n odd, so that 1 lies inside a cell), and prints
+the table of lower and upper sums used in Chapter 1 (Example "Darboux sums
+across a jump").
 Run from the repository root:  python3 tools/darboux_jump.py
 """
 from fractions import Fraction

@@ -27,9 +27,13 @@ def partial_sum(x: float) -> float:
 
 
 def samples(a: float, b: float, start: float):
-    """Points of (a, b], geometrically dense near a, from a + start."""
+    """Points of (a, b], geometrically dense near a, from a + start.
+
+    The last point is b itself: a rounding error to the right of b would
+    fall on the singularity of the next piece.
+    """
     ratio = ((b - a) / start) ** (1 / SAMPLES)
-    return [a + start * ratio ** j for j in range(SAMPLES + 1)]
+    return [a + start * ratio ** j for j in range(SAMPLES)] + [b]
 
 
 def path(pts):
