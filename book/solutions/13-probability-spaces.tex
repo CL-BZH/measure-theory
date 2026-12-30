@@ -29,8 +29,9 @@ $\Prob(A\cap B\cap C)=\Prob(\{HH\})=\frac14\ne\frac18=
 \solution{probability-spaces:exr:discrete}
 ($\Rightarrow$) Take $B_i=\{s_i\}$ in the definition.
 
-($\Leftarrow$) Since $X_i\in S$ almost surely, for Borel sets
-$B_1,\dots,B_n$, countable additivity gives
+($\Leftarrow$) Since every $X_i$ takes its values in the countable set $S$,
+countable additivity and the hypothesis give, for Borel sets
+$B_1,\dots,B_n$,
 \begin{align*}
   \Prob(X_1\in B_1,\dots,X_n\in B_n)
   &=\sum_{s_1\in B_1\cap S}\cdots\sum_{s_n\in B_n\cap S}
@@ -39,7 +40,7 @@ $B_1,\dots,B_n$, countable additivity gives
    =\prod_{i=1}^{n}\Prob(X_i\in B_i),
 \end{align*}
 where the sums of non-negative terms may be computed in any order and
-factorized (Tonelli for counting measure). Taking $B_j=\R$ for the indices
+factorised (Tonelli for counting measure). Taking $B_j=\R$ for the indices
 not in a sub-family gives the equations for sub-families.
 
 % ---------------------------------------------------------------------
@@ -88,9 +89,8 @@ $\{\limsup_nS_n/n\le c\}\in\mathcal T_N$.
 each and $X_n=0$ for $n\ge2$. Then $\sigma(X_{n+1},\dots)=
 \{\varnothing,\Omega\}$ for $n\ge1$, so $\mathcal T=\{\varnothing,\Omega\}$,
 but $\{\sup_nS_n>0\}=\{X_1=1\}$ has probability $\frac12$, so it is
-neither $\varnothing$ nor $\Omega$ up to null sets.
+neither $\varnothing$ nor $\Omega$: it is not in $\mathcal T$.
 
-% ---------------------------------------------------------------------
 % ---------------------------------------------------------------------
 \solution{probability-spaces:exr:records}
 \emph{Infinitely many records.} The events $R_n$ are independent with

@@ -8,14 +8,14 @@
 A probability space is a measure space of total mass $1$, and everything
 proved so far applies to it. What probability adds to measure theory is,
 first, a vocabulary (events, almost surely, random variables, laws) and,
-above all, the notion of \emph{independence}, which has no counterpart in
-general measure theory. This chapter defines independence for events,
+above all, the notion of \emph{independence}, which plays no role in the
+general theory of the previous chapters. This chapter defines independence for events,
 for $\sigma$-algebras and for random variables, and shows that it can be
 checked on generating $\pi$-systems, so that for random variables it
-reduces to a factorization of distribution functions, or of the joint law
-into a product measure. Independence drives the two Borel--Cantelli
-lemmas, which decide whether infinitely many events of a sequence occur,
-and Kolmogorov's zero--one law, which says that an event depending only
+reduces to a factorisation of distribution functions, or of the joint law
+into a product measure. Two uses follow: the Borel--Cantelli lemmas (the
+second one needs independence), which decide in many cases whether
+infinitely many events of a sequence occur, and Kolmogorov's zero--one law, which says that an event depending only
 on the far tail of an independent sequence has probability $0$ or $1$.
 Finally we build, on $[0,1]$ with Lebesgue measure, an infinite sequence
 of independent random variables with any prescribed laws, starting from
@@ -67,8 +67,8 @@ integral $\int X\,d\Prob$ & expectation $\E[X]$ \\
 \medskip
 
 Events are combined with set operations: $A\cap B$ is ``$A$ and $B$'',
-$A\cup B$ ``$A$ or $B$'', $\Omega\setminus A$ ``not $A$''. For a sequence of
-events,
+$A\cup B$ ``$A$ or $B$'', $A^c=\Omega\setminus A$ ``not $A$''. For a
+sequence of events,
 \[
   \limsup_nA_n=\bigcap_{N\ge1}\bigcup_{n\ge N}A_n,\qquad
   \liminf_nA_n=\bigcup_{N\ge1}\bigcap_{n\ge N}A_n
@@ -159,9 +159,10 @@ that makes every $X_i$ measurable.
 \end{proof}
 
 The $\sigma$-algebra $\sigma(X_1,\dots,X_n)$ is the information revealed by
-observing $X_1,\dots,X_n$: its events are those for which the values
+observing $X_1,\dots,X_n$: for each of its events, the values
 $X_1(\omega),\dots,X_n(\omega)$ are enough to decide whether $\omega$ is in
-the event.
+the event (\cref{probability-spaces:lem:vector} below shows that the event
+is $\{(X_1,\dots,X_n)\in B\}$ for some Borel set $B\subset\R^n$).
 
 \begin{example*}[Two generated $\sigma$-algebras, written out]
 \pagelabel{probability-spaces:box:generated}
@@ -174,8 +175,8 @@ observing $\ind_A$ tells whether $A$ occurred, and nothing else.
 \emph{Two coins.} Let $\Omega=\{HH,HT,TH,TT\}$, and let $X_1$ and $X_2$ be
 $1$ when the first, respectively the second, coin shows heads, and $0$
 otherwise. Then $\sigma(X_1)=\{\varnothing,\{HH,HT\},\{TH,TT\},\Omega\}$
-has $4$ events, none of which separates $HH$ from $HT$: the first coin
-says nothing about the second. But $\sigma(X_1,X_2)$ contains
+has $4$ events, none of which separates $HH$ from $HT$: the value of $X_1$
+does not tell how the second coin fell. But $\sigma(X_1,X_2)$ contains
 $\{X_1=1\}\cap\{X_2=1\}=\{HH\}$ and likewise the three other one-point
 sets, so $\sigma(X_1,X_2)$ is the set of all $16$ subsets of $\Omega$:
 the two coins together determine the outcome.
@@ -200,8 +201,8 @@ by \cref{products:prop:borel}, $B_1\times B_2\in\mathcal B(\R)\otimes
 \mathcal B(\R)=\mathcal B(\R^2)$, then $(B_1\times B_2)\times B_3\in
 \mathcal B(\R^2)\otimes\mathcal B(\R)=\mathcal B(\R^3)$, and so on up to
 $n$. Hence $\sigma(\mathcal E)\subset\mathcal B(\R^n)$. Conversely, every
-open set of $\R^n$ is a countable union of open boxes with rational end
-points (proof of \cref{products:prop:borel}), and these boxes are in
+open set of $\R^n$ is a countable union of open boxes with rational
+endpoints (proof of \cref{products:prop:borel}), and these boxes are in
 $\mathcal E$; so $\sigma(\mathcal E)$ contains the open sets, and therefore
 $\mathcal B(\R^n)\subset\sigma(\mathcal E)$.
 
@@ -304,11 +305,14 @@ since $A$ is the disjoint union of $A\cap B$ and $A\cap B^c$,
   =\Prob(A)\Prob(B^c).
 \]
 Applying this once more, to $B^c$ and $A$, shows that $A^c$ and $B^c$ are
-independent too; and the product rule holds trivially when one of the two
-events is $\varnothing$ or $\Omega$. So two independent events $A_1,A_2$
+independent too. The product rule also holds when one of the two
+events is $\varnothing$ or $\Omega$, since
+$\Prob(\varnothing\cap B)=0=\Prob(\varnothing)\Prob(B)$ and
+$\Prob(\Omega\cap B)=\Prob(B)=\Prob(\Omega)\Prob(B)$. So two independent events $A_1,A_2$
 generate independent $\sigma$-algebras
 $\{\varnothing,A_i,A_i^c,\Omega\}$, $i=1,2$. The next result gives this for
-any family, and says that it is a general principle.
+any family (\cref{probability-spaces:cor:complements}), as a case of a
+general principle.
 
 \begin{proposition}[Independence is checked on $\pi$-systems]
 \label{probability-spaces:prop:pi}
@@ -319,10 +323,11 @@ independent.
 
 \begin{proof}
 \emph{Step 1: reductions.} Independence involves finitely many indices at
-a time, so let $I=\{1,\dots,n\}$. Adding $\Omega$ to each $\mathcal P_i$ keeps
-them
-$\pi$-systems and independent (an equation with $\Omega$ in it is an
-equation for fewer indices), so assume $\Omega\in\mathcal P_i$; then it is
+a time, so let $I=\{1,\dots,n\}$ with $n\ge2$ (for one index there is
+nothing to prove). Adding $\Omega$ to each $\mathcal P_i$ does not change
+$\sigma(\mathcal P_i)$, and it keeps them $\pi$-systems and independent (an
+equation with $\Omega$ in it is an equation for fewer indices), so assume
+$\Omega\in\mathcal P_i$; then it is
 enough to prove
 $\Prob(A_1\cap\dots\cap A_n)=\prod_i\Prob(A_i)$ for all $A_i$ (sub-families
 are obtained by taking $A_i=\Omega$).
@@ -376,10 +381,26 @@ are independent. Applying Step~2 in turn to $\mathcal P_3,\dots,
 $\sigma(\mathcal P_1),\dots,\sigma(\mathcal P_n)$ are independent.
 \end{proof}
 
+\begin{corollary}[Complements of independent events]
+\label{probability-spaces:cor:complements}
+Let $A_i$, $i\in I$, be independent events. Then the $\sigma$-algebras
+$\{\varnothing,A_i,A_i^c,\Omega\}$ are independent. In particular, the events
+stay independent when some of the $A_i$, or all of them, are replaced by
+their complements.
+\end{corollary}
+
+\begin{proof}
+The collection $\{A_i\}$ is a $\pi$-system, since $A_i\cap A_i=A_i$, and the
+$\sigma$-algebra it generates is $\{\varnothing,A_i,A_i^c,\Omega\}$.
+Therefore, by \cref{probability-spaces:prop:pi}, these $\sigma$-algebras are
+independent. The last statement chooses one element, $A_i$ or $A_i^c$, in
+each of them.
+\end{proof}
+
 The $\pi$-system hypothesis cannot be dropped. In the two-coin space of the
 pitfall \emph{Pairwise independent is not independent}
-(p.~\pageref{probability-spaces:box:pairwise}), the collection $\{A,B\}$ (which is not a $\pi$-system:
-$A\cap B=\{HH\}$ is missing) and the collection $\{C\}$ are independent,
+(p.~\pageref{probability-spaces:box:pairwise}), the collection $\{A,B\}$
+(which is not a $\pi$-system: $A\cap B=\{HH\}$ is missing) and the collection $\{C\}$ are independent,
 because $A,C$ are and $B,C$ are. But $\sigma(\{A,B\})$ contains
 $A\cap B=\{HH\}$, and $\Prob(\{HH\}\cap C)=\frac14\ne\frac14\cdot\frac12$:
 the generated $\sigma$-algebras are not independent.
@@ -480,13 +501,19 @@ Form (b) is the practical test: two random variables are independent as
 soon as their joint distribution function is the product of the two
 distribution functions. For example, for a point $(U,V)$ chosen uniformly
 in the square $[0,1]^2$ (law: Lebesgue measure on the square),
-$\Prob(U\le x,V\le y)=xy=\Prob(U\le x)\Prob(V\le y)$ for $x,y\in[0,1]$, so
-$U$ and $V$ are independent. For a point chosen uniformly in the triangle
+$\Prob(U\le x,V\le y)=xy=\Prob(U\le x)\Prob(V\le y)$ for $x,y\in[0,1]$. For
+other real $x,y$, replacing each of them by the nearest point of $[0,1]$
+changes none of the three probabilities if $x,y\ge0$, and both sides are $0$
+if $x<0$ or $y<0$. So $U$ and $V$ are independent.
+
+For a point chosen uniformly in the triangle
 $\{0\le v\le u\le1\}$ (density $2$ on the triangle), they are not:
 $\Prob(U\le\frac12)=2\cdot\frac18=\frac14$,
 $\Prob(V\le\frac12)=1-2\cdot\frac18=\frac34$, but
 $\Prob(U\le\frac12,V\le\frac12)=\Prob(U\le\frac12)=\frac14\ne
-\frac14\cdot\frac34$. Form (c) is what makes computations possible:
+\frac14\cdot\frac34$.
+
+Form (c) is what makes computations possible:
 expectations of functions of independent variables become integrals
 against a product measure, to which Tonelli's and Fubini's theorems apply
 (\cref{ch:expectation}).
@@ -498,15 +525,17 @@ Let $\mathcal F_k$, $k\in K$, be independent $\sigma$-algebras, and let
 $K_1,K_2,\dots$ be disjoint subsets of $K$. Then the $\sigma$-algebras
 $\mathcal G_j=\sigma\bigl(\bigcup_{k\in K_j}\mathcal F_k\bigr)$ are
 independent. In particular, if $X_1,X_2,\dots$ are independent and
-$f,g$ are Borel functions, then $f(X_1,\dots,X_n)$ and
+$f\colon\R^n\to\R$, $g\colon\R^m\to\R$ are Borel functions, then
+$f(X_1,\dots,X_n)$ and
 $g(X_{n+1},\dots,X_{n+m})$ are independent.
 \end{proposition}
 
 \begin{proof}
 \emph{Step 1: generating $\pi$-systems.} Let $\mathcal P_j$ be the set of
 finite intersections
-$A_1\cap\dots\cap A_r$ with $A_i\in\mathcal F_{k_i}$ for distinct
-$k_1,\dots,k_r\in K_j$. It is a $\pi$-system: in the intersection of two
+$A_1\cap\dots\cap A_r$ with $r\ge0$ and $A_i\in\mathcal F_{k_i}$ for distinct
+$k_1,\dots,k_r\in K_j$, where the empty intersection ($r=0$) is $\Omega$.
+It is a $\pi$-system: in the intersection of two
 such sets, the factors coming from the same $\mathcal F_k$ can be merged
 into one, as $\mathcal F_k$ is closed under intersections. It contains
 every $\mathcal F_k$, $k\in K_j$, and is contained in $\mathcal G_j$, so
@@ -539,8 +568,9 @@ so $\{f(X)\in B\}=X^{-1}(f^{-1}(B))\in\sigma(X_1,\dots,X_n)$ for Borel $B$:
 $\sigma(f(X))\subset\sigma(X_1,\dots,X_n)$. And $\sigma(X_1,\dots,X_n)$, the
 $\sigma$-algebra generated by the sets $\{X_k\in B\}$, $k\le n$
 (\cref{probability-spaces:lem:generated}), is $\mathcal G_1$ for
-$K_1=\{1,\dots,n\}$. Similarly $\sigma(g(X_{n+1},\dots,X_{n+m}))\subset
-\mathcal G_2$. Sub-collections of independent collections are independent
+$K_1=\{1,\dots,n\}$ and $\mathcal F_k=\sigma(X_k)$. With
+$K_2=\{n+1,\dots,n+m\}$ and $(X_{n+1},\dots,X_{n+m})$ in place of $X$, we get
+$\sigma(g(X_{n+1},\dots,X_{n+m}))\subset\mathcal G_2$. Sub-collections of independent collections are independent
 (the definition only involves their elements), so $f(X_1,\dots,X_n)$ and
 $g(X_{n+1},\dots,X_{n+m})$ are independent.
 \end{proof}
@@ -562,7 +592,9 @@ more work (\cref{probability-spaces:sec:construction}).
 Independence is a property of the measure, not of the variables alone:
 the same two coordinate functions on $\R^2$ are independent under a
 product measure and dependent under, say, a Gaussian measure with
-correlated coordinates (\cref{probability-spaces:fig:product-law}). It says that learning which events of one
+correlated coordinates (\cref{probability-spaces:fig:product-law}).
+
+Independence says that learning which events of one
 $\sigma$-algebra occurred does not change the probabilities of events of
 the other (\cref{ch:conditional-expectation} makes this precise).
 \end{intuition}
@@ -583,15 +615,17 @@ the other (\cref{ch:conditional-expectation} makes this precise).
   }
   \input{figures/product-law}
 \end{tikzpicture}
-\caption{Independence is a property of the measure: the two coordinate functions $X(x,y)=x$
-and $Y(x,y)=y$ on $\R^2$ under two laws, with 300 sample points of each
-law. Left: the
+\caption{Independence is a property of the measure: the two coordinate
+functions $X(x,y)=x$ and $Y(x,y)=y$ on $\R^2$ under two laws, with 300 sample
+points of each law. Left: the
 product $\mathcal N(0,1)\otimes\mathcal N(0,1)$; the quadrant
 $\{X>0.5,Y>0.5\}$ (shaded, drawn up to $3$) has probability
 $\Prob(Z>0.5)^2\approx\figval{product-law}{indep}$ ($Z$ standard normal), the
 product of the two marginal probabilities, and $X,Y$ are independent.
-Right: the Gaussian law with the same $\mathcal N(0,1)$ marginals and
-correlation $0.8$; the same quadrant
+Right: the Gaussian law of density
+$\frac1{2\pi\cdot0.6}\exp\bigl(-\frac{x^2-1.6xy+y^2}{0.72}\bigr)$, for which
+$X$ and $Y$ have the same laws $\mathcal N(0,1)$ as on the left, and
+correlation $\rho=0.8$; the same quadrant
 has probability $\approx\figval{product-law}{dep}$, so $X,Y$ are not
 independent. Points and
 probabilities from \texttt{tools/chapters\_02\_17\_figures.py}.}
@@ -623,19 +657,19 @@ countable subadditivity,
 \]
 The right-hand side is the tail of a convergent series, so it tends to $0$
 as $N\to\infty$, while the left-hand side does not depend on $N$; hence
-$\Prob(A_n\text{ i.o.})=0$. (This is
-\cref{measurable-sets:exr:borel-cantelli} for a general measure.)
+$\Prob(A_n\text{ i.o.})=0$. (\Cref{measurable-sets:exr:borel-cantelli} is
+the same statement for Lebesgue measure; the proof holds for every measure.)
 
 (ii) We show that the complement, $\{A_n^c\text{ eventually}\}=
 \bigcup_N\bigcap_{n\ge N}A_n^c$, is null. A countable union of null events
 is null, so it suffices that each $\bigcap_{n\ge N}A_n^c$ is null. Fix $N$.
-The events $A_n^c$ are independent: the collections $\{A_n\}$ are
-independent $\pi$-systems, so by \cref{probability-spaces:prop:pi} the
-$\sigma$-algebras $\{\varnothing,A_n,A_n^c,\Omega\}$ are independent. We
+The events $A_n^c$ are independent, by
+\cref{probability-spaces:cor:complements}. We
 also use the inequality $1-x\le e^{-x}$ for all real $x$ (the function
 $x\mapsto e^{-x}-1+x$ has derivative $1-e^{-x}$, negative for $x<0$ and
-positive for $x>0$, so its minimum is its value $0$ at $x=0$). For
-$M\ge N$,
+positive for $x>0$, so its minimum is its value $0$ at $x=0$); for
+$x=\Prob(A_n)$ both sides are $\ge0$, so these inequalities can be
+multiplied. For $M\ge N$,
 \[
   \Prob\Bigl(\bigcap_{n=N}^{M}A_n^c\Bigr)=\prod_{n=N}^{M}(1-\Prob(A_n))
   \le\prod_{n=N}^{M}e^{-\Prob(A_n)}
@@ -651,15 +685,15 @@ A_n^c\bigr)=0$.
 
 \begin{keyidea}[A dichotomy]
 For independent events, $\Prob(A_n\text{ i.o.})$ is $0$ or $1$, according
-as $\sum_n\Prob(A_n)$ converges or diverges. Without independence the
-second lemma fails. If $A_n=A$ for a fixed event with $\Prob(A)=\frac12$,
+as $\sum_n\Prob(A_n)$ converges or diverges.
+
+Without independence the second lemma fails. If $A_n=A$ for a fixed event with $\Prob(A)=\frac12$,
 then $\{A_n\text{ i.o.}\}=A$, so $\Prob(A_n\text{ i.o.})=\frac12$, although
 $\sum_n\frac12=\infty$. If $A_n=[0,\frac1n]$ in $[0,1]$ with Lebesgue
 measure, then a point $\omega>0$ is in $A_n$ only for $n\le\frac1\omega$,
 so $\{A_n\text{ i.o.}\}=\{0\}$ and $\Prob(A_n\text{ i.o.})=0$, although
-$\sum_n\Prob(A_n)=\sum_n\frac1n=\infty$. The first lemma has no converse
-either: in this last example $\Prob(A_n\text{ i.o.})=0$ with a divergent
-series.
+$\sum_n\Prob(A_n)=\sum_n\frac1n=\infty$. This last example also shows that
+the converse of the first lemma is false.
 \end{keyidea}
 
 \begin{example}[How large are independent exponentials?]
@@ -690,6 +724,8 @@ Both events have probability $1$, hence so has their intersection:
 \[
   \limsup_{n\to\infty}\frac{X_n}{\log n}=1\qquad\text{almost surely}.
 \]
+\Cref{probability-spaces:fig:exponential} shows a simulation.
+
 \begin{herefigure}
 \begin{tikzpicture}
   \begin{scope}
@@ -711,19 +747,42 @@ Both events have probability $1$, hence so has their intersection:
 \caption{A simulation of independent exponential variables $X_2,\dots,
 X_{3000}$ (seed $2026$; \texttt{tools/chapter13\_figures.py}). Dots:
 $X_n/\log n$, on a logarithmic $n$-axis (values above $3$ cut off). Red
-line: $\max_{k\le n}X_k/\log n$. The dashed level $1$ is the almost sure
-$\limsup$ of $X_n/\log n$ (\cref{probability-spaces:ex:exponential}):
-dots above $1+\eps$ become rarer and rarer, dots above $1-\eps$ keep
-appearing.}
+line: $\frac1{\log n}\max_{2\le k\le n}X_k$. The dashed level $1$ is the
+almost sure $\limsup$ of $X_n/\log n$
+(\cref{probability-spaces:ex:exponential}): for every $\eps\in(0,1)$, in an
+infinite sequence, almost surely, only finitely many dots are above
+$1+\eps$, and infinitely many are above $1-\eps$. The red line tends to $1$ almost surely.}
 \label{probability-spaces:fig:exponential}
 \end{herefigure}
 
-
-\noindent Note what this does \emph{not} say: $X_n/\log n$ does not converge. Since
+\emph{No convergence.} Almost surely, $X_n/\log n$ does not converge. Since
 $\Prob(X_n\le1)=1-e^{-1}$ for every $n$ and $\sum_n(1-e^{-1})=\infty$, the
-second lemma shows that almost surely $X_n\le1$ infinitely often, so
-$\liminf_nX_n/\log n=0$ almost surely.
-\Cref{probability-spaces:fig:exponential} shows a simulation. The expected
+second lemma shows that almost surely $X_n\le1$ infinitely often. As
+$X_n>0$ for every $n$ almost surely, $0<X_n/\log n\le1/\log n$ for infinitely
+many $n$, so $\liminf_nX_n/\log n=0$ almost surely.
+
+\emph{The largest of the first $n$.} The maximum
+$M_n=\max(X_1,\dots,X_n)$, on the contrary, satisfies $M_n/\log n\to1$
+almost surely.
+
+For the upper bound, let $c>1$. Almost surely there is $K$ with
+$X_k\le c\log k$ for all $k>K$; then
+$M_n\le\max(M_K,c\log n)$ for $n>K$, and
+$\limsup_nM_n/\log n\le c$.
+
+For the lower bound, let $0<c<1$. By independence and $1-x\le e^{-x}$,
+\[
+  \Prob(M_n\le c\log n)=(1-n^{-c})^n\le\exp(-n\cdot n^{-c})
+  =\exp(-n^{1-c}) .
+\]
+For $n$ large, $n^{1-c}\ge2\log n$, so this is at most $n^{-2}$, and the
+series $\sum_n\Prob(M_n\le c\log n)$ converges. By the first lemma, almost
+surely $M_n>c\log n$ for all large $n$, and $\liminf_nM_n/\log n\ge c$.
+
+Taking $c=1+\frac1k$ in the first bound and $c=1-\frac1k$ in the second, for
+all integers $k\ge2$, gives $M_n/\log n\to1$ almost surely.
+
+\emph{The simulation in numbers.} The expected
 number of $n\in[100,3000]$ with $X_n>1.2\log n$ is
 $\sum_{n=100}^{3000}n^{-1.2}\approx\figval{exp-ratio}{e12}$, and the
 simulation has $\figval{exp-ratio}{n12}$; with $0.9\log n$ instead, the
@@ -751,12 +810,16 @@ Here $\sigma(X_{n+1},X_{n+2},\dots)$ is the information in the sequence
 after time $n$; these $\sigma$-algebras decrease as $n$ grows, and
 $\mathcal T$, an intersection of $\sigma$-algebras, is a $\sigma$-algebra.
 A tail event is one that, for every $n$, can be decided without looking at
-$X_1,\dots,X_n$: its occurrence is not changed by changing finitely many
-of the $X_n$. For example $\{\sum_nX_n\text{ converges}\}$ is a tail event
+$X_1,\dots,X_n$; so its occurrence is not changed by changing finitely many
+of the $X_n$.
+
+For example $\{\sum_nX_n\text{ converges}\}$ is a tail event
 (whether a series converges does not depend on its first $n$ terms), and
 so are $\{\lim_nX_n\text{ exists in }\R\}$ and
 $\{\limsup_n(X_1+\dots+X_n)/n\le c\}$
-(\cref{probability-spaces:exr:tail}). By contrast $\{X_1>0\}$ is in
+(\cref{probability-spaces:exr:tail}).
+
+By contrast $\{X_1>0\}$ is in
 general not a tail event, and neither is $\{\sup_nS_n>0\}$, with
 $S_n=X_1+\dots+X_n$: if $X_1=\pm1$ with probability $\frac12$ each and
 $X_n=0$ for $n\ge2$, then $\{\sup_nS_n>0\}=\{X_1=1\}$ has probability
@@ -808,10 +871,12 @@ and the only real numbers $p$ with $p=p^2$ are $0$ and $1$.
 
 \begin{intuition}
 An event independent of itself sounds paradoxical, but it only means
-$\Prob(A)\in\{0,1\}$: learning that an almost sure (or almost impossible)
-event occurred teaches nothing. The proof shows that a tail event is of
-this kind because it is at the same time a function of the sequence and
-independent of every finite part of the sequence. Independence of the
+$\Prob(A)\in\{0,1\}$: up to a null event, it is known in advance whether $A$
+occurs. The proof shows that a tail event is of
+this kind because it is at the same time determined by the sequence and
+independent of every finite part of the sequence.
+
+Independence of the
 $X_n$ is needed: if $X_n=X_1$ for all $n$, with $X_1=\pm1$ with
 probability $\frac12$ each, then $\sigma(X_{n+1},X_{n+2},\dots)=\sigma(X_1)$
 for every $n$, so $\{X_1=1\}$ is a tail event of probability $\frac12$.
@@ -838,8 +903,11 @@ so $\Prob(Y=-\infty)=\lim_k\Prob(Y\le-k)=1$.
 
 For instance, for independent $X_n$, $\limsup_n(X_1+\dots+X_n)/n$ is
 almost surely a constant (it is $\mathcal T$-measurable,
-\cref{probability-spaces:exr:tail}). The law of large numbers
-(\cref{ch:limit-theorems}) identifies the constant. The zero--one law says
+\cref{probability-spaces:exr:tail}). When the $X_n$ are moreover integrable
+and have the same law, the law of large numbers (\cref{ch:limit-theorems})
+identifies the constant: it is $\E[X_1]$.
+
+The zero--one law says
 nothing about \emph{which} of $0$ and $1$ occurs: the series
 $\sum_n\pm\frac1n$ with independent fair random signs converges almost
 surely (\cref{martingales:ex:signs}), while $\sum_n\pm1$ diverges
@@ -851,8 +919,8 @@ tools.
 \label{probability-spaces:sec:construction}
 % =====================================================================
 
-All of the above is empty unless independent sequences exist. We build
-them on $([0,1),\mathcal B,m)$, the mathematical model of a random number
+The results on sequences are of little use unless we know that independent
+sequences exist, other than sequences of constants. We build them on $([0,1),\mathcal B,m)$, the mathematical model of a random number
 generator. The starting point is the binary expansion of
 $\omega\in[0,1)$ (\cref{probability-spaces:fig:dyadic}).\withnextfigure
 \begin{herefigure}
@@ -887,8 +955,7 @@ and $d_2$ and a white one in row $d_3$, so $d_1=1$, $d_2=1$, $d_3=0$.}
 \label{probability-spaces:fig:dyadic}
 \end{herefigure}
 
-
-\noindent For example, for $\omega=\frac{13}{16}=\frac12+\frac14+
+For example, for $\omega=\frac{13}{16}=\frac12+\frac14+
 \frac1{16}$, the formula $d_k(\omega)=\lfloor2^k\omega\rfloor\bmod2$ of the
 next lemma gives
 \[
@@ -900,17 +967,18 @@ and $d_k(\omega)=0$ for $k\ge5$ (then $2^k\omega$ is an even integer):
 $\omega=0.1101$ in base $2$. The set where the first digit is $1$ is
 $[\frac12,1)$; the set where the second digit is $1$ is
 $[\frac14,\frac12)\cup[\frac34,1)$; both have measure $\frac12$, and their
-intersection $[\frac34,1)$ has measure $\frac14=\frac12\cdot\frac12$. The lemma says that this
-pattern continues.
-
+intersection $[\frac34,1)$ has measure $\frac14=\frac12\cdot\frac12$. The
+lemma says that this pattern continues.
 
 \begin{lemma}[Binary digits are independent coin tosses]
 \label{probability-spaces:lem:digits}
 For $\omega\in[0,1)$ let $d_k(\omega)=\lfloor2^k\omega\rfloor\bmod2$, the
-$k$-th binary digit of $\omega$ (the expansion not ending in $1$s). Under
+$k$-th binary digit of $\omega$: $\omega=\sum_kd_k(\omega)2^{-k}$, and the
+digits are not all equal to $1$ from some rank on. Under
 $m$, the $d_k$ are independent with $m(d_k=0)=m(d_k=1)=\frac12$.
-Conversely, if $\xi_1,\xi_2,\ldots$ are independent with
-$\Prob(\xi_k=0)=\Prob(\xi_k=1)=\frac12$, then $V=\sum_k\xi_k2^{-k}$ is
+
+Conversely, if $\xi_1,\xi_2,\ldots$ are independent random variables with
+values in $\{0,1\}$ and $\Prob(\xi_k=0)=\Prob(\xi_k=1)=\frac12$, then $V=\sum_k\xi_k2^{-k}$ is
 uniform on $[0,1]$: $\Prob(V\le x)=x$ for $x\in[0,1]$.
 \end{lemma}
 
@@ -924,7 +992,15 @@ the parity of $\lfloor2y\rfloor$; with $y=2^{k-1}\omega$ this gives
 $d_k(\omega)=\lfloor2^k\omega\rfloor-2\lfloor2^{k-1}\omega\rfloor$, and
 induction on $n$ gives
 $\lfloor2^n\omega\rfloor=\sum_{k\le n}d_k(\omega)2^{n-k}$, as
-$\lfloor\omega\rfloor=0$. So for $e_1,\dots,e_n\in\{0,1\}$ and
+$\lfloor\omega\rfloor=0$.
+
+Dividing $0\le2^n\omega-\lfloor2^n\omega\rfloor<1$ by $2^n$, we get
+$0\le\omega-\sum_{k\le n}d_k(\omega)2^{-k}<2^{-n}$ for every $n$. Letting
+$n\to\infty$, $\omega=\sum_kd_k(\omega)2^{-k}$. If all the digits after the
+$n$-th were $1$, the difference would be $\sum_{k>n}2^{-k}=2^{-n}$, which the
+strict inequality excludes.
+
+For $e_1,\dots,e_n\in\{0,1\}$ and
 $j=\sum_{k\le n}e_k2^{n-k}$, we have $d_k(\omega)=e_k$ for all $k\le n$ if
 and only if $\lfloor2^n\omega\rfloor=j$ (the binary expansion of the
 integer $j$ is unique), that is, if and only if
@@ -933,7 +1009,8 @@ $\omega\in[j2^{-n},(j+1)2^{-n})$, a set of measure $2^{-n}$.
 \emph{Step 2: independence of the digits.} Fix $k\le n$ and
 $e\in\{0,1\}$. The event $\{d_k=e\}$ is the disjoint union of the events
 $\{d_1=e_1,\dots,d_n=e_n\}$ over the $2^{n-1}$ choices of the other digits
-$e_i$, $i\ne k$ (with $e_k=e$), each of measure $2^{-n}$ by Step~1; hence
+$e_i$, $i\ne k$ (with $e_k=e$), each an interval of length $2^{-n}$ by
+Step~1; hence $d_k$ is Borel measurable and
 $m(d_k=e)=2^{n-1}2^{-n}=\frac12$. Consequently
 \[
   m(d_1=e_1,\dots,d_n=e_n)=2^{-n}=\prod_{k\le n}m(d_k=e_k).
@@ -941,7 +1018,7 @@ $m(d_k=e)=2^{n-1}2^{-n}=\frac12$. Consequently
 For Borel
 $B_1,\dots,B_n$, the event $\{d_1\in B_1,\dots,d_n\in B_n\}$ is the
 disjoint union of these events over $e_k\in B_k\cap\{0,1\}$; summing the
-factorization over these $e_k$ gives
+factorisation over these $e_k$ gives
 $m(d_1\in B_1,\dots,d_n\in B_n)=\prod_{k\le n}m(d_k\in B_k)$. Taking
 $B_k=\R$ for the indices not in a given finite set $J\subset\{1,\dots,n\}$
 gives the product formula for the sub-family $(d_k)_{k\in J}$; as $n$ is
@@ -962,13 +1039,16 @@ so $V\in[j2^{-n},(j+1)2^{-n}]$. A point $a\in[0,1]$ lies in at most two of
 these closed intervals, so $\Prob(V=a)\le2\cdot2^{-n}$ for every $n$: $V$
 has no atoms.
 
-\emph{Step 4: the distribution function.} If the first $n$ digits are those
-of $i2^{-n}$ with $i\ge
-j$, then $V\ge j2^{-n}$; so $\{V<j2^{-n}\}\subset\bigcup_{i<j}E_i\subset
+\emph{Step 4: the distribution function.} Let $0\le j\le2^n$. The events
+$E_i$, $0\le i<2^n$, are disjoint with union $\Omega$, since the $\xi_k$ take
+only the values $0$ and $1$. On $E_i$ with $i\ge j$, $V\ge i2^{-n}\ge
+j2^{-n}$; on $E_i$ with $i<j$, $V\le(i+1)2^{-n}\le j2^{-n}$. So
+$\{V<j2^{-n}\}\subset\bigcup_{i<j}E_i\subset
 \{V\le j2^{-n}\}$, and since $V$ has no atoms,
-$\Prob(V\le j2^{-n})=\Prob(V<j2^{-n})=\sum_{i<j}\Prob(E_i)=j2^{-n}$
-(the $E_i$ are disjoint). So $\Prob(V\le x)=x$ for every dyadic rational
-$x\in[0,1]$. For $x\in[0,1)$, take dyadic rationals $x_n\downarrow x$;
+$\Prob(V\le j2^{-n})=\Prob(V<j2^{-n})=\sum_{i<j}\Prob(E_i)=j2^{-n}$.
+So $\Prob(V\le x)=x$ for every dyadic rational
+$x\in[0,1]$. For $x\in[0,1)$, take dyadic rationals $x_n\downarrow x$ in
+$[0,1]$;
 by continuity from above, $\Prob(V\le x)=\lim_n\Prob(V\le x_n)=
 \lim_nx_n=x$.
 \end{proof}
@@ -1083,14 +1163,16 @@ Let $\mathcal G$ be the set of Borel $B$ such that for every $\eps>0$
 there are a closed $F$ and an open $U$ with $F\subset B\subset U$ and
 $\nu(U\setminus F)<\eps$.
 \begin{itemize}
-  \item \emph{Closed sets are in $\mathcal G$.} For closed $F$, the open
+  \item \emph{Closed sets are in $\mathcal G$.} For $F=\varnothing$ take
+        $U=\varnothing$. For closed $F\ne\varnothing$, the open
         sets $U_k=\{x:\operatorname{dist}(x,F)<\frac1k\}$ decrease to $F$,
         so $\nu(U_k\setminus F)\to0$ (continuity from above, $\nu$ finite).
   \item \emph{Complements.} If $F\subset B\subset U$, then
         $U^c\subset B^c\subset F^c$, with $U^c$ closed, $F^c$ open and the
         same difference $F^c\setminus U^c=U\setminus F$.
-  \item \emph{Countable unions.} Let $B=\bigcup_kB_k$ with $F_k\subset
-        B_k\subset U_k$ and $\nu(U_k\setminus F_k)<\eps2^{-k}$. Then
+  \item \emph{Countable unions.} Let $B=\bigcup_kB_k$ with
+        $B_k\in\mathcal G$, and $\eps>0$. Choose closed $F_k$ and open $U_k$
+        with $F_k\subset B_k\subset U_k$ and $\nu(U_k\setminus F_k)<\eps2^{-k}$. Then
         $U=\bigcup_kU_k$ is open, and since
         $\bigcup_{k\le N}F_k\uparrow\bigcup_kF_k$, the closed set
         $F=\bigcup_{k\le N}F_k$ satisfies
@@ -1123,8 +1205,9 @@ for all $n$ and $B\in\mathcal B(\R^n)$.
 number of coordinates: $\pi_{[n]}^{-1}(B)=\pi_{[m]}^{-1}(B\times\R^{m-n})$
 for $m\ge n$. So two cylinders can be written with the same $m$, and the
 cylinders form an algebra $\mathcal C_0$ (complements and finite unions are
-taken inside $\R^m$). Define $\mu_0(\pi_{[n]}^{-1}(B))=\mu_n(B)$. This
-does not depend on the description: if $\pi_{[n]}^{-1}(B)=
+taken inside $\R^m$). Define $\mu_0(\pi_{[n]}^{-1}(B))=\mu_n(B)$ (the index
+$0$ marks a premeasure, as in \cref{ch:measure-spaces}; the given measures
+$\mu_n$ have $n\ge1$). This does not depend on the description: if $\pi_{[n]}^{-1}(B)=
 \pi_{[m]}^{-1}(\tilde B)$ with $m\ge n$ and
 $\tilde B\in\mathcal B(\R^m)$, then $\pi_{[m]}^{-1}(\tilde B)=
 \pi_{[m]}^{-1}(B\times\R^{m-n})$, and since $\pi_{[m]}$ is onto,
@@ -1161,8 +1244,10 @@ $C_k\setminus D_k\subset\bigcup_{j\le k}\bigl(C_j\setminus
 So $\mu_0(D_k)=\mu_0(C_k)-\mu_0(C_k\setminus D_k)>\eps-\frac\eps2=
 \frac\eps2$, and $D_k$ is not empty. Choose
 $x^{(k)}\in D_k$. For each $j$ and every $k\ge j$, the first $n_j$
-coordinates of $x^{(k)}$ lie in the compact set $K_j$; in particular each
-coordinate sequence $(x^{(k)}_i)_k$ is bounded. By a diagonal argument
+coordinates of $x^{(k)}$ lie in the compact set $K_j$. In particular each
+coordinate sequence $(x^{(k)}_i)_k$ is bounded: choose $j$ with $n_j\ge i$;
+then all its terms with $k\ge j$ lie in the bounded set of the $i$-th
+coordinates of points of $K_j$. By a diagonal argument
 (extract a subsequence along which the first coordinate converges, from
 it one along which the second converges, and so on, and take the
 diagonal), there is a subsequence along which $x^{(k)}_i\to x_i$ for every
@@ -1192,17 +1277,22 @@ are equal (\cref{measure-spaces:thm:uniqueness}).
 
 Under $\mu$, the coordinates $X_i=\pi_i$ are random variables on
 $(\R^\N,\mathcal B^\N,\mu)$, and the law of $(X_1,\dots,X_n)$ is $\mu_n$:
-any consistent family of finite-dimensional laws is realized by a random
-sequence. Consistency is not only sufficient but necessary: the sets
+any consistent family of finite-dimensional laws is realised by a random
+sequence.
+
+Consistency is not only sufficient but necessary: the sets
 $\pi_{[n]}^{-1}(B)$ and $\pi_{[n+1]}^{-1}(B\times\R)$ are the same subset of
 $\R^\N$, so any $\mu$ with the stated property satisfies
 $\mu_n(B)=\mu\bigl(\pi_{[n]}^{-1}(B)\bigr)=\mu_{n+1}(B\times\R)$. In words,
 $\mu_n$ must be the law of the first $n$ coordinates under $\mu_{n+1}$.
+
 The compactness in the proof is essential: it is what turns ``each $D_k$
 is non-empty'' into ``the intersection of the $D_k$ is non-empty''. (For
 comparison, the intervals $(0,\frac1k]$ are decreasing and non-empty with
-empty intersection; they are not compact.) The same proof works for any
-space whose probability measures are inner regular by compact sets.
+empty intersection; they are not compact.) The same proof works with a
+complete separable metric space $S$ in place of $\R$: Borel probability
+measures on the powers $S^n$ are still inner regular by compact sets
+(D.~L.~Cohn, \emph{Measure Theory}, Proposition~8.1.12).
 
 \begin{corollary}[Infinite products]
 \label{probability-spaces:cor:product}
@@ -1240,8 +1330,8 @@ $\nu_i$, on a different probability space from that of
 
 \begin{example}[The Cantor distribution as a law]
 \label{probability-spaces:ex:cantor-law}
-Let $\xi_1,\xi_2,\ldots$ be independent with $\Prob(\xi_k=0)=
-\Prob(\xi_k=1)=\frac12$ (\cref{probability-spaces:lem:digits}), and
+Let $\xi_1,\xi_2,\ldots$ be independent, with values in $\{0,1\}$ and
+$\Prob(\xi_k=0)=\Prob(\xi_k=1)=\frac12$ (\cref{probability-spaces:lem:digits}), and
 $Y=\sum_{k\ge1}2\xi_k3^{-k}$, with values in $[0,1]$ since
 $\sum_k2\cdot3^{-k}=1$. Then $Y$ has the Cantor distribution of
 \cref{measure-spaces:ex:cantor-measure}: its distribution function is the
@@ -1304,12 +1394,21 @@ generator, as \cref{probability-spaces:thm:construction} draws infinitely
 many independent variables from one uniform $\omega$: the generator
 produces bits, the bits are split into blocks, and each block is turned
 into a sample of the required law, by inverse transform or another method.
-The theorem is the reason why the i.i.d.\ assumption behind training on
-shuffled data and minibatches is mathematically consistent. The
-Borel--Cantelli example is the scale of the largest of $n$ independent
-errors: with exponential tails the maximum grows like $\log n$, which is
-the arithmetic behind the Gumbel-max trick for sampling from a softmax
-and behind corrections for testing many hypotheses at once.
+The theorem shows that the usual assumption on a data set, a sequence of
+independent variables with a common law (``i.i.d.''), is mathematically
+consistent, whatever the law.
+
+\Cref{probability-spaces:ex:exponential} gives the scale of the largest of
+$n$ independent errors: with exponential tails the maximum $M_n$ grows like
+$\log n$. More precisely, for $x\in\R$ and $n>e^{-x}$,
+\[
+  \Prob(M_n\le\log n+x)=\Bigl(1-\frac{e^{-x}}n\Bigr)^n
+  \longrightarrow\exp(-e^{-x}),
+\]
+the distribution function of the Gumbel law, which is the noise added in
+the Gumbel-max trick for sampling from a softmax. This growth is also why
+testing many hypotheses at once needs a correction: the largest of many
+errors is large even when there is nothing to find.
 \end{mlthread}
 
 \begin{sources}
@@ -1331,7 +1430,7 @@ Independence and the zero--one law are not treated.
 \textbf{Capi\'nski \& Kopp.} Section~2.6 introduces events, conditional
 probability and independence of events and $\sigma$-fields
 (Definitions~2.7--2.11); Section~3.5 independence of random variables
-(Definition~3.3); Section~6.5.2 the characterization by the joint law
+(Definition~3.3); Section~6.5.2 the characterisation by the joint law
 (Theorem~6.13) and by densities (Theorem~6.14); Section~8.2.3 the two
 Borel--Cantelli lemmas (Theorems~8.14 and 8.16).
 \end{sources}
@@ -1376,7 +1475,7 @@ agree''. Show that $A,B,C$ are pairwise independent but not independent.
 
 \begin{exercise}[Discrete variables]
 \label{probability-spaces:exr:discrete}
-Let $X_1,\dots,X_n$ take values in a countable set $S$. Show that they
+Let $X_1,\dots,X_n$ take values in a countable set $S\subset\R$. Show that they
 are independent if and only if
 $\Prob(X_1=s_1,\dots,X_n=s_n)=\prod_i\Prob(X_i=s_i)$ for all
 $s_1,\dots,s_n\in S$.
@@ -1404,7 +1503,7 @@ $\{\sup_nS_n>0\}$ need not be.
 \label{probability-spaces:exr:records}
 Let $X_1,X_2,\ldots$ be independent with the same continuous distribution
 function, and let $R_n=\{X_n>\max(X_1,\dots,X_{n-1})\}$, ``a record at
-time $n$''. Admitting that $\Prob(R_n)=\frac1n$ and that the $R_n$ are
+time $n$'' (with $R_1=\Omega$). Admitting that $\Prob(R_n)=\frac1n$ and that the $R_n$ are
 independent, show that almost surely there are infinitely many records,
 and that almost surely there are only finitely many $n$ with both $R_n$
 and $R_{n+1}$.
