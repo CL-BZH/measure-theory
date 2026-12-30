@@ -3,8 +3,9 @@
 
 % ---------------------------------------------------------------------
 \solution{lp:exr:powers}
-We use Example~\ref*{book-lp:ex:powers}: on $(0,1]$, $x^{-a}\in L^r$ iff
-$ar<1$; on $[1,\infty)$, $x^{-b}\in L^r$ iff $br>1$ (for $r<\infty$).
+We use Example~\ref*{book-lp:ex:powers}: for $a>0$ and $1\le r<\infty$, on
+$(0,1]$, $x^{-a}\in L^r$ if and only if $ar<1$; on $[1,\infty)$,
+$x^{-a}\in L^r$ if and only if $ar>1$.
 
 \emph{In $L^p$, not in $L^q$.} If $q<\infty$, let $f=x^{-1/q}$ on $(0,1]$
 and $0$ elsewhere. Then $\frac pq<1$, so $f\in L^p$, but
@@ -29,7 +30,8 @@ faster decay.
 
 % ---------------------------------------------------------------------
 \solution{lp:exr:limit}
-If $\mu(X)=0$ all norms are $0$. Otherwise, by
+If $\mu(X)=0$ or $\|f\|_\infty=0$, then $f=0$ almost everywhere and all
+norms are $0$. Otherwise, by
 Corollary~\ref*{book-lp:cor:inclusions}, $\|f\|_p\le\mu(X)^{1/p}\|f\|_\infty$,
 and
 $\mu(X)^{1/p}\to1$, so $\limsup_p\|f\|_p\le\|f\|_\infty$. For
@@ -79,19 +81,20 @@ The first gives $a=\E[Y]-b\E[X]$. Substituting in the second,
 \]
 so $b=\operatorname{Cov}(X,Y)/\operatorname{Var}(X)$, which is defined
 since $\operatorname{Var}(X)>0$. These $a,b$ solve the normal equations,
-so $a+bX$ minimizes $\E[(Y-a-bX)^2]$. The coefficients are unique: if
-$a+bX=a'+b'X$ a.s.\ with $b\neq b'$, then $X$ would be a.s.\ constant,
-contradicting $\operatorname{Var}(X)>0$.
+so $a+bX$ minimises $\E[(Y-a-bX)^2]$. The coefficients are unique: let
+$a+bX=c+dX$ a.s. If $b\neq d$, then $X=\frac{c-a}{b-d}$ a.s.\ would be
+constant, contradicting $\operatorname{Var}(X)>0$. So $b=d$, and then
+$a=c$.
 
 % ---------------------------------------------------------------------
 \solution{lp:exr:holder-r}
-The exponents $p'=\frac pr$ and $q'=\frac qr$ are in $(1,\infty)$ and
-$\frac1{p'}+\frac1{q'}=\frac rp+\frac rq=r\cdot\frac1r=1$: they are dual.
+The exponents $P=\frac pr$ and $Q=\frac qr$ are in $(1,\infty)$ and
+$\frac1P+\frac1Q=\frac rp+\frac rq=r\cdot\frac1r=1$: they are dual.
 By Hölder's inequality (Theorem~\ref*{book-lp:thm:holder}) for the
 non-negative measurable functions $|f|^r$ and $|g|^r$,
 \[
-  \int|fg|^r=\int|f|^r|g|^r\le\Bigl(\int|f|^{rp'}\Bigr)^{1/p'}
-  \Bigl(\int|g|^{rq'}\Bigr)^{1/q'}=\|f\|_p^r\,\|g\|_q^r ,
+  \int|fg|^r=\int|f|^r|g|^r\le\Bigl(\int|f|^{rP}\Bigr)^{1/P}
+  \Bigl(\int|g|^{rQ}\Bigr)^{1/Q}=\|f\|_p^r\,\|g\|_q^r ,
 \]
-since $rp'=p$, $rq'=q$, $\frac1{p'}=\frac rp$ and $\frac1{q'}=\frac rq$.
+since $rP=p$, $rQ=q$, $\frac1P=\frac rp$ and $\frac1Q=\frac rq$.
 Taking $r$-th roots gives $\|fg\|_r\le\|f\|_p\|g\|_q$.

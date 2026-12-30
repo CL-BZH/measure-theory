@@ -185,7 +185,9 @@ L^q(\mu)$.
         functional extending $x\mapsto\lim_nx_n$ (Hahn--Banach) vanishes
         on the sequences with finitely many non-zero terms but not on
         $(1,1,\dots)$, so it is not $x\mapsto\sum_nx_ng_n$ for any
-        $g\in\ell^1$ (\bk{lp:thm:duality}). And continuous functions
+        $g\in\ell^1$ (\bk{lp:thm:duality}). For $p=1$, the measure must be
+        $\sigma$-finite: if $X$ is one point of infinite measure, then
+        $L^1=\{0\}$ and $L^\infty\ne\{0\}$. And continuous functions
         are not dense in $L^\infty(\R)$: $\|\ind_{[0,\infty)}-g\|_\infty\ge
         \frac12$ for every continuous $g$.
   \item $L^p$ convergence gives a.e.\ convergence only along a
@@ -199,7 +201,7 @@ L^q(\mu)$.
 \begin{essexercises}
 \begin{tight}
   \item \exr{lp:exr:regression}: for $X,Y\in L^2$ on a probability space, with
-        $\operatorname{Var}(X)>0$, the $a,b\in\R$ minimizing $\E[(Y-a-bX)^2]$
+        $\operatorname{Var}(X)>0$, the $a,b\in\R$ minimising $\E[(Y-a-bX)^2]$
         are $b=\operatorname{Cov}(X,Y)/ \operatorname{Var}(X)$, $a=\E[Y]-b\E[X]$
         (\stars{3}).
   \item \exr{lp:exr:interpolation}: for $1\le p<r<q<\infty$ and
