@@ -41,9 +41,9 @@ You will learn:
 (\cref{ch:measurable-functions}); \cref{ch:integral}; the space of step
 functions and its holes (\cref{ch:riemann-lebesgue}); convergence in measure
 and Riesz's theorem (\cref{ch:convergence}); approximation of indicators by
-continuous functions (\cref{differentiation:lem:dense}); and, for the last
-section, signed measures and the Radon--Nikodym theorem
-(\cref{ch:signed-rn}).}
+continuous functions (\cref{differentiation:lem:dense}); uniform continuity on
+closed bounded sets (\topobook{}); and, for the last section, signed measures
+and the Radon--Nikodym theorem (\cref{ch:signed-rn}).}
 \end{chapterintro}
 
 % =====================================================================
@@ -974,6 +974,7 @@ Dropping the condition on the support does not help in (ii): the continuous
 functions in $L^\infty(\R)$ are not dense (\cref{lp:exr:infinity}).
 \end{pitfall}
 
+\Needspace{16\baselineskip}
 Density is a way to prove: check a property for the functions of the dense
 family, then pass to the limit. Here is a classical case. If a function is
 moved a little, how far is it from where it was?
@@ -1858,7 +1859,8 @@ Hölder's and Minkowski's inequalities (7.8, 7.9, 7.14) and the inclusion
 $L^q\subset L^p$ on finite measure spaces (7.10). Section~7B builds
 $L^p(\mu)$ as a quotient (7.15--7.18), proves completeness (7.20, 7.24)
 and the a.e.\ convergent subsequence (7.23), and identifies the dual of
-$\ell^p$ (7.26). Hilbert spaces are Chapter~8: Cauchy--Schwarz (8.11),
+$\ell^p$ (7.26). Continuity of translations is Exercise~3B.16(a), for
+$L^1(\R)$. Hilbert spaces are Chapter~8: Cauchy--Schwarz (8.11),
 the parallelogram equality (8.20), closest points in closed convex sets
 (8.28), orthogonal projection (8.37), and the Riesz representation
 theorem (8.47). The dual of $L^p(\mu)$ is 9.42, for $1<p<\infty$ without
@@ -1891,6 +1893,8 @@ this to moments, variance and covariance. Duality is not treated.
   \item Simple functions that are non-zero only on a set of finite measure
         (and, on $\R^d$, continuous functions with bounded support) are dense
         in $L^p$, $p<\infty$.
+  \item For $f\in L^p(\R^d)$, $p<\infty$, the translates $x\mapsto f(x-h)$
+        tend to $f$ in $L^p$ as $h\to0$.
   \item $L^2$ is a Hilbert space: orthogonal projections onto closed
         subspaces exist; every bounded linear functional is
         $\langle\cdot,g\rangle$.

@@ -1,218 +1,535 @@
 % Essentials of Chapter 12: L^p Spaces
 \esschapter{ch:lp}{\texorpdfstring{$L^p$}{Lp} Spaces}{Hölder's and
-Minkowski's inequalities make $\|\cdot\|_p$ a norm. $L^p$ is complete
-(Riesz--Fischer), $L^2$ is a Hilbert space with orthogonal projections, and
-for $p<\infty$ the dual of $L^p$ is $L^q$.}
+Minkowski's inequalities make $\|\cdot\|_p$ a norm. The space $L^p$ is complete
+(Riesz--Fischer), $L^2$ is a Hilbert space with orthogonal projections, and for
+$p<\infty$ and a $\sigma$-finite measure the dual of $L^p$ is $L^q$, with
+$\frac1p+\frac1q=1$.}
 
 \esssection{Definitions}
 
 \begin{essdef}[3]{$p$-norms and $L^p$}{lp:def:lp}
-Let $(X,\mathcal A,\mu)$ be a measure space. For measurable $f\colon X\to\R$
-and $1\le p<\infty$, $\|f\|_p=\bigl(\int|f|^p\,d\mu\bigr)^{1/p}\in[0,\infty]$.
-The essential supremum of $|f|$ is
-$\|f\|_\infty=\inf\{M\ge0:\mu(\{|f|>M\})=0\}\in[0,\infty]$, with
-$\inf\varnothing=\infty$. For
-$1\le p\le\infty$, $\mathcal L^p(\mu)$ is the set of measurable $f\colon
-X\to\R$ with $\|f\|_p<\infty$, and $L^p(\mu)$ is the set of classes of such
-functions for equality almost everywhere. The dual exponent of $p$ is the
-$q\in[1,\infty]$ with $\frac1p+\frac1q=1$ ($q=\infty$ for $p=1$, $q=1$ for
-$p=\infty$). On $L^p$, $\|f\|_p=0$ only for the class of $0$, and
-$|f|\le\|f\|_\infty$ almost everywhere (\bk{lp:lem:classes}).
+Let $(X,\mathcal A,\mu)$ be a measure space and $f\colon X\to\R$ measurable. For
+$1\le p<\infty$,
+\[
+  \|f\|_p=\Bigl(\int|f|^p\,d\mu\Bigr)^{1/p}\in[0,\infty] .
+\]
+
+The \emph{essential supremum} of $|f|$ is
+\[
+  \|f\|_\infty=\inf\{M\ge0:\mu(\{|f|>M\})=0\}\in[0,\infty],\qquad
+  \inf\varnothing=\infty .
+\]
+
+For $1\le p\le\infty$, $\mathcal L^p(\mu)$ is the set of the measurable $f\colon
+X\to\R$ with $\|f\|_p<\infty$, and $L^p(\mu)$ is the set of their \emph{classes}
+for equality $\mu$-almost everywhere.
+
+The \emph{dual exponent} of $p$ is the $q\in[1,\infty]$ with
+$\frac1p+\frac1q=1$ ($q=\infty$ for $p=1$, $q=1$ for $p=\infty$).
+
+\emph{Example} (\bk{lp:ex:three-points}). Let $a,b,c$ have the masses $1,2,0$, and
+let $f$ have the values $3,-1,100$ there. Then $\|f\|_1=3+2=5$,
+$\|f\|_2=\sqrt{9+2}=\sqrt{11}$ and $\|f\|_\infty=3$: the value $100$ sits on a
+null set.
 \end{essdef}
 
-\begin{essex}[3]{Powers and sequence spaces}{lp:ex:powers}
-Let $a>0$ and $1\le p<\infty$. For Lebesgue measure on $(0,1]$, $x^{-a}\in
-L^p$ if and only if $ap<1$; on $[1,\infty)$, if and only if $ap>1$. With
-counting measure on $\N$, $L^p$ is the sequence space $\ell^p$
-(\bk{lp:ex:ellp}).
+\begin{essthm}[1]{Norms and classes}{lp:lem:classes}
+Let $f,g$ be measurable functions on a measure space $(X,\mathcal A,\mu)$ and
+$1\le p\le\infty$.
+\begin{tight}
+  \item $|f|\le\|f\|_\infty$ almost everywhere, and $\|f\|_\infty$ is the smallest
+        constant in $[0,\infty]$ with this property.
+  \item If $f=g$ almost everywhere, then $\|f\|_p=\|g\|_p$.
+  \item $\|f\|_p=0$ if and only if $f=0$ almost everywhere.
+\end{tight}
+So $\|\cdot\|_p$ is well defined on the classes of $L^p(\mu)$, and only the class
+of $0$ has norm $0$.
+\end{essthm}
+
+\begin{essex}[2]{Powers and sequence spaces}{lp:ex:powers}
+\emph{Powers.} Let $a>0$ and $1\le p<\infty$. For Lebesgue measure and the function
+$x\mapsto x^{-a}$,
+\[
+  x^{-a}\in L^p((0,1])\iff ap<1,\qquad x^{-a}\in L^p([1,\infty))\iff ap>1 .
+\]
+So $x^{-1/2}$ on $(0,1]$ is in $L^1$ but not in $L^2$, and $x^{-1}$ on
+$[1,\infty)$ is in $L^2$ but not in $L^1$.
+
+\emph{Sequences} (\bk{lp:ex:ellp}). For counting measure on $\N$, $L^p$ is the
+space $\ell^p$ of the sequences $x=(x_n)$ with $\|x\|_p<\infty$, where
+$\|x\|_p=\bigl(\sum_n|x_n|^p\bigr)^{1/p}$ and $\|x\|_\infty=\sup_n|x_n|$.
 \end{essex}
 
+\Needspace{14\baselineskip}
 \esssection{Inequalities}
 
-\begin{essthm}[3]{Young's inequality}{lp:lem:young}
-Let $1<p<\infty$ and $q$ the dual exponent of $p$, defined by
-$\frac1p+\frac1q=1$. For $a,b\ge0$, $ab\le\frac{a^p}p+\frac{b^q}q$ (convexity
-of the exponential).
+\begin{essthm}[2]{Young's inequality}{lp:lem:young}
+Let $1<p<\infty$ and $\frac1p+\frac1q=1$. For $a,b\ge0$,
+\[
+  ab\le\frac{a^p}p+\frac{b^q}q .
+\]
+
+\emph{Reason.} For $a,b>0$, the exponential is convex, and
+$ab=\exp\bigl(\frac1p\log a^p+\frac1q\log b^q\bigr)$. For $p=q=2$ this is
+$(a-b)^2\ge0$.
 \end{essthm}
 
 \begin{essthm}[3]{Hölder's inequality}{lp:thm:holder}
-Let $(X,\mathcal A,\mu)$ be a measure space, $1\le p\le\infty$ and $q$ the
-dual exponent of $p$, defined by $\frac1p+\frac1q=1$ ($q=\infty$ for $p=1$,
-$q=1$ for $p=\infty$). For measurable $f,g\colon X\to\R$,
-$\int|fg|\,d\mu\le\|f\|_p\|g\|_q$. In particular $fg\in L^1$ when $f\in L^p$
-and $g\in L^q$. The case $p=q=2$ is the Cauchy--Schwarz inequality.
+Let $(X,\mathcal A,\mu)$ be a measure space, $1\le p\le\infty$ and
+$\frac1p+\frac1q=1$ ($q=\infty$ for $p=1$, $q=1$ for $p=\infty$). For measurable
+functions $f,g$ on $X$,
+\[
+  \int|fg|\,d\mu\le\|f\|_p\,\|g\|_q .
+\]
+In particular, if $f\in L^p$ and $g\in L^q$, then $fg\in L^1$.
+
+The case $p=q=2$ is the \emph{Cauchy--Schwarz inequality}.
+
+\emph{Example.} For $x=(1,2)$, $y=(3,1)$ and counting measure on $\{1,2\}$,
+$\sum_n|x_ny_n|=5$. The bounds are $\|x\|_1\|y\|_\infty=9$,
+$\|x\|_2\|y\|_2=\sqrt{50}\approx7.07$ and $\|x\|_\infty\|y\|_1=8$.
 \end{essthm}
 
-\begin{essproof}[3]{Hölder's inequality}{lp:thm:holder}
-In the setting of \bk{lp:thm:holder}, the cases where a norm is $0$ or
-$\infty$, and $p\in\{1,\infty\}$, are direct. Otherwise, divide $f$ and $g$ by
-their norms, so that $\|f\|_p=\|g\|_q=1$. Young's inequality
-(\bk{lp:lem:young}) at each point gives $|fg|\le\frac{|f|^p}p+\frac{|g|^q}q$;
-integrating, $\int|fg|\le\frac1p+\frac1q=1$.
+\begin{essproof}[2]{Hölder's inequality}{lp:thm:holder}
+Let $f,g$ be measurable on a measure space $(X,\mathcal A,\mu)$ and
+$\frac1p+\frac1q=1$.
+
+\emph{Direct cases.} For $p=1$, integrate $|fg|\le|f|\,\|g\|_\infty$; for
+$p=\infty$ exchange $f$ and $g$. If one of the norms is $0$, then $fg=0$ almost
+everywhere. If both are positive and one is infinite, the right side is $\infty$.
+
+\emph{Main case: $1<p<\infty$, both norms positive and finite.} At each $x$, apply
+Young's inequality $ab\le\frac{a^p}p+\frac{b^q}q$ to $a=|f(x)|/\|f\|_p$ and
+$b=|g(x)|/\|g\|_q$, and integrate:
+\[
+  \frac{\int|fg|\,d\mu}{\|f\|_p\,\|g\|_q}
+  \le\frac{\int|f|^p\,d\mu}{p\,\|f\|_p^p}+\frac{\int|g|^q\,d\mu}{q\,\|g\|_q^q}
+  =\frac1p+\frac1q=1 .
+\]
 \end{essproof}
 
 \begin{essthm}[3]{Minkowski's inequality}{lp:thm:minkowski}
-Let $(X,\mathcal A,\mu)$ be a measure space and $1\le p\le\infty$. For $f,g\in
-L^p(\mu)$, $f+g\in L^p(\mu)$ and $\|f+g\|_p\le\|f\|_p+\|g\|_p$. So
-$\|\cdot\|_p$ is a norm on $L^p(\mu)$.
+Let $(X,\mathcal A,\mu)$ be a measure space and $1\le p\le\infty$. If
+$f,g\in L^p(\mu)$, then $f+g\in L^p(\mu)$ and
+\[
+  \|f+g\|_p\le\|f\|_p+\|g\|_p .
+\]
+Hence $\|\cdot\|_p$ is a norm on the vector space $L^p(\mu)$.
 \end{essthm}
 
+\Needspace{18\baselineskip}
 \begin{essproof}[2]{Minkowski's inequality}{lp:thm:minkowski}
-Let $f,g\in L^p(\mu)$ on a measure space $(X,\mathcal A,\mu)$, with
-$1<p<\infty$ and dual exponent $q$ ($\frac1p+\frac1q=1$). Then
-$|f+g|^p\le|f|\,|f+g|^{p-1}+|g|\,|f+g|^{p-1}$. By Hölder, since $(p-1)q=p$,
-each term integrates to at most $\|f\|_p\|f+g\|_p^{p-1}$ (respectively
-$\|g\|_p\|f+g\|_p^{p-1}$). If $\|f+g\|_p=0$ there is nothing to prove;
-otherwise divide by $\|f+g\|_p^{p-1}$ (finite, since
-$|f+g|^p\le2^p(|f|^p+|g|^p)$).
+Let $f,g\in L^p(\mu)$. For $p=1$ integrate $|f+g|\le|f|+|g|$; for $p=\infty$ use
+the same inequality outside a null set. Let $1<p<\infty$ and
+$\frac1p+\frac1q=1$.
+
+\emph{Step 1: $f+g\in L^p$.} At each point
+$|f+g|^p\le2^p\max(|f|,|g|)^p\le2^p(|f|^p+|g|^p)$.
+
+\emph{Step 2: split off one factor.} We have
+\[
+  |f+g|^p\le|f|\,|f+g|^{p-1}+|g|\,|f+g|^{p-1} .
+\]
+As $(p-1)q=p$, Hölder's inequality for the two products gives
+\[
+  \int|f+g|^p\,d\mu\le(\|f\|_p+\|g\|_p)\Bigl(\int|f+g|^p\,d\mu\Bigr)^{1/q} .
+\]
+If $\int|f+g|^p\,d\mu=0$ there is nothing to prove. Otherwise divide by the last
+factor, which is finite by Step~1, and use $1-\frac1q=\frac1p$.
 \end{essproof}
 
-\begin{essthm}[3]{Inclusions on a finite measure space}{lp:cor:inclusions}
-Let $(X,\mathcal A,\mu)$ be a measure space with $\mu(X)<\infty$, and $1\le
-p<q\le\infty$ (here $q$ is any larger exponent, not the dual one). Then
-$\|f\|_p\le\mu(X)^{1/p-1/q}\|f\|_q$ for measurable $f\colon X\to\R$, so
-$L^q(\mu)\subset L^p(\mu)$. On a probability space, $\|f\|_p\le\|f\|_q$.
-(Apply Hölder to $|f|^p\cdot1$.)
+\begin{esspitfall}
+\emph{In Hölder's inequality the exponents must be dual.} On $(0,1]$ the function
+$x^{-1/2}$ is integrable, but its square $x^{-1}$ is not: a product of two
+functions of $L^1$ need not be in $L^1$ (Section~\bk{lp:sec:inequalities}).
+
+\emph{For $0<p<1$ the triangle inequality fails.} For counting measure on
+$\{1,2\}$, $x=(1,0)$, $y=(0,1)$ and $p=\frac12$, $\|x+y\|_p=2^{1/p}=4$, but
+$\|x\|_p+\|y\|_p=2$.
+
+\emph{An element of $L^p$ is a class:} its value at a single point has no meaning
+when points are null sets. On $\R$, $\ind_\Q$ is the zero element of every $L^p$,
+and $\|\ind_\Q\|_\infty=0$ although $\sup\ind_\Q=1$.
+\end{esspitfall}
+
+\begin{essthm}[2]{Inclusions on a finite measure space}{lp:cor:inclusions}
+Let $(X,\mathcal A,\mu)$ be a measure space with $\mu(X)<\infty$, and let
+$1\le p<q\le\infty$ (here $q$ is any larger exponent, not the dual one). For
+measurable $f$,
+\[
+  \|f\|_p\le\mu(X)^{1/p-1/q}\,\|f\|_q,\qquad\text{so}\qquad
+  L^q(\mu)\subset L^p(\mu) .
+\]
+On a probability space, $\|f\|_p\le\|f\|_q$.
+
+\emph{Reason.} Hölder's inequality for the product $|f|^p\cdot1$, with the exponent
+$\frac qp$ for the first factor.
+
+\emph{Example.} On $[0,1]$, $f(x)=x$ has $\|f\|_1=\frac12$,
+$\|f\|_2=\frac1{\sqrt3}\approx0.577$ and $\|f\|_\infty=1$.
 \end{essthm}
 
-\begin{essmethod}[3]{use Hölder's inequality}
+\begin{esspitfall}
+\emph{The inclusions between the spaces $L^p$ depend on the measure}
+(Section~\bk{lp:sec:inequalities}).
+
+\emph{Counting measure on $\N$:} they go the other way,
+$\ell^1\subset\ell^2\subset\ell^\infty$, and $(\frac1n)_n\in\ell^2\setminus
+\ell^1$ (\exr{lp:exr:inclusions}).
+
+\emph{Lebesgue measure on $\R$:} for $p\ne q$ neither of $L^p(\R)$ and $L^q(\R)$
+contains the other (\exr{lp:exr:powers}). For instance the constant $1$ is in
+$L^\infty(\R)$ and in no $L^p(\R)$ with $p<\infty$.
+\end{esspitfall}
+
+\Needspace{13\baselineskip}
+\begin{essmethod}[2]{use Hölder's inequality}
 \begin{steps}
-  \item Write the integrand as a product, with one factor for each norm
-        you can control.
-  \item Choose the exponents $p,q\in[1,\infty]$ so that $\frac1p+\frac1q=1$.
-  \item Variant: $\|fg\|_r\le\|f\|_p\|g\|_q$ for $1\le r<\infty$ and
-        $p,q\in(r,\infty)$ with $\frac1r=\frac1p+\frac1q$
-        (\exr{lp:exr:holder-r}).
-  \item Typical uses: inclusions (take one factor equal to $1$);
-        interpolation $\|f\|_r\le\|f\|_p^\theta\|f\|_q^{1-\theta}$ for
-        $1\le p<r<q<\infty$, $\theta\in(0,1)$ and $\frac1r=\frac\theta
-        p+\frac{1-\theta}q$ (\exr{lp:exr:interpolation}); uniform
-        integrability from an $L^p$ bound.
+  \item Write the integrand as a product, with one factor for each norm that you
+        can control.
+  \item Choose dual exponents $p,q\in[1,\infty]$, $\frac1p+\frac1q=1$, so that
+        $\|f\|_p$ and $\|g\|_q$ are these norms. On a finite measure space, one
+        factor may be the constant $1$.
+  \item \emph{Interpolation} (\exr{lp:exr:interpolation}). If
+        $1\le p<r<q<\infty$, $0<\theta<1$ and
+        $\frac1r=\frac\theta p+\frac{1-\theta}q$, the product
+        $|f|^r=|f|^{\theta r}|f|^{(1-\theta)r}$ gives
+        \[
+          \|f\|_r\le\|f\|_p^\theta\,\|f\|_q^{1-\theta} .
+        \]
+  \item \emph{Product in $L^r$} (\exr{lp:exr:holder-r}). If $1\le r<\infty$,
+        $p,q\in(r,\infty)$ and $\frac1r=\frac1p+\frac1q$, then
+        $\|fg\|_r\le\|f\|_p\,\|g\|_q$.
 \end{steps}
 \end{essmethod}
 
 \esssection{Completeness and density}
 
-\begin{essthm}[2]{Completeness via series}{lp:lem:series}
-A normed space $V$ is complete if every series $\sum_kv_k$ of elements of $V$
-with $\sum_k\|v_k\|<\infty$ converges in $V$.
+\begin{essthm}[1]{Completeness via series}{lp:lem:series}
+Let $V$ be a normed space. $V$ is \emph{complete}, or a \emph{Banach space}, if
+every Cauchy sequence of $V$ ($\|u_m-u_n\|\to0$ as $m,n\to\infty$) converges to an
+element of $V$.
+
+If every series $\sum_kv_k$ in $V$ with $\sum_k\|v_k\|<\infty$ converges in $V$,
+then $V$ is complete.
 \end{essthm}
 
 \begin{essthm}[3]{Riesz--Fischer theorem}{lp:thm:riesz-fischer}
-Let $(X,\mathcal A,\mu)$ be a measure space. For $1\le p\le\infty$, $L^p(\mu)$
-with the norm $\|\cdot\|_p$ is a Banach space. If $f_n\to f$ in $L^p$ with
-$p<\infty$, a subsequence converges to $f$ almost everywhere.
+Let $(X,\mathcal A,\mu)$ be a measure space and $1\le p\le\infty$. Then $L^p(\mu)$
+is a Banach space: every Cauchy sequence for $\|\cdot\|_p$ converges to an element
+of $L^p(\mu)$.
+
+If $f_n\to f$ in $L^p$ with $p<\infty$, a subsequence converges to $f$ almost
+everywhere.
+\inwords{the holes are filled: the space $L^1(\R)$ is the completion of the step
+functions for the distance $\int|f-g|\,dm$.}
 \end{essthm}
 
 \begin{essproof}[2]{Riesz--Fischer, $p<\infty$}{lp:thm:riesz-fischer}
-Let $f_k\in L^p(\mu)$ on a measure space $(X,\mathcal A,\mu)$, with $1\le
-p<\infty$, $\sum_k\|f_k\|_p=S<\infty$ and $G=\sum_k|f_k|$. By Minkowski and
-monotone convergence, $\|G\|_p\le S$, so $G<\infty$ almost everywhere. At
-those points $\sum_kf_k(x)$ converges absolutely; call the sum $f(x)$. Then
-$|f|\le G$, so $f\in L^p$, and $\|f-\sum_{k\le n}f_k\|_p\le
-\sum_{k>n}\|f_k\|_p\to0$. Conclude by completeness via series
-(\bk{lp:lem:series}).
+It is enough to show that a series $\sum_kf_k$ in $L^p(\mu)$ with
+$S=\sum_k\|f_k\|_p<\infty$ converges in $L^p(\mu)$ (completeness via series).
+
+\emph{Step 1: absolute convergence almost everywhere.} Let $G=\sum_k|f_k|$. By
+Minkowski's inequality the partial sums of this series have norms at most $S$; by
+monotone convergence $\int G^p\,d\mu\le S^p$. So $G<\infty$ almost everywhere, and
+$f(x)=\sum_kf_k(x)$ exists at almost every $x$.
+
+\emph{Step 2: $f\in L^p$,} because $|f|\le G$.
+
+\emph{Step 3: convergence in $L^p$.} At almost every point
+$\bigl|f-\sum_{k\le n}f_k\bigr|\le\sum_{k>n}|f_k|$. By Minkowski's inequality and
+monotone convergence again,
+\[
+  \Bigl\|f-\sum_{k\le n}f_k\Bigr\|_p\le\sum_{k>n}\|f_k\|_p
+  \longrightarrow0\qquad(n\to\infty) .
+\]
 \end{essproof}
 
-\begin{essthm}[3]{Dense subspaces}{lp:prop:dense}
-Let $(X,\mathcal A,\mu)$ be a measure space and $1\le p<\infty$. The simple
-functions $\varphi$ with $\mu(\{\varphi\ne0\})<\infty$ are dense in
-$L^p(\mu)$, and the continuous functions with bounded support are dense in
-$L^p(\R^d)$ (for Lebesgue measure). Neither statement holds for $p=\infty$ in
-general: in $L^\infty(\R)$ the constant $1$ is at distance at least $1$ from
-both families (pitfall \emph{No density for $p=\infty$},
-p.~\pageref*{book-lp:box:not-dense}; see also \exr{lp:exr:infinity}).
+\Needspace{12\baselineskip}
+\begin{essthm}[2]{Dense subspaces}{lp:prop:dense}
+Let $1\le p<\infty$.
+\begin{tight}
+  \item On every measure space $(X,\mathcal A,\mu)$, the simple functions
+        $\varphi$ with $\mu(\{\varphi\ne0\})<\infty$ are dense in $L^p(\mu)$.
+  \item The continuous functions with bounded support are dense in $L^p(\R^d)$, for
+        Lebesgue measure.
+\end{tight}
+\emph{Dense} means that every $f\in L^p$ is a limit in $L^p$ of such functions.
+
+\emph{Use.} Prove a property for the functions of the dense family, then pass to
+the limit in $L^p$.
 \end{essthm}
 
-\esssection{Hilbert space and duality}
+\begin{essthm}[2]{Continuity of translations in $L^p$}{lp:prop:translation}
+Let $1\le p<\infty$ and $f\in L^p(\R^d)$, for Lebesgue measure. For $h\in\R^d$ let
+$f_h$ be the translated function $x\mapsto f(x-h)$. Then
+\[
+  \|f_h-f\|_p\longrightarrow0\qquad\text{as }h\to0 .
+\]
 
-\begin{essthm}[3]{Orthogonal projection}{lp:thm:projection}
-Let $V$ be a closed subspace of a Hilbert space $H$ (a complete inner product
-space, for example $L^2(\mu)$ on a measure space $(X,\mathcal A,\mu)$, with
-$\langle f,g\rangle=\int fg\,d\mu$) and $f\in H$. There is a unique $Pf\in V$
-with $\|f-Pf\|=\inf_{v\in V}\|f-v\|$; it is the unique $v\in V$ with $f-v\perp
-V$. The map $P$ is linear, $\|Pf\|\le\|f\|$, and $Pf=f$ for $f\in V$.
-\inwords{the basis of least squares and of conditional expectation.}
-\end{essthm}
+\emph{Reason.} A continuous $g$ with bounded support is uniformly continuous, so
+$\|g_h-g\|_p\to0$. In general choose such a $g$ with $\|f-g\|_p<\eps$; as
+$\|f_h-g_h\|_p=\|f-g\|_p$,
+\[
+  \|f_h-f\|_p\le\|f_h-g_h\|_p+\|g_h-g\|_p+\|g-f\|_p<2\eps+\|g_h-g\|_p .
+\]
 
-\begin{essproof}[2]{existence of the projection}{lp:thm:projection}
-Let $V$ be a closed subspace of a Hilbert space $H$ and $f\in H$. Let
-$d=\inf_{v\in V}\|f-v\|$ and $v_n\in V$ with $\|f-v_n\|\to d$. The
-parallelogram law gives $\|v_n-v_m\|^2=2\|f-v_n\|^2+2\|f-v_m\|^2-4\|f-
-\frac{v_n+v_m}2\|^2\le2\|f-v_n\|^2+2\|f-v_m\|^2-4d^2\to0$. So $(v_n)$ is
-Cauchy, and it converges in the closed subspace $V$ of the complete space $H$;
-call the limit $Pf$. Comparing $\|f-Pf-tv\|^2$ with $\|f-Pf\|^2$ for small $t$
-gives $\langle f-Pf,v\rangle=0$ for every $v\in V$.
-\end{essproof}
-
-\begin{essex}[2]{Projection onto the constants}{lp:ex:constants}
-On a probability space $(\Omega,\mathcal F,\Prob)$, the constants form a
-closed subspace of $L^2(\Prob)$. For a random variable $X\in L^2$, the
-condition $X-c\perp1$ means $\E[X-c]=0$, so the closest constant is $\E[X]$,
-and the squared distance is $\operatorname{Var}(X)$. Projecting $Y\in L^2$
-onto the span of $1$ and $X$ gives linear regression
-(\exr{lp:exr:regression}).
-\end{essex}
-
-\begin{essthm}[2]{Riesz representation theorem}{lp:thm:riesz-rep}
-Let $H$ be a (real) Hilbert space, with inner product
-$\langle\cdot,\cdot\rangle$ and norm $\|\cdot\|$, and $\varphi\colon H\to\R$
-linear and bounded ($|\varphi(f)|\le C\|f\|$). There is a unique $g\in H$ with
-$\varphi(f)=\langle f,g\rangle$ for every $f\in H$ (take $g$ orthogonal to the
-kernel of $\varphi$).
-\end{essthm}
-
-\begin{essthm}[2]{The dual of $L^p$}{lp:thm:duality}
-Let $(X,\mathcal A,\mu)$ be a $\sigma$-finite measure space, $1\le p<\infty$,
-and $q$ the dual exponent of $p$, defined by $\frac1p+\frac1q=1$ ($q=\infty$
-for $p=1$). Every $g\in L^q(\mu)$ defines a bounded linear functional
-$\varphi_g(f)=\int fg\,d\mu$ on $L^p(\mu)$, with
-$\|\varphi_g\|=\sup\{|\varphi_g(f)|:\|f\|_p\le1\}=\|g\|_q$, and every bounded
-linear functional $L^p(\mu)\to\R$ is of this form for a unique $g\in
-L^q(\mu)$.
+\emph{Example} (p.~\pageref*{book-lp:box:moving-interval}). For $f=\ind_{[0,1]}$
+on $\R$ and $0<h<1$, $f_h=\ind_{[h,1+h]}$ differs from $f$ on a set of measure
+$2h$; so $\|f_h-f\|_p=(2h)^{1/p}$.
 \end{essthm}
 
 \begin{esspitfall}
-\begin{tight}
-  \item On $\R$ with Lebesgue measure there is no inclusion between the $L^p$
-        spaces, $1\le p\le\infty$: $x^{-a}$ near $0$ or near $\infty$
-        separates them (\exr{lp:exr:powers}). On $\ell^p$ the inclusions go
-        the other way: $\ell^p\subset \ell^q$ for $p<q$
-        (\exr{lp:exr:inclusions}).
-  \item Elements of $L^p$ are classes of functions: the value at a single
-        point has no meaning. For instance $\|\ind_\Q\|_\infty=0$ on $\R$,
-        so $\ind_\Q=0$ in every $L^p(\R)$.
-  \item The dual of $L^\infty$ is not $L^1$: on $\ell^\infty$, a ``limit''
-        functional extending $x\mapsto\lim_nx_n$ (Hahn--Banach) vanishes
-        on the sequences with finitely many non-zero terms but not on
-        $(1,1,\dots)$, so it is not $x\mapsto\sum_nx_ng_n$ for any
-        $g\in\ell^1$ (\bk{lp:thm:duality}). For $p=1$,
-        $\sigma$-finiteness cannot be dropped: if $X$ is one point of infinite
-        measure, then $L^1=\{0\}$ and $L^\infty\ne\{0\}$. And continuous functions
-        are not dense in $L^\infty(\R)$: $\|\ind_{[0,\infty)}-g\|_\infty\ge
-        \frac12$ for every continuous $g$.
-  \item $L^p$ convergence gives a.e.\ convergence only along a
-        subsequence: the typewriter, the indicators of the dyadic intervals
-        $[j2^{-k},(j+1)2^{-k}]$ of $[0,1]$ listed level by level, tends to
-        $0$ in every $L^p$, $p<\infty$, but converges at no point
-        (\bk{convergence:ex:bumps}).
-\end{tight}
+\emph{$L^p$ convergence gives a.e.\ convergence only along a subsequence.} The
+indicators of the dyadic intervals $[j2^{-k},(j+1)2^{-k}]$ of $[0,1]$, listed level
+by level (the typewriter), tend to $0$ in every $L^p([0,1])$ with $p<\infty$, but
+converge at no point.
+
+\emph{Density fails for $p=\infty$.} In $L^\infty(\R)$ the constant $1$ is at
+distance at least $1$ from every simple function that is non-zero only on a set
+of finite measure, and from every continuous function with bounded support
+(p.~\pageref*{book-lp:box:not-dense}). Even $\|\ind_{[0,\infty)}-g\|_\infty\ge
+\frac12$ for every continuous $g\colon\R\to\R$ (\exr{lp:exr:infinity}).
+
+\emph{Continuity of translations fails for $p=\infty$.} For $f=\ind_{[0,1]}$ on
+$\R$ and $0<h<1$, $f_h=\ind_{[h,1+h]}$ has $\|f_h-f\|_\infty=1$, however small $h$
+is.
 \end{esspitfall}
 
+\esssection{Hilbert spaces}
+
+\begin{essdef}[2]{Inner product, Hilbert space}{lp:def:hilbert}
+An \emph{inner product} on a real vector space $H$ is a map $(f,g)\mapsto\langle
+f,g\rangle\in\R$ that is bilinear and symmetric, with $\langle f,f\rangle\ge0$ for
+every $f$ and $\langle f,f\rangle=0$ only for $f=0$
+(\bk{lp:def:inner-product}). Its norm is $\|f\|=\langle f,f\rangle^{1/2}$. We write
+$f\perp g$, \emph{orthogonal}, if $\langle f,g\rangle=0$.
+
+A \emph{Hilbert space} is a real vector space with an inner product that is
+complete for this norm.
+
+\emph{Examples.} $\R^d$ with the dot product, and $L^2(\mu)$ on any measure space,
+with
+\[
+  \langle f,g\rangle=\int fg\,d\mu .
+\]
+\end{essdef}
+
+\begin{essthm}[2]{Rules in an inner product space}{lp:prop:inner-product}
+Let $H$ be a real vector space with an inner product $\langle\cdot,\cdot\rangle$,
+$\|f\|=\langle f,f\rangle^{1/2}$ and $f,g\in H$.
+\begin{tight}
+  \item \emph{Cauchy--Schwarz:} $|\langle f,g\rangle|\le\|f\|\,\|g\|$.
+  \item \emph{Expansion:}
+        $\|f-tg\|^2=\|f\|^2-2t\langle f,g\rangle+t^2\|g\|^2$ for $t\in\R$.
+  \item \emph{Parallelogram identity:}
+        $\|f+g\|^2+\|f-g\|^2=2\|f\|^2+2\|g\|^2$.
+  \item \emph{Pythagoras:} if $f\perp g$, then $\|f+g\|^2=\|f\|^2+\|g\|^2$.
+\end{tight}
+
+\emph{Example} (p.~\pageref*{book-lp:box:right-angle}). In $L^2([0,1])$, the
+functions $\frac12$ and $x-\frac12$ are orthogonal, with squared norms $\frac14$
+and $\frac1{12}$; their sum $x$ has the squared norm
+$\frac14+\frac1{12}=\frac13=\int_0^1x^2\,dx$.
+\end{essthm}
+
+\begin{essthm}[3]{Orthogonal projection}{lp:thm:projection}
+Let $V$ be a \emph{closed subspace} of a Hilbert space $H$ (for example
+$H=L^2(\mu)$ with $\langle f,g\rangle=\int fg\,d\mu$) and $f\in H$. There is a
+unique closest point $Pf\in V$:
+\[
+  \|f-Pf\|=\inf_{v\in V}\|f-v\| .
+\]
+
+The point $Pf$ is also the only $v\in V$ with $f-v\perp V$, that is, with
+$\langle f-v,w\rangle=0$ for every $w\in V$.
+
+The map $P$ is linear, $\|Pf\|\le\|f\|$, and $Pf=f$ for $f\in V$.
+
+\emph{Example.} In $\R^2$, let $V=\{(t,t):t\in\R\}$ and $f=(3,1)$. Then
+$Pf=(2,2)$, and $f-Pf=(1,-1)$ is orthogonal to $V$.
+\end{essthm}
+
+\begin{essproof}[2]{orthogonal projection}{lp:thm:projection}
+Let $V$ be a closed subspace of a Hilbert space $H$, $f\in H$ and
+$d=\inf_{v\in V}\|f-v\|$.
+
+\emph{Step 1: a closest point exists.} Take $v_n\in V$ with $\|f-v_n\|\to d$. The
+midpoint $\frac{v_n+v_m}2$ is in $V$, so its distance to $f$ is at least $d$. The
+parallelogram identity gives
+\begin{align*}
+  \|v_n-v_m\|^2&=2\|f-v_n\|^2+2\|f-v_m\|^2-4\Bigl\|f-\frac{v_n+v_m}2\Bigr\|^2\\
+  &\le2\|f-v_n\|^2+2\|f-v_m\|^2-4d^2\longrightarrow0 .
+\end{align*}
+So $(v_n)$ is a Cauchy sequence. As $H$ is complete and $V$ is closed, $v_n\to u$
+with $u\in V$, and $\|f-u\|=d$.
+
+\emph{Step 2: $f-u\perp V$.} For $v\in V$ and $t\in\R$,
+$d^2\le\|f-u-tv\|^2=d^2-2t\langle f-u,v\rangle+t^2\|v\|^2$. For $v\ne0$ take
+$t=\langle f-u,v\rangle/\|v\|^2$: this gives $\langle f-u,v\rangle=0$.
+
+\emph{Step 3: uniqueness.} If $w\in V$ and $f-w\perp V$, then Pythagoras gives
+$\|f-v\|^2=\|f-w\|^2+\|w-v\|^2$ for every $v\in V$. This is larger than
+$\|f-w\|^2$ for $v\ne w$: $w$ is the only closest point.
+\end{essproof}
+
+\begin{esspitfall}
+\emph{In the projection theorem the subspace must be closed.} In $L^2([0,1])$ the
+continuous functions form a subspace that is not closed. The infimum of the
+distances to $\ind_{[0,1/2]}$ is $0$, but it is not attained: no continuous
+function is equal to $\ind_{[0,1/2]}$ almost everywhere.
+
+\emph{And it must be a subspace.} In $\R$, the closed set $\{-1,1\}$ has two points
+closest to $0$ (Section~\bk{lp:sec:hilbert}).
+\end{esspitfall}
+
+\begin{essex}[2]{Projection onto the constants: the mean}{lp:ex:constants}
+On a probability space the constants form a closed subspace of $L^2$. For a random
+variable $X\in L^2$, the condition $X-c\perp1$ means $\E[X-c]=0$. So the constant
+closest to $X$ in $L^2$ is $\E[X]$:
+\[
+  \min_{c\in\R}\E[(X-c)^2]=\E[(X-\E[X])^2]=\operatorname{Var}(X) .
+\]
+
+\emph{A die.} Here $\E[X]=\frac72$ and $\operatorname{Var}(X)=\frac{35}{12}$. For
+the constant $3$, Pythagoras gives
+$\E[(X-3)^2]=\frac{35}{12}+\bigl(\frac72-3\bigr)^2=\frac{19}6$.
+\end{essex}
+
+\begin{essmethod}[2]{compute an orthogonal projection (least squares)}
+Let $V$ be the span of $X_1,\dots,X_k$ in a Hilbert space, for instance in $L^2$ of
+a probability space, and $Y$ an element of this Hilbert space.
+\begin{steps}
+  \item A subspace of finite dimension is closed; so $PY$ exists. Write
+        $PY=\sum_j\beta_jX_j$.
+  \item Write that $Y-PY$ is orthogonal to each $X_i$ (\emph{normal equations}):
+        \[
+          \Bigl\langle Y-\sum_j\beta_jX_j,\,X_i\Bigr\rangle=0,\qquad
+          i=1,\dots,k .
+        \]
+  \item Solve this linear system for $\beta_1,\dots,\beta_k$.
+  \item The minimal squared distance is $\|Y-PY\|^2=\|Y\|^2-\|PY\|^2$.
+\end{steps}
+
+\emph{Simple regression} (\exr{lp:exr:regression}). For the span of $1$ and $X$ with
+$\operatorname{Var}(X)>0$, the projection of $Y$ is $a+bX$ with
+$b=\operatorname{Cov}(X,Y)/\operatorname{Var}(X)$ and $a=\E[Y]-b\,\E[X]$.
+\end{essmethod}
+
+\begin{essthm}[2]{Riesz representation theorem}{lp:thm:riesz-rep}
+Let $H$ be a real Hilbert space and $\varphi\colon H\to\R$ linear and
+\emph{bounded}: there is a constant $C$ with $|\varphi(f)|\le C\|f\|$ for every
+$f\in H$. There is a unique $g\in H$ with
+\[
+  \varphi(f)=\langle f,g\rangle\qquad\text{for every }f\in H .
+\]
+
+\emph{Reason.} For $\varphi\ne0$, the kernel $V$ of $\varphi$ is closed. The
+projection theorem gives $z\perp V$ with $\varphi(z)=1$; then $g=z/\|z\|^2$.
+
+\emph{Example.} On $L^2([0,1])$, $\varphi(f)=\int_0^{1/2}f\,dm$ is represented by
+$g=\ind_{[0,1/2]}$.
+\end{essthm}
+
+\begin{esspitfall}
+\emph{The value at a point is not a bounded functional for the norm of $L^2$.} On
+the continuous functions of $L^2([0,1])$ let $\varphi(f)=f(0)$. The functions
+$f_n(x)=\max(1-nx,0)$ have $f_n(0)=1$ and $\|f_n\|_2^2=\frac1{3n}\to0$. So no
+$g\in L^2([0,1])$ satisfies $f(0)=\int fg\,dm$ for every continuous $f$
+(Section~\bk{lp:sec:hilbert}).
+\end{esspitfall}
+
+\Needspace{13\baselineskip}
+\esssection{Duality}
+
+\begin{essdef}[1]{Bounded linear functional, dual space}{lp:def:dual}
+Let $1\le p\le\infty$ and let $(X,\mathcal A,\mu)$ be a measure space. A linear map
+$\varphi\colon L^p(\mu)\to\R$ is a \emph{bounded linear functional} if
+\[
+  \|\varphi\|=\sup\{|\varphi(f)|:\|f\|_p\le1\}<\infty .
+\]
+Then $|\varphi(f)|\le\|\varphi\|\,\|f\|_p$ for every $f$, and $\varphi$ is
+continuous. The set of these functionals is the \emph{dual space} $(L^p)^*$.
+\end{essdef}
+
+\begin{essthm}[2]{The dual of $L^p$}{lp:thm:duality}
+Let $(X,\mathcal A,\mu)$ be a \emph{$\sigma$-finite} measure space,
+$1\le p<\infty$ and $\frac1p+\frac1q=1$ ($q=\infty$ for $p=1$). For
+$g\in L^q(\mu)$ let
+\[
+  \varphi_g(f)=\int fg\,d\mu\qquad(f\in L^p(\mu)) .
+\]
+
+Then $\varphi_g$ is a bounded linear functional on $L^p(\mu)$, with
+$\|\varphi_g\|=\sup\{|\varphi_g(f)|:\|f\|_p\le1\}=\|g\|_q$.
+
+Conversely, every bounded linear functional on $L^p(\mu)$ is $\varphi_g$ for a
+unique $g\in L^q(\mu)$.
+
+\emph{Example.} On $\ell^2$, $\varphi(x)=\sum_n\frac{x_n}n$ is bounded, with norm
+$\bigl(\sum_n\frac1{n^2}\bigr)^{1/2}=\frac\pi{\sqrt6}$.
+\end{essthm}
+
+\begin{essproof}[1]{the dual of $L^p$}{lp:thm:duality}
+Let $1\le p<\infty$, $\frac1p+\frac1q=1$, and let $\varphi$ be a bounded linear
+functional on $L^p(\mu)$. We look for $g\in L^q(\mu)$ with $\varphi(f)=\int
+fg\,d\mu$ for every $f\in L^p(\mu)$. Let first $\mu(X)<\infty$.
+
+\emph{A signed measure.} Let $\nu(A)=\varphi(\ind_A)$. Because $p<\infty$ and
+$\varphi$ is continuous, $\nu$ is countably additive; and $\nu\ll\mu$.
+
+\emph{Its density.} By the Radon--Nikodym theorem there is $g\in L^1(\mu)$ with
+$\varphi(\ind_A)=\int\ind_Ag\,d\mu$ for every $A$. By linearity and uniform limits,
+$\varphi(f)=\int fg\,d\mu$ for every bounded measurable $f$.
+
+\emph{$g\in L^q$.} Test $\varphi$ on the bounded functions
+$\operatorname{sgn}(g)\,|g|^{q-1}\ind_{\{|g|\le n\}}$ for $p>1$, and on
+$\operatorname{sgn}(g)\,\ind_{\{|g|>\|\varphi\|\}}$ for $p=1$. This gives
+$\|g\|_q\le\|\varphi\|$.
+
+\emph{All of $L^p$.} Both sides of $\varphi(f)=\int fg\,d\mu$ are continuous in $f$,
+and the simple functions are dense in $L^p$.
+
+\emph{$\sigma$-finite $\mu$.} Do this on sets $X_n\uparrow X$ of finite measure, and
+glue the densities.
+\end{essproof}
+
+\begin{esspitfall}
+\emph{The dual of $L^\infty$ is not $L^1$.} On $\ell^\infty$ there is a bounded
+linear functional $\varphi$ with $\varphi(x)=\lim_nx_n$ for every convergent
+sequence $x$ (Hahn--Banach theorem). If $\varphi(x)=\sum_nx_ng_n$ with
+$g\in\ell^1$, the sequence $e_n$, with $1$ in place $n$ and $0$ elsewhere, gives
+$g_n=\varphi(e_n)=0$ for every $n$; but $\varphi(1,1,\dots)=1$
+(Section~\bk{lp:sec:duality}).
+
+\emph{For $p=1$, $\sigma$-finiteness cannot be dropped.} On one point $a$ with
+$\mu(\{a\})=\infty$, $L^1(\mu)=\{0\}$, but $L^\infty(\mu)\ne\{0\}$: different $g$
+give the same functional $0$ (p.~\pageref*{book-lp:box:dual-sigma-finite}).
+\end{esspitfall}
+
+\Needspace{17\baselineskip}
 \begin{essexercises}
 \begin{tight}
-  \item \exr{lp:exr:regression}: for $X,Y\in L^2$ on a probability space, with
-        $\operatorname{Var}(X)>0$, the $a,b\in\R$ minimising $\E[(Y-a-bX)^2]$
-        are $b=\operatorname{Cov}(X,Y)/ \operatorname{Var}(X)$, $a=\E[Y]-b\E[X]$
-        (\stars{3}).
-  \item \exr{lp:exr:interpolation}: for $1\le p<r<q<\infty$ and
-        $\frac1r=\frac\theta p+\frac{1-\theta}q$ with $\theta\in(0,1)$,
-        $\|f\|_r\le\|f\|_p^\theta\|f\|_q^{1-\theta}$, hence $L^p\cap
-        L^q\subset L^r$ (\stars{2}).
-  \item \exr{lp:exr:limit}: on a finite measure space, for $f\in L^\infty$,
-        $\|f\|_p\to\|f\|_\infty$ as $p\to\infty$ (\stars{2}).
-  \item \exr{lp:exr:powers}: for $1\le p<q\le\infty$ there are $f\in
-        L^p(\R)\setminus L^q(\R)$ and $g\in L^q(\R)\setminus L^p(\R)$, so
-        there is no inclusion between $L^p(\R)$ and $L^q(\R)$ (\stars{2}).
+  \item \exr{lp:exr:powers} (\stars{2}): for $1\le p<q\le\infty$ neither of
+        $L^p(\R)$ and $L^q(\R)$ contains the other. For $q<\infty$,
+        $x^{-1/q}\ind_{(0,1]}$ is in $L^p$ and not in $L^q$; for every $q$,
+        $x^{-1/p}\ind_{[1,\infty)}$ is in $L^q$ and not in $L^p$.
+  \item \exr{lp:exr:inclusions} (\stars{2}): for sequences and
+        $1\le p<q\le\infty$, $\|x\|_q\le\|x\|_p$, so $\ell^p\subset\ell^q$.
+  \item \exr{lp:exr:limit} (\stars{2}): if $\mu(X)<\infty$ and $f\in L^\infty$,
+        then $\|f\|_p\to\|f\|_\infty$ as $p\to\infty$.
+  \item \exr{lp:exr:interpolation} (\stars{1}): for $1\le p<r<q<\infty$ and
+        $\frac1r=\frac\theta p+\frac{1-\theta}q$ with $0<\theta<1$,
+        $\|f\|_r\le\|f\|_p^\theta\|f\|_q^{1-\theta}$; hence
+        $L^p\cap L^q\subset L^r$.
+  \item \exr{lp:exr:infinity} (\stars{1}): every continuous $g\colon\R\to\R$ has
+        $\|\ind_{[0,\infty)}-g\|_\infty\ge\frac12$; so continuous functions are
+        not dense in $L^\infty(\R)$.
+  \item \exr{lp:exr:regression} (\stars{3}): the best affine approximation $a+bX$ of
+        $Y$ in $L^2$ has $b=\operatorname{Cov}(X,Y)/\operatorname{Var}(X)$ and
+        $a=\E[Y]-b\,\E[X]$. On $[0,1]$ the function $x^2$ is best approximated by
+        $x-\frac16$.
+  \item \exr{lp:exr:holder-r} (\stars{1}): for $1\le r<\infty$, $p,q\in(r,\infty)$
+        and $\frac1r=\frac1p+\frac1q$, $\|fg\|_r\le\|f\|_p\|g\|_q$.
 \end{tight}
 \end{essexercises}
