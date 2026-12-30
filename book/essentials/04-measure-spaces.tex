@@ -89,8 +89,9 @@ extends $\mu_0$.
 
 \begin{essmethod}[3]{construct a measure}
 \begin{steps}
-  \item Choose an algebra of simple sets: finite unions of intervals
-        $(a,b]$, of boxes, or of cylinder sets.
+  \item Choose an algebra of simple sets: the finite disjoint unions of
+        intervals $(a,b]$ with $-\infty\le a\le b\le+\infty$ (where
+        $(a,+\infty]$ means $(a,+\infty)$), or the cylinder sets.
   \item Define $\mu_0$ on it by a formula, and check that it is a
         premeasure. Finite additivity is usually easy; countable
         additivity is the real work, usually done with a compactness
@@ -148,7 +149,11 @@ $(a,b]$, the half-lines $(-\infty,x]$
 \begin{essthm}[3]{Lebesgue--Stieltjes measures}{measure-spaces:thm:stieltjes}
 Let $F\colon\R\to\R$ be increasing and right-continuous. There is a unique
 measure $\mu_F$ on $\mathcal B(\R)$ with $\mu_F((a,b])=F(b)-F(a)$ for all
-$a\le b$.
+real $a\le b$.
+
+Every measure on $\mathcal B(\R)$ that is finite on bounded sets is of this
+form, and $F$ is then determined up to an additive constant
+(\bk{measure-spaces:prop:all-stieltjes}).
 \end{essthm}
 
 \begin{essthm}[2]{Atoms and jumps}{measure-spaces:prop:atoms}
@@ -183,6 +188,10 @@ on the null Cantor set (\bk{measure-spaces:ex:cantor-measure}).
         $\{1,2,3,4\}$, $\delta_1+\delta_3$ and $\delta_2+\delta_4$ agree on
         $\{1,2\}$, $\{2,3\}$ and on the whole space, but they are
         different measures (\exr{measure-spaces:exr:not-unique}).
+  \item Uniqueness also needs sets of finite measure in the family that is
+        used. On $\mathcal B(\R)$, $\mu(E)=\#(E\cap\Q)$ and $2\mu$ are
+        $\sigma$-finite and agree on all intervals $(a,b]$, where both are
+        $\infty$ if $a<b$; but $\mu(\{0\})=1\ne2$.
   \item Continuity from above needs a set of finite measure: for counting
         measure on $\N$, $E_n=\{n,n+1,\dots\}$ decreases to $\varnothing$
         while $\#(E_n)=\infty$ (\exr{measure-spaces:exr:counting}).
