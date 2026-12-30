@@ -11,34 +11,51 @@
 \toprule
 Axler & The book \\
 \midrule
-4A Markov's inequality (4.1) &
-  Proposition~\bookref{expectation:prop:chebyshev} \\
-4A Vitali covering lemma (4.4), maximal function (4.6), Hardy--Littlewood
-  maximal inequality (4.8) &
-  Lemma~\bookref{differentiation:lem:vitali-finite},
+4A Markov's inequality (4.1), Chebyshev's inequality (Exercise 4A.2) &
+  Proposition~\bookref{integral:prop:first}(iii),
+  Proposition~\bookref{expectation:prop:chebyshev} (for random variables) \\
+4A Vitali covering lemma (4.4) &
+  Lemma~\bookref{differentiation:lem:vitali-finite} \\
+4A Hardy--Littlewood maximal function (4.6), its value for $\chi_{[0,1]}$
+  (4.7) &
   Definition~\bookref{differentiation:def:maximal},
+  Lemma~\bookref{differentiation:lem:open},
+  Exercise~\bookref{differentiation:exr:maximal-indicator} \\
+4A Hardy--Littlewood maximal inequality (4.8) &
   Theorem~\bookref{differentiation:thm:maximal} \\
-4B Lebesgue differentiation theorem (4.10, 4.19), fundamental theorem
-  of calculus at continuity points (4.17) &
-  Theorems~\bookref{differentiation:thm:ldt},
-  \bookref{differentiation:thm:ftc1} \\
-4B No set fills half of each interval (4.20), local averages (4.21) &
-  Exercise~\bookref{differentiation:exr:half} \\
-4B Density, Lebesgue density theorem (4.22--4.24), a ``bad'' Borel set
-  (4.25) &
+4B Lebesgue differentiation theorem, first version (4.10), averages (4.21) &
+  Theorem~\bookref{differentiation:thm:ldt} \\
+4B Derivative of an integral (4.17, 4.19) &
+  Theorem~\bookref{differentiation:thm:ftc1} \\
+4B No set fills half of each interval $[0,b]$ (4.20) &
+  Exercise~\bookref{differentiation:exr:half} (for all bounded intervals) \\
+4B Density, Lebesgue density theorem (4.22--4.24) &
   Definition~\bookref{differentiation:def:lebesgue-point},
   Corollary~\bookref{differentiation:cor:density} \\
+4B A ``bad'' Borel set (4.25) &
+  not in the book; see Exercise~2E.12 of this guide \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
 \section{What Axler does differently}
 
-\paragraph{One dimension, centred intervals.} Axler works on $\R$ with the
-centred maximal function $h^*(b)=\sup_{t>0}\frac1{2t}\int_{b-t}^{b+t}|h|$
-and the constant $3$ of the finite Vitali lemma. The book does the same
-in $\R^d$ with balls and the constant $3^d$
-(Theorem~\bookref{differentiation:thm:maximal}).
+\paragraph{One dimension.} Axler works on $\R$, with intervals centred at $b$:
+\[
+  h^*(b)=\sup_{t>0}\frac1{2t}\int_{b-t}^{b+t}|h| ,
+\]
+and with the constant $3$ of his covering lemma 4.4. The book works in $\R^d$
+with balls centred at the point; the constant is $3^d$
+(Theorem~\bookref{differentiation:thm:maximal}). For $d=1$ the two texts say the
+same.
+
+\paragraph{Two ways to finish the proof of the differentiation theorem.} Both
+texts compare $f$ with continuous functions and control the error with the
+maximal inequality. Axler takes continuous functions $h_k$ with
+$\|f-h_k\|_1<\frac{\delta}{k2^k}$ and shows that the averages of $|f-f(b)|$ tend
+to $0$ outside a set of measure less than $4\delta$. The book bounds, for each
+fixed $t>0$, the set where the $\limsup$ of these averages exceeds $2t$
+(Theorem~\bookref{differentiation:thm:ldt}, Step~4).
 
 \paragraph{The chapter stops at Lebesgue's differentiation theorem.}
 Axler proves that $x\mapsto\int_{-\infty}^xf$ is differentiable almost
@@ -46,106 +63,200 @@ everywhere with derivative $f$ (4.19), and the density theorem (4.24). He
 does not treat Lebesgue's theorem on monotone functions, functions of
 bounded variation, or absolutely continuous functions and the second
 fundamental theorem of calculus. The book does
-(Sections~\bookref{differentiation:sec:monotone}--
+(Sections~\bookref{differentiation:sec:monotone}--%
 \bookref{differentiation:sec:ac}).
 
 \paragraph{The opening question.} Axler motivates the chapter by asking
 whether some measurable $E\subset[0,1]$ satisfies $|E\cap[0,b]|=\frac b2$
-for all $b$; 4.20 answers no, as a corollary of the differentiation
-theorem. The ``bad Borel set'' 4.25, which meets every interval in a set
-of positive measure but not of full measure, is the construction used in
-the solution of Exercise~2E.12 of this guide.
+for all $b\in[0,1]$. The answer is no (4.20), a consequence of the
+differentiation theorem.
+
+Compare this with the ``bad'' Borel set 4.25: it meets every non-empty bounded
+open interval $I$ in a set of positive measure smaller than $|I|$. The
+\emph{proportion} $|E\cap I|/|I|$ can lie strictly between $0$ and $1$ for every
+$I$; it cannot be $\frac12$ for every $I$. The solution of Exercise~2E.12 in
+this guide constructs such a set.
 
 \section{Points to watch}
 
 \begin{pitfall}[Integrability hypotheses]
 \begin{itemize}
-  \item 4.6 defines $h^*$ for every Lebesgue measurable $h$, but $h^*$ is
-        then often identically $\infty$ (e.g.\ $h=1$ gives $h^*=1$, but
-        $h(x)=x^2$ gives $h^*=\infty$). The maximal inequality needs
-        $h\in\mathcal L^1(\R)$.
-  \item The differentiation theorems are stated for $f\in\mathcal
-        L^1(\R)$. They are local statements and hold for locally
-        integrable $f$ (Exercise~4B.4); the book states them for
-        $L^1_{\mathrm{loc}}$ from the start.
-  \item Density (4.22) is defined with \emph{symmetric} intervals
-        $(b-t,b+t)$. Density $1$ or $0$ at $b$ implies the same one-sided
-        densities (each half has measure at most $t$), a fact used in the
-        solution of Exercise~4B.10; a density strictly between $0$ and $1$
-        says nothing about the two sides separately.
+  \item 4.6 defines $h^*$ for every Lebesgue measurable $h$. For $h=1$ this
+        gives $h^*=1$. But $h^*$ may be $\infty$ everywhere: for $h(x)=x^2$ the
+        average over $[b-t,b+t]$ is $b^2+\frac{t^2}3$, which tends to $\infty$
+        with $t$. The maximal inequality 4.8 supposes $h\in\mathcal L^1(\R)$.
+  \item The differentiation theorems are stated for $f\in\mathcal L^1(\R)$. They
+        are local statements, and hold for every $f$ that is integrable on each
+        bounded interval: apply them to $f\chi_{(-n,n)}$ for each $n$
+        (compare Exercise~4B.4). The book states
+        Theorem~\bookref{differentiation:thm:ldt} for such functions from the
+        start.
+  \item If $f$ is integrable on no interval around $b$ (Exercise~3A.12), there
+        is no finite average, and $f^*(b)=\infty$ (Exercise~4B.5).
 \end{itemize}
+\end{pitfall}
+
+\begin{pitfall}[Density is two-sided]
+Density (4.22) is defined with the \emph{symmetric} intervals $(b-t,b+t)$. If
+the density at $b$ is $1$ or $0$, then the proportions of $E$ in $(b-t,b)$ and
+in $(b,b+t)$ also tend to $1$ or to $0$; the solution of Exercise~4B.10 proves
+it.
+
+A density strictly between $0$ and $1$ says nothing about the two sides
+separately. At $0$, the sets $[0,\infty)$ and $\bigcup_{n\ge1}\{x:
+\frac{2n+1}{2n(n+1)}<|x|\le\frac1n\}$ both have density $\frac12$: the first one
+fills one side, the second one about half of each side (Exercise~4B.9).
 \end{pitfall}
 
 \section{Exercises}
 
 \subsection*{Section 4A}
 
-\axhint{4A.1}{$\mu(\{|h|\ge c\})\le c^{-p}\int|h|^p\,d\mu$.}{Markov's
-inequality (4.1) applied to $|h|^p$ and $c^p$.}
+\axhint{4A.1}{For a measurable $h$ and $c,p>0$, show that
+$\mu(\{|h|\ge c\})\le c^{-p}\int|h|^p\,d\mu$.}{the sets $\{|h|\ge c\}$ and
+$\{|h|^p\ge c^p\}$ are equal. If $\int|h|^p\,d\mu<\infty$, apply Markov's
+inequality (4.1) to $|h|^p$ and $c^p$; otherwise there is nothing to prove.}
 
-\axhint{4A.2}{Chebyshev: if $\mu(X)=1$,
-$\mu(\{|h-\int h|\ge c\})\le c^{-2}\bigl(\int h^2-(\int h)^2\bigr)$.}{4A.1
-with $p=2$ applied to $h-\int h$, and expand the square using $\mu(X)=1$
-(if $\int h^2=\infty$ there is nothing to prove).}
+\axhint{4A.2}{(Chebyshev) If $\mu(X)=1$ and $h\in\mathcal L^1(\mu)$, show that
+$\mu(\{|h-\int h|\ge c\})\le c^{-2}\bigl(\int h^2-(\int h)^2\bigr)$ for
+$c>0$.}{write $a=\int h\,d\mu$. If $\int h^2=\infty$ there is nothing to prove.
+Otherwise Exercise~4A.1 with $p=2$ gives the bound $c^{-2}\int(h-a)^2$, and
+$\int(h-a)^2=\int h^2-2a\int h+a^2\mu(X)=\int h^2-a^2$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{4A.3}{Equality in Markov's inequality}
-If $h\in\mathcal L^1(\mu)$ and $\|h\|_1>0$, show that at most one $c>0$
-satisfies $\mu(\{|h|\ge c\})=\frac1c\|h\|_1$.
+Let $h\in\mathcal L^1(\mu)$ with $\|h\|_1>0$. Show that the equality
+$\mu(\{|h|\ge c\})=\frac1c\|h\|_1$ holds for at most one number $c>0$.
 \end{axexercise}
 \solutionhead
-If $c$ satisfies the equality, then $\int\bigl(|h|-c\chi_{\{|h|\ge c\}}
-\bigr)\,d\mu=0$ with a non-negative integrand, so $|h|=c\chi_{\{|h|\ge
-c\}}$ almost everywhere: $|h|$ takes only the values $0$ and $c$, almost
-everywhere. If $c_1<c_2$ both satisfied the equality, then $|h|\in\{0,c_1\}$
-and $|h|\in\{0,c_2\}$ almost everywhere, so $|h|=0$ almost everywhere,
-contradicting $\|h\|_1>0$.
+\emph{Step 1: what equality says about $h$.} Let $c>0$ be a number for which
+equality holds, and let $E=\{|h|\ge c\}$. The function $|h|-c\chi_E$ is
+non-negative: on $E$ it is $|h|-c\ge0$, outside $E$ it is $|h|$. Its integral is
+\[
+  \int\bigl(|h|-c\chi_E\bigr)\,d\mu=\|h\|_1-c\,\mu(E)=0 .
+\]
+A non-negative function with integral $0$ is $0$ almost everywhere
+(Exercise~3A.3); therefore $|h|=c\chi_E$ almost everywhere. So
+\[
+  |h(x)|\in\{0,c\}\qquad\text{for almost every }x .
+\]
+
+\emph{Step 2: two numbers are impossible.} Suppose that equality holds for $c_1$
+and for $c_2$, with $0<c_1<c_2$. By Step~1, for almost every $x$,
+\[
+  |h(x)|\in\{0,c_1\}\cap\{0,c_2\}=\{0\}.
+\]
+Hence $\|h\|_1=0$, against the hypothesis.
+
+\emph{Example.} For $h=5\chi_A$ with $0<\mu(A)<\infty$, equality holds for
+$c=5$: both sides are $\mu(A)$. By the exercise it holds for no other $c$.
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{4A.4}{The constant $3$ is sharp}
 Show that $3$ cannot be replaced by a smaller constant in the Vitali
-covering lemma.
+covering lemma 4.4.
 \end{axexercise}
 \solutionhead
-Let $c<3$ and $0<\delta<3-c$. Take $I_1=(-1,1)$ and $I_2=(1-\delta,
-3-\delta)$, two intervals of length $2$ that overlap. A disjoint sublist
-has one element. The union is $(-1,3-\delta)$. The interval $c*I_1=(-c,c)$
-misses points near $3-\delta>c$, and $c*I_2=(2-\delta-c,2-\delta+c)$
-misses points near $-1<2-\delta-c$. So no disjoint sublist works with the
-constant $c$.
+For a bounded open interval $I$ and $c>0$, let $c*I$ be the open interval with
+the same centre as $I$ and $c$ times its length. Let $0<c<3$. We look for two
+intervals $I_1,I_2$ that meet, such that neither $c*I_1$ nor $c*I_2$ contains
+$I_1\cup I_2$.
 
-\axhint{4A.5}{The step left to the reader in the proof of 4.4.}{if two
-intervals meet and $|I|\le|J|$, then $I\subset3*J$: every point of $I$ is
-within $|I|\le|J|$ of a point of $J$.}
+Choose $\delta$ with $0<\delta<1$ and $\delta<3-c$, and let
+\[
+  I_1=(-1,1),\qquad I_2=(1-\delta,3-\delta).
+\]
+Both have length $2$; they meet, because $1-\delta<1$; and
+$I_1\cup I_2=(-1,3-\delta)$. The centres are $0$ and $2-\delta$, so
+\[
+  c*I_1=(-c,\,c),\qquad c*I_2=(2-\delta-c,\ 2-\delta+c).
+\]
 
-\axhint{4A.6}{Verify $(\chi_{[0,1]})^*$ in Example~4.7.}{for $b\le0$ the
-average over $[b-t,b+t]$ is $\frac{\min(b+t,1)}{2t}$ for $t\ge-b$: it
-increases up to $t=1-b$ and then decreases; similarly for $b\ge1$. See
-also Exercise~\bookref{differentiation:exr:maximal-indicator} of the
-book.}
+\emph{$c*I_1$ is not enough.} Since $c<3-\delta$, the points of
+$(-1,3-\delta)$ close to $3-\delta$ are not in $c*I_1$.
+
+\emph{$c*I_2$ is not enough.} Since $\delta<3-c$, we have $2-\delta-c>-1$. So
+the points of $(-1,3-\delta)$ close to $-1$ are not in $c*I_2$.
+
+\emph{Conclusion.} The intervals $I_1$ and $I_2$ meet, so a disjoint sublist of
+$I_1,I_2$ has at most one element. For none of these sublists do the enlarged
+intervals cover $I_1\cup I_2$; therefore the lemma is false with the constant
+$c$.
+
+For instance, for $c=2.8$ and $\delta=0.1$ the union is $(-1,2.9)$, while
+$c*I_1=(-2.8,2.8)$ and $c*I_2=(-0.9,4.7)$.
+
+\axhint{4A.5}{Complete the proof of 4.4: if two bounded open intervals $I$ and
+$J$ meet and $|I|\le|J|$, then $I\subset3*J$.}{let $q$ be the centre of $J$ and
+$z\in I\cap J$. For $x\in I$ we have $|x-z|<|I|\le|J|$ and
+$|z-q|<\frac12|J|$. So $|x-q|<\frac32|J|$, which says that $x\in3*J$.}
+
+\axhint{4A.6}{Verify the formula of Example~4.7 for $(\chi_{[0,1]})^*$.}{if
+$0<b<1$, small intervals around $b$ lie in $[0,1]$. Let $b\le0$. The average
+over $[b-t,b+t]$ is $0$ for $t\le-b$. For $-b\le t\le1-b$ it is
+$\frac{b+t}{2t}=\frac12+\frac b{2t}$, which increases (in the wide sense) with
+$t$; for $t\ge1-b$ it is $\frac1{2t}$, which decreases. So the best $t$ is
+$1-b$. For $b\ge1$ use the symmetry $x\mapsto1-x$. See also
+Exercise~\bookref{differentiation:exr:maximal-indicator} of the book.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{4A.7}{Maximal function of two indicators}
 Find $h^*$ for $h=\chi_{[0,1]\cup[2,3]}$.
 \end{axexercise}
 \solutionhead
-Since $h(3-x)=h(x)$, $h^*(3-b)=h^*(b)$; we compute for $b\le\frac32$. Let
-$m(t)=|[b-t,b+t]\cap([0,1]\cup[2,3])|$, so $h^*(b)=\sup_tm(t)/(2t)$.
+For $b\in\R$ and $t>0$ let
+\[
+  m(t)=\bigl|[b-t,b+t]\cap([0,1]\cup[2,3])\bigr|,\qquad
+  A(t)=\frac{m(t)}{2t},\qquad\text{so that}\qquad h^*(b)=\sup_{t>0}A(t).
+\]
 
-If $0<b<1$, small $t$ give average $1$, so $h^*(b)=1$.
+\emph{Symmetry.} Since $h(3-x)=h(x)$, we have $h^*(3-b)=h^*(b)$. So it is enough
+to treat $b\le\frac32$.
 
-If $b\le0$: $m(t)/(2t)$ is $0$ for $t\le-b$, then $\frac{t+b}{2t}$
-(increasing) up to $t=1-b$, then $\frac1{2t}$ (decreasing) up to $t=2-b$,
-then $\frac{t+b-1}{2t}$ (increasing) up to $t=3-b$, then $\frac1t$
-(decreasing). The supremum is $\max\bigl(\frac1{2(1-b)},\frac1{3-b}\bigr)$,
-which is the first for $-1\le b\le0$ and the second for $b\le-1$.
+\emph{Case $0<b<1$.} For small $t$ the interval $[b-t,b+t]$ lies in $[0,1]$ and
+$A(t)=1$. An average of $h$ is at most $1$. So $h^*(b)=1$.
 
-If $1\le b\le\frac32$: the breakpoints are $b-1\le2-b\le b\le3-b$. The
-average increases on $[b-1,2-b]$ ($\frac{t-b+1}{2t}$) and on $[2-b,b]$
-($\frac{2t-1}{2t}$), then decreases ($\frac{t+b-1}{2t}$, then $\frac1t$).
-The maximum is at $t=b$, where $m=1+(2b-2)$: $h^*(b)=1-\frac1{2b}$.
+\emph{Case $b\le0$.} When $t$ grows, the right endpoint $b+t$ goes through $0$,
+$1$, $2$ and $3$, for $t=-b$, $1-b$, $2-b$ and $3-b$. The left endpoint stays
+$\le0$. So
+\[
+  A(t)=\begin{cases}
+  0,& 0<t\le-b,\\[2pt]
+  \dfrac{t+b}{2t}=\dfrac12-\dfrac{-b}{2t},& -b\le t\le1-b,\\[8pt]
+  \dfrac1{2t},& 1-b\le t\le2-b,\\[8pt]
+  \dfrac{t+b-1}{2t}=\dfrac12-\dfrac{1-b}{2t},& 2-b\le t\le3-b,\\[8pt]
+  \dfrac2{2t}=\dfrac1t,& t\ge3-b.
+  \end{cases}
+\]
+Here $-b\ge0$ and $1-b>0$; so $A$ does not decrease on the second piece,
+decreases on the third, increases on the fourth and decreases on the last.
+The supremum is therefore attained at $t=1-b$ or at $t=3-b$:
+\[
+  h^*(b)=\max\Bigl(\frac1{2(1-b)},\,\frac1{3-b}\Bigr).
+\]
+The first number is the larger one if and only if $3-b\ge2(1-b)$, that is,
+$b\ge-1$.
 
-Altogether, using the symmetry,
+\emph{Case $1\le b\le\frac32$.} The interval $[b-t,b+t]$ reaches the point $1$
+for $t=b-1$, the point $2$ for $t=2-b$, the point $0$ for $t=b$ and the point
+$3$ for $t=3-b$. For these $b$,
+\[
+  0\le b-1\le2-b\le b\le3-b .
+\]
+Between these values of $t$,
+\[
+  A(t)=\begin{cases}
+  0,& 0<t\le b-1,\\[2pt]
+  \dfrac{1-(b-t)}{2t}=\dfrac12-\dfrac{b-1}{2t},& b-1\le t\le2-b,\\[8pt]
+  \dfrac{(1-b+t)+(b+t-2)}{2t}=1-\dfrac1{2t},& 2-b\le t\le b,\\[8pt]
+  \dfrac{1+(b+t-2)}{2t}=\dfrac12+\dfrac{b-1}{2t},& b\le t\le3-b,\\[8pt]
+  \dfrac1t,& t\ge3-b.
+  \end{cases}
+\]
+Since $b-1\ge0$, $A$ does not decrease up to $t=b$ and does not increase after
+$t=b$. Therefore $h^*(b)=A(b)=1-\frac1{2b}$.
+
+\emph{Result.} With the symmetry,
 \[
   h^*(b)=\begin{cases}
   \frac1{3-b},& b\le-1,\\[2pt]
@@ -157,146 +268,334 @@ Altogether, using the symmetry,
   \frac1b,& b\ge4.
   \end{cases}
 \]
-(For $b\le-1$ the best interval reaches across both blocks; between the
-blocks the best interval is centred at $b$ and just reaches $0$ or $3$.)
 
-\axhint{4A.8}{$h^*$ for $h(x)=x$ on $[0,1]$, $0$ elsewhere.}{the same
-case analysis gives $h^*(b)=\frac1{4(1-b)}$ for $b\le\frac12$, $h^*(b)=b$
-for $\frac12\le b<1$, and $h^*(b)=\frac12\bigl(b-\sqrt{b^2-1}\bigr)$ for
-$b\ge1$ (the best $t$ is $\sqrt{b^2-1}$).}
+For $b\le-1$ the best interval $[b-t,b+t]$ reaches across both blocks. Between
+the blocks, for $1\le b\le\frac32$, it is $[0,2b]$, which just reaches the point
+$0$. The function $h^*$ is drawn in \cref{ax:fig:two-blocks}.\withnextfigure
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=2.9cm]
+  \draw[->] (-3.2,0) -- (6.4,0) node[right] {$b$};
+  \draw[->] (0,0) -- (0,1.22);
+  \draw[bookaccent,line width=2.4pt] (0,0) -- (1,0);
+  \draw[bookaccent,line width=2.4pt] (2,0) -- (3,0);
+  \draw[bookpitfall,thick] plot[domain=-3:-1,samples=40] (\x,{1/(3-\x)});
+  \draw[bookpitfall,thick] plot[domain=-1:0,samples=40] (\x,{1/(2*(1-\x))});
+  \draw[bookpitfall,thick] (0,1) -- (1,1);
+  \draw[bookpitfall,thick] plot[domain=1:1.5,samples=30] (\x,{1-1/(2*\x)});
+  \draw[bookpitfall,thick] plot[domain=1.5:2,samples=30] (\x,{1-1/(2*(3-\x))});
+  \draw[bookpitfall,thick] (2,1) -- (3,1);
+  \draw[bookpitfall,thick] plot[domain=3:4,samples=40] (\x,{1/(2*(\x-2))});
+  \draw[bookpitfall,thick] plot[domain=4:6,samples=40] (\x,{1/\x});
+  \foreach \x in {0,1,2,3} {
+    \draw[bookpitfall,fill=white] (\x,1) circle (1.4pt);
+    \fill[bookpitfall] (\x,0.5) circle (1.4pt);}
+  \draw[dotted] (1.5,0) -- (1.5,0.6667) -- (0,0.6667);
+  \draw[dotted] (-1,0) -- (-1,0.25);
+  \draw[dotted] (4,0) -- (4,0.25);
+  \foreach \x in {-3,-2,-1,1,2,3,4,5}
+    \node[below,font=\scriptsize] at (\x,-0.02) {$\x$};
+  \node[below,font=\scriptsize] at (0,-0.02) {$0$};
+  \node[below,font=\scriptsize] at (1.5,-0.02) {$\frac32$};
+  \node[left,font=\scriptsize] at (0,0.6667) {$\frac23$};
+  \node[left,font=\scriptsize] at (-0.05,0.5) {$\frac12$};
+  \node[left,font=\scriptsize] at (-0.05,1) {$1$};
+  \node[bookpitfall,font=\small] at (3.6,0.52) {$h^*$};
+\end{tikzpicture}
+\caption{The maximal function $h^*$ (red) of $h=\chi_{[0,1]\cup[2,3]}$; the two
+intervals where $h=1$ are the blue bars on the axis. At the four points
+$0,1,2,3$ the value of $h^*$ is $\frac12$ (red dots). The formula changes at
+$b=-1$ and at $b=4$, where a window that contains one block and a window that
+contains both give the same average $\frac14$. Between the blocks the largest
+value is $h^*(\frac32)=\frac23$.}
+\label{ax:fig:two-blocks}
+\end{figure}
 
-\axhint{4A.9}{$\{h^*>c\}$ is open.}{if the average over $[b-t,b+t]$
-exceeds $c$, then for $b'$ near $b$ the interval centred at $b'$ of
-radius $t+|b'-b|$ contains it and still has average $>c$.}
+\axhint{4A.8}{Find $h^*$ for the function with $h(x)=x$ on $[0,1]$ and $0$
+elsewhere.}{let $A(t)$ be the average over $[b-t,b+t]$. For $b\le\frac12$ the
+best $t$ is $1-b$, and $h^*(b)=\frac1{4(1-b)}$ (for $0<b\le\frac12$ the average
+is $b$ for small $t$, and $b\le\frac1{4(1-b)}$ because $4b(1-b)\le1$). For
+$\frac12\le b<1$, $A(t)=b$ for $t\le1-b$, then $A$ decreases, so $h^*(b)=b$. For
+$b\ge1$, $A(t)=\frac{1-(b-t)^2}{4t}$ on $[b-1,b]$, with its largest value at
+$t=\sqrt{b^2-1}$; so $h^*(b)=\frac12\bigl(b-\sqrt{b^2-1}\bigr)$ (for $b=1$ the
+value $\frac12$ is the limit as $t\downarrow0$).}
 
-\axhint{4A.10}{If $h\ge0$ is increasing, is $h^*$ increasing?}{yes: for
-$b_1<b_2$, $h(x)\le h(x+b_2-b_1)$, so each average around $b_1$ is at most
-the average of the same radius around $b_2$.}
+\axhint{4A.9}{For a Lebesgue measurable $h$ and $c\in\R$, show that $\{h^*>c\}$
+is open.}{if $c<0$ this set is $\R$. Let $c\ge0$ and $h^*(b)>c$: there is $t>0$
+with $\int_{b-t}^{b+t}|h|>2tc$, and then $s>t$ with
+$\int_{b-t}^{b+t}|h|>2sc$. If $|a-b|<s-t$, then $[b-t,b+t]\subset[a-s,a+s]$, so
+the average over $[a-s,a+s]$ is greater than $c$.}
 
-\axhint{4A.11}{$h^*$ finite everywhere but unbounded.}{$h=\sum_nn
-\chi_{[n,n+1/n]}$: averages over long intervals stay bounded (each block
-has integral $1$), while $h^*(n)\ge\frac n2$.}
+\axhint{4A.10}{If $h\colon\R\to[0,\infty)$ is increasing, is $h^*$ increasing?
+Prove it or give a counterexample.}{yes. Let $b_1<b_2$ and $d=b_2-b_1$. Then
+$h(x)\le h(x+d)$, so for every $t>0$ the average of $h$ over $[b_1-t,b_1+t]$ is
+at most the average of $x\mapsto h(x+d)$ over this interval, which is the
+average of $h$ over $[b_2-t,b_2+t]$.}
 
-\axhint{4A.12}{$|\{h^*=\infty\}|=0$ for $h\in\mathcal L^1(\R)$.}{the set
-is in $\{h^*>c\}$ for every $c$, of measure $\le\frac3c\|h\|_1$.}
+\axhint{4A.11}{Find a Borel measurable $h\colon\R\to[0,\infty)$ such that $h^*$
+is finite at every point but not bounded.}{take $h=\sum_{n\ge1}n
+\chi_{[n,n+1/n]}$; each term has integral $1$. An interval $[b-t,b+t]$ with
+$t\ge1$ meets at most $2t+2$ of the blocks, so its average is at most
+$\frac{2t+2}{2t}\le2$. For $t\le1$ the average is at most the largest value of
+$h$ on $[b-1,b+1]$. So $h^*(b)<\infty$. And $t=\frac1n$ shows that
+$h^*(n)\ge\frac n2$.}
+
+\axhint{4A.12}{Show that $|\{h^*=\infty\}|=0$ for $h\in\mathcal L^1(\R)$.}{this
+set is contained in $\{h^*>c\}$ for every $c>0$. By 4.8 its measure is at most
+$\frac3c\|h\|_1$; let $c\to\infty$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{4A.13}{Infinite maximal function at every rational}
 Find $h\in\mathcal L^1(\R)$ with $h^*(b)=\infty$ for every $b\in\Q$.
 \end{axexercise}
 \solutionhead
-Let $r_1,r_2,\dots$ list $\Q$ and $g=\sum_k2^{-k}|x-r_k|^{-1/2}
-\chi_{(r_k-1,r_k+1)}$. Each term has integral $2^{-k}\cdot4$, so
-$\int g=4$ (Exercise~3A.10), and $g$ is finite almost everywhere; let
-$h=g$ where $g<\infty$ and $h=0$ elsewhere. Then $h\in\mathcal L^1(\R)$,
-and for $b=r_k$ and $0<t<1$,
-\[
-  \frac1{2t}\int_{r_k-t}^{r_k+t}|h|\ge\frac{2^{-k}}{2t}\int_{-t}^t
-  |y|^{-1/2}\,dy=\frac{2^{-k}\cdot4\sqrt t}{2t}=\frac{2^{1-k}}{\sqrt t}
-  \to\infty\quad(t\to0).
-\]
-So $h^*(r_k)=\infty$. By Exercise~4A.12 this can only happen on a null set,
-and here it happens on a dense one.
+We put at each rational number a singularity that is integrable, but whose
+averages over small intervals tend to $\infty$.
 
-\axhint{4A.14}{$|\{h^*\ge c\}|\le\frac3c\|h\|_1$.}{$\{h^*\ge c\}\subset
-\{h^*>c'\}$ for $c'<c$; let $c'\uparrow c$.}
+\emph{One singularity.} Let $s(y)=|y|^{-1/2}$ for $0<|y|<1$, and $s(y)=0$
+otherwise. For $0<t\le1$, by monotone convergence (3.11) and 3.34,
+\[
+  \int_{-t}^ts=2\lim_{\eps\downarrow0}\int_\eps^ty^{-1/2}\,dy
+  =2\lim_{\eps\downarrow0}\bigl(2\sqrt t-2\sqrt\eps\bigr)=4\sqrt t .
+\]
+
+\emph{The function $h$.} Let $r_1,r_2,\dots$ be a list of the rational numbers
+and
+\[
+  g(x)=\sum_{k=1}^{\infty}2^{-k}s(x-r_k)\in[0,\infty].
+\]
+By Exercise~3A.10 and the first computation with $t=1$,
+$\int g=\sum_k2^{-k}\cdot4=4$. So $g$ is finite almost everywhere. Let
+$h=g$ where $g<\infty$ and $h=0$ elsewhere. Then $h=g$ almost everywhere, so
+$\int|h|=4$ and $h\in\mathcal L^1(\R)$.
+
+\emph{The maximal function at $r_k$.} Let $0<t<1$. We keep only the $k$-th term
+of the sum:
+\[
+  \frac1{2t}\int_{r_k-t}^{r_k+t}|h|=\frac1{2t}\int_{r_k-t}^{r_k+t}g
+  \ge\frac{2^{-k}}{2t}\int_{-t}^ts=\frac{2^{-k}\cdot4\sqrt t}{2t}
+  =\frac{2^{1-k}}{\sqrt t}.
+\]
+The right side tends to $\infty$ as $t\downarrow0$; therefore
+$h^*(r_k)=\infty$ for every $k$.
+
+By Exercise~4A.12 the set $\{h^*=\infty\}$ is null for every
+$h\in\mathcal L^1(\R)$. Here it is null and dense.
+
+\axhint{4A.14}{For $h\in\mathcal L^1(\R)$ and $c>0$, show that
+$|\{h^*\ge c\}|\le\frac3c\|h\|_1$.}{for $0<a<c$ the set $\{h^*\ge c\}$ is
+contained in $\{h^*>a\}$, so its measure is at most $\frac3a\|h\|_1$ (4.8). Let
+$a\uparrow c$.}
 
 \subsection*{Section 4B}
 
-\axhint{4B.1}{$\frac1{2t}\int_{b-t}^{b+t}|f-f_{[b-t,b+t]}|\to0$ almost
-everywhere.}{$|f-f_I|\le|f-f(b)|+|f(b)-f_I|$ and $|f(b)-f_I|\le
-\frac1{|I|}\int_I|f-f(b)|$; use 4.10.}
+For $f\in\mathcal L^1(\R)$ and an interval $I$ with $0<|I|<\infty$, Axler writes
+$f_I=\frac1{|I|}\int_If$ for the average of $f$ over $I$.
 
-\axhint{4B.2}{The same over all intervals of length $t$ containing $b$.}{such
-an interval lies in $(b-t,b+t)$, of twice its length; the bound of
-Exercise~4B.1 costs a factor $4$.}
+\axhint{4B.1}{For $f\in\mathcal L^1(\R)$, show that
+$\frac1{2t}\int_{b-t}^{b+t}|f-f_{[b-t,b+t]}|\to0$ as $t\downarrow0$, for almost
+every $b$.}{let $I=[b-t,b+t]$. Then
+$|f(b)-f_I|=\bigl|\frac1{|I|}\int_I(f(b)-f)\bigr|\le\frac1{|I|}\int_I|f-f(b)|$,
+and $|f-f_I|\le|f-f(b)|+|f(b)-f_I|$. So the average of $|f-f_I|$ over $I$ is at
+most twice the average of $|f-f(b)|$; use 4.10.}
+
+\axhint{4B.2}{The same for all intervals $I$ of length $t$ that contain $b$:
+the supremum over $I$ of $\frac1{|I|}\int_I|f-f_I|$ tends to $0$ as
+$t\downarrow0$, for almost every $b$.}{as in Exercise~4B.1,
+$\frac1{|I|}\int_I|f-f_I|\le\frac2{|I|}\int_I|f-f(b)|$. Such an interval $I$
+lies in $[b-t,b+t]$, which has the length $2t=2|I|$. So the supremum is at most
+$4\cdot\frac1{2t}\int_{b-t}^{b+t}|f-f(b)|$; use 4.10.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{4B.3}{Lebesgue points in the square mean}
-If $f^2\in\mathcal L^1(\R)$, show that $\frac1{2t}\int_{b-t}^{b+t}
-|f-f(b)|^2\to0$ for almost every $b$.
+Let $f\colon\R\to\R$ be Lebesgue measurable with $f^2\in\mathcal L^1(\R)$. Show
+that, for almost every $b\in\R$,
+\[
+  \lim_{t\downarrow0}\frac1{2t}\int_{b-t}^{b+t}|f-f(b)|^2=0 .
+\]
 \end{axexercise}
 \solutionhead
-For each rational $q$ and integer $n$, $(f-q)^2\chi_{(-n,n)}\le
-2f^2+2q^2\chi_{(-n,n)}$ is integrable. By 4.10 (applied to it), for almost
-every $b\in(-n,n)$,
+The function $|f-f(b)|^2$ changes with $b$, so 4.21 cannot be applied to it. We
+replace the number $f(b)$ by a rational number $q$: there are only countably
+many of them.
+
+\emph{Step 1: a fixed rational $q$.} Let $q\in\Q$ and $n\in\Z^+$. By the
+inequality $(u+v)^2\le2u^2+2v^2$,
 \[
-  \frac1{2t}\int_{b-t}^{b+t}(f-q)^2\to(f(b)-q)^2\qquad(t\to0).
+  (f-q)^2\chi_{(-n,n)}\le2f^2+2q^2\chi_{(-n,n)} ,
 \]
-Discarding countably many null sets, this holds at almost every $b$ for
-all rationals $q$ at once. At such a $b$, by $(u+v)^2\le2u^2+2v^2$,
+so the left side is in $\mathcal L^1(\R)$. If $b\in(-n,n)$ and $t$ is small, the
+interval $[b-t,b+t]$ lies in $(-n,n)$. By 4.21, for almost every $b\in(-n,n)$,
 \[
-  \frac1{2t}\int_{b-t}^{b+t}|f-f(b)|^2\le\frac2{2t}\int_{b-t}^{b+t}
-  (f-q)^2+2(q-f(b))^2\to4(q-f(b))^2,
+  \lim_{t\downarrow0}\frac1{2t}\int_{b-t}^{b+t}(f-q)^2=(f(b)-q)^2 .\qquad(*)
 \]
-and $q$ can be taken as close to $f(b)$ as we like.
 
-\axhint{4B.4}{4.19 holds when only $\int_{-\infty}^x|f|<\infty$ for all
-$x$.}{apply 4.19 to $f\chi_{(-\infty,n)}\in\mathcal L^1(\R)$; its
-indefinite integral agrees with that of $f$ on $(-\infty,n)$.}
+\emph{Step 2: all rationals at once.} For each pair $(q,n)$ the exceptional set
+of Step~1 is null, and there are countably many pairs. So there is a null set
+$N$ such that $(*)$ holds for every $b\in\R\setminus N$ and every $q\in\Q$.
 
-\axhint{4B.5}{$|f(b)|\le f^*(b)$ almost everywhere.}{at points where the
-averages of $|f|$ over $(b-t,b+t)$ tend to $|f(b)|$ (4.10, applied to
-$f\chi_{(-n,n)}$), and these are almost all points.}
+\emph{Step 3: from $q$ to $f(b)$.} Let $b\in\R\setminus N$ and $q\in\Q$. Since
+$f-f(b)=(f-q)+(q-f(b))$, the same inequality gives
+\[
+  \frac1{2t}\int_{b-t}^{b+t}|f-f(b)|^2
+  \le\frac2{2t}\int_{b-t}^{b+t}(f-q)^2+2(q-f(b))^2 .
+\]
+By $(*)$ the right side tends to $4(q-f(b))^2$ as $t\downarrow0$. Hence
+\[
+  \limsup_{t\downarrow0}\frac1{2t}\int_{b-t}^{b+t}|f-f(b)|^2\le4(q-f(b))^2
+  \qquad\text{for every }q\in\Q .
+\]
+The left side does not depend on $q$, and $q$ can be chosen as close to $f(b)$
+as we like. Therefore the $\limsup$ is $0$, and so is the limit.
 
-\axhint{4B.6}{If $\int_{-\infty}^sh=0$ for all $s$, then $h=0$ almost
-everywhere.}{the indefinite integral is identically $0$; by 4.19 its
-derivative, $0$, equals $h$ almost everywhere.}
+\axhint{4B.4}{Show that 4.19 still holds when
+$\int_{-\infty}^{\infty}|f|<\infty$ is replaced by $\int_{-\infty}^x|f|<\infty$
+for every $x\in\R$.}{let $n\in\Z^+$ and apply 4.19 to
+$f\chi_{(-\infty,n)}\in\mathcal L^1(\R)$. For $x<n$ its indefinite integral has
+the same value as that of $f$. So the conclusion holds for almost every $b<n$;
+take the union over $n$ of the exceptional sets.}
+
+\axhint{4B.5}{For a Lebesgue measurable $f\colon\R\to\R$, show that
+$|f(b)|\le f^*(b)$ for almost every $b$.}{$f$ need not be integrable, not even
+on small intervals (Exercise~3A.12); so apply 4.21 to the bounded function
+$g_n=\min(|f|,n)\,\chi_{(-n,n)}\in\mathcal L^1(\R)$. The averages of $g_n$ are
+at most those of $|f|$; hence, for almost every $b\in(-n,n)$,
+$\min(|f(b)|,n)\le f^*(b)$. Discard one null set for each $n$ and let
+$n\to\infty$.}
+
+\axhint{4B.6}{If $h\in\mathcal L^1(\R)$ and $\int_{-\infty}^sh=0$ for every
+$s\in\R$, show that $h=0$ almost everywhere.}{the function
+$g(s)=\int_{-\infty}^sh$ is $0$ everywhere, so $g'=0$ everywhere. By 4.19,
+$g'(b)=h(b)$ for almost every $b$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{4B.7}{Density that does not exist}
 Find a Borel set whose density at $0$ is not defined.
 \end{axexercise}
 \solutionhead
-Let $E=\bigcup_{k\ge0}\bigl([10^{-2k-1},10^{-2k}]\cup[-10^{-2k},
--10^{-2k-1}]\bigr)$. For $t=10^{-2k}$,
+We take a set that fills most of $(-t,t)$ for some small $t$ and almost nothing
+of it for others. Let
 \[
-  \frac{|E\cap(-t,t)|}{2t}=\frac{2\sum_{j\ge k}0.9\cdot10^{-2j}}{2\cdot
-  10^{-2k}}=\frac{0.9}{0.99}=\frac{10}{11},
+  E=\bigcup_{k=0}^{\infty}\{x\in\R:10^{-2k-1}\le|x|\le10^{-2k}\},
 \]
-while for $t=10^{-2k-1}$ the same sum starts at $j=k+1$ and the ratio is
-$\frac1{10}\cdot\frac{10}{11}=\frac1{11}$. The ratio has two different
-limit points as $t\to0$.
+a Borel set. The part of $E$ with index $k$ has the measure
+$2(10^{-2k}-10^{-2k-1})=2\cdot0.9\cdot10^{-2k}$.
+
+\emph{Radii $t=10^{-2k}$.} The parts of index $j\ge k$ lie in $[-t,t]$, the
+others do not meet $(-t,t)$. So
+\[
+  \frac{|E\cap(-t,t)|}{2t}
+  =\frac1{2\cdot10^{-2k}}\sum_{j=k}^{\infty}2\cdot0.9\cdot10^{-2j}
+  =\frac{0.9}{1-0.01}=\frac{10}{11}.
+\]
+
+\emph{Radii $t=10^{-2k-1}$.} Now only the parts of index $j\ge k+1$ count:
+\[
+  \frac{|E\cap(-t,t)|}{2t}
+  =\frac1{2\cdot10^{-2k-1}}\sum_{j=k+1}^{\infty}2\cdot0.9\cdot10^{-2j}
+  =10^{2k+1}\cdot\frac{0.9\cdot10^{-2k-2}}{1-0.01}=\frac1{11}.
+\]
+
+Both sequences of radii tend to $0$, and the two limits are different;
+therefore the density of $E$ at $0$ does not exist.
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{4B.8}{Density one third}
 Find a Borel set whose density at $0$ is $\frac13$.
 \end{axexercise}
 \solutionhead
-Let $I_n=[\frac1{n+1},\frac1n]$ and let $E$ be the union over $n\ge1$ of
-the right-hand two thirds of $I_n$, the closed interval of length
-$\frac23|I_n|$ ending at $\frac1n$. Then $E\subset(0,1]$. For
-$\frac1{n+1}\le t\le\frac1n$, $E\cap(0,t)$ contains two thirds of every
-$I_m$, $m>n$, and part of $I_n$, so
-\[
-  \Bigl||E\cap(-t,t)|-\tfrac23t\Bigr|\le|I_n|\le\frac1{n^2}\le4t^2 .
-\]
-Hence $\frac{|E\cap(-t,t)|}{2t}\to\frac13$. (With the left-hand side of
-$\R$ empty, the density is half the right-hand proportion.)
+We leave the left side of $0$ empty and fill two thirds of the right side,
+evenly at every scale.
 
-\axhint{4B.9}{Every $t\in[0,1]$ is the density at $0$ of some Borel
-set.}{as in Exercise~4B.8, a proportion $p$ of each $I_n$ on the right
-and $q$ of each $-I_n$ on the left gives density $\frac{p+q}2$.}
+\emph{The set.} For $n\ge1$ let $I_n=\bigl[\frac1{n+1},\frac1n\bigr]$, an
+interval of length $\frac1{n(n+1)}$, and let $J_n\subset I_n$ be the closed
+interval of length $\frac23|I_n|$ with the right endpoint $\frac1n$. Let
+$E=\bigcup_{n\ge1}J_n\subset(0,1]$, a Borel set.
+
+\emph{The measure near $0$.} The intervals $I_m$ with $m\ge n$ fill
+$\bigl(0,\frac1n\bigr]$ and overlap only at endpoints. So
+\[
+  \bigl|E\cap\bigl(0,\tfrac1n\bigr]\bigr|=\sum_{m=n}^{\infty}\tfrac23|I_m|
+  =\frac23\cdot\frac1n .
+\]
+
+Let $0<t\le1$, and let $n$ be such that $\frac1{n+1}<t\le\frac1n$. Then
+\[
+  \frac23\cdot\frac1{n+1}\le|E\cap(0,t)|\le\frac23\cdot\frac1n,
+  \qquad\text{and}\qquad
+  \frac23\cdot\frac1{n+1}\le\frac23\,t\le\frac23\cdot\frac1n .
+\]
+Two numbers of the same interval differ by at most its length. Since
+$n+1\le2n$ gives $\frac1n\le\frac2{n+1}<2t$,
+\[
+  \Bigl||E\cap(0,t)|-\tfrac23t\Bigr|\le\frac23\Bigl(\frac1n-\frac1{n+1}\Bigr)
+  \le\frac1{n^2}\le4t^2 .
+\]
+
+\emph{The density.} The set $E$ has no point $\le0$; so
+$|E\cap(-t,t)|=|E\cap(0,t)|$ and
+\[
+  \Bigl|\frac{|E\cap(-t,t)|}{2t}-\frac13\Bigr|\le\frac{4t^2}{2t}=2t
+  \longrightarrow0\qquad(t\downarrow0).
+\]
+Therefore the density of $E$ at $0$ is $\frac13$, half of the proportion
+$\frac23$ on the right.
+
+\axhint{4B.9}{Show that every $t\in[0,1]$ is the density at $0$ of some Borel
+set.}{in Exercise~4B.8 replace the proportion $\frac23$ by $t$, and add the
+reflection of the set in $0$. The same estimate shows that the proportion of the
+set in $(-r,r)$ tends to $t$ as $r\downarrow0$. For $t=0$ take $\varnothing$.}
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{4B.10}{A set that is everywhere dense or sparse}
-Let $E$ be measurable, with density $1$ at every point of $E$ and $0$ at
-every point of $\R\setminus E$. Show that $E=\varnothing$ or $E=\R$.
+\begin{axexercise}{4B.10}{Density $0$ or $1$ at every point}
+Let $E\subset\R$ be Lebesgue measurable, with density $1$ at every point of $E$
+and density $0$ at every point of $\R\setminus E$. Show that $E=\varnothing$ or
+$E=\R$.
 \end{axexercise}
 \solutionhead
-Let $F(x)=|E\cap[0,x]|$ for $x\ge0$ and $F(x)=-|E\cap[x,0]|$ for $x<0$, so
-that $F(y)-F(x)=|E\cap[x,y]|$ for $x<y$. At every $b$, $F$ is
-differentiable with $F'(b)=\chi_E(b)$. Indeed, $|E\cap(b,b+t)|$ and
-$|E\cap(b-t,b)|$ are both at most $t$ and add up to $|E\cap(b-t,b+t)|$. If
-the density at $b$ is $1$, this sum is $2t-o(t)$, so each half is
-$t-o(t)$; if it is $0$, each half is $o(t)$. Thus both one-sided difference
-quotients of $F$ at $b$ tend to $\chi_E(b)$.
+The density theorem gives density $1$ or $0$ at \emph{almost} every point; here
+it is supposed at every point. We show that $\chi_E$ is then the derivative of a
+function, at every point of $\R$; and a derivative cannot jump from $0$ to $1$.
 
-So $\chi_E$ is the derivative of a function differentiable at every
-point of $\R$. By Darboux's theorem, a derivative has the intermediate
-value property: if $F'(a)<c<F'(d)$ with $a<d$, then $F(x)-cx$ has a minimum
-on $[a,d]$ at an interior point, where its derivative $F'-c$ vanishes.
-A function with the intermediate value property that takes only the
-values $0$ and $1$ is constant. So $\chi_E\equiv0$ or $\chi_E\equiv1$.
-(This is the statement that $\R$ is connected for the ``density
-topology''.)
+\emph{Step 1: a function $F$ with $F'=\chi_E$.} Let
+\[
+  F(x)=|E\cap[0,x]|\ \text{ for }x\ge0,\qquad
+  F(x)=-|E\cap[x,0]|\ \text{ for }x<0 .
+\]
+Then $F(y)-F(x)=|E\cap[x,y]|$ for $x<y$. Let $b\in\R$, and for $t>0$ let
+\[
+  r(t)=\frac{F(b+t)-F(b)}t=\frac{|E\cap[b,b+t]|}t,\qquad
+  \ell(t)=\frac{F(b-t)-F(b)}{-t}=\frac{|E\cap[b-t,b]|}t .
+\]
+These are the difference quotients of $F$ on the two sides of $b$. Both lie in
+$[0,1]$, and
+\[
+  \tfrac12\bigl(r(t)+\ell(t)\bigr)=\frac{|E\cap(b-t,b+t)|}{2t}
+  \longrightarrow\chi_E(b)\qquad(t\downarrow0)
+\]
+by hypothesis.
+
+If $b\notin E$, then $r(t)+\ell(t)\to0$ with both terms $\ge0$; so $r(t)\to0$
+and $\ell(t)\to0$. If $b\in E$, then $(1-r(t))+(1-\ell(t))\to0$ with both terms
+$\ge0$; so $r(t)\to1$ and $\ell(t)\to1$. In both cases $F$ is differentiable at
+$b$ and $F'(b)=\chi_E(b)$.
+
+\emph{Step 2: a derivative takes intermediate values.} Let $a<d$ with
+$F'(a)\ne F'(d)$, and let $c$ be a number strictly between $F'(a)$ and $F'(d)$.
+We show that $F'(x)=c$ for some $x\in(a,d)$ (Darboux's theorem).
+
+Let $G(x)=F(x)-cx$, a differentiable function with $G'=F'-c$. If necessary
+replace $G$ by $-G$, so that $G'(a)<0<G'(d)$. The continuous function $G$ has a
+minimum on $[a,d]$. The minimum is not at $a$: since $G'(a)<0$, we have
+$G(x)<G(a)$ for $x>a$ close to $a$. It is not at $d$: since $G'(d)>0$, we have
+$G(x)<G(d)$ for $x<d$ close to $d$. So it is at a point $x\in(a,d)$, and there
+$G'(x)=0$, that is, $F'(x)=c$.
+
+\emph{Step 3: conclusion.} Suppose that $E\ne\varnothing$ and $E\ne\R$. Then
+$F'=\chi_E$ takes both values $0$ and $1$. By Step~2 with $c=\frac12$ there is a
+point $x$ with $\chi_E(x)=\frac12$, which is impossible. Therefore
+$E=\varnothing$ or $E=\R$.
+
+(The measurable sets that have density $1$ at each of their points are the open
+sets of a topology on $\R$, called the density topology. The exercise says that
+$\R$ is connected for this topology.)
