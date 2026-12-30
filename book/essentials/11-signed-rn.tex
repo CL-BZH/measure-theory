@@ -189,6 +189,8 @@ real-valued $h\in\mathcal L^1(\mu)$, then
 \[
   \nu^+=h^+\mu,\qquad\nu^-=h^-\mu,\qquad|\nu|=|h|\mu .
 \]
+For $\nu(A)=\int_Ax\,dx$ on $[-1,1]$, $|\nu|([-1,1])=\int_{-1}^1|x|\,dx=1$,
+although $\nu([-1,1])=0$.
 
 \emph{With sums} (\bk{signed-rn:prop:minimal}). $|\nu|(A)$ is the largest value
 of $\sum_{k=1}^n|\nu(A_k)|$ over all finite families of disjoint measurable sets
@@ -197,8 +199,8 @@ $A_1,\dots,A_n\subset A$.
 \emph{Null sets} (\bk{signed-rn:lem:tv-null}). $|\nu|(A)=0$ if and only if
 $\nu(B)=0$ for every measurable $B\subset A$.
 
-\emph{Two laws.} Let $p,q\ge0$ be probability densities on $\R$ with respect to
-Lebesgue measure $m$, and $\nu(A)=\int_A(p-q)\,dm$. Then
+\emph{Two laws.} Let $p,q\colon\R\to[0,\infty)$ be probability densities with
+respect to Lebesgue measure $m$, and $\nu(A)=\int_A(p-q)\,dm$. Then
 \[
   |\nu|(\R)=\int|p-q|\,dm,\qquad\text{but}\qquad
   \sup_A|\nu(A)|=\frac12\int|p-q|\,dm ,
