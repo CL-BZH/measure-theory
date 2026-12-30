@@ -23,7 +23,8 @@ Borel sets, \emph{Borel measurable}.
 \emph{Example.} Let $X=\{1,\dots,6\}$ be the faces of a die and $\mathcal
 A=\{\varnothing,\{1,3,5\},\{2,4,6\},X\}$. The function equal to $1$ on the odd
 faces and to $0$ on the even faces is measurable. The function
-$g(\omega)=\omega$ is not: $g^{-1}((5,7))=\{6\}\notin\mathcal A$.
+$g\colon X\to\R$, $g(\omega)=\omega$, is not:
+$g^{-1}((5,7))=\{6\}\notin\mathcal A$.
 \end{essdef}
 
 \begin{essthm}[2]{Checking on generators}{measurable-functions:lem:generators}
@@ -78,8 +79,8 @@ measurable when $V$ is a Vitali set.
 measurable, since $\{f>a\}$ is open.
 
 \emph{Monotone functions.} Every monotone $f\colon I\to\R$ on an interval
-$I\subset\R$ is Borel measurable, since $\{f>a\}$ is the part of $I$ on one side
-of a point (\bk{measurable-functions:lem:monotone}).
+$I\subset\R$ is Borel measurable, since every set $\{f>a\}$ is an interval,
+possibly empty (\bk{measurable-functions:lem:monotone}).
 \end{essex}
 
 \begin{essex}[1]{Functions measurable for a
@@ -111,9 +112,10 @@ $\sin f$, $f^2$ and $|f|$ are measurable.
 \emph{The order of composition matters.} Let $f$ be Lebesgue measurable and $g$
 continuous. Then $g\circ f$ is Lebesgue measurable, but $f\circ g$ need not be.
 
-Take $\psi(x)=x+F(x)$ with $F$ the Cantor function, a continuous bijection of
-$[0,1]$ onto $[0,2]$ with continuous inverse, and a subset $M$ of the Cantor set such that $\psi(M)$ is not
-Lebesgue measurable (\bk{measurable-sets:thm:not-borel}). The function $\ind_M$
+Take $\psi(x)=x+F(x)$ with $F$ the Cantor function. The function $\psi$ is a
+continuous bijection of $[0,1]$ onto $[0,2]$ with continuous inverse. Take a
+subset $M$ of the Cantor set such that $\psi(M)$ is not Lebesgue measurable
+(\bk{measurable-sets:thm:not-borel}). The function $\ind_M$
 is Lebesgue measurable, because $M$ is null, and $\psi^{-1}$ is continuous; but
 $\ind_M\circ\psi^{-1}=\ind_{\psi(M)}$ is not Lebesgue measurable
 (\exr{measurable-functions:exr:composition}).
@@ -139,8 +141,8 @@ are measurable, and so is $1/f$ if $f$ does not vanish.
 products}{measurable-functions:thm:algebra}
 Let $f,g\colon X\to\R$ be measurable on a measurable space $(X,\mathcal A)$.
 
-\emph{Sum.} If $f(x)+g(x)>a$, a rational $q$ lies between $a-g(x)$ and $f(x)$;
-therefore
+\emph{Sum.} If $f(x)+g(x)>a$, a rational $q$ lies strictly between $a-g(x)$ and
+$f(x)$. Conversely, if $f(x)>q$ and $g(x)>a-q$, then $f(x)+g(x)>a$. Therefore
 \[
   \{f+g>a\}=\bigcup_{q\in\Q}\bigl(\{f>q\}\cap\{g>a-q\}\bigr),
 \]
