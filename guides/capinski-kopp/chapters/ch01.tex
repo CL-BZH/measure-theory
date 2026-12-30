@@ -17,18 +17,25 @@ Capi\'nski \& Kopp & The book \\
   Example~\bookref{why-measure:ex:increasing} and
   Proposition~\bookref{why-measure:prop:jordan-stops} \\
 1.1.3 Topological properties of $\R$ & assumed; open sets and $G_\delta$
-  sets return in \bookch{ch:measurable-sets} \\
+  sets return in Section~\bookref{outer-measure:sec:additivity} and in
+  \bookch{ch:measurable-sets} \\
 1.2 The Riemann integral: definition, Riemann's criterion (Thm~1.1),
-  Example~1.1, the fundamental theorem of calculus (Thm~1.2) &
+  Example~1.1 &
   Section~\bookref{why-measure:sec:darboux}: Definitions
-  \bookref{why-measure:def:darboux-sums}--\bookref{why-measure:def:riemann},
+  \bookref{why-measure:def:darboux-sums} and
+  \bookref{why-measure:def:riemann},
   Proposition~\bookref{why-measure:prop:criterion},
-  Example~\bookref{why-measure:ex:x2-integral} \\
+  Examples~\bookref{why-measure:ex:x2} and
+  \bookref{why-measure:ex:x2-integral} \\
+1.2 The fundamental theorem of calculus (Thm~1.2) &
+  Remark~\bookref{why-measure:rem:calculus}(i), quoted from \realanbook{};
+  for the Lebesgue integral,
+  Theorem~\bookref{differentiation:thm:ftc} \\
 1.2 Scope and limitations &
   Section~\bookref{why-measure:sec:failures} \\
 1.3 Choosing numbers at random &
-  Section~\bookref{why-measure:sec:measuring}, ``Why countable
-  additivity'' \\
+  Section~\bookref{why-measure:sec:measuring}, paragraph \emph{Why countable
+  additivity} (p.~\pageref*{book-why-measure:par:countable}) \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -43,52 +50,84 @@ the Riemann integral to null sets and outer measure.
 \paragraph{Fewer proofs in the review.} Capi\'nski \& Kopp recall the
 Riemann integral without proofs: Riemann's criterion (their Theorem~1.1),
 the integrability of monotone and of continuous functions, and the
-fundamental theorem of calculus are quoted from an analysis text. The book
-proves the first three (Proposition~\bookref{why-measure:prop:criterion},
+fundamental theorem of calculus are quoted without proof.
+
+The book proves the first three
+(Proposition~\bookref{why-measure:prop:criterion},
 Exercise~\bookref{why-measure:exr:monotone},
 Theorem~\bookref{why-measure:thm:continuous}) because the arguments, in
-particular the refinement of partitions, are used again later.
+particular the refinement of partitions, are used again later. It quotes the
+fundamental theorem from \realanbook{}
+(Remark~\bookref{why-measure:rem:calculus}).
 
 \paragraph{The worked example.} Their Example~1.1 computes
 $\int_0^1\sqrt x\,dx=\frac23$ with the partitions
 $P_n=\{(i/n)^2:0\le i\le n\}$, whose cells are not of equal length: they
 are chosen so that $\sqrt x$ is easy to evaluate at the points of the
-partition. The upper and lower sums are
-$U(P_n,f)=\frac1{n^3}\sum_{i=1}^{n}(2i^2-i)$ and
-$L(P_n,f)=\frac1{n^3}\sum_{i=1}^{n}(2i^2-3i+1)$, with difference
-$\frac1{n^3}\sum_{i=1}^{n}(2i-1)=\frac1n$. With
+partition.
+
+Put $f(x)=\sqrt x$, and write $U(P,f)$ and $L(P,f)$ as they do for the upper and
+lower sums, which are $U(f,P)$ and $L(f,P)$ in the book. The $i$-th cell $[(\frac{i-1}n)^2,(\frac in)^2]$ has length
+$\frac{i^2-(i-1)^2}{n^2}=\frac{2i-1}{n^2}$. As $f$ is increasing, its supremum
+on this cell is $\frac in$ and its infimum is $\frac{i-1}n$, so
+\begin{align*}
+  U(P_n,f)&=\sum_{i=1}^{n}\frac in\cdot\frac{2i-1}{n^2}
+           =\frac1{n^3}\sum_{i=1}^{n}(2i^2-i),\\
+  L(P_n,f)&=\sum_{i=1}^{n}\frac{i-1}n\cdot\frac{2i-1}{n^2}
+           =\frac1{n^3}\sum_{i=1}^{n}(2i^2-3i+1).
+\end{align*}
+Their difference is
+$\frac1{n^3}\sum_{i=1}^{n}(2i-1)=\frac{n^2}{n^3}=\frac1n$, which tends to $0$:
+$f$ is integrable by Riemann's criterion.
+
+Capi\'nski \& Kopp leave the limit to the reader. With
 $\sum_{i=1}^{n}i^2=\frac{n(n+1)(2n+1)}6$ and $\sum_{i=1}^{n}i=\frac{n(n+1)}2$,
 \[
   U(P_n,f)=\frac{1}{n^3}\Bigl(\frac{n(n+1)(2n+1)}{3}-\frac{n(n+1)}{2}\Bigr)
-  =\frac{(n+1)(4n-1)}{6n^2}\;\longrightarrow\;\frac46=\frac23 ;
+  =\frac{(n+1)(4n-1)}{6n^2}\;\longrightarrow\;\frac46=\frac23 ,
 \]
-for $n=8$, $U=\frac{9\cdot31}{384}=0.7266$ and $L=U-\frac18=0.6016$. The
+and $L(P_n,f)=U(P_n,f)-\frac1n$ has the same limit. The integral lies between
+the two sums for every $n$; therefore it equals $\frac23$.
+
+For $n=8$, $U(P_8,f)=\frac{9\cdot31}{384}\approx0.7266$ and
+$L(P_8,f)=U(P_8,f)-\frac18\approx0.6016$. The
 book does the same computation for $x^2$ with equal cells
 (Example~\bookref{why-measure:ex:x2}).
 
 \paragraph{How the failures are grouped.} Capi\'nski \& Kopp list three
 limitations: \emph{scope} (unbounded functions and intervals),
 \emph{dependence on intervals} ($\ind_\Q$), and \emph{lack of
-completeness}, under which they put both the increasing sequence
-$\ind_{\{q_1,\dots,q_n\}}\uparrow\ind_\Q$ and the tents. The book separates
-\emph{limits} from \emph{completeness}, and stresses (in the pitfall
-\emph{Two different failures},
+completeness}. Under the last heading they put three examples: the increasing
+sequence $\ind_{\{q_1,\dots,q_n\}}\uparrow\ind_\Q$, where $q_1,q_2,\dots$ is a
+list of the rationals; the ``tents'', continuous functions with integral $1$
+that tend to $0$ at every point; and the ``ramps'' $g_n$, which rise from $0$ to
+$1$ on $[\frac12,\frac12+\frac1n]$.
+
+The book separates \emph{limits} from \emph{completeness}, and stresses (in the
+pitfall \emph{Two different failures},
 p.~\pageref*{book-why-measure:box:two-failures}) that the two limit examples
-fail for different reasons: the tents are not a defect of the Riemann
-integral, since the Lebesgue integral gives the same numbers. The
-completeness example, the ramps $g_n$, is the same in both texts; the book
-proves that no continuous function is their $d_1$-limit
-(Example~\bookref{why-measure:ex:incomplete}), where Capi\'nski \& Kopp
-argue from the pointwise limit.
+fail for different reasons. The tents do not show a defect of the Riemann
+integral, since the Lebesgue integral gives the same numbers.
+
+The ramps are the completeness example in both texts. For the distance
+$d_1(f,g)=\int_0^1|f-g|$ they form a Cauchy sequence in the space of continuous
+functions. Capi\'nski \& Kopp deduce from the pointwise limit
+$\ind_{(1/2,1]}$ that the sequence has no continuous limit. This step needs an
+argument, because convergence for $d_1$ does not imply pointwise convergence.
+The book proves directly that no continuous function $h$ satisfies
+$d_1(g_n,h)\to0$ (Example~\bookref{why-measure:ex:incomplete}).
 
 \paragraph{Open sets.} Capi\'nski \& Kopp \emph{define} an open subset of
-$\R$ as a union of open intervals (their Definition~1.1) and state without
-proof that a countable union of pairwise disjoint open intervals always
-suffices. Both facts are standard and are used in their Chapter~2 to show
-that open sets are measurable.
+$\R$ as a union of open intervals (their Definition~1.1). They state without
+proof that countably many intervals always suffice, and that they can be chosen
+pairwise disjoint; a proof is in \realanbook{}, Theorem~5.12.
+
+The countable union is used in their Section~2.4 to show that open sets are
+measurable, and the disjoint one in their Section~4.6, to approximate measurable
+functions.
 
 \paragraph{Probability.} Their Section~1.3 is the probabilistic motivation
-for countable additivity, which the book reproduces at the end of
+for countable additivity. The book takes it up in the last paragraph of
 Section~\bookref{why-measure:sec:measuring}.
 
 \section{Points to watch}
@@ -100,26 +139,45 @@ $F'=f$ on $(a,b)$, and concludes $F(b)-F(a)=\int_a^bf$. As stated this is
 false: on $[0,1]$ take $f=0$ and $F=\ind_{\{1\}}$, so $F'=0=f$ on $(0,1)$
 but $F(1)-F(0)=1\neq0$. The theorem needs $F$ to be continuous on the
 closed interval $[a,b]$ (for instance, differentiable on $[a,b]$ with
-one-sided derivatives at the endpoints). The displayed formula for the
-primitive, $F(x)=\int_{-a}^{x}f(x)\,dx$, should read $\int_a^xf(t)\,dt$.
+one-sided derivatives at the endpoints).
+
+The displayed formula for the primitive,
+$F(x)=\int_{-a}^{x}f(x)\,dx$, should read $F(x)=\int_a^xf(t)\,dt$.
+\end{pitfall}
+
+\begin{pitfall}[Disjoint intervals, but not among the given ones]
+After Definition~1.1 the text says that a union of open intervals $I_\alpha$ is
+always the union of a sequence \emph{of these intervals}, and that the sequence
+can moreover be chosen pairwise disjoint. The second claim is true only if other
+intervals are allowed.
+
+For example $(0,2)\cup(1,3)=(0,3)$ is a disjoint union of open
+intervals, namely of the single interval $(0,3)$; but neither $(0,2)$ nor
+$(1,3)$ alone covers it, and these two are not disjoint. The disjoint intervals
+are the largest open intervals contained in the open set.
 \end{pitfall}
 
 \begin{pitfall}[Which function is ``Dirichlet's'']
 Capi\'nski \& Kopp call ``Dirichlet's function'' the function equal to
 $1/n$ at $x=m/n$ and $0$ at irrationals; the book calls it
 \emph{Thomae's function} (Exercise~\bookref{why-measure:exr:thomae}) and
-reserves the name Dirichlet's function for $\ind_\Q$, as Axler does. Their
-definition also needs the fraction $m/n$ to be in lowest terms: otherwise
-$\frac12=\frac24$ would be given two values. The claim that it is
-continuous exactly at the irrationals is proved in the book's solution to
-Exercise~\bookref{why-measure:exr:thomae}, together with its integral
-$\int_0^1f=0$, without using Lebesgue's criterion.
+reserves the name Dirichlet's function for $\ind_\Q$.
+
+Their definition also needs the fraction $m/n$ to be in lowest terms: otherwise
+the number $\frac12=\frac24$ would be given two values, $\frac12$ and $\frac14$.
+
+The claim that this function is continuous at every irrational and
+discontinuous at every rational is proved in the book's solution to
+Exercise~\bookref{why-measure:exr:thomae}. The same solution shows that the
+function is Riemann integrable with integral $0$, without using Lebesgue's
+criterion.
 \end{pitfall}
 
 \section{Exercises}
 
-Chapter~1 of Capi\'nski \& Kopp has no numbered exercises. The exercises of
-\bookch{ch:why-measure} of the book cover the same material:
+Chapter~1 of Capi\'nski \& Kopp has no numbered exercises. For practice on the
+same material (the Riemann integral, its limits, improper integrals) take
 Exercises~\bookref{why-measure:exr:monotone}--%
-\bookref{why-measure:exr:abel} for the Riemann integral, its limits and
-improper integrals, the others for Jordan measure.
+\bookref{why-measure:exr:abel} of the book. The other exercises of
+\bookch{ch:why-measure} are about Jordan measure, which Capi\'nski \& Kopp do
+not treat.

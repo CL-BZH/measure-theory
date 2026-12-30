@@ -20,6 +20,8 @@
 %   \begin{ckexercise}{2.1}{Equivalent definitions of null sets} ...
 \newtcolorbox{ckexercise}[2]{bookbox=bookdef,
   title={Exercise #1\ifstrempty{#2}{}{\ (#2)}}}
+% the box of an exercise is not left alone at the foot of a page
+\AtBeginEnvironment{ckexercise}{\par\Needspace{10\baselineskip}}
 \newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
 
 % Theorems proved in the guide (numbered within the guide's chapter)
