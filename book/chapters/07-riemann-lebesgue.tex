@@ -15,8 +15,8 @@ everywhere. Conversely, integrable functions can be approximated, in the
 sense of $\int|f-g|$, by step functions and by continuous functions, so
 the old theory is dense in the new one. The chapter ends by proving the
 claim made in \cref{ch:why-measure}: there are Cauchy sequences of Riemann
-integrable functions whose limit is a Lebesgue integrable function, but not
-a Riemann integrable one.
+integrable functions whose limit is a Lebesgue integrable function that is
+not equal almost everywhere to any Riemann integrable one.
 
 You will learn:
 \begin{itemize}
@@ -390,13 +390,13 @@ by compactness finitely many, $I_{x_1},\dots,I_{x_p}$, cover $K$.
 \begin{herefigure}
 \begin{tikzpicture}[x=11cm,y=1cm]
   \draw[thick] (0,0) -- (1,0);
-  \node[below] at (0,-0.1) {$a$};
-  \node[below] at (1,-0.1) {$b$};
+  \node[below] at (0,-0.12) {$\vphantom{b}a$};
+  \node[below] at (1,-0.12) {$b$};
   % open intervals covering D_eps
   \foreach \c/\w in {0.18/0.05,0.495/0.085,0.81/0.06}
     \fill[bookpitfall!25] (\c-\w/2,-0.25) rectangle (\c+\w/2,0.25);
   \foreach \x in {0.17,0.19,0.465,0.475,0.525,0.79,0.80,0.82,0.83}
-    \fill[bookpitfall] (\x,0) circle (0.9pt);
+    \fill[bookpitfall] (\x,0) circle (1.3pt);
   % good cells
   \foreach \x in {0,0.08,0.155,0.205,0.29,0.38,0.4525,0.5375,0.62,0.7,
                   0.78,0.84,0.92,1}
@@ -404,19 +404,19 @@ by compactness finitely many, $I_{x_1},\dots,I_{x_p}$, cover $K$.
   \foreach \l/\r in {0/0.08,0.08/0.155,0.205/0.29,0.29/0.38,0.38/0.4525,
                      0.5375/0.62,0.62/0.7,0.7/0.78,0.84/0.92,0.92/1}
     \draw[bookaccent,line width=2.5pt] (\l+0.004,0.38) -- (\r-0.004,0.38);
-  \node[bookaccent,above] at (0.33,0.45)
+  \node[bookaccent,above] at (0.5,0.45)
     {cells where the oscillation of $f$ is $<\eps$};
-  \node[bookpitfall,below] at (0.5,-0.4)
+  \node[bookpitfall,below] at (0.5,-0.65)
     {points of $D_\eps$ (dots), covered by open intervals of total length
      $<\eps$ (shaded)};
 \end{tikzpicture}
 \caption{The partition in the proof of Lebesgue's criterion
 (\cref{riemann-lebesgue:thm:criterion}), sufficiency. The points where the
 oscillation of $f$ is at least $\eps$ (red dots) form a compact null set,
-covered by finitely many short open intervals (shaded). Every other cell
-(blue bars) lies in a neighbourhood where $f$ oscillates by less than
-$\eps$. The cells of the first kind have small total length, those of the
-second kind have small oscillation, so $U(f,P)-L(f,P)$ is small.}
+covered by finitely many short open intervals (shaded). The cells inside
+these intervals (first kind) have small total length. Every other cell
+(second kind, blue bars) lies in a neighbourhood where $f$ oscillates by less
+than $\eps$. So $U(f,P)-L(f,P)$ is small.}
 \label{riemann-lebesgue:fig:criterion}
 \end{herefigure}
 
@@ -453,12 +453,43 @@ $f$ is Riemann integrable.
 
 The two kinds of cells are the two ways to make the sum of the terms
 $(M_j-m_j)\Delta x_j$ small: a small total length of the cells, or a small
-oscillation on each of them. The two halves of the proof show that a
-bounded function is Riemann integrable if and only if, for every $\eps>0$,
-there is a partition whose cells with $M_j-m_j\ge\eps$ have a total length
-less than $\eps$: if $U(f,P)-L(f,P)<\eps^2$, the total length $\ell$ of
-these cells satisfies $\eps\ell<\eps^2$; and conversely, such a partition
-has $U(f,P)-L(f,P)\le2M\eps+\eps(b-a)$.
+oscillation on each of them. This gives a criterion that speaks only of
+partitions.
+
+\begin{proposition}[Few cells with a large oscillation]
+\label{riemann-lebesgue:prop:cells}
+A bounded function $f\colon[a,b]\to\R$ is Riemann integrable if and only if,
+for every $\eps>0$, there is a partition of $[a,b]$ whose cells with
+$M_j-m_j\ge\eps$ have a total length less than $\eps$; here $m_j$ and $M_j$
+are the infimum and the supremum of $f$ on the $j$-th cell.
+\end{proposition}
+
+\begin{proof}
+Let $|f|\le M$ and $\eps>0$. For a partition $P$, call a cell \emph{large} if
+$M_j-m_j\ge\eps$, and let $\ell$ be the total length of the large cells.
+
+Suppose that $f$ is Riemann integrable. By Riemann's criterion
+(\cref{why-measure:prop:criterion}) there is a partition $P$ with
+$U(f,P)-L(f,P)<\eps^2$. Keeping only the large cells in the sum,
+\[
+  \eps\,\ell\le\sum_{\text{large }j}(M_j-m_j)\Delta x_j\le
+  U(f,P)-L(f,P)<\eps^2 ;
+\]
+therefore $\ell<\eps$.
+
+Conversely, suppose that the condition holds, and take $P$ with $\ell<\eps$.
+On the large cells $M_j-m_j\le2M$; on the other cells $M_j-m_j<\eps$, and
+their total length is at most $b-a$. Hence
+\[
+  U(f,P)-L(f,P)\le2M\eps+\eps(b-a) .
+\]
+The right side is as small as we like, since $\eps>0$ is arbitrary;
+therefore, by Riemann's criterion, $f$ is Riemann integrable.
+\end{proof}
+
+For Dirichlet's function on $[0,1]$, $M_j-m_j=1$ on every cell of every
+partition. For $\eps=\frac12$, the cells with $M_j-m_j\ge\frac12$ are thus all
+the cells, of total length $1$, and the condition fails.
 
 \begin{example}[Applying the criterion]
 \label{riemann-lebesgue:ex:criterion}
@@ -503,6 +534,7 @@ same statement is \cref{integral:prop:counting}; the companion book
 \realanbook{}, Chapter~8, makes the two cases one, by writing a series as
 the improper integral of a step function.)
 
+\Needspace{16\baselineskip}
 \begin{theorem}[Improper integrals]
 \label{riemann-lebesgue:thm:improper}
 Let $a<b\le+\infty$ and let $f\colon[a,b)\to\R$ be Riemann integrable on
@@ -702,7 +734,8 @@ Finally $\int|f-g|\le\int|f-\varphi|+\int|\varphi-g|<\frac23\eps+\frac\eps3
 \Cref{riemann-lebesgue:fig:density} shows a step function near an unbounded
 integrable function, and the trapezoid of Step~3.\withnextfigure
 \begin{herefigure}
-\begin{tikzpicture}[x=5.5cm,y=0.75cm]
+\noindent
+\begin{tikzpicture}[x=6cm,y=0.75cm]
   \begin{scope}
     \clip (0,0) rectangle (1.05,5.3);
     \input{figures/step-approx}
@@ -716,7 +749,8 @@ integrable function, and the trapezoid of Step~3.\withnextfigure
   \node[font=\scriptsize,bookpitfall,anchor=west] at (0.1,4.6) {$f(x)=1/\sqrt
   x$};
   \node[font=\scriptsize,bookaccent,anchor=west] at (0.5,2.1) {$\varphi$};
-  \begin{scope}[xshift=7.6cm,x=5cm,y=2.6cm]
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6cm,y=2.9cm]
     \fill[bookpitfall!15] (0.15,0) -- (0.3,1) -- (0.3,0) -- cycle;
     \fill[bookpitfall!15] (0.7,0) -- (0.7,1) -- (0.85,0) -- cycle;
     \draw[->] (0,0) -- (1.05,0) node[right] {$x$};
@@ -728,21 +762,22 @@ integrable function, and the trapezoid of Step~3.\withnextfigure
     (0.7,1.02) -- (0.85,0.02) -- (1,0.02);
     \node[left,font=\scriptsize] at (0,1) {$1$};
     \foreach \x/\l in
-    {0.15/\alpha-\delta,0.3/\alpha,0.7/\beta,0.85/\beta+\delta}
+    {0.15/\alpha-\delta,0.3/\vphantom{\beta}\alpha,0.7/\beta,0.85/\beta+\delta}
       \node[below,font=\scriptsize] at (\x,0) {$\l$};
     \node[font=\scriptsize,bookaccent] at (0.5,1.15) {$\ind_{[\alpha,\beta]}$};
     \node[font=\scriptsize,bookpitfall,anchor=west] at (0.8,0.6) {$g_\delta$};
-  \end{scope}
 \end{tikzpicture}
 \caption{\Cref{riemann-lebesgue:thm:density}. Left: the unbounded
-integrable function $f(x)=1/\sqrt x$ on $(0,1]$ and the step function
-$\varphi$ equal to $f(i/16)$ on $\bigl(\frac{i-1}{16},\frac i{16}\bigr]$,
+integrable function $f(x)=1/\sqrt x$ on $(0,1]$ (red) and the step function
+$\varphi$ (blue) equal to $f(i/16)$ on $\bigl(\frac{i-1}{16},\frac i{16}\bigr]$,
 $i=1,\dots,16$; then $\varphi\le f$ and
 $\int|f-\varphi|\,dm=2-\int\varphi\,dm\approx2-\figval{step-approx}{int}=
 \figval{step-approx}{gap}$, and more
 steps make this as small as we like. Right: Step~3 of the proof, the
-trapezoid $g_\delta$ (dashed) next to $\ind_{[\alpha,\beta]}$; they differ
-on the two shaded triangles, of total area $\delta\le2\delta$. Data from
+trapezoid $g_\delta$ (red, dashed, drawn a little too high so that both
+graphs can be seen) next to $\ind_{[\alpha,\beta]}$ (blue). The area between
+the two graphs is that of the two shaded triangles, of base $\delta$ and
+height $1$: together $\delta\le2\delta$. Data from
 \texttt{tools/chapters\_02\_17\_figures.py}.}
 \label{riemann-lebesgue:fig:density}
 \end{herefigure}
@@ -786,7 +821,7 @@ intervals removed in the first $n$ steps. Then:
 \Cref{riemann-lebesgue:fig:fat-cantor} shows the sets
 $K_0,\dots,K_4$.\withnextfigure
 \begin{herefigure}
-\begin{tikzpicture}[x=8cm,y=1cm]
+\begin{tikzpicture}[x=12cm,y=1cm]
   \input{figures/fat-cantor}
 \end{tikzpicture}
 \caption{The first steps of the fat Cantor set of
@@ -885,16 +920,19 @@ Lebesgue integrable with the same integral and Lebesgue's criterion
 L^1(\R)$ functions by step functions (3.47) and by continuous functions
 (3.48).
 
-\textbf{Tao.} Compatibility with the Riemann integral is his
-Exercise~1.3.17 (for unsigned functions) and Exercise~1.3.20 (absolutely
-integrable functions); absolute summability as a special case of absolute
+\textbf{Tao.} The measurability of Riemann integrable functions is his
+Exercise~1.3.9, and the equality of the two integrals is Exercise~1.3.17
+(for unsigned functions) and Exercise~1.3.20 (absolutely integrable
+functions); absolute summability as a special case of absolute
 integrability is Exercise~1.3.21. The approximation by step and continuous
 functions is part of Littlewood's principles in Section~1.3.5. Tao does not
 state Lebesgue's criterion.
 
-\textbf{Capi\'nski \& Kopp.} Section~4.5 compares the two integrals,
-including improper integrals, and Section~4.6 approximates measurable
-functions by step and continuous functions.
+\textbf{Capi\'nski \& Kopp.} Section~4.5 compares the two integrals: its
+Theorem~4.23 contains Lebesgue's criterion and the equality of the two
+integrals, and Theorem~4.24 treats improper integrals of non-negative
+functions. Section~4.6 approximates measurable functions by step and
+continuous functions.
 \end{sources}
 
 \begin{chaptersummary}
