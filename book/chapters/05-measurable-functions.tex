@@ -210,7 +210,7 @@ function on an interval of $\R$.\withnextfigure
   \node[left,bookexample] at (0,1.5) {$a$};
   \draw[thick,bookaccent,domain=0:9.4248,samples=160]
     plot (\x,{1+sin(deg(\x))});
-  \node[bookaccent] at (5.2,1.05) {$f$};
+  \node[bookaccent] at (3.5,1.08) {$f$};
   \foreach \l/\r in {0.5236/2.6180,6.8068/8.9012} {
     \draw[line width=2.2pt,bookpitfall] (\l,0) -- (\r,0);
     \draw[dotted] (\l,0) -- (\l,1.5);
@@ -1183,9 +1183,10 @@ to $0$ (orange).}
 \label{measurable-functions:fig:pushforward}
 \end{herefigure}
 
-A coin toss on the probability space $\{\text{heads},\text{tails}\}$, with
-$Y=1$ for heads and $Y=0$ for tails, has the same distribution, although $X$
-and $Y$ are defined on different spaces.
+Now toss a fair coin: the probability space is
+$\{\text{heads},\text{tails}\}$, each outcome with probability $\frac12$.
+Let $Y=1$ for heads and $Y=0$ for tails. Then $Y$ has the same distribution as
+$X$, although $X$ and $Y$ are defined on different spaces.
 \end{example}
 
 The law $\Prob_X$ is a probability measure, since
@@ -1537,10 +1538,11 @@ contained in $\R\setminus E$: there is a point $x_n\in E\cap[n,n+1]$, and
 $f_n(x_n)=1$. Thus $\sup_E|f_n|=1$ for every $n$, and the convergence is
 not uniform on $E$.
 
-So Egorov's theorem fails on spaces of infinite measure;
-\cref{measurable-functions:exr:egorov} gives an example where it fails even more
-strongly. In the proof, the step that fails is continuity from above: here,
-with $f=0$, $B_{k,N}=[N,\infty)$ has infinite measure for every $N$.
+So the hypothesis $\mu(X)<\infty$ cannot be dropped from Egorov's theorem;
+\cref{measurable-functions:exr:egorov} gives an example where the conclusion
+fails even more strongly. In the proof, the step that fails is continuity from
+above: here, with $f=0$, $B_{k,N}=[N,\infty)$ has infinite measure for every
+$N$.
 \end{pitfall}
 
 \begin{theorem}[Luzin]
