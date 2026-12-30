@@ -322,16 +322,17 @@ same union.}
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{1.2.13}{Dominated convergence for sets}
-The sets $E_n\subset\R^d$ converge pointwise to $E$ if $1_{E_n}(x)\to1_E(x)$ for
-every $x$. Let the $E_n$ be measurable, with pointwise limit $E$. (i) Show that
-$E$ is measurable. (ii) If all $E_n$ lie in a measurable set $F$ of finite
-measure, show that $m(E_n)\to m(E)$. (iii) Show that (ii) may fail without such
-an $F$, even if the numbers $m(E_n)$ are bounded.
+The sets $E_n\subset\R^d$ converge pointwise to $E$ if
+$\ind_{E_n}(x)\to\ind_E(x)$ for every $x$. Let the $E_n$ be measurable, with
+pointwise limit $E$. (i) Show that $E$ is measurable. (ii) If all $E_n$ lie in a
+measurable set $F$ of finite measure, show that $m(E_n)\to m(E)$. (iii) Show
+that (ii) may fail without such an $F$, even if the numbers $m(E_n)$ are
+bounded.
 \end{taoexercise}
 \solutionhead
-(i) The numbers $1_{E_n}(x)$ are $0$ or $1$, so they converge only if they are
-constant for all large $n$. If $x\in E$, then $x\in E_n$ for all large $n$. If
-$x\notin E$, then $x\notin E_n$ for all large $n$. Hence
+(i) The numbers $\ind_{E_n}(x)$ are $0$ or $1$, so they converge only if they
+are constant for all large $n$. If $x\in E$, then $x\in E_n$ for all large $n$.
+If $x\notin E$, then $x\notin E_n$ for all large $n$. Hence
 \[
   E=\bigcup_{N\ge1}\,\bigcap_{n\ge N}E_n
   =\bigcap_{N\ge1}\,\bigcup_{n\ge N}E_n .

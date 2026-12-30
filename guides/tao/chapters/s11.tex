@@ -532,10 +532,10 @@ $c_i=b_j$. Since $|I_i|=\sum_j|I_i\cap J_j|$ and $|J_j|=\sum_i|I_i\cap J_j|$,
 both sums are equal to $\sum_{i,j}c_i|I_i\cap J_j|$.}
 
 \taohint{1.1.21}{The piecewise constant integral is linear and monotone, and
-the integral of $1_E$ is $m(E)$ for an elementary $E\subset[a,b]$.}{the
+the integral of $\ind_E$ is $m(E)$ for an elementary $E\subset[a,b]$.}{the
 intersections $I_i\cap J_j$ of the intervals of a partition for $f$ and of one
-for $g$ form a partition that serves for both functions. For $1_E$, cut $[a,b]$
-at the endpoints of the intervals of $E$.}
+for $g$ form a partition that serves for both functions. For $\ind_E$, cut
+$[a,b]$ at the endpoints of the intervals of $E$.}
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{1.1.22}{Riemann equals Darboux}
@@ -647,14 +647,14 @@ terms contribute little because $f$ is bounded
 (Corollary~\bookref{why-measure:cor:piecewise} of the book).}
 
 \taohint{1.1.24}{The Riemann integral on $[a,b]$ is linear and monotone, and
-the integral of $1_E$ is $m(E)$ for Jordan measurable $E\subset[a,b]$. No other
-map from the Riemann integrable functions to $\R$ has these three
+the integral of $\ind_E$ is $m(E)$ for Jordan measurable $E\subset[a,b]$. No
+other map from the Riemann integrable functions to $\R$ has these three
 properties.}{linearity follows from the tagged sums, and monotonicity too.
 
-For $1_E$, take elementary $A\subset E\subset B\subset[a,b]$ with
-$m(B\setminus A)\le\eps$: then $1_A\le1_E\le1_B$, and the integrals of $1_A$ and
-$1_B$ are $m(A)$ and $m(B)$ by Exercise~1.1.21. (The converse, that $E$ is
-Jordan measurable if $1_E$ is Riemann integrable, is
+For $\ind_E$, take elementary $A\subset E\subset B\subset[a,b]$ with
+$m(B\setminus A)\le\eps$: then $\ind_A\le\ind_E\le\ind_B$, and the integrals of
+$\ind_A$ and $\ind_B$ are $m(A)$ and $m(B)$ by Exercise~1.1.21. (The converse,
+that $E$ is Jordan measurable if $\ind_E$ is Riemann integrable, is
 Exercise~\bookref{why-measure:exr:indicator} of the book.)
 
 Uniqueness: by
