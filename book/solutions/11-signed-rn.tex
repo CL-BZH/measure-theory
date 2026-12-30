@@ -3,13 +3,47 @@
 
 % ---------------------------------------------------------------------
 \solution{signed-rn:exr:hahn-unique}
-The set $E=P\setminus \tilde P$ lies in $P\cap \tilde N$. Every measurable
-$C\subset
-E$ has $\nu(C)\ge0$ (as $C\subset P$) and $\nu(C)\le0$ (as $C\subset \tilde N$),
-so $\nu(C)=0$. Hence $\nu^+(E)=\nu(E\cap P)=0$ and
-$\nu^-(E)=-\nu(E\cap N)=-\nu(\varnothing)=0$, so $|\nu|(E)=0$. The same
-argument with the roles exchanged gives $|\nu|(\tilde P\setminus P)=0$, and
-$|\nu|(P\symdiff \tilde P)=0$.
+(i) \emph{If $(\tilde P,\tilde N)$ is a Hahn decomposition.} The set
+$E=P\setminus\tilde P$ lies in $P\cap\tilde N$. Every measurable $C\subset E$
+has $\nu(C)\ge0$ (as $C\subset P$) and $\nu(C)\le0$ (as $C\subset\tilde N$),
+so $\nu(C)=0$. By Lemma~\ref*{book-signed-rn:lem:tv-null}, $|\nu|(E)=0$.
+
+Exchanging the two decompositions, $|\nu|(\tilde P\setminus P)=0$. Therefore
+\[
+  |\nu|(P\symdiff\tilde P)=|\nu|(P\setminus\tilde P)
+  +|\nu|(\tilde P\setminus P)=0 .
+\]
+
+\emph{Conversely}, let $|\nu|(P\symdiff\tilde P)=0$. By
+Lemma~\ref*{book-signed-rn:lem:tv-null}, $\nu$ vanishes on the measurable
+subsets of $\tilde P\setminus P$ and of $P\setminus\tilde P$.
+
+Let $C\subset\tilde P$ be measurable. Then
+$\nu(C)=\nu(C\cap P)+\nu(C\setminus P)$, where $C\setminus P\subset\tilde
+P\setminus P$. So $\nu(C\setminus P)=0$ and $\nu(C)=\nu(C\cap P)\ge0$: the set
+$\tilde P$ is positive.
+
+Let $C\subset\tilde N$ be measurable. Then
+$\nu(C)=\nu(C\cap N)+\nu(C\cap P)$, where $C\cap P\subset P\setminus\tilde P$.
+So $\nu(C\cap P)=0$ and $\nu(C)=\nu(C\cap N)\le0$: the set $\tilde N$ is
+negative.
+
+(ii) One Hahn decomposition is $P=[0,\frac13)$, $N=[\frac13,1]$, because $h\ge0$
+on $P$ and $h\le0$ on $N$. By
+Proposition~\ref*{book-signed-rn:prop:jordan-density}, $|\nu|=|h|m$; so for
+every Borel set $B\subset[0,1]$,
+\[
+  |\nu|(B)=m\bigl(B\cap[0,\tfrac13)\bigr)+m\bigl(B\cap[\tfrac23,1]\bigr) .
+\]
+By (i), $(\tilde P,\tilde N)$ is a Hahn decomposition if and only if this number
+is $0$ for $B=P\symdiff\tilde P$, that is,
+\[
+  m\bigl([0,\tfrac13)\setminus\tilde P\bigr)=0\qquad\text{and}\qquad
+  m\bigl(\tilde P\cap[\tfrac23,1]\bigr)=0 .
+\]
+So $\tilde P$ contains almost all of $[0,\frac13)$ and almost nothing of
+$[\frac23,1]$. In the middle third, where $h=0$, the set $\tilde P$ can be any
+Borel set.
 
 % ---------------------------------------------------------------------
 \solution{signed-rn:exr:eps-delta}
@@ -17,17 +51,22 @@ $|\nu|(P\symdiff \tilde P)=0$.
 so $\nu(A)<\eps$ for every $\eps$, and $\nu(A)=0$.
 
 ($\Rightarrow$) Suppose the condition fails: there are $\eps>0$ and sets
-$A_n$ with $\mu(A_n)<2^{-n}$ and $\nu(A_n)\ge\eps$. Let
-$E_k=\bigcup_{n\ge k}A_n$ and $A=\bigcap_kE_k$, the set of points in
+$A_n$ with $\mu(A_n)<2^{-n}$ and $\nu(A_n)\ge\eps$.
+
+Let $E_k=\bigcup_{n\ge k}A_n$ and $A=\bigcap_kE_k$, the set of points in
 infinitely many $A_n$. Then $\mu(A)\le\mu(E_k)\le2^{1-k}$ for every $k$,
-so $\mu(A)=0$ (this is the Borel--Cantelli lemma). On the other hand
+so $\mu(A)=0$ (this is the Borel--Cantelli lemma).
+
+On the other hand
 $\nu(E_k)\ge\nu(A_k)\ge\eps$, and the $E_k$ decrease to $A$; since $\nu$
 is finite, continuity from above gives $\nu(A)\ge\eps$. This contradicts
 $\nu\ll\mu$.
 
 \emph{Counterexample.} $\nu=hm$ with $h(x)=\frac1x$ on $(0,1]$ satisfies
 $\nu\ll m$, but $\nu((0,\delta))=\int_0^\delta\frac{dx}x=\infty$ for
-every $\delta\in(0,1]$, while $m((0,\delta))=\delta$. Finiteness of $\nu$ was
+every $\delta\in(0,1]$, while $m((0,\delta))=\delta$.
+
+Finiteness of $\nu$ was
 used in the continuity from above.
 
 % ---------------------------------------------------------------------
@@ -55,7 +94,9 @@ everywhere.
 \emph{The discrete parts.} The measures $\mu_{ac}$, $\mu_{sc}$, $\tilde\mu_{ac}$
 and $\tilde\mu_{sc}$ have no atoms (for the absolutely continuous ones,
 $m(\{x\})=0$ gives $\mu_{ac}(\{x\})=\tilde\mu_{ac}(\{x\})=0$). So
-$\mu_d(\{x\})=\tilde\mu_d(\{x\})=\mu(\{x\})$ for every $x$. Let $\tilde D$ be a
+$\mu_d(\{x\})=\tilde\mu_d(\{x\})=\mu(\{x\})$ for every $x$.
+
+Let $\tilde D$ be a
 countable set carrying $\tilde\mu_d$, that is $\tilde\mu_d(\R\setminus \tilde
 D)=0$. Then
 every atom $x$ of $\mu$ is in $\tilde D$, since otherwise
@@ -70,9 +111,12 @@ D}\mu(\{x\})
 the points of $\tilde D\setminus D$ contributing $0$.
 
 \emph{The other parts.} Subtracting the finite measure $\mu_d$,
-$\mu_{ac}+\mu_{sc}=\tilde\mu_{ac}+\tilde\mu_{sc}$. By the Radon--Nikodym theorem
+$\mu_{ac}+\mu_{sc}=\tilde\mu_{ac}+\tilde\mu_{sc}$.
+
+By the Radon--Nikodym theorem
 (Theorem~\ref*{book-signed-rn:thm:lebesgue}, $m$ being $\sigma$-finite),
 $\tilde\mu_{ac}=\tilde hm$ for an integrable $\tilde h\ge0$, as $\mu_{ac}=hm$.
+
 So both
 sides are Lebesgue decompositions of the same finite measure with respect
 to $m$, and the uniqueness part of that theorem gives $h=\tilde h$ almost
@@ -90,9 +134,14 @@ $\log$ lies below its tangent at $1$). With $t=\frac1L$, on $\{L>0\}$,
 \[
   \log\frac1L\le\frac1L-1 .
 \]
+
 By Proposition~\ref*{book-signed-rn:prop:chain} with $g=\frac1L
 \ind_{\{L>0\}}\ge0$,
-$\int\frac1L\ind_{\{L>0\}}\,dP=\int\ind_{\{L>0\}}\,dQ=Q(\{L>0\})\le1$.
+\[
+  \int\frac1L\ind_{\{L>0\}}\,dP=\int\frac1L\ind_{\{L>0\}}L\,dQ
+  =\int\ind_{\{L>0\}}\,dQ=Q(\{L>0\})\le1 .
+\]
+
 So the positive part of $\log\frac1L$ is $P$-integrable, the integral
 $\int\log\frac1L\,dP$ is defined in $[-\infty,\infty)$, and
 \[
@@ -101,7 +150,9 @@ $\int\log\frac1L\,dP$ is defined in $[-\infty,\infty)$, and
 Hence $\mathrm{KL}(P\Vert Q)=\int\log L\,dP=-\int\log\frac1L\,dP\ge0$.
 
 \emph{Equality.} If $P=Q$, then $L=1$ $Q$-a.e.\ and
-$\mathrm{KL}(P\Vert P)=0$. Conversely, let $\mathrm{KL}(P\Vert Q)=0$. Then
+$\mathrm{KL}(P\Vert P)=0$.
+
+Conversely, let $\mathrm{KL}(P\Vert Q)=0$. Then
 all the terms of the last display are $0$:
 \[
   \int\log\frac1L\,dP=0,\qquad\int\Bigl(\frac1L-1\Bigr)dP=0,\qquad
@@ -113,6 +164,8 @@ $P$-integral $0$; hence it is $0$ $P$-a.e. As $\log t=t-1$ only for $t=1$
 \[
   0=P(\{L\ne1\})=\int_{\{L\ne1\}}L\,dQ .
 \]
-Therefore $L=0$ at $Q$-almost every point of $\{L\ne1\}$. But $L>0$
+Therefore $L=0$ at $Q$-almost every point of $\{L\ne1\}$.
+
+But $L>0$
 $Q$-a.e.; so $Q(\{L\ne1\})=0$, that is, $L=1$ $Q$-a.e., and
 $P=LQ=Q$.
