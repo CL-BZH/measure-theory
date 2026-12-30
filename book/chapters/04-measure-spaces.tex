@@ -437,7 +437,7 @@ space is \emph{complete} if every subset of a null set is in $\mathcal A$
 \end{definition}
 
 $(\R^d,\mathcal L,m)$ is complete (\cref{measurable-sets:cor:complete}),
-but $(\R,\mathcal B,m)$ is not: the set $M$ of
+but $(\R,\mathcal B(\R),m)$ is not: the set $M$ of
 \cref{measurable-sets:thm:not-borel} is a subset of the null Borel set $C$
 that is not Borel.
 
@@ -557,14 +557,15 @@ $(\R^d,\mathcal B(\R^d),m)$.
 \end{corollary}
 
 \begin{proof}
-\emph{$\mathcal L$ is contained in the completion of $\mathcal B$.} By
+\emph{$\mathcal L(\R^d)$ is contained in the completion of
+$\mathcal B(\R^d)$.} By
 \cref{measurable-sets:thm:equivalent}(iv), every Lebesgue measurable set
 is $H\cup N$ with $H$ Borel and $N$ null. The null set $N$ is contained in a
 null Borel set, namely in a $G_\delta$ set $G\supset N$ with $m(G)=m(N)=0$
 (\cref{measurable-sets:lem:hull}). So $H\cup N$ is in the completion of
-$\mathcal B$.
+$\mathcal B(\R^d)$.
 
-\emph{Conversely}, the completion of $\mathcal B$ consists of the sets
+\emph{Conversely}, the completion of $\mathcal B(\R^d)$ consists of the sets
 $H\cup Z$ with $H$ Borel and $Z$ a subset of a Borel null set. The set $Z$ is
 Lebesgue measurable (\cref{measurable-sets:cor:complete}); therefore
 $H\cup Z$ is Lebesgue measurable.
@@ -1999,8 +2000,8 @@ uses the $\pi$-$\lambda$ theorem.
         empirical measures. Monotonicity, countable subadditivity and
         continuity from below hold in every measure space, continuity from
         above for sets of finite measure.
-  \item Every measure space has a completion; $\mathcal L$ is the
-        completion of $\mathcal B$ for Lebesgue measure.
+  \item Every measure space has a completion; $\mathcal L(\R^d)$ is the
+        completion of $\mathcal B(\R^d)$ for Lebesgue measure.
   \item Carath\'eodory: the sets that split every set additively for an
         outer measure form a $\sigma$-algebra on which it is a complete
         measure.
