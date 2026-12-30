@@ -11,26 +11,35 @@
     >{\raggedright\arraybackslash}p{0.44\textwidth}
     >{\raggedright\arraybackslash}X@{}}
 \toprule
-Axler & The book \\
+Axler & The book (real measures only) \\
 \midrule
-9A Real and complex measures (9.1--9.7), measures $h\,d\mu$ (9.4) &
+9A Real and complex measures, first properties (9.1--9.3, 9.7) &
   Definition~\bookref{signed-rn:def:signed},
-  Lemma~\bookref{signed-rn:lem:basic},
-  Section~\bookref{signed-rn:sec:densities} \\
-9A Total variation measure and norm, $\mathcal M_{\mathbb F}(\mathcal S)$
-  is a Banach space (9.8--9.18) &
-  $|\nu|=\nu^++\nu^-$, Corollary~\bookref{signed-rn:cor:jordan} \\
-9B Hahn (9.23), Jordan (9.30), singular and absolutely continuous
-  measures (9.28--9.34) &
-  Theorem~\bookref{signed-rn:thm:hahn},
+  Lemmas~\bookref{signed-rn:lem:rules}, \bookref{signed-rn:lem:basic} \\
+9A The measure $h\,d\mu$ and its total variation (9.4, 9.6, 9.10) &
+  Section~\bookref{signed-rn:sec:densities},
+  Proposition~\bookref{signed-rn:prop:jordan-density} \\
+9A Total variation measure (9.8, 9.9, 9.11, 9.17) &
+  Definition~\bookref{signed-rn:def:jordan},
+  Lemma~\bookref{signed-rn:lem:tv-null},
+  Proposition~\bookref{signed-rn:prop:minimal}(iii) \\
+9A The Banach space $\mathcal M_{\mathbb F}(\mathcal S)$ (9.13--9.18) &
+  not in the book \\
+9B Hahn decomposition (9.23) &
+  Theorem~\bookref{signed-rn:thm:hahn} \\
+9B Singular measures (9.28), Jordan decomposition (9.30) &
+  Definitions~\bookref{signed-rn:def:singular}, \bookref{signed-rn:def:jordan},
   Corollary~\bookref{signed-rn:cor:jordan},
-  Definitions~\bookref{signed-rn:def:singular},
-  \bookref{signed-rn:def:ac} \\
-9B Lebesgue decomposition (9.35), Radon--Nikodym (9.36), polar form
-  $d\nu=h\,d|\nu|$ (9.41) &
+  Proposition~\bookref{signed-rn:prop:minimal}(ii) \\
+9B Absolute continuity (9.32--9.34) &
+  Definition~\bookref{signed-rn:def:ac},
+  Lemma~\bookref{signed-rn:lem:ac-rules} \\
+9B Lebesgue decomposition (9.35), Radon--Nikodym theorem (9.36) &
   Theorem~\bookref{signed-rn:thm:lebesgue},
-  Corollary~\bookref{signed-rn:cor:rn},
-  Example~\bookref{signed-rn:ex:counting} \\
+  Corollary~\bookref{signed-rn:cor:rn} \\
+9B The form $d\nu=h\,d|\nu|$ (9.41) &
+  not stated; for a real measure take $h=1$ on the set $P$ and $h=-1$ on the
+  set $N$ of a Hahn decomposition \\
 9B The dual of $L^p$ (9.42) &
   Theorem~\bookref{lp:thm:duality} \\
 \bottomrule
@@ -39,45 +48,65 @@ Axler & The book \\
 
 \section{What Axler does differently}
 
-\paragraph{Complex measures and the total variation norm.} Axler treats
-real and complex measures together; both are finite-valued by
-definition (9.1). He defines $|\nu|$ through finite partitions (9.8),
-proves that it is a finite measure (9.11, 9.17), and makes the complex
-measures on $(X,\mathcal S)$ into a Banach space $\mathcal M_{\mathbb
-F}(\mathcal S)$ with the norm $\|\nu\|=|\nu|(X)$ (9.18). The book works
-with real signed measures, defines $|\nu|=\nu^++\nu^-$ from the Jordan
-decomposition (the two definitions agree:
-Proposition~\bookref{signed-rn:prop:minimal}(iii)), and does not consider the space of measures.
+\paragraph{Complex measures and the total variation norm.} Axler treats real and
+complex measures together; both have finite values by definition (9.1). He
+defines $|\nu|(E)$ as the supremum of the sums $|\nu(E_1)|+\dots+|\nu(E_n)|$
+over finitely many disjoint measurable subsets of $E$ (9.8), and proves that
+$|\nu|$ is a measure (9.11) and is finite (9.17). With the norm
+$\|\nu\|=|\nu|(X)$ the real or complex measures on $(X,\mathcal S)$ form a
+Banach space $\mathcal M_{\mathbb F}(\mathcal S)$ (9.18).
 
-\paragraph{Radon--Nikodym through $L^2$.} Axler proves the Radon--Nikodym
-theorem with von Neumann's argument: for finite $\mu,\nu$, the functional
-$f\mapsto\int f\,d\nu$ is bounded on $L^2(\nu+\mu)$, so it is
-$f\mapsto\int fg\,d(\nu+\mu)$ for some $g$ (Riesz representation in a
-Hilbert space, from his Chapter~8), and $\frac{d\nu}{d\mu}=\frac g{1-g}$.
-The book takes the largest density below $\nu$
-(Theorem~\bookref{signed-rn:thm:lebesgue}); the Riesz representation
-theorem is in the book too (Theorem~\bookref{lp:thm:riesz-rep}), so the
-reader can follow either route.
+The book has real measures only. It defines $|\nu|=\nu^++\nu^-$ from the Jordan
+decomposition; the two definitions agree by
+Proposition~\bookref{signed-rn:prop:minimal}(iii). It does not consider the
+space of measures.
 
-\paragraph{Hypotheses.} Axler's Lebesgue decomposition (9.35) holds for
-any positive $\mu$ and complex $\nu$; only the Radon--Nikodym theorem
-needs $\mu$ $\sigma$-finite. His duality theorem (9.42) holds for every
-measure when $1<p<\infty$, and needs $\sigma$-finiteness only for $p=1$.
-The book proves duality for $\sigma$-finite measures and all
-$1\le p<\infty$ (Theorem~\bookref{lp:thm:duality}).
+\paragraph{The Radon--Nikodym theorem by Hilbert spaces.} Axler uses von
+Neumann's argument. For finite positive measures $\nu\ll\mu$, the functional
+$f\mapsto\int f\,d\nu$ is bounded on $L^2(\nu+\mu)$. By the Riesz representation
+theorem (his Chapter~8) there is $g$ with
+\[
+  \int f\,d\nu=\int fg\,d(\nu+\mu)\qquad\text{for all }f\in L^2(\nu+\mu),
+\]
+and then $d\nu=\frac g{1-g}\,d\mu$.
+
+The book takes the largest function $h\ge0$ with $\int_Ah\,d\mu\le\nu(A)$ for
+all $A$ (Theorem~\bookref{signed-rn:thm:lebesgue}). The Riesz representation
+theorem is in the book too (Theorem~\bookref{lp:thm:riesz-rep}), so the reader
+can follow either route.
+
+\paragraph{Hypotheses.} Axler's Lebesgue decomposition (9.35) holds for every
+positive measure $\mu$ and every complex measure $\nu$. In the book $\mu$ is
+$\sigma$-finite and the theorem gives the density of the absolutely continuous
+part at the same time.
+
+The Radon--Nikodym theorem needs a hypothesis such as $\mu$ $\sigma$-finite
+(Exercise~9B.13). The duality theorem 9.42 holds for every measure if
+$1<p<\infty$, and for $\sigma$-finite measures if $p=1$. The book supposes
+$\sigma$-finiteness for all $1\le p<\infty$ (Theorem~\bookref{lp:thm:duality}).
 
 \section{Points to watch}
 
-\begin{pitfall}[Notation]
+\begin{pitfall}[Words and notation]
 \begin{itemize}
-  \item Axler writes $\nu\perp\mu$ for singular and $\nu\ll\mu$ for
-        absolutely continuous, as the book does; $d\nu=h\,d\mu$ means
-        $\nu(E)=\int_Eh\,d\mu$.
-  \item ``Measure'' alone, or ``(positive) measure'', means a measure with
-        values in $[0,\infty]$; real and complex measures are finite.
-  \item 9.9 (two sets suffice to compute $|\nu|$) is for \emph{real}
-        measures only; Exercise~9A.9.
+  \item ``(Positive) measure'' means a measure in the sense of 2.54, with values
+  in $[0,\infty]$. Real and complex measures have finite values. So a positive
+        measure $\mu$ is a real measure if and only if $\mu(X)<\infty$.
+  \item $d\nu=h\,d\mu$ means $\nu(E)=\int_Eh\,d\mu$ for every $E\in\mathcal S$
+        (9.6, 9.10). The book writes $\nu=h\mu$ too.
+  \item Two families of sets describe singular measures. Axler's $A$ and $B$ in
+        9.28 are disjoint with the union $X$, $\nu$ lives on $A$ and $\mu$ lives
+        on $B$. We use this in the solutions: $\nu\perp\mu$ says that there is
+        $A\in\mathcal S$ such that $\mu$ is $0$ on every measurable subset of
+        $A$, and $\nu$ is $0$ on every measurable subset of $X\setminus A$.
 \end{itemize}
+\end{pitfall}
+
+\begin{pitfall}[Two sets are enough for real measures only]
+For a real measure, two disjoint sets suffice in the definition of $|\nu|(E)$
+(9.9): one collects the sets where $\nu$ is positive, and those where $\nu$ is
+negative. The values of a complex measure can point in more than two directions,
+and 9.9 is false for complex measures (Exercise~9A.9).
 \end{pitfall}
 
 \section{Exercises}
@@ -85,245 +114,478 @@ $1\le p<\infty$ (Theorem~\bookref{lp:thm:duality}).
 \subsection*{Section 9A}
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{9A.1}{Non-negative sets need not have a non-negative
-union}
-If $\nu(A)\ge0$ and $\nu(B)\ge0$ for a real measure $\nu$, must
-$\nu(A\cup B)\ge0$?
+\begin{axexercise}{9A.1}{A union of two sets of non-negative measure}
+Let $\nu$ be a real measure with $\nu(A)\ge0$ and $\nu(B)\ge0$. Is
+$\nu(A\cup B)\ge0$? Prove it or give a counterexample.
 \end{axexercise}
 \solutionhead
-No. On $X=\{1,2,3\}$ let $\nu=-\delta_1+\delta_2-\delta_3$, $A=\{1,2\}$,
-$B=\{2,3\}$. Then $\nu(A)=\nu(B)=0$ but $\nu(A\cup B)=-1$: the
-overlap is counted once, not twice.
+No. On $X=\{1,2,3\}$, with all subsets measurable, let $\nu$ be the real measure
+with
+\[
+  \nu(\{1\})=-1,\qquad\nu(\{2\})=1,\qquad\nu(\{3\})=-1 .
+\]
+For $A=\{1,2\}$ and $B=\{2,3\}$ we have $\nu(A)=0$ and $\nu(B)=0$, but
+$\nu(A\cup B)=\nu(X)=-1<0$.
 
-\axhint{9A.2}{$E\mapsto|\nu(E)|$ is a measure if and only if $\nu$ has
-constant sign.}{if $\nu$ takes both signs, the Hahn decomposition gives
-disjoint $A,B$ with $\nu(A)>0>\nu(B)$, and $|\nu(A\cup B)|<|\nu(A)|+
-|\nu(B)|$.}
+The formula 9.7(b) shows what happens:
+$\nu(A\cup B)=\nu(A)+\nu(B)-\nu(A\cap B)$, and the positive mass
+$\nu(A\cap B)=1$ is counted once, not twice. For disjoint sets the answer is
+yes.
 
-\axhint{9A.3}{$|\nu|(X)=\nu(X)$ if and only if $\nu$ is a positive
-measure.}{$|\nu|(X)\ge|\nu(E)|+|\nu(X\setminus E)|\ge|\nu(X)|$;
-equality in both forces $\nu(E)$ and $\nu(X\setminus E)$ to be
-non-negative reals (equality in $|w|+|z|\ge|w+z|\ge\Re(w+z)$).}
+\axhint{9A.2}{Let $\nu$ be a real measure. Show that $\mu(E)=|\nu(E)|$ defines a
+measure if and only if $\nu$ has only values $\ge0$, or only values $\le0$.}{for
+``only if'' let $E\in\mathcal S$ and $F=X\setminus E$. If $\mu$ is additive,
+$|\nu(E)|+|\nu(F)|=|\nu(E)+\nu(F)|$; so $\nu(E)$ and $\nu(F)$ do not have
+opposite signs. If their sum $\nu(X)$ is $\ge0$, both are therefore $\ge0$; if
+$\nu(X)\le0$, both are $\le0$. And $\nu(X)$ does not depend on $E$.}
 
-\axhint{9A.4}{$|\nu|(E)$ is also the supremum over countable partitions
-of $E$.}{finite partitions are countable ones; conversely each finite
-partial sum of a countable partition is bounded by $|\nu|(E)$.}
+\axhint{9A.3}{For a complex measure $\nu$, show that $|\nu|(X)=\nu(X)$ if and
+only if $\nu$ is a positive measure.}{for ``only if'' let $E\in\mathcal S$ and
+$F=X\setminus E$. Then
+$\nu(X)=|\nu|(X)\ge|\nu(E)|+|\nu(F)|\ge\Re\nu(E)+\Re\nu(F)=\Re\nu(X)=\nu(X)$. So
+all these numbers are equal, and $|\nu(E)|=\Re\nu(E)$, which says that $\nu(E)$
+is real and $\ge0$.}
 
-\axhint{9A.5}{$\int f\,d\nu=\int fh\,d\mu$ for $d\nu=h\,d\mu$, $h\ge0$,
-$f\ge0$.}{indicators, simple functions, monotone convergence
+\axhint{9A.4}{For a complex measure $\nu$ and $E\in\mathcal S$, show that
+$|\nu|(E)$ is the supremum of $\sum_{k=1}^{\infty}|\nu(E_k)|$ over all disjoint
+sequences with the union $E$.}{a finite disjoint family of subsets of $E$
+becomes such a sequence if we add the rest of $E$ and empty sets; the sum does
+not decrease. Conversely every partial sum of such a series is at most
+$|\nu|(E)$ (9.8).}
+
+\axhint{9A.5}{Let $d\nu=h\,d\mu$ with $h\ge0$ in $\mathcal L^1(\mu)$. Show that
+$\int f\,d\nu=\int fh\,d\mu$ for every $\mathcal S$-measurable
+$f\colon X\to[0,\infty]$.}{for $f=\chi_E$ this is the definition of $\nu$. Then
+take simple functions, and use the monotone convergence theorem
 (Proposition~\bookref{signed-rn:prop:chain} of the book).}
 
-\axhint{9A.6}{$\{h\,d\mu:h\in L^1(\mu)\}$ is closed in
-$\mathcal M_{\mathbb F}(\mathcal S)$.}{$h\mapsto h\,d\mu$ is an isometry
-($\|h\,d\mu\|=\|h\|_1$, 9.16) from a Banach space; its image is complete,
-hence closed.}
+\axhint{9A.6}{Show that $\{h\,d\mu:h\in\mathcal L^1(\mu)\}$ is a closed subspace
+of $\mathcal M_{\mathbb F}(\mathcal S)$.}{the map $h\mapsto h\,d\mu$ from
+$L^1(\mu)$ is linear and $\|h\,d\mu\|=\|h\|_1$ (9.16). Since $L^1(\mu)$ is
+complete (7.24), so is the set of its values, which is therefore closed
+(6.16(a)).}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{9A.7}{Separability of spaces of measures}
-(a) $\mathcal M_{\mathbb F}(\mathcal B)$ is not separable. (b) Find
-$(X,\mathcal S)$ with $\mathcal M_{\mathbb F}(\mathcal S)$
-infinite-dimensional and separable.
+(a) Show that $\mathcal M_{\mathbb F}(\mathcal B)$ is not separable, where
+$\mathcal B$ is the collection of the Borel subsets of $\R$. (b) Find a
+measurable space $(X,\mathcal S)$ such that $\mathcal M_{\mathbb F}(\mathcal S)$
+is infinite-dimensional and separable.
 \end{axexercise}
 \solutionhead
-(a) For $s\ne t$ the sets $\{s\}$ and $\R\setminus\{s\}$ give
-$\|\delta_s-\delta_t\|\ge|(\delta_s-\delta_t)(\{s\})|+|(\delta_s-\delta_t)
-(\R\setminus\{s\})|=2$. Uncountably many points at mutual distance $2$
-rule out a countable dense set.
+(a) For $s\in\R$ let $\delta_s$ be the measure with $\delta_s(E)=1$ if $s\in E$,
+and $\delta_s(E)=0$ otherwise. For $s\ne t$ we use the two disjoint sets $\{s\}$
+and $\R\setminus\{s\}$:
+\[
+  \|\delta_s-\delta_t\|\ge|(\delta_s-\delta_t)(\{s\})|
+  +|(\delta_s-\delta_t)(\R\setminus\{s\})|=|1-0|+|0-1|=2 .
+\]
+So the open balls of radius $1$ with the centres $\delta_s$, $s\in\R$, are
+pairwise disjoint. A dense set has a point in each of these uncountably many
+balls; therefore it is not countable.
 
-(b) $X=\Z^+$ with all subsets. A complex measure is $\nu(E)=\sum_{k\in
-E}w_k$ with $w_k=\nu(\{k\})$, the series converging absolutely (9.3), and
-$|\nu|(E)=\sum_{k\in E}|w_k|$ (partition $E$ into singletons, and use the
-triangle inequality for the other direction). So $\nu\mapsto(w_k)$ is an
-isometry onto $\ell^1$, which is infinite-dimensional and separable
-(Exercise~7B.2).
+(b) Let $X=\Z^+$ and let $\mathcal S$ be the collection of all its subsets. We
+show that $\mathcal M_{\mathbb F}(\mathcal S)$ is a copy of $\ell^1$.
+
+\emph{From a measure to a sequence.} For $\nu\in\mathcal M_{\mathbb F}(\mathcal
+S)$ let $w_k=\nu(\{k\})$. Then $\sum_k|w_k|<\infty$ by 9.3(b), so
+$w=(w_1,w_2,\dots)\in\ell^1$. By countable additivity
+$\nu(E)=\sum_{k\in E}w_k$ for every $E$. So the linear map $\nu\mapsto w$ is
+injective. It is onto: for $w\in\ell^1$ the formula defines a measure.
+
+\emph{The norm.} The sets $\{1\},\dots,\{n\}$ give
+$\|\nu\|\ge\sum_{k\le n}|w_k|$ for every $n$; so $\|\nu\|\ge\|w\|_1$.
+Conversely, for disjoint sets $E_1,\dots,E_m$,
+\[
+  \sum_{j=1}^{m}|\nu(E_j)|\le\sum_{j=1}^{m}\sum_{k\in E_j}|w_k|\le\|w\|_1 .
+\]
+Therefore $\|\nu\|=\|w\|_1$.
+
+The space $\ell^1$ is infinite-dimensional, and separable by Exercise~7B.2(a).
+So $\mathcal M_{\mathbb F}(\mathcal S)$ has the same two properties.
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{9A.8}{The supremum in $|\nu|$ need not be attained}
-Let $d\nu=e^{ix}\,d\lambda$ on $[0,t]$. Show that $\|\nu\|=t$ but
-$\sum_k|\nu(E_k)|<t$ for every disjoint sequence of Borel sets.
+Let $t>0$, let $\lambda$ be Lebesgue measure on the Borel subsets of $[0,t]$,
+and let $\nu$ be the complex measure $d\nu=e^{ix}\,d\lambda(x)$, where
+$e^{ix}=\cos x+i\sin x$. Show that (a) $\|\nu\|=t$; (b)
+$\sum_{k=1}^{\infty}|\nu(E_k)|<t$ for every disjoint sequence of Borel subsets
+of $[0,t]$.
 \end{axexercise}
 \solutionhead
-$\|\nu\|=\|e^{ix}\|_1=t$ by 9.16. For a Borel $E$, $|\nu(E)|=|\int_Ee^{ix}
-\,dx|\le\lambda(E)$, with equality only if $\lambda(E)=0$. Indeed, write
-$\int_Ee^{ix}dx=|\nu(E)|e^{i\theta}$; equality means
-$\int_E\bigl(1-\Re e^{i(x-\theta)}\bigr)dx=0$ with a non-negative
-integrand, so $e^{ix}=e^{i\theta}$ for almost every $x\in E$; but
-$\{x\in[0,t]:e^{ix}=e^{i\theta}\}$ is finite, hence null. So for disjoint
-$E_k$: if all are null, the sum is $0<t$; otherwise, for some $k_0$ with
-$\lambda(E_{k_0})>0$,
+(a) By 9.16,
+$\|\nu\|=\int_{[0,t]}|e^{ix}|\,d\lambda(x)=\int_{[0,t]}1\,d\lambda=t$.
+
+(b) \emph{Step 1: one set.} Let $E\subset[0,t]$ be a Borel set. By 6.22,
+$|\nu(E)|\le\int_E|e^{ix}|\,d\lambda(x)=\lambda(E)$. We show:
 \[
-  \sum_k|\nu(E_k)|<\lambda(E_{k_0})+\sum_{k\ne k_0}\lambda(E_k)\le t .
+  \text{if }\lambda(E)>0,\text{ then }|\nu(E)|<\lambda(E).
+\]
+Write $\nu(E)=|\nu(E)|e^{i\theta}$ with $\theta\in\R$. Then
+$|\nu(E)|=e^{-i\theta}\nu(E)=\int_Ee^{i(x-\theta)}\,d\lambda(x)$ is a real
+number, so it is the integral of the real part $\cos(x-\theta)$, and
+\[
+  \lambda(E)-|\nu(E)|=\int_E\bigl(1-\cos(x-\theta)\bigr)\,d\lambda(x).
+\]
+The integrand is $\ge0$, and is $0$ at the points $x=\theta+2\pi n$, $n\in\Z$,
+only; these form a null set. So the integral over $E$ is positive if
+$\lambda(E)>0$ (Exercise~3A.3).
+
+\emph{Step 2: a sequence.} Let $E_1,E_2,\dots$ be disjoint. If all these sets
+are null, then $\sum_k|\nu(E_k)|=0<t$. Otherwise $\lambda(E_j)>0$ for some $j$;
+so $|\nu(E_j)|<\lambda(E_j)$ by Step~1, and $|\nu(E_k)|\le\lambda(E_k)$ for the
+others. All sums are finite; hence
+\[
+  \sum_{k=1}^{\infty}|\nu(E_k)|<\sum_{k=1}^{\infty}\lambda(E_k)
+  =\lambda\Bigl(\bigcup_{k=1}^{\infty}E_k\Bigr)\le t .
 \]
 
-\axhint{9A.9}{9.9 fails for complex measures.}{$\nu=\delta_1+\omega\delta_2+
-\omega^2\delta_3$ with $\omega=e^{2\pi i/3}$ on $\{1,2,3\}$: $|\nu|(X)=3$,
-but two disjoint sets give at most $1+|\omega+\omega^2|=2$.}
+% ---------------------------------------------------------------------
+\begin{axexercise}{9A.9}{Two sets are not enough for complex measures}
+Show by an example that 9.9 can fail for a complex measure.
+\end{axexercise}
+\solutionhead
+We take three points whose masses are complex numbers of absolute value $1$ with
+the sum $0$. Let $\omega=e^{2\pi i/3}=-\frac12+\frac{\sqrt3}2i$; then
+$1+\omega+\omega^2=0$. On $X=\{1,2,3\}$ let
+\[
+  \nu(\{1\})=1,\qquad\nu(\{2\})=\omega,\qquad\nu(\{3\})=\omega^2 .
+\]
 
-\axhint{9A.10}{The total variation norm does not come from an inner
-product.}{the parallelogram law fails: with $E\ne\varnothing,X$, $b\in E$,
-$c\notin E$, $\|\delta_b\pm\delta_c\|=2$ while
-$2(\|\delta_b\|^2+\|\delta_c\|^2)=4\ne8$.}
+\Cref{ax:fig:three-masses} shows these numbers in the complex
+plane.\withnextfigure
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.55]
+  \draw[->,black!55] (-1.4,0) -- (1.6,0);
+  \draw[->,black!55] (0,-1.25) -- (0,1.35);
+  \draw[black!40,dashed] (0,0) circle (1);
+  \draw[->,thick,bookaccent] (0,0) -- (1,0);
+  \draw[->,thick,bookaccent] (0,0) -- (-0.5,0.8660);
+  \draw[->,thick,bookaccent] (0,0) -- (-0.5,-0.8660);
+  \draw[->,very thick,bookpitfall] (0,0) -- (-1,0);
+  \draw[dotted] (-0.5,0.8660) -- (-1,0) -- (-0.5,-0.8660);
+  \node[bookaccent,font=\scriptsize,above right] at (1,0) {$\nu(\{1\})=1$};
+  \node[bookaccent,font=\scriptsize,above left] at (-0.5,0.8660)
+    {$\nu(\{2\})=\omega$};
+  \node[bookaccent,font=\scriptsize,below left] at (-0.5,-0.8660)
+    {$\nu(\{3\})=\omega^2$};
+  \node[bookpitfall,font=\scriptsize,above left] at (-1,0) {$\nu(\{2,3\})=-1$};
+\end{tikzpicture}
+\caption{The three masses of Exercise~9A.9 in the complex plane (blue), on the
+unit circle (dashed). The masses of $2$ and $3$ partly cancel: their sum
+$\nu(\{2,3\})$ (red) has absolute value $1$, not $2$.}
+\label{ax:fig:three-masses}
+\end{figure}
+
+\emph{The total variation.} The three sets $\{1\},\{2\},\{3\}$ give
+$|\nu|(X)\ge1+1+1=3$. (In fact $|\nu|(X)=3$, by the triangle inequality.)
+
+\emph{Two disjoint sets.} We have $|\nu(E)|\le1$ for every $E\subset X$. Indeed
+$\nu(\varnothing)=\nu(X)=0$; for a set $E$ with one point $|\nu(E)|=1$; and for
+a set $E$ with two points $\nu(E)=-\nu(X\setminus E)$, of absolute value $1$.
+Hence $|\nu(A)|+|\nu(B)|\le2$ for all $A$ and $B$.
+
+So the supremum over two sets is at most $2<3\le|\nu|(X)$, and 9.9 fails.
+
+\axhint{9A.10}{Let $\mathcal S\ne\{\varnothing,X\}$. Show that the total
+variation norm does not come from an inner product.}{a norm that comes from an
+inner product satisfies the parallelogram equality
+$\|\nu+\mu\|^2+\|\nu-\mu\|^2=2\|\nu\|^2+2\|\mu\|^2$ (8.20). Choose $E\in\mathcal
+S$ different from $\varnothing$ and $X$, $b\in E$ and $c\in X\setminus E$. For
+$\delta_b$ and $\delta_c$ the left side is $4+4$, by the sets $E$ and
+$X\setminus E$, and the right side is $4$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{9A.11}{Distances between point masses}
-(a) $\|\delta_b+\delta_c\|=2$. (b) Find $b\ne c$ with
-$\|\delta_b-\delta_c\|\ne2$.
+For $b\in X$ let $\delta_b(E)=1$ if $b\in E$, and $\delta_b(E)=0$ otherwise. (a)
+Show that $\|\delta_b+\delta_c\|=2$ for all $b,c\in X$. (b) Find a measurable
+space and $b\ne c$ with $\|\delta_b-\delta_c\|\ne2$.
 \end{axexercise}
 \solutionhead
-(a) $\delta_b+\delta_c$ is a positive measure, so its norm is its total
-mass $2$ (9.16).
+(a) $\delta_b+\delta_c$ is a finite positive measure, so its norm is its value
+at $X$ (9.16): $\delta_b(X)+\delta_c(X)=2$.
 
-(b) Let $X=\{b,c\}$ and $\mathcal S=\{\varnothing,X\}$. Then
-$(\delta_b-\delta_c)(X)=0$, so $\delta_b-\delta_c$ is the zero measure and
-$\|\delta_b-\delta_c\|=0$. The norm is $2$ exactly when some measurable set
-separates $b$ from $c$.
+(b) Let $X=\{b,c\}$ with $b\ne c$ and $\mathcal S=\{\varnothing,X\}$. Both
+measures are $0$ at $\varnothing$ and $1$ at $X$. So $\delta_b-\delta_c$ is the
+measure $0$, and $\|\delta_b-\delta_c\|=0$.
+
+In general, if some $E\in\mathcal S$ contains exactly one of the two points,
+then the sets $E$ and $X\setminus E$ give $\|\delta_b-\delta_c\|=2$, as in
+Exercise~9A.7(a). If there is no such set, then $\delta_b=\delta_c$ and the norm
+is $0$.
 
 \subsection*{Section 9B}
 
-\axhint{9B.1}{Hahn decompositions are unique up to $|\nu|$-null
-sets.}{every measurable subset of $A\setminus A'\subset A\cap B'$ has
-$\nu\ge0$ and $\nu\le0$, hence $\nu=0$; so $|\nu|(A\setminus A')=0$
-(Exercise~\bookref{signed-rn:exr:hahn-unique} of the book).}
+\axhint{9B.1}{Let $(A,B)$ and $(C,D)$ be two Hahn decompositions of a real
+measure $\nu$. Show that $|\nu|$ is $0$ on $A\setminus C$, $C\setminus A$,
+$B\setminus D$ and $D\setminus B$.}{let $E\subset A\setminus C$ be measurable.
+Then $E\subset A$, so $\nu(E)\ge0$; and $E\subset D$, so $\nu(E)\le0$. Hence
+$\nu(E)=0$ for all such $E$, that is, $|\nu|(A\setminus C)=0$. Moreover
+$A\setminus C=D\setminus B$. See Exercise~\bookref{signed-rn:exr:hahn-unique} of
+the book.}
 
-\axhint{9B.2}{$g\,d\mu\perp h\,d\mu$ if and only if $gh=0$ a.e.}{if
-$gh=0$ a.e., the measures live on $\{g\ne0\}$ and $\{h\ne0\}$. Conversely,
-if $g\,d\mu$ lives on $A$ and $h\,d\mu$ on $X\setminus A$, then $g=0$ a.e.\
-off $A$ and $h=0$ a.e.\ on $A$.}
+\axhint{9B.2}{For $g,h\in\mathcal L^1(\mu)$, show that $g\,d\mu\perp h\,d\mu$ if
+and only if $gh=0$ almost everywhere.}{if $gh=0$ almost everywhere, let
+$A=\{g\ne0\}$: then $h=0$ almost everywhere on $A$, and $g=0$ on $X\setminus A$.
+Conversely, let $g\,d\mu$ live on $A$ and $h\,d\mu$ on $X\setminus A$. By 9.10,
+$\int_{X\setminus A}|g|\,d\mu=0$ and $\int_A|h|\,d\mu=0$; so at almost every
+point one of the two functions is $0$.}
 
-\axhint{9B.3}{$\nu\perp\mu$, $|\nu|\perp|\mu|$, and ($\Re\nu\perp\mu$ and
-$\Im\nu\perp\mu$) are equivalent.}{$|\nu|(E)=0$ if and only if $\nu(D)=0$
-for all measurable $D\subset E$.}
+\axhint{9B.3}{For complex measures show that the following are equivalent:
+$\nu\perp\mu$; $|\nu|\perp|\mu|$; $\Re\nu\perp\mu$ and $\Im\nu\perp\mu$.}{each
+of $|\nu|$ and the pair $(\Re\nu,\Im\nu)$ is $0$ on all measurable subsets of a
+set if and only if $\nu$ is. In the third condition, let $\Re\nu$ live on $A_1$
+and $\Im\nu$ on $A_2$, where $\mu$ is $0$ on the subsets of $A_1$ and of $A_2$.
+Then $\nu$ lives on $A_1\cup A_2$, and $\mu$ is $0$ on the subsets of $A_1\cup
+A_2$.}
 
-\axhint{9B.4}{If $\nu\perp\mu$, then $|\nu+\mu|=|\nu|+|\mu|$.}{split each set
-along the disjoint sets on which $\nu$ and $\mu$ live.}
+\axhint{9B.4}{If $\nu\perp\mu$ for complex measures, show that
+$|\nu+\mu|=|\nu|+|\mu|$ and $\|\nu+\mu\|=\|\nu\|+\|\mu\|$.}{let $\nu$ live on
+$A$ and $\mu$ on $B=X\setminus A$. On the subsets of $A$, $\nu+\mu=\nu$; on
+those of $B$, $\nu+\mu=\mu$. So
+$|\nu+\mu|(E)=|\nu+\mu|(E\cap A)+|\nu+\mu|(E\cap B)=|\nu|(E\cap A)+|\mu|(E\cap
+B) =|\nu|(E)+|\mu|(E)$. Take $E=X$ for the norms.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{9B.5}{Singularity and the norm}
-For finite positive $\nu,\mu$, show that $\nu\perp\mu$ if and only if
-$\|\nu-\mu\|=\|\nu\|+\|\mu\|$.
+Let $\nu,\mu$ be finite positive measures on $(X,\mathcal S)$. Show that
+$\nu\perp\mu$ if and only if $\|\nu-\mu\|=\|\nu\|+\|\mu\|$.
 \end{axexercise}
 \solutionhead
-$\|\nu-\mu\|\le\|\nu\|+\|\mu\|=\nu(X)+\mu(X)$ always. If $\nu$ lives on
-$A$ and $\mu$ on $X\setminus A$, then
-$\|\nu-\mu\|\ge|(\nu-\mu)(A)|+|(\nu-\mu)(X\setminus A)|=\nu(X)+\mu(X)$.
+\emph{``Only if''.} If $\nu\perp\mu$, then $\nu\perp(-\mu)$, and Exercise~9B.4
+gives $\|\nu-\mu\|=\|\nu\|+\|{-\mu}\|=\|\nu\|+\|\mu\|$.
 
-Conversely, let $(P,N)$ be a Hahn decomposition for $\nu-\mu$ (9.23). By
-the Jordan decomposition (9.30),
+\emph{``If''.} We compute $\|\nu-\mu\|$ with a Hahn decomposition $(A,B)$ of the
+real measure $\nu-\mu$ (9.23). By 9.30,
 \[
-  \|\nu-\mu\|=(\nu-\mu)(P)-(\nu-\mu)(N)
-  =\nu(X)+\mu(X)-2\bigl(\mu(P)+\nu(N)\bigr).
+  \|\nu-\mu\|=(\nu-\mu)(A)-(\nu-\mu)(B)=\nu(A)-\mu(A)-\nu(B)+\mu(B).
 \]
-Equality with $\nu(X)+\mu(X)$ forces $\mu(P)=\nu(N)=0$: $\nu$ lives on
-$P$ and $\mu$ on $N$.
+Since $\nu(A)=\nu(X)-\nu(B)$ and $\mu(B)=\mu(X)-\mu(A)$,
+\[
+  \|\nu-\mu\|=\nu(X)+\mu(X)-2\bigl(\mu(A)+\nu(B)\bigr).
+\]
+Also $\|\nu\|+\|\mu\|=\nu(X)+\mu(X)$ (9.16). If the two norms are equal, then
+$\mu(A)+\nu(B)=0$. Both terms are $\ge0$; so $\mu(A)=0$ and $\nu(B)=0$.
+Therefore $\nu$ lives on $A$ and $\mu$ lives on $B$, that is, $\nu\perp\mu$.
 
-\axhint{9B.6}{$\{\nu:\nu\perp\mu\}$ is a closed subspace.}{a countable
-family of measures singular to $\mu$ all live on one $|\mu|$-null set (a
-union of countably many); a limit $\nu$ of such $\nu_n$ satisfies
-$|\nu|(E)\le\|\nu-\nu_n\|$ for sets $E$ off that null set.}
+\axhint{9B.6}{Show that $\{\nu\in\mathcal M_{\mathbb F}(\mathcal
+S):\nu\perp\mu\}$ is a closed subspace.}{let $\nu_1,\nu_2,\dots$ be in this set,
+let $\nu_n$ live on $A_n$, where $\mu$ is $0$ on the subsets of $A_n$, and let
+$A=\bigcup_nA_n$. By countable additivity $\mu$ is $0$ on the subsets of $A$,
+and every $\nu_n$ is $0$ on the subsets of $X\setminus A$. So are
+$\alpha\nu_1+\beta\nu_2$ and, since $|\nu(E)-\nu_n(E)|\le\|\nu-\nu_n\|$, every
+limit $\nu$ of the sequence.}
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{9B.7}{A continuous singular measure}
-Use the Cantor set to find a positive measure $\nu$ on $(\R,\mathcal B)$
-with $\nu\perp\lambda$, $\nu(\R)\ne0$ and $\nu(\{x\})=0$ for all $x$.
+\begin{axexercise}{9B.7}{A singular measure without point masses}
+Use the Cantor set to show that there is a positive measure $\nu$ on
+$(\R,\mathcal B)$ with $\nu\perp\lambda$, $\nu(\R)\ne0$ and $\nu(\{x\})=0$ for
+every $x\in\R$. Here $\lambda$ is Lebesgue measure on the Borel sets.
 \end{axexercise}
 \solutionhead
-For $y\in[0,1)$ with binary digits $b_k(y)$ (the expansion not ending in
-$1$s), let $g(y)=\sum_k2b_k(y)3^{-k}$. Then $g$ maps $[0,1)$ into the
-Cantor set $C$ (2.75), and $g$ is strictly increasing: at the first digit
-where $y<y'$ differ, $b_k=0<1=b'_k$, and a ternary number with digits in
-$\{0,2\}$ is decided by its first different digit. So $g$ is Borel (2.43).
-Let $\nu(E)=\lambda(\{y\in[0,1):g(y)\in E\})$, the image of Lebesgue
-measure under $g$. Then $\nu(\R)=1$; $\nu$ lives on $C$ and $\lambda(C)=0$,
-so $\nu\perp\lambda$; and since $g$ is injective, $g^{-1}(\{x\})$ has at most
-one point, so $\nu(\{x\})=0$. (This is the measure whose distribution
-function is the Cantor function:
+We send the interval $[0,1)$ injectively into the Cantor set $C$ and carry
+Lebesgue measure along.
+
+\emph{Step 1: a map $g\colon[0,1)\to C$.} Every $y\in[0,1)$ has exactly one
+expansion in base $2$, $y=\sum_{k\ge1}b_k(y)2^{-k}$ with $b_k(y)\in\{0,1\}$,
+that does not end with infinitely many digits $1$. Let
+\[
+  g(y)=\sum_{k=1}^{\infty}\frac{2b_k(y)}{3^k} .
+\]
+This number has an expansion in base $3$ with the digits $0$ and $2$ only; so
+$g(y)\in C$ (2.75).
+
+\emph{Step 2: $g$ is strictly increasing.} Let $y<z$ in $[0,1)$, and let $n$ be
+the first index with $b_n(y)\ne b_n(z)$. Then $b_n(y)=0$ and $b_n(z)=1$. In the
+other case we would have $y-z\ge2^{-n}-\sum_{k>n}b_k(z)2^{-k}>0$, because the
+digits of $z$ are not all $1$ after the $n$-th. Hence
+\[
+  g(z)-g(y)\ge\frac2{3^n}-\sum_{k=n+1}^{\infty}\frac2{3^k}
+  =\frac2{3^n}-\frac1{3^n}=\frac1{3^n}>0 .
+\]
+So $g$ is injective, and Borel measurable (2.43).
+
+\emph{Step 3: the measure.} For a Borel set $E\subset\R$ let
+\[
+  \nu(E)=\lambda(g^{-1}(E))=\lambda\bigl(\{y\in[0,1):g(y)\in E\}\bigr).
+\]
+This is a measure, because inverse images of disjoint sets are disjoint and
+$g^{-1}\bigl(\bigcup_kE_k\bigr)=\bigcup_kg^{-1}(E_k)$.
+
+\emph{Step 4: its properties.} $\nu(\R)=\lambda([0,1))=1\ne0$. Since $g$ has its
+values in $C$, $\nu(\R\setminus C)=0$; and $\lambda(C)=0$ (2.76). Therefore
+$\nu\perp\lambda$. For $x\in\R$ the set $g^{-1}(\{x\})$ has at most one point,
+because $g$ is injective; so $\nu(\{x\})=0$.
+
+(This is the measure whose distribution function is the Cantor function:
 Example~\bookref{measure-spaces:ex:cantor-measure} of the book.)
 
-\axhint{9B.8}{$\nu^+(E)=\sup_{D\subset E}\nu(D)$ and
-$\nu^-(E)=-\inf_{D\subset E}\nu(D)$.}{with a Hahn decomposition
-$(A,B)$: $\nu(D)\le\nu(D\cap A)\le\nu(E\cap A)=\nu^+(E)$
-(Corollary~\bookref{signed-rn:cor:jordan} of the book).}
+\axhint{9B.8}{For a real measure $\nu$, show that $\nu^+(E)$ is the supremum of
+$\nu(D)$ over the measurable $D\subset E$, and $\nu^-(E)$ is minus the
+infimum.}{let $(A,B)$ be a Hahn decomposition. For $D\subset E$,
+$\nu(D)=\nu(D\cap A)+\nu(D\cap B)\le\nu(D\cap A)=\nu^+(D)\le\nu^+(E)$, and
+$D=E\cap A$ gives equality. Apply this to $-\nu$ for the second formula. See
+Corollary~\bookref{signed-rn:cor:jordan} of the book.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{9B.9}{When is $\mu\ll h\,d\mu$?}
-For finite $\mu$ and $h\ge0$ in $L^1(\mu)$, find a condition on $h$
-equivalent to $\mu\ll h\,d\mu$.
+Let $\mu$ be a finite positive measure and $h\ge0$ in $\mathcal L^1(\mu)$. Then
+$h\,d\mu\ll\mu$. Find a condition on $h$ that is equivalent to $\mu\ll h\,d\mu$.
 \end{axexercise}
 \solutionhead
-$\mu\ll h\,d\mu$ if and only if $h>0$ $\mu$-almost everywhere. If $h>0$
-a.e.\ and $\int_Eh\,d\mu=0$, then $h=0$ a.e.\ on $E$, so $\mu(E)=0$.
-Conversely, $E=\{h=0\}$ has $\int_Eh\,d\mu=0$, so $\mu\ll h\,d\mu$ forces
-$\mu(E)=0$. (Then $\frac{d\mu}{d(h\,d\mu)}=\frac1h$.)
+The condition is: $h(x)>0$ for $\mu$-almost every $x$.
 
-\axhint{9B.10}{$\nu\ll\mu$, $|\nu|\ll\mu$, and ($\Re\nu\ll\mu$ and
-$\Im\nu\ll\mu$) are equivalent.}{as in Exercise~9B.3, with the
-characterisation of $|\nu|$-null sets.}
+\emph{The condition is sufficient.} Let $h>0$ almost everywhere, and let $E$ be
+measurable with $(h\,d\mu)(E)=\int_Eh\,d\mu=0$. The function $\chi_Eh$ is $\ge0$
+with integral $0$, so $\chi_Eh=0$ almost everywhere (Exercise~3A.3). As $h>0$
+almost everywhere, $\chi_E=0$ almost everywhere, that is, $\mu(E)=0$. Therefore
+$\mu\ll h\,d\mu$.
 
-\axhint{9B.11}{$\nu\ll\mu$ if and only if $\nu^+\ll\mu$ and
-$\nu^-\ll\mu$.}{$\nu^\pm(E)=\pm\nu(E\cap A)$ or $\pm\nu(E\cap B)$ for a Hahn
-decomposition, and $\mu(E\cap A)\le\mu(E)$.}
+\emph{The condition is necessary.} Let $\mu\ll h\,d\mu$ and $E=\{x:h(x)=0\}$.
+Then $\int_Eh\,d\mu=0$; therefore $\mu(E)=0$, which is the condition.
 
-\axhint{9B.12}{$\{\nu:\nu\ll\mu\}$ is a closed subspace.}{if $\mu(E)=0$
-then $|\nu(E)|=|\nu(E)-\nu_n(E)|\le\|\nu-\nu_n\|$.}
+In this case $\mu$ has the density $\frac1h$ with respect to $\nu=h\,d\mu$ (with
+any value where $h=0$): by Exercise~9A.5,
+$\int_E\frac1h\,d\nu=\int_E\frac1h\,h\,d\mu=\mu(E)$.
+
+\axhint{9B.10}{For a positive $\mu$ and a complex $\nu$ show that the following
+are equivalent: $\nu\ll\mu$; $|\nu|\ll\mu$; $\Re\nu\ll\mu$ and
+$\Im\nu\ll\mu$.}{if $\mu(E)=0$, then $\mu(D)=0$ for every measurable $D\subset
+E$. So $\nu\ll\mu$ gives $\nu(D)=0$ for all these $D$, that is, $|\nu|(E)=0$.
+The other implications follow from $|\nu(E)|\le|\nu|(E)$ and
+$\nu(E)=\Re\nu(E)+i\Im\nu(E)$.}
+
+\axhint{9B.11}{For a real measure $\nu$ show that $\nu\ll\mu$ if and only if
+$\nu^+\ll\mu$ and $\nu^-\ll\mu$.}{let $(A,B)$ be a Hahn decomposition of $\nu$.
+If $\mu(E)=0$, then $\mu(E\cap A)=\mu(E\cap B)=0$; so $\nu\ll\mu$ gives
+$\nu^+(E)=\nu(E\cap A)=0$ and $\nu^-(E)=-\nu(E\cap B)=0$. Conversely
+$\nu=\nu^+-\nu^-$.}
+
+\axhint{9B.12}{Show that $\{\nu\in\mathcal M_{\mathbb F}(\mathcal
+S):\nu\ll\mu\}$ is a closed subspace.}{let $\nu_n\ll\mu$ and
+$\|\nu-\nu_n\|\to0$. If $\mu(E)=0$, then
+$|\nu(E)|=|\nu(E)-\nu_n(E)|\le\|\nu-\nu_n\|$ for every $n$; so $\nu(E)=0$.}
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{9B.13}{Radon--Nikodym needs $\sigma$-finiteness}
-Show that the Radon--Nikodym theorem fails without the $\sigma$-finite
-hypothesis.
+\begin{axexercise}{9B.13}{The Radon--Nikodym theorem needs a hypothesis on
+$\mu$} Show by an example that the Radon--Nikodym theorem 9.36 can fail if $\mu$
+is not $\sigma$-finite.
 \end{axexercise}
 \solutionhead
-On the Borel sets of $[0,1]$ let $\mu$ be counting measure and $\nu=\lambda$.
-Only $\varnothing$ is $\mu$-null, so $\nu\ll\mu$. If $\lambda(E)=\int_Eh\,d\mu$
-for all $E$, then $h(x)=\int_{\{x\}}h\,d\mu=\lambda(\{x\})=0$ for every $x$,
-so $\lambda=0$, which is false. Counting measure on $[0,1]$ is not
-$\sigma$-finite (Example~\bookref{signed-rn:ex:counting} of the book).
+On the Borel subsets of $[0,1]$ let $\mu$ be counting measure and let $\nu$ be
+Lebesgue measure, a finite measure.
 
-\axhint{9B.14}{For $\sigma$-finite $\mu$: $\nu\ll\mu$ is equivalent to the
-$\eps$-$\delta$ conditions for $\nu$ and for $|\nu|$.}{by Radon--Nikodym
-$d\nu=h\,d\mu$ and $d|\nu|=|h|\,d\mu$ (9.10); then 3.28. The other
-implications are direct (compare Exercise~\bookref{signed-rn:exr:eps-delta}
-of the book).}
+\emph{$\nu\ll\mu$.} If $\mu(E)=0$, then $E=\varnothing$, so $\nu(E)=0$.
 
-\axhint{9B.15}{9.42 for $p=1$ ($\sigma$-finite $\mu$).}{for
-$\varphi\in L^1(\mu)'$ and $X_n$ of finite measure, $E\mapsto
-\varphi(\chi_{E\cap X_n})$ is a complex measure $\ll\mu$, with density
-$h_n$; $|\int_Eh_n|\le\|\varphi\|\mu(E)$ forces $|h_n|\le\|\varphi\|$
-a.e.; paste the $h_n$ and use density of simple functions.}
+\emph{There is no density.} Suppose that $d\nu=h\,d\mu$ with $h\in\mathcal
+L^1(\mu)$. For every $x\in[0,1]$,
+\[
+  h(x)=h(x)\,\mu(\{x\})=\int_{\{x\}}h\,d\mu=\nu(\{x\})=0 .
+\]
+So $h=0$, and $\nu([0,1])=\int h\,d\mu=0$, against $\nu([0,1])=1$.
+
+Counting measure on $[0,1]$ is not $\sigma$-finite: the sets of finite measure
+are the finite sets, and $[0,1]$ is not a countable union of finite sets. See
+also Example~\bookref{signed-rn:ex:counting} of the book.
+
+\axhint{9B.14}{Let $\mu$ be $\sigma$-finite and $\nu$ a complex measure. Show
+that the following are equivalent: (a) $\nu\ll\mu$; (b) for every $\eps>0$ there
+is $\delta>0$ such that $\mu(E)<\delta$ implies $|\nu(E)|<\eps$; (c) the same
+with $|\nu|(E)$ in place of $|\nu(E)|$.}{(a) implies (c): by 9.36 and 9.10,
+$d\nu=h\,d\mu$ and $|\nu|(E)=\int_E|h|\,d\mu$ with $h\in\mathcal L^1(\mu)$; use
+3.28. (c) implies (b), because $|\nu(E)|\le|\nu|(E)$. (b) implies (a): if
+$\mu(E)=0$, then $|\nu(E)|<\eps$ for every $\eps>0$.
+Exercise~\bookref{signed-rn:exr:eps-delta} of the book proves the equivalence
+without the $\sigma$-finiteness of $\mu$.}
+
+\axhint{9B.15}{Prove 9.42 for $p=1$ and a $\sigma$-finite $\mu$.}{the norm and
+the injectivity are Exercise~7B.14(b). Let $\varphi\in(L^1(\mu))'$, and first
+let $\mu(X)<\infty$. As in the proof of 9.42, $\nu(E)=\varphi(\chi_E)$ is a
+complex measure and $d\nu=h\,d\mu$. For every $E$,
+$\bigl|\int_Eh\,d\mu\bigr|\le\|\varphi\|\mu(E)$. Apply this to
+$E=\{\Re(e^{i\theta}h)>\|\varphi\|\}$ for the rational $\theta$ to see that
+$|h|\le\|\varphi\|$ almost everywhere. Then $\varphi(f)=\int fh\,d\mu$ for
+simple $f$, and for all $f\in L^1(\mu)$ by density. In the general case do this
+on sets $X_1\subset X_2\subset\cdots$ of finite measure with the union $X$; the
+functions $h$ agree almost everywhere on the common parts.}
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{9B.16}{Where 9.42 fails for $p=\infty$}
-Explain where the proof of 9.42 breaks down when $p=\infty$.
+\begin{axexercise}{9B.16}{Where the proof of 9.42 fails for $p=\infty$}
+Explain where the proof of 9.42 fails if $p=\infty$.
 \end{axexercise}
 \solutionhead
-Given $\varphi\in(L^p)'$, the proof defines $\nu(E)=\varphi(\chi_E)$ (on sets
-of finite measure) and shows that $\nu$ is a complex measure, then takes
-its Radon--Nikodym derivative. Countable additivity of $\nu$ uses that for
-disjoint $E_k$ the partial sums $\sum_{k\le n}\chi_{E_k}$ converge to
-$\chi_{\bigcup E_k}$ in the norm of $L^p$, which is true for $p<\infty$
-(dominated convergence), and then the continuity of $\varphi$. For
-$p=\infty$ this fails: $\|\chi_{\bigcup E_k}-\sum_{k\le n}\chi_{E_k}\|_\infty
-=1$ as long as the remaining sets are not null. And there are functionals
-for which $\nu$ is only finitely additive: on $\ell^\infty$, a Banach limit
-$\psi$ (Exercise~6D.14) gives $\nu(E)=\psi(\chi_E)$ with $\nu(\{k\})=0$ for
-every $k$ but $\nu(\Z^+)=1$. No $h\in\ell^1$ represents $\psi$.
+\emph{The step that fails.} For a finite measure $\mu$ and
+$\varphi\in(L^p(\mu))'$ the proof considers $\nu(E)=\varphi(\chi_E)$ and shows
+that $\nu$ is countably additive. Let $E_1,E_2,\dots$ be disjoint with the union
+$E$. The proof needs
+\[
+  \Bigl\|\chi_E-\sum_{k=1}^{n}\chi_{E_k}\Bigr\|_p\to0\qquad(n\to\infty),
+\]
+and then uses the continuity of $\varphi$.
 
-\axhint{9B.17}{$L^p(\mu)$ is reflexive for $1<p<\infty$.}{apply 9.42 to
-$p$ and to $p'$; under the two identifications the canonical map
-$L^p\to(L^p)''$ becomes the identity.}
+For $p<\infty$ the $p$-th power of this norm is
+$\mu\bigl(\bigcup_{k>n}E_k\bigr)\to0$. For $p=\infty$ the function between the
+bars is the characteristic function of $\bigcup_{k>n}E_k$, and its norm is $1$
+whenever this union has positive measure. If infinitely many $E_k$ have positive
+measure, the norm is $1$ for every $n$.
+
+\emph{An example.} On $\Z^+$ let $\mu$ be the finite measure with
+$\mu(\{k\})=2^{-k}$. Only $\varnothing$ is null, so $L^\infty(\mu)$ is
+$\ell^\infty$ with its norm. Let $\varphi$ be the functional of Exercise~6D.14,
+which is the limit on the convergent sequences. Then
+\[
+  \nu(\{k\})=\varphi(\chi_{\{k\}})=0\ \text{ for every }k,\qquad
+  \nu(\Z^+)=\varphi(1,1,1,\dots)=1 .
+\]
+So $\nu$ is not countably additive, and no $h\in L^1(\mu)$ satisfies
+$\varphi(f)=\int fh\,d\mu$ for all $f$: this formula would make $\nu$ countably
+additive (9.4).
+
+\axhint{9B.17}{Show that $L^p(\mu)$ is reflexive if $1<p<\infty$.}{as in
+Exercise~7B.19, with 9.42 in place of 7.26: for $\Psi\in(L^p(\mu))''$ the map
+$h\mapsto\Psi(\varphi_h)$ is a bounded linear functional on $L^{p'}(\mu)$. So
+there is $f\in L^p(\mu)$ with $\Psi(\varphi_h)=\int fh\,d\mu=\varphi_h(f)$ for
+all $h$, that is, $\Psi$ is the image of $f$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{9B.18}{$L^1(\R)$ is not reflexive}
 Show that $L^1(\R)$ is not reflexive.
 \end{axexercise}
 \solutionhead
-By 9.42, $L^1(\R)'$ is $L^\infty(\R)$, acting by $f\mapsto\int fg$. Let
-$U\subset L^\infty(\R)$ be the subspace of classes having a representative
-continuous at $0$. The value at $0$ of such a representative is
-well-defined (two of them agree a.e., hence at $0$ by continuity), and
-$\psi(g)=g(0)$ satisfies $|\psi(g)|\le\|g\|_\infty$. By Hahn--Banach,
-$\psi$ extends to $\Psi\in L^\infty(\R)'$. If $\Psi$ were in the image of
-the canonical map, there would be $f\in L^1(\R)$ with $\int fg=g(0)$ for
-all $g\in U$. Take continuous $g_n$ with $0\le g_n\le1$, $g_n(0)=1$ and
-$g_n=0$ outside $(-\frac1n,\frac1n)$. Then $\int fg_n\to0$ by dominated
-convergence, but $g_n(0)=1$. So $\Psi$ is not of that form, and $L^1(\R)$
-is not reflexive.
+By 9.42 for $p=1$, the bounded linear functionals on $L^1(\R)$ are the maps
+$\varphi_g(f)=\int fg$ with $g\in L^\infty(\R)$, and
+$\|\varphi_g\|=\|g\|_\infty$. We construct a bounded linear functional on
+$L^\infty(\R)$ that is not of the form $g\mapsto\int fg$ with $f\in L^1(\R)$.
+The idea is ``the value of $g$ at $0$''.
+
+\emph{Step 1: the value at $0$ on a subspace.} Let $U$ be the set of the
+$g\in L^\infty(\R)$ that have a representative continuous at $0$. It is a
+subspace. For $g\in U$ let $\psi(g)$ be the value at $0$ of such a
+representative.
+
+This is well defined. Two such representatives $g_1,g_2$ are equal almost
+everywhere, hence at points $x_n\to0$; by continuity
+$g_1(0)=\lim_ng_1(x_n)=\lim_ng_2(x_n)=g_2(0)$.
+
+In the same way, $|g_1(x_n)|\le\|g\|_\infty$ at points $x_n\to0$, so
+$|\psi(g)|\le\|g\|_\infty$. Thus $\psi$ is a bounded linear functional on $U$.
+
+\emph{Step 2: extension.} By the Hahn--Banach theorem (6.69) $\psi$ has an
+extension to a bounded linear functional on $L^\infty(\R)$. We write $\psi$ for
+the extension too. Then $\Psi(\varphi_g)=\psi(g)$ defines an element $\Psi$ of
+$(L^1(\R))''$.
+
+\emph{Step 3: $\Psi$ does not come from $L^1(\R)$.} Suppose that $\Psi$ is the
+image of some $f\in L^1(\R)$ under the canonical isometry. Then
+$\psi(g)=\varphi_g(f)=\int fg$ for every $g\in L^\infty(\R)$.
+
+For $n\in\Z^+$ let $g_n(x)=\max\{0,1-n|x|\}$. This function is continuous,
+$0\le g_n\le1$, $g_n(0)=1$, and $g_n(x)\to0$ for every $x\ne0$. By dominated
+convergence, with the dominating function $|f|$,
+\[
+  \int fg_n\to0,\qquad\text{but}\qquad\int fg_n=\psi(g_n)=g_n(0)=1
+  \quad\text{for every }n,
+\]
+a contradiction. Therefore the canonical isometry of $L^1(\R)$ is not onto, that
+is, $L^1(\R)$ is not reflexive.

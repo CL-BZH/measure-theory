@@ -21,6 +21,8 @@
 %   \solutionhead ...
 \newtcolorbox{axexercise}[2]{bookbox=bookdef,
   title={Exercise #1\ifstrempty{#2}{}{\ (#2)}}}
+% the beginning of the solution stays on the page of the exercise
+\AtBeginEnvironment{axexercise}{\Needspace{10\baselineskip}}
 \newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
 
 % An exercise of Axler with a hint only:
