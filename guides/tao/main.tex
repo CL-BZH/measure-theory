@@ -19,7 +19,9 @@
 % An exercise of Tao solved in full, restated in our words:
 %   \begin{taoexercise}{1.2.3}{Countable sets are null} ... \end{taoexercise}
 %   \solutionhead ...
+% (no page break between the box and the beginning of its solution)
 \newtcolorbox{taoexercise}[2]{bookbox=bookdef,
+  after={\par\nobreak\vspace{10pt}},
   title={Exercise #1\ifstrempty{#2}{}{\ (#2)}}}
 \newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
 
