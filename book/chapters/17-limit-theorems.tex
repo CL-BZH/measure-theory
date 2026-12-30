@@ -78,6 +78,15 @@ and $Y$ have the same law (Step~3 of the proof of
 \cref{expectation:thm:uniqueness}). The limit variable itself is not unique:
 any variable with the same law can replace $X$.
 
+Convergence in distribution is
+implied by convergence in probability (proved in
+\cref{limit-theorems:exr:modes}; not used below), hence by the other
+modes (\cref{limit-theorems:fig:modes}). The converse fails: if $X$ is a fair
+sign, $\Prob(X=1)=
+\Prob(X=-1)=\frac12$, and $X_n=-X$ for every $n$, then $X_n$ has the
+same law as $X$, so $X_n\Rightarrow X$; but $|X_n-X|=2|X|=2$, so
+$\Prob(|X_n-X|\ge1)=1$ for every $n$ and $X_n$ does not converge to $X$ in
+probability.\withnextfigure
 \begin{herefigure}
 \begin{tikzpicture}[x=1cm,y=1cm,
     mode/.style={draw,rounded corners=2pt,inner sep=5pt,font=\small,
@@ -89,10 +98,11 @@ any variable with the same law can replace $X$.
   \draw[->,thick] (as) -- (pr);
   \draw[->,thick] (lp) -- (pr);
   \draw[->,thick] (pr) -- (di);
-  \node[font=\scriptsize,align=center] at (5,-1.25)
+  \draw[black!50] (-1.1,-1.7) -- (6.1,-1.7);
+  \node[below,font=\scriptsize] at (2.5,-1.7)
     {same probability space needed};
-  \node[font=\scriptsize,align=center] at (10,-1.0)
-    {only the laws matter};
+  \draw[black!50] (8.9,-1.7) -- (11.1,-1.7);
+  \node[below,font=\scriptsize] at (10,-1.7) {only the laws matter};
 \end{tikzpicture}
 \caption{Modes of convergence of random variables. An arrow is
 an implication: almost sure convergence and convergence in $L^p$ each
@@ -108,16 +118,6 @@ sequence $X_n=-X$ converges to $X$ in distribution but not in
 probability.}
 \label{limit-theorems:fig:modes}
 \end{herefigure}
-
-Convergence in distribution is
-implied by convergence in probability (proved in
-\cref{limit-theorems:exr:modes}; not used below), hence by the other
-modes (\cref{limit-theorems:fig:modes}). The converse fails: if $X$ is a fair
-sign, $\Prob(X=1)=
-\Prob(X=-1)=\frac12$, and $X_n=-X$ for every $n$, then $X_n$ has the
-same law as $X$, so $X_n\Rightarrow X$; but $|X_n-X|=2|X|=2$, so
-$\Prob(|X_n-X|\ge1)=1$ for every $n$ and $X_n$ does not converge to $X$ in
-probability.
 
 Testing only with continuous $f$ is essential:
 $X_n=\frac1n$ converges to $0$ in every sense, but for the discontinuous
@@ -370,7 +370,8 @@ sequences of independent exponential variables.\withnextfigure
 \caption{Five runs of the running average $S_n/n$ of independent
 exponential variables with mean $1$, on a logarithmic $n$-axis (seed $5$,
 \texttt{tools/chapter17\_figures.py}; vertical range $[0.4,1.6]$, values
-outside are cut off). Almost surely, a run converges to $1$ (strong
+outside are cut off; the averages are plotted for $n\le30$ and then for the
+multiples of $20$, and joined by segments). Almost surely, a run converges to $1$ (strong
 law); the dashed curves $1\pm\frac2{\sqrt n}$, two standard deviations
 $\frac{2\sigma}{\sqrt n}$ with $\sigma=1$, show the size of the
 fluctuations predicted by the central limit theorem. At $n=10\,000$ the five
@@ -636,8 +637,9 @@ functions that the theorem states, for binomial variables.\withnextfigure
   \draw[->] (0,-0.35) -- (0,1.2);
   \foreach \x in {-6,-4,-2,2,4,6} {\draw (\x,0.03) -- (\x,-0.03);
   \node[below,font=\scriptsize] at (\x,-0.23) {$\x$};}
-  \foreach \y in {0.5,1} {\draw (0.08,\y) -- (-0.08,\y);
-  \node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \foreach \y in {0.5,1} \draw (0.08,\y) -- (-0.08,\y);
+  \node[left,font=\scriptsize] at (0,0.5) {$0.5$};
+  \node[above left,font=\scriptsize] at (0,1) {$1$};
   \input{figures/cf-clt}
   \draw[bookpitfall,thick] (3.4,1.1) -- (3.9,1.1)
   node[right,text=black,font=\scriptsize] {$n=1$};
@@ -688,7 +690,9 @@ laws. Data from \texttt{tools/chapters\_02\_17\_figures.py}.}
 \end{tikzpicture}
 \caption{The distribution function of the standardized binomial
 $(S_n-np)/\sqrt{np(1-p)}$, $p=0.3$, for $n=4,16,64$, against $\Phi$
-(computed exactly, \texttt{tools/chapter17\_figures.py}). The largest
+(computed exactly, \texttt{tools/chapter17\_figures.py}). The coloured
+segments are the steps of these functions; the jumps between them are not
+drawn. The largest
 vertical distance is $\figval{clt}{d4}$, $\figval{clt}{d16}$ and
 $\figval{clt}{d64}$: it is about halved each time
 $n$ is multiplied by $4$, a rate $\frac1{\sqrt n}$ (the Berry--Esseen
@@ -784,11 +788,13 @@ theorem are not covered.
 convergence in probability (8.2.1), weak laws for independent variables
 with bounded variances (Theorem~8.8) and for i.i.d.\ variables
 (Theorems~8.10, 8.12), the Borel--Cantelli lemmas (8.2.3), strong laws
-(Theorem~8.18 with fourth moments, Kolmogorov's inequality 8.19 and
-Theorem~8.20 for series, and Theorem~8.21 for i.i.d.\ integrable
-variables, with the converse Theorem~8.17), weak convergence (8.2.5:
-Definition~8.4, Theorems~8.22, 8.24, Helly's and Prokhorov's theorems
-8.25--8.26, Lévy's theorem 8.29), and the central limit theorem in the
+(8.2.4: Theorem~8.18 with bounded fourth moments, Kolmogorov's inequality
+8.19, Theorem~8.20 for independent centred variables with
+$\sum_n\operatorname{Var}(X_n)/n^2<\infty$, and Theorem~8.21 for i.i.d.\
+integrable variables, with the converse Theorem~8.17 in 8.2.3), weak
+convergence (8.2.5: Definition~8.4, through distribution functions,
+Theorems~8.22, 8.24, Helly's and Prokhorov's theorems 8.25--8.26), and in 8.2.6
+Lévy's theorem 8.29 and the central limit theorem in the
 Lindeberg--Feller form (Theorem~8.30, with de Moivre--Laplace,
 Corollary~8.31). Their proof of Lévy's theorem goes through tightness and
 Helly's selection theorem; ours avoids it by Gaussian smoothing, at the
