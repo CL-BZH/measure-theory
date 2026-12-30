@@ -116,6 +116,8 @@ take the stars and the label of the book result they restate:
 | $F(x^-)$, $F(x^+)$ | | one-sided limits |
 | $f^+$, $f^-$ | | positive and negative parts, both $\ge0$ |
 | $L^1(\mu)$, $L^p(\mu)$ | | integrable functions, $p$-integrable functions |
+| $\mathcal L^1_{\mathrm{loc}}(\mathbb R^d)$ | | locally integrable functions |
+| $\operatorname{sgn}$, $\operatorname{Var}(X)$ | | sign, variance |
 | $\mathbf 1_E$ | `\ind_E` | indicator function |
 | $E\,\triangle\,F$ | `\symdiff` | symmetric difference |
 | $\mathbb E[X]$ | `\E[X]` | expectation, always with brackets: `\E[X]`, `\E[|X|^p]`, `\E[f(X_n)]`, `\E\bigl[\E[X\mid\mathcal G]\bigr]`; never `\E X` or `\E|X|` (the bare `\E` only names the operator) |
