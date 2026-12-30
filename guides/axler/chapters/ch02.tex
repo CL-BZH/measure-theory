@@ -11,48 +11,62 @@
 \toprule
 Axler & The book \\
 \midrule
-2A Outer measure $|A|$ (2.1--2.8), outer measure of a closed interval
-  (2.14), Heine--Borel (2.12) &
+2A Outer measure $|A|$ (2.1--2.8), Heine--Borel (2.12), outer measure of a
+  closed interval (2.14) &
   Definition~\bookref{outer-measure:def:outer},
+  Example~\bookref{outer-measure:ex:countable},
   Proposition~\bookref{outer-measure:prop:properties},
-  Theorem~\bookref{outer-measure:thm:elementary} \\
-2A Intervals are uncountable (2.17), non-additivity (2.18), no extension
+  Theorem~\bookref{outer-measure:thm:elementary} (Heine--Borel is quoted
+  from \emph{Topology}) \\
+2A Intervals are uncountable (2.17), non-additivity (2.18); 2B no extension
   of length to all sets (2.22) &
   Corollary~\bookref{outer-measure:cor:uncountable},
   Theorem~\bookref{measurable-sets:thm:vitali},
-  Corollary~\bookref{measurable-sets:cor:not-additive} \\
+  Corollaries~\bookref{measurable-sets:cor:not-additive},
+  \bookref{measurable-sets:cor:no-measure} \\
 2B $\sigma$-algebras, Borel sets (2.23--2.30) &
-  Definition~\bookref{measure-spaces:def:measurable-space},
+  Definitions~\bookref{measurable-sets:def:sigma},
+  \bookref{measure-spaces:def:measurable-space},
+  \bookref{measurable-sets:def:borel},
+  Lemma~\bookref{measurable-sets:lem:generated},
   Proposition~\bookref{measure-spaces:prop:borel-generators} \\
-2B Measurable functions (2.35--2.53), including $[-\infty,\infty]$-valued
-  ones &
+2B Measurable functions (2.31--2.53), including those with values in
+  $[-\infty,\infty]$ &
   \bookch{ch:measurable-functions}:
   Definition~\bookref{measurable-functions:def:map},
+  Propositions~\bookref{measurable-functions:prop:criterion},
+  \bookref{measurable-functions:prop:composition},
+  Lemma~\bookref{measurable-functions:lem:monotone},
   Theorems~\bookref{measurable-functions:thm:algebra},
   \bookref{measurable-functions:thm:limits},
   Section~\bookref{measurable-functions:sec:extended} \\
 2C Measures, measure spaces, properties (2.54--2.61) &
   Definition~\bookref{measure-spaces:def:measure},
+  Example~\bookref{measure-spaces:ex:measures},
   Proposition~\bookref{measure-spaces:prop:rules} \\
-2D Additivity of outer measure for open, closed, Borel sets
-  (2.62--2.66), outer measure is a measure on Borel sets (2.68) &
+2D Additivity of outer measure when one set is open, closed or Borel
+  (2.62--2.66), outer measure is a measure on the Borel sets (2.68) &
   Lemma~\bookref{measurable-sets:lem:inner-closed},
   Theorem~\bookref{measurable-sets:thm:additivity} \\
 2D Lebesgue measurable sets (2.70--2.73) &
   Definition~\bookref{measurable-sets:def:measurable},
-  Theorem~\bookref{measurable-sets:thm:equivalent},
+  Theorems~\bookref{measurable-sets:thm:sigma},
+  \bookref{measurable-sets:thm:equivalent},
   Corollary~\bookref{measurable-sets:cor:complete} \\
 2D Non-Borel set (2.67), Cantor set and function (2.74--2.81) &
   Definition~\bookref{outer-measure:def:cantor},
-  Proposition~\bookref{measurable-sets:prop:cantor-function},
+  Propositions~\bookref{outer-measure:prop:cantor},
+  \bookref{measurable-sets:prop:cantor-function},
   Theorem~\bookref{measurable-sets:thm:not-borel} \\
-2E Pointwise and uniform convergence, Egorov (2.85) &
+2E Pointwise and uniform convergence (2.82--2.84), Egorov (2.85) &
   Definition~\bookref{convergence:def:modes},
   Theorem~\bookref{measurable-functions:thm:egorov} \\
 2E Simple functions (2.88--2.89), Luzin (2.91, 2.93), Lebesgue
   measurable functions (2.94--2.95) &
+  Definition~\bookref{measurable-functions:def:simple},
   Theorems~\bookref{measurable-functions:thm:approximation},
-  \bookref{measurable-functions:thm:luzin} \\
+  \bookref{measurable-functions:thm:luzin},
+  Lemma~\bookref{products:lem:borel-version} (for 2.95) \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -61,81 +75,164 @@ Axler & The book \\
 
 \paragraph{Lebesgue measure without Carath\'eodory.} Axler shows directly
 that outer measure is countably additive on Borel sets. The steps are:
-additivity when one of two disjoint sets is open (2.62), then closed
-(2.63); approximation of every Borel set from inside by closed sets
-(2.65, proved by showing that the sets with this property form a
-$\sigma$-algebra); and finally additivity when one set is Borel (2.66).
+\begin{itemize}
+  \item additivity when one of two disjoint sets is open (2.62), then when
+        one is closed (2.63);
+  \item approximation of every Borel set from inside by closed sets (2.65),
+        proved by showing that the sets with this property form a
+        $\sigma$-algebra;
+  \item additivity when one of the sets is Borel (2.66), and from there
+        countable additivity on the Borel sets (2.68).
+\end{itemize}
 Lebesgue measurable sets come afterwards, as Borel sets up to an outer-null
-set (2.70), with a list of equivalent conditions (2.71). The book follows
-Tao: a set is measurable if it is approximated from outside by open sets
-(Definition~\bookref{measurable-sets:def:measurable}); the measurable sets
-form a $\sigma$-algebra on which outer measure is additive; and
-Carath\'eodory's criterion is one of the equivalent forms
-(Theorem~\bookref{measurable-sets:thm:equivalent}). Both routes end with
-the same measure on the same $\sigma$-algebra.
+set (2.70), with a list of equivalent conditions (2.71).
 
-\paragraph{A non-Borel set from non-additivity.} Axler's 2.67 is short:
-by 2.66 a Borel set is additive against every disjoint set, so one of the
-two sets in the non-additivity example 2.18 cannot be Borel. The book
-constructs a Lebesgue measurable, non-Borel set with the Cantor function
-(Theorem~\bookref{measurable-sets:thm:not-borel}); Axler has the
-ingredients of that construction in 2.81.
+The book follows Tao: a set is measurable if it is approximated from outside
+by open sets (Definition~\bookref{measurable-sets:def:measurable}). The
+measurable sets form a $\sigma$-algebra on which outer measure is countably
+additive, and Carath\'eodory's criterion is one of the equivalent forms
+(Theorem~\bookref{measurable-sets:thm:equivalent}). On $\R$ both routes end
+with the same measure on the same $\sigma$-algebra.
+
+\paragraph{A non-Borel set from non-additivity.} Axler's proof of 2.67 is
+short. By 2.66 a Borel set is additive against every set disjoint from it, so
+neither of the two sets in the non-additivity example 2.18 is Borel.
+
+The book constructs a set that is Lebesgue measurable and not Borel, with the
+Cantor function (Theorem~\bookref{measurable-sets:thm:not-borel}). Axler's
+2.81 is close to that construction: it gives a null set $A$, hence a
+Lebesgue measurable one, whose image under the Cantor function is not
+Lebesgue measurable. By Exercise~2B.24 this $A$ is not Borel, because the
+image of a Borel set under an increasing function is Borel.
 
 \paragraph{One dimension.} Axler's measure theory in this chapter lives on
 $\R$; Lebesgue measure on $\R^n$ comes in Chapter~5, as a product measure.
 The book constructs Lebesgue measure on $\R^d$ from the start.
 
-\paragraph{Luzin with a continuous extension.} Axler's Luzin theorem has
-two forms: $g|_F$ continuous on a closed $F$ with small complement (2.91),
-and then a continuous $h$ on all of $\R$ that agrees with $g$ on $F$
-(2.93). The second uses the extension result 2.92 for closed sets of
-$\R$, which the book does not need.
+\paragraph{Luzin with a continuous extension.} Axler's Luzin theorem has two
+forms. In 2.91, $g$ is defined on $\R$, and its restriction to some closed
+set $F$ with $|\R\setminus F|<\eps$ is continuous. In 2.93 some continuous
+function $h$ on all of $\R$ agrees with $g$ on $F$; for this Axler proves
+that a continuous function on a closed subset of $\R$ extends to $\R$ (2.92).
+
+The book proves the first form, for functions on a measurable subset of
+$\R^d$ of finite measure
+(Theorem~\bookref{measurable-functions:thm:luzin}), and does not use the
+extension.
 
 \section{Points to watch}
 
 \begin{pitfall}[Notation and conventions]
 \begin{itemize}
-  \item $|A|$ is the outer measure of $A\subset\R$, not its cardinality;
-        Axler writes $\lambda$ for Lebesgue measure from 2.73 on.
-  \item The covers in 2.2 use open intervals, possibly unbounded
-        ($\ell(I)=\infty$). Closed or half-open intervals give the same
-        outer measure (Exercise~2A.6 and its relatives).
+  \item $|A|$ is the outer measure of $A\subset\R$, not its cardinality.
+        From Section~2E on, Axler also writes $\lambda$ for Lebesgue
+        measure.
+  \item The covers in 2.2 use open intervals, possibly unbounded (then
+        $\ell(I)=\infty$). Covers by bounded intervals of any kind (open,
+        closed, half-open) give the same outer measure: a bounded interval
+        lies in an open one that is longer by as little as we like (see
+        Lemma~\bookref{outer-measure:lem:open-boxes} of the book).
   \item 2.52 uses the intervals $(a,\infty]$, with $\infty$ included.
-        With $(a,\infty)$ the criterion fails for extended-real functions
-        (Exercise~2B.27).
+        With $(a,\infty)$ the criterion fails for functions with values in
+        $[-\infty,\infty]$ (Exercise~2B.27).
   \item ``Increasing'' means non-decreasing (2.42).
 \end{itemize}
 \end{pitfall}
 
 \begin{pitfall}[The axiom of choice is in the background]
-The non-additivity example 2.18, hence 2.22, 2.67, the non-measurable sets
-after 2.72 and 2.81, and Exercises~2D.2, 2D.3, 2D.11 and~2D.24(b) all
-depend on choosing one point in each class of $\R/\Q$. In the solutions
-below a \emph{Vitali set} is a set $V\subset[0,1)$ containing exactly one
-point of each class $x+\Q$. Three facts are used repeatedly:
-\begin{enumerate}[label=(V\arabic*)]
-  \item the translates $V+q$, $q\in\Q$, are disjoint and cover $\R$, so
-        $|V|>0$ by countable subadditivity;
-  \item every Lebesgue measurable subset $M$ of a translate $V+t$ is null:
-        the sets $M-t+q$, $q\in\Q\cap[0,1)$, are disjoint, measurable, of
-        equal measure and contained in $[0,2)$;
-  \item if $U$ is Lebesgue measurable with $|U|<\infty$ and every
-        measurable subset of $A$ is null, then $|U\setminus A|=|U|$.
-        Indeed, take a Borel $H$ with $U\setminus A\subset H\subset U$ and
-        $|H|=|U\setminus A|$ (by 2.71(f), intersected with $U$); then
-        $U\setminus H\subset A$ is measurable, hence null, and
-        $|U|=|H|+|U\setminus H|=|U\setminus A|$.
-\end{enumerate}
-(See also Proposition~\bookref{measurable-sets:prop:nonmeasurable-subset}
-of the book.)
+The non-additivity example 2.18 is built by choosing one point in each
+equivalence class. It is used in 2.22, in 2.67, for the existence of
+non-measurable sets after 2.72, in 2.81, and in the solutions of
+Exercises~2D.2, 2D.3, 2D.4(c), 2D.11, 2D.24(b) and~2E.13 below.
 \end{pitfall}
+
+\paragraph{Vitali sets and hulls.}\pagelabel{ax:par:vitali} The solutions of several exercises of
+Section~2D use the same facts. We prove them once, with the results of
+Sections~2A and~2D.
+
+In these solutions a \emph{Vitali set} is a set $V\subset[0,1)$ that contains
+exactly one point of each class $x+\Q$, $x\in\R$. (Each class meets $[0,1)$,
+because $x-\lfloor x\rfloor\in x+\Q$; the axiom of choice gives $V$.)
+\begin{enumerate}[label=(V\arabic*)]
+  \item \emph{The translates $V+q$, $q\in\Q$, are pairwise disjoint and cover
+        $\R$, and $0<|V|\le1$.}
+
+        They cover $\R$: every $x\in\R$ is in the class of some $v\in V$, so
+        $x=v+q$ with $q=x-v\in\Q$. They are disjoint: if $v+q=w+r$ with
+        $v,w\in V$, then $v-w\in\Q$, so $v=w$ by the choice of $V$, and
+        $q=r$.
+
+        If $|V|$ were $0$, every $V+q$ would have outer measure $0$ (2.7), and
+        so would the countable union $\R$ (2.8); this is false. And
+        $|V|\le|[0,1)|=1$.
+
+  \item \emph{Let $t\in\R$. Every Lebesgue measurable subset $M$ of $V+t$
+        has $|M|=0$.}
+
+        For $q\in\Q\cap[0,1)$ let $M_q=M-t+q$. This set is contained in $V+q$,
+        so the sets $M_q$ are pairwise disjoint by (V1), and they lie in
+        $[0,2)$. They are Lebesgue measurable, with $|M_q|=|M|$
+        (Exercise~2D.8, 2.7). By countable additivity (2.72),
+        \[
+          \sum_{q\in\Q\cap[0,1)}|M|=\Bigl|\bigcup_{q\in\Q\cap[0,1)}M_q\Bigr|
+          \le2 .
+        \]
+        The sum has infinitely many equal terms; therefore $|M|=0$.
+
+  \item \emph{Every $E\subset\R$ is contained in a Borel set $H$ with
+        $|H|=|E|$.} (Such an $H$ is called a hull of $E$.)
+
+        If $|E|=\infty$, take $H=\R$. Otherwise, by the definition of outer
+        measure (2.2), for every $k\ge1$ the set $E$ is covered by open
+        intervals of total length less than $|E|+\frac1k$. Let $G_k$ be the
+        union of these intervals and $H=\bigcap_kG_k$. Then $H$ is Borel,
+        $E\subset H$, and
+        \[
+          |E|\le|H|\le|G_k|\le|E|+\tfrac1k\qquad\text{for every }k .
+        \]
+
+  \item \emph{Let $A\subset\R$ be such that every Lebesgue measurable subset
+        of $A$ has measure $0$, and let $U$ be Lebesgue measurable with
+        $|U|<\infty$. Then $|U\setminus A|=|U|$.}
+
+        Let $H$ be a hull of $U\setminus A$ (V3), and $K=U\cap H$. Then
+        $U\setminus A\subset K\subset H$, so $|K|=|U\setminus A|$.
+
+        The set $U\setminus K$ is Lebesgue measurable and contained in $A$, so
+        $|U\setminus K|=0$. Therefore, by additivity (2.72),
+        $|U|=|K|+|U\setminus K|=|U\setminus A|$.
+
+  \item \emph{Cutting a set at points: let $c_0<c_1<\dots<c_n$ and
+        $A\subset[c_0,c_n)$. Then
+        $|A|=\sum_{j=1}^n|A\cap[c_{j-1},c_j)|$}, whether $A$ is measurable or
+        not.
+
+        We show $|A|=|A\cap(-\infty,c)|+|A\cap[c,\infty)|$ for every $c\in\R$;
+        the statement follows by cutting at $c_1,\dots,c_{n-1}$, one after the
+        other. The inequality $\le$ is subadditivity.
+
+        For $\ge$, take open intervals $I_1,I_2,\dots$ that cover $A$. The
+        intervals $I_k\cap(-\infty,c)$ cover $A\cap(-\infty,c)$. The intervals
+        $I_k\cap(c,\infty)$ cover $A\cap[c,\infty)$ except possibly the point
+        $c$, which does not change the outer measure (Exercise~2A.1). As
+        $\ell(I_k)=\ell(I_k\cap(-\infty,c))+\ell(I_k\cap(c,\infty))$,
+        \[
+          \sum_{k=1}^{\infty}\ell(I_k)\ge|A\cap(-\infty,c)|+|A\cap[c,\infty)|.
+        \]
+        Take the infimum over the covers of $A$.
+\end{enumerate}
+The book has these facts as Lemmas~\bookref{measurable-sets:lem:vitali-subsets}
+(for (V2)) and~\bookref{measurable-sets:lem:hull} (for (V3)), and
+Exercise~2D.11 as
+Proposition~\bookref{measurable-sets:prop:nonmeasurable-subset}.
 
 \section{Exercises}
 
 \subsection*{Section 2A}
 
-\axhint{2A.1}{If $|B|=0$ then $|A\cup B|=|A|$.}{monotonicity and countable
-subadditivity (2.5, 2.8).}
+\axhint{2A.1}{If $|B|=0$, then $|A\cup B|=|A|$.}{$A\subset A\cup B$
+gives $|A|\le|A\cup B|$ (2.5); subadditivity (2.8) gives
+$|A\cup B|\le|A|+|B|$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2A.2}{Dilations}
@@ -143,20 +240,35 @@ For $A\subset\R$ and $t\in\R$, show that $|tA|=|t|\,|A|$ (with
 $0\cdot\infty=0$).
 \end{axexercise}
 \solutionhead
-If $A=\varnothing$ both sides are $0$. If $t=0$ and $A\ne\varnothing$,
-$tA=\{0\}$ has outer measure $0=0\cdot|A|$. Let $t\ne0$. If open
-intervals $I_1,I_2,\dots$ cover $A$, then the open intervals $tI_k$ cover
-$tA$ and $\sum\ell(tI_k)=|t|\sum\ell(I_k)$; taking the infimum,
-$|tA|\le|t|\,|A|$. Applied to $\frac1t$ and $tA$, this gives
-$|A|=|\frac1t(tA)|\le\frac1{|t|}|tA|$. So $|tA|=|t|\,|A|$.
+\emph{The cases without computation.} If $A=\varnothing$, both sides are $0$.
+If $t=0$ and $A\ne\varnothing$, then $tA=\{0\}$ has outer measure
+$0=0\cdot|A|$.
+
+\emph{One inequality.} Let $t\ne0$, and let $I_1,I_2,\dots$ be open intervals
+that cover $A$. Then $tI_1,tI_2,\dots$ are open intervals that cover $tA$,
+and $\ell(tI_k)=|t|\,\ell(I_k)$. Hence
+\[
+  |tA|\le\sum_{k=1}^{\infty}\ell(tI_k)=|t|\sum_{k=1}^{\infty}\ell(I_k).
+\]
+Taking the infimum over all such covers of $A$, we get $|tA|\le|t|\,|A|$.
+
+\emph{The other inequality.} This holds for every set and every non-zero
+factor. Apply it to the set $tA$ and the factor $\frac1t$:
+\[
+  |A|=\bigl|\tfrac1t(tA)\bigr|\le\tfrac1{|t|}\,|tA|,
+  \qquad\text{that is,}\qquad |t|\,|A|\le|tA|.
+\]
+The two inequalities together give $|tA|=|t|\,|A|$.
 
 \axhint{2A.3}{If $|A|<\infty$, then $|B\setminus A|\ge|B|-|A|$.}{$B\subset
-(B\setminus A)\cup A$, so $|B|\le|B\setminus A|+|A|$.}
+(B\setminus A)\cup A$, so $|B|\le|B\setminus A|+|A|$ (2.5, 2.8); subtract the
+finite number $|A|$.}
 
-\axhint{2A.4}{A set $F\subset\R$ whose every open cover has a finite
-subcover is closed and bounded.}{bounded: cover by $(-n,n)$. Closed: if
-$x\notin F$, the open sets $\R\setminus[x-\frac1n,x+\frac1n]$ cover $F$; a
-finite subcover leaves a neighbourhood of $x$ outside $F$.}
+\axhint{2A.4}{If every open cover of $F\subset\R$ has a finite subcover,
+then $F$ is closed and bounded.}{bounded: cover $F$ by the intervals
+$(-n,n)$, $n\ge1$. Closed: if $x\notin F$, the open sets
+$\R\setminus[x-\frac1n,x+\frac1n]$ cover $F$. They increase with $n$, so one
+of them contains $F$, and then $(x-\frac1n,x+\frac1n)$ does not meet $F$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2A.5}{Finite intersection property}
@@ -165,52 +277,80 @@ intersection, one of which is bounded. Show that some finitely many members
 of $\mathcal A$ have empty intersection.
 \end{axexercise}
 \solutionhead
-Let $F_0\in\mathcal A$ be bounded; it is closed, so every open cover of
-$F_0$ has a finite subcover (2.12). The open sets $\R\setminus F$,
-$F\in\mathcal A$, cover $\R$, because $\bigcap_{F\in\mathcal A}F=
-\varnothing$; in particular they cover $F_0$. Choose
-$F_1,\dots,F_n\in\mathcal A$ with $F_0\subset\bigcup_{k=1}^n(\R\setminus
-F_k)$. Then $F_0\cap F_1\cap\dots\cap F_n=\varnothing$.
+We turn the closed sets into an open cover, by taking complements.
 
-\axhint{2A.6}{$|(a,b)|=|[a,b)|=|(a,b]|=b-a$.}{$|[a,b]|=b-a$ (2.14), the
-three sets lie between $(a,b)$ and $[a,b]$, and $|(a,b)|=|[a,b]|$ by
-Exercise~2A.1.}
+Let $F_0\in\mathcal A$ be bounded. For $F\in\mathcal A$ the set
+$\R\setminus F$ is open, and
+\[
+  \bigcup_{F\in\mathcal A}(\R\setminus F)
+  =\R\setminus\bigcap_{F\in\mathcal A}F=\R .
+\]
+So these sets form an open cover of $\R$, and in particular of $F_0$.
 
-\axhint{2A.7}{$|(a,b)\cup(c,d)|=(b-a)+(d-c)$ if and only if the intervals
-are disjoint.}{if they meet, the union is an interval of length less than
-the sum. If $b\le c$, cut at a point between them: the proof of
-Exercise~2A.8 works with one cut point.}
+The set $F_0$ is closed and bounded. By the Heine--Borel theorem (2.12) there
+are $F_1,\dots,F_n\in\mathcal A$ with
+\[
+  F_0\subset(\R\setminus F_1)\cup\dots\cup(\R\setminus F_n)
+  =\R\setminus(F_1\cap\dots\cap F_n).
+\]
+Therefore no point of $F_0$ belongs to all of $F_1,\dots,F_n$, that is,
+$F_0\cap F_1\cap\dots\cap F_n=\varnothing$.
+
+\axhint{2A.6}{For $a<b$, $|(a,b)|=|[a,b)|=|(a,b]|=b-a$.}{the three sets
+differ from $[a,b]$ by one or two points, which have outer measure $0$; so
+Exercise~2A.1 gives them the outer measure $|[a,b]|=b-a$ (2.14).}
+
+\axhint{2A.7}{For $a<b$ and $c<d$, $|(a,b)\cup(c,d)|=(b-a)+(d-c)$ if and
+only if the two intervals are disjoint.}{if they meet, the union is an
+open interval whose length is $(b-a)+(d-c)$ minus the length of the
+intersection. If they are disjoint, say $b\le c$, cut every interval of a
+cover at the point $b$, as in the hint for Exercise~2A.8.}
 
 \axhint{2A.8}{For $t>0$, $|A|=|A\cap(-t,t)|+|A\setminus(-t,t)|$.}{$\le$ is
-subadditivity. For $\ge$, given a cover of $A$ by open intervals, split
-each interval at $\pm t$ into at most three open intervals of the same
-total length, and cover $\{\pm t\}$ by two intervals of length $\eps$; the
-pieces cover $A\cap(-t,t)$ and $A\setminus(-t,t)$ separately.}
+subadditivity. For $\ge$, take a cover of $A$ by open intervals and cut each
+of them at $-t$ and $t$ into at most three open intervals of the same total
+length. The pieces in $(-t,t)$ cover $A\cap(-t,t)$; the other pieces cover
+$A\setminus(-t,t)$ up to the two points $\pm t$, which do not count
+(Exercise~2A.1).}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2A.9}{Exhausting by intervals}
 Show that $|A|=\lim_{t\to\infty}|A\cap(-t,t)|$ for every $A\subset\R$.
 \end{axexercise}
 \solutionhead
-The function $t\mapsto|A\cap(-t,t)|$ is increasing and bounded by $|A|$,
-so the limit $L$ exists and $L\le|A|$. Let $B_k=A\cap\bigl((-k,k)\setminus
-(-(k-1),k-1)\bigr)$ for $k\ge1$. By Exercise~2A.8 applied with $t=k-1$ to
-the set $A\cap(-k,k)$,
+\emph{The limit exists.} The function $t\mapsto|A\cap(-t,t)|$ is increasing
+and bounded above by $|A|$ (2.5). So the limit $L$ exists in $[0,\infty]$,
+and $L\le|A|$. It remains to show $|A|\le L$.
+
+\emph{Cutting $A$ into rings.} Let $B_1=A\cap(-1,1)$ and, for $k\ge2$, let
+$B_k$ be the set of the points $x\in A$ with $k-1\le|x|<k$. For $k\ge2$,
+Exercise~2A.8, applied to the set $A\cap(-k,k)$ with $t=k-1$, gives
 \[
-  |A\cap(-k,k)|=|A\cap(-(k-1),k-1)|+|B_k|,
+  |A\cap(-k,k)|=|A\cap(-(k-1),k-1)|+|B_k|.
 \]
-so by induction $|A\cap(-n,n)|=\sum_{k\le n}|B_k|$. Since
-$A=\bigcup_kB_k$, countable subadditivity gives
-$|A|\le\sum_k|B_k|=\lim_n|A\cap(-n,n)|=L$.
+All these numbers are finite, since $|A\cap(-k,k)|\le2k$. By induction on $n$,
+starting from $|A\cap(-1,1)|=|B_1|$,
+\[
+  |A\cap(-n,n)|=\sum_{k=1}^n|B_k|.
+\]
+
+\emph{Conclusion.} We have $A=\bigcup_{k\ge1}B_k$. By countable subadditivity
+(2.8),
+\[
+  |A|\le\sum_{k=1}^{\infty}|B_k|=\lim_{n\to\infty}|A\cap(-n,n)|=L .
+\]
+Therefore $L=|A|$.
 
 \axhint{2A.10}{$|[0,1]\setminus\Q|=1$.}{Exercise~2A.3 with $B=[0,1]$ and
-$A=\Q\cap[0,1]$, which is countable.}
+$A=\Q\cap[0,1]$, which is countable, hence of outer measure $0$ (2.4); and
+$[0,1]\setminus\Q\subset[0,1]$.}
 
-\axhint{2A.11}{For disjoint open intervals, $|\bigcup_kI_k|=\sum_k
-\ell(I_k)$.}{$\le$ is subadditivity. For $\ge$: finitely many disjoint
-open intervals can be ordered and separated by cut points, so
-Exercise~2A.7's argument gives $|\bigcup_{k\le n}I_k|=\sum_{k\le n}
-\ell(I_k)$; then use monotonicity and let $n\to\infty$.}
+\axhint{2A.11}{For pairwise disjoint open intervals $I_1,I_2,\dots$,
+$|\bigcup_kI_k|=\sum_k\ell(I_k)$.}{$\le$ is subadditivity. For $\ge$, if
+some $\ell(I_k)=\infty$, use 2.5. Otherwise $I_1,\dots,I_n$ lie one after the
+other on the line; cutting between them as in Exercise~2A.7 gives
+$|I_1\cup\dots\cup I_n|=\sum_{k\le n}\ell(I_k)$. Then use 2.5 and let
+$n\to\infty$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2A.12}{A closed set with no interval and infinite
@@ -220,19 +360,29 @@ $F=\R\setminus\bigcup_k(r_k-2^{-k},r_k+2^{-k})$. Show that $F$ is closed,
 contains no interval with more than one point, and $|F|=\infty$.
 \end{axexercise}
 \solutionhead
-$F$ is the complement of a union of open intervals, hence closed. If an
-interval $I\subset F$ had two points, it would contain a rational $r_k$,
-which lies in $(r_k-2^{-k},r_k+2^{-k})\subset\R\setminus F$; impossible.
-Finally, $|\R\setminus F|\le\sum_k2\cdot2^{-k}=2$, so for every $t>0$,
-\[
-  2t=|(-t,t)|\le|F\cap(-t,t)|+|(-t,t)\setminus F|\le|F|+2,
-\]
-and $|F|\ge2t-2$ for all $t$: $|F|=\infty$.
+(a) The set $G=\bigcup_k(r_k-2^{-k},r_k+2^{-k})$ is a union of open intervals,
+hence open. So its complement $F$ is closed.
 
-\axhint{2A.13}{For $\eps>0$ there is a closed $F\subset[0,1]$ of
-irrationals with $|F|>1-\eps$.}{remove from $[0,1]$ an open interval of
-length $\eps2^{-k}$ around the $k$-th rational of $[0,1]$, and use
-Exercise~2A.3.}
+(b) Suppose that an interval $I\subset F$ has two different points. Between
+them there is a rational number, which belongs to $I$ and is one of the
+$r_k$. But $r_k\in(r_k-2^{-k},r_k+2^{-k})\subset\R\setminus F$, a
+contradiction.
+
+(c) By countable subadditivity,
+\[
+  |G|\le\sum_{k=1}^{\infty}2\cdot2^{-k}=2 .
+\]
+Let $t>0$. The interval $(-t,t)$ is contained in $F\cup G$, so
+\[
+  2t=|(-t,t)|\le|F|+|G|\le|F|+2 .
+\]
+Hence $|F|\ge2t-2$ for every $t>0$; therefore $|F|=\infty$.
+
+\axhint{2A.13}{For $\eps>0$ there is a closed set $F\subset[0,1]$ that
+contains no rational number, with $|F|>1-\eps$.}{remove from $[0,1]$ an
+open interval of length $\eps2^{-k-1}$ centred at the $k$-th rational number
+of $[0,1]$. The union of these intervals has outer measure at most
+$\frac\eps2$; use Exercise~2A.3.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2A.14}{The missing half unit}
@@ -242,267 +392,468 @@ rectangle of area $45$ and a blue right triangle of area $18$, adding up to
 $90.5\ne90$. Explain.
 \end{axexercise}
 \solutionhead
-(a)--(e) are elementary: $\frac12\cdot20\cdot9=90$; the yellow triangle has
-legs $11$ and $5$ ($27.5$); the rectangle is $9\times5$ ($45$); the blue
-triangle has legs $9$ and $4$ ($18$); and $27.5+45+18=90.5$.
+(a)--(e) The big triangle has legs $20$ and $9$, and area
+$\frac12\cdot20\cdot9=90$. The pieces are
+\begin{itemize}
+  \item the yellow triangle, with legs $11$ and $5$: area
+        $\frac12\cdot11\cdot5=27.5$;
+  \item the red rectangle, with sides $9$ and $5$: area $45$;
+  \item the blue triangle, with legs $9$ and $4$: area
+        $\frac12\cdot9\cdot4=18$.
+\end{itemize}
+The sum is $27.5+45+18=90.5$.
 
-(f) The coloured region is not the big triangle. The hypotenuse of the
-yellow triangle has slope $\frac5{11}\approx0.4545$, that of the blue one
-$\frac49\approx0.4444$, and the long side of the big triangle has slope
-$\frac9{20}=0.45$. The corner $(11,5)$ lies slightly above the line
-$y=0.45x$ (which passes through $(11,4.95)$). So the coloured region is
-the big triangle plus the thin triangle with vertices $(0,0)$, $(11,5)$,
-$(20,9)$, whose area is $\frac12|11\cdot9-20\cdot5|=\frac12$. Nothing is
-non-additive here: two different regions have two different areas.
+(f) The coloured region is not the big triangle: its upper boundary is not a
+straight line. The hypotenuse of the yellow triangle has slope
+$\frac5{11}\approx0.4545$, and that of the blue triangle has slope
+$\frac49\approx0.4444$, whereas the line from $(0,0)$ to $(20,9)$ has slope
+$\frac9{20}=0.45$. On this line, the point with first coordinate $11$ is
+$(11,4.95)$. The corner $(11,5)$ of the coloured region lies slightly above.
+
+So the coloured region is the big triangle together with the thin triangle
+with vertices $(0,0)$, $(11,5)$, $(20,9)$. The area of the thin triangle is
+\[
+  \tfrac12\,|11\cdot9-20\cdot5|=\tfrac12|99-100|=\tfrac12 ,
+\]
+which is the missing half unit. Nothing is non-additive here: two different
+regions have two different areas.
 
 \subsection*{Section 2B}
 
-\axhint{2B.1}{The unions of intervals $(n,n+1]$, $n\in K$, over all
-$K\subset\Z$, form a $\sigma$-algebra on $\R$.}{complements and countable
-unions of such sets are of the same form ($\Z\setminus K$,
-$\bigcup K_j$).}
+\axhint{2B.1}{The unions $\bigcup_{n\in K}(n,n+1]$, for all $K\subset\Z$,
+form a $\sigma$-algebra on $\R$.}{the intervals $(n,n+1]$, $n\in\Z$, are
+disjoint and cover $\R$. So the complement of the union for $K$ is the union
+for $\Z\setminus K$, and the union of the sets for $K_1,K_2,\dots$ is the set
+for $\bigcup_jK_j$.}
 
-\axhint{2B.2}{Check both bullet points of Example~2.28.}{(1) the countable
-and co-countable sets form a $\sigma$-algebra, and any $\sigma$-algebra
-containing the singletons contains them. (2) The sets $(0,1)$, $[1,\infty)$,
-$(-\infty,0]$ partition $\R$; the $\sigma$-algebra consists of the $2^3$
-unions of these pieces.}
+\axhint{2B.2}{Check both bullet points of Example~2.28.}{(1) the
+countable sets and the sets with countable complement form a
+$\sigma$-algebra (2.24). Every $\sigma$-algebra that contains the sets with
+one element contains the countable sets, hence also their complements. (2)
+The sets $(-\infty,0]$, $(0,1)$, $[1,\infty)$ are disjoint and cover $\R$; the
+$\sigma$-algebra consists of the $2^3$ unions of these pieces.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2B.3}{Rational half-open intervals generate}
-Show that the smallest $\sigma$-algebra $\mathcal S$ containing the
-intervals $(r,s]$, $r,s\in\Q$, is the Borel $\sigma$-algebra.
+Let $\mathcal S$ be the smallest $\sigma$-algebra on $\R$ that contains all
+the intervals $(r,s]$ with $r,s\in\Q$. Show that $\mathcal S$ is the
+collection of Borel sets.
 \end{axexercise}
 \solutionhead
-Each $(r,s]=(r,\infty)\cap\bigl(\R\setminus(s,\infty)\bigr)$ is Borel, so
-$\mathcal S$ is contained in the Borel sets. Conversely, let $a<b$ (real,
-or infinite). Choose rationals $r_n\downarrow a$ and $s_n\uparrow b$ with
-$a<r_n<s_n<b$. Then $(a,b)=\bigcup_n(r_n,s_n]\in\mathcal S$. Every open set
-is a countable union of open intervals (e.g.\ of intervals with rational
-endpoints), so all open sets are in $\mathcal S$, and therefore all Borel
-sets are, $\mathcal S$ being a $\sigma$-algebra.
+We prove two inclusions.
 
-\axhint{2B.4}{The same with the intervals $(r,n]$, $r\in\Q$, $n\in\Z$.}{for
-rationals $r<s$ pick an integer $n\ge s$: $(r,s]=(r,n]\setminus(s,n]$;
-then Exercise~2B.3.}
+\emph{Every set of $\mathcal S$ is Borel.} For $r,s\in\Q$ with $r<s$,
+\[
+  (r,s]=(r,\infty)\cap\bigl(\R\setminus(s,\infty)\bigr)
+\]
+is a Borel set, and for $r\ge s$ the set $(r,s]$ is empty. So the Borel sets
+form a $\sigma$-algebra that contains all the $(r,s]$; therefore this
+$\sigma$-algebra contains the smallest one, $\mathcal S$.
+
+\emph{Every Borel set is in $\mathcal S$.} First let $(a,b)$ be a non-empty
+open interval, where $a$ and $b$ may be infinite. Choose rational numbers
+$r_n$ and $s_n$ with $a<r_n<s_n<b$, $r_n\to a$ and $s_n\to b$. Then
+\[
+  (a,b)=\bigcup_{n=1}^{\infty}(r_n,s_n]\in\mathcal S .
+\]
+Every open subset of $\R$ is a countable union of open intervals, for
+instance of the open intervals with rational endpoints that it contains. So
+every open set is in $\mathcal S$. Since $\mathcal S$ is a $\sigma$-algebra
+that contains the open sets, it contains the smallest such $\sigma$-algebra,
+that is, all Borel sets.
+
+\axhint{2B.4}{The same with the intervals $(r,n]$, $r\in\Q$,
+$n\in\Z$.}{for rationals $r<s$ choose an integer $n\ge s$; then
+$(r,s]=(r,n]\setminus(s,n]$. Conclude with Exercise~2B.3.}
 
 \axhint{2B.5}{The same with the intervals $(r,r+1)$, $r\in\Q$.}{for
-rationals $r<s<r+1$, $(r,s)=(r,r+1)\cap(s-1,s)$; every open interval is a
-countable union of rational intervals of length $<1$.}
+rationals $r<s<r+1$, $(r,s)=(r,r+1)\cap(s-1,s)$. Every open set is a countable
+union of intervals with rational endpoints and length less than $1$.}
 
-\axhint{2B.6}{The same with the intervals $[r,\infty)$, $r\in\Q$.}{$[r,s)=
-[r,\infty)\setminus[s,\infty)$, and $(a,b)=\bigcup_n[r_n,s_n)$ with
-rationals $r_n\downarrow a$, $s_n\uparrow b$.}
+\axhint{2B.6}{The same with the half-lines $[r,\infty)$, $r\in\Q$.}{for
+rationals $r<s$, $[r,s)=[r,\infty)\setminus[s,\infty)$; and
+$(a,b)=\bigcup_n[r_n,s_n)$ with the $r_n,s_n$ of Exercise~2B.3.}
 
-\axhint{2B.7}{Translates of Borel sets are Borel.}{the sets $B$ with $t+B$
-Borel form a $\sigma$-algebra containing the open sets.}
+\axhint{2B.7}{If $B$ is a Borel set and $t\in\R$, then $t+B$ is a Borel set.}{the
+sets $B\subset\R$ for which $t+B$ is Borel form a $\sigma$-algebra (for
+instance $t+(\R\setminus B)=\R\setminus(t+B)$), and it contains the open
+sets.}
 
-\axhint{2B.8}{Dilates $tB$ of Borel sets are Borel.}{the same argument for
-$t\ne0$; for $t=0$, $tB$ is $\varnothing$ or $\{0\}$.}
+\axhint{2B.8}{If $B$ is a Borel set and $t\in\R$, then $tB$ is a Borel set.}{for
+$t\ne0$ argue as in Exercise~2B.7; for $t=0$ the set $tB$ is $\varnothing$ or
+$\{0\}$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2B.9}{$|f|$ measurable but not $f$}
-Find a measurable space $(X,\mathcal S)$ and $f\colon X\to\R$ with $|f|$
-measurable and $f$ not.
+Find a measurable space $(X,\mathcal S)$ and a function $f\colon X\to\R$ such
+that $|f|$ is $\mathcal S$-measurable and $f$ is not.
 \end{axexercise}
 \solutionhead
-$X=\{1,2\}$, $\mathcal S=\{\varnothing,X\}$, $f(1)=1$, $f(2)=-1$. Then
-$|f|\equiv1$ is measurable (constants always are), but $f^{-1}((0,\infty))
-=\{1\}\notin\mathcal S$.
+Let $X=\{1,2\}$, $\mathcal S=\{\varnothing,X\}$, $f(1)=1$ and $f(2)=-1$.
 
-\axhint{2B.10}{The reals with a decimal expansion containing infinitely
-many $5$s form a Borel set.}{for each expansion convention, the set is
-$\bigcap_N\bigcup_{n\ge N}\{x:\text{the $n$-th digit is }5\}$, and each
-inner set is a countable union of intervals; the two conventions differ on
-a countable set.}
+The function $|f|$ is the constant $1$. The inverse image of a set $B\subset\R$
+under $|f|$ is $X$ if $1\in B$ and $\varnothing$ if $1\notin B$, so $|f|$ is
+$\mathcal S$-measurable.
 
-\axhint{2B.11}{For $X\in\mathcal T$, $\{E\in\mathcal T:E\subset X\}=
-\{F\cap X:F\in\mathcal T\}$ is a $\sigma$-algebra on $X$.}{for (a), $E=E\cap
-X$ and $F\cap X\in\mathcal T$; for (b), complements are taken in $X$:
+But $f^{-1}\bigl((0,\infty)\bigr)=\{1\}\notin\mathcal S$; therefore $f$ is not
+$\mathcal S$-measurable.
+
+\axhint{2B.10}{The real numbers with a decimal expansion in which the
+digit $5$ occurs infinitely often form a Borel set.}{a number with two
+expansions has expansions that end in zeros and in nines, so $5$ occurs only
+finitely often in both. Hence we may use the expansion of $|x|$ that does
+not end in nines. The set $D_n$ of the $x$ whose $n$-th digit after the point
+is $5$ is a countable union of intervals, and the set in question is
+$\bigcap_N\bigcup_{n\ge N}D_n$.}
+
+\axhint{2B.11}{Let $\mathcal T$ be a $\sigma$-algebra on $Y$,
+$X\in\mathcal T$ and $\mathcal S=\{E\in\mathcal T:E\subset X\}$. Show that (a)
+$\mathcal S=\{F\cap X:F\in\mathcal T\}$, and (b) $\mathcal S$ is a
+$\sigma$-algebra on $X$.}{(a) if $E\in\mathcal S$ then $E=E\cap X$; and
+$F\cap X\in\mathcal T$ for $F\in\mathcal T$. (b) complements are taken in $X$:
 $X\setminus E=X\cap(Y\setminus E)$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2B.12}{The continuity set is Borel}
-For $f\colon\R\to\R$ and $k\ge1$ let $G_k$ be the set of $a$ having a
-$\delta>0$ with $|f(b)-f(c)|<\frac1k$ for all $b,c\in(a-\delta,a+\delta)$.
-Show that $G_k$ is open, that the set of continuity points of $f$ is
-$\bigcap_kG_k$, and that it is Borel.
+Let $f\colon\R\to\R$. For $k\ge1$ let $G_k$ be the set of the points $a$ for
+which some $\delta>0$ satisfies $|f(b)-f(c)|<\frac1k$ for all
+$b,c\in(a-\delta,a+\delta)$. Show that (a) every $G_k$ is open; (b)
+$\bigcap_kG_k$ is the set of the points at which $f$ is continuous; (c) this
+set is Borel.
 \end{axexercise}
 \solutionhead
-If $a\in G_k$ with $\delta$, then every $a'\in(a-\frac\delta2,
-a+\frac\delta2)$ is in $G_k$ with $\frac\delta2$, because
-$(a'-\frac\delta2,a'+\frac\delta2)\subset(a-\delta,a+\delta)$. So $G_k$ is
-open.
+(a) Let $a\in G_k$, with the number $\delta$ of the definition. Let
+$y\in(a-\frac\delta2,a+\frac\delta2)$. Then
+\[
+  \bigl(y-\tfrac\delta2,\,y+\tfrac\delta2\bigr)\subset(a-\delta,a+\delta),
+\]
+so $|f(b)-f(c)|<\frac1k$ for all $b,c$ in the interval on the left. Hence
+$y\in G_k$, with the number $\frac\delta2$. So $G_k$ contains an open interval
+around each of its points: $G_k$ is open.
 
-If $f$ is continuous at $a$ and $k\ge1$, there is $\delta$ with
-$|f(b)-f(a)|<\frac1{2k}$ for $|b-a|<\delta$, so $|f(b)-f(c)|<\frac1k$ on
-$(a-\delta,a+\delta)$: $a\in G_k$. Conversely, if $a\in G_k$ for every
-$k$, taking $c=a$ shows $|f(b)-f(a)|<\frac1k$ near $a$: $f$ is
-continuous at $a$. The continuity set is a countable intersection of open
-sets, hence Borel.
+(b) \emph{Let $f$ be continuous at $a$, and $k\ge1$.} There is $\delta>0$ such
+that $|f(b)-f(a)|<\frac1{2k}$ for $|b-a|<\delta$. For
+$b,c\in(a-\delta,a+\delta)$,
+\[
+  |f(b)-f(c)|\le|f(b)-f(a)|+|f(a)-f(c)|<\tfrac1{2k}+\tfrac1{2k}=\tfrac1k ,
+\]
+so $a\in G_k$. This holds for every $k$.
 
-\axhint{2B.13}{For disjoint $E_1,\dots,E_n$ and distinct non-zero
-$c_1,\dots,c_n$, $\sum c_j\chi_{E_j}$ is measurable if and only if all
-$E_j\in\mathcal S$.}{$E_j$ is the inverse image of $\{c_j\}$.}
+\emph{Conversely, let $a\in G_k$ for every $k$.} Let $\eps>0$, and choose $k$
+with $\frac1k\le\eps$. Take the $\delta$ of the definition of $G_k$ and put
+$c=a$: for $|b-a|<\delta$ we get $|f(b)-f(a)|<\frac1k\le\eps$. So $f$ is
+continuous at $a$.
+
+(c) By (a) and (b), the set is a countable intersection of open sets;
+therefore it is a Borel set (2.25(c)).
+
+\axhint{2B.13}{For disjoint $E_1,\dots,E_n\subset X$ and distinct non-zero
+$c_1,\dots,c_n$, the function $f=c_1\chi_{E_1}+\dots+c_n\chi_{E_n}$ is
+measurable if and only if $E_1,\dots,E_n\in\mathcal S$.}{for ``only if'',
+$E_j=f^{-1}(\{c_j\})$. For ``if'', use 2.38 and 2.46.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2B.14}{Where a sequence converges}
-(a) Explain why $\{x:(f_k(x))\text{ has a limit in }\R\}=\bigcap_{n\ge1}
-\bigcup_{j\ge1}\bigcap_{k\ge j}(f_j-f_k)^{-1}\bigl((-\frac1n,\frac1n)
-\bigr)$. (b) Deduce that this set is measurable if the $f_k$ are.
+(a) Let $f_1,f_2,\dots$ be functions from $X$ to $\R$. Explain why the set of
+the $x\in X$ for which the sequence $(f_k(x))$ has a limit in $\R$ is
+\[
+  \bigcap_{n=1}^{\infty}\bigcup_{j=1}^{\infty}\bigcap_{k=j}^{\infty}
+  (f_j-f_k)^{-1}\Bigl(\bigl(-\tfrac1n,\tfrac1n\bigr)\Bigr).
+\]
+(b) Deduce that this set is measurable if the functions $f_k$ are.
 \end{axexercise}
 \solutionhead
-(a) A point is in the right-hand side if for every $n$ there is $j$ with
-$|f_j(x)-f_k(x)|<\frac1n$ for all $k\ge j$. This implies that
-$(f_k(x))$ is Cauchy: for $k,l\ge j$, $|f_k(x)-f_l(x)|<\frac2n$.
-Conversely, a Cauchy sequence satisfies the condition (take $j$ from the
-Cauchy property with $\frac1n$). By completeness of $\R$, Cauchy means
-convergent.
+(a) A sequence of real numbers has a limit in $\R$ if and only if it is a
+Cauchy sequence. We translate this condition.
 
-(b) Each $f_j-f_k$ is measurable (2.46), so each inverse image is in
-$\mathcal S$, and the right-hand side is built by countable unions and
-intersections.
+A point $x$ belongs to the set on the right if and only if
+\[
+  \text{for every }n\text{ there is }j\text{ such that }
+  |f_j(x)-f_k(x)|<\tfrac1n\text{ for every }k\ge j.\qquad(*)
+\]
 
-\axhint{2B.15}{If $(E_k)$ partitions $X$, the unions of $E_k$'s form a
-$\sigma$-algebra, and the measurable functions are those constant on each
-$E_k$.}{if $x\in E_k$, the set $f^{-1}(\{f(x)\})$ is measurable and
-contains $x$, so it contains $E_k$.}
+\emph{If $x$ satisfies $(*)$}, then for $k,l\ge j$
+\[
+  |f_k(x)-f_l(x)|\le|f_k(x)-f_j(x)|+|f_j(x)-f_l(x)|<\tfrac2n .
+\]
+As $n$ is arbitrary, $(f_k(x))$ is a Cauchy sequence, so it has a limit in
+$\R$.
 
-\axhint{2B.16}{$\mathcal S_A=\{E\in\mathcal S:A\subset E\text{ or }A\cap
-E=\varnothing\}$ is a $\sigma$-algebra, and $f$ is $\mathcal
-S_A$-measurable if and only if it is $\mathcal S$-measurable and constant
-on $A$.}{for ``only if'', $f^{-1}(\{f(a)\})$ contains $a\in A$, hence
-$A$; for ``if'', $f^{-1}(B)$ contains $A$ or misses it, according as the
-constant value is in $B$.}
+\emph{If $(f_k(x))$ has a limit in $\R$}, it is a Cauchy sequence. So for every
+$n$ there is $j$ with $|f_l(x)-f_k(x)|<\frac1n$ for all $k,l\ge j$; with $l=j$
+this is $(*)$.
 
-\axhint{2B.17}{A function on a Borel set $X$ that is continuous outside a
-countable set is Borel measurable.}{for open $U$, around each continuity
-point $x\in f^{-1}(U)$ choose an open interval $J_x$ with $f(J_x\cap
-X)\subset U$; then $f^{-1}(U)$ is $(\bigcup J_x)\cap X$ plus a countable
-set.}
+(b) Each function $f_j-f_k$ is measurable (2.46), so each inverse image in the
+formula is in $\mathcal S$. The set is obtained from these by countable
+intersections and unions; therefore it is in $\mathcal S$.
+
+\axhint{2B.15}{Let $E_1,E_2,\dots$ be disjoint with union $X$. (a) The
+unions $\bigcup_{k\in K}E_k$, $K\subset\Z^+$, form a $\sigma$-algebra
+$\mathcal S$. (b) A function $f\colon X\to\R$ is $\mathcal S$-measurable if and
+only if it is constant on each $E_k$.}{(a) as in Exercise~2B.1. (b)
+``only if'': for $x\in E_k$ the set $f^{-1}(\{f(x)\})$ is in $\mathcal S$ and
+contains $x$, so it contains $E_k$. ``If'': every $f^{-1}(B)$ is a union of
+sets $E_k$.}
+
+\axhint{2B.16}{Let $\mathcal S$ be a $\sigma$-algebra on $X$, $A\subset X$
+and $\mathcal S_A=\{E\in\mathcal S:A\subset E\text{ or }A\cap
+E=\varnothing\}$. (a) $\mathcal S_A$ is a $\sigma$-algebra. (b)
+$f\colon X\to\R$ is $\mathcal S_A$-measurable if and only if it is
+$\mathcal S$-measurable and constant on $A$.}{(a) if $A\subset E$, then
+$A$ does not meet $X\setminus E$, and conversely. (b) ``only if'': for $a\in A$
+the set $f^{-1}(\{f(a)\})$ contains $a$, hence $A$. ``If'': $f^{-1}(B)$ contains
+$A$ or does not meet $A$, according as the constant value is in $B$ or
+not.}
+
+\axhint{2B.17}{A function $f\colon X\to\R$ on a Borel set $X\subset\R$ that
+is continuous except at countably many points is Borel measurable.}{let
+$a\in\R$ and $U=(a,\infty)$. Around each point $x\in f^{-1}(U)$ at which $f$ is
+continuous there is an open interval $J_x$ with $f(J_x\cap X)\subset U$. Then
+$f^{-1}(U)$ is the union of $\bigl(\bigcup_xJ_x\bigr)\cap X$ and a countable
+set; use 2.39.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2B.18}{Derivatives are Borel}
-If $f\colon\R\to\R$ is differentiable everywhere, show that $f'$ is Borel
-measurable.
+Let $f\colon\R\to\R$ be differentiable at every point. Show that $f'$ is a
+Borel measurable function.
 \end{axexercise}
 \solutionhead
-$f$ is continuous, so $g_n(x)=n\bigl(f(x+\frac1n)-f(x)\bigr)$ is
-continuous, hence Borel measurable (2.41). For every $x$, $g_n(x)\to
-f'(x)$. A pointwise limit of Borel measurable functions is Borel
-measurable (2.48).
+For $n\ge1$ let
+\[
+  g_n(x)=n\Bigl(f\bigl(x+\tfrac1n\bigr)-f(x)\Bigr),\qquad x\in\R .
+\]
+The function $f$ is differentiable, hence continuous. So $g_n$ is continuous,
+and therefore Borel measurable (2.41).
+
+For every $x$, $g_n(x)$ is the difference quotient of $f$ at $x$ with the
+increment $\frac1n$, so $g_n(x)\to f'(x)$ as $n\to\infty$. A pointwise limit of
+Borel measurable functions is Borel measurable (2.48); therefore $f'$ is
+Borel measurable.
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{2B.19}{Countable--co-countable measurability}
-Let $\mathcal S$ be the $\sigma$-algebra of countable and co-countable
-subsets of $X$. Describe the $\mathcal S$-measurable $f\colon X\to\R$.
+\begin{axexercise}{2B.19}{Measurability for the countable sets and their complements}
+Let $X\ne\varnothing$, and let $\mathcal S$ be the $\sigma$-algebra of the
+subsets of $X$ that are countable or have a countable complement. Describe
+the $\mathcal S$-measurable functions $f\colon X\to\R$.
 \end{axexercise}
 \solutionhead
-If $X$ is countable, $\mathcal S$ is the power set and every function is
-measurable. Let $X$ be uncountable. \emph{Claim}: $f$ is measurable if and
-only if it is constant off a countable set: there is $c$ with
-$\{f\ne c\}$ countable.
+If $X$ is countable, every subset of $X$ is in $\mathcal S$, and every
+function is measurable.
 
-If $\{f\ne c\}=C$ is countable, then $f^{-1}(B)$ is a subset of $C$ when
-$c\notin B$, and contains $X\setminus C$ when $c\in B$: countable or
-co-countable either way.
+Let now $X$ be uncountable. Call a set \emph{co-countable} if its complement
+in $X$ is countable. No set is both countable and co-countable, because $X$
+would then be countable.
 
-Conversely, let $f$ be measurable. For rational $q$, $\{f\le q\}$ is
-countable or co-countable, and increases with $q$. As $q\to-\infty$ these
-sets decrease to $\varnothing$; a countable intersection of co-countable
-sets is co-countable, hence non-empty, so $\{f\le q\}$ is countable for
-some $q$. Likewise $\{f\le q\}$ is co-countable for some $q$. Let
-$c=\inf\{q\in\Q:\{f\le q\}\text{ co-countable}\}\in\R$. Then
-$\{f<c\}=\bigcup_{q<c}\{f\le q\}$ is a countable union of countable sets,
-and $\{f>c\}=\bigcup_{q>c}\{f>q\}$ is a countable union of complements of
-co-countable sets. So $\{f\ne c\}$ is countable.
+\emph{Claim.} A function $f\colon X\to\R$ is measurable if and only if there
+is $c\in\R$ such that $\{f\ne c\}$ is countable.
 
-\axhint{2B.20}{If $f>0$ and $g$ are measurable, so is $f^g$.}{$f^g=\exp(g\log
-f)$, compositions and products of measurable functions (2.44,
-2.46).}
+\emph{``If''.} Let $C=\{f\ne c\}$ be countable, and $B\subset\R$ a Borel set.
+If $c\notin B$, then $f^{-1}(B)\subset C$ is countable. If $c\in B$, then
+$f^{-1}(B)\supset X\setminus C$ is co-countable. So $f^{-1}(B)\in\mathcal S$.
 
-\axhint{2B.21}{Prove 2.52.}{the sets $B\subset[-\infty,\infty]$ with
-$f^{-1}(B)\in\mathcal S$ form a $\sigma$-algebra containing every
-$(a,\infty]$; it contains $(a,b]$, then $(a,b)=\bigcup_n(a,b-\frac1n]$,
-$\{\infty\}=\bigcap_n(n,\infty]$ and $\{-\infty\}$, hence every Borel
-subset of $[-\infty,\infty]$.}
+\emph{``Only if'': the number $c$.} Let $f$ be measurable. For $q\in\Q$ the
+set $A_q=\{f\le q\}$ is in $\mathcal S$, and $A_q$ increases with $q$. We
+define $c$ as the place where these sets change from countable to
+co-countable:
+\[
+  c=\inf\{q\in\Q:A_q\text{ is co-countable}\}.
+\]
+We check that $c$ is a real number.
+\begin{itemize}
+  \item Some $A_q$ is co-countable. Otherwise all of them would be countable,
+        and $X=\bigcup_{q\in\Q}A_q$ would be countable.
+  \item Some $A_q$ is not co-countable. Otherwise all the complements
+        $\{f>q\}$ would be countable, and $X=\bigcup_{q\in\Q}\{f>q\}$ would be
+        countable. If $A_q$ is not co-countable and $p<q$, then $A_p\subset A_q$
+        is not co-countable either; so $c\ge q$.
+\end{itemize}
 
-\axhint{2B.22}{An increasing $f$ on $B\subset\R$ is continuous except at
-countably many points.}{at a discontinuity $x$, one of the open intervals
-$(\sup_{B\cap(-\infty,x)}f,\,f(x))$, $(f(x),\,\inf_{B\cap(x,\infty)}f)$
-is non-empty; these intervals are disjoint for distinct $x$ and each
-contains a rational.}
+\emph{``Only if'': the set $\{f\ne c\}$ is countable.} Let $q\in\Q$. If $q<c$,
+then $A_q$ is not co-countable, so it is countable. If $q>c$, some rational
+$p<q$ has $A_p$ co-countable; since $A_p\subset A_q$, the set $A_q$ is
+co-countable, and its complement $\{f>q\}$ is countable. Therefore
+\[
+  \{f<c\}=\bigcup_{q\in\Q,\,q<c}A_q
+  \qquad\text{and}\qquad
+  \{f>c\}=\bigcup_{q\in\Q,\,q>c}\{f>q\}
+\]
+are countable unions of countable sets, and so is $\{f\ne c\}$, their union.
 
-\axhint{2B.23}{The inverse of a strictly increasing $f\colon\R\to\R$ is
-continuous on $f(\R)$.}{if $f(x_n)\to f(x)$ but $x_n\ge x+\delta$ for
-infinitely many $n$, then $f(x_n)\ge f(x+\delta)>f(x)$ for those $n$.}
+\axhint{2B.20}{If $f,g\colon X\to\R$ are measurable and $f>0$, then $f^g$
+is measurable.}{$f^g=\exp(g\log f)$. Use 2.44 with the continuous
+functions $\log$ on $(0,\infty)$ and $\exp$ on $\R$, and 2.46 for the
+product.}
+
+\axhint{2B.21}{Prove 2.52: $f\colon X\to[-\infty,\infty]$ is measurable if
+$f^{-1}\bigl((a,\infty]\bigr)\in\mathcal S$ for every $a\in\R$.}{the sets
+$B\subset[-\infty,\infty]$ with $f^{-1}(B)\in\mathcal S$ form a
+$\sigma$-algebra. It contains, one after the other,
+$(a,b]=(a,\infty]\setminus(b,\infty]$, $(a,b)=\bigcup_n(a,b-\frac1n]$, the open
+and then the Borel subsets of $\R$, $\{\infty\}=\bigcap_n(n,\infty]$ and
+$\{-\infty\}$, the complement of $\bigcup_n(-n,\infty]$.}
+
+\axhint{2B.22}{An increasing $f\colon B\to\R$, $B\subset\R$, is continuous
+except at countably many points of $B$.}{if $f$ is not continuous at
+$x$, then $f$ jumps on at least one side of $x$ from which points of $B$ tend
+to $x$. If this is the left side, let $J_x=\bigl(\sup_{B\cap(-\infty,x)}f,\
+f(x)\bigr)$; otherwise let $J_x=\bigl(f(x),\ \inf_{B\cap(x,\infty)}f\bigr)$.
+These non-empty intervals are disjoint for different $x$, and each contains a
+rational number.}
+
+\axhint{2B.23}{The inverse $f^{-1}\colon f(\R)\to\R$ of a strictly
+increasing $f\colon\R\to\R$ is continuous, even if $f$ is not.}{let
+$y=f(x)$ and $\delta>0$. The interval $(f(x-\delta),f(x+\delta))$ contains $y$,
+and every $z\in f(\R)$ in it satisfies $x-\delta<f^{-1}(z)<x+\delta$.}
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{2B.24}{Strictly increasing maps preserve Borel sets}
-If $f\colon\R\to\R$ is strictly increasing and $B$ is Borel, show that
-$f(B)$ is Borel.
+\begin{axexercise}{2B.24}{Increasing functions map Borel sets to Borel sets}
+Let $B\subset\R$ be a Borel set and $f\colon B\to\R$ an increasing function.
+Show that $f(B)$ is a Borel set.
 \end{axexercise}
 \solutionhead
-First, $f(\R)$ is Borel. Its complement consists of the points between
-$f(x-)$ and $f(x+)$ other than $f(x)$, for the countably many
-discontinuities $x$ (Exercise~2B.22), together with
-$(-\infty,\inf f)$ and $(\sup f,\infty)$ (with endpoints included when not
-attained): a countable union of intervals.
+The idea is to describe $f(B)$ with an inverse function of $f$. This inverse
+is defined on all of $\R$ and increasing, hence Borel measurable. First we
+remove the points where $f$ is not injective.
 
-Let $g=f^{-1}\colon f(\R)\to\R$; it is continuous (Exercise~2B.23). For
-$U$ open, $g^{-1}(U)$ is relatively open in $f(\R)$, i.e.\ $O\cap f(\R)$
-for an open $O$, so it is Borel. The sets $D\subset\R$ with $g^{-1}(D)$
-Borel form a $\sigma$-algebra containing the open sets, hence all Borel
-sets. For Borel $B$, $f(B)=g^{-1}(B)$ is therefore Borel.
+\emph{Step 1: we may assume that $f$ is strictly increasing.} Let $Y$ be the
+set of the $y\in\R$ for which $L_y=f^{-1}(\{y\})$ has more than one point. For
+$y\in Y$ choose $u_y<v_y$ in $L_y$.
 
-\axhint{2B.25}{An increasing $f$ on $B$ is a pointwise limit of strictly
-increasing functions.}{$f_k(x)=f(x)+\frac xk$.}
+Let $y,z\in Y$ with $y<z$. Then $f(v_y)=y<z=f(u_z)$, so $v_y<u_z$, because $f$
+is increasing. So the intervals $(u_y,v_y)$, $y\in Y$, are pairwise disjoint.
+Each contains a rational number; hence $Y$ is countable.
 
-\axhint{2B.26}{A bounded increasing $f$ on $B$ extends to an increasing
-function on $\R$.}{$g(x)=\sup\{f(b):b\in B,\ b\le x\}$, and $g(x)=\inf
-f(B)$ if there is no such $b$; boundedness keeps $g$ real-valued.}
+The function $f$ is Borel measurable (2.43), so every $L_y$ is a Borel set,
+and so is
+\[
+  B_0=B\setminus\bigcup_{y\in Y}L_y .
+\]
+The restriction of $f$ to $B_0$ is strictly increasing, and
+$f(B)=Y\cup f(B_0)$. The countable set $Y$ is Borel. So it is enough to show
+that $f(B_0)$ is Borel.
+
+\emph{Step 2: an inverse defined on $\R$.} For $y\in\R$ let
+\[
+  G(y)=\sup\{x\in B_0:f(x)\le y\}\in[-\infty,\infty],
+\]
+with $\sup\varnothing=-\infty$. When $y$ increases, the set on the right
+increases; so $G$ is increasing. If $y=f(x)$ with $x\in B_0$, the set on the
+right is $B_0\cap(-\infty,x]$, because $f$ is strictly increasing on $B_0$;
+hence
+\[
+  G(f(x))=x\qquad\text{for every }x\in B_0 .
+\]
+
+Let $D=\{y\in\R:G(y)\in\R\}$. As $G$ is increasing, $D$ is an interval (or
+empty), so $D$ is a Borel set and $G$ is Borel measurable on $D$ (2.43).
+Therefore
+\[
+  E=\{y\in D:G(y)\in B_0\}
+\]
+is a Borel set.
+
+\emph{Step 3: a description of $f(B_0)$.} We claim that
+\[
+  f(B_0)=\{y\in E:f(G(y))=y\}.
+\]
+If $y=f(x)$ with $x\in B_0$, then $G(y)=x$; so $y\in E$ and $f(G(y))=y$.
+Conversely, if $y\in E$ and $f(G(y))=y$, then $y$ is the value of $f$ at the
+point $G(y)$ of $B_0$.
+
+\emph{Conclusion.} On the Borel set $E$, the function $y\mapsto f(G(y))$ is
+the composition of the Borel measurable function $G$ and of the restriction of
+$f$ to $B_0$, which is Borel measurable (2.43); so it is Borel measurable
+(2.44), and so is $y\mapsto f(G(y))-y$ (2.46). The set $f(B_0)$ is the inverse
+image of $\{0\}$ under the last function; therefore $f(B_0)$ is a Borel set,
+and so is $f(B)=Y\cup f(B_0)$.
+
+\axhint{2B.25}{Every increasing $f\colon B\to\R$, $B\subset\R$, is the
+pointwise limit of strictly increasing functions
+$f_k\colon B\to\R$.}{$f_k(x)=f(x)+\frac xk$.}
+
+\axhint{2B.26}{A bounded increasing $f\colon B\to\R$, $B\subset\R$, is the
+restriction of an increasing function $g\colon\R\to\R$.}{for $B\ne\varnothing$ let
+$g(x)=\sup\{f(b):b\in B,\ b\le x\}$, and $g(x)=\inf_Bf$ if no point of $B$ is
+$\le x$. Because $f$ is bounded, $g$ has real values.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2B.27}{The criterion needs $(a,\infty]$}
-If $f\colon X\to[-\infty,\infty]$ satisfies $f^{-1}((a,\infty))\in
-\mathcal S$ for every $a\in\R$, must $f$ be measurable?
+Let $(X,\mathcal S)$ be a measurable space and
+$f\colon X\to[-\infty,\infty]$ a function with
+$f^{-1}\bigl((a,\infty)\bigr)\in\mathcal S$ for every $a\in\R$. Is $f$
+necessarily measurable?
 \end{axexercise}
 \solutionhead
-No. Let $X=\{1,2\}$, $\mathcal S=\{\varnothing,X\}$, $f(1)=\infty$,
-$f(2)=-\infty$. Every $f^{-1}((a,\infty))$ is empty, but
-$f^{-1}(\{\infty\})=\{1\}\notin\mathcal S$. (For real-valued $f$ the
-condition does suffice: then $(a,\infty)$ and $(a,\infty]$ have the same
-inverse image.)
+No. The sets $(a,\infty)$ do not separate the values $\infty$ and $-\infty$.
 
-\axhint{2B.28}{Extending a Borel measurable $f\colon B\to\R$ by $0$ gives a
-Borel measurable function on $\R$.}{$g^{-1}(U)=f^{-1}(U)$, or
-$f^{-1}(U)\cup(\R\setminus B)$ if $0\in U$.}
+Let $X=\{1,2\}$, $\mathcal S=\{\varnothing,X\}$, $f(1)=\infty$ and
+$f(2)=-\infty$. For every $a\in\R$ the set $f^{-1}\bigl((a,\infty)\bigr)$ is
+empty, so it is in $\mathcal S$. But $\{\infty\}$ is a Borel subset of
+$[-\infty,\infty]$ (2.50), and $f^{-1}(\{\infty\})=\{1\}\notin\mathcal S$.
+
+(For a function with real values the condition is sufficient: this is 2.39.)
+
+\axhint{2B.28}{Let $f\colon B\to\R$, $B\subset\R$, be Borel measurable, and
+extend $f$ by $g(x)=0$ for $x\notin B$. Then $g$ is Borel measurable.}{the
+set $B=f^{-1}(\R)$ is Borel. For a Borel set $A\subset\R$, $g^{-1}(A)$ is
+$f^{-1}(A)$ if $0\notin A$, and $f^{-1}(A)\cup(\R\setminus B)$ if
+$0\in A$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2B.29}{Uncountable suprema}
-Find measurable $f_t\colon X\to[0,1]$, $t\in\R$, whose pointwise supremum
-is not measurable.
+Find a measurable space $(X,\mathcal S)$ and $\mathcal S$-measurable functions
+$f_t\colon X\to[0,1]$, $t\in\R$, such that the function
+$x\mapsto\sup_{t\in\R}f_t(x)$ is not $\mathcal S$-measurable.
 \end{axexercise}
 \solutionhead
-Let $X=\R$ with the $\sigma$-algebra of countable and co-countable sets.
-Let $f_t=\chi_{\{t\}}$ for $t\ge0$ and $f_t=0$ for $t<0$; each is
-measurable since singletons are in $\mathcal S$. Then
-$\sup_tf_t=\chi_{[0,\infty)}$, and $[0,\infty)$ is neither countable nor
-co-countable. (With the Borel $\sigma$-algebra, the same trick with $t$ in
-a non-Borel set gives the indicator of a non-Borel set.)
+Let $X=\R$, and let $\mathcal S$ be the $\sigma$-algebra of the sets that are
+countable or have a countable complement. Let
+\[
+  f_t=\chi_{\{t\}}\ \text{ for }t\ge0,\qquad f_t=0\ \text{ for }t<0 .
+\]
+Every $f_t$ is $\mathcal S$-measurable, because $\{t\}\in\mathcal S$ (2.38).
+
+\emph{The supremum.} If $x\ge0$, then $f_x(x)=1$, so $\sup_tf_t(x)=1$. If
+$x<0$, then $f_t(x)=0$ for every $t$, so $\sup_tf_t(x)=0$. The supremum is
+$\chi_{[0,\infty)}$.
+
+The set $[0,\infty)$ is uncountable, and so is its complement $(-\infty,0)$
+(2.17). Hence $[0,\infty)\notin\mathcal S$; therefore $\chi_{[0,\infty)}$ is not
+$\mathcal S$-measurable (2.38).
+
+(The same construction works for the Borel sets, once a set $D\subset\R$ that is
+not Borel is known (2.67): take $f_t=\chi_{\{t\}}$ for $t\in D$ and $f_t=0$
+otherwise. This is Exercise~2E.13.)
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2B.30}{Lebesgue's double limit}
-Show that $\lim_{j\to\infty}\lim_{k\to\infty}(\cos(j!\pi x))^{2k}$ is $1$
-for rational $x$ and $0$ for irrational $x$.
+Show that for every $x\in\R$
+\[
+  \lim_{j\to\infty}\Bigl(\lim_{k\to\infty}\bigl(\cos(j!\,\pi x)\bigr)^{2k}
+  \Bigr)=
+  \begin{cases}1&\text{if }x\text{ is rational},\\
+  0&\text{if }x\text{ is irrational}.\end{cases}
+\]
 \end{axexercise}
 \solutionhead
-For fixed $j$, $(\cos(j!\pi x))^{2k}\to1$ if $|\cos(j!\pi x)|=1$, that
-is, if $j!x\in\Z$, and $\to0$ otherwise. If $x=\frac pq$ is rational,
-$j!x\in\Z$ for all $j\ge q$, so the outer limit is $1$. If $x$ is
-irrational, $j!x\notin\Z$ for every $j$, so every inner limit is $0$. The
-indicator of $\Q$ (Dirichlet's function) is thus a double pointwise limit
-of continuous functions, and Borel measurable by 2.48.
+\emph{The inner limit.} Fix $j$ and $x$, and let $u=\cos(j!\,\pi x)$, so
+$0\le u^2\le1$. If $u^2=1$, then $u^{2k}=1$ for every $k$. If $u^2<1$, then
+$u^{2k}=(u^2)^k\to0$. And $|\cos(\pi s)|=1$ if and only if $s$ is an integer.
+Hence
+\[
+  \lim_{k\to\infty}\bigl(\cos(j!\,\pi x)\bigr)^{2k}=
+  \begin{cases}1&\text{if }j!\,x\in\Z,\\0&\text{otherwise.}\end{cases}
+\]
+
+\emph{The outer limit.} Let $x=\frac pq$ be rational, with $p\in\Z$ and
+$q\in\Z^+$. For $j\ge q$ the number $q$ divides $j!$, so $j!\,x\in\Z$, and the
+inner limit is $1$. So the outer limit is $1$.
+
+Let $x$ be irrational. Then $j!\,x$ is never an integer, because $x$ would be
+rational. Every inner limit is $0$, and so is the outer limit.
+
+So the indicator function of $\Q$ is a double pointwise limit of continuous
+functions. This proves again that it is Borel measurable: apply 2.48 twice.
 
 \subsection*{Section 2C}
 
@@ -511,226 +862,348 @@ of continuous functions, and Borel measurable by 2.48.
 Why is there no measure space whose set of values is $[0,1)$?
 \end{axexercise}
 \solutionhead
-$\mu(E)\le\mu(X)$ for every $E\in\mathcal S$ (2.57), so the set of values
-has a largest element $\mu(X)$. The interval $[0,1)$ has none.
+Let $(X,\mathcal S,\mu)$ be a measure space. For every $E\in\mathcal S$ we have
+$E\subset X$, so $\mu(E)\le\mu(X)$ (2.57(a)). Hence the set of values of $\mu$
+has a largest element, the value $\mu(X)$.
 
-\axhint{2C.2}{Every measure on all subsets of $\Z^+$ is
-$\mu(E)=\sum_{k\in E}w_k$.}{$w_k=\mu(\{k\})$ and countable additivity.}
+The interval $[0,1)$ has no largest element; therefore it is not the set of
+values of a measure.
 
-\axhint{2C.3}{A measure on $\Z^+$ with values $[0,1]$.}{$w_k=2^{-k}$:
-binary expansions.}
+\axhint{2C.2}{For every measure $\mu$ on the $\sigma$-algebra of all subsets
+of $\Z^+$ there are $w_1,w_2,\dots\in[0,\infty]$ with $\mu(E)=\sum_{k\in E}w_k$
+for every $E$.}{let $w_k=\mu(\{k\})$ and write $E$ as the countable union
+of the sets $\{k\}$, $k\in E$.}
 
-\axhint{2C.4}{A measure with values $\{\infty\}\cup\bigcup_{k\ge0}
-[3k,3k+1]$.}{Lebesgue measure on $[0,1]$ plus a point mass $3$ at each of
-$2,3,4,\dots$ (on the Borel subsets of $[0,1]\cup\{2,3,\dots\}$).}
+\axhint{2C.3}{Find a measure on the subsets of $\Z^+$ whose set of values is
+$[0,1]$.}{take $\mu(E)=\sum_{k\in E}2^{-k}$. Every number of $[0,1]$ has a
+binary expansion; let $E$ be the set of the positions of the digit $1$.}
+
+\axhint{2C.4}{Find a measure whose set of values is
+$\{\infty\}\cup\bigcup_{k\ge0}[3k,3k+1]$.}{on the subsets of $\Z^+$, give
+the mass $2^{-k}$ to the even number $2k$ and the mass $3$ to every odd number.
+By Exercise~2C.3 the even numbers give all the values in $[0,1]$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2C.5}{Disjoint sets of positive measure}
-If $\mu(X)<\infty$, show that a family of disjoint measurable sets of
-positive measure is countable.
+Let $(X,\mathcal S,\mu)$ be a measure space with $\mu(X)<\infty$, and let
+$\mathcal A\subset\mathcal S$ be a family of pairwise disjoint sets with
+$\mu(A)>0$ for every $A\in\mathcal A$. Show that $\mathcal A$ is countable.
 \end{axexercise}
 \solutionhead
-Let $\mathcal A_n$ be the members $A$ with $\mu(A)>\frac1n$. If
-$A_1,\dots,A_m\in\mathcal A_n$ are distinct, then
-$\frac mn<\mu(A_1\cup\dots\cup A_m)\le\mu(X)$, so $\mathcal A_n$ has at
-most $n\mu(X)$ members. The family is $\bigcup_n\mathcal A_n$, a
-countable union of finite sets.
+We sort the sets of $\mathcal A$ by size. For $n\ge1$ let
+\[
+  \mathcal A_n=\bigl\{A\in\mathcal A:\mu(A)>\tfrac1n\bigr\}.
+\]
+
+\emph{Each $\mathcal A_n$ is finite.} Let $A_1,\dots,A_m$ be different members of
+$\mathcal A_n$, $m\ge1$. They are disjoint, so by finite additivity and
+2.57(a)
+\[
+  \frac mn<\mu(A_1)+\dots+\mu(A_m)=\mu(A_1\cup\dots\cup A_m)\le\mu(X).
+\]
+Hence $m<n\,\mu(X)$. So $\mathcal A_n$ has at most $n\,\mu(X)$ members.
+
+\emph{Conclusion.} Every $A\in\mathcal A$ has $\mu(A)>0$, so $\mu(A)>\frac1n$ for
+some $n$. Therefore $\mathcal A=\bigcup_n\mathcal A_n$ is a countable union of
+finite sets, hence countable.
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2C.6}{A gap in the values}
-Find all $c\ge3$ for which some measure has the set of values
+Find all $c\in[3,\infty)$ for which some measure has the set of values
 $[0,1]\cup[3,c]$.
 \end{axexercise}
 \solutionhead
-Only $c=4$. The largest value is $\mu(X)=c<\infty$, and $E\mapsto
-X\setminus E$ shows that the set of values $R$ is symmetric under
-$r\mapsto c-r$. So
-\[
-  [0,1]\cup[3,c]=[0,c-3]\cup[c-1,c].
-\]
-The gap $(1,3)$ on the left must be the gap $(c-3,c-1)$ on the right (if
-$c=3$ the right side is $\{0\}\cup[2,3]$, which is wrong; if $c>3$ the
-right side has exactly one gap). Hence $c-3=1$, $c=4$. Conversely,
-$\mu=\lambda|_{[0,1]}+3\delta_2$ on the Borel sets of $\R$ takes the values
-$\lambda(E\cap[0,1])+3\cdot\ind_E(2)$, which fill $[0,1]\cup[3,4]$.
+The answer: only $c=4$.
 
-\axhint{2C.7}{A measure with values $[0,1]\cup[3,\infty]$.}{Lebesgue
-measure on $[0,1]$ plus a point mass $n$ at each integer $n\ge3$: every
-non-empty set of atoms weighs at least $3$, and $[n,n+1]$ is reached for
-each $n\ge3$.}
+\emph{A symmetry.} Let $\mu$ be a measure on $(X,\mathcal S)$ whose set of values
+is $R=[0,1]\cup[3,c]$. The largest value is $\mu(X)=c<\infty$. For every
+$E\in\mathcal S$, $\mu(X\setminus E)=c-\mu(E)$ (2.57(b)). So if $r\in R$, then
+$c-r\in R$.
+
+\emph{$c\ge4$.} We have $1\in R$, so $c-1\in R$. As $c-1\ge2$, the number $c-1$ is
+not in $[0,1]$. Hence $c-1\ge3$.
+
+\emph{$c\le4$.} Suppose $c>4$. Choose a number $s$ with $1<s<3$ and $s\le c-3$,
+which is possible because $c-3>1$. Then $3\le c-s\le c$, so $c-s\in R$, and by
+the symmetry $s=c-(c-s)\in R$. But no number between $1$ and $3$ is in $R$, a
+contradiction.
+
+\emph{An example for $c=4$.} On the subsets of $\Z^+$ let
+\[
+  \mu(E)=\sum_{k\in E}w_k,\qquad w_1=3,\quad w_{k}=2^{-(k-1)}\ (k\ge2).
+\]
+By Exercise~2C.3 the subsets of $\{2,3,\dots\}$ have as measures all the
+numbers of $[0,1]$, and no others. Adding the point $1$ to such a set adds $3$.
+So the set of values is $[0,1]\cup[3,4]$.
+
+\axhint{2C.7}{Find a measure whose set of values is $[0,1]\cup[3,\infty]$.}{on
+the subsets of $\Z^+$, give the mass $2^{-k}$ to $2k$ and the mass $k+2$ to
+$2k-1$, $k\ge1$. The even numbers give $[0,1]$. A set with an odd number has
+measure at least $3$, and the odd number $2k-1$ with suitable even numbers
+gives all of $[k+2,k+3]$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2C.8}{Agreeing on generators}
-Find two measures with $\mu(X)=\nu(X)<\infty$ that agree on a family
-generating $\mathcal S$ but differ.
+Find a set $X$, a family $\mathcal A$ of subsets of $X$, and two different
+measures $\mu,\nu$ on the smallest $\sigma$-algebra $\mathcal S$ containing
+$\mathcal A$, such that $\mu(A)=\nu(A)$ for every $A\in\mathcal A$ and
+$\mu(X)=\nu(X)<\infty$.
 \end{axexercise}
 \solutionhead
-$X=\{1,2,3,4\}$ with all subsets, $\mathcal A=\{\{1,2\},\{2,3\}\}$. The
-$\sigma$-algebra generated contains $\{2\}=\{1,2\}\cap\{2,3\}$, then
-$\{1\}$, $\{3\}$ and $\{4\}$, so it is the power set. Let
-$\mu=\delta_1+\delta_3$ and $\nu=\delta_2+\delta_4$: both give $\{1,2\}$,
-$\{2,3\}$ the value $1$ and $X$ the value $2$, but
-$\mu(\{2\})=0\ne1=\nu(\{2\})$. (Agreement on a family closed under
-intersections would have been enough:
-Theorem~\bookref{measure-spaces:thm:uniqueness}
-of the book.)
+Let $X=\{1,2,3,4\}$ and $\mathcal A=\bigl\{\{1,2\},\{2,3\}\bigr\}$.
 
-\axhint{2C.9}{$\mu+\nu$ is a measure.}{sums of series of non-negative
-terms add.}
+\emph{The $\sigma$-algebra $\mathcal S$.} It contains
+\[
+  \{1,2\}\cap\{2,3\}=\{2\},\qquad\{1,2\}\setminus\{2\}=\{1\},\qquad
+  \{2,3\}\setminus\{2\}=\{3\},
+\]
+and $X\setminus\{1,2,3\}=\{4\}$. So $\mathcal S$ consists of all subsets of $X$.
 
-\axhint{2C.10}{A decreasing sequence with $\mu(\bigcap E_k)\ne
-\lim\mu(E_k)$.}{counting measure on $\Z^+$ and $E_k=\{k,k+1,\dots\}$.}
+\emph{The measures.} Let $\mu=\delta_1+\delta_3$ and $\nu=\delta_2+\delta_4$
+(Dirac measures, 2.55): $\mu$ counts the elements $1$ and $3$ of a set, and $\nu$
+the elements $2$ and $4$. The sets $\{1,2\}$ and $\{2,3\}$ have measure $1$ for
+both, and $\mu(X)=\nu(X)=2$. But $\mu(\{2\})=0$ and $\nu(\{2\})=1$, so
+$\mu\ne\nu$.
 
-\axhint{2C.11}{A formula for $\mu(C\cup D\cup E)$.}{inclusion--exclusion:
-$\mu(C)+\mu(D)+\mu(E)-\mu(C\cap D)-\mu(C\cap E)-\mu(D\cap
-E)+\mu(C\cap D\cap E)$, proved by splitting the union into the seven
-disjoint pieces of the Venn diagram (all of finite measure except possibly
-the three ``only one set'' pieces, which appear once on each side).}
+Here $\mathcal A$ is not closed under intersections: $\{2\}\notin\mathcal A$. For a
+family closed under finite intersections the hypotheses would give $\mu=\nu$
+(Theorem~\bookref{measure-spaces:thm:uniqueness} of the book, applied to the
+family $\mathcal A\cup\{X\}$).
+
+\axhint{2C.9}{If $\mu$ and $\nu$ are measures on $(X,\mathcal S)$, then
+$\mu+\nu$ is a measure.}{for sequences in $[0,\infty]$,
+$\sum_k(a_k+b_k)=\sum_ka_k+\sum_kb_k$.}
+
+\axhint{2C.10}{Find a measure and a decreasing sequence $E_1\supset
+E_2\supset\cdots$ with $\mu(\bigcap_kE_k)\ne\lim_k\mu(E_k)$.}{counting measure
+on $\Z^+$ and $E_k=\{k,k+1,\dots\}$: the intersection is empty and every
+$\mu(E_k)$ is $\infty$.}
+
+\axhint{2C.11}{Find a formula for $\mu(C\cup D\cup E)$ when $C\cap D$,
+$C\cap E$ and $D\cap E$ have finite measure.}{the formula is
+$\mu(C)+\mu(D)+\mu(E)-\mu(C\cap D)-\mu(C\cap E)-\mu(D\cap E)+\mu(C\cap D\cap E)$.
+Apply 2.61 to $C\cup D$ and $E$, then to $C$ and $D$, then to $C\cap E$ and
+$D\cap E$, whose union is $(C\cup D)\cap E$.}
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{2C.12}{Measures on the countable--co-countable
-$\sigma$-algebra}
-Describe all measures on the $\sigma$-algebra $\mathcal S$ of countable and
-co-countable subsets of $X$.
+\begin{axexercise}{2C.12}{Measures on the countable sets and their complements}
+Let $\mathcal S$ be the $\sigma$-algebra of the subsets of $X$ that are countable
+or have a countable complement. Describe all measures on $(X,\mathcal S)$.
 \end{axexercise}
 \solutionhead
-If $X$ is countable, $\mathcal S$ is the power set and the measures are
-$\mu(E)=\sum_{x\in E}w(x)$ with $w\colon X\to[0,\infty]$ (as in
-Exercise~2C.2). Let $X$ be uncountable. We show that the measures are
-exactly
-\[
-  \mu(E)=\sum_{x\in E}w(x)+c\cdot\ind[E\text{ co-countable}],
-  \qquad w\colon X\to[0,\infty],\ c\in[0,\infty],
-\]
-where a sum of non-negative terms over an uncountable set is the supremum
-of its finite partial sums.
+\emph{Convention.} For a function $w\colon X\to[0,\infty]$ the sum
+$\sum_{x\in E}w(x)$ is the supremum of the sums over the finite subsets of $E$,
+as in 2.55; it defines a measure on $\mathcal S$.
 
-\emph{These are measures.} Two co-countable sets intersect (their union
-of complements is countable, $X$ is not), so a disjoint sequence in
-$\mathcal S$ has at most one co-countable member, and the union is
-co-countable exactly when one member is. Countable additivity follows.
+\emph{The case where $X$ is countable.} Then $\mathcal S$ contains all subsets of
+$X$, and as in Exercise~2C.2 the measures are exactly the functions
+$E\mapsto\sum_{x\in E}w(x)$.
 
-\emph{Every measure is of this form.} Let $w(x)=\mu(\{x\})$; for countable
-$E$, $\mu(E)=\sum_{x\in E}w(x)$ by additivity. Let $c$ be the infimum of
-$\mu(E)$ over co-countable $E$. Choose co-countable $E_n$ with
-$\mu(E_n)\to c$; then $E_\infty=\bigcap E_n$ is co-countable with
-$\mu(E_\infty)=c$, and every co-countable subset of $E_\infty$ has measure
-$c$ too. If $c<\infty$, then $w=0$ on $E_\infty$ (otherwise
-$\mu(E_\infty\setminus\{x\})=c-w(x)<c$). For co-countable $E$,
+\emph{The answer for uncountable $X$.} Call a set co-countable if its complement
+is countable; no set is both countable and co-countable. Let $\nu(E)=0$ if $E$ is
+countable and $\nu(E)=1$ if $E$ is co-countable. We show that the measures are
+exactly the functions
 \[
-  \mu(E)=\mu(E\cap E_\infty)+\mu(E\setminus E_\infty)
-  =c+\sum_{x\in E\setminus E_\infty}w(x)=c+\sum_{x\in E}w(x).
+  \mu(E)=\sum_{x\in E}w(x)+c\,\nu(E),\qquad
+  w\colon X\to[0,\infty],\quad c\in[0,\infty],
 \]
-If $c=\infty$, every co-countable set has measure $\infty$, which is also
-what the formula gives. (The function $w$ is determined by $\mu$; $c$ is
-determined unless $\sum_{x\in E}w(x)=\infty$ for every co-countable $E$.)
+with $\infty\cdot0=0$.
+
+\emph{Step 1: these functions are measures.} It is enough to show that $\nu$ is a
+measure (a multiple of a measure and a sum of two measures are measures).
+We have $\nu(\varnothing)=0$, because $\varnothing$ is countable. Let $E_1,E_2,\dots\in\mathcal S$ be disjoint.
+
+If all of them are countable, so is their union, and both sides of the
+additivity formula are $0$. Otherwise some $E_i$ is co-countable. The other sets
+$E_k$ lie in $X\setminus E_i$, so they are countable, and the union is
+co-countable because it contains $E_i$. Both sides are $1$.
+
+\emph{Step 2: the numbers $w(x)$ and $c$ for a given measure $\mu$.} Let
+$w(x)=\mu(\{x\})$. By countable additivity, $\mu(E)=\sum_{x\in E}w(x)$ for every
+countable $E$. Let
+\[
+  c=\inf\{\mu(E):E\text{ co-countable}\}.
+\]
+Choose co-countable sets $E_n$ with $\mu(E_n)\to c$, and let
+$H=\bigcap_nE_n$. The complement of $H$ is a countable union of countable sets,
+so $H$ is co-countable. We have $c\le\mu(H)\le\mu(E_n)$ for every $n$; hence
+$\mu(H)=c$. In the same way every co-countable subset of $H$ has measure $c$,
+since its measure lies between $c$ and $\mu(H)$.
+
+\emph{Step 3: the case $c<\infty$.} First, $w(x)=0$ for every $x\in H$: the set
+$H\setminus\{x\}$ is a co-countable subset of $H$, so
+$c=\mu(H\setminus\{x\})=\mu(H)-w(x)=c-w(x)$.
+
+Let $E$ be co-countable. Then $E\cap H$ is a co-countable subset of $H$, and
+$E\setminus H$ is countable. Hence
+\[
+  \mu(E)=\mu(E\cap H)+\mu(E\setminus H)=c+\sum_{x\in E\setminus H}w(x)
+  =c+\sum_{x\in E}w(x),
+\]
+the last equality because $w=0$ on $E\cap H$. This is the announced formula.
+
+\emph{Step 4: the case $c=\infty$.} Then $\mu(E)=\infty$ for every co-countable
+$E$, and the formula gives $\infty$ too.
 
 \subsection*{Section 2D}
 
-\axhint{2D.1}{The numbers in $(0,1)$ having a decimal expansion with one
-hundred consecutive $4$s form a Borel set; find its measure.}{it is the
-union over the starting position $n$ of finite unions of intervals. Its
-measure is $1$: the disjoint blocks of digits $100m+1,\dots,100m+100$ are
-all-$4$ with probability $10^{-100}$ each, independently, so the
-complement has measure $\le(1-10^{-100})^m$ for every $m$.}
+\axhint{2D.1}{Let $A$ be the set of the numbers of $(0,1)$ that have a decimal
+expansion with one hundred consecutive digits $4$. Show that $A$ is a Borel set,
+and find its Lebesgue measure.}{for the usual expansions, $A$ is a union over
+the starting position of countable unions of intervals; the numbers with two
+expansions form a countable set. The measure is $1$: cut the first $100m$ digits
+into $m$ blocks of $100$ digits. The numbers without a block of $100$ digits $4$
+fill $(10^{100}-1)^m$ of the $10^{100m}$ intervals of length $10^{-100m}$, so
+$|(0,1)\setminus A|\le(1-10^{-100})^m$ for every $m$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2D.2}{Closed subsets far below the outer measure}
-Show that some bounded $A\subset\R$ has $|F|\le|A|-1$ for every closed
-$F\subset A$.
+Show that there is a bounded set $A\subset\R$ with $|F|\le|A|-1$ for every closed
+set $F\subset A$.
 \end{axexercise}
 \solutionhead
-Let $V$ be a Vitali set (see the points to watch), $n$ an integer with
-$n|V|\ge1$ (V1), and $A=\bigcup_{k=0}^{n-1}(V+k)\subset[0,n)$. The pieces
-$V+k$ lie in the disjoint intervals $[k,k+1)$; cutting at the points
-$1,\dots,n-1$ as in Exercise~2A.8 gives $|A|=n|V|\ge1$.
+We put side by side enough copies of a Vitali set $V$ (p.~\pageref{ax:par:vitali})
+to get an outer measure at least $1$; the closed subsets will all be null.
 
-Let $F\subset A$ be closed. For $0<\delta<\frac12$, $F\cap[k+\delta,
-k+1-\delta]$ is closed, hence measurable, and contained in $V+k$; by
-(V2) it is null. Letting $\delta\downarrow0$ and taking the union over
-$k$ shows that $F$ minus the finitely many integers is null, so $|F|=0
-\le|A|-1$.
+\emph{The set $A$.} By (V1), $|V|>0$. Choose an integer $n\ge1$ with $n|V|\ge1$, and
+let
+\[
+  A=\bigcup_{k=0}^{n-1}(V+k)\subset[0,n).
+\]
+
+\emph{Its outer measure.} We have $V+k\subset[k,k+1)$, so $V+k=A\cap[k,k+1)$.
+Cutting at the points $0,1,\dots,n$ (V5) and using 2.7,
+\[
+  |A|=\sum_{k=0}^{n-1}|A\cap[k,k+1)|=\sum_{k=0}^{n-1}|V+k|=n|V|\ge1 .
+\]
+
+\emph{Its closed subsets.} Let $F\subset A$ be closed. For each $k$, the set
+$F\cap[k,k+1)$ is Borel and contained in $V+k$, so it has measure $0$ by (V2).
+Hence $|F|\le\sum_{k=0}^{n-1}|F\cap[k,k+1)|=0$. Therefore $|F|=0\le|A|-1$.
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2D.3}{Open supersets with infinite excess}
-Show that some $A\subset\R$ has $|G\setminus A|=\infty$ for every open
-$G\supset A$.
+Show that there is a set $A\subset\R$ with $|G\setminus A|=\infty$ for every open
+set $G\supset A$.
 \end{axexercise}
 \solutionhead
-Let $V$ be a Vitali set and $A=\bigcup_{k\in\Z}(V+k)$. A measurable
-$M\subset A$ is null: $M\cap[k,k+1)$ is a measurable subset of $V+k$
-(V2). Let $G\supset A$ be open and $n\ge1$. Then $U=G\cap(-n,n)$ is
-measurable with $|U|\le2n$, and by (V3)
+Let $V$ be a Vitali set (p.~\pageref{ax:par:vitali}) and
 \[
-  |G\setminus A|\ge|U\setminus A|=|U|\ge|A\cap(-n,n)|\ge(2n-1)|V|,
+  A=\bigcup_{k\in\Z}(V+k),\qquad\text{so that }A\cap[k,k+1)=V+k .
 \]
-the last step as in Exercise~2D.2: $A\cap(-n,n)$ contains the $2n-1$ sets
-$V+k$, $-n<k<n$, which lie in separate unit intervals. Letting
-$n\to\infty$ gives
-$|G\setminus A|=\infty$, since $|V|>0$.
+
+\emph{Measurable subsets of $A$ are null.} Let $M\subset A$ be Lebesgue measurable.
+Then $M\cap[k,k+1)$ is a Lebesgue measurable subset of $V+k$, so it has measure
+$0$ by (V2). Hence $|M|\le\sum_{k\in\Z}|M\cap[k,k+1)|=0$.
+
+\emph{A lower bound for $|G\setminus A|$.} Let $G\supset A$ be open, $n\ge1$, and
+$U=G\cap(-n,n)$. This set is measurable, with $|U|\le2n<\infty$. So (V4) applies
+and gives $|U\setminus A|=|U|$. As $U\setminus A\subset G\setminus A$ and
+$A\cap(-n,n)\subset U$,
+\[
+  |G\setminus A|\ge|U\setminus A|=|U|\ge|A\cap(-n,n)| .
+\]
+The set $A\cap(-n,n)$ contains the $2n-1$ sets $V+k$ with $-n<k<n$, which lie in
+the disjoint intervals $[k,k+1)$. By 2.5, (V5) and 2.7,
+\[
+  |A\cap(-n,n)|\ge\sum_{k=-n+1}^{n-1}|V+k|=(2n-1)|V| .
+\]
+
+\emph{Conclusion.} We have $|G\setminus A|\ge(2n-1)|V|$ for every $n\ge1$, and
+$|V|>0$; therefore $|G\setminus A|=\infty$.
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2D.4}{Unions of intervals}
-(a) A union of non-trivial intervals is the union of countably many of
-them. (b) Such a union is Borel. (c) Some union of closed intervals is not
-Borel.
+An interval is \emph{non-trivial} if it has more than one point. (a) Show that the
+union of a family of non-trivial intervals is the union of countably many of
+them. (b) Show that such a union is a Borel set. (c) Show that the union of a
+family of closed intervals need not be a Borel set.
 \end{axexercise}
 \solutionhead
-(a) Let $U=\bigcup_{\alpha}I_\alpha$. For each pair of rationals $r<s$
-such that $(r,s)\subset I_\alpha$ for some $\alpha$, choose one such
-$\alpha$; this gives a countable subfamily $\mathcal C$. Every interior
-point $y$ of some $I_\alpha$ lies in some rational $(r,s)\subset I_\alpha$,
-hence in $\bigcup\mathcal C$. A point $x\in U\setminus\bigcup\mathcal C$ is
-therefore an endpoint of some $I_\alpha$; say $[x,x+\delta_x)\subset
-I_\alpha$ for some $\delta_x>0$ (the case $(x-\delta_x,x]$ is
-symmetric). Then $(x,x+\delta_x)\subset\bigcup\mathcal C$ while
-$x\notin\bigcup\mathcal C$. For two such points $x<x'$, $x'\notin
-(x,x+\delta_x)$, so the intervals $(x,x+\delta_x)$ are disjoint, and
-there are countably many of them. Adding one interval $I_\alpha$ for each
-of these countably many points gives a countable subfamily with union $U$.
+(a) Let $U=\bigcup_\alpha I_\alpha$ with non-trivial intervals $I_\alpha$.
 
-(b) By (a), $U$ is a countable union of intervals.
+\emph{Step 1: a countable subfamily that covers the interior points.} For each pair
+of rational numbers $r<s$ for which some $I_\alpha$ contains $(r,s)$, choose one
+such $I_\alpha$. The chosen intervals form a countable family; let $W$ be their
+union.
 
-(c) Allow degenerate closed intervals $[b,b]=\{b\}$: a non-Borel set
-$B$ (2.67) is $\bigcup_{b\in B}[b,b]$. (By (b), the intervals must be
-allowed to be trivial.)
+If $y$ is an interior point of some $I_\alpha$, there are rational numbers with
+$y\in(r,s)\subset I_\alpha$. So $y$ belongs to the interval chosen for $(r,s)$, and
+$y\in W$.
 
-\axhint{2D.5}{A Lebesgue measurable $A$ contains increasing closed sets
-$F_k$ with $|A\setminus\bigcup F_k|=0$.}{2.71(b) with $\eps=\frac1k$, then
-replace $F_k$ by $F_1\cup\dots\cup F_k$.}
+\emph{Step 2: the points of $U\setminus W$ are countably many.} Let
+$x\in U\setminus W$. Then $x$ belongs to some $I_\alpha$ and is not one of its
+interior points, so $x$ is an endpoint of $I_\alpha$. Hence there is $\delta_x>0$ such
+that all points of $(x,x+\delta_x)$, or all points of $(x-\delta_x,x)$, are interior
+points of $I_\alpha$. By Step~1 this open interval is contained in $W$.
 
-\axhint{2D.6}{If $|A|<\infty$, $A$ is measurable if and only if it is
-approximated, in the sense $|A\setminus G|+|G\setminus A|<\eps$, by finite
-unions $G$ of disjoint bounded open intervals.}{``only if'': an open
-$G'\supset A$ with $|G'\setminus A|$ small is a disjoint union of open
-intervals with finite total length; keep finitely many. ``If'': with
-$\eps=2^{-k}$ get $G_k$; the Borel set $H=\bigcap_m\bigcup_{k\ge m}G_k$
-satisfies $|A\setminus H|=|H\setminus A|=0$, so $A$ is Borel up to null
-sets.}
+Let $x<y$ be two points of $U\setminus W$ of the first kind. Then $y$ is not in
+$(x,x+\delta_x)$, because this interval lies in $W$; so $y\ge x+\delta_x$. Hence the
+intervals $(x,x+\delta_x)$ for the points $x$ of the first kind are pairwise
+disjoint. Each contains a rational number; so there are countably many points of
+the first kind.
 
-\axhint{2D.7}{A measurable $A$ lies in decreasing open $G_k$ with
-$|\bigcap G_k\setminus A|=0$.}{2.71(e) with $\eps=\frac1k$, then
-intersect.}
+For two points $x<y$ of the second kind, $x$ is not in $(y-\delta_y,y)$, so
+$x\le y-\delta_y$, and again the intervals are disjoint and countably many.
 
-\axhint{2D.8}{Translates of Lebesgue measurable sets are Lebesgue
-measurable.}{$t+B$ is Borel (2B.7) and $|t+N|=|N|$ (2.7).}
+\emph{Step 3: conclusion.} To the countable family of Step~1 add, for each of the
+countably many points $x\in U\setminus W$, one interval $I_\alpha$ that contains $x$.
+This is a countable subfamily whose union is $U$.
 
-\axhint{2D.9}{Dilates of Lebesgue measurable sets are Lebesgue
-measurable.}{Exercises~2B.8 and~2A.2.}
+(b) Every interval is a Borel set. By (a), $U$ is a countable union of intervals;
+therefore $U$ is a Borel set.
 
-\axhint{2D.10}{If $A\cap B=\varnothing$ and $B$ is Lebesgue measurable,
-then $|A\cup B|=|A|+|B|$.}{take Borel $D\subset B$ with $|B\setminus D|=0$;
-$|A\cup B|\ge|A\cup D|=|A|+|D|=|A|+|B|$ by 2.66.}
+(c) By (b) we must use closed intervals with one point, $[b,b]=\{b\}$. Let $D$ be a
+subset of $\R$ that is not a Borel set (2.67). Then $D=\bigcup_{b\in D}[b,b]$.
+
+\axhint{2D.5}{A Lebesgue measurable set $A$ contains closed sets $F_1\subset
+F_2\subset\cdots$ with $|A\setminus\bigcup_kF_k|=0$.}{for every $k$ take the
+closed set of 2.71(b) with $\eps=\frac1k$; then replace the $k$-th set by the union
+of the first $k$.}
+
+\axhint{2D.6}{Let $|A|<\infty$. Then $A$ is Lebesgue measurable if and only if
+for every $\eps>0$ there is a union $G$ of finitely many disjoint bounded open
+intervals with $|A\setminus G|+|G\setminus A|<\eps$.}{``only if'': 2.71(e) gives an
+open set $O\supset A$ with $|O\setminus A|<\frac\eps2$; it is a union of disjoint open
+intervals with finite total length. Keep finitely many, so that the others have
+total length less than $\frac\eps2$. ``If'': let $G_k$ be the set for
+$\eps=2^{-k}$, and $H=\bigcap_m\bigcup_{k\ge m}G_k$, a Borel set. Show that
+$|A\setminus H|=0$ and $|H\setminus A|=0$, and use 2.72(a).}
+
+\axhint{2D.7}{A Lebesgue measurable set $A$ is contained in open sets $G_1\supset
+G_2\supset\cdots$ with $\bigl|\bigl(\bigcap_kG_k\bigr)\setminus A\bigr|=0$.}{for
+every $k$ take the open set of 2.71(e) with $\eps=\frac1k$; then replace the $k$-th
+set by the intersection of the first $k$.}
+
+\axhint{2D.8}{If $A$ is Lebesgue measurable and $t\in\R$, then $t+A$ is Lebesgue
+measurable.}{let $B\subset A$ be Borel with $|A\setminus B|=0$. Then
+$t+B\subset t+A$ is Borel (Exercise~2B.7), and $(t+A)\setminus(t+B)=t+(A\setminus B)$
+has outer measure $0$ (2.7).}
+
+\axhint{2D.9}{If $A$ is Lebesgue measurable and $t\in\R$, then $tA$ is Lebesgue
+measurable.}{the case $t=0$ is immediate. For $t\ne0$ argue as in
+Exercise~2D.8, with Exercises~2B.8 and~2A.2.}
+
+\axhint{2D.10}{If $A\cap B=\varnothing$ and $B$ is Lebesgue measurable, then
+$|A\cup B|=|A|+|B|$.}{let $D\subset B$ be Borel with $|B\setminus D|=0$, so that
+$|D|=|B|$. By 2.66, $|A\cup B|\ge|A\cup D|=|A|+|D|=|A|+|B|$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2D.11}{Non-measurable subsets}
 If $|A|>0$, show that $A$ has a subset that is not Lebesgue measurable.
 \end{axexercise}
 \solutionhead
-Let $V$ be a Vitali set. Then $A=\bigcup_{q\in\Q}A\cap(V+q)$. If every
-$A\cap(V+q)$ were Lebesgue measurable, each would be a measurable subset of
-$V+q$, hence null (V2), and $A$ would be null by countable subadditivity.
-So some $A\cap(V+q)$ is not measurable.
+Let $V$ be a Vitali set (p.~\pageref{ax:par:vitali}). Its rational translates cover
+$\R$ by (V1), so
+\[
+  A=\bigcup_{q\in\Q}\bigl(A\cap(V+q)\bigr),
+\]
+a countable union.
+
+Suppose that all the sets $A\cap(V+q)$ are Lebesgue measurable. Each of them is
+contained in $V+q$, so it has measure $0$ by (V2). By countable subadditivity
+$|A|=0$, a contradiction. Therefore at least one of the sets $A\cap(V+q)$ is a
+subset of $A$ that is not Lebesgue measurable.
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2D.12}{Measurability by complements in an interval}
@@ -738,243 +1211,413 @@ For $A\subset(b,c)$, show that $A$ is Lebesgue measurable if and only if
 $|A|+|(b,c)\setminus A|=c-b$.
 \end{axexercise}
 \solutionhead
-If $A$ is measurable, the equality is additivity of Lebesgue measure
-(2.72; or Exercise~2D.10). Conversely, by 2.71(f) there are Borel sets
-$H_1\supset A$ and $H_2\supset(b,c)\setminus A$ with $|H_1|=|A|$ and
-$|H_2|=|(b,c)\setminus A|$; intersecting with $(b,c)$ we may assume
-$H_1,H_2\subset(b,c)$. Then $H_1\cup H_2=(b,c)$, and additivity on Borel
-sets gives
+\emph{``Only if''.} If $A$ is Lebesgue measurable, so is $(b,c)\setminus A$. By
+additivity (2.72) the two outer measures add up to $|(b,c)|=c-b$.
+
+\emph{``If''.} Suppose $|A|+|(b,c)\setminus A|=c-b$. We enclose $A$ and its complement in
+Borel sets of the same outer measure, and show that these two sets overlap in a
+null set only.
+
+By (V3) on p.~\pageref{ax:par:vitali} there are Borel sets $H_1\supset A$ and
+$H_2\supset(b,c)\setminus A$ with $|H_1|=|A|$ and $|H_2|=|(b,c)\setminus A|$. We may replace
+them by $H_1\cap(b,c)$ and $H_2\cap(b,c)$; so we assume $H_1,H_2\subset(b,c)$.
+
+Then $H_1\cup H_2=(b,c)$. By 2.61 for Lebesgue measure on the Borel sets,
 \[
-  |H_1\cap H_2|=|H_1|+|H_2|-|H_1\cup H_2|=|A|+|(b,c)\setminus A|-(c-b)=0.
+  |H_1\cap H_2|=|H_1|+|H_2|-|H_1\cup H_2|
+  =|A|+|(b,c)\setminus A|-(c-b)=0 .
 \]
-The Borel set $D=H_1\setminus H_2$ is contained in $A$ (points of
-$(b,c)$ outside $A$ are in $H_2$), and $A\setminus D\subset H_1\cap H_2$
-is null. So $A$ is Lebesgue measurable (2.70).
 
-\axhint{2D.13}{$A$ is Lebesgue measurable if and only if
-$|(-n,n)\cap A|+|(-n,n)\setminus A|=2n$ for every $n$.}{Exercise~2D.12
-on each $(-n,n)$; $A$ is the countable union of the measurable sets
-$A\cap(-n,n)$.}
+Let $D=H_1\setminus H_2$, a Borel set. A point of $(b,c)$ that is not in $A$ belongs to
+$H_2$; so $D\subset A$. Moreover, a point of $A\setminus D$ belongs to $H_1$ and not to
+$D$, hence to $H_2$; so $A\setminus D\subset H_1\cap H_2$ and $|A\setminus D|=0$.
+Therefore, by the definition 2.70, $A$ is Lebesgue measurable.
 
-\axhint{2D.14}{$\frac14$ and $\frac9{13}$ are in the Cantor set.}{in base
-$3$, $\frac14=0.\overline{02}$ and $\frac9{13}=0.\overline{200}$ (check
-$\frac9{13}\cdot27=18+\frac9{13}$); no digit $1$ (2.75).}
+\axhint{2D.13}{$A\subset\R$ is Lebesgue measurable if and only if
+$|(-n,n)\cap A|+|(-n,n)\setminus A|=2n$ for every $n\in\Z^+$.}{apply
+Exercise~2D.12 to the set $A\cap(-n,n)$ and the interval $(-n,n)$; $A$ is the
+union of these sets.}
 
-\axhint{2D.15}{$\frac{13}{17}$ is not in the Cantor set.}{its base-$3$
-expansion begins $0.2021\dots$ and is not terminating, so it is the only
-one, and it has a digit $1$.}
+\axhint{2D.14}{$\frac14$ and $\frac9{13}$ are in the Cantor set.}{use 2.75. In
+base $3$, $\frac14=0.020202\dots$, because $\frac29\cdot\frac1{1-1/9}=\frac14$; and
+$\frac9{13}=0.200200\dots$, because $\frac23\cdot\frac1{1-1/27}=\frac9{13}$.}
 
-\axhint{2D.16}{The eight intervals of $G_4$.}{they are $(\frac
-k{81},\frac{k+1}{81})$ for $k=1,7,19,25,55,61,73,79$: the ternary numbers
-$0.abc1$ with $a,b,c\in\{0,2\}$.}
+\axhint{2D.15}{$\frac{13}{17}$ is not in the Cantor set.}{its expansion in base
+$3$ begins with $0.2021$. The denominator $17$ is not a power of $3$, so this
+expansion is the only one, and it contains a digit $1$ (2.75).}
+
+\axhint{2D.16}{List the eight intervals whose union is $G_4$ in 2.74.}{they are
+the intervals $(\frac k{81},\frac{k+1}{81})$ for $k=1,7,19,25,55,61,73,79$. In base
+$3$, the left endpoints are the numbers $0.abc1$ with $a,b,c\in\{0,2\}$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2D.17}{The Cantor set averaged with itself}
-Show that $\{\frac12x+\frac12y:x,y\in C\}=[0,1]$.
+Let $C$ be the Cantor set. Show that
+$\bigl\{\frac12x+\frac12y:x,y\in C\bigr\}=[0,1]$.
 \end{axexercise}
 \solutionhead
-The set is contained in $[0,1]$. Let $z\in[0,1]$, with a base-$3$
-expansion $z=\sum_kd_k3^{-k}$, $d_k\in\{0,1,2\}$. Write $d_k=a_k+b_k$ with
-$a_k,b_k\in\{0,1\}$, and put $x=\sum2a_k3^{-k}$, $y=\sum2b_k3^{-k}$. By
-2.75, $x,y\in C$, and $\frac12(x+y)=\sum(a_k+b_k)3^{-k}=z$.
+\emph{``$\subset$''.} If $x,y\in C\subset[0,1]$, then $\frac12x+\frac12y\in[0,1]$.
 
-\axhint{2D.18}{An open interval meets the Cantor set in infinitely many
-points or none.}{if $x\in C\cap I$, the interval of the $n$-th stage
-containing $x$ has length $3^{-n}$ and its endpoints are in $C$; for large
-$n$ it lies in $I$, and different $n$ give new endpoints.}
+\emph{``$\supset$''.} Let $z\in[0,1]$. Choose an expansion of $z$ in base $3$ (for
+$z=1$ take all digits equal to $2$):
+\[
+  z=\sum_{k=1}^{\infty}\frac{d_k}{3^k},\qquad d_k\in\{0,1,2\}.
+\]
+Write each digit as $d_k=a_k+b_k$ with $a_k,b_k\in\{0,1\}$ (for instance $0=0+0$,
+$1=1+0$, $2=1+1$), and let
+\[
+  x=\sum_{k=1}^{\infty}\frac{2a_k}{3^k},\qquad
+  y=\sum_{k=1}^{\infty}\frac{2b_k}{3^k}.
+\]
+The digits of $x$ and $y$ are $0$ or $2$; therefore $x,y\in C$ (2.75). And
+\[
+  \tfrac12x+\tfrac12y=\sum_{k=1}^{\infty}\frac{a_k+b_k}{3^k}=z .
+\]
 
-\axhint{2D.19}{$\int_0^1\Lambda$.}{$\Lambda(1-x)=1-\Lambda(x)$, so the
-integral is $\frac12$.}
+\axhint{2D.18}{An open interval contains infinitely many elements of the Cantor
+set $C$, or none.}{let $x\in C\cap I$. After $n$ steps of the construction, $x$ lies
+in a closed interval of length $3^{-n}$ whose two endpoints are in $C$. For all
+large $n$ this interval lies in $I$. So $C\cap I$ contains two points at the distance
+$3^{-n}$ for every large $n$, which is impossible for a finite set.}
 
-\axhint{2D.20}{$\Lambda(\frac9{13})$ and $\Lambda(0.93)$.}{$\frac9{13}=
-0.\overline{200}_3$ gives $\Lambda=0.\overline{100}_2=\frac47$; $0.93=
-0.221\dots_3$ lies in the removed interval $(\frac{25}{27},\frac{26}{27})$,
-where $\Lambda=0.111_2=\frac78$.}
+\axhint{2D.19}{Compute $\int_0^1\Lambda$ for the Cantor function $\Lambda$.}{exchange
+the digits $0$ and $2$ to see that $\Lambda(1-x)=1-\Lambda(x)$. So the integral $I$
+satisfies $I=1-I$, and $I=\frac12$.}
+
+\axhint{2D.20}{Compute (a) $\Lambda(\frac9{13})$ and (b) $\Lambda(0.93)$.}{(a)
+$\frac9{13}=0.200200\dots$ in base $3$ (Exercise~2D.14), so
+$\Lambda(\frac9{13})=0.100100\dots$ in base $2$, which is
+$\frac12\cdot\frac1{1-1/8}=\frac47$. (b) In base $3$, $0.93=0.221\dots$; so $0.93$ lies in
+the removed interval $(\frac{25}{27},\frac{26}{27})$, where $\Lambda$ is $0.111$ in base
+$2$, that is, $\frac78$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2D.21}{Level sets of the Cantor function}
 Find $\Lambda^{-1}(\{\frac13\})$ and $\Lambda^{-1}(\{\frac5{16}\})$.
 \end{axexercise}
 \solutionhead
-Recall (2.79): for $x=\sum_k2a_k3^{-k}\in C$, $\Lambda(x)=\sum_ka_k2^{-k}$;
-$\Lambda$ is constant on each removed interval, with a dyadic value, and
-increasing.
+We write $0.d_1d_2\dots_3$ and $0.d_1d_2\dots_2$ for expansions in base $3$ and $2$.
+Three facts from 2.77--2.79 are used:
+\begin{itemize}
+  \item if $x\in C$ has the expansion $0.d_1d_2\dots_3$ with digits $0$ and $2$, then
+        $\Lambda(x)=0.a_1a_2\dots_2$ with $a_k=\frac12d_k$;
+  \item on each open interval removed in the construction of $C$, $\Lambda$ is
+        constant, and its value has a finite expansion in base $2$;
+  \item $\Lambda$ is increasing and continuous.
+\end{itemize}
 
-$\frac13=0.\overline{01}_2$ is not dyadic, so $\Lambda^{-1}(\{\frac13\})$
-contains no point of a removed interval, and its points in $C$ have
-$a=0,1,0,1,\dots$: the only one is $x=0.\overline{02}_3=\frac14$. So
-$\Lambda^{-1}(\{\frac13\})=\{\frac14\}$.
+(a) \emph{The level $\frac13$.} We have $\frac13=0.010101\dots_2$, because
+$\frac14\cdot\frac1{1-1/4}=\frac13$. The number $\frac13$ has no finite expansion in base
+$2$. So no point outside $C$ has the value $\frac13$, and $0.010101\dots_2$ is the only
+expansion of $\frac13$.
 
-$\frac5{16}$ has the two binary expansions $0.0101$ and
-$0.0100\overline1$, giving the Cantor points $0.0202_3=\frac{20}{81}$ and
-$0.0200\overline2_3=0.0201_3=\frac{19}{81}$. As $\Lambda$ is increasing,
-it equals $\frac5{16}$ on the whole interval between them, which is the
-closure of the removed interval $(\frac{19}{81},\frac{20}{81})$, and
-nowhere else. So $\Lambda^{-1}(\{\frac5{16}\})=[\frac{19}{81},
-\frac{20}{81}]$.
+A point $x\in C$ with $\Lambda(x)=\frac13$ has therefore the digits
+$0,2,0,2,\dots$, that is, $x=0.020202\dots_3=\frac14$ (Exercise~2D.14). Hence
+\[
+  \Lambda^{-1}\bigl(\{\tfrac13\}\bigr)=\{\tfrac14\}.
+\]
 
-\axhint{2D.22}{(a) $x\in[0,1]$ rational implies $\Lambda(x)$ rational; (b)
-for $x\in C$ the converse holds.}{(a) an eventually periodic ternary
-expansion gives an eventually periodic (or terminating) binary one. (b)
-reverse the dictionary $a_k\leftrightarrow2a_k$ of 2.79.}
+(b) \emph{The level $\frac5{16}$, points of $C$.} The number $\frac5{16}$ has two
+expansions in base $2$, namely $0.0101_2$ and $0.0100111\dots_2$. They give two points
+of $C$:
+\[
+  0.0202_3=\tfrac29+\tfrac2{81}=\tfrac{20}{81},\qquad
+  0.0200222\dots_3=0.0201_3=\tfrac29+\tfrac1{81}=\tfrac{19}{81}.
+\]
+
+\emph{Points outside $C$.} As $\Lambda$ is increasing, $\Lambda=\frac5{16}$ on the whole
+interval $[\frac{19}{81},\frac{20}{81}]$.
+
+Conversely, let $x\notin C$ with $\Lambda(x)=\frac5{16}$. Then $x$ lies in a removed
+interval, on which $\Lambda=\frac5{16}$. By continuity $\Lambda=\frac5{16}$ also at the two
+endpoints, which are points of $C$. So these endpoints are $\frac{19}{81}$ and
+$\frac{20}{81}$. Hence
+\[
+  \Lambda^{-1}\bigl(\{\tfrac5{16}\}\bigr)=\bigl[\tfrac{19}{81},\tfrac{20}{81}\bigr].
+\]
+
+\axhint{2D.22}{(a) If $x\in[0,1]$ is rational, then $\Lambda(x)$ is rational. (b) If
+$x\in C$ and $\Lambda(x)$ is rational, then $x$ is rational.}{a number is rational if
+and only if its expansion (in any base) is periodic from some digit on. (a) For
+$x\notin C$ the expansion of $\Lambda(x)$ is finite. For $x\in C$, periodic digits
+$d_k\in\{0,2\}$ give periodic digits $\frac12d_k$. (b) Read the last step
+backwards.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2D.23}{Every interval is mapped onto $\R$}
-Show that some $f\colon\R\to\R$ maps every non-empty open interval onto
-$\R$.
+Show that there is a function $f\colon\R\to\R$ such that $f(I)=\R$ for every
+non-empty open interval $I$.
 \end{axexercise}
 \solutionhead
-Let $J_1,J_2,\dots$ list the open intervals with rational endpoints. We
-choose disjoint sets $K_n\subset J_n$, each an affine copy of the Cantor
-set. Having chosen $K_1,\dots,K_{n-1}$ (closed, nowhere dense), the set
-$J_n\setminus(K_1\cup\dots\cup K_{n-1})$ is open and non-empty, so it
-contains an interval $[a_n,b_n]$; let $K_n=a_n+(b_n-a_n)C$ and
-$\psi_n(x)=\Lambda\bigl(\frac{x-a_n}{b_n-a_n}\bigr)$, which maps $K_n$
-onto $[0,1]$ (2.79). Let $\theta\colon[0,1]\to\R$ be any surjection, e.g.\
-$\theta(t)=\tan(\pi(t-\frac12))$ on $(0,1)$ and $\theta(0)=\theta(1)=0$.
-Define $f=\theta\circ\psi_n$ on $K_n$ and $f=0$ off $\bigcup K_n$. Every
-non-empty open interval contains some $J_n$, hence $K_n$, and
-$f(K_n)=\theta([0,1])=\R$.
+The Cantor function maps the small set $C$ onto $[0,1]$. We put a small copy of
+$C$ into every interval with rational endpoints, and map each copy onto $\R$.
+
+\emph{Step 1: disjoint copies of $C$.} Let $J_1,J_2,\dots$ be a list of the non-empty
+open intervals with rational endpoints. We choose, one after the other, disjoint
+sets $K_n\subset J_n$ of the form
+\[
+  K_n=\{a_n+(b_n-a_n)s:s\in C\},\qquad a_n<b_n .
+\]
+Such a set is closed and has measure $0$ (2.76, 2.7, Exercise~2A.2).
+
+Suppose that $K_1,\dots,K_{n-1}$ are chosen. The set
+$J_n\setminus(K_1\cup\dots\cup K_{n-1})$ is open. It is not empty, because
+$|J_n|>0$ and the removed sets have measure $0$. So it contains some interval
+$[a_n,b_n]$ with $a_n<b_n$, and we take the set $K_n$ for these numbers.
+
+\emph{Step 2: a map of $K_n$ onto $\R$.} The function
+\[
+  \psi_n(x)=\Lambda\Bigl(\frac{x-a_n}{b_n-a_n}\Bigr),\qquad x\in K_n,
+\]
+maps $K_n$ onto $\Lambda(C)=[0,1]$ (2.79). Let $\theta\colon[0,1]\to\R$ be
+\[
+  \theta(t)=\tan\bigl(\pi(t-\tfrac12)\bigr)\ \text{ for }0<t<1,\qquad
+  \theta(0)=\theta(1)=0 ,
+\]
+which maps $[0,1]$ onto $\R$.
+
+\emph{Step 3: the function $f$.} Let $f=\theta\circ\psi_n$ on $K_n$, for every $n$, and
+$f=0$ outside $\bigcup_nK_n$. This is well defined, because the sets $K_n$ are
+disjoint.
+
+Let $I$ be a non-empty open interval. It contains some $J_n$, hence $K_n$; therefore
+\[
+  f(I)\supset f(K_n)=\theta\bigl(\psi_n(K_n)\bigr)=\theta([0,1])=\R .
+\]
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2D.24}{Inner measure}
-The inner measure of $A$ is the supremum of $|F|$ over closed bounded
-$F\subset A$. (a) For Lebesgue measurable $A$ it equals $|A|$. (b) It is
-not a measure on all subsets of $\R$.
+The \emph{inner measure} of $A\subset\R$ is the supremum of the numbers $|F|$ over all
+closed bounded sets $F\subset A$. (a) Show that for a Lebesgue measurable $A$ it is
+equal to $|A|$. (b) Show that inner measure is not a measure on the
+$\sigma$-algebra of all subsets of $\R$.
 \end{axexercise}
 \solutionhead
-(a) Inner measure is at most $|A|$. Let $\eps>0$ and $F\subset A$ closed
-with $|A\setminus F|<\eps$ (2.71(b)); the sets $F\cap[-n,n]$ are closed,
-bounded, and $|F\cap[-n,n]|\to|F|$ (Exercise~2A.9). If $|A|<\infty$,
-$|F|\ge|A|-\eps$; if $|A|=\infty$, $|F|=\infty$. Either way the inner
-measure is $|A|$.
+(a) If $F\subset A$, then $|F|\le|A|$. So the inner measure of $A$ is at most $|A|$.
 
-(b) Let $V$ be a Vitali set. Its closed subsets are measurable, hence null
-(V2), so $V$ and each $V+q$ have inner measure $0$. But the disjoint
-countable union $\bigcup_{q\in\Q}(V+q)=\R$ has inner measure $\infty$, so
-countable additivity fails. (Inner measure is in the book as
-Definition~\bookref{measurable-sets:def:inner}, with closed sets, which give
-the same value; Proposition~\bookref{measurable-sets:prop:inner} compares
-it with outer measure.)
+For the other inequality let $\eps>0$. By 2.71(b) there is a closed set $F\subset A$ with
+$|A\setminus F|<\eps$, so $|A|\le|F|+\eps$ by subadditivity.
+
+For $n\ge1$ the set $F\cap[-n,n]$ is closed, bounded and contained in $A$. By 2.59,
+$|F\cap[-n,n]|\to|F|$. So the inner measure of $A$ is at least $|F|\ge|A|-\eps$ (at
+least $\infty$ if $|A|=\infty$). As $\eps$ is arbitrary, it is at least $|A|$.
+
+(b) Let $V$ be a Vitali set (p.~\pageref{ax:par:vitali}) and $q\in\Q$. A closed subset of
+$V+q$ is Lebesgue measurable, so it has measure $0$ by (V2). Hence $V+q$ has inner
+measure $0$.
+
+By (V1), $\R$ is the countable disjoint union of the sets $V+q$, $q\in\Q$. The inner
+measure of $\R$ is $\infty$ by (a), and
+\[
+  \infty\ne\sum_{q\in\Q}0=0 .
+\]
+Therefore inner measure is not countably additive.
+
+(In the book, Definition~\bookref{measurable-sets:def:inner} uses all closed sets,
+bounded or not; the first part of (a) shows that the supremum is the same.
+Proposition~\bookref{measurable-sets:prop:inner} compares inner and outer measure.)
 
 \subsection*{Section 2E}
 
-\axhint{2E.1}{On a finite set, pointwise convergence is
-uniform.}{take the largest of the finitely many $N(\eps,x)$.}
+\axhint{2E.1}{If $X$ is finite, every sequence of functions $f_k\colon X\to\R$ that
+converges pointwise converges uniformly.}{given $\eps>0$, each $x\in X$ has its own
+$n_x$ in the definition of pointwise convergence; the largest of these finitely many
+numbers serves for all $x$.}
 
-\axhint{2E.2}{Pointwise but not uniform on $\Z^+$.}{$f_n=\chi_{\{n\}}$.}
+\axhint{2E.2}{Find functions on $\Z^+$ that converge pointwise and not
+uniformly.}{$f_k=\chi_{\{k\}}$ converges pointwise to $0$, and $\sup f_k=1$ for every
+$k$.}
 
-\axhint{2E.3}{Continuous $f_n$ on $[0,1]$ converging pointwise to an
-unbounded $f$.}{$f_n(x)=\min(n^2x,\frac1x)$ for $x>0$, $f_n(0)=0$; the
-limit is $\frac1x$, with $f(0)=0$.}
+\axhint{2E.3}{Find continuous functions $f_k$ on $[0,1]$ that converge pointwise to
+an unbounded function $f\colon[0,1]\to\R$.}{$f_k(0)=0$ and
+$f_k(x)=\min\bigl(k^2x,\frac1x\bigr)$ for $x>0$. The limit is $f(0)=0$ and
+$f(x)=\frac1x$ for $x>0$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2E.4}{Uniform limits of uniformly continuous functions}
-If $f_n\to f$ uniformly on $A\subset\R$ and each $f_n$ is uniformly
-continuous, is $f$ uniformly continuous?
+Let $A\subset\R$, and let $f_1,f_2,\dots\colon A\to\R$ be uniformly continuous functions
+that converge uniformly to $f\colon A\to\R$. Is $f$ uniformly continuous?
 \end{axexercise}
 \solutionhead
-Yes. Given $\eps>0$, choose $n$ with $\sup_A|f_n-f|<\frac\eps3$ and then
-$\delta$ with $|f_n(x)-f_n(y)|<\frac\eps3$ for $|x-y|<\delta$. For such
-$x,y\in A$,
+Yes. Let $\eps>0$. By uniform convergence there is $n$ with
 \[
-  |f(x)-f(y)|\le|f(x)-f_n(x)|+|f_n(x)-f_n(y)|+|f_n(y)-f(y)|<\eps .
+  |f_n(x)-f(x)|<\tfrac\eps3\qquad\text{for every }x\in A .
 \]
+The function $f_n$ is uniformly continuous, so there is $\delta>0$ with
+$|f_n(x)-f_n(y)|<\frac\eps3$ for all $x,y\in A$ with $|x-y|<\delta$. For such $x,y$,
+\[
+  |f(x)-f(y)|\le|f(x)-f_n(x)|+|f_n(x)-f_n(y)|+|f_n(y)-f(y)|
+  <\tfrac\eps3+\tfrac\eps3+\tfrac\eps3=\eps .
+\]
+The number $\delta$ does not depend on $x$ and $y$; therefore $f$ is uniformly
+continuous.
 
-\axhint{2E.5}{Egorov fails on an infinite measure space.}{$f_n=\chi_{[n,
-\infty)}$ on $\R$: every $E$ with $|\R\setminus E|<\eps$ meets $[n,\infty)$
-for all $n$.}
+\axhint{2E.5}{Show that Egorov's theorem can fail when $\mu(X)=\infty$.}{on $\R$ with
+Lebesgue measure take $f_k=\chi_{[k,\infty)}$, which converges pointwise to $0$. If
+$|\R\setminus E|<\eps$, then $E$ meets every $[k,\infty)$, a set of infinite measure; so
+$\sup_Ef_k=1$ for every $k$.}
 
-\axhint{2E.6}{If $\mu(X)<\infty$ and $f_k\to\infty$ pointwise, the
-convergence is uniform off a set of small measure.}{the sets
-$E_{m,n}=\{f_k>m\text{ for all }k\ge n\}$ increase to $X$ as $n\to\infty$;
-choose $n_m$ with $\mu(X\setminus E_{m,n_m})<\eps2^{-m}$ and
-$E=\bigcap_mE_{m,n_m}$.}
+\axhint{2E.6}{Let $\mu(X)<\infty$ and let $f_1,f_2,\dots$ be measurable with
+$f_k(x)\to\infty$ for every $x$. For every $\eps>0$ there is $E$ with
+$\mu(X\setminus E)<\eps$ such that $f_k\to\infty$ uniformly on $E$.}{copy the proof of
+2.85. For $m\ge1$ the sets $A_{n,m}=\{x:f_k(x)>m\text{ for every }k\ge n\}$ increase to
+$X$ as $n\to\infty$. Choose $n_m$ with $\mu(X\setminus A_{n_m,m})<\eps2^{-m}$ and let
+$E=\bigcap_mA_{n_m,m}$.}
 
-\axhint{2E.7}{Dini's theorem on a closed bounded $F$.}{if $g$ is
-continuous, the open sets $\{x:g(x)-g_k(x)<\eps\}$ increase and cover
-$F$; take a finite subcover. The converse is 2.84.}
+\axhint{2E.7}{Dini's theorem: let $F$ be closed and bounded, and let $g_1\le
+g_2\le\cdots$ be continuous on $F$ with a real-valued pointwise limit $g$. Then $g$ is
+continuous if and only if the convergence is uniform.}{``if'' is 2.84. ``Only if'': let
+$\eps>0$. For each $x\in F$ there are $k_x$ with $g(x)-g_{k_x}(x)<\eps$ and, by continuity, an
+open interval around $x$ on which $g-g_{k_x}<\eps$. Take a finite subcover (2.12); the
+largest of its $k_x$ serves on all of $F$, because the sequence increases.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2E.8}{A set that works for every sequence}
-For $\mu(E)=\sum_{n\in E}2^{-n}$ on $\Z^+$, find, for each $\eps>0$, one
-set $E$ with $\mu(\Z^+\setminus E)<\eps$ on which every pointwise
-convergent sequence converges uniformly.
+On the subsets of $\Z^+$ let $\mu(E)=\sum_{n\in E}2^{-n}$. Show that for every $\eps>0$
+there is a set $E$ with $\mu(\Z^+\setminus E)<\eps$ on which \emph{every} sequence of
+functions $\Z^+\to\R$ that converges pointwise converges uniformly.
 \end{axexercise}
 \solutionhead
 Choose $N$ with $2^{-N}<\eps$ and let $E=\{1,\dots,N\}$. Then
-$\mu(\Z^+\setminus E)=\sum_{n>N}2^{-n}=2^{-N}<\eps$, and pointwise
-convergence on the finite set $E$ is uniform (Exercise~2E.1). The trick is
-that the measure gives a finite set nearly full mass; Egorov's theorem
-cannot use such a set in general because points may have measure $0$.
+\[
+  \mu(\Z^+\setminus E)=\sum_{n=N+1}^{\infty}2^{-n}=2^{-N}<\eps .
+\]
+The set $E$ is finite. Therefore, by Exercise~2E.1, every sequence that converges
+pointwise converges uniformly on $E$.
 
-\axhint{2E.9}{A function on a finite disjoint union of closed sets that is
-continuous on each is continuous.}{a point of $F_j$ has positive distance
-to the other $F_k$, so near it only $F_j$ matters.}
+In Egorov's theorem the set $E$ depends on the sequence. Here one set serves for all
+sequences, because a finite set carries almost all the mass. For Lebesgue measure on
+$[0,1]$ this argument is not available: finite sets have measure $0$.
 
-\axhint{2E.10}{If every continuous function on $F$ extends to a continuous
-function on $\R$, then $F$ is closed.}{if $x_0\in\overline F\setminus
-F$, the function $\frac1{x-x_0}$ on $F$ has no continuous extension.}
+\axhint{2E.9}{Let $F_1,\dots,F_n\subset\R$ be closed and disjoint, and let $g$ be a
+function on $F_1\cup\dots\cup F_n$ whose restriction to each $F_k$ is continuous. Then
+$g$ is continuous.}{let $x\in F_j$. The union of the other sets is closed and does
+not contain $x$, so some $(x-\delta,x+\delta)$ does not meet it. In this interval only
+the restriction of $g$ to $F_j$ matters.}
+
+\axhint{2E.10}{If every continuous function on $F\subset\R$ extends to a continuous
+function on $\R$, then $F$ is closed.}{otherwise there are $z\notin F$ and points of
+$F$ that tend to $z$. The function $x\mapsto\frac1{x-z}$ is continuous on $F$ and
+unbounded near $z$, so it has no continuous extension to $\R$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2E.11}{Bounded continuous functions suffice}
-If every bounded continuous function on $F$ extends to a continuous
-function on $\R$, must $F$ be closed?
+Suppose that every bounded continuous function on $F\subset\R$ extends to a continuous
+function on $\R$. Must $F$ be closed?
 \end{axexercise}
 \solutionhead
-Yes. Suppose $x_0\in\overline F\setminus F$ and choose $x_n\in F$ with
-$d_n=|x_n-x_0|$ strictly decreasing to $0$. Let $g\colon(0,\infty)\to
-[-1,1]$ be continuous with $g(d_n)=(-1)^n$ (linear between consecutive
-$d_n$, constant on $[d_1,\infty)$), and $f(x)=g(|x-x_0|)$ for $x\in F$.
-Since $x_0\notin F$, $f$ is continuous and bounded on $F$. A continuous
-extension $h$ would satisfy $h(x_0)=\lim h(x_n)=\lim(-1)^n$, which does not
-exist. So $F$ is closed.
+Yes. Suppose that $F$ is not closed. We construct a bounded continuous function on $F$
+that oscillates near a missing point.
+
+\emph{The points.} There are a point $z\notin F$ and points of $F$ that tend to $z$.
+Choose $x_n\in F$ such that the distances $d_n=|x_n-z|$ are strictly decreasing and tend
+to $0$. All $d_n$ are positive, since $z\notin F$.
+
+\emph{The function.} Let $\varphi\colon(0,\infty)\to[-1,1]$ be the function with
+$\varphi(d_n)=(-1)^n$ for every $n$, linear on each $[d_{n+1},d_n]$, and constant on
+$[d_1,\infty)$. It is continuous. For $x\in F$ let
+\[
+  f(x)=\varphi(|x-z|).
+\]
+This is defined, because $|x-z|>0$ for $x\in F$; and $f$ is continuous on $F$, with
+$|f|\le1$.
+
+\emph{No extension.} Suppose that $h\colon\R\to\R$ is continuous and equal to $f$ on $F$.
+As $x_n\to z$,
+\[
+  h(z)=\lim_{n\to\infty}h(x_n)=\lim_{n\to\infty}f(x_n)=\lim_{n\to\infty}(-1)^n .
+\]
+This limit does not exist, a contradiction. Therefore $F$ is closed.
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{2E.12}{No continuous restriction to a co-null set}
-Find a Borel measurable $f\colon\R\to\R$ such that $f|_B$ is not continuous
-for any $B$ with $|\R\setminus B|=0$.
+\begin{axexercise}{2E.12}{No continuous restriction to a set of full measure}
+Find a Borel measurable function $f\colon\R\to\R$ such that $f|_B$ is not continuous for
+any $B\subset\R$ with $|\R\setminus B|=0$.
 \end{axexercise}
 \solutionhead
-It suffices to find a Borel set $E$ with $0<|E\cap I|<|I|$ for every
-non-trivial interval $I$, and to take $f=\chi_E$. Indeed, let $B$ be
-co-null and $b\in B$. Every interval $I\ni b$ contains points of $B\cap E$
-and of $B\setminus E$, since both $E\cap I$ and $I\setminus E$ have
-positive measure. So $f|_B$ takes both values $0$ and $1$ arbitrarily close
-to $b$, and is discontinuous at every point of $B$.
+\emph{Step 1: what is enough.} Suppose that $E$ is a Borel set such that
+\[
+  |E\cap I|>0\quad\text{and}\quad|I\setminus E|>0
+  \qquad\text{for every non-empty open interval }I.\qquad(*)
+\]
+We show that $f=\chi_E$ has the required property. Let $|\R\setminus B|=0$ and $b\in B$, and
+let $I$ be an open interval that contains $b$. Neither $E\cap I$ nor $I\setminus E$ is
+contained in the null set $\R\setminus B$. So $B\cap I$ contains points of $E$, where
+$f=1$, and points outside $E$, where $f=0$.
 
-To build $E$, list the intervals with rational endpoints $J_1,J_2,\dots$
-and recall that there are closed nowhere dense sets of positive measure
-in every interval (``fat Cantor sets'',
-Exercise~\bookref{measurable-sets:exr:fat}
-of the book). Inductively choose disjoint such sets $A_n,B_n\subset J_n$,
-disjoint from $A_1,B_1,\dots,A_{n-1},B_{n-1}$: possible because $J_n$
-minus finitely many closed nowhere dense sets is a non-empty open set. Let
-$E=\bigcup_nA_n$, a Borel set. Every non-trivial interval $I$ contains
-some $J_n$, so $|E\cap I|\ge|A_n|>0$ and $|I\setminus E|\ge|B_n|>0$.
-(Luzin's theorem gives continuity on a closed set of almost full measure;
-this example shows that ``almost'' cannot be removed.)
+Hence $f|_B$ takes both values $0$ and $1$ arbitrarily close to $b$; therefore $f|_B$ is
+not continuous at $b$.
 
-\axhint{2E.13}{Is a supremum of uncountably many Borel functions
-Borel?}{no: $f_t=\chi_{\{t\}}$ for $t$ in a non-Borel set $D$ (2.67), $0$
-otherwise; the supremum is $\chi_D$.}
+\emph{Step 2: small closed sets of positive measure.} By Exercise~2A.13 there is a closed
+set $P\subset[0,1]$ without rational points and with $|P|>\frac12$. It contains no
+non-trivial interval. For $a<b$ the set
+\[
+  a+(b-a)P\subset[a,b]
+\]
+is closed, contains no non-trivial interval, and has the measure $(b-a)|P|>0$ (2.7,
+Exercise~2A.2). Call such a set a \emph{thin set}.
+
+A non-empty open set $O$ is not contained in a finite union of thin sets: if we remove
+from $O$ one thin set, the rest is open, and not empty because the thin set contains no
+non-trivial interval; repeat this for each of the thin sets.
+
+\emph{Step 3: the construction.} Let $J_1,J_2,\dots$ be a list of the non-empty open
+intervals with rational endpoints. We choose, one after the other, thin sets
+$A_1,B_1,A_2,B_2,\dots$, pairwise disjoint, with $A_n,B_n\subset J_n$. This is possible:
+at each step $J_n$ minus the finitely many thin sets already chosen is a non-empty open
+set, so it contains an interval $[a,b]$ with $a<b$, and a thin set in it.
+
+Let $E=\bigcup_nA_n$, a countable union of closed sets, hence a Borel set.
+
+\emph{Step 4: $(*)$ holds.} Let $I$ be a non-empty open interval. It contains some $J_n$.
+Then $E\cap I\supset A_n$, so $|E\cap I|\ge|A_n|>0$. The set $B_n$ is disjoint from every
+$A_k$, so $I\setminus E\supset B_n$ and $|I\setminus E|\ge|B_n|>0$.
+
+\emph{Comparison with Luzin's theorem.} By 2.91 there is, for every $\eps>0$, a closed set
+$F$ with $|\R\setminus F|<\eps$ on which $\chi_E$ is continuous. The example shows that
+$|\R\setminus F|=0$ cannot always be obtained. (Thin sets such as $P$ are called fat Cantor
+sets when they are built like the Cantor set;
+Exercise~\bookref{measurable-sets:exr:fat} of the book measures one.)
+
+\axhint{2E.13}{If $f_t\colon\R\to\R$ is Borel measurable for every $t\in\R$ and
+$f(x)=\sup_tf_t(x)\in(-\infty,\infty]$ for every $x$, is $f$ Borel measurable?}{no. Let
+$D$ be a set that is not Borel (2.67), $f_t=\chi_{\{t\}}$ for $t\in D$ and $f_t=0$ for
+$t\notin D$; the supremum is $\chi_D$.}
 
 % ---------------------------------------------------------------------
 \begin{axexercise}{2E.14}{A variation on a problem of Borel}
-For real $b_1,b_2,\dots$ let $f(x)=\sum_k\frac1{4^k|x-b_k|}$ (and
-$f=\infty$ at the $b_k$). Show that $|\{x:f(x)<1\}|=\infty$.
+Let $b_1,b_2,\dots$ be real numbers. Let $f(x)=\infty$ if $x$ is one of the $b_k$, and
+\[
+  f(x)=\sum_{k=1}^{\infty}\frac1{4^k|x-b_k|}
+\]
+otherwise. Show that $|\{x\in\R:f(x)<1\}|=\infty$.
 \end{axexercise}
 \solutionhead
-If $|x-b_k|>2^{-k}$ for every $k$, then each term is
-$<\frac{2^k}{4^k}=2^{-k}$, so $f(x)<\sum_k2^{-k}=1$. Hence
-\[
-  \{f\ge1\}\subset\bigcup_k[b_k-2^{-k},b_k+2^{-k}],\qquad
-  |\{f\ge1\}|\le\sum_k2^{1-k}=2,
-\]
-and since $|\R|\le|\{f<1\}|+|\{f\ge1\}|$, $|\{f<1\}|=\infty$. (If the $b_k$
-include all rationals, $f$ is infinite on a dense set and unbounded on
-every interval, yet finite, indeed $<1$, on a set of infinite measure.)
+We remove a small interval around each $b_k$, and show that $f<1$ at all other points.
 
-\axhint{2E.15}{A Lebesgue measurable function on a Borel set agrees
-almost everywhere with a Borel measurable one.}{extend $f$ by $0$ to $\R$
-and apply 2.95; restrict the Borel function obtained to $B$.}
+\emph{A bound outside the intervals.} Suppose that $|x-b_k|>2^{-k}$ for every $k$. Then
+$x$ is not one of the $b_k$, and
+\[
+  \frac1{4^k|x-b_k|}<\frac{2^k}{4^k}=2^{-k}\quad\text{for every }k,
+  \qquad\text{so}\qquad f(x)<\sum_{k=1}^{\infty}2^{-k}=1 .
+\]
+
+\emph{The set where $f\ge1$ is small.} Hence
+\[
+  \{f\ge1\}\subset\bigcup_{k=1}^{\infty}[b_k-2^{-k},b_k+2^{-k}],
+  \qquad
+  |\{f\ge1\}|\le\sum_{k=1}^{\infty}2\cdot2^{-k}=2 .
+\]
+
+\emph{Conclusion.} By subadditivity,
+$\infty=|\R|\le|\{f<1\}|+|\{f\ge1\}|\le|\{f<1\}|+2$; therefore
+$|\{f<1\}|=\infty$.
+
+The result is surprising when the $b_k$ are all the rational numbers: then $f$ is infinite
+on a dense set, and unbounded on every open interval. Still, $f<1$ on a set of infinite
+measure.
+
+\axhint{2E.15}{Let $B$ be a Borel set and $f\colon B\to\R$ Lebesgue measurable. There
+is a Borel measurable $g\colon B\to\R$ with $|\{x\in B:g(x)\ne f(x)\}|=0$.}{extend $f$ by
+$0$ to $\R$; the extension is Lebesgue measurable. Apply 2.95 to it, and restrict the
+Borel measurable function obtained to $B$.}
