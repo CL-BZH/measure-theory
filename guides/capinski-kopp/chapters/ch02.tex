@@ -114,8 +114,9 @@ of Tao give the same sets.
 \paragraph{Borel sets.} Capi\'nski \& Kopp generate the Borel $\sigma$-field
 from \emph{all intervals} (Definition~2.5), and then show
 (Theorem~2.16) that open intervals, closed intervals, half-lines, open sets or
-closed sets generate the same $\sigma$-field. Axler and the book generate it from the
-open sets. Exercise~2.7 adds the intervals $(a,b]$ and $[a,b)$ to the list.
+closed sets generate the same $\sigma$-field. Axler and the book generate it
+from the open sets. Exercise~2.7 adds the intervals $(a,b]$ and $[a,b)$ to the
+list.
 
 \paragraph{Probability early.} Capi\'nski \& Kopp introduce probability
 spaces, conditional probability and independence of events and of
@@ -275,8 +276,8 @@ We argue by induction. For $n=1$ these are $[0,\frac13]$ and $[\frac23,1]$, the
 two intervals of $C_1$.
 
 Suppose that the claim holds for $n$, and write
-$J_{a_1\dots a_n}=[c,c+3^{-n}]$ with $c=\sum_{k=1}^na_k3^{-k}$. Removing its open
-middle third leaves the two intervals
+$J_{a_1\dots a_n}=[c,c+3^{-n}]$ with $c=\sum_{k=1}^na_k3^{-k}$. Removing its
+open middle third leaves the two intervals
 \[
   \Bigl[c,\ c+\frac1{3^{n+1}}\Bigr]=J_{a_1\dots a_n0}
   \qquad\text{and}\qquad
@@ -339,8 +340,8 @@ $a_k\neq d_k$, say $a_k<d_k$. Since $d_k-a_k\ge1$ and $d_n-a_n\ge-2$ for $n>k$,
   y-x=\frac{d_k-a_k}{3^k}+\sum_{n>k}\frac{d_n-a_n}{3^n}
   \ \ge\ \frac1{3^k}-\sum_{n>k}\frac2{3^n}=\frac1{3^k}-\frac1{3^k}=0 .
 \end{equation}
-So $x\le y$. Equality holds only if $d_k=a_k+1$ and, for every $n>k$, $d_n=0$ and
-$a_n=2$.
+So $x\le y$. Equality holds only if $d_k=a_k+1$ and, for every $n>k$, $d_n=0$
+and $a_n=2$.
 
 \emph{Step 1: $F(x)$ does not depend on the expansion.} By the equality case of
 Step~0, a number with two different ternary expansions has one ending in $0$s
@@ -372,10 +373,10 @@ If a digit $1$ occurs among the common digits
 $a_1,\dots,a_{k-1}$, then $x$ and $y$ have the same $N<k$ and the same
 $b_1,\dots,b_N$, so $F(x)=F(y)$.
 
-Otherwise the common digits are in $\{0,2\}$, and they contribute the same amount
-$S$ to $F(x)$ and $F(y)$. We compare the remaining parts $T(x)=F(x)-S$ and
-$T(y)=F(y)-S$, that is, the sums of the terms $b_n2^{-n}$ with $n\ge k$. Such a
-part $T$ depends on the digit at position $k$:
+Otherwise the common digits are in $\{0,2\}$, and they contribute the same
+amount $S$ to $F(x)$ and $F(y)$. We compare the remaining parts $T(x)=F(x)-S$
+and $T(y)=F(y)-S$, that is, the sums of the terms $b_n2^{-n}$ with $n\ge k$.
+Such a part $T$ depends on the digit at position $k$:
 \begin{itemize}
   \item digit $0$ at position $k$: $b_k=0$ and the later terms are at most
         $2^{-n}$, so $T\le\sum_{n>k}2^{-n}=2^{-k}$;
@@ -459,8 +460,8 @@ $[\frac13,\frac23]$ and
 The function $F$ satisfies the same three relations. We have $F=\frac12$ on
 $[\frac13,\frac23]$. If $x\in[0,\frac13]$, then $x=0.0a_2a_3\ldots_3$ and
 $3x=0.a_2a_3\ldots_3$: the $b_n$ of $3x$ are those of $x$ moved one place to the
-left, so $F(x)=\frac12F(3x)$. If $x\in[\frac23,1]$, then $x=0.2a_2a_3\ldots_3$ and
-$3x-2=0.a_2a_3\ldots_3$; the first digit gives $b_1=1$, so
+left, so $F(x)=\frac12F(3x)$. If $x\in[\frac23,1]$, then $x=0.2a_2a_3\ldots_3$
+and $3x-2=0.a_2a_3\ldots_3$; the first digit gives $b_1=1$, so
 $F(x)=\frac12+\frac12F(3x-2)$.
 
 Let $s=\sup_{[0,1]}|F-G|\le1$. Subtracting the relations gives
@@ -560,8 +561,8 @@ so it is in $\mathcal G$ too. Therefore $\mathcal B\subset\mathcal G$, and
 $\mathcal G=\mathcal B$.
 
 \emph{The intervals $[a,b)$.} Let $\mathcal H$ be the $\sigma$-field that they
-generate. Each $[a,b)$ is a Borel set, so $\mathcal H\subset\mathcal B$. For real
-$a<b$,
+generate. Each $[a,b)$ is a Borel set, so $\mathcal H\subset\mathcal B$. For
+real $a<b$,
 \[
   (a,b)=\bigcup_{n>1/(b-a)}\Bigl[a+\tfrac1n,\,b\Bigr),
 \]
@@ -724,8 +725,8 @@ depends only on $\pi(\omega)$, so $\Phi(S)\in\mathcal F_m$.
         first $m$ steps, $\omega\in A$. So $A=\Phi(S)$.
 \end{itemize}
 Hence $\mathcal F_m$ has as many elements as the set of all subsets of
-$\{0,1\}^m$. The set $\{0,1\}^m$ has $2^m$ elements, so it has $2^{2^m}$ subsets;
-therefore $\mathcal F_m$ has $2^{2^m}$ elements.
+$\{0,1\}^m$. The set $\{0,1\}^m$ has $2^m$ elements, so it has $2^{2^m}$
+subsets; therefore $\mathcal F_m$ has $2^{2^m}$ elements.
 
 For $m=0$ this is $2^1=2$: the sets $\varnothing$ and $\Omega$. For $m=1$ it is
 $2^2=4$: the four sets $\varnothing,A_1,A_1^c,\Omega$ listed in the text.

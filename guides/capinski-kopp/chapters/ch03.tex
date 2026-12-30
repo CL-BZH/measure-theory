@@ -269,8 +269,8 @@ Let $A\subset\R$ be non-measurable (a Vitali set,
 Theorem~\bookref{measurable-sets:thm:vitali} of the book), and
 $f=\ind_A-\ind_{\R\setminus A}$, that is, $f=1$ on $A$ and $f=-1$ elsewhere.
 
-The set $\{f>0\}=A$ is not measurable, so $f$ is not measurable. But $f^2$ is the
-constant function $1$, which is measurable.
+The set $\{f>0\}=A$ is not measurable, so $f$ is not measurable. But $f^2$ is
+the constant function $1$, which is measurable.
 
 The same $f$ shows that $|f|$ measurable
 does not imply $f$ measurable (Proposition~3.4(ii)).
@@ -295,11 +295,12 @@ The functions $|f_m-f_n|$ are measurable (Theorem~3.2 and Proposition~3.4), so
 the sets on the right are measurable. The unions and intersections are
 countable; therefore the convergence set is measurable.
 
-\emph{Second solution.} Let $g=\limsup_nf_n$ and $h=\liminf_nf_n$, two measurable
-functions with values in $\overline\R$ (Theorem~3.5), with $h\le g$. The sequence
-$(f_n(x))$ has a finite limit if and only if $h(x)=g(x)$ and this value is a real
-number. We avoid the difference $g-h$, which may be $\infty-\infty$. As a
-rational number lies between any two different elements of $\overline\R$,
+\emph{Second solution.} Let $g=\limsup_nf_n$ and $h=\liminf_nf_n$, two
+measurable functions with values in $\overline\R$ (Theorem~3.5), with $h\le g$.
+The sequence $(f_n(x))$ has a finite limit if and only if $h(x)=g(x)$ and this
+value is a real number. We avoid the difference $g-h$, which may be
+$\infty-\infty$. As a rational number lies between any two different elements of
+$\overline\R$,
 \[
   \{h<g\}=\bigcup_{q\in\Q}\bigl(\{h<q\}\cap\{g>q\}\bigr) ,
 \]
@@ -327,8 +328,8 @@ to the set $\{z:f\le z\text{ a.e.}\}$, and the infimum of this set is at most
 $\sup f$.
 
 \emph{Equality for continuous $f$ on a non-empty open set $E$.} Suppose that
-$\operatorname{ess\,sup}f<\sup f$, and take a real $z$ strictly between them (this
-is possible also if $\sup f=\infty$).
+$\operatorname{ess\,sup}f<\sup f$, and take a real $z$ strictly between them
+(this is possible also if $\sup f=\infty$).
 \begin{itemize}
   \item \emph{The set $\{f>z\}$ is null.} As $z$ is larger than the infimum
         $\operatorname{ess\,sup}f$, there is $z_0<z$ with $f\le z_0$ a.e. Then
@@ -359,10 +360,10 @@ Borel sets $B,B_1,B_2,\dots$,
 and $\R\setminus B$ and $\bigcup_nB_n$ are Borel sets. So $\mathcal F_X$ is
 closed under complements and countable unions.
 
-\emph{It is the smallest one.} Let $\mathcal G$ be a $\sigma$-field that contains
-all the sets $X^{-1}(B)$. The elements of $\mathcal F_X$ are exactly these sets,
-so $\mathcal F_X\subset\mathcal G$. Since $\mathcal F_X$ is itself such a
-$\sigma$-field, it is the smallest one.
+\emph{It is the smallest one.} Let $\mathcal G$ be a $\sigma$-field that
+contains all the sets $X^{-1}(B)$. The elements of $\mathcal F_X$ are exactly
+these sets, so $\mathcal F_X\subset\mathcal G$. Since $\mathcal F_X$ is itself
+such a $\sigma$-field, it is the smallest one.
 
 % ---------------------------------------------------------------------
 \begin{ckexercise}{3.8}{Images}
@@ -370,10 +371,11 @@ Let $X$ be a random variable on $(\Omega,\mathcal F,P)$. Is the family of images
 $\{X(A):A\in\mathcal F\}$ a $\sigma$-field of subsets of $\R$?
 \end{ckexercise}
 \solutionhead
-Not in general. Take $\Omega=\R$, $\mathcal F=\mathcal B$, any probability $P$ on
-$\mathcal B$, and $X(\omega)=\omega^2$. Every image $X(A)$ is contained in
-$[0,\infty)$. So the family does not contain $\R$, and it is not a $\sigma$-field
-on $\R$. It contains $X(\R)=[0,\infty)$ but not the complement $(-\infty,0)$.
+Not in general. Take $\Omega=\R$, $\mathcal F=\mathcal B$, any probability $P$
+on $\mathcal B$, and $X(\omega)=\omega^2$. Every image $X(A)$ is contained in
+$[0,\infty)$. So the family does not contain $\R$, and it is not a
+$\sigma$-field on $\R$. It contains $X(\R)=[0,\infty)$ but not the complement
+$(-\infty,0)$.
 
 \emph{What goes wrong.} Preimages commute with complements and intersections;
 images do not. In the example, let $A=[0,1]$ and $B=[-1,0]$. Then
@@ -415,8 +417,8 @@ differ on the paths with $K<x_N<L$ that stay at $L$ or above before time $N$.
 
 % ---------------------------------------------------------------------
 \paragraph{The implications left to the reader in Theorem 3.1.} Condition (a)
-implies each of the others, because half-lines are intervals, and the text proves
-(b)$\Rightarrow$(a). It remains to go back from (c), (d), (e) to (b).
+implies each of the others, because half-lines are intervals, and the text
+proves (b)$\Rightarrow$(a). It remains to go back from (c), (d), (e) to (b).
 \begin{itemize}
   \item (c)$\Rightarrow$(b): for real $a$,
         $\{f>a\}=\bigcup_{n\ge1}\{f\ge a+\frac1n\}$, a countable union of
