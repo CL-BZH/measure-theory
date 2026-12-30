@@ -7,153 +7,315 @@ volume.}
 \esssection{Definition and first properties}
 
 \begin{essdef}[3]{Lebesgue outer measure}{outer-measure:def:outer}
-For $E\subset\R^d$,
+A box in $\R^d$ is a product $B=I_1\times\dots\times I_d$ of bounded intervals,
+and its volume $\vol B$ is the product of their lengths. The Lebesgue outer
+measure of a set $E\subset\R^d$ is
 \[
-  \mout(E)=\inf\Bigl\{\sum_{k=1}^\infty|B_k|:\ B_1,B_2,\dots\text{ boxes
-  with }E\subset\bigcup_kB_k\Bigr\}\in[0,\infty],
+  \mout(E)=\inf\Bigl\{\sum_{k=1}^\infty\vol{B_k}:\ B_1,B_2,\dots\text{ boxes
+  with }E\subset\bigcup_{k=1}^\infty B_k\Bigr\}\in[0,+\infty].
 \]
-where $|B|$ is the volume of the box $B$. Restricting to open boxes, or to
-closed boxes, gives the same infimum (\bk{outer-measure:lem:open-boxes},
-\exr{outer-measure:exr:closed-boxes}). \inwords{the infimum of the
-prices at which $E$ can be covered by countably many boxes, each paid its
-volume.}
+It is defined for \emph{every} subset $E$ of $\R^d$.
+
+Allowing only open boxes, or only closed boxes, gives the same infimum
+(\bk{outer-measure:lem:open-boxes}, \exr{outer-measure:exr:closed-boxes}).
+\inwords{the infimum of the prices at which $E$ can be covered by countably many
+boxes, when each box costs its volume.}
 \end{essdef}
 
 \begin{essthm}[3]{Properties of outer measure}{outer-measure:prop:properties}
-For all subsets $E,F,E_1,E_2,\dots$ of $\R^d$:
+Let $E,F,E_1,E_2,\dots$ be any subsets of $\R^d$.
 \begin{tight}
-  \item $\mout(\varnothing)=0$;
-  \item monotonicity: $E\subset F$ implies $\mout(E)\le\mout(F)$;
-  \item countable subadditivity: $\mout\bigl(\bigcup_nE_n\bigr)\le
-        \sum_n\mout(E_n)$;
-  \item translation invariance: $\mout(E+x)=\mout(E)$ for $x\in\R^d$;
-  \item dilations: $\mout(\lambda E)=\lambda^d\mout(E)$ for $\lambda>0$,
-        and $\mout(-E)=\mout(E)$.
+  \item \emph{Empty set:} $\mout(\varnothing)=0$.
+  \item \emph{Monotonicity:} if $E\subset F$, then $\mout(E)\le\mout(F)$.
+  \item \emph{Countable subadditivity:}
+        $\displaystyle\mout\Bigl(\bigcup_{n=1}^\infty E_n\Bigr)\le
+        \sum_{n=1}^\infty\mout(E_n)$.
+  \item \emph{Translation invariance:} $\mout(E+x)=\mout(E)$ for every
+        $x\in\R^d$.
+  \item \emph{Dilations and reflection:} $\mout(\lambda E)=\lambda^d\mout(E)$
+        for $\lambda>0$, and $\mout(-E)=\mout(E)$.
 \end{tight}
+Doubling all lengths multiplies the outer measure by $2$ on the line, by $4$ in
+the plane, by $8$ in space.
 \end{essthm}
 
+\begin{essproof}[2]{countable subadditivity, the $\eps/2^n$ trick}
+  {outer-measure:prop:properties}
+Let $E_1,E_2,\dots\subset\R^d$. We show that
+$\mout\bigl(\bigcup_nE_n\bigr)\le\sum_n\mout(E_n)$. If some $\mout(E_n)$ is
+infinite, there is nothing to prove.
+
+\emph{Cover each set nearly as cheaply as possible.} Let $\eps>0$. For each $n$
+choose boxes $B_{n,1},B_{n,2},\dots$ that cover $E_n$, with
+\[
+  \sum_{k=1}^\infty\vol{B_{n,k}}\le\mout(E_n)+\frac\eps{2^n} .
+\]
+
+\emph{Put all the boxes together.} The boxes $B_{n,k}$ form a countable family
+that covers $\bigcup_nE_n$. As $\sum_{n\ge1}\eps/2^n=\eps$, their total volume
+is at most $\sum_n\mout(E_n)+\eps$.
+
+\emph{Conclude.} So $\mout\bigl(\bigcup_nE_n\bigr)\le\sum_n\mout(E_n)+\eps$ for
+every $\eps>0$, which gives the inequality.
+\end{essproof}
+
+\esssection{Null sets}
+
 \begin{essdef}[3]{Null set}{outer-measure:def:null}
-A set $E\subset\R^d$ is null if $\mout(E)=0$. A subset of a null set is null,
-a countable union of null sets is null (\bk{outer-measure:cor:null-union}),
-and every countable set is null (\bk{outer-measure:ex:countable}).
+A set $E\subset\R^d$ is \emph{null} if its Lebesgue outer measure is $0$:
+$\mout(E)=0$. Equivalently, for every $\eps>0$ the set $E$ can be covered by
+countably many boxes of total volume less than $\eps$.
+\begin{tight}
+  \item Every subset of a null set is null, and a countable union of null sets
+        is null (\bk{outer-measure:cor:null-union}).
+  \item Every countable set is null (\bk{outer-measure:ex:countable}); so $\Q$
+        is null in $\R$.
+\end{tight}
 \end{essdef}
 
-\begin{essmethod}[3]{show that a set is null}
+\begin{essmethod}[2]{show that a set of $\R^d$ is null}
+Let $E\subset\R^d$. Use one of these three ways.
 \begin{steps}
-  \item Fix $\eps>0$.
-  \item Cover the set by countably many boxes of total volume at most
-        $\eps$. For a countable set $\{x_1,x_2,\dots\}$, cover $x_k$ by a
-        box of volume $\eps2^{-k}$. For a set built in stages (such as the
-        Cantor set), cover it by the pieces of the $n$-th stage, whose
-        total volume tends to $0$.
-  \item Alternatively, write the set as a countable union of sets already
-        known to be null.
+  \item \emph{Cover it cheaply.} Fix $\eps>0$ and cover $E$ by countably many
+        boxes of total volume at most $\eps$. For a countable set
+        $\{x_1,x_2,\dots\}$, cover $x_k$ by a cube of volume $\eps/2^k$:
+        the total is at most $\sum_{k\ge1}\eps/2^k=\eps$.
+  \item \emph{Follow its construction.} If $E$ is built in stages, cover $E$
+        by the pieces of the $n$-th stage, and show that their total volume
+        tends to $0$ as $n\to\infty$. For the Cantor set, stage $n$ has
+        length $(\frac23)^n$.
+  \item \emph{Cut it into null pieces.} Write $E$ as a countable union of sets
+        already known to be null.
 \end{steps}
 \end{essmethod}
 
+\begin{essex}[3]{The Cantor set}{outer-measure:prop:cantor}
+Let $C_0=[0,1]$, and let $C_n$ be obtained from $C_{n-1}$ by removing the open
+middle third of each of its intervals. So $C_n$ is the union of $2^n$ disjoint
+closed intervals of length $3^{-n}$. The Cantor set is
+\[
+  C=\bigcap_{n=0}^\infty C_n .
+\]
+\begin{tight}
+  \item $C$ is \emph{closed}, as an intersection of closed sets.
+  \item $C$ is \emph{null}: $\mout(C)\le(\frac23)^n$ for every $n$.
+  \item $C$ is \emph{uncountable}: every number $\sum_{k\ge1}a_k3^{-k}$ with all
+        digits $a_k\in\{0,2\}$ lies in $C$, and different digit sequences give
+        different numbers.
+\end{tight}
+\inwords{being null is a matter of covers, not of the number of points.}
+\end{essex}
+
+\begin{essproof}[1]{the Cantor set is uncountable}{outer-measure:prop:cantor}
+Let $C=\bigcap_nC_n$ be the Cantor set, where $C_0=[0,1]$ and $C_n$ is obtained
+from $C_{n-1}$ by removing the open middle third of each of its intervals. Each
+interval leaves a left part and a right part; write $0$ for left and $2$ for
+right.
+
+\emph{A point for each sequence.} Let $a=(a_k)_{k\ge1}$ be a sequence of digits
+$0$ and $2$. The digits $a_1,\dots,a_n$ lead to one interval of $C_n$, of left
+endpoint $\sum_{k\le n}a_k3^{-k}$ and length $3^{-n}$. The number
+$\phi(a)=\sum_{k\ge1}a_k3^{-k}$ is in this interval, because the rest of the
+series is at most $\sum_{k>n}2\cdot3^{-k}=3^{-n}$. This holds for every $n$, so
+$\phi(a)\in C$.
+
+\emph{Different sequences, different points.} If two sequences first differ at
+the digit $k$, their points differ by at least
+$2\cdot3^{-k}-\sum_{j>k}2\cdot3^{-j}=3^{-k}>0$.
+
+\emph{Uncountably many sequences.} Given a list $a^{(1)},a^{(2)},\dots$ of such
+sequences, the sequence $b$ with $b_n=2-a^{(n)}_n$ differs from each
+$a^{(n)}$ at the digit $n$, so $b$ is not in the list. Hence no list contains
+all the sequences; therefore $C$ is uncountable.
+\end{essproof}
+
+\begin{essex}[2]{Lower-dimensional sets}{outer-measure:ex:hyperplane}
+The following sets are null, although they are uncountable.
+\begin{tight}
+  \item For $c\in\R$ and $1\le i\le d$ with $d\ge2$, the hyperplane
+        $\{x\in\R^d:x_i=c\}$: it is a countable union of boxes that have one
+        side of length $0$.
+  \item In $\R^2$, the graph of a continuous function $f\colon[a,b]\to\R$
+        (\bk{outer-measure:ex:graph}), and that of a continuous
+        $f\colon\R\to\R$; also every line of $\R^2$
+        (\exr{outer-measure:exr:graphs}). By uniform continuity, the graph over
+        $[a,b]$ is covered by flat boxes of total area at most $(b-a)\eps$.
+\end{tight}
+\end{essex}
+
 \esssection{Outer measure agrees with volume}
 
-\begin{essthm}[3]{Outer measure of elementary sets}{outer-measure:thm:elementary}
-For every elementary set $E\subset\R^d$ (a finite union of boxes),
-$\mout(E)$ equals its elementary measure (the total volume of a
-decomposition of $E$ into finitely many disjoint boxes,
-\bk{why-measure:def:elementary-measure}). In particular $\mout(B)=|B|$
-for every box $B$.
+\begin{essthm}[3]{Outer measure of elementary sets}
+  {outer-measure:thm:elementary}
+For every box $B\subset\R^d$,
+\[
+  \mout(B)=\vol B .
+\]
+More generally, let $E\subset\R^d$ be an elementary set, that is, a finite union
+of boxes. If $E$ is cut into finitely many disjoint boxes $B_1,\dots,B_n$, then
+$\mout(E)=\vol{B_1}+\dots+\vol{B_n}$, the elementary measure $\mel(E)$.
+
+\inwords{infinitely many boxes cannot cover a box more cheaply than the box
+itself.} Consequently every interval $[a,b]$ with $a<b$ is uncountable, since
+$\mout([a,b])=b-a>0$ (\bk{outer-measure:cor:uncountable}).
 \end{essthm}
 
-\begin{essproof}[2]{a box cannot be covered more cheaply}{outer-measure:thm:elementary}
-Let $B\subset\R^d$ be a box. Since $B$ covers itself, $\mout(B)\le|B|$. For
-the converse we may assume $|B|>0$. Let $B\subset\bigcup_kB_k$ and
-$0<\eps<|B|$.
-Replace $B$ by a closed box inside it of volume at least $|B|-\eps$, and each
-$B_k$ by an open box containing it of volume at most $|B_k|+\eps2^{-k}$. The
-closed box is compact, so finitely many of the open boxes cover it, and for
-finitely many boxes elementary measure is subadditive. Hence
-$|B|-\eps\le\sum_k|B_k|+\eps$; let $\eps\to0$.
+\begin{essproof}[2]{a box cannot be covered more cheaply}
+  {outer-measure:thm:elementary}
+Let $B\subset\R^d$ be a box of volume $\vol B>0$. Since $B$ covers itself,
+$\mout(B)\le\vol B$. For the converse let $R_1,R_2,\dots$ be boxes that cover
+$B$, and let $0<\eps<\vol B$.
+
+\emph{Step 1: a compact set inside $B$.} Shrink $B$ slightly: there is a closed
+box $K\subset B$ with $\vol K\ge\vol B-\eps$. It is closed and bounded, hence
+compact.
+
+\emph{Step 2: from a countable to a finite cover.} Enlarge each $R_k$ to an open
+box $U_k\supset R_k$ with $\vol{U_k}\le\vol{R_k}+\eps/2^k$. The open sets $U_k$
+cover $K$; therefore, by compactness, finitely many of them, $U_1,\dots,U_N$,
+cover $K$.
+
+\emph{Step 3: finitely many boxes.} The volume of a finite union of boxes is
+monotone and subadditive, so
+\[
+  \vol B-\eps\le\vol K\le\sum_{k=1}^N\vol{U_k}
+  \le\sum_{k=1}^\infty\vol{R_k}+\eps .
+\]
+Letting $\eps\to0$, every cover of $B$ costs at least $\vol B$; hence
+$\mout(B)\ge\vol B$.
 \end{essproof}
 
 \begin{essthm}[1]{Comparison with Jordan measure}{outer-measure:cor:jordan}
-For every bounded $E\subset\R^d$, $\Jin(E)\le\mout(E)\le\Jout(E)$, where
-$\Jin$ and $\Jout$ are the Jordan inner and outer measures
-(\bk{why-measure:def:jordan-inner-outer}); so if
-$E$ is Jordan measurable, $\mout(E)$ is its Jordan measure. Also, every
-interval $[a,b]$ with $a<b$ is uncountable, since it has positive outer
-measure (\bk{outer-measure:cor:uncountable}).
+Let $E\subset\R^d$ be bounded. Its Jordan inner measure $\Jin(E)$ is the
+supremum of the volumes of the finite unions of boxes contained in $E$, and its
+Jordan outer measure $\Jout(E)$ is the infimum of the volumes of the finite unions of
+boxes that contain $E$. Then
+\[
+  \Jin(E)\le\mout(E)\le\Jout(E).
+\]
+So if $E$ is Jordan measurable, that is, if $\Jin(E)=\Jout(E)$, then $\mout(E)$
+is its Jordan measure. For example, the unit disk has $\mout$ equal to $\pi$.
 \end{essthm}
 
-\begin{essex}[3]{The Cantor set}{outer-measure:prop:cantor}
-Let $C_0=[0,1]$ and let $C_n$ be obtained from $C_{n-1}$ by removing the
-open middle third of each of its intervals; $C_n$ consists of $2^n$
-intervals of length $3^{-n}$. The Cantor set $C=\bigcap_nC_n$ is closed,
-null ($\mout(C)\le(2/3)^n$ for every $n$) and uncountable: every number
-$\sum_{k\ge1}a_k3^{-k}$ with digits $a_k\in\{0,2\}$ lies in $C$, and
-different digit sequences give different numbers.
+\begin{essex}[2]{The rationals and the irrationals of $[0,1]$}
+  {outer-measure:ex:irrationals}
+Let $E=\Q\cap[0,1]$ and $F=[0,1]\setminus\Q$. Both have Jordan inner measure $0$
+and Jordan outer measure $1$. Lebesgue outer measure tells them apart:
+\[
+  \mout(E)=0,\qquad\mout(F)=1 .
+\]
+The set $E$ is countable, hence null. By subadditivity
+$1=\mout([0,1])\le\mout(E)+\mout(F)=\mout(F)$, and $\mout(F)\le1$ by
+monotonicity.
+
+So a number chosen uniformly at random in $[0,1]$ should be irrational with
+probability $1$.
 \end{essex}
 
-\begin{essex}[1]{Lower-dimensional sets}{outer-measure:ex:hyperplane}
-Every hyperplane of $\R^d$, and the graph of every continuous function
-$f\colon\R\to\R$ in $\R^2$, is null (\exr{outer-measure:exr:graphs}).
-\end{essex}
-
-\esssection{Additivity in special cases}
+\esssection{Where outer measure is additive}
 
 \begin{essthm}[2]{Separated sets}{outer-measure:lem:separated}
-If $E,F\subset\R^d$ are non-empty and at positive distance,
-$\operatorname{dist}(E,F)>0$, then $\mout(E\cup F)=\mout(E)+\mout(F)$.
+Let $E,F\subset\R^d$ be non-empty sets at positive distance:
+$\operatorname{dist}(E,F)=\inf\{|x-y|:x\in E,\ y\in F\}>0$. Then
+\[
+  \mout(E\cup F)=\mout(E)+\mout(F).
+\]
+\inwords{cut the boxes of a cover until their diameters are less than the
+distance; then no box meets both sets, and the cover splits into two.}
+
+Disjoint is not enough for this argument: $(0,1)$ and $(1,2)$ are disjoint, at
+distance $0$. Two disjoint non-empty compact sets are always at positive
+distance (\bk{measurable-sets:lem:compact-distance}).
 \end{essthm}
 
 \begin{essthm}[2]{Almost disjoint boxes}{outer-measure:lem:almost-disjoint}
-If the boxes $B_1,B_2,\dots$ of $\R^d$ have pairwise disjoint interiors (they
-are almost disjoint), then $\mout\bigl(\bigcup_kB_k\bigr)=\sum_k|B_k|$.
+Boxes $B_1,B_2,\dots$ of $\R^d$ are almost disjoint if their interiors are
+pairwise disjoint; they may share parts of their boundaries, which are null
+(\bk{outer-measure:lem:interior-box}). For such boxes
+\[
+  \mout\Bigl(\bigcup_{k=1}^\infty B_k\Bigr)=\sum_{k=1}^\infty\vol{B_k} .
+\]
+\emph{Example.} The intervals $[\frac1{k+1},\frac1k]$, $k\ge1$, have union
+$(0,1]$, and $\sum_{k\ge1}\bigl(\frac1k-\frac1{k+1}\bigr)=1$.
 \end{essthm}
 
-\begin{essthm}[3]{Open sets are unions of dyadic cubes}
-  {outer-measure:lem:open-dyadic} A dyadic cube of generation $n$ is a cube
-$\prod_i[j_i2^{-n}, (j_i+1)2^{-n}]$ with integers $j_i$; two dyadic cubes are
-either nested or almost disjoint (\bk{outer-measure:lem:nesting}). Every open
-set $U\subset\R^d$ is a countable union of almost disjoint dyadic cubes, so
-$\mout(U)$ is the sum of their volumes.
+\begin{essthm}[2]{Open sets are unions of dyadic cubes}
+  {outer-measure:lem:open-dyadic}
+A dyadic cube of generation $n\ge0$ in $\R^d$ is a closed cube of side $2^{-n}$,
+\[
+  \Bigl[\frac{j_1}{2^n},\frac{j_1+1}{2^n}\Bigr]\times\dots\times
+  \Bigl[\frac{j_d}{2^n},\frac{j_d+1}{2^n}\Bigr],\qquad j_1,\dots,j_d\in\Z .
+\]
+Of two dyadic cubes, either one contains the other, or their interiors are
+disjoint (\bk{outer-measure:lem:nesting}).
+
+Every open set $U\subset\R^d$ is a countable union of dyadic cubes with pairwise
+disjoint interiors: take the largest dyadic cubes contained in $U$. So
+$\mout(U)$ is the sum of the volumes of these cubes.
+
+\emph{Example.} $(0,1)$ is the union of the intervals $[2^{-n},2^{-n+1}]$ and
+$[1-2^{-n+1},1-2^{-n}]$, $n\ge2$, of total length
+$\sum_{n\ge2}2\cdot2^{-n}=1$ (\bk{outer-measure:ex:dyadic-interval}).
 \end{essthm}
 
-\begin{essthm}[3]{Outer regularity}{outer-measure:prop:outer-regular}
-For every $E\subset\R^d$, $\mout(E)=\inf\{\mout(U):U\supset E,\ U\text{
-open}\}$. Taking an intersection of such open sets gives a $G_\delta$
-set (a countable intersection of open sets) $G\supset E$ with
-$\mout(G)=\mout(E)$ (\bk{measurable-sets:lem:hull}).
+\begin{essthm}[2]{Outer regularity}{outer-measure:prop:outer-regular}
+For every set $E\subset\R^d$, measurable or not,
+\[
+  \mout(E)=\inf\{\mout(U):\ U\text{ open},\ U\supset E\}.
+\]
+The infimum need not be attained by an open set. An open set that contains
+$\Q\cap[0,1]$ contains an interval of positive length, so its outer measure is
+positive, while $\mout(\Q\cap[0,1])=0$ (\bk{outer-measure:rem:not-attained}).
+
+It is attained by a $G_\delta$ set, that is, a countable intersection of open
+sets: there is a $G_\delta$ set $G\supset E$ with $\mout(G)=\mout(E)$
+(\bk{measurable-sets:lem:hull}).
 \end{essthm}
 
 \begin{esspitfall}
 \begin{tight}
-  \item Outer measure is subadditive, not additive: there are disjoint
-        sets $E,F$ with $\mout(E\cup F)<\mout(E)+\mout(F)$: for a Vitali
-        set $V\subset[0,1]$ (next chapter) and a $G_\delta$ set $G$ with
-        $V\subset G\subset[0,1]$ and $m(G)=\mout(V)$, take $E=V$ and
-        $F=G\setminus V$ (\bk{measurable-sets:cor:not-additive}).
-  \item Null does not mean small in every sense. A null set can be
-        uncountable (the Cantor set), dense ($\Q$) or unbounded (a line in
-        $\R^2$). But a null set has empty interior
-        (\exr{outer-measure:exr:interior}).
+  \item \emph{Outer measure is subadditive, not additive}, even for two disjoint
+        sets. Let $V\subset[0,1]$ be a Vitali set, a non-measurable set. There
+        is a Borel set $G$ with $V\subset G\subset[0,1]$ and
+        $\mout(G)=\mout(V)$ (\bk{measurable-sets:cor:not-additive}). The sets
+        $V$ and $G\setminus V$ are disjoint, and
+        \[
+          \mout(G)<\mout(V)+\mout(G\setminus V) .
+        \]
+  \item \emph{Null does not mean small in every sense.} A null set can be
+        uncountable (the Cantor set), dense ($\Q$ in $\R$) or unbounded (a line
+        in $\R^2$).
+  \item \emph{Null implies empty interior, but not conversely.} A set that
+        contains a non-empty open set has positive outer measure
+        (\exr{outer-measure:exr:interior}). But a closed set without interior
+        points can have outer measure $\frac12$
+        (\exr{outer-measure:exr:fat-cantor}).
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{outer-measure:exr:fat-cantor}: removing at step $n$ the
-        middle intervals of length $4^{-n}$ instead of the middle thirds
-        gives a fat Cantor set: closed, with no
-        interior, of measure $\frac12$.
-  \item \exr{outer-measure:exr:open-not-jordan}: with $r_1,r_2,\dots$ the
-        rationals of $(0,1)$, the intersection of $(0,1)$ with the union of
-        the intervals $(r_k-4^{-k},r_k+4^{-k})$ is a bounded open set with
-        $\mout\le\frac23$ and $\Jout=1$, hence not Jordan measurable.
-  \item \exr{outer-measure:exr:gdelta}: around the rationals of $[0,1]$ there
-        is a null $G_\delta$ set, the intersection over $n$ of the unions
-        $\bigcup_k(r_k-2^{-n-k},r_k+2^{-n-k})$; it is uncountable, and
-        $\Q\cap[0,1]$ itself is not a $G_\delta$ set.
-  \item \exr{outer-measure:exr:graphs}: graphs of continuous functions and
-        lines are null in $\R^2$.
-  \item \exr{outer-measure:exr:quarter}: $\frac14$ is in the Cantor set
-        but is not an endpoint of any of the intervals that make up the
-        stages $C_n$ of its construction.
+  \item \exr{outer-measure:exr:graphs}: the graph of a continuous function
+        $f\colon\R\to\R$ and every line are null in $\R^2$.
+  \item \exr{outer-measure:exr:fat-cantor}: start from $[0,1]$ and at step
+        $n\ge1$ remove, from the middle of each of the $2^{n-1}$ remaining
+        intervals, an open interval of length $4^{-n}$. What is left after all
+        the steps is a \emph{fat Cantor set}: closed, without any interval of
+        positive length, of outer measure
+        $1-\sum_{n\ge1}2^{n-1}4^{-n}=\frac12$ (\stars{2}).
+  \item \exr{outer-measure:exr:open-not-jordan}: let $r_1,r_2,\dots$ be the
+        rationals of $(0,1)$. The set
+        $U=(0,1)\cap\bigcup_k(r_k-4^{-k},r_k+4^{-k})$ is bounded and open, with
+        $\mout(U)\le\frac23$ and Jordan outer measure $\Jout(U)=1$; so $U$ is
+        not Jordan measurable.
+  \item \exr{outer-measure:exr:gdelta}: let $r_1,r_2,\dots$ be the rationals of
+        $[0,1]$. The set
+        $G=\bigcap_{n\ge1}\bigcup_{k\ge1}(r_k-2^{-n-k},r_k+2^{-n-k})$ is a
+        countable intersection of open sets that contains $\Q\cap[0,1]$. It is
+        null and uncountable. The set $\Q\cap[0,1]$ itself is not a countable
+        intersection of open sets.
+  \item \exr{outer-measure:exr:quarter}: $\frac14=\sum_{k\ge1}2\cdot9^{-k}$ has
+        the ternary digits $0,2,0,2,\dots$, so it is in the Cantor set; but it
+        is not an endpoint of any interval of the construction.
 \end{tight}
 \end{essexercises}
