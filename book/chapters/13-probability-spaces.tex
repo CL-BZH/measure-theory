@@ -111,9 +111,10 @@ The names are justified by reading the formulas from left to right. An outcome
 $\omega$ is in $\limsup_nA_n$ if, for every $N$, there is an $n\ge N$ with
 $\omega\in A_n$: this says that $\omega\in A_n$ for infinitely many $n$.
 
-And
-$\omega$ is in $\liminf_nA_n$ if there is an $N$ such that $\omega\in A_n$ for
-all $n\ge N$: this says that $\omega\in A_n$ for all $n$ from some index on.
+An outcome $\omega$ is in $\liminf_nA_n$ if there is an $N$ such that
+$\omega\in A_n$ for all $n\ge N$: this says that $\omega\in A_n$ for all $n$
+from some index on.
+
 Three outcomes are drawn in \cref{probability-spaces:fig:io}.\withnextfigure
 \begin{figure}[H]
 \centering
@@ -429,7 +430,7 @@ three of which are independent.)
 
 \emph{The triple equation is not enough.} If $C=\varnothing$, the equation
 for $A\cap B\cap C$ reads $0=0$ whatever $A$ and $B$ are; it does not give
-the pair equations.
+the equation for $A\cap B$.
 
 \emph{Disjoint events are dependent.} If $A\cap B=\varnothing$ and
 $\Prob(A)>0$, $\Prob(B)>0$, then $\Prob(A\cap B)=0\ne\Prob(A)\Prob(B)$:
@@ -1207,8 +1208,9 @@ in $[-\infty,\infty]$.
 \end{corollary}
 
 \begin{proof}
-The function $y\mapsto\Prob(Y\le y)$ takes only the values $0$ and $1$, and
-the constant is the point where it jumps.
+The function $y\mapsto\Prob(Y\le y)$ takes only the values $0$ and $1$. If it
+takes both, the constant is the point where it jumps; if it takes only one, the
+constant is $\infty$ or $-\infty$.
 
 For $y\in\R$, $\{Y\le y\}\in\mathcal T$; therefore, by
 \cref{probability-spaces:thm:zero-one}, $F(y)=\Prob(Y\le y)\in\{0,1\}$. Let
@@ -1501,8 +1503,8 @@ Let $X_i=H_i(U_i)$.
 
 \emph{The law of $X_i$.} The event $\{U_i\in\{0,1\}\}$ is null, since
 $\Prob(U_i=u)=0$ for every $u$ (no atoms, Step~3 of the proof of
-\cref{probability-spaces:lem:digits}). For $x\in\R$, discarding this null event and using the equivalence
-$G_i(u)\le x\iff u\le F_i(x)$ of
+\cref{probability-spaces:lem:digits}). For $x\in\R$, discarding this null
+event and using the equivalence $G_i(u)\le x\iff u\le F_i(x)$ of
 \cref{measurable-functions:prop:inverse-transform},
 \begin{align*}
   \Prob(X_i\le x)&=\Prob\bigl(0<U_i<1,\ G_i(U_i)\le x\bigr)
@@ -1621,7 +1623,9 @@ $x_{n+1}=0$ or $1$, and $2^{-(n+1)}+2^{-(n+1)}=2^{-n}$: the family is
 consistent.
 
 \emph{One coin repeated.} Let $\mu_n$ have mass $\frac12$ at $(0,\dots,0)$ and
-at $(1,\dots,1)$. The family is consistent. Under $\mu$ the sequence is
+at $(1,\dots,1)$. Without its last coordinate, the point $(0,\dots,0)$ of
+$\R^{n+1}$ is the point $(0,\dots,0)$ of $\R^n$, and the same holds for
+$(1,\dots,1)$: the family is consistent. Under $\mu$ the sequence is
 $(0,0,\dots)$ or $(1,1,\dots)$, each with probability $\frac12$. The laws
 $\mu_1$ are the same in these two examples, the laws $\mu_2$ are not.
 
@@ -1809,8 +1813,8 @@ of \cref{measure-spaces:ex:cantor-measure}: its distribution function is the
 Cantor function $F$ on $[0,1]$.
 
 The idea is that $Y$ consists of its first digit and of a smaller copy of
-itself, and that the Cantor function is the only function with the
-corresponding self-similarity.
+itself, and that the Cantor function is the only bounded function on $[0,1]$
+with the corresponding self-similarity.
 
 \emph{Step 1: self-similarity.} Let
 $\tilde Y=\sum_{k\ge1}2\xi_{k+1}3^{-k}$, the same series built from
@@ -1890,7 +1894,7 @@ into a sample of the required law, by inverse transform or another method.
 
 The theorem shows that the usual assumption on a data set, a sequence of
 independent variables with a common law (``i.i.d.''), is mathematically
-consistent, whatever the law.
+consistent, whatever the law on $\R$.
 
 \Cref{probability-spaces:ex:exponential} gives the scale of the largest of
 $n$ independent errors: with exponential tails the maximum $M_n$ grows like
@@ -1899,8 +1903,8 @@ $\log n$. More precisely, for $x\in\R$ and $n>e^{-x}$,
   \Prob(M_n\le\log n+x)=\Bigl(1-\frac{e^{-x}}n\Bigr)^n
   \longrightarrow\exp(-e^{-x}),
 \]
-the distribution function of the Gumbel law, which is the noise added in
-the Gumbel-max trick for sampling from a softmax.
+the distribution function of the Gumbel law, which is the law of the noise
+added in the Gumbel-max trick for sampling from a softmax.
 
 This growth is also why
 testing many hypotheses at once needs a correction: the largest of many
@@ -1950,7 +1954,8 @@ Borel--Cantelli lemmas (Theorems~8.14 and 8.16).
   \item Kolmogorov: for independent $X_n$, tail events have probability
         $0$ or $1$, and tail random variables are a.s.\ constant.
   \item Binary digits of a uniform variable are independent fair coins;
-        splitting them gives independent sequences with any laws.
+        splitting them into groups gives independent uniform variables, and
+        transforming these gives independent sequences with any laws.
   \item Kolmogorov: a consistent family of laws on the $\R^n$ comes from a
         unique probability measure on $\R^\N$.
 \end{itemize}
@@ -2011,7 +2016,8 @@ alone be random.}
 Let $X_1,X_2,\ldots$ be independent with the same continuous distribution
 function, and let $R_n=\{X_n>\max(X_1,\dots,X_{n-1})\}$, ``a record at
 time $n$'' (with $R_1=\Omega$). Admitting that
-$\Prob(R_n)=\frac1n$ and that the $R_n$ are independent, show that almost surely there are infinitely many records,
-and that almost surely there are only finitely many $n$ with both $R_n$
-and $R_{n+1}$. \hint{each statement is one of the two Borel--Cantelli lemmas.}
+$\Prob(R_n)=\frac1n$ and that the $R_n$ are independent, show that almost
+surely there are infinitely many records, and that almost surely there are
+only finitely many $n$ with both $R_n$ and $R_{n+1}$.
+\hint{each statement is one of the two Borel--Cantelli lemmas.}
 \end{exercise}
