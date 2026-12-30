@@ -26,20 +26,31 @@ Lebesgue outer measure, measurability (Definition~1.2.2), countable sets
   \bookref{outer-measure:lem:open-dyadic},
   Proposition~\bookref{outer-measure:prop:outer-regular} \\
 1.2.2 Measurable sets form a $\sigma$-algebra (Lemma~1.2.13),
-  measure axioms (Lemma~1.2.15) &
+  countable additivity (Lemma~1.2.15) &
   Theorems~\bookref{measurable-sets:thm:sigma},
-  \bookref{measurable-sets:thm:additivity},
+  \bookref{measurable-sets:thm:additivity} \\
+1.2.2 Monotone convergence for sets (Exercise~1.2.11) &
   Corollary~\bookref{measurable-sets:cor:rules} \\
 1.2.2 Criteria for measurability, Carath\'eodory
-  (Exercises~1.2.7, 1.2.16--1.2.19) &
-  Theorem~\bookref{measurable-sets:thm:equivalent},
-  Lemma~\bookref{measurable-sets:lem:hull} \\
-1.2.2 Uniqueness, translations, products (Exercises~1.2.20--1.2.23) &
-  Corollary~\bookref{measure-spaces:cor:lebesgue-unique},
-  Exercise~\bookref{measure-spaces:exr:translation},
-  Proposition~\bookref{products:prop:lebesgue} \\
-1.2.3 A non-measurable set (Proposition~1.2.18) &
-  Section~\bookref{measurable-sets:sec:vitali} \\
+  (Exercises~1.2.7, 1.2.17, 1.2.19) &
+  Theorem~\bookref{measurable-sets:thm:equivalent} \\
+1.2.2 Measurable hulls, inner regularity, inner measure
+  (Exercises~1.2.14, 1.2.15, 1.2.18) &
+  Lemma~\bookref{measurable-sets:lem:hull},
+  Exercise~\bookref{measurable-sets:exr:inner},
+  Definition~\bookref{measurable-sets:def:inner} \\
+1.2.2 The Cantor set (Exercise~1.2.9) &
+  Proposition~\bookref{outer-measure:prop:cantor} \\
+1.2.2 Translations, linear maps, products, uniqueness
+  (Exercises~1.2.20--1.2.23) &
+  Lemma~\bookref{measurable-sets:lem:invariance},
+  Theorem~\bookref{products:thm:linear},
+  Propositions~\bookref{products:prop:lebesgue},
+  \bookref{products:prop:lebesgue-product},
+  Lemma~\bookref{products:lem:translation-invariant} \\
+1.2.3 A non-measurable set (Proposition~1.2.18, Exercise~1.2.26) &
+  Theorem~\bookref{measurable-sets:thm:vitali},
+  Corollary~\bookref{measurable-sets:cor:not-additive} \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -51,11 +62,13 @@ and~\bookref{ch:measurable-sets} of the book are an expanded version of
 this section: the same definition of measurability by outer approximation
 with open sets, the same lemmas on separated sets, almost disjoint boxes
 and dyadic cubes, and the same proof that measurable sets form a
-$\sigma$-algebra (closed sets are measurable via the separation of compact
-sets, then complements). Much of what Tao leaves as exercises is proved in
-the book's text: the outer measure axioms, outer regularity, the
-equivalent criteria and Carath\'eodory's criterion, completeness, and the
-non-additivity of outer measure.
+$\sigma$-algebra. This proof treats countable unions first, then closed sets
+(through the separation of disjoint compact sets), then complements.
+
+Much of what Tao leaves as exercises is proved in the book's text: the outer
+measure axioms, continuity along monotone sequences, the equivalent criteria
+and Carath\'eodory's criterion, measurable hulls, and the non-additivity of
+outer measure.
 
 \paragraph{The non-measurable set.} Both use a Vitali set of
 representatives of $\R/\Q$. The book goes further, with a Lebesgue
@@ -64,15 +77,28 @@ measurable set that is not Borel
 
 \section{Points to watch}
 
-\begin{pitfall}[Misprints and conventions]
+\begin{pitfall}[Misprints]
 \begin{itemize}
-  \item Exercise~1.2.26 should read $m^*(E\cup F)\ne m^*(E)+m^*(F)$.
+  \item Before Definition~1.2.2, the observation that a Jordan measurable
+        set fits efficiently into an elementary set is Exercise~1.1.5, not
+        Exercise~1.1.13.
   \item In Exercise~1.2.11(i) the sets lie in $\R^d$, not $\R^n$.
+  \item In Exercise~1.2.24(ii) the distance is defined for all subsets of $A$,
+        measurable or not. So the identity that shows that the distance is
+        well defined must be written with the outer measure $m^*$, not
+        with $m$: $m^*(E\triangle E_1)=m^*(F\triangle F_1)$ if $[E]=[F]$ and
+        $[E_1]=[F_1]$.
+\end{itemize}
+\end{pitfall}
+
+\begin{pitfall}[Conventions]
+\begin{itemize}
   \item Tao's definition of measurability is condition~(ii) of
         Exercise~1.2.7; the book's
         Definition~\bookref{measurable-sets:def:measurable} is the same.
-  \item In Exercise~1.2.5, the Jordan inner measure of an unbounded set
-        is the supremum of the measures of elementary subsets.
+  \item In Exercise~1.2.5 the set $E$ may be unbounded. Its Jordan inner
+        measure is then, as for bounded sets, the supremum of the measures of
+        its elementary subsets. This supremum may be $+\infty$.
 \end{itemize}
 \end{pitfall}
 
@@ -80,265 +106,497 @@ measurable set that is not Borel
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{1.2.1}{Countable operations leave Jordan measurability}
-Show that countable unions and intersections of Jordan measurable sets
-need not be Jordan measurable, even when bounded.
+Show that a countable union, and a countable intersection, of Jordan measurable
+subsets of $\R$ need not be Jordan measurable, even when it is bounded.
 \end{taoexercise}
 \solutionhead
-Let $q_1,q_2,\dots$ list $\Q\cap[0,1]$. The singletons $\{q_n\}$ are
-Jordan measurable, and their union $\Q\cap[0,1]$ is not
-(Exercise~1.1.18(4)). The sets $[0,1]\setminus\{q_1,\dots,q_n\}$ are Jordan
-measurable (an interval minus finitely many points), and their
-intersection $[0,1]\setminus\Q$ is not.
+Let $q_1,q_2,\dots$ be a list of the elements of $\Q\cap[0,1]$.
 
-\taohint{1.2.2}{Uniformly bounded Riemann integrable functions with a
-pointwise limit that is not Riemann integrable; and uniform limits.}{the
-indicators of the first $n$ rationals of $[0,1]$ converge to Dirichlet's
-function; uniform limits of Riemann integrable functions are Riemann
-integrable (Proposition~\bookref{why-measure:prop:uniform} of the
-book).}
+\emph{Union.} Each singleton $\{q_n\}$ is an interval of length $0$, hence
+Jordan measurable. The union of these sets is $\Q\cap[0,1]$, which has Jordan
+inner measure $0$ and Jordan outer measure $1$ (Exercise~1.1.18(4), whose proof
+also works in dimension one).
 
-\taohint{1.2.3}{The outer measure
-axioms.}{Proposition~\bookref{outer-measure:prop:properties}
-of the book: for subadditivity cover $E_n$ by boxes of total volume
-$\le m^*(E_n)+\eps2^{-n}$ and put all the covers together.}
+\emph{Intersection.} Each set $[0,1]\setminus\{q_1,\dots,q_n\}$ is an
+elementary set, hence Jordan measurable. The intersection of these sets is
+$[0,1]\setminus\Q$, which again has Jordan inner measure $0$ and Jordan outer
+measure $1$.
+
+\taohint{1.2.2}{Find uniformly bounded Riemann integrable functions on $[0,1]$
+with a pointwise limit that is not Riemann integrable. What about uniform
+limits?}{the indicator functions of $\{q_1,\dots,q_n\}$, where
+$q_1,q_2,\dots$ is a list of the rationals of $[0,1]$, have integral $0$ and
+converge pointwise to Dirichlet's function
+(Example~\bookref{why-measure:ex:dirichlet} of the book). A uniform limit of
+Riemann integrable functions is Riemann integrable
+(Proposition~\bookref{why-measure:prop:uniform} of the book).}
+
+\taohint{1.2.3}{The outer measure of the empty set is $0$, and outer measure is
+monotone and countably
+subadditive.}{Proposition~\bookref{outer-measure:prop:properties} of the book.
+For subadditivity, cover each $E_n$ by boxes of total volume at most
+$m^*(E_n)+\eps2^{-n}$ and put all the covers together.}
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{1.2.4}{Separation of closed sets}
-If $E,F\subset\R^d$ are disjoint closed sets and one is compact, show that
-$\operatorname{dist}(E,F)>0$; give a counterexample without compactness.
+Let $E,F\subset\R^d$ be disjoint closed sets, one of them compact. Show that
+$\operatorname{dist}(E,F)>0$. Give a counterexample without compactness.
 \end{taoexercise}
 \solutionhead
-Let $E$ be compact. The function $x\mapsto\operatorname{dist}(x,F)$ is
-continuous (it is $1$-Lipschitz) and positive on $E$, because $F$ is closed
-and disjoint from $E$. On the compact set $E$ it attains a positive minimum,
-which is $\operatorname{dist}(E,F)$ (if $E$ or $F$ is empty the distance is
-$+\infty$). Without compactness: in $\R$, $E=\{n:n\ge2\}$ and
-$F=\{n+\frac1n:n\ge2\}$ are closed, disjoint, and at distance $\inf\frac1n
-=0$.
+If $E$ or $F$ is empty, the distance is an infimum over the empty set, that is
+$+\infty$. Suppose that $E$ and $F$ are not empty and that $E$ is compact.
 
-\taohint{1.2.5}{A countable union of almost disjoint boxes has outer
-measure equal to its Jordan inner measure.}{both equal $\sum_n|B_n|$: the
-outer measure by Lemma~1.2.9 (Lemma~\bookref{outer-measure:lem:almost-disjoint}
-of the book), the inner measure because finite subunions are elementary
-subsets of measure $\sum_{n\le N}|B_n|$, and an elementary subset has
-measure at most the outer measure.}
+For $x\in\R^d$ let $h(x)=\inf\{|x-y|:y\in F\}$. The function $h$ is
+continuous, because $|h(x)-h(z)|\le|x-z|$ for all $x,z$ by the triangle
+inequality. Moreover $h(x)>0$ for every $x\in E$: the point $x$ is not in the
+closed set $F$, so some ball with centre $x$ contains no point of $F$.
+
+The continuous function $h$ attains its minimum on the compact set $E$ at some
+point $x_0$. Therefore
+\[
+  \operatorname{dist}(E,F)=\inf_{x\in E}h(x)=h(x_0)>0 .
+\]
+
+\emph{Without compactness.} In $\R$ let $E=\{n:n\ge2\}$ and
+$F=\{n+\frac1n:n\ge2\}$, with $n$ integer. Both sets are closed, because their
+points are at mutual distances at least $\frac12$. They are disjoint, because
+$0<\frac1n<1$. But the points $n$ and $n+\frac1n$ are at distance $\frac1n$,
+for every $n\ge2$, so $\operatorname{dist}(E,F)=0$.
+
+\taohint{1.2.5}{Let $E$ be a countable union of almost disjoint boxes $B_n$.
+Then the outer measure of $E$ is equal to its Jordan inner measure.}{both are
+equal to $\sum_n|B_n|$. For the outer measure this is Lemma~1.2.9
+(Lemma~\bookref{outer-measure:lem:almost-disjoint} of the book). For the inner
+measure: the elementary set $B_1\cup\dots\cup B_N\subset E$ has measure
+$\sum_{n\le N}|B_n|$; and an elementary $A\subset E$ has
+$m(A)=m^*(A)\le m^*(E)$, by Lemma~1.2.6.}
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{1.2.6}{No inner regularity by open sets}
-Show that $m^*(E)=\sup\{m^*(U):U\subset E\text{ open}\}$ can fail.
+Show that the outer measure of a set $E$ is not always the supremum of the
+$m^*(U)$ over the open sets $U\subset E$.
 \end{taoexercise}
 \solutionhead
-$E=[0,1]\setminus\Q$ contains no non-empty open set, so the supremum is
-$0$, while $m^*(E)=1$ (it differs from $[0,1]$ by a countable set). Inner
-approximation must use compact (or closed) sets: Exercise~1.2.15.
+Let $E=[0,1]\setminus\Q$. Every interval of positive length contains a
+rational number, so the only open subset of $E$ is $\varnothing$, and the
+supremum is $0$.
+
+On the other hand, $[0,1]\subset E\cup\Q$ and $m^*(\Q)=0$, so by subadditivity
+$1=m^*([0,1])\le m^*(E)$. Hence $m^*(E)=1$.
+
+The correct statement uses compact sets instead of open sets, and a measurable
+$E$: this is Exercise~1.2.15.
 
 % ---------------------------------------------------------------------
+\Needspace{14\baselineskip}
 \begin{taoexercise}{1.2.7}{Criteria for measurability}
-Show that $E$ is measurable iff it can be approximated in outer measure,
-to within any $\eps$, from outside by open sets, by open sets, from inside
-by closed sets, by closed sets, or by measurable sets (conditions
-(ii)--(vi)).
+Let $E\subset\R^d$. Show that the following are equivalent; in (ii) to (vi)
+the condition is required for every $\eps>0$.
+\begin{enumerate}
+  \item $E$ is measurable.
+  \item There is an open $U\supset E$ with $m^*(U\setminus E)\le\eps$.
+  \item There is an open $U$ with $m^*(U\triangle E)\le\eps$.
+  \item There is a closed $F\subset E$ with $m^*(E\setminus F)\le\eps$.
+  \item There is a closed $F$ with $m^*(F\triangle E)\le\eps$.
+  \item There is a measurable $G$ with $m^*(G\triangle E)\le\eps$.
+\end{enumerate}
 \end{taoexercise}
 \solutionhead
-(i)$\iff$(ii) is Tao's definition. (ii)$\Rightarrow$(iii) and
-(iv)$\Rightarrow$(v) are trivial, and (iii), (v)$\Rightarrow$(vi) because
-open and closed sets are measurable (Lemma~1.2.13).
+Condition (ii) is Tao's definition of (i). We prove that (ii) implies (iii),
+that (iii) implies (vi), that (i) implies (iv), that (iv) implies (v), that (v)
+implies (vi), and finally that (vi) implies (i).
 
-(i)$\Rightarrow$(iv): $\R^d\setminus E$ is measurable (Lemma~1.2.13), so
-there is an open $U\supset\R^d\setminus E$ with $m^*(U\setminus(\R^d
-\setminus E))\le\eps$. Then $F=\R^d\setminus U$ is closed, $F\subset E$,
-and $E\setminus F=E\cap U=U\setminus(\R^d\setminus E)$.
+\emph{(ii)$\Rightarrow$(iii) and (iv)$\Rightarrow$(v).} If $E\subset U$, then
+$U\triangle E=U\setminus E$. If $F\subset E$, then $F\triangle E=E\setminus F$.
 
-(vi)$\Rightarrow$(i): fix $k$, a measurable $E'$ with
-$m^*(E'\triangle E)\le\frac1k$, and an open $O\supset E'\triangle E$ with
-$m(O)\le\frac2k$ (outer regularity). The measurable set $H_k=E'\cup O$
-contains $E$ (points of $E$ outside $E'$ lie in $O$), and
-$m^*(H_k\setminus E)\le m^*(E'\setminus E)+m(O)\le\frac3k$. Then
-$H=\bigcap_kH_k$ is measurable, contains $E$, and $H\setminus E$ is null,
-hence measurable; so $E=H\setminus(H\setminus E)$ is measurable.
+\emph{(iii)$\Rightarrow$(vi) and (v)$\Rightarrow$(vi).} Open sets and closed
+sets are measurable (Lemma~1.2.13).
+
+\emph{(i)$\Rightarrow$(iv).} Let $\eps>0$. The complement $\R^d\setminus E$ is
+measurable (Lemma~1.2.13). So there is an open $U\supset\R^d\setminus E$ with
+$m^*(U\setminus(\R^d\setminus E))\le\eps$. The set $F=\R^d\setminus U$ is
+closed and contained in $E$, and
+\[
+  E\setminus F=E\cap U=U\setminus(\R^d\setminus E),\qquad\text{so}\qquad
+  m^*(E\setminus F)\le\eps .
+\]
+
+\emph{(vi)$\Rightarrow$(i).} \emph{First step: a measurable set around $E$.}
+Let $k\ge1$. By (vi) there is a measurable $G$ with
+$m^*(G\triangle E)\le\frac1k$. By outer regularity (Lemma~1.2.12) there is an
+open $O\supset G\triangle E$ with $m^*(O)\le\frac2k$. Put
+$H_k=G\cup O$.
+
+The set $H_k$ is measurable. It contains $E$, because a point of $E$ outside
+$G$ is in $G\triangle E\subset O$. And
+$H_k\setminus E\subset(G\setminus E)\cup O$, so
+\[
+  m^*(H_k\setminus E)\le m^*(G\setminus E)+m^*(O)\le\tfrac1k+\tfrac2k
+  =\tfrac3k .
+\]
+
+\emph{Second step: the intersection.} The set $H=\bigcap_{k\ge1}H_k$ is
+measurable and contains $E$. For every $k$, $H\setminus E\subset
+H_k\setminus E$, so $m^*(H\setminus E)\le\frac3k$. Hence $H\setminus E$ is a
+null set, and null sets are measurable. Therefore $E=H\setminus(H\setminus E)$
+is measurable.
 
 \taohint{1.2.8}{Jordan measurable sets are Lebesgue measurable.}{if
 $A\subset E\subset B$ with $A,B$ elementary and $m(B\setminus A)\le\eps$,
-then $m^*(E\triangle A)\le\eps$; use Exercise~1.2.7(vi).}
+then $E\triangle A=E\setminus A\subset B\setminus A$, so
+$m^*(E\triangle A)\le\eps$. Use Exercise~1.2.7(vi).}
 
-\taohint{1.2.9}{The Cantor set is compact, uncountable and null.}{an
-intersection of compact sets; $m(I_n)=(\frac23)^n$; ternary expansions with
-digits $0,2$ give a bijection with binary sequences
+\taohint{1.2.9}{The Cantor set is compact, uncountable and null.}{it is an
+intersection of compact sets $I_n$, with $m(I_n)=(\frac23)^n$. The map from the
+sequences $(a_i)$ of digits $0$ and $2$ to the points $\sum_ia_i3^{-i}$ is a
+bijection onto the Cantor set
 (Proposition~\bookref{outer-measure:prop:cantor} of the book).}
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{1.2.10}{$[0,1)$ is not a disjoint union of closed
 intervals}
 Show that $[0,1)$ is not a countable union of disjoint closed intervals.
+Additional challenge: nor a countable union of disjoint closed sets.
 \end{taoexercise}
 \solutionhead
-A finite union of closed intervals is closed in $\R$, and $[0,1)$ is not.
-Suppose $[0,1)=\bigcup_nI_n$ with infinitely many disjoint closed
-intervals (possibly single points). Let $X=[0,1)\setminus\bigcup_n
-I_n^\circ$, where $I_n^\circ$ is the interior of $I_n$ in $\R$; it consists
-of the endpoints of the $I_n$, so it is countable, and it is closed in
-$[0,1)$. Since $[0,1)$ is homeomorphic to $[0,\infty)$, a complete metric
-space, the open subset $X\setminus\{0\}$ of the closed set $X$ is a
-non-empty (some $I_n$ does not contain $0$, and its endpoints are in
-$X\setminus\{0\}$) countable union of singletons, so by Baire's theorem one
-of its points $x>0$ is isolated in $X$: for some $\delta>0$,
-$(x-\delta,x+\delta)\cap X=\{x\}$.
+We prove the second statement, which contains the first one. The argument uses
+Baire's theorem, as Tao's hint suggests: if a non-empty complete metric space
+is a countable union of closed sets, then one of these closed sets contains a
+non-empty open set of the space. (\topobook{}, Theorem~10.17.)
 
-Let $x\in I_n$. If $I_n$ has no points to the right of $x$, the interval
-$(x,x+\delta)$ (inside $[0,1)$ for small $\delta$) lies in
-$\bigcup_mI_m^\circ$, a union of disjoint open intervals; being connected,
-it lies in one $I_m^\circ$, so $x\in\overline{I_m^\circ}\subset I_m$ with
-$m\ne n$, contradicting disjointness. Otherwise $I_n$ has no points to the
-left of $x$ (it is a non-degenerate interval with left endpoint $x>0$),
-and the same argument on $(x-\delta,x)$ gives the contradiction.
+Suppose that $[0,1)=\bigcup_nF_n$, a finite or countable union of disjoint sets
+$F_n$ which are closed in $\R$. We call open, in this solution, the sets that
+are open relative to $[0,1)$. Let $F_n^\circ$ be the largest open subset of
+$F_n$, and
+\[
+  X=[0,1)\setminus\bigcup_nF_n^\circ .
+\]
 
-\taohint{1.2.11}{Upward and downward monotone convergence for measurable
-sets; the finiteness assumption is needed.}{disjoint ``lacunae''
-$E_n\setminus E_{n-1}$ and countable additivity; for the downward case
-take complements in $E_1$; $E_n=[n,\infty)$
-(Corollary~\bookref{measurable-sets:cor:rules}
+\emph{Step 1: $X$ is not empty.} Otherwise $[0,1)$ is the union of the disjoint
+open sets $F_n^\circ$. As $[0,1)$ is connected, one of them is the whole of
+$[0,1)$. Then some $F_n$ is equal to $[0,1)$, which is not closed in $\R$: a
+contradiction.
+
+\emph{Step 2: Baire's theorem.} The set $X$ is closed relative to $[0,1)$. The
+map $t\mapsto\frac t{1-t}$ is a homeomorphism from $[0,1)$ onto $[0,\infty)$,
+a complete metric space; so $X$ is homeomorphic to a closed subset of
+$[0,\infty)$, which is complete. And $X$ is the union of the sets $F_n\cap X$,
+closed in $X$. Therefore, by Baire's theorem, there are an $n$ and an open
+interval $J$ of $[0,1)$ such that
+\[
+  J\cap X\ne\varnothing\qquad\text{and}\qquad J\cap X\subset F_n .
+\]
+
+\emph{Step 3: $J$ contains points outside $F_n$.} If $J\subset F_n$, then
+$J\subset F_n^\circ$, so $J\cap X=\varnothing$, which is false.
+
+\emph{Step 4: a gap next to $F_n$.} By Steps~2 and~3 there are $x\in J\cap F_n$
+and $y\in J\setminus F_n$. Suppose $x<y$; the case $y<x$ is the mirror image.
+Let $c$ be the largest element of the closed bounded set $F_n\cap[x,y]$. Then
+$c<y$, and the interval $(c,y)\subset J$ contains no point of $F_n$. By Step~2
+it contains no point of $X$. Hence
+\[
+  (c,y)\subset\bigcup_mF_m^\circ .
+\]
+
+\emph{Step 5: the contradiction.} The interval $(c,y)$ is connected and the
+open sets $F_m^\circ$ are disjoint, so $(c,y)\subset F_m^\circ$ for one $m$,
+and $m\ne n$. As $F_m$ is closed, $c\in F_m$. But $c\in F_n$, and $F_n$ and
+$F_m$ are disjoint. This contradiction ends the proof.
+
+\taohint{1.2.11}{(i) If $E_1\subset E_2\subset\dots$ are measurable, then
+$m(\bigcup_nE_n)=\lim_nm(E_n)$. (ii) If $E_1\supset E_2\supset\dots$ are
+measurable and one of them has finite measure, then
+$m(\bigcap_nE_n)=\lim_nm(E_n)$. (iii) This finiteness is needed.}{(i) apply
+countable additivity to the disjoint sets $E_n\setminus E_{n-1}$. (ii) if
+$m(E_k)<\infty$, apply (i) to the sets $E_k\setminus E_n$, $n\ge k$. (iii) take
+$E_n=[n,\infty)$ (Corollary~\bookref{measurable-sets:cor:rules}
 and Example~\bookref{measurable-sets:ex:above} of the book).}
 
-\taohint{1.2.12}{Empty set and countable additivity imply monotonicity and
-countable subadditivity.}{$F=E\cup(F\setminus E)$; disjointify
-$E_n\setminus(E_1\cup\dots\cup E_{n-1})$.}
+\taohint{1.2.12}{A map from the measurable sets to $[0,+\infty]$ that gives $0$
+to $\varnothing$ and is countably additive is monotone and countably
+subadditive.}{if $E\subset F$, then $F$ is the disjoint union of $E$ and
+$F\setminus E$. For subadditivity, replace $E_n$ by
+$E_n\setminus(E_1\cup\dots\cup E_{n-1})$: these sets are disjoint and have the
+same union.}
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{1.2.13}{Dominated convergence for sets}
-(i) A pointwise limit $E$ of measurable $E_n$ is measurable. (ii) If all
-$E_n$ lie in a measurable $F$ of finite measure, $m(E_n)\to m(E)$. (iii)
-Not without such $F$, even if the $m(E_n)$ are bounded.
+The sets $E_n\subset\R^d$ converge pointwise to $E$ if $1_{E_n}(x)\to1_E(x)$ for
+every $x$. Let the $E_n$ be measurable, with pointwise limit $E$. (i) Show that
+$E$ is measurable. (ii) If all $E_n$ lie in a measurable set $F$ of finite
+measure, show that $m(E_n)\to m(E)$. (iii) Show that (ii) may fail without such
+an $F$, even if the numbers $m(E_n)$ are bounded.
 \end{taoexercise}
 \solutionhead
-(i) $1_{E_n}\to1_E$ means that each $x$ is eventually in $E_n$ if $x\in E$
-and eventually outside if $x\notin E$. So $E=\bigcup_N\bigcap_{n\ge N}
-E_n=\bigcap_N\bigcup_{n\ge N}E_n$, built from the $E_n$ by countable
-operations.
+(i) The numbers $1_{E_n}(x)$ are $0$ or $1$, so they converge only if they are
+constant for all large $n$. If $x\in E$, then $x\in E_n$ for all large $n$. If
+$x\notin E$, then $x\notin E_n$ for all large $n$. Hence
+\[
+  E=\bigcup_{N\ge1}\,\bigcap_{n\ge N}E_n
+  =\bigcap_{N\ge1}\,\bigcup_{n\ge N}E_n .
+\]
+Countable unions and intersections of measurable sets are measurable;
+therefore $E$ is measurable.
 
-(ii) $\bigcap_{n\ge N}E_n\subset E_N\subset\bigcup_{n\ge N}E_n$, and as
-$N\to\infty$ the left side increases to $E$ and the right side decreases
-to $E$ inside $F$. By upward and downward monotone convergence
-(Exercise~1.2.11, the downward case needing $m(F)<\infty$), both bounds on
-$m(E_N)$ tend to $m(E)$.
+(ii) Let $A_N=\bigcap_{n\ge N}E_n$ and $B_N=\bigcup_{n\ge N}E_n$. For every $N$,
+\[
+  A_N\subset E_N\subset B_N\subset F,\qquad\text{so}\qquad
+  m(A_N)\le m(E_N)\le m(B_N).
+\]
+The sets $A_N$ increase with $N$, with union $E$. The sets $B_N$ decrease, with
+intersection $E$, and $m(B_1)\le m(F)<\infty$. Therefore, by Exercise~1.2.11(i)
+and (ii), $m(A_N)\to m(E)$ and $m(B_N)\to m(E)$. The number $m(E_N)$ is between
+the two; hence $m(E_N)\to m(E)$.
 
-(iii) $E_n=[n,n+1]$ converges pointwise to $\varnothing$, but
-$m(E_n)=1$ for all $n$.
+(iii) In $\R$ let $E_n=[n,n+1]$. Every $x$ is outside $E_n$ for $n>x$, so the
+pointwise limit is $\varnothing$. But $m(E_n)=1$ for every $n$, and
+$m(\varnothing)=0$.
 
-\taohint{1.2.14}{Every set lies in a measurable set of measure
-$m^*(E)$.}{intersect open sets $U_n\supset E$ with $m(U_n)\le m^*(E)+\frac1n$
+\taohint{1.2.14}{Every $E\subset\R^d$ lies in a measurable set of measure
+$m^*(E)$.}{if $m^*(E)=\infty$, take $\R^d$. Otherwise intersect open sets
+$U_n\supset E$ with $m(U_n)\le m^*(E)+\frac1n$
 (Lemma~\bookref{measurable-sets:lem:hull} of the book).}
 
-\taohint{1.2.15}{Inner regularity by compact sets.}{closed $F\subset E$ with
-$m(E\setminus F)$ small (1.2.7(iv)), then $F\cap[-n,n]^d$ and monotone
-convergence (Exercise~\bookref{measurable-sets:exr:inner} of the book).}
+\taohint{1.2.15}{The measure of a measurable set $E$ is the supremum of the
+measures of the compact sets contained in $E$.}{let $\eps>0$ and take a closed
+$F\subset E$ with $m(E\setminus F)\le\eps$ (Exercise~1.2.7(iv)). The compact
+sets $F\cap[-n,n]^d$ increase to $F$, so their measures tend to $m(F)$, and
+$m(F)\ge m(E)-\eps$ (or $m(F)=\infty$ if $m(E)=\infty$). See
+Exercise~\bookref{measurable-sets:exr:inner} of the book.}
 
-\taohint{1.2.16}{Nine criteria for finite measure.}{prove a cycle;
-for (viii) and (ix), a bounded open set is a countable union of almost
-disjoint dyadic cubes, and finitely many of them carry all but $\eps$ of the
-measure.}
+\taohint{1.2.16}{Nine equivalent conditions, (i) to (ix), for a set $E$ to be
+measurable with finite measure. In (ii) to (ix) the set $E$ is approximated, up
+to any $\eps>0$ in outer measure, by open sets of finite measure from outside,
+bounded open sets, compact sets from inside, compact sets, bounded measurable
+sets, measurable sets of finite measure, elementary sets, finite unions of
+dyadic cubes of one size.}{every set used in (ii) to (ix) is measurable, with
+finite measure, so (vii) follows from each of these conditions.
 
-\taohint{1.2.17}{Carath\'eodory's criterion with elementary sets or boxes
-as test sets.}{measurable sets split every set additively; conversely,
-test with boxes covering $E$ efficiently.
-Theorem~\bookref{measurable-sets:thm:equivalent}
-of the book proves the version with all test sets.}
+(vii)$\Rightarrow$(i): Exercise~1.2.7(vi), and $m^*(E)\le m(G)+\eps$ if
+$m^*(E\triangle G)\le\eps$.
+
+(i)$\Rightarrow$(ii) by the definition; (ii)$\Rightarrow$(iii): cut $U$ with a
+large open ball. (i)$\Rightarrow$(iv): cut the closed set of
+Exercise~1.2.7(iv) with a large closed ball; (iv)$\Rightarrow$(v) and
+(iv)$\Rightarrow$(vi) at once.
+
+(iii)$\Rightarrow$(ix): the bounded open set $U$ is a countable union of almost
+disjoint dyadic cubes (Lemma~1.2.11), and finitely many of them carry all of
+$m(U)$ but $\eps$. Cut these cubes into dyadic cubes of the side of the
+smallest one. (ix)$\Rightarrow$(viii) at once.}
+
+\taohint{1.2.17}{Carath\'eodory's criterion with boxes. The set $E$ is
+measurable if and only if $|B|=m^*(B\cap E)+m^*(B\setminus E)$ for every box
+$B$; and the same with elementary sets in place of boxes.}{if $E$ is
+measurable, use additivity. Conversely, let the condition hold for boxes, and
+suppose first $m^*(E)<\infty$. Cover $E$ by boxes $B_n$ with
+$\sum_n|B_n|\le m^*(E)+\eps$ and let $G=\bigcup_nB_n$. By the condition and
+subadditivity,
+\[
+  m^*(E)+\eps\ge\sum_n|B_n|=\sum_nm^*(B_n\cap E)+\sum_nm^*(B_n\setminus E)
+  \ge m^*(E)+m^*(G\setminus E).
+\]
+So $m^*(G\setminus E)\le\eps$, and Exercise~1.2.7(vi) applies.
+
+In general, let $Q$ be a box. The set $E\cap Q$ satisfies the condition too: for
+a box $B$,
+\[
+  m^*(B\cap E\cap Q)+m^*(B\setminus(E\cap Q))\le m^*(B\cap Q\cap E)
+  +m^*((B\cap Q)\setminus E)+m(B\setminus Q)=|B| ,
+\]
+and $\ge$ holds by subadditivity. So $E\cap[-n,n]^d$ is measurable for every
+$n$. (Theorem~\bookref{measurable-sets:thm:equivalent} of the book proves the
+version with all test sets.)}
 
 % ---------------------------------------------------------------------
 \begin{taoexercise}{1.2.18}{Lebesgue inner measure}
-For bounded $E$ and elementary $A\supset E$ let
-$m_*(E)=m(A)-m^*(A\setminus E)$. (i) This does not depend on $A$. (ii)
-$m_*(E)\le m^*(E)$, with equality iff $E$ is measurable.
-\end{taoexercise}
-\solutionhead
-(i) Comparing two choices with their intersection, it suffices to treat
-$A'\subset A$. Then $A\setminus E$ is the disjoint union of $A'\setminus E$
-and the elementary (hence measurable) set $A\setminus A'$, so, because
-measurable sets split outer measure additively (Carath\'eodory's criterion,
-Exercise~1.2.17),
-$m^*(A\setminus E)=m^*(A'\setminus E)+m(A\setminus A')$, and
-$m(A)-m^*(A\setminus E)=m(A')-m^*(A'\setminus E)$.
-
-(ii) $m(A)\le m^*(E)+m^*(A\setminus E)$ by subadditivity, which is
-$m_*(E)\le m^*(E)$. If $E$ is measurable, additivity gives equality.
-Conversely, suppose equality. Take measurable $H\supset E$ and
-$G\supset A\setminus E$ inside $A$ with $m(H)=m^*(E)$ and
-$m(G)=m^*(A\setminus E)$ (Exercise~1.2.14). Then $H\cup G=A$ and
-$m(H\cap G)=m(H)+m(G)-m(A)=0$. Points of $H$ outside $E$ lie in $G$, so
-$H\setminus E\subset H\cap G$ is null, and $E=H\setminus(H\setminus E)$ is
-measurable. (The book defines $m_*$ with closed subsets instead,
-Definition~\bookref{measurable-sets:def:inner}; for bounded $E$ the two
-agree: by (i) one may take for $A$ a closed box, and the argument of
-Exercise~\bookref{measurable-sets:exr:inner-measure}(b) then works with $A$
-in place of $[0,1]$.)
-
-\taohint{1.2.19}{Measurable $\iff$ $G_\delta$ minus a null set $\iff$
-$F_\sigma$ plus a null set.}{intersect the open sets of 1.2.7(ii) with
-$\eps=\frac1n$; unite the closed sets of 1.2.7(iv).}
-
-\taohint{1.2.20}{Translates of measurable sets are measurable, with the same
-measure.}{translations preserve boxes, open sets and outer measure.}
-
-\taohint{1.2.21}{$m(T(E))=|\det T|\,m(E)$ for linear $T$.}{for invertible
-$T$, $T$ maps open sets to open sets and, by Exercise~1.1.11 applied to
-boxes, multiplies outer measure by $|\det T|$; if $T$ is singular, $T(E)$
-lies in a hyperplane, a null set.}
-
-\taohint{1.2.22}{(i) $m^*(E\times F)\le m^*(E)m^*(F)$; (ii) products of
-measurable sets are measurable with $m(E\times F)=m(E)m(F)$.}{(i) products
-of covering boxes; for $0\cdot\infty$ split $F$ into bounded pieces. (ii)
-for open sets use dyadic cubes (products of almost disjoint cubes are almost
-disjoint), then $G_\delta$ sets of finite measure, then 1.2.19 and (i) for
-the null parts, and monotone convergence for infinite measure. The book
-gets it from the product measure theorem
-(Proposition~\bookref{products:prop:lebesgue}).}
-
-\taohint{1.2.23}{Lebesgue measure is the only translation-invariant,
-countably additive, normalised measure on measurable sets.}{as Tao says:
-such a measure equals elementary measure on elementary sets
-(Exercise~1.1.3), hence is at most outer measure, and equality follows by
-applying this to complements in boxes
-(Corollary~\bookref{measure-spaces:cor:lebesgue-unique} of the book).}
-
-\taohint{1.2.24}{Lebesgue measure as the completion of elementary
-measure.}{$d([E],[F])=m^*(E\triangle F)$ satisfies the triangle inequality
-since $E\triangle G\subset(E\triangle F)\cup(F\triangle G)$; a fast Cauchy
-sequence $E_n$ converges to $\limsup E_n$; measurable sets are limits of
-elementary ones by 1.2.16(viii), and the limit of measurable sets is
-measurable by 1.2.7(vi).}
-
-% ---------------------------------------------------------------------
-\begin{taoexercise}{1.2.25}{Curves are null}
-(i) For $d\ge2$, the image of a $C^1$ curve $\gamma\colon[a,b]\to\R^d$ is
-null. (ii) Hence $[0,1]^d$ is not a countable union of such curves.
-\end{taoexercise}
-\solutionhead
-(i) $\gamma'$ is continuous on $[a,b]$, so $|\gamma(s)-\gamma(t)|\le
-L|s-t|$ with $L=\max|\gamma'|$. Cut $[a,b]$ into $n$ intervals of length
-$\frac{b-a}n$; the image of each lies in a cube of side $\frac{2L(b-a)}n$.
-So the curve is covered by $n$ cubes of total volume
-$n\bigl(\frac{2L(b-a)}n\bigr)^d=(2L(b-a))^dn^{1-d}\to0$ for $d\ge2$. For
-$d=1$ the curve $\gamma(t)=t$ on $[0,1]$ has measure $1$.
-
-(ii) A countable union of null sets is null, and $m([0,1]^d)=1$. (Only the
-Lipschitz property was used; continuous space-filling curves show that it
-cannot be dropped.)
-
-\taohint{1.2.26}{Disjoint bounded $E,F$ with $m^*(E\cup F)\ne
-m^*(E)+m^*(F)$.}{a Vitali set $V\subset[0,1]$ has positive outer measure;
-translates $V+q$ by distinct rationals $q\in[0,1]$ are disjoint, and if
-outer measure were finitely additive on them, $n$ of them inside $[0,2]$
-would give $nm^*(V)\le2$ for all $n$
-(Corollary~\bookref{measurable-sets:cor:not-additive}
-of the book).}
-
-% ---------------------------------------------------------------------
-\begin{taoexercise}{1.2.27}{Projections of measurable sets}
-Find a measurable $E\subset\R^2$ whose projection $\{x:(x,y)\in E\}$ is not
+Let $E\subset\R^d$ be bounded. For an elementary $A\supset E$ let
+$m_*(E)=m(A)-m^*(A\setminus E)$. (i) Show that this number does not depend on
+$A$. (ii) Show that $m_*(E)\le m^*(E)$, with equality if and only if $E$ is
 measurable.
 \end{taoexercise}
 \solutionhead
-Let $N\subset\R$ be non-measurable (Proposition~1.2.18) and
-$E=N\times\{0\}$. The line $\R\times\{0\}$ is null in $\R^2$ (it is covered
-by the boxes $[-n,n]\times[-\eps4^{-n},\eps4^{-n}]$, of total area at most
-$4\eps\sum_n n4^{-n}$), so $E$ is null, hence measurable. Its projection is
-$N$.
+\emph{Preparation.} Let $S\subset\R^d$ be any set and $M$ a measurable set. We
+need
+\[
+  m^*(S)=m^*(S\cap M)+m^*(S\setminus M).\tag{$*$}
+\]
+Exercise~1.2.17 gives this only for an elementary $S$. In general, $\le$ is
+subadditivity. For $\ge$, let $H\supset S$ be measurable with $m(H)=m^*(S)$
+(Exercise~1.2.14). Then
+\[
+  m^*(S)=m(H)=m(H\cap M)+m(H\setminus M)\ge m^*(S\cap M)+m^*(S\setminus M).
+\]
+
+(i) Let $A$ and $B$ be elementary sets that contain $E$. Then $A\cap B$ is an
+elementary set that contains $E$. So it is enough to compare $A$ with a smaller
+elementary set $C$, where $E\subset C\subset A$, and to apply the result to
+$C=A\cap B$, for $A$ and for $B$.
+
+Apply ($*$) to $S=A\setminus E$ and to the elementary, hence
+measurable, set $M=C$. Since $(A\setminus E)\cap C=C\setminus E$ and
+$(A\setminus E)\setminus C=A\setminus C$,
+\[
+  m^*(A\setminus E)=m^*(C\setminus E)+m(A\setminus C)
+  =m^*(C\setminus E)+m(A)-m(C).
+\]
+All these numbers are finite, so
+$m(A)-m^*(A\setminus E)=m(C)-m^*(C\setminus E)$.
+
+(ii) \emph{The inequality.} By subadditivity $m(A)\le
+m^*(E)+m^*(A\setminus E)$, that is, $m_*(E)\le m^*(E)$.
+
+\emph{If $E$ is measurable}, then $m(A)=m(E)+m(A\setminus E)$ by additivity, so
+$m_*(E)=m(E)=m^*(E)$.
+
+\emph{If $m_*(E)=m^*(E)$.} Then $m(A)=m^*(E)+m^*(A\setminus E)$. By
+Exercise~1.2.14 there are measurable sets $H\supset E$ and
+$G\supset A\setminus E$ with
+\[
+  m(H)=m^*(E)\qquad\text{and}\qquad m(G)=m^*(A\setminus E);
+\]
+replacing them by $H\cap A$ and $G\cap A$, we may suppose that both are
+contained in $A$. Then $H\cup G=A$, and by additivity
+\[
+  m(H\cap G)=m(H)+m(G)-m(H\cup G)=m^*(E)+m^*(A\setminus E)-m(A)=0 .
+\]
+A point of $H$ outside $E$ is in $A\setminus E\subset G$. So
+$H\setminus E\subset H\cap G$ is a null set, hence measurable. Therefore
+$E=H\setminus(H\setminus E)$ is measurable.
+
+\emph{Comparison with the book.}
+Definition~\bookref{measurable-sets:def:inner} of the book defines $m_*(E)$ as
+the supremum of $m(F)$ over the closed sets $F\subset E$. For bounded $E$ this
+is the same number. Let $A$ be a closed box that contains $E$.
+\begin{itemize}
+  \item If $F\subset E$ is closed, then $A\setminus E\subset A\setminus F$, so
+        $m(F)=m(A)-m(A\setminus F)\le m(A)-m^*(A\setminus E)$.
+  \item Let $\eps>0$, and let $U\supset A\setminus E$ be open with
+        $m(U)\le m^*(A\setminus E)+\eps$. Then $F=A\setminus U$ is closed and
+        contained in $E$, and
+        $m(F)\ge m(A)-m(U)\ge m(A)-m^*(A\setminus E)-\eps$.
+\end{itemize}
+
+\taohint{1.2.19}{A set is measurable if and only if it is a $G_\delta$ set
+minus a null set, and if and only if it is the union of an $F_\sigma$ set and a
+null set.}{if $E$ is measurable, intersect the open sets of
+Exercise~1.2.7(ii) for $\eps=\frac1n$, $n\ge1$, or take the union of the closed
+sets of Exercise~1.2.7(iv). Conversely, $G_\delta$ sets, $F_\sigma$ sets and
+null sets are measurable.}
+
+\taohint{1.2.20}{Translates of measurable sets are measurable, with the same
+measure.}{a translation sends boxes to boxes of the same volume, so it
+preserves outer measure; and it sends open sets to open sets
+(Lemma~\bookref{measurable-sets:lem:invariance} of the book).}
+
+\taohint{1.2.21}{For a linear map $T\colon\R^d\to\R^d$ and a measurable $E$,
+$T(E)$ is measurable and $m(T(E))=|\det T|\,m(E)$.}{let $T$ be invertible. By
+Exercise~1.1.11, $m(T(B))=|\det T|\,|B|$ for a box $B$; covering a set $S$ by
+boxes gives $m^*(T(S))\le|\det T|\,m^*(S)$, and the same for $T^{-1}$ gives
+equality. If $U\supset E$ is open, then $T(U)$ is open and
+$m^*(T(U)\setminus T(E))=|\det T|\,m^*(U\setminus E)$. If $T$ is not
+invertible, then $T(E)$ lies in a hyperplane, which is a null set
+(Theorem~\bookref{products:thm:linear} of the book).}
+
+\taohint{1.2.22}{(i) $m^*(E\times F)\le m^*(E)\,m^*(F)$ for all sets. (ii) If
+$E$ and $F$ are measurable, then $E\times F$ is measurable, with measure
+$m(E)m(F)$.}{(i) take the products of the boxes of a cover of $E$ and of a cover
+of $F$. If $m^*(E)=0$ and $m^*(F)=\infty$, cut $F$ into countably many bounded
+pieces.
+
+(ii) For open $U$ and $V$, write each as a union of almost disjoint dyadic
+cubes $Q_i$ and $R_j$; the boxes $Q_i\times R_j$ are almost disjoint, so
+$m(U\times V)=\sum_{i,j}|Q_i||R_j|=m(U)m(V)$.
+
+For bounded $E$ and $F$ take bounded open $U\supset E$ and $V\supset F$ with
+$m(U\setminus E)\le\eps$ and $m(V\setminus F)\le\eps$. Then
+$(U\times V)\setminus(E\times F)$ lies in
+$\bigl((U\setminus E)\times V\bigr)\cup\bigl(U\times(V\setminus F)\bigr)$, of
+outer measure at most $\eps(m(U)+m(V))$ by (i). Let $\eps\to0$. In general use
+$E\cap[-n,n]^d$ and monotone convergence.
+
+The book obtains (ii) from product measures
+(Proposition~\bookref{products:prop:lebesgue-product}).}
+
+\taohint{1.2.23}{Lebesgue measure is the only map from the measurable sets to
+$[0,+\infty]$ that is $0$ on $\varnothing$, countably additive, translation
+invariant, and $1$ on $[0,1]^d$.}{let $\mu$ be such a map. By Exercises~1.2.12
+and~1.1.3, $\mu=m$ on elementary sets. Covering a measurable $E$ by boxes gives
+$\mu(E)\le m(E)$. If $E$ lies in a box $B$, the same for $B\setminus E$ gives
+$\mu(E)=|B|-\mu(B\setminus E)\ge|B|-m(B\setminus E)=m(E)$. A general $E$ is a
+countable disjoint union of bounded measurable sets. (For Borel sets,
+Lemma~\bookref{products:lem:translation-invariant} of the book.)}
+
+\taohint{1.2.24}{Fix an elementary set $A$. On the subsets of $A$, up to null
+sets, $d([E],[F])=m^*(E\triangle F)$ is a complete metric; the measurable sets
+form the closure of the elementary sets; and Lebesgue measure is the only
+continuous extension of elementary measure to them.}{the triangle inequality
+comes from $E\triangle G\subset(E\triangle F)\cup(F\triangle G)$.
+
+\emph{Complete.} A Cauchy sequence has a subsequence $(E_n)$ with
+$d([E_n],[E_{n+1}])\le2^{-n}$. Let $E=\bigcap_N\bigcup_{n\ge N}E_n$. Then
+$E\triangle E_N\subset\bigcup_{n\ge N}(E_n\triangle E_{n+1})$, of outer measure
+at most $2^{1-N}$.
+
+\emph{Closure.} Measurable subsets of $A$ are limits of elementary sets by
+Exercise~1.2.16(viii); intersect these with $A$. A limit of measurable sets is
+measurable by Exercise~1.2.7(vi).
+
+\emph{Extension.} $|m(E)-m(F)|\le m(E\triangle F)$, so $m$ is continuous; two
+continuous functions that agree on a dense set are equal.}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.2.25}{Curves are null}
+Let $d\ge2$. (i) Show that the image of a continuously differentiable
+$\gamma\colon[a,b]\to\R^d$ is a null set. Why is $d\ge2$ needed? (ii) Deduce
+that countably many such curves do not cover $[0,1]^d$.
+\end{taoexercise}
+\solutionhead
+(i) The function $|\gamma'|$ is continuous on $[a,b]$; let $L$ be its maximum.
+For $s\le t$ in $[a,b]$,
+\[
+  |\gamma(t)-\gamma(s)|=\Bigl|\int_s^t\gamma'(u)\,du\Bigr|\le L\,(t-s).
+\]
+
+Cut $[a,b]$ into $n$ intervals of length $h=\frac{b-a}n$, and let $t_i$ be a
+point of the $i$-th one. The image of this interval lies at distance at most
+$Lh$ from $\gamma(t_i)$, hence in the cube with centre $\gamma(t_i)$ and side
+$2Lh$. So the curve is covered by $n$ cubes, of total volume
+\[
+  n(2Lh)^d=n\Bigl(\frac{2L(b-a)}n\Bigr)^d=\bigl(2L(b-a)\bigr)^d\,n^{1-d} .
+\]
+For $d\ge2$ this tends to $0$ as $n\to\infty$; therefore the curve is a null
+set.
+
+For $d=1$ the statement is false: $\gamma(t)=t$ on $[0,1]$ has the image
+$[0,1]$, of measure $1$.
+
+(ii) A countable union of null sets is a null set, and $m([0,1]^d)=1$.
+
+(The proof of (i) uses only the Lipschitz inequality
+$|\gamma(t)-\gamma(s)|\le L|t-s|$. For curves that are only continuous the
+result is false, as the space-filling curves show.)
+
+\taohint{1.2.26}{There are disjoint bounded sets $E,F\subset\R$ with
+$m^*(E\cup F)\ne m^*(E)+m^*(F)$.}{the set $V\subset[0,1]$ of
+Proposition~1.2.18 is not measurable, so $m^*(V)>0$. The translates $V+q$ with
+$q\in\Q\cap[0,1]$ are disjoint and contained in $[0,2]$. If outer measure were
+additive for any two disjoint bounded sets, the union of $n$ of these
+translates would give $n\,m^*(V)\le2$ for every $n$.
+(Corollary~\bookref{measurable-sets:cor:not-additive} of the book has another
+proof.)}
+
+% ---------------------------------------------------------------------
+\begin{taoexercise}{1.2.27}{Projections of measurable sets}
+Let $\pi(x,y)=x$ on $\R^2$. Find a measurable $E\subset\R^2$ such that
+$\pi(E)\subset\R$ is not measurable.
+\end{taoexercise}
+\solutionhead
+Let $N\subset\R$ be a non-measurable set (Proposition~1.2.18), and let
+$E=N\times\{0\}$.
+
+The set $E$ lies in the line $\R\times\{0\}$, which is the union of the boxes
+$[-n,n]\times\{0\}$, $n\ge1$, of area $2n\cdot0=0$. So this line is a null set
+in $\R^2$, and $E$, a subset of a null set, is a null set. Hence $E$ is
+measurable. But $\pi(E)=N$ is not.
