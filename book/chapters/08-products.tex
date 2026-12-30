@@ -80,11 +80,16 @@ $(\ind_E)_x=\ind_{E_x}$ and $(\ind_E)^y=\ind_{E^y}$.
                  (1.7,0.45)};
   \node[bookaccent] at (2.3,1.6) {$E$};
   \draw[dashed] (1.4,0) -- (1.4,3.0);
-  \draw[bookpitfall,line width=3pt] (1.4,0.55) -- (1.4,2.13);
+  \draw[dashed] (0,0.9) -- (4.2,0.9);
+  \begin{scope}
+    \clip plot[smooth cycle,tension=0.8]
+      coordinates {(0.8,1.0) (1.6,2.4) (2.9,2.7) (3.6,1.6) (2.9,0.5)
+                   (1.7,0.45)};
+    \draw[bookpitfall,line width=3pt] (1.4,0) -- (1.4,3.0);
+    \draw[bookdef,line width=3pt] (0,0.9) -- (4.2,0.9);
+  \end{scope}
   \node[below] at (1.4,0) {$x$};
   \node[bookpitfall,left] at (1.4,2.5) {$E_x$};
-  \draw[dashed] (0,0.9) -- (4.2,0.9);
-  \draw[bookdef,line width=3pt] (0.83,0.9) -- (3.33,0.9);
   \node[left] at (0,0.9) {$y$};
   \node[bookdef,below] at (3.65,0.85) {$E^y$};
 \end{tikzpicture}
@@ -97,7 +102,7 @@ of its horizontal sections.}
 \end{herefigure}
 
 On $\R^2$ the product $\sigma$-algebra $\mathcal B(\R)\otimes\mathcal B(\R)$
-contains much more than rectangles. The triangle above, a closed disc and the
+contains much more than rectangles. The triangle above, a closed disk and the
 diagonal are not rectangles, since a rectangle $A\times C$ has the same
 section $C$ at every $x\in A$. But these three sets are closed, and the
 complement of a closed set is a countable union of open boxes; so each of them
@@ -644,7 +649,7 @@ there are no sets $Y_n$ of finite counting measure increasing to $[0,1]$.
   \node[below,font=\scriptsize] at (1,0) {$1$};
   \node[left,font=\scriptsize] at (0,1) {$1$};
   \node[below,font=\scriptsize] at (0,0) {$0$};
-  \node[bookpitfall,font=\scriptsize,anchor=south east] at (0.93,0.97)
+  \node[bookpitfall,font=\scriptsize,anchor=south west] at (0.98,0.98)
     {$\Delta$};
   \draw[dashed] (0.7,0) -- (0.7,1);
   \fill[bookpitfall] (0.7,0.7) circle (0.6pt);
@@ -655,7 +660,7 @@ there are no sets $Y_n$ of finite counting measure increasing to $[0,1]$.
 \caption{The diagonal $\Delta$ of
 \cref{products:ex:no-sigma} (red) and the unions of squares
 $\bigcup_jI_{n,j}\times I_{n,j}$ for $n=1$ (two squares, light blue),
-$n=2$ (four squares) and $n=3$ (eight squares, dark blue), which shrink
+$n=2$ (four squares, medium blue) and $n=3$ (eight squares, dark blue), which shrink
 to $\Delta$: the diagonal is in the product $\sigma$-algebra. Each
 vertical section $\Delta_x$ is one point (the dot on the dashed line): it
 has counting measure $1$ and Lebesgue measure $0$, which is why the two
@@ -1157,7 +1162,7 @@ a Borel set by Step~3 (\cref{products:fig:shear} shows the case $n=2$).
   \node[bookpitfall,font=\scriptsize,anchor=west] at (1.72,0.5)
     {length $1$};
   \node[bookaccent,font=\scriptsize] at (1.2,0.8) {$A$};
-  \node[black!70,font=\scriptsize] at (0.18,0.85) {$[0,1)^2$};
+  \node[black!70,font=\scriptsize] at (0.23,0.86) {$[0,1)^2$};
 \end{tikzpicture}
 \caption{Step~6 of the proof of \cref{products:thm:linear} in the
 plane: the shear $(x_1,x_2)\mapsto(x_1+\lambda x_2,x_2)$, here with
@@ -1287,23 +1292,23 @@ determinant is computed in the proof of \cref{products:cor:polar}).\withnextfigu
   \draw[->] (-0.2,0) -- (2.6,0) node[right] {$x$};
   \draw[->] (0,-0.2) -- (0,2.0) node[above] {$y$};
   \draw[dashed] (0,0) -- (30:2.15);
-  \draw[dashed] (0,0) -- (45:2.15);
-  \fill[bookaccent!20] (30:1.5) arc (30:45:1.5) -- (45:2.0)
-    arc (45:30:2.0) -- cycle;
-  \draw[bookaccent,thick] (30:1.5) arc (30:45:1.5) -- (45:2.0)
-    arc (45:30:2.0) -- cycle;
+  \draw[dashed] (0,0) -- (50:2.15);
+  \fill[bookaccent!20] (30:1.5) arc (30:50:1.5) -- (50:2.0)
+    arc (50:30:2.0) -- cycle;
+  \draw[bookaccent,thick] (30:1.5) arc (30:50:1.5) -- (50:2.0)
+    arc (50:30:2.0) -- cycle;
   \draw (0.45,0) arc (0:30:0.45);
   \node at (15:0.62) {$\theta$};
-  \draw (30:0.85) arc (30:45:0.85);
-  \node at (37.5:1.05) {\small$d\theta$};
+  \draw (30:0.6) arc (30:50:0.6);
+  \node at (40:0.79) {\small$d\theta$};
   \draw[|<->|] ($(30:1.5)+(-60:0.12)$) -- ($(30:2.0)+(-60:0.12)$)
     node[midway,below right] {\small$dr$};
-  \node[bookaccent] at (37.5:2.3) {\small$r\,d\theta$};
+  \node[bookaccent] at (40:1.28) {\small$r\,d\theta$};
   \node[below right] at (30:1.0) {\small$r$};
 \end{tikzpicture}
 \caption{Polar coordinates. The image of the small rectangle
-$[r,r+dr]\times[\theta,\theta+d\theta]$ is a piece of annulus with sides
-$dr$ and $r\,d\theta$, of area about $r\,dr\,d\theta$: the factor $r$ is
+$[r,r+dr]\times[\theta,\theta+d\theta]$ is a piece of annulus (blue) with
+straight sides of length $dr$ and an inner arc of length $r\,d\theta$, of area about $r\,dr\,d\theta$: the factor $r$ is
 $|\det D\varphi(r,\theta)|$.}
 \label{products:fig:polar}
 \end{herefigure}
