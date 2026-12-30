@@ -102,8 +102,13 @@ The book constructs a set that is Lebesgue measurable and not Borel, with the
 Cantor function (Theorem~\bookref{measurable-sets:thm:not-borel}). Axler's
 2.81 is close to that construction: it gives a null set $A$, hence a
 Lebesgue measurable one, whose image under the Cantor function is not
-Lebesgue measurable. By Exercise~2B.24 this $A$ is not Borel, because the
-image of a Borel set under an increasing function is Borel.
+Lebesgue measurable.
+
+This $A$ is not Borel. Indeed, an increasing function maps Borel sets to Borel
+sets: Exercise~2B.24 says so for strictly increasing functions on $\R$, and we
+extend the result to all increasing functions on
+p.~\pageref{ax:par:increasing-image}. If $A$ were Borel, its image under the
+Cantor function would be Borel, hence Lebesgue measurable.
 
 \paragraph{One dimension.} Axler's measure theory in this chapter lives on
 $\R$; Lebesgue measure on $\R^n$ comes in Chapter~5, as a product measure.
@@ -111,9 +116,11 @@ The book constructs Lebesgue measure on $\R^d$ from the start.
 
 \paragraph{Luzin with a continuous extension.} Axler's Luzin theorem has two
 forms. In 2.91, $g$ is defined on $\R$, and its restriction to some closed
-set $F$ with $|\R\setminus F|<\eps$ is continuous. In 2.93 some continuous
-function $h$ on all of $\R$ agrees with $g$ on $F$; for this Axler proves
-that a continuous function on a closed subset of $\R$ extends to $\R$ (2.92).
+set $F$ with $|\R\setminus F|<\eps$ is continuous. In 2.93, $g$ is defined on
+a set $E\subset\R$, and some continuous function $h$ on all of $\R$ agrees with
+$g$ on a closed set $F\subset E$ with $|E\setminus F|<\eps$; for this Axler
+proves that a continuous function on a closed subset of $\R$ extends to $\R$
+(2.92).
 
 The book proves the first form, for functions on a measurable subset of
 $\R^d$ of finite measure
@@ -706,14 +713,63 @@ $y=f(x)$ and $\delta>0$. The interval $(f(x-\delta),f(x+\delta))$ contains $y$,
 and every $z\in f(\R)$ in it satisfies $x-\delta<f^{-1}(z)<x+\delta$.}
 
 % ---------------------------------------------------------------------
-\begin{axexercise}{2B.24}{Increasing functions map Borel sets to Borel sets}
-Let $B\subset\R$ be a Borel set and $f\colon B\to\R$ an increasing function.
-Show that $f(B)$ is a Borel set.
+\begin{axexercise}{2B.24}{Strictly increasing functions map Borel sets to Borel
+sets}
+Let $f\colon\R\to\R$ be strictly increasing and $B\subset\R$ a Borel set. Show
+that $f(B)$ is a Borel set.
 \end{axexercise}
 \solutionhead
-The idea is to describe $f(B)$ with an inverse function of $f$. This inverse
-is defined on all of $\R$ and increasing, hence Borel measurable. First we
-remove the points where $f$ is not injective.
+The idea is to write $f(B)$ as an inverse image, under the inverse function
+$f^{-1}\colon f(\R)\to\R$. For this we need to know first that the domain
+$f(\R)$ is a Borel set.
+
+\emph{Step 1: the jumps of $f$.} Let $a=\inf f$ and $b=\sup f$ in
+$[-\infty,\infty]$. As $f$ is strictly increasing, it has no smallest and no
+largest value, so $f(\R)\subset(a,b)$. For $x\in\R$ let
+\[
+  f(x-)=\sup_{t<x}f(t),\qquad f(x+)=\inf_{t>x}f(t),\qquad
+  J_x=\bigl[f(x-),f(x+)\bigr].
+\]
+Then $f(x)\in J_x$, and $J_x=\{f(x)\}$ if $f$ is continuous at $x$. Let $D$ be
+the set of the points at which $f$ is not continuous; it is countable
+(Exercise~2B.22).
+
+\emph{Step 2: the set $f(\R)$ is Borel.} We claim that
+\[
+  f(\R)=(a,b)\setminus\bigcup_{x\in D}\bigl(J_x\setminus\{f(x)\}\bigr).
+\]
+The right-hand side is an interval minus countably many Borel sets; so the claim
+shows that $f(\R)$ is a Borel set.
+
+``$\subset$'': let $x\in D$. If $t<x$, take $s$ with $t<s<x$; then
+$f(t)<f(s)\le f(x-)$, so $f(t)\notin J_x$. If $t>x$, take $s$ with $x<s<t$; then
+$f(t)>f(s)\ge f(x+)$, so $f(t)\notin J_x$. Hence the only value of $f$ in $J_x$
+is $f(x)$.
+
+``$\supset$'': let $y$ be in the set on the right. As $a<y<b$, the set
+$\{t:f(t)\le y\}$ is not empty and is bounded above; let $x$ be its supremum.
+Then $f(t)\le y$ for $t<x$ and $f(t)>y$ for $t>x$, so $y\in J_x$.
+
+If $x\notin D$, then $J_x=\{f(x)\}$ and $y=f(x)$. If $x\in D$, then $y\notin
+J_x\setminus\{f(x)\}$, so again $y=f(x)$. In both cases $y\in f(\R)$.
+
+\emph{Step 3: conclusion.} The function $f^{-1}\colon f(\R)\to\R$ is increasing
+and is defined on a Borel set; therefore, by 2.43, $f^{-1}$ is Borel measurable.
+The set
+\[
+  f(B)=\bigl\{y\in f(\R):f^{-1}(y)\in B\bigr\}
+\]
+is the inverse image of the Borel set $B$ under $f^{-1}$; therefore $f(B)$ is a
+Borel set.
+
+\paragraph{Every increasing function maps Borel sets to Borel
+sets.}\pagelabel{ax:par:increasing-image} More generally, let $B\subset\R$ be a
+Borel set and $f\colon B\to\R$ an increasing function, not necessarily strictly
+increasing. Then $f(B)$ is a Borel set. (The Cantor function is of this kind.)
+
+Here $f$ is given on $B$ only, and $f$ may take the same value at many points; so
+the proof above has to be changed. We first remove the points at which $f$ is
+not injective, and then use an inverse that is defined on all of $\R$.
 
 \emph{Step 1: we may assume that $f$ is strictly increasing.} Let $Y$ be the
 set of the $y\in\R$ for which $L_y=f^{-1}(\{y\})$ has more than one point. For
