@@ -23,18 +23,19 @@ The repository holds three kinds of documents.
   explain the theory again. For each chapter of its textbook it says where
   the material is in the book, what the author does differently, what to
   watch for in the text (misprints, missing hypotheses, sketched
-  arguments), and it gives complete solutions to the textbook's exercises.
+  arguments), and it solves the exercises of the
+  textbook: all of them for Capiński & Kopp; about a third for Axler and Tao,
+  with a hint for each of the others.
 - **The Essentials** (`book/essentials.tex`), a revision volume: for each
   chapter of the book, the definitions, statements, methods, proofs worth
   knowing, classic examples, pitfalls and typical exercises, ranked by
   stars (0 to 3), without the full proofs. Every box can be read on its
   own; its corner gives the number and page of the result in the book.
 
-**Status.** All 17 chapters of the book and their solutions are complete;
-the text may still be revised. The guide to Capiński &
-Kopp covers all eight chapters, the guide to Axler covers his measure
-theory chapters (1–7, 9, 12), and the guide to Tao covers Sections 1.1–1.7
-and the related articles 2.2–2.4. The Essentials cover all 17 chapters.
+The guide to Capiński & Kopp covers all eight chapters, the guide to Axler
+his measure theory chapters (1–7, 9, 12), and the guide to Tao Sections
+1.1–1.7 and the related articles 2.2–2.4. The Essentials cover all 17
+chapters.
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
@@ -49,29 +50,29 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
 **Part I — Measure**
 
-1. Why Measure Theory? *(drafted)*
-2. Lebesgue Outer Measure *(drafted)*
-3. Lebesgue Measurable Sets *(drafted)*
-4. Abstract Measure Spaces *(drafted)*
-5. Measurable Functions *(drafted)*
+1. Why Measure Theory?
+2. Lebesgue Outer Measure
+3. Lebesgue Measurable Sets
+4. Abstract Measure Spaces
+5. Measurable Functions
 
 **Part II — Integration**
 
-6. The Lebesgue Integral *(drafted)*
-7. Riemann and Lebesgue *(drafted)*
-8. Product Measures and Fubini–Tonelli *(drafted)*
-9. Modes of Convergence *(drafted)*
-10. Differentiation *(drafted)*
-11. Signed Measures and the Radon–Nikodym Theorem *(drafted)*
-12. *Lᵖ* Spaces *(drafted)*
+6. The Lebesgue Integral
+7. Riemann and Lebesgue
+8. Product Measures and Fubini–Tonelli
+9. Modes of Convergence
+10. Differentiation
+11. Signed Measures and the Radon–Nikodym Theorem
+12. *Lᵖ* Spaces
 
 **Part III — Probability**
 
-13. Probability Spaces and Independence *(drafted)*
-14. Expectation and Distributions *(drafted)*
-15. Conditional Expectation *(drafted)*
-16. Martingales *(drafted)*
-17. Limit Theorems *(drafted)*
+13. Probability Spaces and Independence
+14. Expectation and Distributions
+15. Conditional Expectation
+16. Martingales
+17. Limit Theorems
 
 ## Concordance
 

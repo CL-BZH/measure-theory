@@ -171,6 +171,17 @@ parentheses: $E(X)$, $E(|X|^k)$, never $EX$ or $E|X|$.
   inputs that file at its start, and the text writes `\figval{name}{key}`.
   `python3 tools/check_figures.py` reruns every script and reports any
   generated file that is out of date.
+- The page is not packed: short paragraphs, one idea each; a new step, a new
+  case or a new line of argument starts a new paragraph; a formula that
+  carries the argument is displayed. The space between paragraphs is set in
+  `tex/style.tex`; no `\medskip` by hand. A longer page count is no reason to
+  shorten a text.
+- A prime denotes a derivative only; a second object gets another letter, an
+  index or a tilde.
+- "if and only if" is written out; "endpoint" is one word.
+- The parts of a statement are numbered (i), (ii), (iii) by default, as they
+  are cited. Inside a box or a list, where `\Needspace` has no effect, a
+  figure and its text go into the environment `keeptogether`.
 - Prose over bullet lists; lists only for genuinely parallel items.
 - In a titled list, the first item starts on the line after the title.
 - Nothing is copied from the textbooks: statements, proofs and exercises

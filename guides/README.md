@@ -10,12 +10,12 @@ does not explain the theory again (that is the job of the book in
    notation, order of results;
 3. **Points to watch** — misprints, missing hypotheses, sketched
    arguments;
-4. **Exercises** — complete solutions, each exercise restated in our own
+4. **Exercises** — solutions or hints, each exercise restated in our own
    words and referred to by its number in the textbook.
 
-| Guide | Textbook | Status |
+| Guide | Textbook | Covers |
 | --- | --- | --- |
-| `capinski-kopp/` | Capiński & Kopp, *Measure, Integral and Probability*, 2nd ed. | complete (Chapters 1–8) |
+| `capinski-kopp/` | Capiński & Kopp, *Measure, Integral and Probability*, 2nd ed. | Chapters 1–8 (all exercises solved) |
 | `axler/` | Axler, *Measure, Integration & Real Analysis* | Chapters 1–7, 9, 12 (selected exercises solved, hints for the rest) |
 | `tao/` | Tao, *An Introduction to Measure Theory* | Sections 1.1–1.7, 2.2–2.4 (selected exercises solved, hints for the rest) |
 

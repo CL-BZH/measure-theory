@@ -488,7 +488,7 @@ the sum of these two integrals has three parts.
   \item \emph{Once $1$ is a partition point, the sums of $f$ are close to
         sums of two continuous functions.} Let $g_1(x)=x^2$ on $[0,1]$ and
         $g_2(x)=x^2-\frac12$ on $[1,2]$. On every cell except the two
-        cells that have $1$ as an end point, $f$ equals $g_1$ or $g_2$, so
+        cells that have $1$ as an endpoint, $f$ equals $g_1$ or $g_2$, so
         the infimum and the supremum are the same. On each of the two cells
         at $1$, of length at most $h$, the infimum and the supremum of $f$
         and those of $g_1$ (or $g_2$) all lie in $[0,2]$, because both
@@ -604,7 +604,7 @@ there is a partition $Q_l$ of $K_l$ whose upper and lower sums for the
 restriction of $f$ differ by less than $\eps/(2p)$.
 
 \emph{Step 3: gluing the partitions.} Let $P$ be the partition of $[a,b]$
-made of the points of all the $Q_l$ and the end points of all the $J_i$. Its
+made of the points of all the $Q_l$ and the endpoints of all the $J_i$. Its
 cells are the cells of the $Q_l$ and
 the intervals $J_i$. The cells of $Q_l$ contribute to $U(f,P)-L(f,P)$
 exactly as in $U(f|_{K_l},Q_l)-L(f|_{K_l},Q_l)$, less than $\eps/(2p)$ for
@@ -913,7 +913,7 @@ $\lim_{c\to b^-}\int_a^cf$ exists and is a real number, the
 for its value. It \emph{converges absolutely} if the improper integral of $|f|$
 converges, and
 \emph{conditionally} if it converges but not absolutely. Improper integrals
-at the left end point, $\lim_{c\to a^+}\int_c^bf$, are defined in the same
+at the left endpoint, $\lim_{c\to a^+}\int_c^bf$, are defined in the same
 way; an integral that is improper at both ends, or at an interior point,
 is split into a sum of integrals each improper at one end only (the
 result does not depend on where it is split,
@@ -1177,7 +1177,7 @@ The sets increase: $[0,2n\pi]$ and $H_n$ lie in $[0,2(n+1)\pi]$, and the
 humps $H_k$ with $n+1\le k<N_n$ are among those of $E_{n+1}$, as
 $N_n\le N_{n+1}$. Every $x\ge0$ lies in $[0,2n\pi]$ for $n$ large, so
 $\bigcup_nE_n=[0,\infty)$. Finally, $E_n$ is the union of the closed
-intervals $[0,2n\pi],H_n,\dots,H_{N_n-1}$, which meet at most at end points,
+intervals $[0,2n\pi],H_n,\dots,H_{N_n-1}$, which meet at most at endpoints,
 and we \emph{define} the integral of $f$ over $E_n$ as the sum of its
 integrals over these intervals; by Steps~1 and~2,
 \[
@@ -1235,7 +1235,7 @@ and measurable, so monotone convergence for series
 (\cref{integral:cor:mct}(iii)) gives
 $\int_{[0,1]}f\,dm=\sum_k2^{-k}\int_{[0,1]}g_k\,dm$; and
 $\int_{[0,1]}g_k\,dm=\int_{r_k}^1(x-r_k)^{-1/2}dx=2\sqrt{1-r_k}$, by
-\cref{riemann-lebesgue:thm:improper}(i) at the left end point $r_k$. So
+\cref{riemann-lebesgue:thm:improper}(i) at the left endpoint $r_k$. So
 \[
   \int_{[0,1]}f\,dm=\sum_k2^{-k}\,2\sqrt{1-r_k}\le2 ,
 \]
@@ -1583,7 +1583,7 @@ notion of volume. Countable additivity asks more, and the reason is limits.
 Here is the probabilistic version of the argument, which is how Capi\'nski
 \& Kopp introduce the subject. ``Choose a number $X$ uniformly at random in
 $[0,1]$'' should mean that the probability that $X$ falls in an interval
-$I\subset[0,1]$ is its length: $\Prob(X\in I)=b-a$ for $I$ with end points
+$I\subset[0,1]$ is its length: $\Prob(X\in I)=b-a$ for $I$ with endpoints
 $a\le b$. Then every single point $x\in[0,1]$ has probability $0$: for
 $0<\eps\le\frac12$, one of the intervals $[x,x+\eps]$ and $[x-\eps,x]$ lies
 in $[0,1]$ (the first if $x\le\frac12$, the second otherwise) and contains
@@ -1614,7 +1614,7 @@ intervals.
 
 \begin{definition}[Intervals, boxes, elementary sets]
 \label{why-measure:def:box}
-The \emph{length} of an interval $I$ with end points $a\le b$ is
+The \emph{length} of an interval $I$ with endpoints $a\le b$ is
 $\vol I=b-a$. A \emph{box} in $\R^d$ is a product
 $B=I_1\times\dots\times I_d$ of $d$ intervals; its \emph{volume} is
 $\vol B=\vol{I_1}\cdots\vol{I_d}$, which depends only on $B$
@@ -1632,7 +1632,7 @@ products of lengths are equal.
 \begin{proof}
 A non-empty box $I_1\times\dots\times I_d$ determines its factors: $I_k$ is
 its projection onto the $k$-th axis. So two ways of writing it have the
-same factors, and a non-empty interval determines its end points (they
+same factors, and a non-empty interval determines its endpoints (they
 are the infimum and the supremum of its points), hence its length. An empty box
 has at least one empty
 factor in each way of writing it, of length $0$ (an empty interval
@@ -1709,7 +1709,7 @@ along a common grid (\cref{why-measure:fig:grid}).
 \end{tikzpicture}
 \caption{Left: an elementary set in $\R^2$ given as the union of two
 overlapping rectangles $B_1=[0,3]\times[0,2]$ and $B_2=[2,5]\times[1,3]$.
-Right: the grid made of all end points of the sides ($x\in\{0,2,3,5\}$,
+Right: the grid made of all endpoints of the sides ($x\in\{0,2,3,5\}$,
 $y\in\{0,1,2,3\}$, dashed) cuts the set into seven rectangles that do
 not overlap, and each of $B_1$, $B_2$ is a union of them. The rectangles
 drawn here share their edges. The cells of the grid
@@ -1723,7 +1723,7 @@ and the grid points; the last two kinds have area $0$.}
 \label{why-measure:def:grid}
 Let $B_1,\dots,B_k$ be boxes in $\R^d$, with
 $B_i=I_{i,1}\times\dots\times I_{i,d}$. For each coordinate
-$r=1,\dots,d$, the \emph{grid values} in coordinate $r$ are the end points
+$r=1,\dots,d$, the \emph{grid values} in coordinate $r$ are the endpoints
 $c_{r,1}<c_{r,2}<\dots<c_{r,p_r}$ of the intervals
 $I_{1,r},\dots,I_{k,r}$ as they are written, each counted once. The
 \emph{one-dimensional
@@ -1821,7 +1821,7 @@ boxes.
 \emph{Dimension one.} Write $c_1<c_2<\dots<c_p$ for the grid values, so
 that the cells are the singletons $\{c_q\}$ and the open intervals
 $(c_q,c_{q+1})$. They are non-empty and pairwise disjoint. A non-empty
-interval $B_i$ has end points $c_s\le c_t$, and it is the union of the
+interval $B_i$ has endpoints $c_s\le c_t$, and it is the union of the
 cells $(c_q,c_{q+1})$ with $s\le q<t$, of the cells $\{c_q\}$ with
 $s<q<t$, and of those of $\{c_s\},\{c_t\}$ that it contains; for example
 $[c_s,c_t)=\{c_s\}\cup(c_s,c_{s+1})\cup\{c_{s+1}\}\cup\dots
@@ -2333,11 +2333,11 @@ Let $E=\Q\cap[0,1]$.
 \begin{itemize}
   \item \emph{$\Jin(E)=0$.} Let $A\subset E$ be elementary, a finite
         union of intervals. Each of these intervals lies in $\Q$; an
-        interval with end points $a<b$ contains irrational numbers, so each
+        interval with endpoints $a<b$ contains irrational numbers, so each
         of them has length $0$. By subadditivity, $\mel(A)=0$.
   \item \emph{$\Jout(E)=1$.} Let $B\supset E$ be elementary, and write it
         as a union of pairwise disjoint intervals $I_1,\dots,I_k$
-        (\cref{why-measure:lem:grid}), with end points $a_i\le b_i$. The
+        (\cref{why-measure:lem:grid}), with endpoints $a_i\le b_i$. The
         set $\cl B=[a_1,b_1]\cup\dots\cup[a_k,b_k]$ is closed and contains
         $E$, hence contains the closure of $E$, which is $[0,1]$ because
         $\Q$ is dense. By monotonicity and subadditivity of $\mel$,
@@ -2385,7 +2385,7 @@ cover cannot leave a gap between the rationals.
         finite union of intervals. In
         \cref{why-measure:ex:rationals-jordan} we saw that the closure of
         $B$ contains $[0,1]$, and closing $B$ only adds the finitely many
-        end points of its intervals. So $B$ contains all of $[0,1]$ except
+        endpoints of its intervals. So $B$ contains all of $[0,1]$ except
         at most finitely many points: it leaves no gap of positive
         length. Hence $\mel(B)\ge1$, and $\Jout(\Q\cap[0,1])=1$.
   \item \emph{Countably many intervals.} Let $\eps>0$, and cover each
@@ -2480,12 +2480,12 @@ supremum over $P$, then over $Q$, gives the first inequality. The second
 is proved in the same way, with $\sup(g+h)\le\sup g+\sup h$ on each cell.
 
 (iii) If $I\cap[a,b]$ is empty, then $g=0$ and both integrals are $0$.
-Otherwise $I\cap[a,b]$ is an interval with end points $p\le q$ in $[a,b]$,
+Otherwise $I\cap[a,b]$ is an interval with endpoints $p\le q$ in $[a,b]$,
 of length $q-p$. So $0\le g\le c$, $g=c$ on $(p,q)$, and $g=0$ outside
 $[p,q]$.
 
 The natural first attempt is to take $[p,q]$ itself as a cell, with the
-partition $a\le p\le q\le b$. It does not work, because the end points $p$
+partition $a\le p\le q\le b$. It does not work, because the endpoints $p$
 and $q$ may or may not belong to $I$, so that $g$ may be $c$ or $0$ there:
 \begin{itemize}
   \item if $p\notin I$, then $g(p)=0$, so the infimum of $g$ on the cell
@@ -2493,7 +2493,7 @@ and $q$ may or may not belong to $I$, so that $g$ may be $c$ or $0$ there:
   \item if $p\in I$, then $g(p)=c$, so the supremum of $g$ on the cell
         $[a,p]$ is $c$, and the upper sum counts the whole of $[a,p]$.
 \end{itemize}
-So we keep the end points away from the cells that matter, using a small
+So we keep the endpoints away from the cells that matter, using a small
 $\delta>0$ and two partitions. For the lower bound, we shrink the middle
 cell to $[p+\delta,q-\delta]$, which lies inside $(p,q)$. For the upper
 bound, we widen it to $[p-\delta,q+\delta]$, so that the outer cells lie
