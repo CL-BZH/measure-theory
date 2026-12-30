@@ -96,7 +96,7 @@ means that the textbook does not treat the topic.
 | Riemann vs Lebesgue, approximation | 7 | 3B | 1.3.2–1.3.5 | 4.5–4.6 |
 | Product measures, Fubini–Tonelli | 8 | 5A–5C | 1.7.4 | 6.1–6.4 |
 | Modes of convergence | 9 | 2E, 7B (7.23) | 1.5 | 8.1, 8.2.1, 8.2.3 (Theorem 8.15) |
-| Differentiation, bounded variation, absolute continuity | 10 | 4A–4B | 1.6 | 7.3.2–7.3.3 |
+| Differentiation, bounded variation, absolute continuity | 10 | 4A–4B | 1.6 | 7.3.2–7.3.4 |
 | Signed measures, Radon–Nikodym | 11 | 9A–9B | — | 7.1–7.2, 7.3.4 |
 | *Lᵖ* spaces | 12 | 7A–7B, 8A–8B, 9B (dual of *Lᵖ*) | — | 5.1–5.3 |
 | Independence, Borel–Cantelli, Kolmogorov extension | 13 | 12 | 1.4.5 (first Borel–Cantelli lemma), 2.3–2.4 | 2.6, 3.5, 5.4.2, 6.5.2, 8.2.3 |
