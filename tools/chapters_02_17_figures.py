@@ -585,13 +585,14 @@ def gauss_quadrant(rho, a, n=4000):
 def product_law():
     rng = random.Random(13)
     N, a = 300, 0.5
-    lines = []
+    lines, outside = [], []            # points outside [-3,3]^2 are not drawn
     for k, rho in enumerate((0.0, 0.8)):
         pts = []
         for _ in range(N):
             z1, z2 = rng.gauss(0, 1), rng.gauss(0, 1)
             pts.append((z1, rho * z1 + math.sqrt(1 - rho * rho) * z2))
-        shift = 7.0 * k
+        shift = 10.8 * k
+        outside.append(sum(1 for x, y in pts if max(abs(x), abs(y)) >= 3))
         for x, y in pts:
             if max(abs(x), abs(y)) < 3:
                 lines.append(f"\\fill[bookaccent!80] ({x + shift:.3f},{y:.3f}) circle (0.9pt);")
@@ -601,7 +602,8 @@ def product_law():
     write("product-law", lines)
     print(f"product-law: (1-Phi({a}))^2 = {(1 - Phi(a)) ** 2:.4f}")
     values("product-law", {"indep": num((1 - Phi(a)) ** 2, 3),
-                           "dep": num(gauss_quadrant(0.8, a), 3)}, SCRIPT)
+                           "dep": num(gauss_quadrant(0.8, a), 3),
+                           "out0": outside[0], "out1": outside[1]}, SCRIPT)
 
 # ---------------------------------------------------------------- Chapter 14
 @figure("jensen")

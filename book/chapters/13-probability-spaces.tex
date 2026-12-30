@@ -601,23 +601,30 @@ the other (\cref{ch:conditional-expectation} makes this precise).
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=0.72]
-  \foreach \s/\t in {0/{$\rho=0$: independent},7/{$\rho=0.8$: dependent}} {
+\begin{tikzpicture}[scale=0.9,
+    tick/.style={font=\scriptsize,fill=white,inner sep=1pt,outer sep=2pt}]
+  \foreach \s in {0,10.8} {
     \fill[bookpitfall!12] (\s+0.5,0.5) rectangle (\s+3,3);
     \draw[bookpitfall] (\s+0.5,3) -- (\s+0.5,0.5) -- (\s+3,0.5);
     \draw[->] (\s-3,0) -- (\s+3.2,0) node[right] {$x$};
     \draw[->] (\s,-3) -- (\s,3.2) node[above] {$y$};
-    \node[font=\small] at (\s,-3.75) {\t};
-    \foreach \v in {-2,2} {
-      \draw (\s+\v,0.08) -- (\s+\v,-0.08) node[below,font=\scriptsize] {$\v$};
-      \draw (\s+0.08,\v) -- (\s-0.08,\v) node[left,font=\scriptsize] {$\v$};}
-    \draw (\s+0.5,0.08) -- (\s+0.5,-0.08) node[below,font=\scriptsize] {$0.5$};
   }
   \input{figures/product-law}
+  % the numbers on the axes are drawn last, over the points
+  \foreach \s/\t in {0/{$\rho=0$: independent},
+      10.8/{$\rho=0.8$: dependent}} {
+    \node[font=\small] at (\s,-3.6) {\t};
+    \foreach \v in {-2,2} {
+      \draw (\s+\v,0.08) -- (\s+\v,-0.08) node[below,tick] {$\v$};
+      \draw (\s+0.08,\v) -- (\s-0.08,\v) node[left,tick] {$\v$};}
+    \draw (\s+0.5,0.08) -- (\s+0.5,-0.08) node[below,tick] {$0.5$};
+  }
 \end{tikzpicture}
 \caption{Independence is a property of the measure: the two coordinate
-functions $X(x,y)=x$ and $Y(x,y)=y$ on $\R^2$ under two laws, with 300 sample
-points of each law. Left: the
+functions $X(x,y)=x$ and $Y(x,y)=y$ on $\R^2$ under two laws, with $300$ sample
+points of each law (blue; those outside $[-3,3]^2$ are not drawn:
+$\figval{product-law}{out0}$ on the left, $\figval{product-law}{out1}$ on the
+right). Left: the
 product $\mathcal N(0,1)\otimes\mathcal N(0,1)$; the quadrant
 $\{X>0.5,Y>0.5\}$ (shaded, drawn up to $3$) has probability
 $\Prob(Z>0.5)^2\approx\figval{product-law}{indep}$ ($Z$ standard normal), the
@@ -746,7 +753,7 @@ Both events have probability $1$, hence so has their intersection:
 \end{tikzpicture}
 \caption{A simulation of independent exponential variables $X_2,\dots,
 X_{3000}$ (seed $2026$; \texttt{tools/chapter13\_figures.py}). Dots:
-$X_n/\log n$, on a logarithmic $n$-axis (values above $3$ cut off). Red
+$X_n/\log n$, on a logarithmic $n$-axis. Red
 line: $\frac1{\log n}\max_{2\le k\le n}X_k$. The dashed level $1$ is the
 almost sure $\limsup$ of $X_n/\log n$
 (\cref{probability-spaces:ex:exponential}): for every $\eps\in(0,1)$, in an
@@ -1076,21 +1083,22 @@ by continuity from above, $\Prob(V\le x)=\lim_n\Prob(V\le x_n)=
   \node[anchor=west,font=\small] at (0.5,-1.3)
     {\tikz\fill[bookaccent!30] (0,0) rectangle (0.3,0.3);
      $U_1$: digits $1,3,5,\dots$};
-  \node[anchor=west,font=\small] at (6.5,-1.3)
+  \node[anchor=west,font=\small] at (7.3,-1.3)
     {\tikz\fill[bookdef!35] (0,0) rectangle (0.3,0.3);
      $U_2$: digits $2,6,10,\dots$};
   \node[anchor=west,font=\small] at (0.5,-2.2)
     {\tikz\fill[bookexample!40] (0,0) rectangle (0.3,0.3);
      $U_3$: digits $4,12,20,\dots$};
-  \node[anchor=west,font=\small] at (6.5,-2.2)
+  \node[anchor=west,font=\small] at (7.3,-2.2)
     {\tikz\fill[bookpitfall!30] (0,0) rectangle (0.3,0.3);
-     $U_4,U_5,\dots$: digits $8,24,\dots$ and so on};
+     $U_4$: digits $8,24,\dots$; $U_5$: $16,48,\dots$; \dots};
 \end{tikzpicture}
 \caption{Splitting one uniform random number into infinitely many. The
 binary digits $d_1,d_2,\dots$ of $\omega\in[0,1)$ are independent fair
 coin tosses. The digit $d_k$ with $k=2^{i-1}(2j-1)$ becomes the $j$-th
-digit of $U_i$; each $U_i$ is uniform, and they are independent because
-they use disjoint sets of digits.}
+digit of $U_i$ (the digits of $U_4,U_5,\dots$ share the red colour); each
+$U_i$ is uniform, and they are independent because they use disjoint sets of
+digits.}
 \label{probability-spaces:fig:digits}
 \end{figure}
 
@@ -1425,7 +1433,10 @@ Section~2.4 proves the Kolmogorov extension theorem (Theorem~2.4.3), for
 arbitrary index sets and inner regular measures, with the same strategy
 as ours (Hahn--Kolmogorov extension plus compactness), and the existence
 of infinite products of probability measures (Theorem~2.4.4).
-Independence and the zero--one law are not treated.
+The first Borel--Cantelli lemma is Exercise~1.4.43, read again for events in
+Section~2.3. Independence is defined only in a footnote to Example~2.4.6, for
+the coordinates of an infinite product; the second Borel--Cantelli lemma and
+the zero--one law are not treated.
 
 \textbf{Capi\'nski \& Kopp.} Section~2.6 introduces events, conditional
 probability and independence of events and $\sigma$-fields
