@@ -271,7 +271,9 @@ for $\nu$ if $\nu(B)\ge0$ for every measurable $B\subset P$, and
 
 Signed measures here take finite values only, as the real measures of Axler
 (9.1), so a finite measure is a signed measure, but Lebesgue measure on $\R$
-is not. (Capi\'nski and Kopp, Definition~7.8, also allow the value $+\infty$.)
+is not. (Capi\'nski and Kopp, Definition~7.8, also allow the value $+\infty$;
+Tao, \emph{An Epsilon of Room, I}, Definition~1.2.1, allows one of the two
+values $+\infty$ and $-\infty$.)
 
 \begin{example}[Three charges]
 \label{signed-rn:ex:three-point}
@@ -1525,8 +1527,21 @@ absolute continuity (9.32), the Lebesgue decomposition (9.35), and the
 Radon--Nikodym theorem (9.36), proved by von Neumann's Hilbert space
 argument (it needs the Riesz representation of $L^2$, Chapter~8).
 
-\textbf{Tao.} Not in \emph{An Introduction to Measure Theory}; it is
-treated in Section~1.2 of his \emph{An Epsilon of Room, I}.
+\textbf{Tao.} Not in \emph{An Introduction to Measure Theory}. Section~1.2 of
+his \emph{An Epsilon of Room, I} (American Mathematical Society, 2010) covers
+the chapter: densities (Exercises~1.2.1 and~1.2.2), signed measures
+(Definition~1.2.1), the Hahn decomposition (Theorem~1.2.2; the idea of our proof
+is in Remark~1.2.3), the Jordan decomposition (Exercise~1.2.5), the total
+variation (Exercise~1.2.6), and the Lebesgue decomposition with the
+Radon--Nikodym theorem (Theorem~1.2.4 and Corollary~1.2.5), proved as here with
+a density of largest integral.
+
+Two statements there need a finite measure. In Theorem~1.2.4 the measure $\mu$
+is only $\sigma$-finite and its density $f$ is said to be in $L^1$; but for
+$\mu=m$ on $\R$ the density is $1$, which is not integrable. In
+Corollary~1.2.5, condition~(iii) (the $\eps$-$\delta$ form) does not follow from
+$\mu\ll m$ if $\mu$ is infinite: \cref{signed-rn:exr:eps-delta} has a
+counterexample.
 
 \textbf{Capi\'nski \& Kopp.} Chapter~7 states the Radon--Nikodym theorem
 first (Theorem~7.2) and proves it with an elementary argument of

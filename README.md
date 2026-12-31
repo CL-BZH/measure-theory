@@ -97,8 +97,8 @@ means that the textbook does not treat the topic.
 | Product measures, Fubini–Tonelli | 8 | 5A–5C | 1.7.4 | 6.1–6.4 |
 | Modes of convergence | 9 | 2E, 7B (7.23) | 1.5 | 8.1, 8.2.1, 8.2.3 (Theorem 8.15) |
 | Differentiation, bounded variation, absolute continuity | 10 | 4A–4B | 1.6 | 7.3.2–7.3.4 |
-| Signed measures, Radon–Nikodym | 11 | 9A–9B | — | 7.1–7.2, 7.3.4 |
-| *Lᵖ* spaces | 12 | 7A–7B, 8A–8B, 9B (dual of *Lᵖ*) | — | 5.1–5.3 |
+| Signed measures, Radon–Nikodym | 11 | 9A–9B | — (in *An Epsilon of Room, I*: 1.2) | 7.1–7.2, 7.3.4 |
+| *Lᵖ* spaces | 12 | 7A–7B, 8A–8B, 9B (dual of *Lᵖ*) | — (in *An Epsilon of Room, I*: 1.3–1.4) | 5.1–5.3 |
 | Independence, Borel–Cantelli, Kolmogorov extension | 13 | 12 | 1.4.5 (first Borel–Cantelli lemma), 2.3–2.4 | 2.6, 3.5, 5.4.2, 6.5.2, 8.2.3 |
 | Expectation, distributions, characteristic functions | 14 | 12 | 2.3 | 3.5.3, 4.7, 5.4.1–5.4.2, 6.5 |
 | Conditional expectation | 15 | 12 (conditional probability only) | — | 5.4.3, 6.5.3, 7.4.1 |
